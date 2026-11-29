@@ -172,6 +172,34 @@ The corresponding \defin{non-nesting rook polynomial}
 where $r_k(\lambda/\mu)$ is the number of non-nesting rook placements with $k$
 rooks.
 
+\begin{proposition}
+\label{nonNestingRookIndependence}
+Let $B$ be a board, with cell coordinates $(i,j)$ indexed from top to
+bottom and from left to right, starting at $1$ in each coordinate.
+Let $G_B$ have the cells of $B$ as vertices. Two distinct cells are
+adjacent if they share a row, share a column, or one lies strictly
+southeast of the other. Then
+\[
+  M_B(t)=I(G_B,t),
+\]
+where $I(G_B,t)$ is the
+\hyperref[independencePolynomial]{independence polynomial}.
+Equivalently, $M_B(t)$ is the antichain polynomial of the cells under
+the coordinatewise order.
+\end{proposition}
+
+\begin{proof*}
+An independent vertex set avoids exactly the pairs forbidden in a
+non-nesting rook placement. The bijection preserves cardinality.
+The edges of $G_B$ are precisely the comparable pairs of distinct cells.
+\end{proof*}
+
+These graphs need not be \hyperref[clawFreeGraph]{claw-free}. In the
+straight shape $(3,2,1)$, the cell $(1,1)$ and the three cells
+$(1,3),(2,2),(3,1)$ induce a claw. Thus the
+\hyperref[realRootedIndependence]{claw-free independence-polynomial theorem}
+does not establish real-rootedness for all straight shapes.
+
 For a placement $\rho \in \mathrm{NN}_{\lambda/\mu}$, let $R(\rho)$ be the set
 of unoccupied row labels and let $C(\rho)$ be the set of occupied column labels.
 The \defin{rook matroid}\label{rookMatroidDefinition} of $\lambda/\mu$ has
@@ -188,6 +216,13 @@ For every skew shape $\lambda/\mu$, the collection
 $\mathcal{R}_{\lambda/\mu}$ is the set of bases of a
 \hyperref[transversalMatroids]{transversal matroid}.
 \end{theorem}
+
+The graph $G_B$ has cells as vertices and counts independent sets of
+varying sizes. The rook matroid has row and column labels as its ground
+set, and each placement indexes a basis of size $r$. Thus
+$M_{\lambda/\mu}(t)$ is also the specialization of the rook matroid's
+basis-generating polynomial obtained by giving row labels weight $1$
+and column labels weight $t$.
 
 \begin{example}
 For the skew shape $\lambda/\mu = (4,3,2)/(1)$, the rows are labeled
@@ -338,14 +373,19 @@ The basis-generating polynomial of a rook matroid is
 \hyperref[lorentzianPolynomial]{Lorentzian}. Consequently, the coefficient
 sequence of $M_{\lambda/\mu}(t)$ is ultra-log-concave with no internal zeros
 \cite{BrandenHuh2020,AlexanderssonJal2024x}.
-\hyperref[realRootedPolynomial]{Real-rootedness} can still fail.
+\hyperref[realRootedPolynomial]{Real-rootedness} can still fail for skew
+shapes: \cite[Cor.~5.10]{AlexanderssonJal2024x} gives the shape corresponding
+to \name{John Stembridge}'s width-two counterexample
+\cite{Stembridge2007NeggersStanleyCounter}. This does not settle the
+ordinary straight-shape question.
 For the square-case shapes attached to generalized snake posets, however,
 \name{Benjamin Braun} and \name{Aryaman Jal} prove real-rootedness and an
 \hyperref[interlacingPolynomials]{interlacing} recurrence
 \cite{BraunJal2026x}; equivalently, these order
 polytopes have real-rooted \hyperref[hStarPolynomial]{$h^*$-polynomials}.
 
-The same paper gives a stability application: there is a generalized Catalan
+\name{Per Alexandersson} and \name{Aryaman Jal} also give a stability
+application \cite{AlexanderssonJal2024x}: there is a generalized Catalan
 matroid, hence a lattice path matroid, whose basis-generating polynomial is not
 \hyperref[stablePolynomial]{stable}. Equivalently, this lattice path matroid
 does not have the half-plane property, answering a natural question about
