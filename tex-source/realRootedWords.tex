@@ -380,10 +380,9 @@ Chow in fact shows that the corresponding operator preserves
 real-rootedness, using the method of \name{Julius Borcea} and
 \name{Petter Brändén} on \hyperref[stablePolynomial]{stable polynomials}.
 
-The analogous polynomials for type \(D\) are real-rooted, but consecutive
-type \(D\) polynomials are only
-\hyperref[conjTypeDEulerianInterlacing]{conjectured} to form interlacing
-pairs; see \cite[Section~5]{Chow2022}.
+The analogous polynomials for type \(D\) are real-rooted, and consecutive
+ones also \hyperref[conjTypeDEulerianInterlacing]{interlace}, which answers
+a question of Chow \cite[Section~5]{Chow2022}.
 
 There is, however, a refined within-rank relation among the three classical
 types.  Write $A_n(t)$, $B_n(t)=P_n(t)$, and $D_n(t)$ for the Eulerian
@@ -406,8 +405,8 @@ called the \defin{half interlacing property}.
 
 The polynomial $D_2(t)=(1+t)^2$ is the exceptional repeated-root case.
 When $n$ is odd, all three polynomials have the common zero $-1$.  This
-within-rank half interlacing is distinct from the open consecutive
-interlacing question for $D_n(t)$ and $D_{n+1}(t)$.
+within-rank half interlacing is distinct from consecutive interlacing of
+$D_n(t)$ and $D_{n+1}(t)$, treated below.
 
 There is also a $q$-refinement.  For an even signed permutation
 $\sigma=(\sigma_1,\dotsc,\sigma_n)$, let
@@ -428,6 +427,21 @@ uses a last-entry refinement whose transition matrix preserves mutual
 interlacing \cite[Thm.~3.8]{YangZhang2014x}.  The same method proves that
 the affine Eulerian polynomial of every irreducible finite Weyl group is
 real-rooted \cite[Thm.~4.6]{YangZhang2014x}.
+
+\begin{theorem}[Metzger-Fleetwood, 2026, \cite{MetzgerFleetwood2026TypeD}]
+\label{conjTypeDEulerianInterlacing}
+For every $n\geq2$ and $q>0$, $D_n(t;q)\interl D_{n+1}(t;q)$.  The zeros
+are simple, negative and strictly interlacing, except for $n=2$, $q=1$,
+where $D_2(t)=(1+t)^2$ and $D_3(t)=(1+t)(t^2+10t+1)$ share the zero $-1$.
+\end{theorem}
+
+The case $q=1$ answers the question of Chow above.  The proof sums the rows
+of the last-entry refinement: the members of each row interlace
+\cite{YangZhang2014x}, they have no common zero, and so the sum of the next
+row changes sign once between consecutive zeros of $D_n(t;q)$.  The case
+$q=1$ is formalized in the
+\href{https://github.com/PerAlexandersson/RealRooted}{RealRooted} Lean
+library, where the row interlacing is proved directly from the recurrence.
 \end{example*}
 
 
