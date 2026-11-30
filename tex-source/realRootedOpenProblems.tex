@@ -279,54 +279,6 @@ $i\in\{0,1,2,3,k-2,k-1,k\}$ \cite[Thm.~2]{MaWang2026x}, and remains open
 for $4\leq i\leq k-3$.
 
 \begin{conjecture}[Alexandersson, 2026]
-\label{conjBigBlocks}
-For $j\geq2$, let
-\[
-  P_{n,j}(t)\coloneqq\sum_{\pi}t^{\#\{\text{blocks of $\pi$ of size at least $j$}\}},
-\]
-summing over all \hyperref[setPartitions]{set partitions} $\pi$ of $[n]$.
-Then $P_{n,j}(t)$ is real-rooted, and $P_{n,j}\interl P_{n+1,j}$.
-\end{conjecture}
-
-The conjecture fails for $j=9$: \name{Chengyi Fang} \cite{Fang2026BigBlocks} showed that
-$P_{18420,9}(t)$, of degree $2046$, has a pair of nonreal zeros, since
-$P'(x)^2<P(x)P''(x)$ at $x=-41/85$.  He also claims real-rootedness for every $n$ when
-$j\leq8$.
-
-The exponential generating function is
-\[
-  \sum_{n\geq0}P_{n,j}(t)\frac{z^n}{n!}
-  =\exp\Bigl(\sum_{r=1}^{j-1}\frac{z^r}{r!}
-  +t\Bigl(e^z-\sum_{r=0}^{j-1}\frac{z^r}{r!}\Bigr)\Bigr).
-\]
-The triangles for $j=2$ and $j=3$ are \oeis{A124324} and \oeis{A355144}.
-For $j=4$,
-\[
-\begin{array}{rl}
-\toprule
-n & P_{n,4}(t) \\
-\midrule
-4 & 14+t \\
-5 & 46+6t \\
-6 & 166+37t \\
-7 & 652+225t \\
-8 & 2780+1325t+35t^2 \\
-9 & 12644+8062t+441t^2 \\
-\bottomrule
-\end{array}
-\]
-The polynomials $P_{n,j}$ were studied by \name{Jack Zhan} \cite{Zhan2023}.
-The case $j=2$ is known: after a shift it is the descent polynomial of run-sorted
-permutations \cite{AlexanderssonNabawanda2021,BonaHezo2016}.  The case $j=3$ is proved
-(Alexandersson, 2026), so the first open case is $j=4$.  Two restrictions are proved for
-every $j$, with consecutive interlacing (Alexandersson, 2026): partitions all of whose blocks
-have size at least $j$, and partitions whose blocks have size $1$ or at least $j$, weighted
-by the number of blocks of size at least $j$; see
-\hyperref[bigBlockSetPartitions]{big blocks in set partitions}.  The conjecture holds for
-$j\leq6$ and $n\leq40$.  The analogous cycle statistic is the
-\hyperref[conjLongCycleExcedances]{excedance conjecture above}.
-
-\begin{conjecture}[Alexandersson, 2026]
 \label{conjOrderedBigBlocks}
 For $j\geq2$, the polynomials
 \[
@@ -338,7 +290,7 @@ $O_{n,j}\interl O_{n+1,j}$.
 
 The exponential generating function is $1/(1-B_j(z,t))$, where
 $B_j(z,t)=\sum_{r=1}^{j-1}z^r/r!+t\bigl(e^z-\sum_{r=0}^{j-1}z^r/r!\bigr)$ is the exponent
-above.  For $j=3$ the first rows are $1$, $3$, $12+t$, $66+9t$, $450+91t$,
+for \hyperref[conjBigBlocks]{unordered set partitions}.  For $j=3$ the first rows are $1$, $3$, $12+t$, $66+9t$, $450+91t$,
 $3690+973t+20t^2$; the values $O_{n,j}(1)$ are the Fubini numbers \oeis{A000670}.  The
 conjecture holds for $j\leq5$ and $n\leq30$.
 
@@ -789,6 +741,56 @@ least $k$} are palindromic for $k=1$ and $k=3$.  For other $k$, early rows
 can be palindromic, but this does not persist: $D_{n,2}$ is not palindromic
 for $n\geq4$, $D_{6,k}=9t+53t^2+47t^3+11t^4$ for $k=4,5,6$, and
 $D_{n,4}$ is not palindromic for $10\leq n\leq 22$.
+
+\subsection[counterexamplesBigBlocks]{Large blocks in set partitions}
+
+\begin{conjecture}[Alexandersson, 2026]
+\label{conjBigBlocks}
+For $j\geq2$, let
+\[
+  P_{n,j}(t)\coloneqq\sum_{\pi}t^{\#\{\text{blocks of $\pi$ of size at least $j$}\}},
+\]
+summing over all \hyperref[setPartitions]{set partitions} $\pi$ of $[n]$.
+Then $P_{n,j}(t)$ is real-rooted, and $P_{n,j}\interl P_{n+1,j}$.
+\end{conjecture}
+
+The conjecture fails for $j=9$: \name{Chengyi Fang} \cite{Fang2026BigBlocks} showed that
+$P_{18420,9}(t)$, of degree $2046$, has a pair of nonreal zeros, since
+$P'(x)^2<P(x)P''(x)$ at $x=-41/85$.  According to Fang, every $j\geq9$ has a failing row,
+while $P_{n,j}$ is real-rooted for all $n$ when $j\leq8$.
+
+The exponential generating function is
+\[
+  \sum_{n\geq0}P_{n,j}(t)\frac{z^n}{n!}
+  =\exp\Bigl(\sum_{r=1}^{j-1}\frac{z^r}{r!}
+  +t\Bigl(e^z-\sum_{r=0}^{j-1}\frac{z^r}{r!}\Bigr)\Bigr).
+\]
+The triangles for $j=2$ and $j=3$ are \oeis{A124324} and \oeis{A355144}.
+For $j=4$,
+\[
+\begin{array}{rl}
+\toprule
+n & P_{n,4}(t) \\
+\midrule
+4 & 14+t \\
+5 & 46+6t \\
+6 & 166+37t \\
+7 & 652+225t \\
+8 & 2780+1325t+35t^2 \\
+9 & 12644+8062t+441t^2 \\
+\bottomrule
+\end{array}
+\]
+The polynomials $P_{n,j}$ were studied by \name{Jack Zhan} \cite{Zhan2023}.
+The case $j=2$ is known: after a shift it is the descent polynomial of run-sorted
+permutations \cite{AlexanderssonNabawanda2021,BonaHezo2016}.  The case $j=3$ is proved
+(Alexandersson, 2026).  Two restrictions are proved for
+every $j$, with consecutive interlacing (Alexandersson, 2026): partitions all of whose blocks
+have size at least $j$, and partitions whose blocks have size $1$ or at least $j$, weighted
+by the number of blocks of size at least $j$; see
+\hyperref[bigBlockSetPartitions]{big blocks in set partitions}.  The conjecture holds for
+$j\leq6$ and $n\leq40$.  The analogous cycle statistic is the
+\hyperref[conjLongCycleExcedances]{long-cycle excedance conjecture}.
 
 \subsection[counterexamplesPosets]{Posets and spheres}
 
