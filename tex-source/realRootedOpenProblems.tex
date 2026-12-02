@@ -224,33 +224,8 @@ $1\lt i\lt n$ with $w_{i-1}\lt w_i\gt w_{i+1}$, and let $\exc(w)$ count
 the indices $i$ with $w_i\gt i$.  Let $\mathrm{PF}_n$ be the set of
 \hyperref[parkingFunctions]{parking functions} of length $n$.
 
-\begin{conjecture}[Alexandersson, 2026]
-\label{conjParkingExcedances}
-The excedance polynomials
-\[
-  \sum_{w\in\mathrm{PF}_n}t^{\exc(w)}
-\]
-are real-rooted and interlace consecutively.
-\end{conjecture}
-
-\[
-\begin{array}{rll}
-\toprule
-n & \sum_{w}t^{\exc(w)} & \sum_{w}t^{\operatorname{pk}(w)} \\
-\midrule
-2 & 2+t & 3 \\
-3 & 6+9t+t^2 & 12+4t \\
-4 & 24+71t+29t^2+t^3 & 59+66t \\
-5 & 120+577t+515t^2+83t^3+t^4 & 351+825t+120t^2 \\
-6 & 720+5023t+7808t^2+3029t^3+226t^4+t^5 & 2499+9704t+4604t^2 \\
-7 & 5040+47349t+112588t^2+80589t^3+15975t^4+602t^5+t^6
-  & 20823+115892t+115959t^2+9470t^3 \\
-\bottomrule
-\end{array}
-\]
-The conjecture holds for $n\leq12$.  The peak polynomials, shown for comparison, are real-rooted only for
-$n\leq9$; see the \hyperref[counterexamplesParkingPeaks]{counterexamples}.
-Neither triangle is in the OEIS.  For comparison, the
+The excedance and peak polynomials of parking functions are not real-rooted;
+see the \hyperref[counterexamplesParkingPeaks]{counterexamples}.  For comparison, the
 descent polynomial of parking functions is
 \hyperref[parkingFunctionDescentsRealRooted]{real-rooted}; it is $1/(n+1)$
 times the descent polynomial of the words $[n+1]^n$.  Peaks behave
@@ -339,6 +314,10 @@ rectangular shapes are covered.  $\gamma$-positivity of $Z_M(t)$ holds for every
 matroid \cite[Thm.~1.8]{FerroniMatherneStevensVecchi2022x}.  The conjecture
 holds for nested matroids with at most $24$ elements and for nested matroids
 of rank at most $20$.
+\name{Ian Mogensen} \cite{Mogensen2026NestedMatroidZ} reports proofs, in every rank, for
+two-block shapes whose first block has rank at most $3$, for single-column boards, and for
+boards with at most $14$ nonempty rows (in particular all nested matroids of rank at most $15$),
+together with counterexamples to $15$ natural proof strategies.
 For the shifted staircase $S_r$ ($q_i=2i$), the Catalan matroid satisfies
 $Z(\mathrm{Cat}_{r+1})=(1+t)Z(S_r)$.  \name{Yiming Chen}, \name{Yao Li} and
 \name{Ming Yao} express the $Z$-polynomials of all $(a,b)$-Catalan matroids
@@ -720,18 +699,46 @@ alphabet $[n]$ itself, the polynomials are real-rooted for $n\leq7$, but
 \]
 has two non-real zeros, and so do the rows $n=9,10$.
 
-\subsection[counterexamplesParkingPeaks]{Peaks on parking functions}
+\subsection[counterexamplesParkingPeaks]{Excedances and peaks on parking functions}
 
-The peak polynomials $\sum_{w\in\mathrm{PF}_n}t^{\operatorname{pk}(w)}$ of
-\hyperref[conjParkingExcedances]{parking functions} are real-rooted and
-interlace consecutively for $n\leq9$, but
+\begin{conjecture}[Alexandersson, 2026]
+\label{conjParkingExcedances}
+The excedance polynomials
+\[
+  \sum_{w\in\mathrm{PF}_n}t^{\exc(w)}
+\]
+are real-rooted and interlace consecutively.
+\end{conjecture}
+
+\[
+\begin{array}{rll}
+\toprule
+n & \sum_{w}t^{\exc(w)} & \sum_{w}t^{\operatorname{pk}(w)} \\
+\midrule
+2 & 2+t & 3 \\
+3 & 6+9t+t^2 & 12+4t \\
+4 & 24+71t+29t^2+t^3 & 59+66t \\
+5 & 120+577t+515t^2+83t^3+t^4 & 351+825t+120t^2 \\
+6 & 720+5023t+7808t^2+3029t^3+226t^4+t^5 & 2499+9704t+4604t^2 \\
+7 & 5040+47349t+112588t^2+80589t^3+15975t^4+602t^5+t^6
+  & 20823+115892t+115959t^2+9470t^3 \\
+\bottomrule
+\end{array}
+\]
+Neither triangle is in the OEIS.  The excedance conjecture fails at $n=17$:
+\name{Jivin Meena} \cite{Meena2026ParkingExcedances} showed that
+$\sum_{w\in\mathrm{PF}_{17}}t^{\exc(w)}$, of degree $16$, has $14$ real zeros and one
+nonreal pair near $-0.2067\pm0.0188i$, since $P'(x)^2<P(x)P''(x)$ at $x=-1/5$.
+The excedance polynomials are real-rooted for $n\leq16$, and the rows $n=18,19$ also
+fail.
+
+The peak polynomials $\sum_{w\in\mathrm{PF}_n}t^{\operatorname{pk}(w)}$ are
+real-rooted and interlace consecutively for $n\leq9$, but
 \[
   \sum_{w\in\mathrm{PF}_{10}}t^{\operatorname{pk}(w)}
   =24188458+278306304t+970166022t^2+930536936t^3+154749971t^4
 \]
-has two non-real zeros, and so do the rows $n=11,12$.  In contrast, the
-excedance polynomials of parking functions remain real-rooted through
-$n=12$.
+has two non-real zeros, and so do the rows $n=11,12$.
 
 \subsection[counterexamplesPalindromic]{Long-cycle descent polynomials}
 
