@@ -45,7 +45,7 @@ Real-rootedness of $Z_M(t)$ was conjectured for all matroids
 combinatorial descriptions of $Z_M$ and $\Gamma_M$ for Schubert matroids and,
 more generally, lattice path matroids.  The central one is a
 \hyperref[schubertMatroidZMotzkin]{model} of Motzkin paths together with rook
-rook placements on a board of $2\times2$ squares, which works for all
+placements on a board of $2\times2$ squares, which works for all
 \hyperref[schubertMatroidZSkew]{skew shapes}; the other descriptions are
 reformulations of it.  Unless stated otherwise, the results
 are from unpublished work of \name{Per Alexandersson}
@@ -209,7 +209,7 @@ When the board is empty, every $W_B(E)$ equals one, and the theorem says that
 $\gamma_k$ is the number of Motzkin paths of length $n$ with $k$ up-steps,
 which is $\binom{n}{2k}\mathrm{Cat}_k$.  This is the gamma expansion of the
 \hyperref[narayanaNumbers]{Narayana polynomial} above.  Each nonempty rook
-rook placement on $B$ adds further terms, but only together with the paths that
+placement on $B$ adds further terms, but only together with the paths that
 are positive in all of its rows.
 
 \begin{example*}[The uniform matroid $U_{2,4}$ from the definition and from the theorem]
@@ -234,6 +234,47 @@ which is $1+2y$ at $x_1=1$.  The two terms of $\gamma_1=2$ are the path $UD$
 alone and the path $UD$ with the rook.
 \end{example*}
 
+\subsubsection[schubertMatroidZPrescribedRows]{Prescribing the occupied rows}
+
+We can also fix a rook placement first and count its compatible Motzkin
+paths.  For $m\geq0$, let
+\[
+  G_m(y)\coloneqq\sum_{k\geq0}\binom{m}{2k}\mathrm{Cat}_k\,y^k
+\]
+be the Motzkin polynomial, with $G_0(y)=1$.  For $J\subseteq[n-1]$, let
+\[
+  F_n(J;y)\coloneqq
+  \sum_{\substack{P\text{ of length }n\\ h_j(P)>0\text{ for every }j\in J}}
+  y^{k(P)}.
+\]
+If $J(R)$ is the set of occupied rows of a rook placement $R$, the
+\hyperref[schubertMatroidZRookMotzkin]{theorem} becomes
+\[
+  \Gamma_{M_\lambda}(y)=
+  \sum_{R} F_n(J(R);y)\prod_{(j,c)\in R}x_c.
+\]
+Thus the last column of the example below depends on the occupied rows,
+while the middle column counts the placements with those rows.
+
+\begin{proposition}\label{schubertMatroidZRowInclusionExclusion}
+Let $n\geq1$ and $J\subseteq[n-1]$.  For each
+$T=\{j_1<\dotsb<j_s\}\subseteq J$, put $j_0=0$ and $j_{s+1}=n$.  Then
+\[
+  F_n(J;y)=
+  \sum_{T\subseteq J}(-1)^{|T|}
+  \prod_{i=0}^{|T|}G_{j_{i+1}-j_i}(y).
+\]
+\end{proposition}
+
+\begin{proof*}
+A Motzkin path that has height zero after every step in $T$ splits uniquely
+at those vertices into Motzkin paths of lengths
+$j_1-j_0,\dotsc,j_{s+1}-j_s$.  The numbers of up-steps add, so these paths
+have generating polynomial $\prod_{i=0}^{s}G_{j_{i+1}-j_i}(y)$.
+Inclusion--exclusion removes the paths that have height zero at any step
+in $J$, leaving exactly those counted by $F_n(J;y)$.
+\end{proof*}
+
 \begin{example*}[Motzkin paths for $\lambda=(3,3,2,1)$]\label{schubertMatroidZExample}
 Take $\lambda=(3,3,2,1)$, so that $B$ has rows of lengths $2,1,0$.  Group the
 rook placements by the set $J$ of rows that contain a rook.  The middle column
@@ -246,7 +287,7 @@ have two, which gives $3y+2y^2$.
 
 \begin{tabular}{lll}
 \toprule
-$J$ & Rook weight & Motzkin paths \\
+$J$ & Rook weight & $F_4(J;y)$ \\
 \midrule
 $\emptyset$ & $1$ & $1+6y+2y^2$ \\
 $\{1\}$ & $x_1+x_2$ & $3y+2y^2$ \\
@@ -254,6 +295,23 @@ $\{2\}$ & $x_1$ & $4y+y^2$ \\
 $\{1,2\}$ & $x_1x_2$ & $2y+y^2$ \\
 \bottomrule
 \end{tabular}
+
+For the last row, inclusion--exclusion gives
+\[
+  \begin{aligned}
+  F_4(\{1,2\};y)
+  &=G_4(y)-G_1(y)G_3(y)-G_2(y)^2+G_1(y)^2G_2(y)\\
+  &=(1+6y+2y^2)-(1+3y)-(1+2y+y^2)+(1+y)\\
+  &=2y+y^2.
+  \end{aligned}
+\]
+The three paths are $\mathtt{UHDH}$, $\mathtt{UHHD}$ and $\mathtt{UUDD}$,
+shown below.  The filled vertices mark steps $1$ and $2$, where the path
+must be positive.  Together with the rook placement
+$\{(1,2),(2,1)\}$ they contribute $x_1x_2(2y+y^2)$.
+\begin{figure}
+\svgimg[width=0.85\textwidth]{./svg-images/schubertZ-prescribed-rows.svg}{The three Motzkin paths UHDH, UHHD and UUDD, with filled vertices after steps 1 and 2. They have weights y, y and y squared, respectively.}
+\end{figure}
 
 At unit weights,
 \[
@@ -341,8 +399,14 @@ rook.
 Such a face contributes $(-1)^m$ times a product of the Narayana polynomials
 $Z_{U_{s,s+1}}$ of its segments, which in gamma coordinates counts the Motzkin
 paths returning to zero after each fixed row.  Inclusion--exclusion leaves
-exactly the Motzkin paths that are positive in every row with a rook.
+exactly the Motzkin paths that are positive in every row with a rook, as in
+the \hyperref[schubertMatroidZRowInclusionExclusion]{proposition above}.
 \end{proof*}
+
+\name{Ian Mogensen} gives a
+\href{https://github.com/ianmogensen/math-notes/blob/eb64bda7ab2358fefb647ef5edf6aa001ad9f64e/results/nested-matroid-z/proofs/02-motzkin-formula.md}{detailed proof}
+for straight shapes with all column weights equal to one
+\cite{Mogensen2026NestedMatroidZ}.
 
 
 \subsection[schubertMatroidZRibbons]{Ribbons and outerplanar graphs}
@@ -432,7 +496,7 @@ time $2j+1$, so that its $(j+2)$nd up-step is at position at most $2j+1$; this
 says $a_{j+1}\geq2$.
 \end{proof*}
 
-For example, for $n=2$ the board is empty, and the words $00,01,10,11,12$ give
+For example, for $n=2$ and an empty board, the words $00,01,10,11,12$ give
 $Z=1+3t+t^2$.
 
 \begin{example*}[From a marked Motzkin path to a word]
