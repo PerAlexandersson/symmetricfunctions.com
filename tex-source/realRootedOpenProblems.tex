@@ -41,54 +41,10 @@ are on the pages on \hyperref[realRootedWords]{permutation statistics},
 
 \subsection[openProblemsCycleRestricted]{Permutations with long cycles}
 
-For $k\geq 1$, let $\symS_n^{(k)}$ denote the permutations in $\symS_n$
-all of whose cycles have length at least $k$.  Thus $\symS_n^{(1)}=\symS_n$
-and $\symS_n^{(2)}$ is the set of derangements.  Define
-\[
-  E_{n,k}(t)\coloneqq\sum_{\pi\in\symS_n^{(k)}}t^{\exc(\pi)}.
-\]
-
-\begin{conjecture}[Alexandersson, 2026]
-\label{conjLongCycleExcedances}
-For every $k\geq 3$, the polynomials $E_{n,k}(t)$, $n\geq k$, are
-real-rooted and interlace consecutively.
-\end{conjecture}
-
-The excedances of the cycles of length $m$ are counted by $tA_{m-1}(t)$,
-where $A_m(t)$ is the \hyperref[eulerianPolynomial]{Eulerian polynomial}
-with $A_0=1$.  The exponential formula gives
-\[
-  \sum_{n\geq 0}E_{n,k}(t)\frac{z^n}{n!}
-  =\exp\Bigl(\sum_{m\geq k}tA_{m-1}(t)\frac{z^m}{m!}\Bigr).
-\]
-Inserting $n$ into a cycle, or closing a new $k$-cycle through $n$, gives
-\[
-  E_{n,k}(t)=(n-1)t\,E_{n-1,k}(t)+t(1-t)E'_{n-1,k}(t)
-  +\binom{n-1}{k-1}tA_{k-1}(t)\,E_{n-k,k}(t).
-\]
-Indeed, inserting $n$ after $i$ in its cycle keeps the excedance count if
-$i$ was an excedance, and raises it by one otherwise.  Since every
-$tA_{m-1}(t)$ is palindromic, so is every $E_{n,k}(t)$.  The values
-$E_{n,3}(1)$ are \oeis{A038205}, and the first polynomials for $k=3$ are
-\[
-\begin{array}{rl}
-\toprule
-n & E_{n,3}(t) \\
-\midrule
-3 & t+t^2 \\
-4 & t+4t^2+t^3 \\
-5 & t+11t^2+11t^3+t^4 \\
-6 & t+36t^2+86t^3+36t^4+t^5 \\
-7 & t+92t^2+477t^3+477t^4+92t^5+t^6 \\
-8 & t+211t^2+2143t^3+4278t^4+2143t^5+211t^6+t^7 \\
-\bottomrule
-\end{array}
-\]
-The conjecture holds for $k\leq 6$ and $n\leq 22$.  The case $k=2$ is the
-\hyperref[derangementPolynomial]{derangement polynomial}, where the extra
-term is $(n-1)tE_{n-2,2}$ and the recurrence gives an interlacing proof by
-induction.  For $k\geq3$ the lagged term carries the extra factor
-$A_{k-1}(t)$, and no proof is known.
+The excedance polynomials $E_{n,k}(t)$ of permutations with all cycles of
+length at least $k$ are real-rooted and interlace consecutively for every
+$k\geq3$, by a Lean-verified theorem of Zuo and ProgramComputer; see
+\hyperref[conjLongCycleExcedances]{permutation statistics}.
 
 The descent polynomials $D_{n,k}(t)\coloneqq\sum_{\pi\in\symS_n^{(k)}}t^{\des(\pi)}$,
 conjectured here earlier to be real-rooted for $k\geq3$, are real-rooted by a
