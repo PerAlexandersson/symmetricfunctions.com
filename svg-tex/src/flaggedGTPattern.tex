@@ -1,0 +1,39 @@
+\documentclass[tikz, border=5mm]{standalone}
+\usepackage{tikz}
+
+\begin{document}
+
+% Flagged skew GT-pattern for lambda/mu=(3,2)/(1), n=3, a=(1,2), b=(2,3).
+% Entry x_{ij} sits at (3-i+2(j-1), i); the down-right diagonal j records row j
+% of the tableau.  Thick red edges are the equalities forced by the flags.
+\begin{tikzpicture}[scale=1.1, every node/.style={font=\small}]
+\node (x31) at (0, 3) {$3$};
+\node (x32) at (2, 3) {$2$};
+\node (x21) at (1, 2) {$3$};
+\node[blue] (x22) at (3, 2) {$x_{22}$};
+\node[blue] (x11) at (2, 1) {$x_{11}$};
+\node (x12) at (4, 1) {$0$};
+\node (x01) at (3, 0) {$1$};
+\node (x02) at (5, 0) {$0$};
+
+% Interlacing inequalities x_{i,j} >= x_{i-1,j} >= x_{i,j+1}.
+\draw[gray] (x21) -- (x11);
+\draw[gray] (x11) -- (x01);
+\draw[gray] (x32) -- (x22);
+\draw[gray] (x21) -- (x32);
+\draw[gray] (x11) -- (x22);
+\draw[gray] (x01) -- (x12);
+\draw[gray] (x22) -- (x12);
+
+% Equalities forced by the flags.
+\draw[very thick, red] (x31) -- (x21) node[midway, left] {$=$};
+\draw[very thick, red] (x12) -- (x02) node[midway, right] {$=$};
+
+% Labels: diagonal j records row j of the tableau.
+\node[anchor=south, align=center] at (0, 3.25) {row $1$\\[-1pt] entries $1,2$};
+\node[anchor=south, align=center] at (2, 3.25) {row $2$\\[-1pt] entries $2,3$};
+\node[anchor=east] at (-0.35, 3) {$\lambda$};
+\node[anchor=east] at (2.65, 0) {$\mu$};
+\end{tikzpicture}
+
+\end{document}

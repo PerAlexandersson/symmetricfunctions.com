@@ -182,6 +182,11 @@ Hence $\schurS_{\lambda/\mu}(\avec,\bvec)=\sum_G \xvec^{w(G)}$, summed over
 these patterns.
 \end{proposition}
 
+The most common case is a \defin{row flag}\label{gtRowFlag}: an upper bound
+$b_j$ on the entries in row $j$, with $a_j=1$, as for
+\hyperref[schurFlagged]{flagged Schur polynomials}.  In the pattern, row $j$ of
+the tableau is recorded by the down-right diagonal $x_{nj},x_{n-1,j},\dotsc,x_{0j}$,
+and the bound $b_j$ freezes this diagonal from level $b_j$ upward.
 Equivalently, along the down-right diagonal $x_{nj},\dotsc,x_{0j}$ the
 entries equal $\lambda_j$ in rows $b_j,\dotsc,n$ and $\mu_j$ in rows
 $0,\dotsc,a_j-1$.  Each such equation turns an interlacing
@@ -212,16 +217,15 @@ $kG$ & every column repeated $k$ times: shape $k\lambda/k\mu$, content $k\nu$ \\
 Let $\lambda/\mu=(3,2)/(1)$, $n=3$, $\avec=(1,2)$ and $\bvec=(2,3)$.
 Row $1$ may only contain $1$ and $2$, and row $2$ only $2$ and $3$.
 The flag forces $x_{31}=x_{21}$ and $x_{12}=x_{02}$, so every flagged pattern
-has the form
-\[
-\begin{matrix}
-3 &   & 2 &   &   &   \\
-  & 3 &   & x_{22} &   &   \\
-  &   & x_{11} &   & 0 &   \\
-  &   &   & 1 &   & 0
-\end{matrix}
-\]
-with $1 \leq x_{11} \leq 3$, $0 \leq x_{22} \leq 2$ and $x_{22} \leq x_{11}$.
+has the form shown in the figure.  The down-right diagonals record the two
+rows of the tableau, and the red edges are the equalities forced by the flags.
+\begin{figure}
+\svgimg[width=0.35\textwidth]{svg-images/flaggedGTPattern.svg}{The flagged
+skew GT-pattern of shape $(3,2)/(1)$ with flags $\avec=(1,2)$ and
+$\bvec=(2,3)$.  The flags force the red equalities, and $x_{11}$ and $x_{22}$
+are free.}
+\end{figure}
+The remaining entries satisfy $1 \leq x_{11} \leq 3$, $0 \leq x_{22} \leq 2$ and $x_{22} \leq x_{11}$.
 This polygon has $2+3+3=8$ lattice points.  For example, $x_{11}=2$ and
 $x_{22}=1$ give the rows $(1,0)$, $(2,0)$, $(3,1)$, $(3,2)$, the weight
 $(1,2,1)$, and the tableau
@@ -762,7 +766,9 @@ The following theorem is a GT-polytope analogue of the celebrated
 proved by \name{Allen Knutson} and \name{Terence Tao}
 \cite{KnutsonTau1999,KnutsonTaoWoodward2004}.
 They proved a similar statement for so-called
-\defin{Berenstein--Zelevinsky polytopes}\label{berensteinZelevinskyPolytope}.
+\defin{Berenstein--Zelevinsky polytopes}\label{berensteinZelevinskyPolytope};
+see the \hyperref[hivePolytopes]{hives and BZ-polytopes page} and
+\hyperref[bzPatternDefinition]{Berenstein--Zelevinsky patterns}.
 
 \begin{theorem}[See \cite{Alexandersson2015KSaturation}]
 
