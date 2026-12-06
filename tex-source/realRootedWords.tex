@@ -588,10 +588,62 @@ Among their future directions, they prove real-rootedness for the
 big-descent polynomial on $231$-avoiding permutations and formulate
 real-rootedness, log-concavity, and
 \hyperref[schurPositivity]{Schur-positivity} questions for the
-associated quasisymmetric functions.  The real-rootedness
-\hyperref[conjBigDescents]{conjecture} covers the other single patterns and
-most pairs.
+associated quasisymmetric functions.  Their real-rootedness
+conjecture for the other single patterns and most pairs is now a theorem.
 \end{example*}
+
+\begin{theorem}[Elizalde--Rivera--Zhuang; Alexandersson; Lee, 2026]
+\label{conjBigDescents}
+Let $\Pi\subseteq\symS_3$ consist of one or two patterns, and suppose that
+$\Pi$ is not $\operatorname{bdes}$-Wilf equivalent to $\{123,132\}$.  Then
+\[
+  B_n(t;\Pi)\coloneqq\sum_{\pi\in\symS_n(\Pi)}t^{\operatorname{bdes}(\pi)}
+\]
+is real-rooted for every $n\geq0$ (or identically zero).
+\end{theorem}
+
+This was conjectured in \cite[Conj.~4.4]{ElizaldeRiveraZhuang2026}, who proved the
+case $\Pi=\{231\}$.  The case $\Pi=\{321\}$ is due to Alexandersson (2026,
+formalized in Lean): for $n\geq3$, $B_n(t;321)$ has simple negative zeros,
+interlaced by those of the Motzkin-type polynomial
+$\sum_{a}\binom{n-2}{2a}C_a2^{n-2-2a}t^a$.
+\name{Yoon-Jong Lee} \cite{Lee2026BigDescents} proved the remaining cases
+$\{132\}$ and $\{231,321\}$ together with their reverse-complements, in a
+Lean 4 formalization stated directly on permutations.  For $n\geq1$,
+$B_n(t;132)$ has $\lfloor(2n-2)/3\rfloor$ simple negative zeros and constant
+term $n$, and consecutive rows interlace strictly for $n\geq2$.  The polynomials
+$B_n(t;231,321)$ have $\lfloor n/3\rfloor$ simple zeros, all below $-5/27$, and
+interlace strictly for $n\geq3$.  For the excluded pair, $B_7(t;123,132)=
+2+14t+31t^2+16t^3+t^4$ has two nonreal zeros.
+
+The single patterns $132$ and $321$ give
+\[
+\begin{array}{rll}
+\toprule
+n & B_n(t;132) & B_n(t;321) \\
+\midrule
+3 & 3+2t & 3+2t \\
+4 & 4+9t+t^2 & 5+8t+t^2 \\
+5 & 5+25t+12t^2 & 8+26t+8t^2 \\
+6 & 6+55t+64t^2+7t^3 & 13+72t+45t^2+2t^3 \\
+7 & 7+105t+233t^2+82t^3+2t^4 & 21+184t+196t^2+28t^3 \\
+8 & 8+182t+674t^2+505t^3+61t^4 & 34+444t+732t^2+214t^3+6t^4 \\
+\bottomrule
+\end{array}
+\]
+With $s=1-t$, the generating functions are
+\[
+  \sum_{n\geq0}B_n(t;132)z^n
+  =\frac{1-2sz+s(1-2t)z^2-\sqrt{\Delta}}{2tz(1-sz)},
+  \quad
+  \Delta=1-4z+6sz^2-4s^2z^3+s^2z^4,
+\]
+and
+\[
+  \sum_{n\geq0}B_n(t;321)z^n=\frac{2}{1-2sz^2+\sqrt{1-4z+4sz^2}}.
+\]
+Both families satisfy linear recurrences in $n$ of minimal order five, so no
+three-term recurrence is available.
 
 
 \subsection[peakRunDerangementPolynomials]{Peaks, runs, and derangements}
