@@ -507,6 +507,47 @@ At $t=1$, $S_n(1)=2\cdot7^{n-1}$ counts the acyclic orientations of the
 ladder (\oeis{A109808}).
 
 
+\subsection[realRootedGenusPolynomials]{Genus polynomials}
+
+A \defin{rotation system} of a connected graph $G$ chooses a cyclic order of
+the edge ends at every vertex; it determines a cellular embedding of $G$ in a
+closed orientable surface.  The \defin{genus polynomial}\label{genusPolynomial}
+of $G$ counts rotation systems by the genus of that surface.  For example,
+$K_4$ has genus polynomial $2+14x$.  Stahl conjectured that every genus
+polynomial is real-rooted \cite{Stahl1997}.  This is false in general
+\cite{ChenLiu2010}, even for cubic graphs \cite{CarrDhaliwalMohar2025}, but it
+holds for several recursively built families.
+
+The \defin{iterated $3$-prism} is the product of a triangle and a path on
+$n+1$ vertices.  Contracting one end triangle to a single vertex gives the
+\defin{iterated $3$-wheel}.  Let $W_n$ and $P_n$ be half the genus polynomials
+of the $n$th wheel and of the prism on $n+1$ triangles.  Then $W_1=1+7x$,
+$P_1=1+19x+12x^2$, and $W_2=1+139x+1120x^2+468x^3$.  With $W_0=1/27$,
+\[
+ W_n=(1+144x)W_{n-1}+54x(2-29x+306x^2)W_{n-2}-5832x^3(1-11x)W_{n-3}
+ \qquad(n\geq3).
+\]
+Gross, Mansour, Tucker and Wang conjectured that every $W_n$ is real-rooted,
+and verified this for $n\leq220$ \cite{GrossMansourTuckerWang2016I}.
+
+\begin{theorem}[Ma, \cite[Thms.~1.2 and~1.3]{MaGenus2026x}]
+For $n\geq1$, $W_n$ and $P_n$ have only simple negative zeros, and
+\[
+ W_n\interl P_n\interl W_{n+1},
+\]
+with strict interlacing.  In particular, both genus distributions are
+log-concave.
+\end{theorem}
+
+The proof uses only the recurrence.  It shows that $(1+10x)W_n\interl W_{n+1}$
+for all $n\geq1$.  At a zero of $W_n$ the recurrence leaves two terms, and a
+scaled comparison shows that the $W_{n-1}$ term dominates.  The prism theorem
+settles the triangular-prism case of a conjecture of Stahl \cite{Stahl1997}.
+The three
+entries of Stahl's transfer-matrix vector for prisms also interlace pairwise
+\cite{MaGenus2026x}.
+
+
 \subsection[realRootedTilingPolynomials]{Tiling polynomials}
 
 Let $\mu=(\mu_0,\mu_1,\dotsc,\mu_\ell)$ be a partition.  The \defin{Ferrers
