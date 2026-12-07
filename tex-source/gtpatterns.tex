@@ -968,14 +968,102 @@ top row.  Choosing any two of $2,3,4,5$ for that row gives the six vertices
 of the hypersimplex.
 \end{example*}
 
-The affine equivalence transports \name{Donghyun Kim}'s winding-number
-formula for $h^*(\Delta_{k,n};t)$ \cite{Kim2020} and the alcove triangulation
-used in \name{Yuhan Jiang}'s flag refinement \cite{Jiang2026Hypersimplices}.
-For a vertex tableau, let $I\subseteq[n]$ index the middle letters in its top
-row.  Jiang's vertex color becomes $\sum_{i\in I}i\pmod n$
+\subsubsection[gtHypersimplexHStar]{A descent formula for the numerator}
+
+\name{Donghyun Kim}'s formula for hypersimplices \cite{Kim2020}, together
+with the reading words in \name{Yuhan Jiang}'s refinement
+\cite[Defs.~1.9--1.10]{Jiang2026Hypersimplices}, gives an explicit positive
+formula for the numerator of this stretched Kostka family.
+
+For integers $0<k<n$, let $W_{k,n}$ consist of words
+$u=u_1\dotsm u_n\in[k]^n$ with $u_1=k$ satisfying the following condition.
+Write $c_j$ for the multiplicity of letter $j$ and, for each occurring
+letter $j$, let $\ell_j$ be the clockwise distance from $j$ to the next
+occurring letter on the circle $1,2,\dotsc,k,1$.  If $j$ is the only
+occurring letter, take $\ell_j=k$.  We require
+\[
+\ell_j<c_j\qquad\text{whenever }c_j>0.
+\]
+Equivalently, every positive entry $c_j$ is followed cyclically by at most
+$c_j-2$ zero entries in the content vector $(c_1,\dotsc,c_k)$.
+
+\begin{proposition}[Early--Kim, with Jiang's reading words]
+For integers $0<k<n$, we have
+\[
+h^*(\gtp_{(n,n),(n-k,1^n,k)};t)
+=\sum_{u\in W_{k,n}}t^{\des(u)}.
+\]
+Consequently,
+\[
+\sum_{N\geq0}K_{(nN,nN),((n-k)N,N^n,kN)}t^N
+=\frac{\sum_{u\in W_{k,n}}t^{\des(u)}}{(1-t)^n}.
+\]
+\end{proposition}
+
+To obtain the formula, take the nonempty sets $\{i:u_i=j\}$ as cyclically
+ordered blocks and decorate each block by $\ell_j$.
+Their decorations sum to $k$ and are smaller than the block sizes, so these
+are the hypersimplicial decorated ordered set partitions of the
+Early--Kim formula.  The normalization $u_1=k$ removes the choice of origin
+on the circle.
+Their winding number is the number of cyclic descents of $u$.
+Since $u_1=k$ is maximal, the last-to-first comparison is never a descent,
+so this is the ordinary descent number $\des(u)$.
+
+\begin{example*}[The numerator for $\Delta_{2,4}$]
+The words in $W_{2,4}$ and their contributions are
+\begin{tabular}{lll}
+\toprule
+Word & Descent set & Contribution \\
+\midrule
+$2222$ & $\varnothing$ & $1$ \\
+$2211$ & $\{2\}$ & $t$ \\
+$2112$ & $\{1\}$ & $t$ \\
+$2121$ & $\{1,3\}$ & $t^2$ \\
+\bottomrule
+\end{tabular}
+Thus the numerator for the shape $(4,4)$ and content $(2,1,1,1,1,2)$
+is $1+2t+t^2$; compare \cite[Ex.~1.4]{Jiang2026Hypersimplices}.
+\end{example*}
+
+Kim also proves the corresponding formula for equal-bound box slices
+\cite[Sec.~2]{Kim2020}.  For positive integers $r,n,k$ with $k<rn$, the same
+word construction, with the condition replaced by $\ell_j<r c_j$, gives
+\[
+h^*(\gtp_{(rn,rn),(rn-k,r^n,k)};t)
+=\sum_{\substack{u\in[k]^n,\ u_1=k\\
+                  \ell_j<r c_j\text{ for every occurring }j}}
+ t^{\des(u)}.
+\]
+
+\subsubsection[gtHypersimplexFlagH]{Jiang's flag refinement}
+
+Pull the alcove triangulation of $\Delta_{k,n}$ back to the GT-polytope,
+and denote it by $\mathcal T_{k,n}$.  For a vertex tableau, let
+$I\subseteq[n]$ index the middle letters in its top row.
+Color this vertex by $\sum_{i\in I}i\pmod n$, identifying residue $0$ with
+color $n$.  Every maximal simplex has one vertex of each color
 \cite[Thm.~2.4]{Jiang2026Hypersimplices}.
-The flags in this refinement record vertex colors of a triangulation;
-tableau row flags instead bound the allowed entries.
+If $f_S$ counts faces with color set $S$, the flag $h$-numbers are
+\[
+h_S=\sum_{T\subseteq S}(-1)^{|S|-|T|}f_T.
+\]
+For $S\subseteq[n]$, let $\operatorname{ccomp}(S)$ record the gaps between
+successive elements around the circle $1,\dotsc,n,1$, up to cyclic
+rotation, and put $\operatorname{ccomp}(\varnothing)=\varnothing$.
+Jiang proves \cite[Thm.~1.12]{Jiang2026Hypersimplices} that
+\[
+\sum_{\substack{S\subseteq[n]\\\operatorname{ccomp}(S)=[\alpha]}}
+h_S(\mathcal T_{k,n})
+=\#\left\{u\in W_{k,n}:
+\operatorname{ccomp}(\Des(u))=[\alpha]\right\}.
+\]
+This holds for every cyclic composition $[\alpha]$ of $n$, including the
+empty case, without a coprimality assumption.  The equality groups color
+sets by their cyclic gaps; it does not identify each individual $h_S$ with
+words having descent set exactly $S$.
+These flags record vertex colors of a triangulation, whereas tableau row
+flags bound the allowed entries.
 
 
 \subsection[gtTwoLetterPolytopes]{Two-letter skew shapes}
@@ -1004,7 +1092,9 @@ A second realization of the hypersimplex is therefore
 \]
 The skew shape has one isolated box in each row.  At dilation $N$, let
 $x_i$ count the twos in row $i$; then $0\leq x_i\leq N$ and $\sum_i x_i=kN$.
-For $n=2k$, this gives the uniform content $(k,k)$.
+These polytopes therefore have the
+\hyperref[gtHypersimplexHStar]{descent formula above} for their
+$h^*$-polynomials.  For $n=2k$, this gives the uniform content $(k,k)$.
 
 
 \subsection[gtGridOrderPolytopes]{Grid order polytopes and hooks}
