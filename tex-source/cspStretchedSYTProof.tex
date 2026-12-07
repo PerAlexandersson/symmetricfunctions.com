@@ -1,0 +1,211 @@
+\metatitle{Cyclic sieving for stretched tableaux: a short proof}
+\metadescription{A short proof of cyclic sieving existence for stretched skew standard Young tableaux, using quotient diagrams and major-index residues.}
+
+
+\section[cspStretchedSYTProof]{Cyclic sieving for stretched tableaux: a short proof}
+
+We give a short proof of the existence theorem for
+\hyperref[cspStretchedSYT]{cyclic sieving on stretched standard Young tableaux}
+from \cite[Thm.~49]{AlexanderssonPfannererRubeyUhlin2020}.
+The proof identifies the required number of orbits of each size with a
+major-index residue count on a smaller skew diagram.
+
+For a skew diagram $E$, let
+\[
+  \defin{F_E(q)}\coloneqq\sum_{T\in\SYT(E)}q^{\maj(T)},
+\]
+where $\maj$ is the \hyperref[descentsMajorIndex]{major index}.
+For a partition $\lambda$, write $n\lambda=(n\lambda_1,n\lambda_2,\dotsc)$.
+
+\begin{theorem}[\cite[Thm.~49]{AlexanderssonPfannererRubeyUhlin2020}]
+Let $\lambda/\mu$ be a skew shape and let $n\geq1$.
+There is an action of $C_n$ on $\SYT(n\lambda/n\mu)$ such that
+\[
+  \left(\SYT(n\lambda/n\mu),C_n,F_{n\lambda/n\mu}(q)\right)
+\]
+exhibits the \hyperref[cyclicSieving]{cyclic sieving phenomenon}.
+\end{theorem}
+
+
+\subsection[cspStretchedProofIdentities]{Symmetric-function identities}
+
+Let $\varphi_k$ be the ring homomorphism on symmetric functions defined by
+\[
+  \defin{\varphi_k(\powerSum_j)}\coloneqq
+  \begin{cases}
+    k\powerSum_{j/k},&k\mid j,\\
+    0,&k\nmid j.
+  \end{cases}
+\]
+It satisfies $\varphi_k(\completeH_j)=\completeH_{j/k}$ when $k\mid j$,
+and zero otherwise, with $\completeH_0=1$ and $\completeH_j=0$ for $j<0$.
+For the \hyperref[hallInnerProduct]{Hall inner product}, $\varphi_k$ is
+adjoint to the homomorphism $\powerSum_j\mapsto\powerSum_{kj}$.
+The quotient factorization used below is a special case of the skew
+quotient formula in \cite[Thm.~3.1]{Albion2023}.
+
+We also use the root-of-unity evaluation of skew fake degrees,
+\cite[Prop.~11]{AlexanderssonPfannererRubeyUhlin2020}:
+if $E$ has $L>0$ cells and $\omega_j$ is any primitive $j$th root of unity, then
+\[
+  F_E(\omega_j)=\left\langle\schurS_E,\powerSum_j^{L/j}\right\rangle
+  \qquad(j\mid L).
+\]
+In particular, these evaluations depend only on the order of the root.
+
+
+\subsection[cspStretchedProofExistence]{Proof of existence}
+
+\begin{proof}
+The empty shape is immediate. Write $D=n\lambda/n\mu$,
+$m=|\lambda/\mu|>0$, and $\zeta_j=\exp(2\pi i/j)$.
+For $d\mid n$, put $k=n/d$, and let $D_d$ be the disconnected skew
+diagram with components
+\[
+  d(\lambda_r,\lambda_{r+k},\dotsc)
+  \big/
+  d(\mu_r,\mu_{r+k},\dotsc),
+  \qquad1\leq r\leq k.
+\]
+Place the components from northeast to southwest with no shared rows or
+columns, omitting empty components. Thus $|D_d|=md$; a tableau of $D_d$
+uses the labels $1,\dotsc,md$ once across all components.
+
+Applying $\varphi_k$ to the
+\hyperref[skewJacobiTrudi]{Jacobi--Trudi determinant}
+\[
+  \schurS_D=\det\bigl(\completeH_{n\lambda_i-n\mu_j-i+j}\bigr)
+\]
+leaves an entry only when $i\equiv j\pmod k$.
+Grouping rows and columns by the same permutation gives the
+Jacobi--Trudi matrices for the components of $D_d$. Hence
+\[
+  \varphi_k(\schurS_D)=\schurS_{D_d},
+\]
+with positive sign, since the row and column permutations are identical.
+The two identities above now give, for $e=\gcd(d,a)$,
+\[
+\begin{aligned}
+  F_{D_d}(\zeta_d^a)
+  &=\left\langle\varphi_k(\schurS_D),\powerSum_{d/e}^{me}\right\rangle\\
+  &=\left\langle\schurS_D,\powerSum_{n/e}^{me}\right\rangle
+   =F_D(\zeta_n^e).
+\end{aligned}
+\]
+Here $\gcd(d,0)=d$.
+
+Define the nonnegative integer
+\[
+  \defin{a_d}\coloneqq
+  \#\{T\in\SYT(D_d):\maj(T)\equiv1\pmod d\}.
+\]
+The root-of-unity filter gives
+\[
+\begin{aligned}
+  a_d
+  &=\frac1d\sum_{a=0}^{d-1}\zeta_d^{-a}F_{D_d}(\zeta_d^a)\\
+  &=\frac1d\sum_{e\mid d}
+    \mu_{\mathrm{Mob}}(d/e)F_D(\zeta_n^e).
+\end{aligned}
+\]
+In the second line we group powers with $\gcd(d,a)=e$ and use that the
+sum of the primitive $(d/e)$th roots of unity is the number-theoretic
+M\"obius function $\mu_{\mathrm{Mob}}(d/e)$.
+M\"obius inversion gives
+\[
+  F_D(\zeta_n^e)=\sum_{d\mid e}d\,a_d
+  \qquad(e\mid n).
+\]
+The case $e=n$ shows that
+$|\SYT(D)|=\sum_{d\mid n}d\,a_d$.
+Choose a permutation $\rho$ of $\SYT(D)$ with exactly $a_d$ cycles of
+length $d$, for each $d\mid n$. Its order divides $n$, and its $r$th power
+has
+\[
+  \sum_{d\mid\gcd(n,r)}d\,a_d
+  =F_D(\zeta_n^{\gcd(n,r)})
+  =F_D(\zeta_n^r)
+\]
+fixed points, proving cyclic sieving.
+\end{proof}
+
+
+\subsection[cspStretchedProofRows]{Rows of divisible length}
+
+The same argument proves the full statement of
+\cite[Thm.~49]{AlexanderssonPfannererRubeyUhlin2020}.
+
+\begin{corollary}
+Let $\alpha/\beta$ be a skew shape such that every row has length divisible
+by $n$. There is an action of $C_n$ on $\SYT(\alpha/\beta)$ exhibiting
+cyclic sieving with polynomial $F_{\alpha/\beta}(q)$.
+\end{corollary}
+
+\begin{proof}
+The empty shape is immediate. Write $|\alpha/\beta|=nm>0$.
+For $k\mid n$, pad $\alpha,\beta$ to a common length $L$ and put
+$A_i=\alpha_i+L-i$ and $B_i=\beta_i+L-i$.
+The sequences are strictly decreasing and nonnegative, and
+$A_i\equiv B_i\pmod k$ at every index.
+Thus applying $\varphi_k$ to Jacobi--Trudi allows the same permutation of
+rows and columns to group entries by residue modulo $k$.
+
+For $r\in\{0,\dotsc,k-1\}$, let $i_1<\dotsb<i_t$ be its common index set.
+Define
+\[
+  u_s=\frac{A_{i_s}-r}{k}-(t-s),\qquad
+  v_s=\frac{B_{i_s}-r}{k}-(t-s)
+  \qquad(1\leq s\leq t).
+\]
+Then $u,v$ are partitions with nonnegative parts and $v\subseteq u$.
+The corresponding block entry is
+\[
+  \completeH_{(A_{i_s}-B_{i_b})/k}
+  =\completeH_{u_s-v_b-s+b}
+  \qquad(1\leq s,b\leq t),
+\]
+so its determinant is $\schurS_{u/v}$.
+Consequently, $\varphi_k(\schurS_{\alpha/\beta})$ is the Schur function
+of a disconnected skew diagram of size $|\alpha/\beta|/k$, with positive
+sign. Use this diagram for $D_{n/k}$ in the preceding proof; the
+root-of-unity filter and M\"obius inversion apply unchanged.
+\end{proof}
+
+
+\subsection[cspStretchedProofOrbitCounts]{Orbit counts and the $q$-hook formula}
+
+For a nonempty stretched shape $D=n\lambda/n\mu$, retain the notation of
+the proof of the theorem.
+The proof determines the number of orbits of every size in any realizing
+action. In particular, $D_n=D$, so the number of full $n$-element orbits is
+\[
+  \#\{T\in\SYT(D):\maj(T)\equiv1\pmod n\}.
+\]
+
+There is also a representation-theoretic interpretation of $a_d$.
+If $g_d\in S_{md}$ has cycle type $d^m$, then $a_d$ is the multiplicity
+of the eigenvalue $\zeta_d$ on the skew Specht module of shape $D_d$.
+Indeed, its eigenspace projection has trace
+\[
+  \frac1d\sum_{a=0}^{d-1}\zeta_d^{-a}
+  \operatorname{tr}(g_d^a)
+  =\frac1d\sum_{a=0}^{d-1}\zeta_d^{-a}F_{D_d}(\zeta_d^a)
+  =a_d.
+\]
+
+For a straight shape, the major-index polynomial is
+\[
+  F_{n\lambda}(q)
+  =q^{n b(\lambda)}
+    \frac{[n|\lambda|]_q!}{\prod_{u\in n\lambda}[h(u)]_q},
+  \qquad b(\lambda)=\sum_i(i-1)\lambda_i,
+\]
+where $h(u)$ is the hook length of $u$.
+The power of $q$ is $1$ at every $n$th root of unity, so the unshifted
+$q$-hook formula used on the
+\hyperref[cspStretchedSYT]{tableaux cyclic sieving page} gives the same CSP.
+
+\begin{problem}
+Find a natural action of $C_n$ on $\SYT(n\lambda/n\mu)$ which realizes
+this cyclic sieving phenomenon for arbitrary skew shapes $\lambda/\mu$.
+\end{problem}
