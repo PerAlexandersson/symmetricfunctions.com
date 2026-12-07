@@ -1,7 +1,8 @@
 \metatitle{Gelfand--Tsetlin patterns and polytopes}
 \metadescription{Definitions, examples, and applications of
 Gelfand--Tsetlin patterns and polytopes, including tableaux, Ehrhart theory,
-Littlewood--Richardson coefficients, and alternating sign matrices.}
+hypersimplices, order polytopes, Littlewood--Richardson coefficients,
+and alternating sign matrices.}
 \metakeywords{Gelfand--Tsetlin pattern, Gelfand--Tsetlin polytope,
 semistandard Young tableau, Ehrhart polynomial, alternating sign matrix}
 
@@ -545,51 +546,6 @@ polytopes and flow polytopes, with GT-polytopes as a central example.
 flow polytopes related to caracol graphs \cite{JangKim2020}.
 
 
-\subsection[birkhoffPolytopeAsGelfandTsetlin]{Birkhoff polytope as a GT-polytope}
-
-There is a natural correspondence between
-\defin{contingency matrices}\label{contingencyMatrices} and certain
-GT-polytopes \cite{Alexandersson2016GTPoly}.
-A contingency matrix is a matrix of nonnegative integers with specified row
-sums and column sums.
-
-Given a skew shape $\lambda/\mu$ and the GT-polytope for weight
-$\onevec = (1,1,\dotsc,1)$, each lattice point corresponds to a
-semistandard Young tableau.
-Let $a_{ij}$ denote the number of boxes with entry $j$ in row $i$ of the tableau.
-This gives an $m \times n$ matrix $A = (a_{ij})$ where each column sums to $1$
-and row $i$ sums to $\lambda_i - \mu_i$.
-The change of variables between GT-patterns and these matrices is an integral
-affine transformation, so lattice points in the GT-polytope are in bijection
-with contingency matrices with column sums $1$ and row sums
-$\lambda_i - \mu_i$.
-
-The special case $\lambda_i - \mu_i = 1$ with $n = m$ recovers the
-\hyperref[birkhoffPolytopeDefinition]{Birkhoff polytope}, which is the convex hull of
-all $n \times n$ permutation matrices.
-Since GT-polytopes are compressed (have the \hyperref[polytopeIDP]{IDP}),
-it follows that the Birkhoff polytope is also compressed,
-a fact proved independently in \cite{StanleyDecompositions80}.
-There are several open questions about Birkhoff polytopes,
-such as how to compute their volumes; see \cite{Pak2000}.
-
-Write the Ehrhart polynomial of the $n\times n$ Birkhoff polytope as
-\[
-L_{B_n}(r)=\sum_{k=0}^{(n-1)^2}c(n,k)r^{(n-1)^2-k}.
-\]
-For every fixed $k\geq0$, \name{Jiahang Liu} and \name{Jinlong Tang} prove
-\cite[Thm.~1.1]{LiuTang2026Birkhoff} that
-\[
-\frac{c(n,k)}{c(n,0)}
-\sim \frac{n^{3k}}{2^k k!}
-\qquad(n\to\infty),
-\]
-settling a conjecture of \name{Richard Stanley} on the leading Ehrhart
-coefficients.
-
-
-
-
 \subsection[gtEhrhart]{Ehrhart polynomials}
 
 For a partition of length $m$,
@@ -733,6 +689,8 @@ Therefore, the number of lattice points in $\gtp_{\lambda,w}$ is
 given by the \hyperref[schurCombinatorialFormula]{Kostka coefficient} $K_{\lambda w}$.
 
 Analogous definitions apply to parallelogram GT-patterns and skew shapes.
+The \hyperref[gtSpecialCases]{special cases below} include hypersimplices,
+cubes, transportation polytopes, and several families of order polytopes.
 
 
 \begin{theorem}[See \cite[p.~179]{Kirillov2001}]
@@ -819,13 +777,15 @@ which is a quasipolynomial of degree 3 with period 2.
 
 \subsection[gtKostkaInterior]{Interior lattice points and strict inequalities}
 
-The \defin{interior} of a Gelfand--Tsetlin polytope consists of
-all points satisfying the interlacing inequalities strictly:
+The \defin{relative interior} of a Gelfand--Tsetlin polytope is obtained by
+making strict every interlacing inequality that is not an equality throughout
+the polytope.  Equalities forced by the boundary data or weight remain
+unchanged.  When no interlacing inequality is forced to be an equality,
+the conditions are
 \[
 x_{i+1,j} > x_{ij} > x_{i+1,j+1}.
 \]
-Integer points in the interior are strict GT-patterns,
-where every interlacing condition holds with strict inequality
+In this case, integer points in the relative interior are strict GT-patterns
 (cf.\ $SGT(\lambda)$ in \hyperref[gtpatternsTokuyama]{Tokuyama's formula}).
 
 By \hyperref[ehrhartMacdonaldReciprocity]{Ehrhart--Macdonald reciprocity},
@@ -838,10 +798,9 @@ This provides a method for computing the Ehrhart polynomial by
 evaluating lattice-point counts at both positive dilates (regular GT-patterns)
 and negative dilates (strict GT-patterns, via reciprocity).
 
-For weight-restricted polytopes $\gtp_{\lambda/\mu,w}$,
-the interior lattice points satisfy strict interlacing
-together with the weight equalities (which are unchanged),
-and their count is again governed by
+For weight-restricted polytopes $\gtp_{\lambda/\mu,w}$, the same rule applies,
+retaining the weight equalities and any interlacing equalities they force.
+The relative-interior lattice-point count is again governed by
 \hyperref[ehrhartMacdonaldReciprocity]{Ehrhart--Macdonald reciprocity}.
 
 
@@ -903,10 +862,295 @@ there are two solutions: $(a,b,c) \in \{(3,1,2),\; (2,2,2)\}$,
 confirming $K_{(3,2,1),(2,2,2)} = 2$.
 The strict conditions $3 > a > 2$, $2 > b > 1$, $a > c > b$
 have no integer solutions, so there are no interior lattice points.
-This reflects that the intersection with the weight hyperplanes is
-zero-dimensional.
+Thus this one-dimensional segment has no relative-interior lattice points
+at dilation one.
 \end{example*}
 
+
+
+\section[gtSpecialCases]{Polytopes occurring as special cases}
+
+Several familiar lattice polytopes occur as weight-restricted GT-polytopes.
+We write $P\cong_{\setZ}Q$ for an affine equivalence that identifies their
+affine integer lattices.  Such an equivalence preserves the Ehrhart polynomial
+and the \hyperref[hStarPolynomial]{$h^*$-polynomial}.  In the table, both the
+shape and the content are fixed; the entries of the content are listed in
+alphabet order.  We use $\delta_n=(n,n-1,\dotsc,1)$ and $\delta_0=\varnothing$.
+
+\begin{tabular}{lll}
+\toprule
+Polytope & Shape & Content and flags \\
+\midrule
+\hyperref[gtGridOrderPolytopes]{Grid order polytope $\mathcal O([r]\times[s])$}
+ & $(s+1,1^r)$ & $1^{r+s+1}$ \\
+\hyperref[gtCubes]{Cube $[0,1]^d$}
+ & $(2d,d)$ & $(d,1^d,d)$ \\
+\hyperref[gtBoxSlices]{Hypersimplex $\Delta_{k,n}$}
+ & $(n,n)$ & $(n-k,1^n,k)$ \\
+\hyperref[gtBoxSlices]{Box slice $P(a,b)$}
+ & $(A,A)$ & $(A-b,a_1,\dotsc,a_n,b)$ \\
+\hyperref[birkhoffPolytopeAsGelfandTsetlin]{Transportation polytope}
+ & disjoint rows of lengths $r_i$ & column margins $(c_1,\dotsc,c_q)$ \\
+\hyperref[birkhoffPolytopeAsGelfandTsetlin]{Birkhoff polytope $B_n$}
+ & $\delta_n/\delta_{n-1}$ & $1^n$ \\
+\hyperref[gtFenceOrderPolytopes]{Fence order polytope $\mathcal O(Z_d)$}
+ & $\delta_{d+1}/\delta_d$ & $1^{d+1}$; row $i$ uses $i-1,i,i+1$ \\
+\bottomrule
+\end{tabular}
+
+The first six rows describe whole weight-restricted polytopes without flags.
+In the last row, the permitted letters are intersected with $[d+1]$.
+All the constructions use row multiplicities: if $e_{ij}$ counts entries
+$j$ in tableau row $i$, the cumulative GT coordinate is
+\[
+\alpha_i^{(j)}=\mu_i+\sum_{q\leq j}e_{iq}.
+\]
+Taking successive differences recovers $e_{ij}$.  These integral affine
+changes of coordinates apply to real GT-patterns as well as lattice points.
+
+
+\subsection[gtBoxSlices]{Hypersimplices and slices of boxes}
+
+\begin{proposition}
+Let $a_1,\dotsc,a_n$ be positive integers, let $A=a_1+\dotsb+a_n$, and let
+$b$ be an integer with $0<b<A$.  Then
+\[
+P(a,b)\coloneqq
+\left\{x\in\setR^n:0\leq x_i\leq a_i,\quad\sum_i x_i=b\right\}
+\cong_{\setZ}\gtp_{(A,A),(A-b,a_1,\dotsc,a_n,b)}.
+\]
+\end{proposition}
+
+\begin{proof}
+At dilation $N$, every smallest letter lies in the top row and every largest
+letter lies in the bottom row.  Let $x_i$ be the multiplicity of the middle
+letter $i+1$ in the top row.  The two rows have multiplicities
+\[
+\begin{pmatrix}
+N(A-b)&x_1&\dotsc&x_n&0\\
+0&Na_1-x_1&\dotsc&Na_n-x_n&Nb
+\end{pmatrix}.
+\]
+Nonnegativity and the row sums give exactly $0\leq x_i\leq Na_i$ and
+$\sum_i x_i=Nb$.  Conversely, these conditions determine both rows.
+The column comparisons are automatic: the first $N(A-b)$ columns have a
+smallest letter above, and the remaining $Nb$ columns have a largest letter
+below.
+
+For real multiplicities, the column inequalities are
+$\sum_{q<j}e_{1q}\geq\sum_{q\leq j}e_{2q}$.
+At each middle letter, the left side is at least $N(A-b)$ and the right side
+is at most $N(A-b)$.  Thus the same formulas give inverse integral affine
+maps of the polytopes.
+\end{proof}
+
+Taking $a_i=1$ gives the
+\hyperref[hypersimplex]{hypersimplex} realization
+\[
+\Delta_{k,n}\cong_{\setZ}\gtp_{(n,n),(n-k,1^n,k)},\qquad 0<k<n.
+\]
+In particular,
+\[
+\sum_{N\geq0}K_{(nN,nN),((n-k)N,N^n,kN)}t^N
+=\frac{h^*(\Delta_{k,n};t)}{(1-t)^n}.
+\]
+
+\begin{example*}[A vertex of $\Delta_{2,4}$]
+The tableau of shape $(4,4)$ and content $(2,1,1,1,1,2)$
+\begin{figure}
+\begin{ytableau}
+1 & 1 & 2 & 4 \\
+3 & 5 & 6 & 6
+\end{ytableau}
+\end{figure}
+corresponds to $(1,0,1,0)$: the middle letters $2$ and $4$ occur in the
+top row.  Choosing any two of $2,3,4,5$ for that row gives the six vertices
+of the hypersimplex.
+\end{example*}
+
+The affine equivalence transports \name{Donghyun Kim}'s winding-number
+formula for $h^*(\Delta_{k,n};t)$ \cite{Kim2020} and the alcove triangulation
+used in \name{Yuhan Jiang}'s flag refinement \cite{Jiang2026Hypersimplices}.
+For a vertex tableau, let $I\subseteq[n]$ index the middle letters in its top
+row.  Jiang's vertex color becomes $\sum_{i\in I}i\pmod n$
+\cite[Thm.~2.4]{Jiang2026Hypersimplices}.
+The flags in this refinement record vertex colors of a triangulation;
+tableau row flags instead bound the allowed entries.
+
+
+\subsection[gtTwoLetterPolytopes]{Two-letter skew shapes}
+
+Every nonempty weight-restricted skew GT-polytope on the alphabet
+$\{1,2\}$, including one with row flags, is an integral slice of a box after
+an integer translation and deletion of fixed coordinates.
+Indeed, let $\nu$ be the intermediate shape consisting of $\mu$ and the
+boxes containing $1$.  The interlacing conditions are precisely
+\[
+\max(\mu_i,\lambda_{i+1})\leq\nu_i
+\leq\min(\lambda_i,\mu_{i-1}),
+\qquad\sum_i\nu_i=|\mu|+w_1.
+\]
+We take $\lambda_{r+1}=0$ and use $\lambda_1$ as the first upper bound.
+These bounds also imply $\nu_i\geq\lambda_{i+1}\geq\nu_{i+1}$.
+A row allowing only $1$ fixes $\nu_i=\lambda_i$, and a row allowing only
+$2$ fixes $\nu_i=\mu_i$.  The remaining bounds have integer endpoints.
+At a vertex of a box slice, at most one coordinate can be strictly between
+its bounds; the integer sum condition makes that coordinate integral too.
+
+A second realization of the hypersimplex is therefore
+\[
+\Delta_{k,n}\cong_{\setZ}
+\gtp_{\delta_n/\delta_{n-1},(n-k,k)}.
+\]
+The skew shape has one isolated box in each row.  At dilation $N$, let
+$x_i$ count the twos in row $i$; then $0\leq x_i\leq N$ and $\sum_i x_i=kN$.
+For $n=2k$, this gives the uniform content $(k,k)$.
+
+
+\subsection[gtGridOrderPolytopes]{Grid order polytopes and hooks}
+
+For positive integers $r,s$, the unrestricted-content GT-polytope with top
+row $(1^r,0^s)$ is
+\[
+\gtp_{(1^r,0^s)}\cong_{\setZ}\mathcal O([r]\times[s]).
+\]
+After deleting the forced zero and one coordinates, its inequalities are
+those of the rectangular grid.  Lattice points in the $N$th dilation can
+equivalently be viewed as plane partitions in an $r\times s\times N$ box.
+
+The integrality and integer decomposition property of hook GT-polytopes
+are established in \name{Per Alexandersson}'s work
+\cite[Prop.~25 and Thm.~28]{Alexandersson2016GTPoly}.
+With unit content, we can identify the polytope explicitly with the same
+grid order polytope:
+\[
+\gtp_{(s+1,1^r),1^{r+s+1}}
+\cong_{\setZ}\mathcal O([r]\times[s]).
+\]
+To see this, at dilation $N$ we delete the top row.  It begins with $N$ ones,
+and the remaining tableau is an arbitrary rectangle of shape $(N^r)$ on
+$r+s$ letters.  Each letter occurs at most $N$ times in that rectangle,
+so its complementary multiplicity reconstructs the top row.  The initial
+ones make all comparisons with that row automatic.  In cumulative
+coordinates $X_{ij}$ for the lower rectangle, the same bound follows from
+\[
+\sum_{i=1}^r(X_{ij}-X_{i,j-1})
+\leq X_{1j}-X_{r,j-1}\leq N.
+\]
+Thus the construction also gives inverse integral affine maps on real points.
+
+More generally, this argument gives
+\[
+\gtp_{(h,1^r),w}\cong_{\setZ}\mathcal O([r]\times[m-r-1])
+\]
+whenever $w=(w_1,\dotsc,w_m)$ has positive integer parts,
+$\sum_iw_i=h+r$, and $m\geq r+1$; an empty grid gives a point.
+In particular, $w=k^m$ and $h=km-r$ give the same grid for every $k\geq1$.
+
+For $r=2$, Stanley's descent formula for order polytopes
+\cite{Stanley86TwoPosetPolytopes} gives the
+\hyperref[narayanaNumbers]{Narayana polynomial}
+\[
+h^*(\gtp_{(s+1,1,1),1^{s+3}};t)
+=\sum_{j=0}^{s-1}\frac1s\binom{s}{j}\binom{s}{j+1}t^j.
+\]
+Indeed, linear extensions of the two-row grid are Dyck paths, and descents
+under a row-by-row natural labeling correspond to valleys.
+
+
+\subsection[gtCubes]{Cubes}
+
+For every positive integer $d$, we have
+\[
+\gtp_{(2d,d),(d,1^d,d)}\cong_{\setZ}[0,1]^d.
+\]
+At dilation $N$, the first $dN$ entries of the top row are ones, so all
+column comparisons are automatic.  We may choose independently the top-row
+multiplicity $x_i\in[0,N]$ of each middle letter $i+1$.
+The largest letter has multiplicity $dN-\sum_i x_i$ in the top row and
+$\sum_i x_i$ in the bottom row.  Both are nonnegative, giving the required
+integral affine maps.  Consequently,
+\[
+K_{(2dN,dN),(dN,N^d,dN)}=(N+1)^d,
+\qquad
+h^*(\gtp_{(2d,d),(d,1^d,d)};t)
+=\sum_{\sigma\in\symS_d}t^{\des(\sigma)},
+\]
+the \hyperref[eulerianPolynomial]{Eulerian polynomial}.
+
+
+\subsection[birkhoffPolytopeAsGelfandTsetlin]{Transportation and Birkhoff polytopes}
+
+Let $r_1,\dotsc,r_p$ and $c_1,\dotsc,c_q$ be positive integers with equal
+total, and set
+\[
+\lambda_i=\sum_{\ell=i}^p r_\ell,
+\qquad
+\mu_i=\sum_{\ell=i+1}^p r_\ell.
+\]
+The rows of $\lambda/\mu$ have lengths $r_i$ and disjoint column intervals.
+There are no column comparisons between different rows, so row-entry
+multiplicities give
+\[
+\gtp_{\lambda/\mu,c}\cong_{\setZ}
+\left\{(e_{ij})\in\setR_{\geq0}^{p\times q}:
+\sum_j e_{ij}=r_i,\quad\sum_i e_{ij}=c_j\right\}.
+\]
+The right side is a \hyperref[transportationPolytope]{transportation polytope}.
+Its lattice points are \defin{contingency matrices}\label{contingencyMatrices};
+see \cite{Alexandersson2016GTPoly} for this GT correspondence.
+The disjoint-column condition is essential: for a general skew shape, the
+matrix must also satisfy the column-strictness inequalities.
+
+Taking all margins equal to one gives the
+\hyperref[birkhoffPolytopeDefinition]{Birkhoff polytope}
+\[
+B_n\cong_{\setZ}\gtp_{\delta_n/\delta_{n-1},1^n}.
+\]
+At dilation one, filling the isolated diagonal boxes amounts to choosing a
+permutation matrix.  At dilation $N$, the multiplicity matrices have every
+row and column sum equal to $N$.
+Birkhoff polytopes are compressed \cite{StanleyDecompositions80}, hence have
+the \hyperref[polytopeIDP]{integer decomposition property}.
+There are several open questions about Birkhoff polytopes, such as how to
+compute their volumes; see \cite{Pak2000}.
+
+Write the Ehrhart polynomial of the $n\times n$ Birkhoff polytope as
+\[
+L_{B_n}(r)=\sum_{k=0}^{(n-1)^2}c(n,k)r^{(n-1)^2-k}.
+\]
+For every fixed $k\geq0$, \name{Jiahang Liu} and \name{Jinlong Tang} prove
+\cite[Thm.~1.1]{LiuTang2026Birkhoff} that
+\[
+\frac{c(n,k)}{c(n,0)}
+\sim \frac{n^{3k}}{2^k k!}
+\qquad(n\to\infty),
+\]
+settling a conjecture of \name{Richard Stanley} on the leading Ehrhart
+coefficients.
+
+
+\subsection[gtFenceOrderPolytopes]{Fence order polytopes from row flags}
+
+Let $Z_d$ be the fence with relations $z_1<z_2>z_3<z_4>\dotsb$.
+Start with $\delta_{d+1}/\delta_d$, content $1^{d+1}$, and permit in row $i$
+only the letters in
+\[
+[\max(1,i-1),\min(d+1,i+1)].
+\]
+These are weakly increasing lower and upper row flags.
+The corresponding multiplicity matrix is tridiagonal and doubly stochastic.
+Equality of the sums of its first $i$ rows and first $i$ columns gives
+$e_{i,i+1}=e_{i+1,i}=t_i$.  Its diagonal entries are
+$1-t_{i-1}-t_i$, where $t_0=t_{d+1}=0$.  Thus its inequalities are
+\[
+t_i\geq0,\qquad t_{i-1}+t_i\leq1\quad(1\leq i\leq d+1).
+\]
+Set $x_i=t_i$ for odd $i$ and $x_i=1-t_i$ for even $i$.
+We obtain $0\leq x_i\leq1$ and $x_1\leq x_2\geq x_3\leq x_4\geq\dotsb$,
+giving an integral affine equivalence with $\mathcal O(Z_d)$.
+Its $h^*$-polynomial therefore has the alternating-permutation model of
+\cite{CoonsSullivant2023}.
 
 
 \section[gtLR]{Littlewood--Richardson coefficients}
