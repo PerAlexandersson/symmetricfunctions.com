@@ -1,0 +1,169 @@
+\metatitle{Swap connectivity of semistandard tableaux: a short proof}
+\metadescription{A short proof that semistandard Young tableaux of a fixed skew shape and partition content are connected by exchanging an entry i with an entry i+1.}
+
+
+\section[ssytSwapConnectivityProof]{Swap connectivity of semistandard tableaux: a short proof}
+
+Let $\lambda/\eta$ be a skew shape and let $\mu$ be a composition of
+$|\lambda/\eta|$. We consider the
+\hyperref[semistandardYoungTableau]{semistandard Young tableaux}
+$\SSYT(\lambda/\eta,\mu)$ of shape $\lambda/\eta$ and content $\mu$.
+Their number is the skew \hyperref[kostkaCoefficients]{Kostka coefficient}
+$K_{\lambda/\eta,\mu}$, and they are the lattice points of a
+\hyperref[gtKostka]{weight-restricted Gelfand--Tsetlin polytope}.
+
+A \defin{swap} changes one entry $i$ into $i+1$ in one cell and one entry
+$i+1$ into $i$ in another cell. It preserves the content. In
+\hyperref[gtpatternsAsSSYT]{Gelfand--Tsetlin coordinates} a swap moves one
+box between two rows of a single level of the pattern.
+
+\begin{theorem}
+Let $\lambda/\eta$ be a skew shape and let $\mu$ be a partition with positive
+parts and $|\mu|=|\lambda/\eta|$. Any two tableaux in
+$\SSYT(\lambda/\eta,\mu)$ are joined by a sequence of swaps, through
+semistandard tableaux of the same shape and content.
+\end{theorem}
+
+We found this proof with the help of AI assistants (OpenAI Codex and
+Anthropic Claude).
+
+The hypothesis that $\mu$ is weakly decreasing cannot be dropped, even
+for straight shapes. For $\lambda=(2,2,1)$ and $\mu=(1,1,2,1)$, the only two
+tableaux are shown below, and they differ in four cells.
+\begin{figure}
+\ytableaushort{12,33,4}
+\ytableaushort{13,24,3}
+\end{figure} In the skew shape $(3,3,2)/(2)$ with content
+$(2,3,1)$, the only tableaux are the following two.
+\begin{figure}
+\ytableaushort{{\none}{\none}1,122,23}
+\ytableaushort{{\none}{\none}2,113,22}
+\end{figure}
+With the sorted content $(3,2,1)$, the two tableaux of $(3,3,2)/(2)$
+differ by a single swap.
+
+
+\subsection[ssytSwapMatrices]{Column incidence matrices}
+
+Let $q=\ell(\mu)$, and let $h_c$ be the number of cells in column $c$ of
+$\lambda/\eta$. The \defin{column incidence matrix} of a tableau $T$ is the
+$0/1$ matrix $M$ with rows indexed by the letters $1,\dotsc,q$, columns
+indexed by the columns of the shape, and $M_{ic}=1$ when $i$ occurs in
+column $c$ of $T$. Its row sums are $\mu_1,\dotsc,\mu_q$ and its column sums
+are the column heights $h_c$.
+
+Conversely, let $M$ be any $0/1$ matrix with these row and column sums.
+Write the letters $i$ with $M_{ic}=1$ in increasing order down column $c$,
+and then sort the entries of every row of the shape. Call the result $T(M)$.
+A tableau $T$ satisfies $T=T(M)$ for its own column incidence matrix $M$.
+
+\begin{lemma}
+Let $F$ be a filling of a skew shape whose columns strictly increase.
+Sorting the entries of each row into weakly increasing order gives a
+semistandard tableau. In particular, $T(M)\in\SSYT(\lambda/\eta,\mu)$.
+\end{lemma}
+
+\begin{proof}
+Consider two successive rows with $k>0$ common columns. These are the
+leftmost $k$ cells of the upper row and the rightmost $k$ cells of the lower
+row. Let $a_1\leq\dotsb\leq a_k$ and $b_1\leq\dotsb\leq b_k$ be the sorted
+upper and lower entries of $F$ in these columns. The $t$ smallest lower
+entries lie below $t$ upper entries, each smaller than $b_t$, so
+$a_t<b_t$.
+
+After sorting the rows, the $t$th common cell of the upper row holds at
+most $a_t$, since these cells contain the $k$ smallest upper entries in
+order. The $t$th common cell of the lower row holds at least $b_t$, since
+these cells contain the $k$ largest lower entries in order. Hence the
+columns still strictly increase.
+\end{proof}
+
+
+\subsection[ssytSwapSwitches]{Switches}
+
+A \defin{switch} in a $0/1$ matrix exchanges the two diagonals of a
+$2\times2$ submatrix with ones on one diagonal and zeros on the other. It
+preserves all row and column sums.
+
+\begin{lemma}[\cite{Ryser1957}]
+Any two $0/1$ matrices with the same row sums and the same column sums are
+joined by a sequence of switches.
+\end{lemma}
+
+\begin{lemma}
+Suppose that the row sums of a $0/1$ matrix weakly decrease from top to
+bottom. Then every switch is a composition of switches between consecutive
+rows.
+\end{lemma}
+
+\begin{proof}
+We induct on the distance between the two rows. Let $A$ and $C$ be the
+supports of the upper and the lower row, and suppose that the switch moves
+column $x\in A\setminus C$ down to $C$ and column $y\in C\setminus A$ up to
+$A$. Let $B$ be the support of a row strictly between them. Write
+$AB(u,v)$ for the switch sending column $u$ from row $A$ to row $B$ and
+column $v$ from $B$ to $A$, with the current supports, and similarly
+$BC(u,v)$.
+\begin{itemize}
+\item If $B\cap\{x,y\}=\{x\}$, perform $BC(x,y)$ and then $AB(x,y)$.
+\item If $B\cap\{x,y\}=\{y\}$, perform $AB(x,y)$ and then $BC(x,y)$.
+\item If $x,y\in B$, choose $z\in A\setminus B$ and perform $AB(z,y)$,
+  $BC(x,y)$ and $AB(x,z)$. Such a $z$ exists because $y\in B\setminus A$
+  and $|A|\geq|B|$.
+\item If $x,y\notin B$, choose $z\in B\setminus C$ and perform $BC(z,y)$,
+  $AB(x,y)$ and $BC(x,z)$. Such a $z$ exists because $y\in C\setminus B$
+  and $|B|\geq|C|$.
+\end{itemize}
+In each case the net effect is the desired switch, and row $B$ returns to
+its original support. Every switch used is between rows at smaller distance,
+and switches preserve the row sums, so the induction hypothesis applies.
+\end{proof}
+
+The last two cases are the only places where the order of $\mu$ is used.
+
+
+\subsection[ssytSwapProof]{Proof of the theorem}
+
+\begin{proof}
+Let $M$ and $N$ be the column incidence matrices of two tableaux in
+$\SSYT(\lambda/\eta,\mu)$. Their rows are indexed by the letters, so their
+row sums $\mu_1\geq\mu_2\geq\dotsb$ weakly decrease. By the two lemmas
+above, $M$ and $N$ are joined by switches between consecutive rows. Every
+intermediate matrix has the same row and column sums, so $T(\cdot)$ is
+defined along the way.
+
+Consider a switch between the rows of the letters $i$ and $i+1$. In one
+column it replaces $i$ by $i+1$, and in another it replaces $i+1$ by $i$.
+Since no letter lies strictly between $i$ and $i+1$, each replacement keeps
+its position in the increasing column, so the unsorted filling changes in
+exactly two cells. If these cells lie in the same row, sorting gives the
+same tableau. Otherwise, sorting changes the rightmost $i$ of one row into
+$i+1$ and the leftmost $i+1$ of the other row into $i$. This is a single
+swap, and both tableaux are semistandard by the first lemma.
+
+Applying $T$ to the sequence of matrices, and omitting repetitions, gives a
+sequence of swaps from $T(M)$ to $T(N)$, as required.
+\end{proof}
+
+
+\subsection[ssytSwapCells]{Few cells move}
+
+A spanning tree of the swap graph on $\SSYT(\lambda/\eta,\mu)$ has $K-1$
+edges, where $K=K_{\lambda/\eta,\mu}$, and each swap changes two cells. A cell
+whose entry differs between two tableaux changes along the path joining
+them in the tree. This proves the following bound.
+
+\begin{corollary}
+Let $\mu$ be a partition and $K=K_{\lambda/\eta,\mu}\geq1$. At most $2(K-1)$
+cells of $\lambda/\eta$ take more than one value over
+$\SSYT(\lambda/\eta,\mu)$.
+\end{corollary}
+
+The bound is sharp. For $\lambda=(2m,m)$ and $\mu=(m,m,m)$, there are $m+1$
+tableaux: the first row starts with $m$ ones, and row two contains $j$
+threes for some $0\leq j\leq m$. The last $m$ cells of the first row and all
+$m$ cells of the second row vary.
+
+Bounds of this kind help to limit the shapes needed to realize all
+\hyperref[gtKostkaEhrhart]{stretched Kostka polynomials} with a given
+value $K$.

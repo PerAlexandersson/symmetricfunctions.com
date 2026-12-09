@@ -1,0 +1,35 @@
+\documentclass[tikz,border=0mm]{standalone}
+\usetikzlibrary{arrows.meta}
+\definecolor{iconblue}{RGB}{70,140,255}
+
+\begin{document}
+\begin{tikzpicture}[line width=1.2mm,line cap=round,line join=round]
+  \useasboundingbox (-1,-1) rectangle (1,1);
+  \draw[rounded corners=0.25cm] (-0.9,-0.9) rectangle (0.9,0.9);
+
+  % A two-row tableau; two shaded cells exchange the letters i and i+1.
+  \foreach \row/\cells in {0/4,1/3} {
+    \foreach \col in {1,...,\cells} {
+      \def\cellfill{white}
+      \ifnum\row=0 \ifnum\col=4 \def\cellfill{iconblue!55}\fi\fi
+      \ifnum\row=1 \ifnum\col=2 \def\cellfill{iconblue!55}\fi\fi
+      \filldraw[fill=\cellfill,draw=black,line width=0.32mm]
+        ({-0.56+0.28*(\col-1)},{0.62-0.28*\row})
+        rectangle ++(0.28,-0.28);
+    }
+  }
+
+  % A double arrow between the two shaded cells.
+  \draw[iconblue,line width=0.55mm,
+    {Stealth[length=1.3mm,width=1.1mm]}-{Stealth[length=1.3mm,width=1.1mm]}]
+    (0.42,0.30) .. controls (0.42,-0.25) and (-0.14,-0.25) .. (-0.14,0.02);
+
+  % Small dots: a path of swaps.
+  \foreach \x in {-0.5,-0.25,0,0.25,0.5} {
+    \filldraw[fill=iconblue,draw=black,line width=0.25mm] (\x,-0.62) circle (0.045);
+  }
+  \foreach \x in {-0.5,-0.25,0,0.25} {
+    \draw[iconblue,line width=0.4mm] (\x+0.05,-0.62) -- (\x+0.2,-0.62);
+  }
+\end{tikzpicture}
+\end{document}
