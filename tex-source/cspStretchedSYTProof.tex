@@ -12,9 +12,9 @@ major-index residue count on a smaller skew diagram.
 
 We found this proof with the help of ChatGPT.
 
-For a skew diagram $E$, let
+For a skew shape $\alpha/\beta$, let
 \[
-  \defin{F_E(q)}\coloneqq\sum_{T\in\SYT(E)}q^{\maj(T)},
+  \defin{F_{\alpha/\beta}(q)}\coloneqq\sum_{T\in\SYT(\alpha/\beta)}q^{\maj(T)},
 \]
 where $\maj$ is the \hyperref[descentsMajorIndex]{major index}.
 For a partition $\lambda$, write $n\lambda=(n\lambda_1,n\lambda_2,\dotsc)$.
@@ -48,9 +48,9 @@ quotient formula in \cite[Thm.~3.1]{Albion2023}.
 
 We also use the root-of-unity evaluation of skew fake degrees,
 \cite[Prop.~11]{AlexanderssonPfannererRubeyUhlin2020}:
-if $E$ has $L>0$ cells and $\omega_j$ is any primitive $j$th root of unity, then
+if $\alpha/\beta$ has $L>0$ cells and $\omega_j$ is any primitive $j$th root of unity, then
 \[
-  F_E(\omega_j)=\left\langle\schurS_E,\powerSum_j^{L/j}\right\rangle
+  F_{\alpha/\beta}(\omega_j)=\left\langle\schurS_{\alpha/\beta},\powerSum_j^{L/j}\right\rangle
   \qquad(j\mid L).
 \]
 In particular, these evaluations depend only on the order of the root.
@@ -59,10 +59,10 @@ In particular, these evaluations depend only on the order of the root.
 \subsection[cspStretchedProofExistence]{Proof of existence}
 
 \begin{proof}
-The empty shape is immediate. Write $D=n\lambda/n\mu$,
-$m=|\lambda/\mu|>0$, and $\zeta_j=\exp(2\pi i/j)$.
-For $d\mid n$, put $k=n/d$, and let $D_d$ be the disconnected skew
-diagram with components
+The empty shape is immediate. Write $m=|\lambda/\mu|>0$ and
+$\zeta_j=\exp(2\pi i/j)$.
+For $d\mid n$, put $k=n/d$, and let $\lambda^{(d)}/\mu^{(d)}$ be the
+disconnected skew shape with components
 \[
   d(\lambda_r,\lambda_{r+k},\dotsc)
   \big/
@@ -70,28 +70,28 @@ diagram with components
   \qquad1\leq r\leq k.
 \]
 Place the components from northeast to southwest with no shared rows or
-columns, omitting empty components. Thus $|D_d|=md$; a tableau of $D_d$
-uses the labels $1,\dotsc,md$ once across all components.
+columns, omitting empty components. Thus $|\lambda^{(d)}/\mu^{(d)}|=md$, and a
+tableau of shape $\lambda^{(d)}/\mu^{(d)}$ uses the labels $1,\dotsc,md$ once across all components.
 
 Applying $\varphi_k$ to the
 \hyperref[skewJacobiTrudi]{Jacobi--Trudi determinant}
 \[
-  \schurS_D=\det\bigl(\completeH_{n\lambda_i-n\mu_j-i+j}\bigr)
+  \schurS_{n\lambda/n\mu}=\det\bigl(\completeH_{n\lambda_i-n\mu_j-i+j}\bigr)
 \]
 leaves an entry only when $i\equiv j\pmod k$.
 Grouping rows and columns by the same permutation gives the
-Jacobi--Trudi matrices for the components of $D_d$. Hence
+Jacobi--Trudi matrices for the components of $\lambda^{(d)}/\mu^{(d)}$. Hence
 \[
-  \varphi_k(\schurS_D)=\schurS_{D_d},
+  \varphi_k(\schurS_{n\lambda/n\mu})=\schurS_{\lambda^{(d)}/\mu^{(d)}},
 \]
 with positive sign, since the row and column permutations are identical.
 The two identities above now give, for $e=\gcd(d,a)$,
 \[
 \begin{aligned}
-  F_{D_d}(\zeta_d^a)
-  &=\left\langle\varphi_k(\schurS_D),\powerSum_{d/e}^{me}\right\rangle\\
-  &=\left\langle\schurS_D,\powerSum_{n/e}^{me}\right\rangle
-   =F_D(\zeta_n^e).
+  F_{\lambda^{(d)}/\mu^{(d)}}(\zeta_d^a)
+  &=\left\langle\varphi_k(\schurS_{n\lambda/n\mu}),\powerSum_{d/e}^{me}\right\rangle\\
+  &=\left\langle\schurS_{n\lambda/n\mu},\powerSum_{n/e}^{me}\right\rangle
+   =F_{n\lambda/n\mu}(\zeta_n^e).
 \end{aligned}
 \]
 Here $\gcd(d,0)=d$.
@@ -99,15 +99,15 @@ Here $\gcd(d,0)=d$.
 Define the nonnegative integer
 \[
   \defin{a_d}\coloneqq
-  \#\{T\in\SYT(D_d):\maj(T)\equiv1\pmod d\}.
+  \#\{T\in\SYT(\lambda^{(d)}/\mu^{(d)}):\maj(T)\equiv1\pmod d\}.
 \]
 The root-of-unity filter gives
 \[
 \begin{aligned}
   a_d
-  &=\frac1d\sum_{a=0}^{d-1}\zeta_d^{-a}F_{D_d}(\zeta_d^a)\\
+  &=\frac1d\sum_{a=0}^{d-1}\zeta_d^{-a}F_{\lambda^{(d)}/\mu^{(d)}}(\zeta_d^a)\\
   &=\frac1d\sum_{e\mid d}
-    \mu_{\mathrm{Mob}}(d/e)F_D(\zeta_n^e).
+    \mu_{\mathrm{Mob}}(d/e)F_{n\lambda/n\mu}(\zeta_n^e).
 \end{aligned}
 \]
 In the second line we group powers with $\gcd(d,a)=e$ and use that the
@@ -115,18 +115,18 @@ sum of the primitive $(d/e)$th roots of unity is the number-theoretic
 M\"obius function $\mu_{\mathrm{Mob}}(d/e)$.
 M\"obius inversion gives
 \[
-  F_D(\zeta_n^e)=\sum_{d\mid e}d\,a_d
+  F_{n\lambda/n\mu}(\zeta_n^e)=\sum_{d\mid e}d\,a_d
   \qquad(e\mid n).
 \]
 The case $e=n$ shows that
-$|\SYT(D)|=\sum_{d\mid n}d\,a_d$.
-Choose a permutation $\rho$ of $\SYT(D)$ with exactly $a_d$ cycles of
+$|\SYT(n\lambda/n\mu)|=\sum_{d\mid n}d\,a_d$.
+Choose a permutation $\rho$ of $\SYT(n\lambda/n\mu)$ with exactly $a_d$ cycles of
 length $d$, for each $d\mid n$. Its order divides $n$, and its $r$th power
 has
 \[
   \sum_{d\mid\gcd(n,r)}d\,a_d
-  =F_D(\zeta_n^{\gcd(n,r)})
-  =F_D(\zeta_n^r)
+  =F_{n\lambda/n\mu}(\zeta_n^{\gcd(n,r)})
+  =F_{n\lambda/n\mu}(\zeta_n^r)
 \]
 fixed points, proving cyclic sieving.
 \end{proof}
@@ -169,29 +169,32 @@ The corresponding block entry is
 so its determinant is $\schurS_{u/v}$.
 Consequently, $\varphi_k(\schurS_{\alpha/\beta})$ is the Schur function
 of a disconnected skew diagram of size $|\alpha/\beta|/k$, with positive
-sign. Use this diagram for $D_{n/k}$ in the preceding proof; the
+sign. Use this skew shape in place of $\lambda^{(n/k)}/\mu^{(n/k)}$ in the
+preceding proof; the
 root-of-unity filter and M\"obius inversion apply unchanged.
 \end{proof}
 
 
 \subsection[cspStretchedProofOrbitCounts]{Orbit counts and the $q$-hook formula}
 
-For a nonempty stretched shape $D=n\lambda/n\mu$, retain the notation of
+For a nonempty stretched shape $n\lambda/n\mu$, retain the notation of
 the proof of the theorem.
 The proof determines the number of orbits of every size in any realizing
-action. In particular, $D_n=D$, so the number of full $n$-element orbits is
+action. In particular, $\lambda^{(n)}/\mu^{(n)}=n\lambda/n\mu$, so the number of
+full $n$-element orbits is
 \[
-  \#\{T\in\SYT(D):\maj(T)\equiv1\pmod n\}.
+  \#\{T\in\SYT(n\lambda/n\mu):\maj(T)\equiv1\pmod n\}.
 \]
 
 There is also a representation-theoretic interpretation of $a_d$.
 If $g_d\in S_{md}$ has cycle type $d^m$, then $a_d$ is the multiplicity
-of the eigenvalue $\zeta_d$ on the skew Specht module of shape $D_d$.
+of the eigenvalue $\zeta_d$ on the skew Specht module of shape
+$\lambda^{(d)}/\mu^{(d)}$.
 Indeed, its eigenspace projection has trace
 \[
   \frac1d\sum_{a=0}^{d-1}\zeta_d^{-a}
   \operatorname{tr}(g_d^a)
-  =\frac1d\sum_{a=0}^{d-1}\zeta_d^{-a}F_{D_d}(\zeta_d^a)
+  =\frac1d\sum_{a=0}^{d-1}\zeta_d^{-a}F_{\lambda^{(d)}/\mu^{(d)}}(\zeta_d^a)
   =a_d.
 \]
 
