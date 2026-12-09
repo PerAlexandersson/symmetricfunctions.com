@@ -1022,9 +1022,50 @@ For example,
 For $y=(1,\dotsc,1)$, the polytope $\Pi_n(y)$ has $C_{n+1}$ lattice points,
 a Catalan number \oeis{A000108}, and normalized volume $(n+1)^{n-1}$, the
 number of parking functions of length $n$ \oeis{A000272}.
-See the page on \hyperref[parkingFunctions]{parking functions} for the
+See the page on \hyperref[parkingFunctionDescentsRealRooted]{parking functions} for the
 classical parking function interpretation.
 \end{example*}
+
+\subsection[preorderPolytopes]{Preorder polytopes}
+
+Let $\tau$ be a preorder on $[n]$, that is, a reflexive and transitive
+relation $\preceq_\tau$.  For $j\in[n]$ let
+$U(j)=\{k:j\preceq_\tau k\}$, and let $\Delta^0_I$ be the convex hull of the
+origin and the unit vectors $\mathbf e_i$, $i\in I$.  The
+\defin{preorder polytope}\label{preorderPolytope}
+\[
+ Q_\tau=\Delta^0_{U(1)}+\dotsb+\Delta^0_{U(n)}
+\]
+was introduced by \name{Christos Athanasiadis} and \name{Frédéric Chapoton}
+\cite{ChapotonAthanasiadis2026x}.  Special preorders give the unit cube, the
+dilated simplex $n\Delta^0_{[n]}$, composition polytopes and arbor polytopes.
+A \defin{$\tau$-parking function} is a word $\sigma\in[n]^n$ such that the
+letters of every order ideal $I$ of $\tau$ occur at least $|I|$ times.
+
+\begin{theorem}[Thawinrak, \cite[Thms.~1--2 and Cor.~1.2]{Thawinrak2026x}]
+For every preorder $\tau$ on $[n]$, the Ehrhart polynomial of $Q_\tau$ is
+\hyperref[magicPositivePolynomial]{magic positive}, so $h^*(Q_\tau;t)$ is
+real-rooted.  Moreover,
+\[
+ h^*(Q_\tau;t)=\sum_{\sigma}t^{\,n-1-\des(\sigma)},
+\]
+where the sum is over all $\tau$-parking functions $\sigma$.
+\end{theorem}
+
+This proves Conjectures~4.4, 4.8 and~7.2 of Athanasiadis and Chapoton.
+More generally, magic positivity holds for all Minkowski sums
+$\sum_j\Delta^0_{U(j)}+\sum_J v_J\Delta^0_J$ over order filters $J$ with
+$v_J\in\setZ_{\geq0}$.  This family also contains the
+\hyperref[pitmanStanleyPolytope]{Pitman--Stanley polytopes} and certain
+cube-augmented flow polytopes.  The polytopes $Q_\tau+\Delta^0_{[n]}$ are
+reflexive, so their $h^*$-polynomials are palindromic and
+\hyperref[gammaPositivePolynomial]{$\gamma$-positive}.
+Through the descent formula, the theorem gives the real-rootedness of
+\hyperref[eulerianPolynomial]{Eulerian polynomials} and of descent
+polynomials of \hyperref[parkingFunctionDescentsRealRooted]{parking functions} and of some
+generalized parking functions.  Thawinrak conjectures that every integral
+polymatroid has a real-rooted $h^*$-polynomial
+\cite[Conj.~6.3]{Thawinrak2026x}.
 
 \subsection[reflexivePolytopeMagicPositivity]{Stasheff and symmetric edge polytopes}
 
