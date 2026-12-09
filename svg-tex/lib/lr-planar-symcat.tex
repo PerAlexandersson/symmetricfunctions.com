@@ -1,0 +1,35 @@
+% SymCat presentation layer for the Littlewood--Richardson planar-model macros.
+% Load after lr-planar-models.tex and lr-planar-kt.tex (copies of the
+% schubert-model-search TeX layer, kept unchanged); this file only adds styles.
+%
+%   lr kt symcat           pieces view: no seam between rhombus halves, thick
+%                          triangle boundary, 0/1 labels outside the boundary
+%   lr kt labelled symcat  every edge label, rhombi on a 20% gray background
+\newif\ifLRboundarylabels
+\tikzset{
+  lr boundary labels/.is if=LRboundarylabels,
+  lr boundary label/.style={font=\footnotesize, inner sep=1.5pt},
+  lr symcat/.style={lr boundary/.style={line width=1.8pt}},
+  lr kt symcat/.style={lr kt, lr symcat, lr boundary labels=true,
+    % Stroke each piece in its own fill colour so that the two halves of a
+    % rhombus meet without an anti-aliasing seam.
+    lr tile 0-triangle/.style={fill=white, draw=white, line width=0.35pt},
+    lr tile 1-triangle/.style={fill=black!65, draw=black!65, line width=0.35pt},
+    lr tile rhombus-half/.style={fill=black!15, draw=black!15, line width=0.35pt}},
+  lr kt labelled symcat/.style={lr kt labelled, lr symcat, lr tiles=true,
+    lr boundary labels=false,
+    lr tile 0-triangle/.style={draw=none},
+    lr tile 1-triangle/.style={draw=none},
+    lr tile rhombus-half/.style={fill=black, fill opacity=0.2, draw=none}},
+}
+% Boundary edges also get their label outside the triangle when
+% `lr boundary labels` is on: left side L(r,0), right side R(r,r), bottom H(n,c).
+\let\LRSymcatOriginalEdge\LREdge
+\renewcommand\LREdge[5]{%
+  \LRSymcatOriginalEdge{#1}{#2}{#3}{#4}{#5}%
+  \ifLRboundarylabels\ifnum#5=1
+    \LREdgeEnds{#1}{#2}{#3}%
+    \if#1H\node[lr boundary label, below] at \LRm {$#4$};\fi
+    \if#1L\node[lr boundary label, above left] at \LRm {$#4$};\fi
+    \if#1R\node[lr boundary label, above right] at \LRm {$#4$};\fi
+  \fi\fi}
