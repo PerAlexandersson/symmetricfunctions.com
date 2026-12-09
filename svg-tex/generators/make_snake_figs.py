@@ -1,137 +1,322 @@
 """Snake figures for the SymCat page gtSnakesProof, in the style of
-P. Alexandersson, arXiv:1307.3999, Figures 2, 4 and 5: every entry of the
-GT-pattern sits in a diamond; lines separate different tiles and different
-snakes; frozen entries (divisible by k) are gray; a snake carries its number
-as a subscript on the entry in its last row.  Writes gtSnakesTiles.tex,
-gtSnakesMoves.tex and gtSnakesGraph.tex (standalone TikZ) into the directory
-given as the first argument (default svg-tex/src).  Run from the repository
-root: python3 svg-tex/generators/make_snake_figs.py; then make svg."""
-import os, sys
+P. Alexandersson, arXiv:1307.3999, Figures 2, 4 and 5.
+
+Every entry x^i_j of the GT-pattern sits in a diamond; lines separate
+different tiles and different snakes; entries divisible by k are gray; a snake
+carries its number as a subscript on its topmost entry, numbered from the top
+row down and from left to right.  Writes gtSnakesTiles.tex, gtSnakesGraph.tex,
+gtSnakesMoves.tex and gtSnakesTableaux.tex (standalone TikZ) into the directory
+given as the first argument (default svg-tex/src), and prints the facts quoted
+in the captions.  Run from the repository root:
+    python3 svg-tex/generators/make_snake_figs.py && make svg
+"""
+import collections
+import os
+import sys
+
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join('svg-tex', 'src')
 K = 3
-G = [[6,3,0,0],[9,4,2,0],[9,8,2,2],[11,8,3,2],[12,9,4,2],[12,9,6,3]]   # rows 0..5
-NAMES = {(8,2,3):1, (2,1,4):2, (2,2,2):3, (11,3,3):4, (4,1,1):5, (4,4,4):6}
+# Rows from the top row (row 7, the partition 3*lambda) down to row 0 (3*mu).
+TOP_DOWN = [[12, 12, 9, 6], [12, 11, 8, 5], [11, 8, 5, 0], [9, 7, 2, 0],
+            [9, 5, 1, 0], [7, 4, 1, 0], [7, 2, 0, 0], [3, 0, 0, 0]]
+G = TOP_DOWN[::-1]                      # G[i] is row i
+LAMBDA, MU = (4, 4, 3, 2), (1, 0, 0, 0)
+CYCLE = (10, 7, 6, 8)                   # snake numbers of the illustrated cycle
+GRAPH_SIDE = {7: -1}                    # draw these edges bulging to the left
+
+
+def is_pattern(P):
+    for i in range(1, len(P)):
+        for j in range(len(P[0])):
+            if P[i][j] < P[i - 1][j]:
+                return False
+            if j + 1 < len(P[0]) and P[i - 1][j] < P[i][j + 1]:
+                return False
+    return True
+
 
 def snakes(P):
-    """{(value, first row, last row): [(i, j), ...]} for the canonical snake partition."""
-    m = len(P) - 1; out = {}
-    vals = sorted({y for row in P for y in row if y % K})
-    for c in vals:
+    """Canonical snakes: {(value, s, lowest row u, topmost row v): [(i, j), ...]}."""
+    m = len(P) - 1
+    out = {}
+    for c in sorted({y for row in P for y in row if y % K}):
         e = [row.count(c) for row in P]
         for s in range(1, max(e) + 1):
             i = 0
             while i <= m:
                 if e[i] >= s:
                     u = i
-                    while i + 1 <= m and e[i + 1] >= s: i += 1
-                    cells = [(t, [j for j, y in enumerate(P[t]) if y == c][s - 1]) for t in range(u, i + 1)]
-                    out[(c, u, i)] = cells
+                    while i + 1 <= m and e[i + 1] >= s:
+                        i += 1
+                    out[(c, s, u, i)] = [(t, [j for j, y in enumerate(P[t]) if y == c][s - 1])
+                                         for t in range(u, i + 1)]
                 i += 1
     return out
 
-def xy(m, i, j):            # diamond centre; neighbours (i+1,j),(i+1,j+1) up-left/up-right
+
+def numbered(P):
+    sn = snakes(P)
+    order = sorted(sn, key=lambda key: (-sn[key][-1][0], sn[key][-1][1]))
+    return sn, {key: n for n, key in enumerate(order, 1)}
+
+
+def xy(m, i, j):
     return (2 * j + (m - i), i)
 
-def region_map(P, sn):
-    reg = {}
-    for key, cells in sn.items():
-        for c in cells: reg[c] = ('snake', key)
-    for i, row in enumerate(P):
-        for j, y in enumerate(row):
-            if (i, j) not in reg: reg[(i, j)] = ('frozen', y)
-    return reg
 
 def pattern_tikz(P, shade=None, framed=(), labels=True, xshift=0.0, frozen_gray=True):
-    """TikZ for one pattern.  shade: {(i,j): 'light'|'dark'}; framed: cells drawn bold."""
-    m = len(P) - 1; sn = snakes(P); reg = region_map(P, sn)
+    m = len(P) - 1
+    sn, num = numbered(P)
+    region = {}
+    for key, cells in sn.items():
+        for cell in cells:
+            region[cell] = ('snake', key)
+    for i, row in enumerate(P):
+        for j, v in enumerate(row):
+            region.setdefault((i, j), ('frozen', v))
     shade = shade or {}
     out = [f"\\begin{{scope}}[xshift={xshift}cm]"]
+
     def corners(i, j):
         x, y = xy(m, i, j)
-        return [(x - 1, y), (x, y + 1), (x + 1, y), (x, y - 1)]   # left, top, right, bottom
+        return [(x - 1, y), (x, y + 1), (x + 1, y), (x, y - 1)]
+
     for i, row in enumerate(P):
         for j, v in enumerate(row):
             fill = None
-            if (i, j) in shade: fill = 'black!45' if shade[(i, j)] == 'dark' else 'black!15'
-            elif v % K == 0 and frozen_gray: fill = 'black!22'
+            if (i, j) in shade:
+                fill = 'black!45' if shade[(i, j)] == 'dark' else 'black!15'
+            elif v % K == 0 and frozen_gray:
+                fill = 'black!22'
             if fill:
                 pts = ' -- '.join(f"({a},{b})" for a, b in corners(i, j))
                 out.append(f"\\fill[{fill}] {pts} -- cycle;")
-    # sides: left-top side borders (i+1, j); top-right borders (i+1, j+1);
-    # right-bottom borders (i-1, j); bottom-left borders (i-1, j-1)
-    def neighbour(i, j, side):
-        return {0: (i + 1, j), 1: (i + 1, j + 1), 2: (i - 1, j), 3: (i - 1, j - 1)}[side]
+    neighbour = {0: (1, 0), 1: (1, 1), 2: (-1, 0), 3: (-1, -1)}
     drawn = set()
     for i, row in enumerate(P):
-        for j, v in enumerate(row):
+        for j in range(len(row)):
             c = corners(i, j)
             for side in range(4):
                 a, b = c[side], c[(side + 1) % 4]
                 key = tuple(sorted([a, b]))
-                if key in drawn: continue
-                ni, nj = neighbour(i, j, side)
+                if key in drawn:
+                    continue
+                ni, nj = i + neighbour[side][0], j + neighbour[side][1]
                 inside = 0 <= ni <= m and 0 <= nj < len(row)
-                if not inside or reg[(ni, nj)] != reg[(i, j)]:
+                if not inside or region[(ni, nj)] != region[(i, j)]:
                     drawn.add(key)
                     out.append(f"\\draw[line width=0.6pt] ({a[0]},{a[1]}) -- ({b[0]},{b[1]});")
     for (i, j) in framed:
         pts = ' -- '.join(f"({a},{b})" for a, b in corners(i, j))
         out.append(f"\\draw[line width=1.6pt] {pts} -- cycle;")
-    names = {cells[-1]: NAMES.get(key) for key, cells in sn.items()} if labels else {}
+    top = {cells[-1]: num[key] for key, cells in sn.items()} if labels else {}
     for i, row in enumerate(P):
         for j, v in enumerate(row):
             x, y = xy(m, i, j)
-            lab = f"{v}" if names.get((i, j)) is None else f"{v}_{{{names[(i, j)]}}}"
+            lab = f"{v}" if (i, j) not in top else f"{v}_{{{top[(i, j)]}}}"
             out.append(f"\\node at ({x},{y}) {{${lab}$}};")
     out.append("\\end{scope}")
     return '\n'.join(out)
 
-def doc(body, comment, scale="x=0.6cm,y=0.6cm"):
+
+def document(body, comment, options="x=0.6cm,y=0.6cm,line join=round,font=\\small"):
     return ("\\documentclass[border=2mm]{standalone}\n\\usepackage{tikz}\n"
-            f"% {comment}\n% Generated by svg-tex/generators/make_snake_figs.py (style of arXiv:1307.3999, Figs. 2, 4, 5).\n"
+            f"% {comment}\n"
+            "% Generated by svg-tex/generators/make_snake_figs.py (style of arXiv:1307.3999).\n"
             "\\begin{document}\n"
-            f"\\begin{{tikzpicture}}[{scale},line join=round,font=\\small]\n{body}\n\\end{{tikzpicture}}\n\\end{{document}}\n")
+            f"\\begin{{tikzpicture}}[{options}]\n{body}\n\\end{{tikzpicture}}\n\\end{{document}}\n")
+
 
 def move(P, sn, signs):
-    H = [list(r) for r in P]; changed = []
+    H = [list(r) for r in P]
     for key, eps in signs.items():
-        for (i, j) in sn[key]: H[i][j] += eps
+        for (i, j) in sn[key]:
+            H[i][j] += eps
     S = [sorted(r, reverse=True) for r in H]
-    for i in range(len(P)):
-        for j in range(len(P[i])):
-            if S[i][j] != P[i][j]: changed.append((i, j))
+    changed = [(i, j) for i in range(len(P)) for j in range(len(P[i])) if S[i][j] != P[i][j]]
     return S, changed
 
-sn = snakes(G)
-assert {k: NAMES[k] for k in sn} and set(sn) == set(NAMES), sorted(sn)
-open(os.path.join(OUT, 'gtSnakesTiles.tex'), 'w').write(doc(pattern_tikz(G),
-    "Tiles and snakes of a lattice point G of 3P; gray entries are divisible by k = 3."))
-# The cycle 2 -> 4 -> 3 -> 2: S1 (8, rows 2-3) negative, S3 (2, row 2) and S4 (11, row 3) positive.
-key = {NAMES[k]: k for k in sn}
-cyc = {key[1]: -1, key[3]: +1, key[4]: +1}
-shade = {}
-for kk, eps in cyc.items():
-    for c in sn[kk]: shade[c] = 'dark' if eps < 0 else 'light'
-G1, ch1 = move(G, sn, cyc)
-G2, ch2 = move(G, sn, {kk: -e for kk, e in cyc.items()})
-assert G1 == [[6,3,0,0],[9,4,2,0],[9,7,3,2],[12,7,3,2],[12,9,4,2],[12,9,6,3]], G1
-assert G2 == [[6,3,0,0],[9,4,2,0],[9,9,2,1],[10,9,3,2],[12,9,4,2],[12,9,6,3]], G2
-w = 2 * 4 + 5 + 2.0   # pattern width in units plus gap
-body = '\n'.join([
-    pattern_tikz(G, shade=shade, labels=True, xshift=0, frozen_gray=False),
-    pattern_tikz(G1, framed=ch1, labels=False, xshift=w * 0.6, frozen_gray=False),
-    pattern_tikz(G2, framed=ch2, labels=False, xshift=2 * w * 0.6, frozen_gray=False),
-    f"\\node at (6.5,-1.6) {{$G$}};", f"\\node at ({6.5 + w},-1.6) {{$G_1$}};", f"\\node at ({6.5 + 2 * w},-1.6) {{$G_2$}};"])
-open(os.path.join(OUT, 'gtSnakesMoves.tex'), 'w').write(doc(body, "The two moves along the cycle 2,4,3: S_1 negative (dark), S_3, S_4 positive (light) for G_1."))
-# Snake graph, vertical as in Fig. 5: vertex 5 on top; solid directed cycle 2 -> 4 -> 3 -> 2.
-graph = r"""
-\foreach \v in {1,...,5} {\node[circle,draw,minimum size=1.6em,inner sep=0pt] (v\v) at (0,{1.6*\v}) {$\v$};}
-\draw[dashed] (v1) -- node[right,font=\scriptsize] {5} (v2);
-\draw[dashed] (v4) -- node[right,font=\scriptsize] {6} (v5);
-\draw[dashed] (v1) to[out=150,in=210,looseness=1.1] node[left,font=\scriptsize] {2} (v5);
-\draw[-stealth,line width=0.9pt] (v2) to[out=30,in=-30,looseness=1.2] node[right,font=\scriptsize] {1} (v4);
-\draw[-stealth,line width=0.9pt] (v4) -- node[right,font=\scriptsize] {4} (v3);
-\draw[-stealth,line width=0.9pt] (v3) -- node[right,font=\scriptsize] {3} (v2);
-"""
-open(os.path.join(OUT, 'gtSnakesGraph.tex'), 'w').write(doc(graph, "Snake graph of G; the solid directed edges form the cycle 2 -> 4 -> 3 -> 2, edge labels are snake numbers.", scale="x=1cm,y=1cm"))
-print("ok", sorted((NAMES[k], k) for k in sn))
+
+def flat(P):
+    return [x for row in P for x in row]
+
+
+def orient_signs(sn, num, cycle_numbers, start):
+    """Signs for the orientation of the cycle that leaves `start` along the first edge found."""
+    keys = {num[k]: k for k in sn}
+    edges = {n: (keys[n][2], keys[n][3] + 1) for n in cycle_numbers}
+    signs, vertex, remaining = {}, start, set(cycle_numbers)
+    while remaining:
+        n = next(n for n in sorted(remaining) if vertex in edges[n])
+        u, w = edges[n]
+        target = w if vertex == u else u
+        # positive if directed from v+1 = w down to u
+        signs[keys[n]] = +1 if (vertex == w and target == u) else -1
+        remaining.discard(n)
+        vertex = target
+    return signs
+
+
+def tableau_rows(P):
+    rows = []
+    for j in range(len(P[0])):
+        entries = []
+        for i in range(1, len(P)):
+            entries += [i] * (P[i][j] - P[i - 1][j])
+        rows.append((P[0][j], entries))
+    return rows
+
+
+def tableaux_tikz(patterns, names):
+    out = []
+    base = tableau_rows(patterns[0])
+    width = max(s + len(e) for s, e in base)
+    for t, (P, name) in enumerate(zip(patterns, names)):
+        rows = tableau_rows(P)
+        dx = t * (width + 2.5)
+        out.append(f"\\begin{{scope}}[xshift={dx}em]")
+        for r, (start, entries) in enumerate(rows):
+            for c, e in enumerate(entries):
+                col = start + c          # 0-based column
+                if t > 0 and base[r][1][c] != e:
+                    out.append(f"\\fill[black!18] ({col},{-r}) rectangle ({col + 1},{-r - 1});")
+                out.append(f"\\draw ({col},{-r}) rectangle ({col + 1},{-r - 1});")
+                out.append(f"\\node at ({col + 0.5},{-r - 0.5}) {{${e}$}};")
+                if (col + 1) % K == 0 and c < len(entries) - 1:
+                    out.append(f"\\draw[line width=2pt] ({col + 1},{-r}) -- ({col + 1},{-r - 1});")
+        out.append(f"\\node at ({width / 2},{-len(rows) - 1}) {{${name}$}};")
+        out.append("\\end{scope}")
+    return '\n'.join(out)
+
+
+def main():
+    assert is_pattern(G)
+    assert G[0] == [K * x for x in MU] and G[-1] == [K * x for x in LAMBDA]
+    sums = [sum(r) for r in G]
+    assert all((b - a) % K == 0 for a, b in zip(sums, sums[1:]))
+    sn, num = numbered(G)
+    keys = {num[k]: k for k in sn}
+    print('content', [(b - a) // K for a, b in zip(sums, sums[1:])])
+    for n in sorted(keys):
+        c, s, u, v = keys[n]
+        print(f"S_{n}: value {c}, rows {u}..{v}, edge {{{u},{v + 1}}}")
+
+    with open(os.path.join(OUT, 'gtSnakesTiles.tex'), 'w') as f:
+        f.write(document(pattern_tikz(G), "Tiles and snakes of a lattice point G of 3P."))
+
+    # Orientation of the cycle and the two moves; G_1 is the lexicographically smaller one.
+    signs = orient_signs(sn, num, CYCLE, start=min(keys[CYCLE[0]][2], keys[CYCLE[0]][3] + 1))
+    A, chA = move(G, sn, signs)
+    B, chB = move(G, sn, {k: -e for k, e in signs.items()})
+    assert is_pattern(A) and is_pattern(B)
+    assert [sum(r) for r in A] == sums == [sum(r) for r in B]
+    if flat(A) > flat(B):
+        A, chA, B, chB = B, chB, A, chA
+        signs = {k: -e for k, e in signs.items()}
+    assert flat(A) < flat(G) < flat(B)
+    print('cycle orientation for G_1:', {num[k]: e for k, e in signs.items()})
+    print('G_1 rows (bottom up):', A)
+    print('G_2 rows (bottom up):', B)
+    shade = {}
+    for key, eps in signs.items():
+        for cell in sn[key]:
+            shade[cell] = 'light' if eps > 0 else 'dark'
+    span = 2 * (len(G[0]) - 1) + len(G) + 2
+    body = '\n'.join([
+        pattern_tikz(G, shade=shade, xshift=0, frozen_gray=False),
+        pattern_tikz(A, framed=chA, labels=False, xshift=span * 0.6, frozen_gray=False),
+        pattern_tikz(B, framed=chB, labels=False, xshift=2 * span * 0.6, frozen_gray=False),
+        f"\\node at ({span / 2 - 1},-1.6) {{$G$}};",
+        f"\\node at ({span / 2 - 1 + span},-1.6) {{$G_1$}};",
+        f"\\node at ({span / 2 - 1 + 2 * span},-1.6) {{$G_2$}};"])
+    with open(os.path.join(OUT, 'gtSnakesMoves.tex'), 'w') as f:
+        f.write(document(body, "The two moves along a cycle: positive snakes light, negative dark."))
+
+    # Snake graph, drawn vertically as in Figure 5 of arXiv:1307.3999.
+    n = len(G) - 1
+    lines = [f"\\node[circle,draw,minimum size=1.4em,inner sep=0pt,font=\\scriptsize] (v{i}) at (0,{1.1 * i}) {{${i}$}};"
+             for i in range(1, n + 1)]
+    multiplicity = collections.Counter()
+    directed = {keys[c]: signs[keys[c]] for c in CYCLE}
+    for num_snake in sorted(keys):
+        c, s, u, v = keys[num_snake]
+        a, b = u, v + 1
+        multiplicity[(a, b)] += 1
+        t = multiplicity[(a, b)]
+        side = GRAPH_SIDE.get(num_snake, 1 if t % 2 else -1)   # +1: bulge right, -1: left
+        if b - a == 1 and t == 1 and sum(1 for k2 in keys.values() if (k2[2], k2[3] + 1) == (a, b)) == 1:
+            bend = 0
+        else:
+            bend = 35 + 22 * ((t - 1) // 2) + 6 * (b - a - 1)
+        key = keys[num_snake]
+        if key in directed:
+            src, dst = (b, a) if directed[key] > 0 else (a, b)
+            style = "-stealth,line width=0.9pt"
+        else:
+            src, dst, style = a, b, "dashed"
+        # going upwards (src < dst), "bend right" bulges to the right
+        if bend == 0:
+            bendopt = ''
+        elif (side > 0) == (src < dst):
+            bendopt = f"bend right={bend}"
+        else:
+            bendopt = f"bend left={bend}"
+        lines.append(f"\\draw[{style}] (v{src}) to[{bendopt}] node[fill=white,inner sep=0.6pt,font=\\scriptsize] {{{num_snake}}} (v{dst});")
+    with open(os.path.join(OUT, 'gtSnakesGraph.tex'), 'w') as f:
+        f.write(document('\n'.join(lines), "Snake graph; solid directed edges form the cycle used for G_1.",
+                         options="x=1cm,y=1cm"))
+
+    with open(os.path.join(OUT, 'gtSnakesTableaux.tex'), 'w') as f:
+        f.write(document(tableaux_tikz([G, A, B], ['T', 'T_1', 'T_2']),
+                         "Tableaux of G, G_1, G_2; thick lines separate blocks of three columns; shaded cells changed.",
+                         options="x=1.05em,y=1.05em,font=\\small"))
+    print('T rows:', [''.join(map(str, e)) for s, e in tableau_rows(G)])
+    print('T_1 rows:', [''.join(map(str, e)) for s, e in tableau_rows(A)])
+    print('T_2 rows:', [''.join(map(str, e)) for s, e in tableau_rows(B)])
+
+    # Repeated decreasing moves until every entry is divisible by k.
+    H, steps = A, 1
+    while any(x % K for x in flat(H)):
+        snh, numh = numbered(H)
+        edges = {key: (key[2], key[3] + 1) for key in snh}
+        # first simple cycle by DFS over snakes in numbering order
+        order = sorted(snh, key=lambda key: numh[key])
+        found = None
+        def dfs(start, vertex, used, visited):
+            nonlocal found
+            for key in order:
+                if found or key in used:
+                    continue
+                a, b = edges[key]
+                if vertex not in (a, b):
+                    continue
+                w = b if vertex == a else a
+                if w == start and used:
+                    found = used + [key]
+                    return
+                if w not in visited:
+                    dfs(start, w, used + [key], visited | {w})
+        for start in range(1, n + 1):
+            dfs(start, start, [], {start})
+            if found:
+                break
+        # orient and take the decreasing move
+        vertex, sg = edges[found[0]][0], {}
+        for key in found:
+            a, b = edges[key]
+            target = b if vertex == a else a
+            sg[key] = +1 if (vertex == b and target == a) else -1
+            vertex = target
+        X, _ = move(H, snh, sg)
+        Y, _ = move(H, snh, {k: -e for k, e in sg.items()})
+        H = X if flat(X) < flat(H) else Y
+        assert is_pattern(H) and flat(H) < flat(G)
+        steps += 1
+    print('moves until all entries divisible by 3:', steps)
+    print('final pattern (top down):', H[::-1])
+    print('final/3 tableau rows:', [''.join(map(str, e)) for s, e in tableau_rows([[x // K for x in r] for r in H])],
+          'skew', [r // K for r in H[0]])
+
+
+if __name__ == '__main__':
+    main()
