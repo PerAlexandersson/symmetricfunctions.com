@@ -38,6 +38,20 @@ Standard theorem-like environments: `definition`, `theorem`, `proposition`,
 `lemma`, `conjecture`, `remark`, `example`, `proof`, and `proof*`
 (unnumbered).
 
+A `figuregallery` shows several figures one at a time, with previous/next
+buttons, dots and a counter (all slides stay in the HTML):
+
+```tex
+\begin{figuregallery}[id=lrPuzzleGallery]
+  \galleryitem{Puzzle $1$ of $6$}{\svgimg[width=0.8]{svg-images/a.svg}{alt text}}
+  \galleryitem{Puzzle $2$ of $6$}{\svgimg[width=0.8]{svg-images/b.svg}{alt text}}
+\end{figuregallery}
+```
+
+The `id` is required and becomes a label. A caption may be empty; the content
+may be any block (an `\svgimg`, a `\ytableaushort`, ...). Give the slides of
+one gallery the same view box so that the figure does not change size.
+
 ### Polynomial family metadata
 
 ```tex
