@@ -517,7 +517,7 @@
       if (count === 0) return;
       var index = 0;
 
-      function show(i) {
+      function show(i, quiet) {
         index = ((i % count) + count) % count;
         Array.prototype.forEach.call(slides, function (slide, k) {
           var active = k === index;
@@ -530,6 +530,7 @@
           else dot.removeAttribute('aria-current');
         });
         if (current) current.textContent = String(index + 1);
+        if (!quiet) syncGalleries(gallery, index);
       }
 
       var prev = gallery.querySelector('.gallery-prev');
@@ -556,8 +557,57 @@
         if (Math.abs(dx) > 40) show(dx < 0 ? index + 1 : index - 1);
       }, { passive: true });
 
+      gallery.galleryShow = function (i) { show(i, true); };
       gallery.classList.add('gallery-ready');
-      show(0);
+      show(0, true);
+    });
+  }
+
+  // Galleries with the same data-sync value show the same object number.  The
+  // author uses this only when the objects are listed in bijection order.
+  function syncGalleries(source, index) {
+    var key = source.getAttribute('data-sync');
+    if (!key) return;
+    var count = source.getAttribute('data-count');
+    Array.prototype.forEach.call(document.querySelectorAll('.figure-gallery'), function (other) {
+      if (other !== source && other.getAttribute('data-sync') === key &&
+          other.getAttribute('data-count') === count && other.galleryShow) {
+        other.galleryShow(index);
+      }
+    });
+  }
+
+  // Model tabs (modeltabs in the TeX source): one panel visible at a time.
+  // Without JavaScript all panels are shown with their titles.
+  function initModelTabs() {
+    Array.prototype.forEach.call(document.querySelectorAll('.model-tabs'), function (root) {
+      var tabs = Array.prototype.slice.call(root.querySelectorAll('.model-tab'));
+      var panels = Array.prototype.slice.call(root.querySelectorAll('.model-panel'));
+      if (tabs.length === 0 || tabs.length !== panels.length) return;
+
+      function select(i, focus) {
+        tabs.forEach(function (tab, k) {
+          var active = k === i;
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.tabIndex = active ? 0 : -1;
+          panels[k].hidden = !active;
+        });
+        if (focus) tabs[i].focus();
+      }
+
+      tabs.forEach(function (tab, k) {
+        tab.addEventListener('click', function () { select(k, false); });
+        tab.addEventListener('keydown', function (event) {
+          var n = tabs.length, next = null;
+          if (event.key === 'ArrowRight') next = (k + 1) % n;
+          else if (event.key === 'ArrowLeft') next = (k + n - 1) % n;
+          else if (event.key === 'Home') next = 0;
+          else if (event.key === 'End') next = n - 1;
+          if (next !== null) { select(next, true); event.preventDefault(); }
+        });
+      });
+      root.classList.add('tabs-ready');
+      select(0, false);
     });
   }
 
@@ -577,6 +627,7 @@
     initTextWidth();
     initSiteBanner();
     initFigureGalleries();
+    initModelTabs();
 
     var btn = document.getElementById("tocButton");
     if (btn) {

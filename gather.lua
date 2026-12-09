@@ -723,40 +723,79 @@ end
 --- gallery-slide Div per item; render.lua adds the controls.  Returns nil if
 --- the block is not a gallery.  A missing id, an empty gallery or text
 --- outside \galleryitem is an error rather than silently dropped content.
-local function parse_figure_gallery(s)
-  local opt, body = s:match(
-    "^%s*\\begin%s*%{figuregallery%}%s*(%b[])%s*([%s%S]-)\\end%s*%{figuregallery%}%s*$")
-  if not opt then
-    body = s:match("^%s*\\begin%s*%{figuregallery%}%s*([%s%S]-)\\end%s*%{figuregallery%}%s*$")
-    if not body then return nil end
-    opt = "[]"
+--- Parses "[key=value, key=value]" into a table; returns nil on a malformed
+--- entry.  Keys and values are identifiers (letters, digits, - and _).
+local function parse_key_values(opt)
+  local result = {}
+  local inner = trim(opt:sub(2, -2))
+  if inner == "" then return result end
+  for part in (inner .. ","):gmatch("([^,]*),") do
+    local key, value = trim(part):match("^([%a]+)%s*=%s*([%a][%w_-]*)$")
+    if not key or result[key] then return nil end
+    result[key] = value
   end
+  return result
+end
 
-  local id = trim(opt:sub(2, -2)):match("^id%s*=%s*([%a][%w_-]*)$")
-  if not id then
-    print_error("figuregallery needs an option [id=label], got %s: %s", opt, snippet(s))
-    return {}
-  end
+--- Matches \begin{env}[opt] body \end{env}; returns opt ("[]" if absent) and
+--- body, or nil if s is not this environment.
+local function match_env_with_option(s, env)
+  local opt, body = s:match("^%s*\\begin%s*%{" .. env .. "%}%s*(%b[])%s*([%s%S]-)\\end%s*%{"
+                            .. env .. "%}%s*$")
+  if opt then return opt, body end
+  body = s:match("^%s*\\begin%s*%{" .. env .. "%}%s*([%s%S]-)\\end%s*%{" .. env .. "%}%s*$")
+  if body then return "[]", body end
+  return nil
+end
 
-  local slides = pandoc.List()
+--- Splits a body into \item-like macro calls \name{first}{second}.  Returns a
+--- list of {first, second} (outer braces removed) or nil after reporting
+--- stray content.
+local function split_two_argument_items(body, macro, context)
+  local items = {}
   local rest = body
   while true do
     rest = rest:gsub("^%s+", "")
     if rest == "" then break end
-    local caption, content, after = rest:match("^\\galleryitem%s*(%b{})%s*(%b{})()")
-    if not caption then
-      print_error("figuregallery %s: only \\galleryitem{caption}{content} is allowed, got: %s",
-                  id, snippet(rest))
+    local first, second, after = rest:match("^\\" .. macro .. "%s*(%b{})%s*(%b{})()")
+    if not first then
+      print_error("%s: only \\%s{...}{...} is allowed, got: %s", context, macro, snippet(rest))
+      return nil
+    end
+    items[#items + 1] = { first:sub(2, -2), second:sub(2, -2) }
+    rest = rest:sub(after)
+  end
+  return items
+end
+
+local function parse_figure_gallery(s)
+  local opt, body = match_env_with_option(s, "figuregallery")
+  if not opt then return nil end
+
+  local options = parse_key_values(opt)
+  local id = options and options.id
+  if not id then
+    print_error("figuregallery needs an option [id=label], got %s: %s", opt, snippet(s))
+    return {}
+  end
+  for key in pairs(options) do
+    if key ~= "id" and key ~= "sync" then
+      print_error("figuregallery %s: unknown option %s", id, key)
       return {}
     end
-    rest = rest:sub(after)
+  end
 
+  local slides = pandoc.List()
+  local items = split_two_argument_items(body, "galleryitem", "figuregallery " .. id)
+  if not items then return {} end
+  for _, item in ipairs(items) do
+    local caption, content = item[1], item[2]
     local index = #slides + 1
-    local blocks = pandoc.List(parse_blocks_walk(content:sub(2, -2)))
+    local blocks = pandoc.List(parse_blocks_walk(content))
     if #blocks == 0 then
       print_error("figuregallery %s: item %d has no content", id, index)
     end
-    local caption_tex = trim(caption:sub(2, -2))
+    local caption_tex = trim(caption)
     if caption_tex ~= "" then
       blocks:insert(pandoc.Div({ pandoc.Para(parse_inlines_walk(caption_tex)) },
                                pandoc.Attr("", { "gallery-caption" })))
@@ -771,8 +810,55 @@ local function parse_figure_gallery(s)
   end
 
   set_add(labels, id)
-  return pandoc.Div(slides, pandoc.Attr(id, { "figure-gallery" },
-                                        { { "data-count", tostring(#slides) } }))
+  local kvs = { { "data-count", tostring(#slides) } }
+  if options.sync then kvs[#kvs + 1] = { "data-sync", options.sync } end
+  return pandoc.Div(slides, pandoc.Attr(id, { "figure-gallery" }, kvs))
+end
+
+--- \begin{modeltabs}[id=label]
+---   \modeltab{tab label}{content}
+---   ...
+--- \end{modeltabs}
+--- becomes a Div with id `label` and class model-tabs holding one model-panel
+--- Div per tab (its first block is the tab label); render.lua builds the tab
+--- buttons.  Same error policy as figuregallery.
+local function parse_model_tabs(s)
+  local opt, body = match_env_with_option(s, "modeltabs")
+  if not opt then return nil end
+  local options = parse_key_values(opt)
+  local id = options and options.id
+  if not id then
+    print_error("modeltabs needs an option [id=label], got %s: %s", opt, snippet(s))
+    return {}
+  end
+  for key in pairs(options) do
+    if key ~= "id" then
+      print_error("modeltabs %s: unknown option %s", id, key)
+      return {}
+    end
+  end
+  local items = split_two_argument_items(body, "modeltab", "modeltabs " .. id)
+  if not items then return {} end
+  if #items == 0 then
+    print_error("modeltabs %s has no \\modeltab", id)
+    return {}
+  end
+  local panels = pandoc.List()
+  for index, item in ipairs(items) do
+    local label_tex = trim(item[1])
+    if label_tex == "" then
+      print_error("modeltabs %s: tab %d has an empty label", id, index)
+    end
+    local blocks = pandoc.List({ pandoc.Div({ pandoc.Plain(parse_inlines_walk(label_tex)) },
+                                           pandoc.Attr("", { "model-panel-title" })) })
+    blocks:extend(parse_blocks_walk(item[2]))
+    if #blocks == 1 then
+      print_error("modeltabs %s: tab %d has no content", id, index)
+    end
+    panels:insert(pandoc.Div(blocks, pandoc.Attr("", { "model-panel" })))
+  end
+  set_add(labels, id)
+  return pandoc.Div(panels, pandoc.Attr(id, { "model-tabs" }))
 end
 
 
@@ -1210,6 +1296,14 @@ end
     local gallery = parse_figure_gallery(s)
     if gallery then
       return gallery
+    end
+  end
+
+  -- \begin{modeltabs}[id=label] \modeltab{label}{content} ... \end{modeltabs}
+  do
+    local tabs = parse_model_tabs(s)
+    if tabs then
+      return tabs
     end
   end
 

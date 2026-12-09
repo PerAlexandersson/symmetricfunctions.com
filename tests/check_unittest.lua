@@ -215,14 +215,14 @@ end
 
 -- Figure gallery: one root, three slides, labelled controls, a caption with math.
 local _, gallery_roots = html:gsub('class="figure%-gallery"', "")
-assert_eq(gallery_roots, 1, "figure gallery roots")
+assert_eq(gallery_roots, 3, "figure gallery roots (one plain, two in model tabs)")
 if not contains(html, '<div id="testGallery" class="figure-gallery" data-count="3"') then
   fail("figure gallery root lost its id or slide count")
 end
 local _, gallery_slides = html:gsub('class="gallery%-slide"', "")
-assert_eq(gallery_slides, 3, "figure gallery slides")
+assert_eq(gallery_slides, 7, "figure gallery slides")
 local _, gallery_dots = html:gsub('class="gallery%-dot"', "")
-assert_eq(gallery_dots, 3, "figure gallery dots")
+assert_eq(gallery_dots, 7, "figure gallery dots")
 for _, needle in ipairs({
   'aria-label="Previous figure"', 'aria-label="Next figure"',
   'aria-label="Show figure 2 of 3"', '<span class="gallery-current">1</span> / 3',
@@ -230,6 +230,23 @@ for _, needle in ipairs({
   'class="gallery-caption"', [[The empty board of side \(10\)]],
 }) do
   if not contains(html, needle) then fail("figure gallery is missing " .. needle) end
+end
+
+-- Model tabs: two tabs, two panels, synchronized galleries, title kept for no-JS.
+if not contains(html, '<div id="testTabs" class="model-tabs">') then
+  fail("model tabs root lost its id")
+end
+for _, needle in ipairs({
+  'role="tablist"',
+  [[<button type="button" role="tab" class="model-tab" id="testTabs-tab-1" aria-controls="testTabs-panel-1" aria-selected="true">First model \(x\)</button>]],
+  'id="testTabs-tab-2" aria-controls="testTabs-panel-2" aria-selected="false">Second model</button>',
+  '<div class="model-panel" role="tabpanel" id="testTabs-panel-2" aria-labelledby="testTabs-tab-2">',
+  '<div class="model-panel-title"><p>Second model</p>',
+  '<div id="testTabsFirst" class="figure-gallery" data-count="2" data-sync="testSync"',
+  '<div id="testTabsSecond" class="figure-gallery" data-count="2" data-sync="testSync"',
+  'Some text before the gallery.',
+}) do
+  if not contains(html, needle) then fail("model tabs are missing " .. needle) end
 end
 
 local goto_html = file_reading.read_file(html_path:match("^(.*)/") .. "/goto.htm", "test goto", true)

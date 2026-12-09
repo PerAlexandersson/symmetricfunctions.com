@@ -86,6 +86,14 @@ expect_error("\\begin{figuregallery}\n\\galleryitem{A}{\\svgimg{svg-images/logo.
   "figuregallery needs an option [id=label]")
 expect_error("\\begin{figuregallery}[id=emptyGallery]\n\\end{figuregallery}",
   "figuregallery emptyGallery has no \\galleryitem")
+expect_error("\\begin{figuregallery}[id=optGallery, speed=fast]\n\\galleryitem{A}{\\svgimg{svg-images/logo.svg}{L}}\n\\end{figuregallery}",
+  "figuregallery optGallery: unknown option speed")
+expect_error("\\begin{modeltabs}\n\\modeltab{A}{Text.}\n\\end{modeltabs}",
+  "modeltabs needs an option [id=label]")
+expect_error("\\begin{modeltabs}[id=emptyTabs]\n\\end{modeltabs}",
+  "modeltabs emptyTabs has no \\modeltab")
+expect_error("\\begin{modeltabs}[id=strayTabs]\nStray\n\\end{modeltabs}",
+  "modeltabs strayTabs: only \\modeltab")
 expect_error("\\begin{figuregallery}[id=strayGallery]\nStray text\n\\end{figuregallery}",
   "figuregallery strayGallery: only \\galleryitem")
 

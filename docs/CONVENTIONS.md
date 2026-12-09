@@ -52,6 +52,21 @@ The `id` is required and becomes a label. A caption may be empty; the content
 may be any block (an `\svgimg`, a `\ytableaushort`, ...). Give the slides of
 one gallery the same view box so that the figure does not change size.
 
+Galleries with the same `sync` option, e.g. `[id=lrTableaux, sync=lrExample]`,
+show the same object number: moving in one moves the others. Use it only when
+the galleries list their objects in the order of an explicit bijection, and
+with the same number of slides.
+
+A `modeltabs` block shows several panels one at a time, one per model, with a
+row of tab buttons (without JavaScript all panels are shown with their titles):
+
+```tex
+\begin{modeltabs}[id=lrExample]
+\modeltab{LR tableaux}{\begin{figuregallery}[id=lrTableaux, sync=lrExample] ... \end{figuregallery}}
+\modeltab{Puzzles}{Any blocks, usually one gallery.}
+\end{modeltabs}
+```
+
 ### Polynomial family metadata
 
 ```tex

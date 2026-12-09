@@ -523,6 +523,45 @@ local function render_figure_gallery(attr, blocks)
 end
 
 
+--- Renders model tabs (see parse_model_tabs in gather.lua): a tab list of
+--- buttons and one panel per tab.  Every panel is in the static HTML; without
+--- JavaScript the tab list is hidden and each panel shows its title instead.
+local function render_model_tabs(attr, blocks)
+  local id = attr[1] or ""
+  local panels = {}
+  for _, b in ipairs(blocks) do
+    if b.t == "Div" then panels[#panels + 1] = b end
+  end
+  if id == "" or #panels == 0 then
+    print_error("model tabs without id or panels")
+  end
+  local tabs = { '<div class="model-tablist" role="tablist" aria-label="Models">' }
+  local bodies = {}
+  for i, panel in ipairs(panels) do
+    local content = panel.c[2] or {}
+    local title = content[1]
+    local label_html = ""
+    if title and title.t == "Div" then
+      local inner = title.c[2] or {}
+      if inner[1] and (inner[1].t == "Plain" or inner[1].t == "Para") then
+        label_html = render_inlines_html(inner[1].c or {})
+      end
+    end
+    local tab_id = id .. "-tab-" .. i
+    local panel_id = id .. "-panel-" .. i
+    local selected = (i == 1) and "true" or "false"
+    tabs[#tabs + 1] = '<button type="button" role="tab" class="model-tab" id="' .. tab_id ..
+      '" aria-controls="' .. panel_id .. '" aria-selected="' .. selected .. '">' ..
+      label_html .. '</button>'
+    bodies[#bodies + 1] = '<div class="model-panel" role="tabpanel" id="' .. panel_id ..
+      '" aria-labelledby="' .. tab_id .. '">' .. render_blocks_html(content) .. '</div>'
+  end
+  tabs[#tabs + 1] = '</div>'
+  return '<div' .. render_attr(attr) .. '>\n' .. table.concat(tabs) .. '\n' ..
+    table.concat(bodies, "\n") .. '\n</div>\n'
+end
+
+
 --- Renders a LaTeX table block element.
 local function render_latex_table_block(body)
   local html, err = transform_tex_snippet(body, {
@@ -635,6 +674,8 @@ function render_blocks_html(blocks, header_collector)
         table.insert(buffer, render_collapsible(attr, c[2] or {}))
       elseif array_contains(classes, "figure-gallery") then
         table.insert(buffer, render_figure_gallery(attr, c[2] or {}))
+      elseif array_contains(classes, "model-tabs") then
+        table.insert(buffer, render_model_tabs(attr, c[2] or {}))
       else
         local inner = render_blocks_html(c[2] or {})
         table.insert(buffer, "<div" .. render_attr(attr) .. ">" .. inner .. "</div>")
