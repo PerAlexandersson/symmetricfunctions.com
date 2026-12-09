@@ -1,0 +1,22 @@
+\documentclass[tikz,border=0mm]{standalone}
+\definecolor{iconblue}{RGB}{70,140,255}
+
+\begin{document}
+\begin{tikzpicture}[line width=1.2mm,line cap=round,line join=round]
+  \useasboundingbox (-1,-1) rectangle (1,1);
+  \draw[rounded corners=0.25cm] (-0.9,-0.9) rectangle (0.9,0.9);
+
+  % A Gelfand--Tsetlin pattern drawn as a triangle of dots, with a snake of
+  % equal entries running through three consecutive rows.
+  \draw[iconblue,line width=1.6mm] (-0.2,0.45) -- (0,0.05) -- (0.2,-0.35);
+  \foreach \x/\y in {-0.6/0.45,-0.2/0.45,0.2/0.45,0.6/0.45,
+                     -0.4/0.05,0/0.05,0.4/0.05,
+                     -0.2/-0.35,0.2/-0.35,
+                     0/-0.72} {
+    \fill (\x,\y) circle (0.075);
+  }
+  \foreach \x/\y in {-0.2/0.45,0/0.05,0.2/-0.35} {
+    \fill[iconblue] (\x,\y) circle (0.12);
+  }
+\end{tikzpicture}
+\end{document}

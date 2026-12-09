@@ -1,0 +1,591 @@
+\metatitle{Snakes in Gelfand--Tsetlin patterns and flagged saturation}
+\metadescription{A detailed proof with snakes in Gelfand-Tsetlin patterns that flagged skew Kostka coefficients are saturated, with rounding, integral lexicographic extremes and king-move connectivity of the lattice points.}
+
+
+\section[gtSnakesProof]{Snakes in Gelfand--Tsetlin patterns and flagged saturation}
+
+Let $\lambda/\mu$ be a skew shape with $m$ rows, let $\nu=(\nu_1,\dotsc,\nu_n)$
+be a weak composition of $|\lambda/\mu|$, and let $\avec=(a_1,\dotsc,a_m)$ and
+$\bvec=(b_1,\dotsc,b_m)$ be flags. The
+\hyperref[flaggedKostkaCoefficientDefinition]{flagged skew Kostka coefficient}
+$K_{\lambda/\mu,\nu}(\avec,\bvec)$ is the number of
+\hyperref[semistandardYoungTableau]{semistandard Young tableaux} of shape
+$\lambda/\mu$ and content $\nu$ whose entries in row $j$ lie in
+$\{a_j,a_j+1,\dotsc,b_j\}$ for every $j$. Repeating every column of such a
+tableau $k$ times gives a tableau of shape $k\lambda/k\mu$ and content $k\nu$
+with the same flags. The following theorem is the converse.
+
+\begin{theorem}
+Let $\lambda/\mu$ be a skew shape, $\nu$ a weak composition, $\avec,\bvec$
+flags and $k\geq1$. Then
+\[
+ K_{k\lambda/k\mu,k\nu}(\avec,\bvec)>0 \iff K_{\lambda/\mu,\nu}(\avec,\bvec)>0.
+\]
+\end{theorem}
+
+Without flags, the theorem follows from the
+\hyperref[lrSaturationTheorem]{saturation theorem} of \name{Allen Knutson}
+and \name{Terence Tao} \cite{KnutsonTau1999}, since skew Kostka coefficients
+are Littlewood--Richardson coefficients. A direct proof with \defin{snakes} in
+Gelfand--Tsetlin patterns is given in \cite{Alexandersson2015KSaturation}, and
+the flagged version is stated with a proof sketch in
+\cite{AlexanderssonOguz2023x}. On this page we give the complete argument. The
+main step, that a snake move gives a new pattern, is proved here by counting
+entries above a threshold, instead of by exchanging snakes inside tiles as in
+\cite{Alexandersson2015KSaturation}. The same moves also prove that every
+lattice point of a stretched polytope can be rounded to a lattice point of the
+original polytope, that the lexicographically smallest point is integral, and
+that the lattice points are connected by king moves.
+
+This detailed write-up was prepared with the help of AI assistants
+(Anthropic Claude).
+
+The idea of the proof is as follows. The columns of the shape $k\lambda/k\mu$
+come in \defin{blocks} of $k$ consecutive columns, one block for each column
+of $\lambda/\mu$, and the columns of a block consist of the same rows. If, in
+a tableau of shape $k\lambda/k\mu$, the $k$ columns of every block have the
+same entries, then keeping one column from each block gives a tableau of shape
+$\lambda/\mu$ with content $\nu$, and it satisfies the same flags. Snakes
+locate the places where two neighbouring columns of a block differ. A snake
+move exchanges letters between columns along a cycle of letters, and it
+decreases the tableau in a fixed total order. After finitely many moves, all
+blocks are constant.
+
+
+\subsection[gtSnakesSetup]{Flagged Gelfand--Tsetlin patterns}
+
+We use the
+\hyperref[skewFlaggedGTPatterns]{skew and flagged Gelfand--Tsetlin patterns}
+with $n+1$ rows of length $m$. The tableau $T$ corresponds to the pattern
+$G=(x_{ij})$, $0\leq i\leq n$, $1\leq j\leq m$, where
+\[
+ x_{ij}=\mu_j+\#\{\text{entries of $T$ in row $j$ that are at most $i$}\}.
+\]
+Thus row $i$ of the pattern is the partition formed by $\mu$ and the cells of
+$T$ with entries at most $i$. By
+\hyperref[flaggedGTBijection]{the flagged bijection}, the tableaux counted by
+$K_{\lambda/\mu,\nu}(\avec,\bvec)$ correspond to the integral arrays $G$ with
+\begin{itemize}
+\item $x_{ij}\geq x_{i-1,j}$ and $x_{i-1,j}\geq x_{i,j+1}$ whenever the
+  entries are defined (interlacing);
+\item $x_{0j}=\mu_j$ and $x_{nj}=\lambda_j$ for all $j$;
+\item $x_{i1}+\dotsb+x_{im}=|\mu|+\nu_1+\dotsb+\nu_i$ for all $i$;
+\item $x_{ij}=\mu_j$ if $i<a_j$, and $x_{ij}=\lambda_j$ if $i\geq b_j$
+  (flags).
+\end{itemize}
+The real solutions of these conditions form the flagged
+\hyperref[weightRestrictedGTPolytope]{weight-restricted Gelfand--Tsetlin polytope}
+$P=P(\lambda/\mu,\nu,\avec,\bvec)$. All conditions are linear and homogeneous
+in $(G,\lambda,\mu,\nu)$, so the dilation $kP$ is the polytope of $k\lambda/k\mu$
+with content $k\nu$ and the same flags, and its lattice points are the
+tableaux counted by $K_{k\lambda/k\mu,k\nu}(\avec,\bvec)$.
+
+We draw a pattern with the top row $n$ first and each row shifted half a step
+to the right of the row above. The entries \defin{adjacent} to $x_{ij}$ are
+its four diagonal neighbours $x_{i+1,j}$, $x_{i+1,j+1}$, $x_{i-1,j-1}$ and
+$x_{i-1,j}$, and the interlacing inequalities compare exactly the adjacent
+pairs. Every entry fixed by the second or the fourth condition above equals
+some $\mu_j$ or some $\lambda_j$. This is the only way the flags enter the
+proof: in a lattice point of $kP$, all fixed entries are divisible by $k$.
+
+
+\subsection[gtSnakesThresholds]{Columns and threshold counts}
+
+For a weakly decreasing vector $y=(y_1,\dotsc,y_m)$ of integers and an integer
+$t$, let $N(y,t)$ be the number of indices $j$ with $y_j\geq t$. The vector $y$
+is determined by the function $t\mapsto N(y,t)$.
+
+\begin{lemma}
+Let $y$ and $z$ be weakly decreasing vectors of $m$ integers. Then $y_j\geq z_j$
+for all $j$ and $z_j\geq y_{j+1}$ for all $j<m$ if and only if
+$N(y,t)-N(z,t)\in\{0,1\}$ for every integer $t$.
+\end{lemma}
+
+\begin{proof}
+We have $y_j\geq z_j$ for all $j$ if and only if $N(y,t)\geq N(z,t)$ for all
+$t$. Indeed, if $y_j\geq z_j$ for all $j$, then $z_j\geq t$ implies $y_j\geq t$.
+If $y_j<z_j$ for some $j$, then $N(z,z_j)\geq j>N(y,z_j)$.
+
+Similarly, $z_j\geq y_{j+1}$ for all $j<m$ if and only if $N(y,t)\leq N(z,t)+1$
+for all $t$. If these inequalities hold and $N(y,t)=p\geq2$, then
+$z_{p-1}\geq y_p\geq t$, so $N(z,t)\geq p-1$. If $z_j<y_{j+1}$ for some $j$,
+then $N(y,y_{j+1})\geq j+1$ while $N(z,y_{j+1})\leq j-1$.
+\end{proof}
+
+For an integral pattern $G$ we write $N_i(t)=N((x_{i1},\dotsc,x_{im}),t)$ and
+\[
+ D_i(t)=N_i(t)-N_{i-1}(t)\qquad(1\leq i\leq n).
+\]
+By the lemma, an integral array with weakly decreasing rows satisfies the
+interlacing inequalities if and only if $D_i(t)\in\{0,1\}$ for all $i$ and $t$.
+
+The numbers $D_i(t)$ have a simple meaning for the tableau $T$ of $G$. For
+$t\geq1$ we have $x_{ij}\geq t$ if and only if the cell in row $j$ and column
+$t$ belongs to $\mu$ or contains an entry at most $i$. Hence $N_i(t)$ counts
+the cells of column $t$ that lie in $\mu$ or contain an entry at most $i$, and
+\[
+ D_i(t)=\begin{cases}
+ 1 & \text{if the letter $i$ occurs in column $t$ of $T$,}\\
+ 0 & \text{otherwise.}
+ \end{cases}
+\]
+Thus $(D_i(t))$ is the
+\hyperref[ssytSwapMatrices]{column incidence matrix} of $T$, and
+$D_i(t)\in\{0,1\}$ says that the columns of $T$ strictly increase. The content
+is recovered as $\nu_i=\sum_t D_i(t)$. Write $e_i(c)=N_i(c)-N_i(c+1)$ for the
+number of entries equal to $c$ in row $i$ of the pattern. Then
+\[
+ e_i(c)-e_{i-1}(c)=D_i(c)-D_i(c+1)\in\{-1,0,1\}.
+\]
+
+\begin{lemma}
+Let $G$ be a lattice point of $kP$ with tableau $T$. All entries of $G$ are
+divisible by $k$ if and only if the $k$ columns of every block of $T$ have the
+same entries. In this case, dividing $G$ by $k$ gives the pattern of the tableau
+of shape $\lambda/\mu$ obtained by keeping one column from each block.
+\end{lemma}
+
+\begin{proof}
+The columns $t$ and $t+1$ lie in the same block exactly when $k$ does not
+divide $t$. Since $N_i(t)-N_i(t+1)=e_i(t)$, the entries of $G$ avoid all values
+$t$ with $k\nmid t$ if and only if $N_i(t)=N_i(t+1)$ for all $i$ and all such
+$t$. Since the entries of row $0$ are divisible by $k$, this holds if and only
+if $D_i(t)=D_i(t+1)$ for all $i$ and all such $t$, that is, if and only if
+neighbouring columns in a block contain the same letters. The last statement
+follows since $x_{ij}/k$ counts the blocks of row $j$ that lie in $k\mu$ or
+contain entries at most $i$.
+\end{proof}
+
+
+\subsection[gtSnakesTiles]{Tiles}
+
+Join two entries of a pattern by an edge if they are adjacent and equal. The
+connected components of the resulting graph are the \defin{tiles} of the
+pattern. Tiles were used by \name{Jesús De Loera} and \name{Tyrrell McAllister}
+\cite{DeLoeraMcAllister2004} to study the vertices of Gelfand--Tsetlin
+polytopes.
+
+\begin{lemma}
+Let $G$ be a pattern and $c$ a real number.
+\begin{itemize}
+\item The entries equal to $c$ in row $i$ occupy consecutive positions
+  $\ell_i,\ell_i+1,\dotsc,r_i$, and they belong to one tile.
+\item If $c$ occurs in rows $i$ and $i+1$, then these occurrences belong to
+  one tile, and $\ell_{i+1}-\ell_i\in\{0,1\}$ and $r_{i+1}-r_i\in\{0,1\}$.
+\end{itemize}
+Consequently, a tile with value $c$ consists of all entries equal to $c$ in a
+maximal set of consecutive rows that contain $c$, and its number of entries
+changes by at most one from each row to the next.
+\end{lemma}
+
+\begin{proof}
+Rows weakly decrease, so the entries equal to $c$ in a row are consecutive. If
+$x_{ij}=x_{i,j+1}=c$, then interlacing gives $x_{i-1,j}=c$ when $i\geq1$ and
+$x_{i+1,j+1}=c$ when $i<n$, and each of these entries is adjacent to both
+$x_{ij}$ and $x_{i,j+1}$. This proves the first claim.
+
+For the second claim, let $x_{i+1,j}=c$. If $j<\ell_i$, then
+$x_{i+1,j}\geq x_{ij}>c$, and if $j>r_i+1$, then
+$x_{i+1,j}\leq x_{i,j-1}<c$. Hence $\ell_i\leq j\leq r_i+1$, and $x_{i+1,j}$ is
+adjacent to $x_{ij}$ or to $x_{i,j-1}$, one of which equals $c$. Moreover, for
+$\ell_i<j\leq r_i$ we have $c=x_{i,j-1}\geq x_{i+1,j}\geq x_{ij}=c$. Thus the
+positions of $c$ in row $i+1$ form an interval which lies in
+$[\ell_i,r_i+1]$ and contains $[\ell_i+1,r_i]$.
+\end{proof}
+
+
+\subsection[gtSnakesDefinition]{Snakes and the snake graph}
+
+From now on, $k\geq2$ and $G$ is a lattice point of $kP$. Then the entries of
+rows $0$ and $n$, the entries fixed by the flags, and all row sums of $G$ are
+divisible by $k$.
+
+\begin{definition}
+Let $c$ be an integer not divisible by $k$, let $s\geq1$, and let
+$\{u,u+1,\dotsc,v\}$ be a maximal set of consecutive rows $i$ with
+$e_i(c)\geq s$. The \defin{snake} with \defin{value} $c$ on the rows
+$u,\dotsc,v$ consists of the $s$th entry equal to $c$, counted from the left,
+in each of the rows $u,\dotsc,v$. We call $u$ its \defin{first row} and $v$
+its \defin{last row}.
+\end{definition}
+
+Since $e_0(c)=e_n(c)=0$, every snake satisfies $1\leq u\leq v\leq n-1$. Every
+entry of $G$ that is not divisible by $k$ belongs to exactly one snake. By the
+lemma on tiles, the entries of a snake in consecutive rows are adjacent, so a
+snake is a path inside a tile that visits each of its rows once.
+
+\begin{figure}
+\svgimg[width=0.55\textwidth]{svg-images/gtSnakesTiles.svg}{A lattice point $G$
+of $3P$ for $\lambda=(4,3,2,1)$, $\mu=(2,1,0,0)$ and $\nu=(2,2,1,1,1)$, with rows
+$0,\dotsc,5$ numbered on the right. Gray bands join adjacent equal entries, so
+the tiles are the gray regions. The circled entries are not divisible by $3$.
+They form six snakes $S_1,\dotsc,S_6$, drawn with black lines and labelled at
+their last rows. The tile with value $2$ has two entries in row $2$ and splits
+into the snakes $S_2$ and $S_3$.}
+\end{figure}
+
+\begin{lemma}
+Let $S$ be a snake with value $c$, first row $u$ and last row $v$. Then
+\[
+ D_u(c)=1,\quad D_u(c+1)=0,\qquad D_{v+1}(c)=0,\quad D_{v+1}(c+1)=1.
+\]
+Two distinct snakes with the same value have different first rows and
+different last rows.
+\end{lemma}
+
+\begin{proof}
+Let $S$ consist of the $s$th entries equal to $c$. By maximality,
+$e_u(c)\geq s>e_{u-1}(c)$. Since $e_u(c)-e_{u-1}(c)=D_u(c)-D_u(c+1)\leq1$, this
+forces $D_u(c)=1$ and $D_u(c+1)=0$. The last row is treated in the same way.
+The number $s$ is determined by $c$ and $u$, and also by $c$ and $v$.
+\end{proof}
+
+In the tableau, the lemma says that the letter $u$ occurs in column $c$ but not
+in column $c+1$, and that the letter $v+1$ occurs in column $c+1$ but not in
+column $c$. Since $k\nmid c$, these two columns lie in the same block.
+
+\begin{definition}
+The \defin{snake graph} of $G$ has vertex set $\{1,\dotsc,n\}$ and one edge
+$\{u,v+1\}$ for every snake with first row $u$ and last row $v$.
+\end{definition}
+
+The snake graph has no loops, but it may have multiple edges. Its vertices are
+the letters of the tableau. Adding $1$ to every entry of a snake on the rows
+$u,\dotsc,v$ increases the sums of these rows by one, so it increases $\nu_u$
+by one, decreases $\nu_{v+1}$ by one and keeps the rest of the content.
+
+\begin{figure}
+\svgimg[width=0.5\textwidth]{svg-images/gtSnakesGraph.svg}{The snake graph of the
+pattern above. The snake $S_1$ has value $8$ and occupies rows $2$ and $3$, so
+it gives the edge $\{2,4\}$. The thick edges form a cycle.}
+\end{figure}
+
+\begin{lemma}
+No vertex of the snake graph has degree one. Consequently, if some entry of $G$
+is not divisible by $k$, then the snake graph contains a cycle, that is, a
+closed walk of length at least two with distinct vertices and distinct edges.
+\end{lemma}
+
+\begin{proof}
+Let $1\leq i\leq n$. The entries of rows $i-1$ and $i$ that are not divisible
+by $k$ are partitioned by the snakes. A snake that meets both rows contributes
+its value to both row sums. The other snakes meeting one of the two rows have
+first row $i$ or last row $i-1$, and these are the snakes whose edges contain
+the vertex $i$. The difference of the two row sums is divisible by $k$, so
+\[
+ \sum_{S \text{ with first row } i} c(S)\;-\sum_{S\text{ with last row } i-1} c(S)
+ \equiv 0 \pmod k,
+\]
+where $c(S)$ is the value of $S$. If exactly one snake occurred here, its value
+would be divisible by $k$, which is impossible.
+
+For the second statement, start at a vertex of positive degree and walk along
+edges, never using the edge just traversed. This is possible since no vertex
+has degree one. The walk eventually revisits a vertex, and this closes a cycle.
+\end{proof}
+
+
+\subsection[gtSnakesMoves]{Snake moves}
+
+Let $C$ be a cycle in the snake graph, and choose one of its two orientations.
+A snake on the rows $u,\dotsc,v$ whose edge belongs to $C$ is \defin{positive}
+if its edge is directed from $v+1$ to $u$, and \defin{negative} if it is
+directed from $u$ to $v+1$. Let $G^C$ be the array obtained from $G$ by adding
+$1$ to every entry of a positive snake, subtracting $1$ from every entry of a
+negative snake, and then sorting every row into weakly decreasing order.
+
+\begin{proposition}
+The array $G^C$ is a lattice point of $kP$. More precisely, it is an integral
+pattern with the same rows $0$ and $n$ and the same row sums as $G$, and it
+satisfies the flag conditions.
+\end{proposition}
+
+\begin{proof}
+Let $N'_i(t)$ and $D'_i(t)$ be the numbers defined above for $G^C$. They do not
+depend on the order of the entries in a row. An entry $x$ that is changed to
+$x+1$ passes the threshold $t$ if and only if $x=t-1$, and an entry changed to
+$x-1$ drops below $t$ if and only if $x=t$. Hence
+\[
+ N'_i(t)=N_i(t)+p_i(t-1)-q_i(t),
+\]
+where $p_i(c)$ and $q_i(c)$ are the numbers of positive and negative snakes
+with value $c$ that meet row $i$. A snake that meets both rows $i-1$ and $i$
+contributes equally to $N'_i-N_i$ and $N'_{i-1}-N_{i-1}$. A snake meets exactly
+one of the two rows if and only if its first row is $i$ or its last row is
+$i-1$, that is, if and only if its edge contains the vertex $i$.
+
+If $i$ is not a vertex of $C$, we get $D'_i=D_i$. Otherwise exactly one edge
+of $C$ is directed towards $i$ and exactly one is directed away from $i$. For
+the snake $S$ of such an edge, with value $c$, there are four cases. The
+values of $D_i$ before the move are given by the previous lemma.
+
+\begin{tabular}{llll}
+\toprule
+edge of $S$ & $S$ & change of $D_i$ & before the move \\
+\midrule
+towards $i$ & positive, first row $i$ & $+1$ at $t=c+1$ & $D_i(c+1)=0$ \\
+towards $i$ & negative, last row $i-1$ & $+1$ at $t=c$ & $D_i(c)=0$ \\
+away from $i$ & positive, last row $i-1$ & $-1$ at $t=c+1$ & $D_i(c+1)=1$ \\
+away from $i$ & negative, first row $i$ & $-1$ at $t=c$ & $D_i(c)=1$ \\
+\bottomrule
+\end{tabular}
+
+Thus $D'_i$ is obtained from $D_i$ by changing one value from $0$ to $1$ and
+one value from $1$ to $0$. In all cases $D'_i(t)\in\{0,1\}$, so $G^C$ is a
+pattern by the threshold lemma. No snake meets row $0$ or row $n$, so these
+rows are unchanged. The differences of consecutive row sums are
+$\sum_t D_i(t)=\sum_t D'_i(t)$, so all row sums are unchanged. Finally, the
+entries fixed by the flags are divisible by $k$, so they belong to no snake;
+the next subsection shows that sorting does not move them either.
+\end{proof}
+
+The proof only uses that every vertex has at most one incoming and at most one
+outgoing edge of $C$, and that these two numbers agree. The move therefore
+also applies to a vertex-disjoint union of oriented cycles. It also shows what
+the move does to the tableau. For every vertex $i$ of $C$, the letter $i$ is
+removed from one column and inserted into another, and the rows are sorted
+afterwards. A positive snake with value $c$ on the rows $u,\dotsc,v$ replaces
+the letter $v+1$ by $u$ in column $c+1$, and a negative one replaces $u$ by
+$v+1$ in column $c$. Both columns lie in the block of the snake.
+
+\begin{figure}
+\svgimg[width=0.95\textwidth]{svg-images/gtSnakesMoves.svg}{The two moves along
+the cycle $2,4,3$ of the snake graph. Left: the pattern $G$ with the three
+snakes of the cycle. For the orientation $2\to4\to3\to2$, the snake $S_1$
+(dashed) is negative and the snakes $S_3$ and $S_4$ (solid) are positive.
+Middle: the result $G_1$ for this orientation; in row $2$ the entries
+$9,7,2,3$ have been sorted. Right: the result $G_2$ for the opposite
+orientation. Framed entries differ from those of $G$.}
+\end{figure}
+
+\begin{figure}
+\svgimg[width=0.95\textwidth]{svg-images/gtSnakesTableaux.svg}{The tableaux $T$,
+$T_1$ and $T_2$ of the patterns $G$, $G_1$ and $G_2$, of shape
+$3(4,3,2,1)/3(2,1)$. Thick lines separate the blocks of three columns, and
+shaded cells have changed. In $T_1$, the negative snake $S_1$ (value $8$) has
+replaced the letter $2$ by $4$ in column $8$, and the positive snakes $S_3$
+(value $2$) and $S_4$ (value $11$) have replaced $3$ by $2$ in column $3$ and
+$4$ by $3$ in column $12$. Each of the letters $2$, $3$ and $4$ has moved to
+another column of its block.}
+\end{figure}
+
+We order patterns lexicographically by reading the rows from row $0$ up to row
+$n$, each from left to right: $G<_{\mathrm{lex}} G'$ if the first entry of
+$(x_{01},\dotsc,x_{0m},x_{11},\dotsc,x_{1m},\dotsc,x_{n1},\dotsc,x_{nm})$ that
+differs from the corresponding entry of $G'$ is smaller.
+
+\begin{lemma}
+Let $C$ be a cycle in the snake graph of $G$, and let $G_1$ and $G_2$ be the
+patterns $G^C$ for its two orientations. Then
+$G_1<_{\mathrm{lex}} G<_{\mathrm{lex}} G_2$ or
+$G_2<_{\mathrm{lex}} G<_{\mathrm{lex}} G_1$.
+\end{lemma}
+
+\begin{proof}
+Let $i$ be the smallest vertex of $C$. Both edges of $C$ at $i$ lead to larger
+vertices, so they come from two snakes with first row $i$, and every other
+snake of $C$ has a larger first row. For a given orientation, one of the two
+snakes is positive, with value $c_+$ say, and the other is negative, with value
+$c_-$. The rows $0,\dotsc,i-1$ of $G^C$ and $G$ agree, and row $i$ of $G^C$ is
+obtained from row $i$ of $G$ by replacing one entry $c_+$ by $c_++1$ and one
+entry $c_-$ by $c_--1$, and sorting. By the lemma on snake ends,
+$D_i(c_+)=D_i(c_-)=1$ and $D_i(c_++1)=D_i(c_-+1)=0$. Hence $c_+\neq c_-\pm1$,
+and $c_+\neq c_-$ by the same lemma, so $|c_+-c_-|\geq2$.
+
+If $c_+>c_-$, the first entry of row $i$ that changes is the first entry equal
+to $c_+$, which becomes $c_++1$, so $G<_{\mathrm{lex}} G^C$. If $c_+<c_-$, the
+first entry that changes is the last entry equal to $c_-$, which becomes
+$c_--1\geq c_++1$, so $G^C<_{\mathrm{lex}} G$. Reversing the orientation
+exchanges $c_+$ and $c_-$.
+\end{proof}
+
+For the reading order from row $n$ down to row $0$, the same argument works
+with the largest vertex $i$ of $C$. Its two edges come from snakes with last
+row $i-1$, and the end conditions $D_i(c)=0$ and $D_i(c+1)=1$ again force the
+two values to differ by at least two.
+
+
+\subsection[gtSnakesSorting]{Moves change entries by at most one}
+
+\begin{lemma}
+Let $y_1\geq\dotsb\geq y_m$ be integers, and let $z_1,\dotsc,z_m$ be integers
+with $|z_j-y_j|\leq1$ for all $j$ and $z_j=y_j$ whenever $k\mid y_j$. Let
+$z^\downarrow$ be the weakly decreasing rearrangement of $z$. Then
+$|z^\downarrow_j-y_j|\leq1$ for all $j$, and $z^\downarrow_j=y_j$ whenever
+$k\mid y_j$.
+\end{lemma}
+
+\begin{proof}
+Fix $j$. For $h\leq j$ we have $z_h\geq y_h-1\geq y_j-1$, so at least $j$
+entries of $z$ are at least $y_j-1$, and $z^\downarrow_j\geq y_j-1$. For
+$h\geq j$ we have $z_h\leq y_h+1\leq y_j+1$, so at least $m-j+1$ entries of
+$z$ are at most $y_j+1$, and $z^\downarrow_j\leq y_j+1$.
+
+Suppose that $k\mid y_j$. For $h\leq j$, either $y_h=y_j$ and then $z_h=y_j$,
+or $y_h\geq y_j+1$ and then $z_h\geq y_j$. Thus at least $j$ entries of $z$ are
+at least $y_j$. In the same way, at least $m-j+1$ entries are at most $y_j$, so
+$z^\downarrow_j=y_j$.
+\end{proof}
+
+Before sorting, a move changes the entries of snakes by $\pm1$ and keeps all
+other entries, and the entries of snakes are not divisible by $k$. Applying the
+lemma to every row gives the following.
+
+\begin{lemma}
+Let $G'=G^C$ for a cycle $C$ and an orientation. Then
+$|x'_{ij}-x_{ij}|\leq1$ for all $i$ and $j$, and $x'_{ij}=x_{ij}$ whenever $k$
+divides $x_{ij}$. In particular, $G'$ satisfies the flag conditions.
+\end{lemma}
+
+In the example above, every entry of $G_1$ and $G_2$ differs by at most one
+from the entry of $G$ in the same position, although sorting has moved the
+changed entries of row $2$.
+
+
+\subsection[gtSnakesSaturation]{Rounding and saturation}
+
+\begin{theorem}
+Let $k\geq1$. For every lattice point $H=(h_{ij})$ of $kP$ there is a lattice
+point $A=(a_{ij})$ of $P$ with
+\[
+ \lfloor h_{ij}/k\rfloor\leq a_{ij}\leq\lceil h_{ij}/k\rceil
+ \qquad\text{for all $i$ and $j$.}
+\]
+\end{theorem}
+
+\begin{proof}
+For $k=1$ take $A=H$, so let $k\geq2$. Let $L_{ij}=k\lfloor h_{ij}/k\rfloor$
+and $U_{ij}=k\lceil h_{ij}/k\rceil$. Start with $G=H$. As long as some entry
+of $G$ is not divisible by $k$, choose a cycle in the snake graph of $G$ and
+the orientation with $G^C<_{\mathrm{lex}} G$, and replace $G$ by $G^C$. By the
+proposition on moves, $G$ stays a lattice point of $kP$.
+
+The bounds $L_{ij}\leq x_{ij}\leq U_{ij}$ hold for $G=H$, and every move
+preserves them. Indeed, if $L_{ij}<x_{ij}<U_{ij}$, then the new entry lies
+between $x_{ij}-1\geq L_{ij}$ and $x_{ij}+1\leq U_{ij}$. If $x_{ij}$ equals
+one of the bounds, then it is divisible by $k$ and does not change.
+
+Every move decreases $G$ lexicographically, and $kP$ has finitely many lattice
+points, so the process stops. When it stops, all entries of $G$ are divisible
+by $k$, and $A=G/k$ is a lattice point of $P$ with the required bounds.
+\end{proof}
+
+\begin{proof}[Proof of the saturation theorem]
+If $K_{k\lambda/k\mu,k\nu}(\avec,\bvec)>0$, then $kP$ has a lattice point, and
+the rounding theorem gives a lattice point of $P$. Hence
+$K_{\lambda/\mu,\nu}(\avec,\bvec)>0$. The converse is the column repetition
+described at the top of the page.
+\end{proof}
+
+\begin{example*}
+For the pattern $G$ in the figures above, the move that decreases the pattern
+gives $G_1$, and a further decreasing move gives the pattern
+\[
+\begin{matrix}
+12 &   & 9 &   & 6 &  & 3\\
+ & 12 &   & 9 &   & 3 &  & 3\\
+ &  & 12 &   & 6 &   & 3 & & 3\\
+ &  &  & 9 &   & 6 &   & 3 & & 3\\
+ &  &  &  & 9 &   & 3 &   & 3 & & 0\\
+ &  &  &  &  & 6 &   & 3 &   & 0 & & 0
+\end{matrix}
+\]
+whose entries are all divisible by $3$. Its tableau has three equal columns in
+every block, and keeping one column from each block gives the tableau of shape
+$(4,3,2,1)/(2,1)$ and content $(2,2,1,1,1)$ below.
+\begin{figure}
+\ytableaushort{{\none}{\none}{\none}{\none}{\none}{\none}111333,{\none}{\none}{\none}222444,111555,222}
+\ytableaushort{{\none}{\none}13,{\none}24,15,2}
+\end{figure}
+\end{example*}
+
+
+\subsection[gtSnakesConsequences]{Lexicographic extremes, rigidity and king moves}
+
+\begin{corollary}
+If $P$ is nonempty, then its lexicographically smallest and largest points are
+integral. This holds both for the reading order from row $0$ up and for the
+reading order from row $n$ down.
+\end{corollary}
+
+\begin{proof}
+The polytope $P$ is defined by linear conditions with integer coefficients.
+Minimizing the coordinates one after another in the reading order gives the
+smallest point $G_{\min}$, which is rational. Choose $k\geq2$ such that
+$G=kG_{\min}$ is integral. Then $G$ is the lexicographically smallest point
+of $kP$. If some entry of $G$ were not divisible by $k$, the lemma comparing
+the two orientations would give a lattice point $G^C<_{\mathrm{lex}} G$ of $kP$, which is
+impossible. Hence $G_{\min}=G/k$ is integral. The largest point is treated in
+the same way, with the other orientation, and the reading order from the top
+uses the largest vertex of the cycle instead of the smallest.
+\end{proof}
+
+For the reading order from the top row down, this is
+\hyperref[flaggedGTLexMinVertex]{the integrality of the lexicographically smallest flagged pattern}
+\cite[Cor.~29]{AlexanderssonOguz2023x}, and without flags it is
+\cite[Cor.~19]{Alexandersson2015KSaturation}; compare the
+\hyperref[gtKostkaSaturation]{saturation theorem for GT-polytopes}. Every point
+of $P$ lies lexicographically between the smallest and the largest point. If
+$P$ has exactly one lattice point, both extremes equal it, so $P$ is a single
+point. Together with the saturation theorem, this gives
+\[
+ K_{k\lambda/k\mu,k\nu}(\avec,\bvec)=1 \iff K_{\lambda/\mu,\nu}(\avec,\bvec)=1.
+\]
+
+\begin{corollary}
+Any two lattice points of $P$ are joined by a sequence of lattice points of $P$
+in which consecutive points differ by at most one in every coordinate.
+\end{corollary}
+
+\begin{proof}
+Let $A$ and $B$ be lattice points of $P$ with $d=\max_{i,j}|a_{ij}-b_{ij}|\geq2$.
+The point $A+B$ is a lattice point of $2P$. By the rounding theorem with $k=2$,
+there is a lattice point $C$ of $P$ with
+$\lfloor (a_{ij}+b_{ij})/2\rfloor\leq c_{ij}\leq\lceil (a_{ij}+b_{ij})/2\rceil$.
+Then
+\[
+ \lfloor (b_{ij}-a_{ij})/2\rfloor\leq c_{ij}-a_{ij}\leq\lceil (b_{ij}-a_{ij})/2\rceil,
+\]
+so $|c_{ij}-a_{ij}|\leq\lceil d/2\rceil<d$, and similarly
+$|c_{ij}-b_{ij}|\leq\lceil d/2\rceil$. Joining $A$ to $C$ and $C$ to $B$
+recursively proves the claim.
+\end{proof}
+
+In tableau terms, a king move changes, for every letter $i$ and every row $j$,
+the number of entries at most $i$ in row $j$ by at most one. This holds for
+every skew shape, every weak composition and all flags. For partition contents
+and no flags, the stronger
+\hyperref[ssytSwapConnectivityProof]{swap connectivity} holds, where each step
+exchanges a single entry $i$ with a single entry $i+1$; it fails for general
+contents.
+
+\begin{example*}
+Let $\lambda=(3,2,2)$, $\mu=(1,1,0)$, $n=4$, $\avec=(1,1,2)$ and
+$\bvec=(3,4,4)$. Thus the first row may not contain the letter $4$, and the
+third row may not contain the letter $1$. With content $\nu=(1,2,1,1)$ there
+are three tableaux.
+\begin{figure}
+\ytableaushort{{\none}13,{\none}2,24}
+\ytableaushort{{\none}12,{\none}3,24}
+\ytableaushort{{\none}12,{\none}2,34}
+\end{figure}
+Rows $0$ and $4$ of every pattern in $P$ are $(1,1,0)$ and $(3,2,2)$. The flags
+give $x_{13}=0$ and $x_{31}=3$, and then interlacing gives the rows $(2,1,0)$
+and $(3,2,1)$. Row $2$ is $(x,y,5-x-y)$ with
+\[
+ 2\leq x\leq3,\qquad 1\leq y\leq2,\qquad 4\leq x+y\leq5 .
+\]
+Thus $P$ is a triangle with the vertices $(x,y)=(2,2)$, $(3,1)$ and $(3,2)$,
+which correspond to the three tableaux in order. Any two of them differ by one
+in exactly two entries of row $2$, so they are pairwise joined by king moves. The
+dilation $kP$ has $\binom{k+2}{2}$ lattice points.
+\begin{figure}
+\svgimg[width=0.5\textwidth]{svg-images/gtSnakesRounding.svg}{The triangle $P$ in
+the coordinates $(x,y)=(x_{21},x_{22})$, with row $2$ written as $(x,y,5-x-y)$.
+The three large dots are the lattice points of $P$, and the small dots are the
+points $H/3$ for the ten lattice points $H$ of $3P$. The circled point
+$\frac13(8,5,2)$ has the three roundings $(2,2,1)$, $(3,1,1)$ and $(3,2,0)$.
+The point $\frac13(9,5,1)$, marked with a cross, lies on the edge $x=3$ and has
+the two roundings $(3,1,1)$ and $(3,2,0)$.}
+\end{figure}
+\end{example*}

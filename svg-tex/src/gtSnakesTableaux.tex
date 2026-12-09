@@ -1,0 +1,30 @@
+\documentclass[border=2mm]{standalone}
+\usepackage{tikz,amsmath}
+% The tableaux of the patterns G, G_1, G_2 in gtSnakesMoves.tex (English notation).
+% Shape 3(4,3,2,1)/3(2,1,0,0); thick vertical lines separate the blocks of three
+% columns that come from one column of (4,3,2,1)/(2,1). Shaded cells changed.
+% Rows of G from the bottom: 6,3,0,0 / 9,4,2,0 / 9,8,2,2 / 11,8,3,2 / 12,9,4,2 / 12,9,6,3.
+\definecolor{gtOrange}{RGB}{230,159,0}
+\newcommand{\tab}[3]{% #1 = x offset, #2 = rows "row/skew length/length/entries,...", #3 = changed cells "row/col,..."
+  \begin{scope}[xshift=#1]
+    \foreach \r/\c in {#3} {\fill[gtOrange!45] (\c-1,-\r) rectangle (\c,-\r+1);}
+    \foreach \r/\s/\n/\w in {#2} {
+      \foreach \e [count=\i] in \w {
+        \draw (\s+\i-1,-\r) rectangle (\s+\i,-\r+1);
+        \node at (\s+\i-0.5,-\r+0.5) {$\e$};
+        \pgfmathtruncatemacro{\colend}{\s+\i}
+        \pgfmathtruncatemacro{\isblock}{(mod(\colend,3)==0)*(\i<\n)}
+        \ifnum\isblock=1 \draw[line width=2pt] (\colend,-\r) -- (\colend,-\r+1);\fi
+      }
+    }
+  \end{scope}}
+\begin{document}
+\begin{tikzpicture}[x=1.05em,y=1.05em,font=\small]
+  \tab{0em}{1/6/6/{1,1,1,3,3,4}, 2/3/6/{1,2,2,2,2,4}, 3/0/6/{1,1,3,4,5,5}, 4/0/3/{2,2,5}}{}
+  \tab{15.5em}{1/6/6/{1,1,1,3,3,3}, 2/3/6/{1,2,2,2,4,4}, 3/0/6/{1,1,2,4,5,5}, 4/0/3/{2,2,5}}{1/12, 2/8, 3/3}
+  \tab{31em}{1/6/6/{1,1,1,3,4,4}, 2/3/6/{1,2,2,2,2,2}, 3/0/6/{1,1,3,4,5,5}, 4/0/3/{2,3,5}}{1/11, 2/9, 4/2}
+  \node at (6,-5.3) {$T$};
+  \node at (6+14.76,-5.3) {$T_1$};
+  \node at (6+29.52,-5.3) {$T_2$};
+\end{tikzpicture}
+\end{document}
