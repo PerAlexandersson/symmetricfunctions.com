@@ -82,6 +82,12 @@ expect_error("\\section{No label}\nText.", "Section without a label")
 expect_error("A \\defin{first\n\nsecond} term.", "single paragraph")
 expect_error("\\svgimg[height=2cm]{svg-images/logo.svg}{Logo}", "unsupported \\svgimg option")
 expect_error("Text.", "Missing \\metatitle", false)
+expect_error("\\begin{figuregallery}\n\\galleryitem{A}{\\svgimg{svg-images/logo.svg}{L}}\n\\end{figuregallery}",
+  "figuregallery needs an option [id=label]")
+expect_error("\\begin{figuregallery}[id=emptyGallery]\n\\end{figuregallery}",
+  "figuregallery emptyGallery has no \\galleryitem")
+expect_error("\\begin{figuregallery}[id=strayGallery]\nStray text\n\\end{figuregallery}",
+  "figuregallery strayGallery: only \\galleryitem")
 
 -- ===== polydata rows ========================================================
 

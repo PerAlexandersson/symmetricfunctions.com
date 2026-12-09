@@ -479,6 +479,50 @@ local function render_collapsible(attr, blocks)
 end
 
 
+--- Renders a figure gallery (see parse_figure_gallery in gather.lua).
+--- Every slide is in the static HTML; assets/site.js shows one at a time
+--- and reveals the controls, which stay hidden without JavaScript.
+local function render_figure_gallery(attr, blocks)
+  local id = attr[1] or ""
+  local slides = {}
+  for _, b in ipairs(blocks) do
+    if b.t == "Div" then slides[#slides + 1] = b end
+  end
+  local n = #slides
+  if id == "" or n == 0 then
+    print_error("figure gallery without id or slides")
+  end
+
+  local parts = {
+    '<div' .. render_attr(attr) .. ' role="region" aria-roledescription="carousel"' ..
+      ' aria-label="Figure gallery" tabindex="0">',
+    '<div class="gallery-stage">',
+    '<button type="button" class="gallery-prev" aria-label="Previous figure">&#8249;</button>',
+    '<div class="gallery-slides">',
+  }
+  for i, slide in ipairs(slides) do
+    local slide_attr = slide.c[1] or { "", {}, {} }
+    parts[#parts + 1] = '<div' .. render_attr(slide_attr) .. ' role="group"' ..
+      ' aria-roledescription="slide" aria-label="' .. i .. ' of ' .. n .. '">' ..
+      render_blocks_html(slide.c[2] or {}) .. '</div>'
+  end
+  parts[#parts + 1] = '</div>'
+  parts[#parts + 1] = '<button type="button" class="gallery-next" aria-label="Next figure">&#8250;</button>'
+  parts[#parts + 1] = '</div>'
+  parts[#parts + 1] = '<p class="gallery-counter" aria-live="polite">' ..
+    '<span class="gallery-current">1</span> / ' .. n .. '</p>'
+  local dots = { '<div class="gallery-dots">' }
+  for i = 1, n do
+    dots[#dots + 1] = '<button type="button" class="gallery-dot" data-index="' .. i ..
+      '" aria-label="Show figure ' .. i .. ' of ' .. n .. '"></button>'
+  end
+  dots[#dots + 1] = '</div>'
+  parts[#parts + 1] = table.concat(dots)
+  parts[#parts + 1] = '</div>\n'
+  return table.concat(parts, "\n")
+end
+
+
 --- Renders a LaTeX table block element.
 local function render_latex_table_block(body)
   local html, err = transform_tex_snippet(body, {
@@ -589,6 +633,8 @@ function render_blocks_html(blocks, header_collector)
       -- Check for collapsible divs
       if array_contains(classes, "collapsible") then
         table.insert(buffer, render_collapsible(attr, c[2] or {}))
+      elseif array_contains(classes, "figure-gallery") then
+        table.insert(buffer, render_figure_gallery(attr, c[2] or {}))
       else
         local inner = render_blocks_html(c[2] or {})
         table.insert(buffer, "<div" .. render_attr(attr) .. ">" .. inner .. "</div>")

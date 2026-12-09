@@ -213,6 +213,25 @@ if contains(html, "data-source-loc") then
   fail("build-time source locations leaked into the HTML")
 end
 
+-- Figure gallery: one root, three slides, labelled controls, a caption with math.
+local _, gallery_roots = html:gsub('class="figure%-gallery"', "")
+assert_eq(gallery_roots, 1, "figure gallery roots")
+if not contains(html, '<div id="testGallery" class="figure-gallery" data-count="3"') then
+  fail("figure gallery root lost its id or slide count")
+end
+local _, gallery_slides = html:gsub('class="gallery%-slide"', "")
+assert_eq(gallery_slides, 3, "figure gallery slides")
+local _, gallery_dots = html:gsub('class="gallery%-dot"', "")
+assert_eq(gallery_dots, 3, "figure gallery dots")
+for _, needle in ipairs({
+  'aria-label="Previous figure"', 'aria-label="Next figure"',
+  'aria-label="Show figure 2 of 3"', '<span class="gallery-current">1</span> / 3',
+  '<img src="svg-images/lr-triangle-side10.svg"', 'alt="Triangular board of side 10"',
+  'class="gallery-caption"', [[The empty board of side \(10\)]],
+}) do
+  if not contains(html, needle) then fail("figure gallery is missing " .. needle) end
+end
+
 local goto_html = file_reading.read_file(html_path:match("^(.*)/") .. "/goto.htm", "test goto", true)
 if not contains(goto_html, "Object.prototype.hasOwnProperty.call(defined_labels, id)") or
    not contains(goto_html, '"testFamily":"unittest.htm#testFamily"') then

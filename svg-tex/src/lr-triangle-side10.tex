@@ -1,0 +1,21 @@
+\documentclass[border=2mm]{standalone}
+\usepackage{tikz}
+% The empty triangular board of side 10 used by Knutson--Tao puzzles and the
+% other planar Littlewood--Richardson models.  Also the synthetic large figure
+% that checks the figure gallery keeps side-10 triangles readable.
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,line join=round]
+  \def\side{10}
+  \foreach \r in {0,...,9} {
+    % horizontal segments at height r
+    \draw[line width=0.4pt] ({\r/2},{\r*sqrt(3)/2}) -- ({\side-\r/2},{\r*sqrt(3)/2});
+  }
+  \foreach \c in {0,...,9} {
+    % edges parallel to the left side, starting on the base
+    \draw[line width=0.4pt] (\c,0) -- ({\c+(\side-\c)/2},{(\side-\c)*sqrt(3)/2});
+    % edges parallel to the right side
+    \draw[line width=0.4pt] ({\c+1},0) -- ({(\c+1)/2},{(\c+1)*sqrt(3)/2});
+  }
+  \draw[line width=1.2pt] (0,0) -- (\side,0) -- ({\side/2},{\side*sqrt(3)/2}) -- cycle;
+\end{tikzpicture}
+\end{document}

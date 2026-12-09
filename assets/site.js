@@ -505,6 +505,62 @@
     }
   }
 
+  // Figure galleries (figuregallery in the TeX source): show one slide at a
+  // time.  Without JavaScript all slides stay visible and the controls hidden.
+  function initFigureGalleries() {
+    var galleries = document.querySelectorAll('.figure-gallery');
+    Array.prototype.forEach.call(galleries, function (gallery) {
+      var slides = gallery.querySelectorAll('.gallery-slide');
+      var dots = gallery.querySelectorAll('.gallery-dot');
+      var current = gallery.querySelector('.gallery-current');
+      var count = slides.length;
+      if (count === 0) return;
+      var index = 0;
+
+      function show(i) {
+        index = ((i % count) + count) % count;
+        Array.prototype.forEach.call(slides, function (slide, k) {
+          var active = k === index;
+          slide.classList.toggle('is-active', active);
+          slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+          if ('inert' in slide) slide.inert = !active;
+        });
+        Array.prototype.forEach.call(dots, function (dot, k) {
+          if (k === index) dot.setAttribute('aria-current', 'true');
+          else dot.removeAttribute('aria-current');
+        });
+        if (current) current.textContent = String(index + 1);
+      }
+
+      var prev = gallery.querySelector('.gallery-prev');
+      var next = gallery.querySelector('.gallery-next');
+      if (prev) prev.addEventListener('click', function () { show(index - 1); });
+      if (next) next.addEventListener('click', function () { show(index + 1); });
+      Array.prototype.forEach.call(dots, function (dot, k) {
+        dot.addEventListener('click', function () { show(k); });
+      });
+      gallery.addEventListener('keydown', function (event) {
+        if (event.target.closest && event.target.closest('input, textarea, select')) return;
+        if (event.key === 'ArrowLeft') { show(index - 1); event.preventDefault(); }
+        else if (event.key === 'ArrowRight') { show(index + 1); event.preventDefault(); }
+      });
+
+      var touchX = null;
+      gallery.addEventListener('touchstart', function (event) {
+        touchX = event.changedTouches.length ? event.changedTouches[0].clientX : null;
+      }, { passive: true });
+      gallery.addEventListener('touchend', function (event) {
+        if (touchX === null || !event.changedTouches.length) return;
+        var dx = event.changedTouches[0].clientX - touchX;
+        touchX = null;
+        if (Math.abs(dx) > 40) show(dx < 0 ? index + 1 : index - 1);
+      }, { passive: true });
+
+      gallery.classList.add('gallery-ready');
+      show(0);
+    });
+  }
+
   // Expose toggle for template inline onclick compatibility
   window.toggleSideBar = toggleSideBar;
 
@@ -520,6 +576,7 @@
     initDarkMode();
     initTextWidth();
     initSiteBanner();
+    initFigureGalleries();
 
     var btn = document.getElementById("tocButton");
     if (btn) {

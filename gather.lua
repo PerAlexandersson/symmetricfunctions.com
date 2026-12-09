@@ -715,6 +715,67 @@ local function topic_card(s)
 end
 
 
+--- \begin{figuregallery}[id=label]
+---   \galleryitem{caption}{content}
+---   ...
+--- \end{figuregallery}
+--- becomes a Div with id `label` and class figure-gallery holding one
+--- gallery-slide Div per item; render.lua adds the controls.  Returns nil if
+--- the block is not a gallery.  A missing id, an empty gallery or text
+--- outside \galleryitem is an error rather than silently dropped content.
+local function parse_figure_gallery(s)
+  local opt, body = s:match(
+    "^%s*\\begin%s*%{figuregallery%}%s*(%b[])%s*([%s%S]-)\\end%s*%{figuregallery%}%s*$")
+  if not opt then
+    body = s:match("^%s*\\begin%s*%{figuregallery%}%s*([%s%S]-)\\end%s*%{figuregallery%}%s*$")
+    if not body then return nil end
+    opt = "[]"
+  end
+
+  local id = trim(opt:sub(2, -2)):match("^id%s*=%s*([%a][%w_-]*)$")
+  if not id then
+    print_error("figuregallery needs an option [id=label], got %s: %s", opt, snippet(s))
+    return {}
+  end
+
+  local slides = pandoc.List()
+  local rest = body
+  while true do
+    rest = rest:gsub("^%s+", "")
+    if rest == "" then break end
+    local caption, content, after = rest:match("^\\galleryitem%s*(%b{})%s*(%b{})()")
+    if not caption then
+      print_error("figuregallery %s: only \\galleryitem{caption}{content} is allowed, got: %s",
+                  id, snippet(rest))
+      return {}
+    end
+    rest = rest:sub(after)
+
+    local index = #slides + 1
+    local blocks = pandoc.List(parse_blocks_walk(content:sub(2, -2)))
+    if #blocks == 0 then
+      print_error("figuregallery %s: item %d has no content", id, index)
+    end
+    local caption_tex = trim(caption:sub(2, -2))
+    if caption_tex ~= "" then
+      blocks:insert(pandoc.Div({ pandoc.Para(parse_inlines_walk(caption_tex)) },
+                               pandoc.Attr("", { "gallery-caption" })))
+    end
+    slides:insert(pandoc.Div(blocks, pandoc.Attr("", { "gallery-slide" },
+                                                 { { "data-index", tostring(index) } })))
+  end
+
+  if #slides == 0 then
+    print_error("figuregallery %s has no \\galleryitem", id)
+    return {}
+  end
+
+  set_add(labels, id)
+  return pandoc.Div(slides, pandoc.Attr(id, { "figure-gallery" },
+                                        { { "data-count", tostring(#slides) } }))
+end
+
+
 -- ===== Pandoc node handlers ===============================================
 function Header(el)
   -- Increase level
@@ -1141,6 +1202,14 @@ end
       set_add(labels, name)
       -- Emit an anchor so the #name fragment resolves on the page
       return pandoc.Div({}, pandoc.Attr(name, { "polydata-anchor" }))
+    end
+  end
+
+  -- \begin{figuregallery}[id=label] \galleryitem{caption}{content} ... \end{figuregallery}
+  do
+    local gallery = parse_figure_gallery(s)
+    if gallery then
+      return gallery
     end
   end
 
