@@ -1,0 +1,63 @@
+% Copied from the schubert-model-search TeX layer (tikz/lr-planar-models.tex, issue #26);
+% keep in sync. Generated puzzle data in svg-tex/src/lrSurvey*.tex uses these macros.
+% Semantic drawing commands for triangular puzzles (issue #26).
+% Generated data files (schubert-search render --format tex) contain only
+% \LRBeginTriangle, \LRTile, \LREdge, \LRLabel, \LRBoundaryWord and
+% \LREndTriangle; this file gives them coordinates and default styles, and
+% style files (kt.tex, chiral.tex, ...) change the appearance.
+%
+% Use:  \input{tikz/lr-planar-models.tex} \input{tikz/kt.tex}
+%       \begin{tikzpicture}[lr puzzle, lr kt] \input{example-kt-0.data.tex} \end{tikzpicture}
+% A model style (lr kt, lr chiral, ...) is a TikZ style, so pictures with
+% different styles can sit side by side. Keys `lr labels` and `lr tiles`
+% (true/false) switch labels and filled tiles.
+%
+% Board vertex (r, c), 0 <= c <= r <= n, sits at (c - r/2, -r*sqrt(3)/2).
+% Edges: H(r,c) = (r,c)-(r,c+1); L(r,c) = (r+1,c)-(r,c); R(r,c) = (r,c)-(r+1,c+1).
+% Style keys (all optional, applied with /.try):
+%   lr tile <tile name>, lr tile up, lr tile down,
+%   lr edge <state>, lr edge dir <H|L|R>, lr boundary, lr interior,
+%   lr label <state>.
+% State and tile names are sanitized: characters other than letters and
+% digits become '-'.
+\newif\ifLRlabels \LRlabelstrue
+\newif\ifLRtiles \LRtilestrue
+\tikzset{
+  lr labels/.is if=LRlabels,
+  lr tiles/.is if=LRtiles,
+  lr puzzle/.style={line cap=round, line join=round},
+  lr edge/.style={line width=0.4pt},
+  lr boundary/.style={line width=1.2pt},
+  lr interior/.style={},
+  lr label/.style={font=\scriptsize, fill=white, inner sep=0.6pt},
+  lr tile/.style={draw=none},
+}
+\def\LRup{up}
+\newcommand\LRpoint[2]{({(#2)-(#1)/2},{-(#1)*0.8660254})}
+\newcommand\LRBeginTriangle[1]{\def\LRside{#1}}
+\newcommand\LREndTriangle{}
+\newcommand\LRBoundaryWord[2]{}
+\newcommand\LRTile[5]{%
+  \ifLRtiles
+    \def\LRshape{#1}%
+    \ifx\LRshape\LRup
+      \path[lr tile, lr tile up/.try, lr tile #4/.try]
+        \LRpoint{#2}{#3} -- \LRpoint{#2+1}{#3} -- \LRpoint{#2+1}{#3+1} -- cycle;
+    \else
+      \path[lr tile, lr tile down/.try, lr tile #4/.try]
+        \LRpoint{#2}{#3} -- \LRpoint{#2+1}{#3+1} -- \LRpoint{#2}{#3+1} -- cycle;
+    \fi
+  \fi}
+\newcommand\LREdgeEnds[3]{% sets \LRa, \LRb and the midpoint \LRm
+  \if#1H\def\LRa{\LRpoint{#2}{#3}}\def\LRb{\LRpoint{#2}{#3+1}}\def\LRm{\LRpoint{#2}{#3+0.5}}\fi
+  \if#1L\def\LRa{\LRpoint{#2+1}{#3}}\def\LRb{\LRpoint{#2}{#3}}\def\LRm{\LRpoint{#2+0.5}{#3}}\fi
+  \if#1R\def\LRa{\LRpoint{#2}{#3}}\def\LRb{\LRpoint{#2+1}{#3+1}}\def\LRm{\LRpoint{#2+0.5}{#3+0.5}}\fi}
+\newcommand\LREdge[5]{%
+  \LREdgeEnds{#1}{#2}{#3}%
+  \ifnum#5=1 \def\LRbstyle{lr boundary}\else\def\LRbstyle{lr interior}\fi
+  \draw[lr edge, lr edge dir #1/.try, style/.expanded=\LRbstyle, lr edge #4/.try] \LRa -- \LRb;}
+\newcommand\LRLabel[5]{%
+  \ifLRlabels
+    \LREdgeEnds{#1}{#2}{#3}%
+    \node[lr label, lr label #4/.try] at \LRm {$#5$};
+  \fi}
