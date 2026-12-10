@@ -224,30 +224,83 @@ where $\arm(u)$ is the number of cells strictly to the right of $u$ in its
 row.  This subtraction is nonnegative; equivalently, it counts certain
 inversion triples together with the row inversions in the bottom row.
 
+\begin{example*}[Haglund's statistics for one filling]
+Let $\lambda=332$ and let $T$ be the filling whose rows, read from the bottom
+row up, are $381$, $627$ and $54$.
+The figure shows $T$ twice in French notation.
+On the left, the eleven attacking pairs are joined, and the five pairs in
+$\mathrm{Inv}(T)$ are drawn solid: $\{5,4\}$ in the top row, $\{6,2\}$ in the
+middle row, $\{8,1\}$ and $\{3,1\}$ in the bottom row, and the pair formed by
+$7$ in the middle row and $3$ in the bottom row.
+On the right, the descents are shaded; each descent $u$ carries
+$\leg(u)+1$ in its lower right corner and $\arm(u)$ in its upper right corner.
+\begin{figure}
+\svgimg[width=0.7\textwidth]{svg-images/macdonaldHHaglundFilling.svg}{A
+filling of the shape 332 in French notation with rows 381, 627 and 54 from
+the bottom. Left: the eleven attacking pairs, five of them inversions.
+Right: the descent cells 6, 7 and 4 with their legs and arms.}
+\end{figure}
+The descents are the cells containing $6$, $7$ and $4$, which lie directly
+above $3$, $1$ and $2$.  Hence
+\[
+  \maj_\lambda(T)=2+1+1=4,
+  \qquad
+  \inv_\lambda(T)=5-(2+0+0)=3,
+\]
+and $T$ contributes $q^3t^4x_1x_2\dotsm x_8$ to $\macdonaldH_{332}(\xvec;q,t)$.
+\end{example*}
+
+\begin{example*}[Standard fillings of $\lambda=21$]
+The coefficient of $x_1x_2x_3$ in $\macdonaldH_{21}(\xvec;q,t)$ is the sum of
+$q^{\inv_\lambda(T)}t^{\maj_\lambda(T)}$ over the six fillings of $21$ with
+entries $1$, $2$, $3$.  In French notation these are
+\begin{figure}
+\ytableaushort{1,23}
+\ytableaushort{2,31}
+\ytableaushort{1,32}
+\ytableaushort{3,12}
+\ytableaushort{2,13}
+\ytableaushort{3,21}
+\end{figure}
+The only attacking pair is the bottom row, and the top cell has arm $0$ and
+leg $0$.  So $\inv_\lambda(T)$ is $1$ when the bottom row decreases, and
+$\maj_\lambda(T)$ is $1$ when the top entry exceeds the entry below it.
+In the order shown, the weights are $1$, $q$, $q$, $t$, $t$ and $qt$, with sum
+$1+2q+2t+qt$.  This agrees with
+\[
+  \macdonaldH_{21}(\xvec;q,t)
+  =
+  \schurS_{3}(\xvec)+(q+t)\schurS_{21}(\xvec)+qt\,\schurS_{111}(\xvec),
+\]
+since the coefficient of $x_1x_2x_3$ in $\schurS_\nu$ is the number of
+standard Young tableaux of shape $\nu$, and these numbers are $1$, $2$, $1$.
+\end{example*}
+
+
 
 \begin{example*}[Macdonald polynomials for $|\lambda|=4$.]
 
 The modified Macdonald polynomials $\macdonaldH_{\lambda}(\xvec;q,t)$ have the
 following Schur expansions:
 
-\begin{array}{llll}
+\begin{array}{llllll}
 \toprule
  \; & \textbf{4} & \textbf{31} & \textbf{22} & \textbf{211} & \textbf{1111} \\
 \midrule
- \textbf{4} & 1 & t^3+t^2+t & t^4+t^2 & t^5+t^4+t^3 & t^6 \\
- \textbf{31} & 1 & q+t^2+t & q t+t^2 & q t^2+q t+t^3 & q t^3 \\
+ \textbf{4} & 1 & q^3+q^2+q & q^4+q^2 & q^5+q^4+q^3 & q^6 \\
+ \textbf{31} & 1 & q^2+q+t & q^2+q t & q^3+q^2 t+q t & q^3 t \\
  \textbf{22} & 1 & q t+q+t & q^2+t^2 & q^2 t+q t^2+q t & q^2 t^2 \\
- \textbf{211} & 1 & q^2+q+t & q^2+q t & q^3+q^2 t+q t & q^3 t \\
- \textbf{1111} & 1 & q^3+q^2+q & q^4+q^2 & q^5+q^4+q^3 & q^6 \\
+ \textbf{211} & 1 & q+t^2+t & q t+t^2 & q t^2+q t+t^3 & q t^3 \\
+ \textbf{1111} & 1 & t^3+t^2+t & t^4+t^2 & t^5+t^4+t^3 & t^6 \\
  \bottomrule
  \end{array}
 
 For example, $\macdonaldH_{31}(\xvec;q,t)$ is given by
  \[
-	 \schurS_{4}(\xvec) + (q+t+t^2) \schurS_{31}(\xvec)
-	 +(q t+t^2) \schurS_{22}(\xvec)
-	 +(q t+q t^2+t^3) \schurS_{211}(\xvec)
-	 + q t^3 \schurS_{1111}(\xvec)
+	 \schurS_{4}(\xvec) + (q+q^2+t) \schurS_{31}(\xvec)
+	 +(q^2+q t) \schurS_{22}(\xvec)
+	 +(q^3+q^2 t+q t) \schurS_{211}(\xvec)
+	 + q^3 t \schurS_{1111}(\xvec)
  \]
 \end{example*}
 
@@ -255,6 +308,9 @@ For example, $\macdonaldH_{31}(\xvec;q,t)$ is given by
 %    Coefficient[
 %     ToSchurBasis[MacdonaldHSymmetric[lam, q, t], ss], ss[mu]]
 %    , {lam, IntegerPartitions[4]}, {mu, IntegerPartitions[4]}] // TableForm // TeXForm
+% The Mathematica output above has q and t swapped relative to the HHL formula
+% on this page; the table is recomputed from that formula in
+% svg-tex/generators/macdonald_h_haglund_example.py.
 
 
 
@@ -304,21 +360,27 @@ We have the following specializations:
 \[
 \macdonaldH_{\lambda}(\xvec;0,0) = \completeH_{n}(\xvec),
 \qquad
-\macdonaldH_{\lambda}(\xvec;1,0)
-=
-\prod_i \completeH_{\lambda_i}(\xvec),
-\qquad
 \macdonaldH_{\lambda}(\xvec;1,1)
 =
 (\elementaryE_1(\xvec))^{|\lambda|},
 \]
+\[
+\macdonaldH_{\lambda}(\xvec;0,1)
+=
+\completeH_{\lambda}(\xvec),
+\qquad
+\macdonaldH_{\lambda}(\xvec;1,0)
+=
+\completeH_{\lambda'}(\xvec),
+\]
+where $n=|\lambda|$.
 
 We have the following symmetries:
 \[
 \macdonaldH_{\lambda}(\xvec;q,t) = \macdonaldH_{\lambda'}(\xvec;t,q)
-= q^{n(\lambda)} t^{n(\lambda')}\omega \macdonaldH_{\lambda}(\xvec;q^{-1},t^{-1})
+= t^{n(\lambda)} q^{n(\lambda')}\omega \macdonaldH_{\lambda}(\xvec;q^{-1},t^{-1})
 \]
-where $n(\lambda) = \sum_i (n-i)\lambda(i)$ when $\lambda$ has size $n$.
+where $n(\lambda) = \sum_i (i-1)\lambda_i$.
 The first identity follows immediately from the fact that the modified
 Macdonald polynomials are bigraded
 \hyperref[frobeniusCharacteristic]{Frobenius series} with this symmetry.
@@ -404,8 +466,8 @@ Then there are the following symmetries:
 K_{\lambda,\mu}(q,t) &=  t^{n(\mu)} q^{n(\mu')}  K_{\lambda',\mu}(1/q,1/t) \\
 K_{\lambda,\mu}(q,t) &=   K_{\lambda',\mu'}(t,q)\\
 %
-\tilde{K}_{\lambda',\mu}(q,t) &=  t^{n(\mu)} q^{n(\mu')}  \tilde{K}_{\lambda',\mu}(1/q,1/t) \\
-\tilde{K}_{\lambda,\mu}(q,t) &=   \tilde{K}_{\lambda,\mu'}(t,q)\\
+\tilde{K}_{\lambda',\mu}(q,t) &=  t^{n(\mu)} q^{n(\mu')}  \tilde{K}_{\lambda,\mu}(1/q,1/t) \\
+\tilde{K}_{\lambda,\mu}(q,t) &=   \tilde{K}_{\lambda,\mu'}(t,q)
 \end{align}
 
 

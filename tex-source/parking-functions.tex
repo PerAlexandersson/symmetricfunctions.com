@@ -116,6 +116,45 @@ east steps to form a Dyck path.
 Conversely, reading which column each label appears in recovers the parking
 function; see \cite{Yan2015} and \cite{qtCatalanBook} for details.
 
+\begin{example*}[One parking function in both pictures]
+Let $(a_1,\dotsc,a_5)=(2,5,1,1,3)$.  Cars $1$, $2$ and $3$ park in their
+preferred spots $2$, $5$ and $1$.  Car $4$ prefers spot $1$, finds spots $1$
+and $2$ taken, and parks in spot $3$.  Car $5$ prefers spot $3$ and parks in
+spot $4$.  From left to right, the street then holds the cars $3,1,4,5,2$.
+
+For the labelled Dyck path, column $1$ holds the cars $3$ and $4$, column $2$
+holds car $1$, column $3$ holds car $5$ and column $5$ holds car $2$.  The
+path is $\mathtt{nneneneene}$.  The figure shows the street on the left, with
+arrows for the two cars that do not get their preferred spot, and the
+labelled Dyck path on the right, with the columns numbered as the spots.
+\begin{figure}
+\svgimg[width=0.75\textwidth]{svg-images/parkingFunctionStreetAndPath.svg}{The
+parking function 25113. Left: a one-way street with spots 1 to 5 holding the
+cars 3, 1, 4, 5, 2; car 4 moves from spot 1 to spot 3 and car 5 from spot 3 to
+spot 4. Right: the labelled Dyck path nneneneene with cars 3 and 4 in column
+1, car 1 in column 2, car 5 in column 3 and car 2 in column 5; the three cells
+holding cars 4, 1 and 5 are shaded.}
+\end{figure}
+The cars $4$, $1$ and $5$ lie on the diagonal just above the main diagonal,
+and the cars $3$ and $2$ lie on the main diagonal.  The
+\hyperref[preferenceFunctionArea]{area} is the number of full cells between
+the path and the main diagonal, here the three shaded cells, so the area
+is $3$.
+
+For the \hyperref[preferenceFunctionDinvStatistic]{dinv statistic}, the
+primary inversions are the pairs $\{4,5\}$ and $\{1,5\}$ on the upper diagonal,
+where the lower car has the smaller label.  The pairs $\{4,1\}$ and $\{3,2\}$
+are not inversions.  A secondary inversion is a car on the upper diagonal that
+lies in a lower row than a car on the main diagonal and has a larger label;
+these are $\{4,2\}$ and $\{5,2\}$, while $\{1,2\}$ is not one.  Hence the
+dinv is $4$, and this parking function contributes $q^4t^3$ to the sum
+$\sum_{w\in PF(5)}q^{\dinv(w)}t^{\area(w)}$, the
+\hyperref[diagonalCoinvariantHilbertFrobenius]{bigraded Hilbert series} of
+the diagonal coinvariants given by the Shuffle theorem.
+Its \hyperref[preferenceFunctionReadingWord]{reading word} is $51423$.
+\end{example*}
+
+
 \section[preferenceFunctions]{Preference functions and square paths}
 
 A \defin{preference function}\label{preferenceFunctionDefinition}
@@ -141,7 +180,8 @@ of three contributions:
   \item a \defin{primary inversion}: two cars on the same diagonal, where the
         left car has smaller label;
   \item a \defin{secondary inversion}: two cars on adjacent diagonals, where
-        the northwest car has larger label than the southeast car;
+        the car farther from the main diagonal lies in a lower row and has
+        the larger label;
   \item the number of cars strictly below the main diagonal \(y=x\).
 \end{itemize}
 For paths that stay above the diagonal, the last term vanishes and this agrees

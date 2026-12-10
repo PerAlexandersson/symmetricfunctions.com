@@ -116,12 +116,41 @@ The double Grothendieck polynomials are given as
 \grothendieck^{(\beta)}_\omega(\xvec,\yvec) =
 \sum_{P \in PD(\omega)}
 \beta^{-\length(\omega)}
-\prod_{(i,j)\in S(P)} (\beta x_i \oplus y_j)
+\prod_{(i,j)\in S(P)} \beta(x_i \oplus y_j)
 \]
 where we sum over \emph{pipe dreams}
 and $a \oplus b = a+b+\beta ab$.
 Here, $S(P)$ is the set of crosses of the pipe dream; this particular version
 of the formula is from \cite[Thm.~6.1]{Weigandt2021}.
+
+\begin{example*}[Pipe dreams for $\omega=2143$]
+In this formula the sum runs over all pipe dreams, reduced or not, whose
+\hyperref[demazureProductWord]{Demazure product} is $\omega$.  We set
+$\yvec=0$.  Then each cross contributes $\beta x_i$, so a pipe dream $P$
+contributes $\beta^{|S(P)|-\length(\omega)}\prod_{(i,j)\in S(P)}x_i$.
+Let $\omega=2143$, so $\length(\omega)=2$.  The three reduced pipe dreams have
+crosses $\{(1,1),(1,3)\}$, $\{(1,1),(2,2)\}$ and $\{(1,1),(3,1)\}$; they are
+drawn in the \hyperref[schubertPipeDream]{Schubert example}.  The four
+non-reduced pipe dreams are shown below, each with its weight.
+\begin{figure}
+\svgimg[width=0.85\textwidth]{svg-images/nonreduced-pipe-dreams-2143.svg}{The
+four non-reduced pipe dreams of 2143, with weights beta x1^2x2,
+beta^2 x1^2x2x3, beta x1^2x3 and beta x1x2x3.}
+\end{figure}
+Hence
+\[
+  \grothendieck^{(\beta)}_{2143}(\xvec)
+  =
+  x_1^2+x_1x_2+x_1x_3
+  +\beta\bigl(x_1^2x_2+x_1^2x_3+x_1x_2x_3\bigr)
+  +\beta^2x_1^2x_2x_3.
+\]
+The lowest-degree part is the Schubert polynomial $\schubert_{2143}$, and
+$\beta=-1$ gives
+$\grothendieck_{2143}
+ =x_1^2+x_1x_2+x_1x_3-x_1^2x_2-x_1^2x_3-x_1x_2x_3+x_1^2x_2x_3$.
+\end{example*}
+
 
 
 
@@ -346,6 +375,41 @@ $\lambda$, where each box is filled with a nonempty set of natural numbers.
 Rows must be weakly increasing and columns must be strictly increasing.
 The sum of the sizes of the sets in $T$ is denoted $|T|$.
 
+\begin{example*}[Set-valued tableaux of shape $21$]
+Let $\lambda=21$ and restrict the entries to $\{1,2,3\}$.  There are $27$
+set-valued tableaux: the $8$ semistandard Young tableaux, $12$ tableaux with
+$|T|=4$, $6$ with $|T|=5$, and one with $|T|=6$, whose cells hold $\{1\}$,
+$\{1,2,3\}$ and $\{2,3\}$.
+The figure shows the twelve tableaux with $|T|=4$.  Each has exactly one cell
+with two entries (shaded) and contributes $\beta\xvec^T$.
+\begin{figure}
+\svgimg[width=0.85\textwidth]{svg-images/grothendieckSetValuedTableaux21.svg}{The
+twelve set-valued tableaux of shape 21 with entries in 1, 2, 3 and four
+entries in total, each labelled by its weight beta times a monomial; the cell
+with two entries is shaded.}
+\end{figure}
+Their sum is
+\begin{align*}
+  &\beta\bigl(x_1^2x_2^2+x_1^2x_3^2+x_2^2x_3^2\bigr)
+  +3\beta\bigl(x_1^2x_2x_3+x_1x_2^2x_3+x_1x_2x_3^2\bigr)\\
+  &\qquad=\beta\bigl(\schurS_{22}+2\schurS_{211}\bigr)(x_1,x_2,x_3).
+\end{align*}
+Adding the other degrees, we get
+\[
+  \grothendieckStable^{(\beta)}_{21}(x_1,x_2,x_3)
+  =
+  \schurS_{21}+\beta\bigl(\schurS_{22}+2\schurS_{211}\bigr)
+  +2\beta^2\schurS_{221}+\beta^3\schurS_{222},
+\]
+where all Schur polynomials are in $x_1,x_2,x_3$.  At $\beta=-1$ this is
+\hyperref[grothendieckStableSchurExpansion]{Lenart's expansion} with
+$a_{21,22}=1$, $a_{21,211}=2$, $a_{21,221}=2$ and $a_{21,222}=1$.
+\end{example*}
+
+
+% ===================================================================
+
+
 \begin{example*}[Monical's Lascoux-atom expansion]
 Fix three variables and pad partitions with zeros to length \(3\).
 Monical's Lascoux atoms refine the beta Grothendieck polynomial by
@@ -451,11 +515,13 @@ see \cite{IkedaNaruse2013,Kirillov2016,Iwao2019}.
 
 There is a Jacobi--Trudi type identity, given by \cite[Thm.~1.10]{Kirillov2016},
 \begin{align}
-\grothendieckStable_\lambda(\xvec) =
+\grothendieckStable_\lambda(x_1,\dotsc,x_n) =
 \det\left(
-\sum_{m=0}^\infty \binom{i-1}{m} \beta^m \completeH_{\lambda_i-i+j+m}(\xvec)
+\sum_{m=0}^\infty \binom{i-1}{m} \beta^m \completeH_{\lambda_i-i+j+m}(x_1,\dotsc,x_n)
 \right)_{1\leq i,j \leq n}.
 \end{align}
+Here the size of the determinant equals the number of variables, and
+$\lambda$ is padded with zeros to length $n$.
 
 
 \subsection[grothendieckStablePieri]{Pieri rule}

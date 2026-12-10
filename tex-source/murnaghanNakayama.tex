@@ -17,6 +17,28 @@ irreducible \hyperref[representationCharacter]{characters of the symmetric group
 where the sum is taken over \hyperref[borderStripTableaux]{border strip
 tableaux} of shape $\lambda$ and weight $\mu$.
 
+\begin{example}[Computing $\chi^{332}_{3221}$]
+We compute $\chi^{\lambda}_{\mu}$ for $\lambda=332$ and $\mu=3221$.
+The height of a border strip is the number of rows it meets, minus one,
+and $\mathrm{ht}(T)$ is the sum of the heights of the strips in $T$.
+There are six border strip tableaux in $\BST(332,3221)$.
+In the figure below, thick lines separate the strips, the strips of
+positive height are shaded, and under each tableau we write
+$(-1)^{\mathrm{ht}(T)}$ with the heights of the strips $1,2,3,4$ in the
+exponent.
+\begin{figure}
+\svgimg[width=0.8\textwidth]{svg-images/mnBorderStripExample.svg}{The six
+border strip tableaux of shape 332 and weight 3221, with rows 111/224/33,
+111/233/24, 111/234/23, 122/133/14, 122/134/13 and 123/123/14, and signs
++1, -1, +1, +1, -1, +1.}
+\end{figure}
+Four tableaux have sign $+1$ and two have sign $-1$, so
+\[
+ \chi^{332}_{3221} = 1 - 1 + 1 + 1 - 1 + 1 = 2.
+\]
+\end{example}
+
+
 Another way to phrase the Murnaghan--Nakayama rule is the following:
 \begin{equation*}
 \powerSum_r(\xvec) \schurS_\lambda(\xvec) = \sum_{\mu} (-1)^{\mathrm{ht}(\mu/\lambda)} \schurS_\mu(\xvec)
@@ -72,7 +94,7 @@ result on divisibility by primes.
 
 
 Yet another way to compute $\chi^{\lambda}_{\mu}$ is by taking the coefficient
-of $\prod_{i=1}^k x_i^{\lambda_i + \ell -i}$ in
+of $\prod_{i=1}^{\ell} x_i^{\lambda_i + \ell -i}$ in
 \[
  \prod_{i \lt j} (x_i - x_j ) \; \cdot \; \powerSum_{\mu}(x_1,\dotsc,x_\ell),
 \]
@@ -93,6 +115,31 @@ Let $\lambda \vdash n$ and $\mu \vdash n-m$.
 \chi^{\lambda}(\mu,m) = \sum_{\nu} (-1)^{\mathrm{ht}(\lambda /\nu)} \chi^{\nu}(\mu)
 \]
 where the sum ranges over all $\nu$ such that $\lambda/\nu$ is a border-strip of size $m$.
+
+\begin{example}[One step of the recursion]
+We compute $\chi^{332}_{3221}$ again, now with the recursion.
+Since $\chi^{\lambda}$ is a class function, we may list the parts of $3221$
+in any order, and we take $\mu=221$ and $m=3$.
+The figure shows the only border strip with three boxes that can be
+removed from $332$; it has height $1$ and leaves $\nu=311$.
+\begin{figure}
+\svgimg[width=0.4\textwidth]{svg-images/mnRecursionStep.svg}{The diagram
+of 332 with the border strip of three boxes in rows two and three marked,
+and the diagram of 311 that remains after removing it. The strip has height
+one.}
+\end{figure}
+The set $\BST(311,221)$ has two elements, both of height $1$:
+\begin{figure}
+\ytableaushort{113,2,2}
+\ytableaushort{122,1,3}
+\end{figure}
+Hence $\chi^{311}_{221}=-2$ and
+\[
+ \chi^{332}_{3221} = (-1)^{1}\chi^{311}_{221} = 2,
+\]
+as in the previous example.
+\end{example}
+
 
 
 \subsection[roichmanChi]{Y. Roichman's formula}
@@ -178,7 +225,8 @@ at the $i^\thsup$ coordinate.
 		\chi^{\lambda - \epsilon_i}_{\mu}.
 \]
 
-\emph{\defin{R. Holmes recursion}\label{holmesCharacterRecursion}}, $m \geq 2$:
+\emph{\defin{R. Holmes recursion}\label{holmesCharacterRecursion}}, $m \geq 2$ and
+$(\mu,m)$ a partition, so that $m$ is at most every part of $\mu$:
 \[
 	\chi^{\lambda}_{(\mu,m)} = \frac{1}{m-1} \left[
 	
@@ -214,8 +262,10 @@ A construction due to \name{Alfred Young} is presented in
 \[
 \chi^{\lambda}_{\mu} =
 z_\mu \frac{f^{\lambda}}{n!}
-\sum_{\substack{\pi \in R(\mu) \\ \sigma \in C(\mu) \\ type(\pi \sigma) = \mu }} \sign(\sigma).
+\sum_{\substack{\pi \in R(\lambda) \\ \sigma \in C(\lambda) \\ type(\pi \sigma) = \mu }} \sign(\sigma),
 \]
+where $R(\lambda)$ and $C(\lambda)$ are the row group and the column group of a
+fixed tableau of shape $\lambda$ with entries $1,\dotsc,n$.
 
 
 \section[murnaghanNakayamaVariants]{Variants of the Murnaghan--Nakayama rule}

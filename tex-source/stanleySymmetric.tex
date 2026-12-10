@@ -49,9 +49,10 @@ $\stanleySym_\omega(\xvec)$ are defined as
 From this definition, it is fairly easy to obtain the expansion in the
 \hyperref[gessel]{Gessel fundamental basis}.
 \begin{equation*}
- \stanleySym_\omega(\xvec) \coloneqq \sum_{a \in Red(\omega)} \gessel_{n,\DES(i_1i_2 \dotsc i_\ell)}
+ \stanleySym_\omega(\xvec) = \sum_{a \in Red(\omega)} \gessel_{\ell(\omega),\mathrm{Asc}(a)},
 \end{equation*}
-where $a = s_{i_\ell} s_{i_{\ell-1}}\dotsb s_{i_1}$.
+where $\mathrm{Asc}(a) = \{ j : a_j \lt a_{j+1}\}$ is the set of ascents of
+the reduced word $a$.
 Using the \hyperref[gesselSlinkyRule]{slinky rule}, this formula provides a
 way to compute the Schur expansion of these symmetric functions.
 \name{Sami Assaf} and \name{Dominic Searles} relate
@@ -66,12 +67,15 @@ if it admits a reduced word $a_1 \dotsc a_\ell$
 with $a_1 \gt \dotsb \gt a_{\ell}$. If such a word exists, it is unique.
 A \defin{decreasing factorization}\label{decreasingFactorization}
 of a permutation $\omega \in \symS_n$ is an expression of the form
-$\omega = v_1 \dotsm v_r$ where each $v_i$ is a decreasing permutation.
+$\omega = v_1 \dotsm v_r$ where each $v_i$ is a decreasing permutation
+(possibly the identity) and $\ell(\omega) = \ell(v_1)+\dotsb+\ell(v_r)$.
 
 \name{Richard Stanley} proved the following formula \cite{Stanley1984}:
 \begin{equation*}
- \stanleySym_\omega(x) = \sum_{\omega = v_1 \dotsm v_r } x^{\ell(v_1)} \dotsm x^{\ell(v_r)}.
+ \stanleySym_\omega(x) = \sum_{\omega = v_1 \dotsm v_r } x_1^{\ell(v_1)} \dotsm x_r^{\ell(v_r)},
 \end{equation*}
+where the sum is over all $r \geq 1$ and all decreasing factorizations of
+$\omega$ with $r$ factors.
 
 
 
@@ -96,7 +100,6 @@ $\stanleySym_\omega$.
 
 The function $\stanleySym_\omega(x)$ is homogeneous of degree equal to the
 number of inversions of $\omega$.
-There is also a recursive definition.
 
 
 
@@ -149,6 +152,56 @@ Then
 \end{equation*}
 This is proved using the Edelman--Greene correspondence, see
 \cite{EdelmanGreene1987}.
+
+The tableaux in $EG(\omega)$ arise from \defin{Edelman--Greene
+insertion}\label{edelmanGreeneInsertion}.
+A letter $x$ is inserted into a row as follows.
+If $x$ is larger than every entry of the row, it is appended at the end.
+Otherwise, let $y$ be the smallest entry larger than $x$.
+If $y=x+1$ and $x$ is already in the row, the row is left unchanged and
+$x+1$ is inserted into the next row.
+Otherwise, $y$ is replaced by $x$ and $y$ is inserted into the next row.
+Inserting the letters of a reduced word $a$ for $\omega$ one at a time,
+starting from the empty tableau, gives a tableau $P(a) \in EG(\omega)$.
+Every $T \in EG(\omega)$ equals $P(a)$ for exactly $f^{sh(T)}$ reduced words
+$a$, where $f^{\lambda}=|\SYT(\lambda)|$ \cite{EdelmanGreene1987}.
+
+\begin{example}[Edelman--Greene insertion for $\omega=21543$]
+The permutation $\omega=21543$ has length $4$ and eight reduced words,
+where the word $a_1a_2a_3a_4$ stands for $\omega=s_{a_1}s_{a_2}s_{a_3}s_{a_4}$.
+The figure below inserts the reduced word $3431$.
+In the third step, $3$ is inserted into the row $34$, which contains both
+$3$ and $4$.
+The row stays the same and $4$ moves down to the second row.
+In the last step, $1$ bumps $3$, which bumps $4$ into a new row.
+\begin{figure}
+\svgimg[width=0.8\textwidth]{svg-images/stanleyEGInsertionSteps.svg}{The
+tableaux obtained by inserting 3, 4, 3, 1: first 3, then 34, then 34 over 4
+(the special step, shaded), and finally 14 over 3 over 4.}
+\end{figure}
+Inserting all eight reduced words gives three tableaux, shown below
+together with the words that insert to each of them.
+The column reading words $4134$, $3143$ and $4314$ of these tableaux are
+reduced words for $\omega$, so the three tableaux form $EG(\omega)$.
+\begin{figure}
+\svgimg[width=0.8\textwidth]{svg-images/stanleyEGTableaux.svg}{Three
+tableaux with their reduced words. Shape 31, tableau 134 over 4: words
+1343, 1434, 4134. Shape 22, tableau 13 over 34: words 3143, 3413.
+Shape 211, tableau 14 over 3 over 4: words 3431, 4314, 4341.}
+\end{figure}
+The numbers of words, $3$, $2$ and $3$, are $f^{31}$, $f^{22}$ and
+$f^{211}$.
+Transposing the shapes, we get
+\[
+ \stanleySym_{21543}(\xvec) = \schurS_{211}(\xvec) + \schurS_{22}(\xvec)
+ + \schurS_{31}(\xvec).
+\]
+Here the set of shapes is closed under transposition.
+For $\omega=24153$, there are two Edelman--Greene tableaux, of shapes $31$
+and $22$, and $\stanleySym_{24153} = \schurS_{211} + \schurS_{22}$, so the
+transpose in the formula above matters.
+\end{example}
+
 Billey and Pawlowski study pattern classes controlling the number of Schur
 terms in Stanley symmetric functions \cite{BilleyPawlowski2014}.
 

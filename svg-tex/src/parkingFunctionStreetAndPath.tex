@@ -1,0 +1,59 @@
+\documentclass[tikz,border=4pt,11pt]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{42,52,64}
+\definecolor{first}{RGB}{146,79,26}
+\definecolor{second}{RGB}{26,99,111}
+
+% The parking function a = (2,5,1,1,3).
+% Left: the one-way street with spots 1..5 (cars drive to the right) and the
+% final positions 3,1,4,5,2; curved arrows show the two cars that do not get
+% their preferred spot (car 4: spot 1 -> 3, car 5: spot 3 -> 4).
+% Right: the labelled Dyck path nneneneene; car i sits in column a_i, cars
+% increase upwards in each column, columns are numbered 1..5 below the grid.
+% The shaded cells are the area cells (area 3); they are the cars 4, 1, 5 on
+% the diagonal just above the main diagonal; cars 3 and 2 lie on the main
+% diagonal.  dinv = 4 (primary 45, 15; secondary 42, 52).
+% Numbers recomputed by parkingFunctionsExample.py.
+
+\begin{document}
+\begin{tikzpicture}[text=ink,line cap=round,line join=round]
+  \tikzset{
+    car/.style={draw=ink!80,fill=white,rounded corners=2pt,line width=.6pt,
+      minimum width=0.62cm,minimum height=0.5cm,inner sep=1pt,font=\normalsize},
+    spot/.style={draw=ink!60,line width=.6pt},
+    move/.style={draw=first,line width=1pt,-{Stealth[length=5pt]}},
+  }
+  % ---------------- left: the street ----------------
+  \begin{scope}[x=0.95cm,y=0.95cm,shift={(0,1.0)}]
+    \draw[ink!60,line width=.6pt] (0,0) -- (5,0);
+    \foreach \s in {0,...,5} { \draw[spot] (\s,0) -- (\s,0.75); }
+    \foreach \s in {1,...,5} {
+      \node[font=\small,text=ink!80] at (\s-0.5,-0.3) {$\s$};
+    }
+    \foreach \s/\c in {1/3,2/1,3/4,4/5,5/2} {
+      \node[car] (C\c) at (\s-0.5,0.38) {$\c$};
+    }
+    % preferred spot -> parked spot for the two displaced cars
+    \draw[move] (0.5,0.82) to[bend left=55] node[above,font=\small,text=first] {car $4$} (2.45,0.82);
+    \draw[move] (2.55,0.82) to[bend left=70] node[above,font=\small,text=first,pos=0.6] {car $5$} (3.5,0.82);
+  \end{scope}
+  % ---------------- right: the labelled Dyck path ----------------
+  \begin{scope}[x=0.75cm,y=0.75cm,shift={(8.4,0)}]
+    \foreach \x/\y in {0/1,1/2,2/3} { \fill[second!18] (\x,\y) rectangle (\x+1,\y+1); }
+    \draw[ink!20,line width=.4pt] (0,0) grid (5,5);
+    \draw[ink!45,dashed,line width=.6pt] (0,0) -- (5,5);
+    \draw[ink,line width=1.6pt] (0,0) -- (0,2) -- (1,2) -- (1,3) -- (2,3) -- (2,4)
+      -- (4,4) -- (4,5) -- (5,5);
+    \foreach \x/\y/\c in {0/1/4,1/2/1,2/3/5} {
+      \node[font=\normalsize] at (\x+0.5,\y+0.5) {$\c$};
+    }
+    \foreach \x/\y/\c in {0/0/3,4/4/2} {
+      \node[font=\normalsize,fill=white,inner sep=1.5pt] at (\x+0.5,\y+0.5) {$\c$};
+    }
+    \foreach \x in {1,...,5} {
+      \node[font=\small,text=ink!80] at (\x-0.5,-0.35) {$\x$};
+    }
+  \end{scope}
+\end{tikzpicture}
+\end{document}

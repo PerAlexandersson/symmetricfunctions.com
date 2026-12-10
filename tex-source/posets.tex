@@ -43,6 +43,24 @@ $(a,b,c)$.  For the antichain on $\{a,b,c\}$, every ordering is allowed, so
 there are $3!=6$ linear extensions.
 \end{example*}
 
+\begin{example*}[A four-element poset]
+Let $P$ be the poset on $\{a,b,c,d\}$ with cover relations $a\lessdot c$,
+$b\lessdot c$, and $b\lessdot d$; its Hasse diagram is drawn below.
+A linear extension must place $a$ before $c$, and $b$ before both $c$ and $d$.
+Hence $P$ has exactly the five linear extensions
+\[
+  (a,b,c,d),\quad (a,b,d,c),\quad (b,a,c,d),\quad (b,a,d,c),\quad (b,d,a,c),
+\]
+so that $e(P)=5$.  The other $19$ orderings of $\{a,b,c,d\}$ each violate at
+least one of the three cover relations.
+
+\begin{figure}
+\svgimg[width=0.25\textwidth]{svg-images/posetsNPoset.svg}{Hasse diagram of the four-element poset with covers a<c, b<c and b<d: a and b on the bottom row, c and d on the top row, and edges a-c, b-c, b-d.}
+\end{figure}
+The figure shows the Hasse diagram of $P$, with smaller elements lower.
+\end{example*}
+
+
 Counting linear extensions is difficult in general: \name{Graham Brightwell}
 and \name{Peter Winkler} prove that this counting problem is
 \#P-complete \cite{BrightwellWinkler1991}.  This is one reason why product
@@ -194,6 +212,18 @@ The maximal elements of these ideals are respectively
 which are precisely the antichains of the poset.
 \end{example*}
 
+\begin{example*}[The lattice of ideals]
+The five order ideals of the poset $a,b\lt c$, ordered by inclusion, form the
+lattice $J(P)$.  Its Hasse diagram, drawn next to that of $P$, is a diamond
+with an extra element on top: $\emptyset$ is covered by $\{a\}$ and $\{b\}$,
+which are both covered by $\{a,b\}$, which is covered by $\{a,b,c\}$.
+
+\begin{figure}
+\svgimg[width=0.6\textwidth]{svg-images/posetsIdealLattice.svg}{Hasse diagram of the poset P with a and b below c, next to the Hasse diagram of its lattice of order ideals J(P), which has five elements: the empty set, {a}, {b}, {a,b}, and {a,b,c}.}
+\end{figure}
+\end{example*}
+
+
 Independent sets of a graph or matroid can also be ordered by inclusion.  For
 a graph $G$, the independent sets form a down-set in the
 \hyperref[booleanLattice]{Boolean lattice} $2^{V(G)}$.  This poset is usually
@@ -217,6 +247,23 @@ Young-diagram poset.  The classical
 Equivalently, this is the Frame--Robinson--Thrall hook-length formula
 \cite{FrameRobinsonThrall}.  See also the
 \hyperref[prelimQHook]{$q$-hook formula}.
+
+\begin{example*}[The Young-diagram poset of $(3,2)$]
+Write $(i,j)$ for the box in row $i$ and column $j$.  The boxes of the shape
+$\lambda=(3,2)$ form the poset with covers
+$(1,1)\lessdot(1,2)$, $(1,1)\lessdot(2,1)$, $(1,2)\lessdot(1,3)$,
+$(1,2)\lessdot(2,2)$, and $(2,1)\lessdot(2,2)$.
+The hook lengths are $4,3,1$ in the first row and $2,1$ in the second, so
+\[
+  e(\lambda)=\frac{5!}{4\cdot3\cdot1\cdot2\cdot1}=\frac{120}{24}=5,
+\]
+which agrees with a direct count of the linear extensions of the poset below.
+
+\begin{figure}
+\svgimg[width=0.7\textwidth]{svg-images/posetsYoungDiagramPoset.svg}{The Young diagram of the partition (3,2) next to the Hasse diagram of its box poset, with minimum box (1,1), boxes (1,2) and (2,1) above it, and above those the boxes (1,3) and (2,2); (1,2) lies below both (1,3) and (2,2), and (2,1) lies below (2,2).}
+\end{figure}
+\end{example*}
+
 
 There is an analogous hook formula for
 \defin{rooted tree posets}\label{rootedTreePoset}.  If $T$ is a rooted tree
@@ -312,6 +359,14 @@ meet and join distribute over one another.  The lattices \(J(P)\) of order
 ideals are distributive, and Birkhoff's representation theorem says that
 every finite distributive lattice arises this way; see \cite{StanleyEC1}.
 
+For example, the Hasse diagram of $B_3$ has $8$ elements and $12$ cover
+relations, one for each way of adding a single element to a subset of $[3]$.
+
+\begin{figure}
+\svgimg[width=0.45\textwidth]{svg-images/posetsBooleanLattice.svg}{Hasse diagram of the Boolean lattice B_3: the empty set at the bottom, the three singletons, the three two-element subsets, and the set {1,2,3} at the top, with an edge whenever one subset is obtained from another by adding one element.}
+\end{figure}
+
+
 A \defin{series-parallel poset}\label{seriesParallelPoset} is built from
 one-element posets using two operations:
 \hyperref[disjointUnionPoset]{disjoint union}, also called parallel
@@ -339,6 +394,15 @@ incomparable to \(a,b,c\).  The induced subposet on
 \(\{a,b,c,d\}\) is exactly a \((3+1)\), so this poset is not
 $(3+1)$-free.
 \end{example*}
+
+The Hasse diagrams of the two posets of the previous example are shown below;
+the highlighted chain $a\lt b\lt c$ together with the isolated element $d$ is
+the forbidden induced subposet.
+
+\begin{figure}
+\svgimg[width=0.6\textwidth]{svg-images/posetsThreePlusOne.svg}{Two Hasse diagrams. Left: the poset with a and b each below both c and d, which is (3+1)-free. Right: the chain a<b<c with an isolated element d, which is not (3+1)-free; the chain is highlighted.}
+\end{figure}
+
 
 A poset is \defin{$(2+2)$-free}\label{twoPlusTwoFreePoset} if it has no
 induced subposet consisting of two disjoint two-element chains.  Equivalently,
