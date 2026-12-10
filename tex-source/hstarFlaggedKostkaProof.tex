@@ -33,6 +33,9 @@ polytope is \hyperref[rationalPolytope]{rational}, but in general not a
 \hyperref[latticePolytope]{lattice polytope}. Let $d=\dim P$. The following
 theorem shows that $f$ nevertheless has an
 \hyperref[hStarPolynomial]{$h^*$-polynomial} with nonnegative coefficients.
+The proof works in the algebra $A$ spanned by products of column minors of a matrix of
+indeterminates that respects the flags; its degree-$k$ part has dimension $f(k)$, and it
+is defined precisely in \hyperref[hstarFlaggedKostkaAlgebra]{the next subsection}.
 
 \begin{theorem}
 Suppose that $f(1)>0$. Then
@@ -42,7 +45,7 @@ Suppose that $f(1)>0$. Then
 where $h^*(t)=h^*_0+h^*_1t+\dotsb+h^*_dt^d$ has nonnegative integer
 coefficients, $h^*_0=1$ and $h^*(1)\geq1$. Moreover, there are linear
 combinations $L_0,\dotsc,L_d$ with integer coefficients of the tableaux of
-stretch one, regarded as elements of the algebra $A$ defined below, such that
+stretch one, regarded as elements of the algebra $A$, such that
 $h^*_j=\dim(A/(L_0,\dotsc,L_d))_j$ for all $j$.
 \end{theorem}
 
@@ -55,8 +58,8 @@ recovers the polynomiality of $f$, that is, the
 \name{Per Alexandersson} and \name{Ezgi Kantarcı Oğuz}
 \cite[Cor.~36]{AlexanderssonOguz2023x}. Since $h^*_1=f(1)-d-1$, the theorem
 also gives the inequality $d\leq f(1)-1$. For a rational polytope whose
-vertices become integral after dilation by $D$, \name{Richard P. Stanley}
-proved nonnegativity of the numerator over $(1-t^D)^{d+1}$
+vertices become integral after dilation by a positive integer $N$,
+\name{Richard P. Stanley} proved nonnegativity of the numerator over $(1-t^N)^{d+1}$
 \cite{StanleyDecompositions80}; nonnegativity over $(1-t)^{d+1}$ does not
 follow from it.
 
@@ -71,7 +74,7 @@ $h^*_j$ in the remark below as a number of tableaux of stretch $j$.
 
 The usual route to such a theorem degenerates the algebra $A$ to the normal
 semigroup ring of the integral points of the cone over $P$, applies Hochster's
-theorem to obtain the Cohen--Macaulay property, and then uses a degree-one
+theorem \cite{Hochster1972} to obtain the Cohen--Macaulay property, and then uses a degree-one
 system of parameters. We replace these steps by explicit bases. The algebra
 $A$ is in general not generated in degree one, so a regular sequence cannot
 be read off from a triangulation of $P$ with integral vertices. Instead, we
@@ -389,8 +392,10 @@ $A_F$, hence also on $A$, and a system of parameters of degree one. In the
 usual approach, this is a consequence of the Cohen--Macaulay property.
 
 \begin{remark}
-List the tableaux of stretch one as $T_0,\dotsc,T_{f(1)-1}$ in row-word order,
-reading rows from top to bottom. The argument also works with
+The \defin{row word} of a tableau is the word obtained by reading its rows from top to
+bottom, each row from left to right, and \defin{row-word order} is the lexicographic
+order of the row words. List the tableaux of stretch one as $T_0,\dotsc,T_{f(1)-1}$ in
+row-word order. The argument also works with
 $L_i=\sum_l s_i^l\Delta_{T_l}$ for independent indeterminates
 $s_0,\dotsc,s_d$, since the powers $s_i^l$ are distinct. Then $h^*_j$ is the
 number of tableaux $T$ of stretch $j$ such that $\Delta_T$ is not in the span
