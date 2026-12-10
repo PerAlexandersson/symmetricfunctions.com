@@ -373,12 +373,23 @@ formulas for skew Hall--Littlewood polynomials and branching measures.
 
 \name{Matja{\v{z}} Konvalinka} and \name{Aaron Lauve} prove a skew Pieri rule
 for the Hall--Littlewood $\hallLittlewoodP$ functions
-\cite{KonvalinkaLauve2012}.  Below is the simpler nonskew version.
+\cite{KonvalinkaLauve2012}.  Multiplication by $\elementaryE_r$ is classical:
+\[
+\hallLittlewoodP_\mu(\xvec;t) \elementaryE_r(\xvec)
+=
+\sum_{\lambda}
+\prod_{i\geq 1} \qbinom{\lambda'_i-\lambda'_{i+1}}{\lambda'_i-\mu'_i}_t
+\hallLittlewoodP_\lambda(\xvec;t),
+\]
+where the sum is over all $\lambda$ such that $\lambda/\mu$ is a vertical strip
+with $r$ boxes \cite[Ch.~III, (3.2)]{Macdonald1995}.
+The following is the nonskew version of the rule of Konvalinka and Lauve for
+multiplication by $\completeH_r = \schurS_r$.
 
 \begin{theorem}[See \cite[Thm.~1]{KonvalinkaLauve2012}]
 Let $\mu$ be a partition and $r \geq 0$. Then
 \[
-\hallLittlewoodP_\mu(\xvec;t) \elementaryE_r(\xvec)
+\hallLittlewoodP_\mu(\xvec;t) \completeH_r(\xvec)
 =
 \sum_{\substack{ \lambda \\ |\lambda/\mu| = r }}
 sk_{\lambda/\mu}(t) \hallLittlewoodP_\lambda(\xvec;t)
@@ -474,12 +485,16 @@ its reversal
  t^{\partitionN(\lambda)-\partitionN(\mu)-\partitionN(\nu)}
  c^{\lambda}_{\mu\nu}(t^{-1}),
 \]
-which \name{Ian G. Macdonald} calls the \defin{Hall polynomial}
-\cite[Ch.~II and Ch.~III, (3.6)]{Macdonald1995}.
+which \name{Ian G. Macdonald} calls the \defin{Hall polynomial}; see
+\cite[Ch.~II, (4.2), and Ch.~III, (3.6)]{Macdonald1995}.
 It is a polynomial in $t$ with integer coefficients, and
 $g^{\lambda}_{\mu\nu}=g^{\lambda}_{\nu\mu}$.
+If the Littlewood--Richardson coefficient $c^{\lambda}_{\mu\nu}(0)$ is zero,
+then $g^{\lambda}_{\mu\nu}=0$; otherwise $g^{\lambda}_{\mu\nu}(t)$ has degree
+$\partitionN(\lambda)-\partitionN(\mu)-\partitionN(\nu)$ and leading
+coefficient $c^{\lambda}_{\mu\nu}(0)$ \cite[Ch.~II, (4.3)]{Macdonald1995}.
 
-\begin{theorem}[See {\cite[Ch.~II]{Macdonald1995}}]
+\begin{theorem}[See {\cite[Ch.~II, (4.3)]{Macdonald1995}}]
 The number of subgroups of type $\mu$ and cotype $\nu$ in
 a finite abelian $p$-group of type $\lambda$ is $g^{\lambda}_{\mu\nu}(p)$.
 \end{theorem}
@@ -877,8 +892,11 @@ $\hallLittlewoodH_\mu(\xvec;t)$ in the formula above.
 The symmetric functions above are the type $A$ Hall--Littlewood polynomials.
 There are analogous Hall--Littlewood polynomials for other reduced root
 systems, where partitions are replaced by dominant weights and the Weyl-group
-symmetrization uses the positive roots of the root system; see
-\cite[Ch.~V, \S5]{Macdonald1995}.  From the Macdonald-polynomial point of
+symmetrization uses the positive roots of the root system.  They arise as
+spherical functions on $p$-adic groups: for $\mathrm{GL}_n$ these are the
+Hall--Littlewood polynomials \cite[Ch.~V, \S3]{Macdonald1995}, and
+\cite[Ch.~V, \S5]{Macdonald1995} uses this to treat the group
+$\mathrm{GSp}_{2n}$ of symplectic similitudes.  From the Macdonald-polynomial point of
 view, these are the $q=0$ specialization of the root-system
 \hyperref[macdonaldP]{Macdonald polynomials}.
 
