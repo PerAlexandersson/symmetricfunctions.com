@@ -1,0 +1,424 @@
+\metatitle{Nonnegative h*-polynomials of stretched flagged skew Kostka coefficients}
+\metadescription{A proof by straightening and explicit product bases, formalized in Lean, that the h*-polynomial of a stretched flagged skew Kostka coefficient has nonnegative coefficients, without Cohen-Macaulay theory.}
+
+
+\section[hstarFlaggedKostkaProof]{Nonnegative $h^*$-polynomials of stretched flagged skew Kostka coefficients}
+
+\begin{remark}
+This proof was found with the help of AI assistants (OpenAI Codex and
+Anthropic Claude), and this write-up was prepared with Anthropic Claude. It
+is formalized in Lean; see the last subsection.
+\end{remark}
+
+Let $\lambda/\mu$ be a \hyperref[skewShapeDefinition]{skew shape} with $r$ rows,
+let $\alpha=(\alpha_1,\dotsc,\alpha_m)\in\setN^m$, and let
+$\avec=(a_1,\dotsc,a_r)$ and $\bvec=(b_1,\dotsc,b_r)$ be weakly increasing
+sequences with $1\leq a_j\leq b_j\leq m$. The
+\hyperref[flaggedKostkaCoefficientDefinition]{flagged skew Kostka coefficient}
+$K_{\lambda/\mu,\alpha}(\avec,\bvec)$ is the number of
+\hyperref[semistandardYoungTableau]{semistandard Young tableaux} of shape
+$\lambda/\mu$ and content $\alpha$ whose entries in row $j$ lie in
+$\{a_j,\dotsc,b_j\}$ for every $j$. We stretch the shape and the content and
+keep the flags:
+\[
+ f(n)\coloneqq K_{n\lambda/n\mu,\,n\alpha}(\avec,\bvec),\qquad n\geq0,
+\]
+so that $f(0)=1$, counting the empty tableau. By
+\hyperref[flaggedGTBijection]{the flagged Gelfand--Tsetlin bijection}, $f(n)$
+is the number of lattice points in $nP$, where $P$ is the flagged
+\hyperref[weightRestrictedGTPolytope]{Gelfand--Tsetlin polytope}. It is a
+\hyperref[rationalPolytope]{rational polytope}, in general not a
+\hyperref[latticePolytope]{lattice polytope}. Let $d=\dim P$.
+
+\begin{theorem}
+Suppose that $f(1)>0$. Then
+\[
+ \sum_{n\geq0}f(n)\,t^n=\frac{h^*(t)}{(1-t)^{d+1}},
+\]
+where $h^*(t)=h^*_0+h^*_1t+\dotsb+h^*_dt^d$ has nonnegative integer
+coefficients, $h^*_0=1$ and $h^*(1)\geq1$. Moreover, there are linear
+combinations $L_0,\dotsc,L_d$ with integer coefficients of the tableaux of
+stretch one, regarded as elements of the algebra $A$ defined below, such that
+$h^*_j=\dim(A/(L_0,\dotsc,L_d))_j$ for all $j$.
+\end{theorem}
+
+Expanding $(1-t)^{-d-1}$ gives
+$f(n)=\sum_{i=0}^d h^*_i\binom{n+d-i}{d}$ for all $n\geq0$. Hence $f$ is a
+polynomial of degree exactly $d$, also at $n=0$. This recovers the
+polynomiality of $f$ proved by \name{Per Alexandersson} and
+\name{Ezgi Kantarcı Oğuz} \cite[Cor.~36]{AlexanderssonOguz2023x}, the
+\hyperref[periodCollapse]{period collapse} of $P$. The linear coefficient is
+$h^*_1=f(1)-d-1$, so the theorem contains the inequality $d\leq f(1)-1$. For
+a rational polytope whose vertices become integral after dilation by $D$,
+\name{Richard P. Stanley} proved nonnegativity of the numerator over
+$(1-t^D)^{d+1}$ \cite{StanleyDecompositions80}; the statement over
+$(1-t)^{d+1}$ does not follow from it.
+
+For straight shapes without flags, \name{Alexey Garber}, \name{Igor Pak} and
+\name{Zachary Slonim} use the nonnegativity of $h^*$ for
+\hyperref[kostkaStretched]{stretched Kostka coefficients}, which they derive
+from work of \name{Benjamin J. Howard} and \name{Tyrrell B. McAllister}
+\cite[Lemma~1.3 and Sec.~5]{GarberPakSlonim2026x}, \cite[Props.~3.3 and~3.5]{HowardMcAllister2011}. To our knowledge, the
+theorem is new for skew shapes and for flags, and so is the description of
+$h^*_j$ by kept tableaux in the remark below.
+
+The usual route to such a theorem degenerates the algebra $A$ to the normal
+semigroup ring of the lattice points of the cone over $P$, applies Hochster's
+theorem to obtain the Cohen--Macaulay property, and then uses a degree-one
+system of parameters. We replace these steps by explicit bases. The algebra $A$
+is in general not generated in degree one, so a regular sequence cannot be
+read off from a triangulation of $P$ by lattice points. Instead, we start from
+multipliers of a common degree $D$ that come from a rational triangulation of
+$P$, and replace them one at a time by elements of degree one.
+
+
+\subsection[hstarFlaggedKostkaAlgebra]{The algebra of flagged minors}
+
+Let $Z=(z_{i,j})$ be the $m\times r$ matrix with $z_{i,j}$ an indeterminate if
+$a_j\leq i\leq b_j$ and $z_{i,j}=0$ otherwise. Its rows are indexed by letters
+and its columns by the rows of the shape. For a column $c$ of $\lambda/\mu$ let
+$J_c$ be its set of rows, and for $I\subseteq[m]$ with $|I|=|J_c|$ let
+$p^{(c)}_I=\det Z_{I,J_c}$, with $I$ in increasing order. A \defin{balanced
+product of degree $n$} is a product of minors $p^{(c)}_I$ in which every
+column $c$ of $\lambda/\mu$ occurs exactly $n$ times and the sets $I$ contain
+every letter $i$ exactly $n\alpha_i$ times in total. Since the columns of
+$n\lambda/n\mu$ are $n$ copies of the columns of $\lambda/\mu$, a balanced
+product of degree $n$ is the product $\Delta_T$ of the column minors of a
+filling $T$ of $n\lambda/n\mu$ with strictly increasing columns and content
+$n\alpha$. Let $A_n$ be the span of the balanced products of degree $n$, with
+$A_0=\setC$. Products of balanced products are balanced, so
+$A=\bigoplus_{n\geq0}A_n$ is a graded subalgebra of $\setC[Z]$.
+
+For a tableau $T$ let $e_{i,j}(T)$ be the number of entries $i$ in row $j$, and
+write $\mathbf{z}^{e}=\prod_{i,j}z_{i,j}^{e_{i,j}}$. Give $z_{i,j}$ the weight
+$ij$.
+
+\begin{lemma}
+The elements $\Delta_T$, for the flagged semistandard tableaux $T$ of shape
+$n\lambda/n\mu$ and content $n\alpha$, form a basis of $A_n$. In particular
+$\dim A_n=f(n)$. The part of $\Delta_T$ of largest weight is the single
+monomial $\mathbf{z}^{e(T)}$, with coefficient $1$.
+\end{lemma}
+
+\begin{proof}
+For a column with rows $j_1<\dotsb<j_h$ and entries $i_1<\dotsb<i_h$, the sum
+$\sum_s i_s\,j_{\pi(s)}$ over the permutations $\pi$ is largest only for the
+identity, by the rearrangement inequality. If $T$ satisfies the flags, the
+diagonal term of each column minor is nonzero, which proves the last
+statement. The monomial $\mathbf{z}^{e(T)}$ records the multiset of entries in
+each row, which determines $T$, so these $\Delta_T$ are linearly independent.
+For spanning, replace $Z$ by a matrix of indeterminates without zeros. The
+products of column minors of semistandard fillings then span the skew Schur
+module \cite[Sec.~1.2]{DentTange2019}, and the straightening preserves the
+content. Setting the entries outside the flags to zero, it remains to see
+that $\Delta_T=0$ for a semistandard $T$ violating the flags. A nonzero term of
+a column minor is a bijection $\sigma$ from the rows of the column to its
+entries with $a_j\leq\sigma(j)\leq b_j$. If $j<j'$ and $\sigma(j)>\sigma(j')$,
+then $a_j\leq a_{j'}\leq\sigma(j')<\sigma(j)\leq b_j\leq b_{j'}$, so
+exchanging the two values gives another such bijection. Repeating this gives
+the increasing bijection, which therefore satisfies the flags.
+\end{proof}
+
+Let $C\subseteq\setR^{1+mr}$ be the cone of all $(n,e)$ with $n\geq0$,
+$e\geq0$, $e_{i,j}=0$ for $i\notin[a_j,b_j]$,
+$\sum_ie_{i,j}=n(\lambda_j-\mu_j)$, $\sum_je_{i,j}=n\alpha_i$, and
+\[
+ n\mu_{j+1}+\sum_{i'\leq i}e_{i',j+1}\ \leq\ n\mu_j+\sum_{i'<i}e_{i',j}
+ \qquad(1\leq j<r,\ 1\leq i\leq m).
+\]
+The lattice points of $C$ are exactly the vectors $(n,e(T))$ for the flagged
+tableaux $T$ of stretch $n$. Indeed, given an integral point, fill row $j$ of
+$n\lambda/n\mu$ with $e_{i,j}$ copies of each letter $i$ in increasing order.
+The displayed inequality says that the entries at most $i$ in row $j+1$ lie
+below entries at most $i-1$ of row $j$ or below $n\mu$, which is column
+strictness. The cumulative sums $\mu_j+\sum_{i'\leq i}e_{i',j}$ identify the
+slice $n=1$ of $C$ with $P$, so $\dim C=d+1$. If $n=0$ then $e=0$, so $C$ is
+pointed. Let $S$ be the set of lattice points of $C$, and write $\Delta_u$ for
+$\Delta_T$ when $u=(n,e(T))$, and $\lvert u\rvert=n$.
+
+
+\subsection[hstarFlaggedKostkaProductBasis]{A product basis from a colored triangulation}
+
+If $\lambda=\mu$, then $f(n)=1$ for all $n$, $d=0$ and $h^*(t)=1$. From now on
+$\lambda\neq\mu$, and $f(1)>0$, so $P$ is nonempty.
+
+We identify $P$ with the slice $n=1$ of $C$. For each nonempty face $G$ of
+$P$ let $\beta_G$ be the average of the vertices of $G$. Choose an integer
+$D\geq1$ such that every $D\beta_G$ is integral, and let $w_G=D\beta_G\in S$.
+We give $w_G$ the
+\defin{color} $\dim G$. The cones spanned by $w_{G_0},\dotsc,w_{G_d}$, for the
+complete flags $G_0\subset G_1\subset\dotsb\subset G_d=P$ of faces, form the
+cone over the barycentric subdivision of $P$. Each of these maximal cones is
+simplicial and has exactly one ray of each color $0,\dotsc,d$. The subdivision
+is regular, since it is obtained by pulling the barycenters in order of
+decreasing dimension, and pulling preserves regularity
+\cite[Lemma~2.1(1)]{HaasePaffenholzPiechnikSantos2014}. Thus
+there are linear functions $\ell_\sigma$ on the span of $C$, one for each
+maximal cone $\sigma$, such that $\varphi=\max_\sigma\ell_\sigma$ satisfies
+$\ell_\sigma(v)=\varphi(v)$ if and only if $v\in\sigma$, for $v\in C$. After
+scaling, $\varphi$ is integral on $S$. Since $\varphi$ is convex and
+homogeneous, $\varphi(v_1+\dotsb+v_s)\leq\varphi(v_1)+\dotsb+\varphi(v_s)$.
+
+Choose $\xi$ in the relative interior of $C$ outside the span of every facet of
+every maximal cone, with the values $\ell_\sigma(\xi)$ pairwise distinct, and
+order the maximal cones by decreasing $\ell_\sigma(\xi)$. For $u\in C$ and all
+small $\epsilon>0$, the point $u+\epsilon\xi$ lies in the interior of one
+maximal cone $\sigma(u)$, the cone where $\ell_\sigma(u)+\epsilon\ell_\sigma(\xi)$
+attains the maximum $\varphi(u+\epsilon\xi)$. For small $\epsilon$ only the
+cones containing $u$ compete, so $\sigma(u)$ is the first cone that contains
+$u$. Write $\xi=\sum_i\xi_iw_i$ in the rays
+$w_0,\dotsc,w_d$ of $\sigma$, where $w_i$ has color $i$. Then $\sigma(u)=\sigma$
+exactly when $u=\sum_ic_iw_i$ with all $c_i\geq0$ and $c_i>0$ whenever
+$\xi_i<0$. Splitting each $c_i$ into an integer part and a remainder in $[0,1)$
+if $\xi_i>0$, and in $(0,1]$ if $\xi_i<0$, every $u\in S$ has a unique
+representation
+\[
+ u=p+\sum_{i=0}^d b_iw_i,\qquad b\in\setN^{d+1},
+\]
+where $w_i$ are the rays of $\sigma(u)$, $p\in S$ and $\sigma(p)=\sigma(u)$.
+This is a half-open decomposition in the sense of \name{Matthias Köppe} and
+\name{Sven Verdoolaege} \cite{KoppeVerdoolaege2008}. Let $H$ be the finite set
+of points $p$ that occur. Since $C$ is pointed, $-\xi\notin\sigma$, so some
+$\xi_i>0$ and $\lvert p\rvert<(d+1)D$ for every $p\in H$. Conversely, every pair
+$(p,b)\in H\times\setN^{d+1}$ occurs, for $u=p+\sum_ib_iw_i$ with the rays of
+$\sigma(p)$.
+
+Let $K=\setC(q,x)$ for two indeterminates $q,x$, let $A_K=A\otimes K$, and let
+$W(u)=\sum_{i,j}ij\,e_{i,j}$ for $u=(n,e)$. For $0\leq i\leq d$ put
+\[
+ Y_i=\sum_{\dim G=i}x^{\varphi(w_G)}q^{W(w_G)}\Delta_{w_G}\in(A_K)_D .
+\]
+
+\begin{proposition}
+The elements $Y^b\Delta_p=Y_0^{b_0}\dotsm Y_d^{b_d}\Delta_p$ with
+$b\in\setN^{d+1}$ and $p\in H$ form a basis of $A_K$ over $K$.
+\end{proposition}
+
+\begin{proof}
+Fix $n$. By the decomposition above, the elements of degree $n$ are indexed by
+the pairs $(p,b)$ with $\lvert p\rvert+D(b_0+\dotsb+b_d)=n$, and their number
+is $\lvert S_n\rvert=f(n)=\dim(A_K)_n$. It suffices to prove that they are
+linearly independent.
+
+Apply the substitution $z_{i,j}\mapsto q^{-ij}z_{i,j}$ and multiply $\Delta_u$
+by $q^{W(u)}$. By the lemma, the result $\tilde\Delta_u$ lies in
+$\setC[q][Z]$ and equals $\mathbf{z}^{e(u)}$ at $q=0$.
+The substitution is an automorphism of $K[Z]$, and it maps
+$x^{\varphi(p)}q^{W(p)}Y^b\Delta_p$ to
+\[
+ x^{\varphi(p)}\tilde\Delta_p\prod_{i=0}^d\Bigl(\sum_{\dim G=i}
+ x^{\varphi(w_G)}\tilde\Delta_{w_G}\Bigr)^{b_i}.
+\]
+Let $N$ be the square matrix whose row $(p,b)$ lists the coefficients of the
+monomials $\mathbf{z}^{e(v)}$, $v\in S_n$, in this element.
+Its entries lie in $\setC[x^{\pm1},q]$, and $\det N\neq0$ implies the
+independence. Set $q=0$. Every product of monomials $\mathbf{z}^{e(s)}$ is the
+monomial $\mathbf{z}^{e(v)}$ of the sum $v$ of the points $s$. So the entry
+in column $v$ is a sum over the ways of writing $v=p+\sum s$, where the
+summands $s$ are rays $w_G$ with the colors prescribed by $b$, of multinomial
+coefficients times $x^{\varphi(p)+\sum\varphi(s)}$. Divide column $v$ by
+$x^{\varphi(v)}$. For any maximal cone $\tau\ni v$, the new exponent is
+$\varphi(p)-\ell_\tau(p)+\sum_s(\varphi(s)-\ell_\tau(s))\geq0$, and it is zero
+exactly when $p$ and all summands lie in $\tau$. Now set $x=0$.
+
+A surviving term in column $v$ has $p\in\sigma(v)$, so $\sigma(p)$ comes no
+later than $\sigma(v)$. Order rows by $\sigma(p)$ and columns by $\sigma(v)$.
+The matrix is block triangular, and in a diagonal block $\sigma(p)=\sigma(v)=\sigma$
+all summands are rays of $\sigma$. Since $\sigma$ has one ray of each color, the
+only surviving term of row $(p,b)$ takes $b_i$ copies of the ray of color $i$,
+with coefficient $1$, and lands in the column $v=p+\sum_ib_iw_i$ paired with
+$(p,b)$ by the decomposition. Hence each diagonal block is a permutation
+matrix, the determinant after both specializations is $\pm1$, and
+$\det N\neq0$.
+\end{proof}
+
+
+\subsection[hstarFlaggedKostkaPowers]{Powers in the ideal generated in degree one}
+
+Let $J=A_1A$. We use a property of
+\hyperref[matroidDefinition]{matroids}: if $M_1,\dotsc,M_s$ are matroids on
+$[m]$, then every lattice point of the Minkowski sum of their base polytopes
+is a sum of indicator vectors of bases $B_1,\dotsc,B_s$ of $M_1,\dotsc,M_s$
+This is a consequence of the matroid union theorem \cite[Ch.~11]{Oxley2011}.
+
+\begin{lemma}
+Every balanced product $g$ of positive degree has a power in $J$. In
+particular, some power of each $Y_i$ lies in $JA_K$.
+\end{lemma}
+
+\begin{proof}
+Let $g$ have degree $n$, and let $\mathcal{B}_c$ be the set of subsets $I$
+with $p^{(c)}_I$ a factor of $g$. We use descending induction on
+$\sum_c\lvert\mathcal{B}_c\rvert$, which is bounded. We may assume $g\neq0$.
+
+Suppose first that every $\mathcal{B}_c$ is the set of bases of a matroid
+$M_c$. The $n$ factors of $g$ at column $c$ are bases of $M_c$, and all
+factors together have content $n\alpha$. Dividing by $n$, we see that $\alpha$
+is a lattice point of the Minkowski sum of the base polytopes. Hence $\alpha$ is the content of bases $I_c\in\mathcal{B}_c$,
+one for each $c$. Then $\prod_cp^{(c)}_{I_c}\in A_1$ divides $g$, the quotient
+is a balanced product of degree $n-1$, and $g\in J$.
+
+Otherwise some $\mathcal{B}_c$ fails the basis exchange axiom: there are
+$I,I'\in\mathcal{B}_c$ and $a\in I\setminus I'$ such that $I-a+b'\notin\mathcal{B}_c$
+for all $b'\in I'\setminus I$. The Grassmann--Plücker relation \cite{Fulton1997}
+\[
+ p^{(c)}_Ip^{(c)}_{I'}=\sum_{b'\in I'\setminus I}\pm\,p^{(c)}_{I-a+b'}\,
+ p^{(c)}_{I'-b'+a}
+\]
+applied to these two factors in one copy of $g$ writes
+$g^2=\sum_{b'}\pm g_{b'}$ with balanced products $g_{b'}$. Each $g_{b'}$
+contains the other copy of $g$ and the new set $I-a+b'$ at column $c$, so its
+supports are strictly larger. By induction each $g_{b'}$ is nilpotent in
+$A/J$. A sum of nilpotent elements of a commutative ring is nilpotent, so
+$g^2$ and hence $g$ is nilpotent in $A/J$.
+
+Each $Y_i$ is a linear combination of balanced products $\Delta_{w_G}$, each
+nilpotent in $A_K/JA_K$, so $Y_i$ is nilpotent there as well.
+\end{proof}
+
+
+\subsection[hstarFlaggedKostkaReplacement]{Replacing the multipliers one at a time}
+
+\begin{lemma}
+Let $B=\bigoplus_{n\geq0}B_n$ be a commutative graded algebra over an infinite
+field $F$ with $B_0=F$ and $\dim B_n<\infty$. Let $y_1,\dotsc,y_g\in B$ be
+homogeneous of positive degrees and $H\subset B$ a finite set of homogeneous
+elements such that the products $y_1^{\beta_1}\dotsm y_g^{\beta_g}h$, with
+$\beta\in\setN^g$ and $h\in H$, form a basis of $B$ over $F$. Let $D=\deg y_g$, and
+suppose that $y_g^N\in B_1B$ for some $N$. Then for every $L$ in $B_1$ outside
+the zero set of a nonzero polynomial, there is a finite set $H'$ of
+homogeneous elements such that the products
+$y_1^{\beta_1}\dotsm y_{g-1}^{\beta_{g-1}}L^\gamma h'$ form a basis of $B$,
+\[
+ \sum_{h'\in H'}t^{\deg h'}=\frac{1-t}{1-t^D}\sum_{h\in H}t^{\deg h},
+\]
+and $\max\deg h'\leq\max\deg h+1-D$.
+\end{lemma}
+
+\begin{proof}
+Let $M=B/(y_1,\dotsc,y_{g-1})B$ and $V=M/(y_g-1)M$. In the given basis,
+$(y_1,\dotsc,y_{g-1})B$ is spanned by the products with some $\beta_i>0$,
+$i<g$. Hence $M$ is a free graded module over $F[y]$, $y=y_g$, with basis
+$H$, and $V$ is an $F$-algebra with basis $H$. Write
+$Lh=\sum_{h'}U_{h',h}\,h'$ in $M$. The entry $U_{h',h}\in F[y]$ is
+homogeneous of degree $\deg h+1-\deg h'$, so every term of $\det U$ is
+homogeneous of degree $\lvert H\rvert$ and $\det U=\kappa y^{\lvert H\rvert/D}$
+for a scalar $\kappa$. At $y=1$ we see that $\kappa$ is the determinant of
+multiplication by $L$ on $V$.
+
+Write $y^N=\sum_aT_ar_a$ with $T_a$ in a basis of $B_1$ and $r_a\in B$; in $V$
+this reads $1=\sum_aT_ar_a$. Over an algebraic closure the commuting
+multiplication operators on $V$ have a common triangular basis, and each
+diagonal position gives an algebra homomorphism $\chi$ from $V$ to the
+algebraic closure. Since $\chi(1)=1$, some $\chi(T_a)\neq0$. For
+$L=\sum_ac_aT_a$, the determinant of multiplication by $L$ on $V$ is the
+product of the nonzero linear forms $\sum_ac_a\chi(T_a)$, a nonzero polynomial
+in the $c_a$. Choose $c$ outside its zero set, so $\kappa\neq0$.
+
+Then $\det U\neq0$, and $U\operatorname{adj}(U)=(\det U)I$ gives
+$y^{\lvert H\rvert/D}M\subseteq LM$. So multiplication by $L$ is injective on
+$M$ and $M/LM$ is finite-dimensional, with Hilbert series
+$(1-t)\sum_ht^{\deg h}/(1-t^D)$. Comparing degrees in
+$Q(t)(1-t^D)=(1-t)\sum_ht^{\deg h}$, where $Q$ is this polynomial, gives the
+degree bound. Let $H'$ consist of homogeneous lifts to $B$ of a homogeneous
+basis of $M/LM=B/(y_1,\dotsc,y_{g-1},L)B$. By induction on the degree, the
+products in the statement span $B$, since the ideal is spanned by multiples of
+lower-degree elements. Their number in degree $n$ is the coefficient of $t^n$
+in $Q(t)/((1-t)\prod_{i<g}(1-t^{\deg y_i}))$, which is $\dim B_n$ by the old
+basis. Hence they form a basis.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Start with the basis of the proposition, with multipliers $Y_0,\dotsc,Y_d$ of
+degree $D$ and labels of degree at most $(d+1)D-1$. By the previous lemma some
+power of each $Y_i$ lies in $A_1A_K$. Apply the replacement lemma $d+1$
+times, to $Y_d$, then $Y_{d-1}$, and so on, choosing each $L_i$ with integer
+coefficients in the basis of $A_1$ given by the tableaux of stretch one. When
+$\rho$ multipliers of degree $D$ remain, the labels have degree at most
+$\rho(D-1)+d$, by the degree bound. At the end $A_K$ has a basis
+$L_0^{\gamma_0}\dotsm L_d^{\gamma_d}h$, $h\in H''$, with all labels of degree
+at most $d$. Hence
+\[
+ \sum_{n\geq0}f(n)t^n=\frac{\sum_{h\in H''}t^{\deg h}}{(1-t)^{d+1}},
+\]
+and $h^*(t)=\sum_{h\in H''}t^{\deg h}$ is the Hilbert series of
+$A_K/(L_0,\dotsc,L_d)$, which has the same dimensions as
+$A/(L_0,\dotsc,L_d)$. Its constant term is $\dim A_0=1$, and
+$h^*(1)=\lvert H''\rvert\geq1$.
+\end{proof}
+
+The basis shows that $A_K$ is a free module over $K[L_0,\dotsc,L_d]$, so
+$L_0,\dotsc,L_d$ is a regular sequence on $A_K$, and hence on $A$, and a
+system of parameters of degree one.
+In the usual approach this is a consequence of the Cohen--Macaulay
+property.
+
+\begin{remark}
+List the tableaux of stretch one as $T_0,\dotsc,T_{k-1}$ in row-word order,
+reading rows from top to bottom. The argument also works with
+$L_i=\sum_a s_i^a\Delta_{T_a}$ for independent indeterminates $s_0,\dotsc,s_d$,
+since the powers $s_i^a$ are distinct. Then $h^*_j$ is the number of tableaux
+$T$ of stretch $j$ such that $\Delta_T$ is not in the span of
+$L_0A_{j-1}+\dotsb+L_dA_{j-1}$ and the $\Delta_{T'}$ for the tableaux $T'$
+before $T$ in row-word order. Through the leading monomials, these ranks are
+computed from signed counts of permutations within the columns of tableaux.
+\end{remark}
+
+
+\subsection[hstarFlaggedKostkaExample]{An example}
+
+Let $\lambda=(2,2,2)$, $\mu=\emptyset$, $\alpha=(1,1,1,1,1,1)$, with no flag
+restrictions. Then $f(n)=\binom{n+4}{4}+\binom{n+2}{4}$, with
+$f(0),\dotsc,f(4)=1,5,16,40,85$, so $d=4$ and $h^*(t)=1+t^2$.
+
+Since $h^*_1=0$, the forms $L_0,\dotsc,L_4$ span $A_1$, and
+$(L_0,\dotsc,L_4)_2=A_1A_1$ is spanned by at most $\binom{6}{2}=15$ products,
+while $\dim A_2=16$. So $A$ is not generated in degree one. A direct
+computation shows that the tableau kept in degree two, the first one in
+row-word order whose $\Delta_T$ is not in $A_1A_1$, is
+\begin{figure}
+\ytableaushort{1123,2445,3566}
+\end{figure}
+The computation also shows that this tableau is one of the two lattice points
+of $2P$ that are not sums of two lattice points of $P$.
+
+No lattice polytope $Q$ with Ehrhart polynomial $f$ has the
+\hyperref[integerDecompositionProperty]{integer decomposition property}, let
+alone a unimodular triangulation, so $h^*$ cannot be explained by such a
+model. Such a $Q$ has dimension
+$4$ and exactly $5$ lattice points, so it is a simplex whose lattice points are
+its vertices. There are at most $15$ sums of two of them, while $2Q$ has $16$
+lattice points, so $Q$ fails the integer decomposition property. For the same
+reason no graded algebra with Hilbert function $f$ is generated in degree
+one.
+
+
+\subsection[hstarFlaggedKostkaLean]{Formal verification}
+
+The theorem is formalized in Lean~4 with Mathlib, in the repository
+AlexanderssonFormalizations, directory
+\texttt{Papers/FlaggedSkewKostka/FlaggedSkewKostka/Straightening}. The main
+statement is \texttt{FlaggedSkewKostka.coeff\_hilbertNumerator\_nonneg} in
+\texttt{HStarFinal.lean}. For every shape, content and pair of weakly
+increasing flags with $f(1)>0$, it states that every coefficient of
+$(1-t)^{d+1}\sum_{n\geq0}f(n)t^n$ is nonnegative, where $f(n)$ is the number of
+flagged tableaux and $d$ the dimension of the flagged Gelfand--Tsetlin
+polytope. The same file proves that the coefficients vanish above $d$ and that
+the numerator is an integer polynomial of degree at most $d$
+(\texttt{coeff\_hilbertNumerator\_eq\_zero\_of\_dim\_lt},
+\texttt{exists\_numeratorPolynomial}), and that $f$ is a polynomial of degree
+$d$ at every $n\geq0$
+(\texttt{FlaggedSkewKostka.Straightening.exists\_stretchingPolynomial\_all}).
+The theorem
+\texttt{FlaggedSkewKostka.Straightening.HStarAssembly.coeff\_eq\_card} in
+\texttt{HStar.lean} identifies $h^*_j$ with the number of tableaux of stretch
+$j$ kept by the rule of the remark. The repository records a build and an
+axiom audit of these endpoints that reports only the standard axioms
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+The formal proof follows the route of this page: the algebra of minors, the
+colored subdivision with half-open boxes, the product basis from a
+nonvanishing determinant, replacement by linear forms with fresh
+indeterminates, and the rank count. Its replacement step uses a pivot
+matching between labels instead of the determinant argument above. The
+computations in the example are not part of the formalization.

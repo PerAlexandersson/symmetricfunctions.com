@@ -1,0 +1,16 @@
+\documentclass[tikz,border=0mm]{standalone}
+\definecolor{iconblue}{RGB}{70,140,255}
+
+\begin{document}
+\begin{tikzpicture}[line width=1.2mm,line cap=round,line join=round]
+  \useasboundingbox (-1,-1) rectangle (1,1);
+  \draw[rounded corners=0.25cm] (-0.9,-0.9) rectangle (0.9,0.9);
+
+  % Nonnegative coefficients of an h*-polynomial drawn as bars above a
+  % baseline.
+  \draw (-0.65,-0.55) -- (0.65,-0.55);
+  \foreach \x/\h in {-0.45/0.25,-0.15/0.75,0.15/0.95,0.45/0.45} {
+    \fill[iconblue] (\x-0.1,-0.55) rectangle (\x+0.1,-0.55+\h);
+  }
+\end{tikzpicture}
+\end{document}
