@@ -41,6 +41,33 @@ for the $q$-multinomial coefficients:
 For proofs, see the lecture notes by \name{Dominique Foata} and
 \name{Guo-Niu Han} \cite{FoataHan2011QSeries}.
 
+\begin{example*}[Lattice paths in a box]
+Read a binary word $w\in BW(n,k)$ from left to right as a lattice path from
+$(0,0)$ to $(n-k,k)$, in which each $0$ is an east step and each $1$ is a
+north step.  An inversion $i\lt j$ with $w_i=1$ and $w_j=0$ is a north step
+followed later by an east step; it corresponds to the unit cell in the row of
+the north step and the column of the east step, and this cell lies below the
+path.  Every cell of the $k\times(n-k)$ box below the path arises in this way
+exactly once.  Hence $\inv(w)=\area(w)$, the number of cells below the path,
+and
+\[
+  \qbinom{n}{k}_q=\sum_{w\in BW(n,k)} q^{\area(w)}.
+\]
+For $n=4$ and $k=2$ there are six paths in a $2\times 2$ box.
+
+\begin{figure}
+\svgimg[width=0.8\textwidth]{svg-images/qAnalogsBinomialPaths.svg}{Six lattice paths from the lower left to the upper right corner of a 2 by 2 box, with the cells below each path shaded. The words 0011, 0101, 0110, 1001, 1010 and 1100 have 0, 1, 2, 2, 3 and 4 shaded cells, giving the weights q^0, q^1, q^2, q^2, q^3 and q^4.}
+\end{figure}
+The figure shows each path with its word, the shaded cells below it, and its
+weight $q^{\area(w)}$.  The areas are $0,1,2,2,3,4$, so
+\[
+  \qbinom{4}{2}_q=1+q+2q^2+q^3+q^4
+  =\frac{[4]_q[3]_q}{[2]_q}=(1+q^2)(1+q+q^2),
+\]
+in agreement with the definition.
+\end{example*}
+
+
 \subsection[almkvistPartitionPolynomials]{Bounded-multiplicity partition polynomials}
 
 The coefficient of $q^k$ in

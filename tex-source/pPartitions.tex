@@ -224,6 +224,65 @@ The expansion of $\pPartition_{(P,w)}(\xvec)$ in the
 where $\DES(\pi)$ is the \hyperref[descentSet]{descent set} of $\pi$.
 For a reference of this result, see \cite[Eq. (7.95)]{StanleyEC2}.
 
+\begin{example*}[A labeled poset with strict and weak covers]
+Let $P$ be the poset on $\{a,b,c,d\}$ with cover relations $a\lessdot c$,
+$b\lessdot c$ and $b\lessdot d$, labeled by
+\[
+  w(a)=2,\quad w(b)=3,\quad w(c)=1,\quad w(d)=4.
+\]
+This labeling is not natural.  The label decreases along $a\lessdot c$ and
+$b\lessdot c$, so a $(P,w)$-partition satisfies $f(a)\lt f(c)$ and
+$f(b)\lt f(c)$, while along $b\lessdot d$ we only need $f(b)\leq f(d)$.
+
+\begin{figure}
+\svgimg[width=0.6\textwidth]{svg-images/pPartitionsLabeledNPoset.svg}{Hasse diagram of the poset with covers a<c, b<c and b<d. The vertices carry the labels w(a)=2, w(b)=3, w(c)=1 and w(d)=4. The covers a<c and b<c are drawn as thick strict edges, the cover b<d as a weak edge, with a legend: strict means f(x)<f(y), weak means f(x)<=f(y).}
+\end{figure}
+The figure shows the Hasse diagram with the labels in the vertices; the two
+strict covers are drawn thicker.
+
+The five linear extensions $abcd$, $abdc$, $bacd$, $badc$, $bdac$ give the
+\hyperref[jordanHolderSet]{Jordan--Hölder set}
+\[
+  \mathcal{L}(P,w)=\{2314,\ 2341,\ 3214,\ 3241,\ 3421\},
+\]
+with descent sets $\{2\}$, $\{3\}$, $\{1,2\}$, $\{1,3\}$ and $\{2,3\}$.
+Therefore
+\[
+  \pPartition_{(P,w)}(\xvec)
+  =\gessel_{22}+\gessel_{31}+\gessel_{112}+\gessel_{121}+\gessel_{211}.
+\]
+
+Setting $x_i=q^{i-1}$ counts the $(P,w)$-partitions $f$ by
+$\sum_{x\in P}(f(x)-1)$.  A weakly increasing sequence
+$b_1\leq\dotsb\leq b_n$ that increases strictly at the positions in $S$ is
+obtained from a weakly increasing one by adding $1$ to $b_{i+1},\dotsc,b_n$
+for each $i\in S$.  Weakly increasing sequences of positive integers are
+counted by $1/((1-q)(1-q^2)\dotsm(1-q^n))$, so
+\[
+  \gessel_{n,S}(1,q,q^2,\dotsc)
+  =\frac{q^{\sum_{i\in S}(n-i)}}{(1-q)(1-q^2)\dotsm(1-q^n)}.
+\]
+For $S=\DES(\pi)$ the exponent is the comajor index
+$\operatorname{comaj}(\pi)=\sum_{i\in\DES(\pi)}(n-i)$.  Here it takes the
+values $2,1,5,4,3$ on the five words above, so
+\begin{align*}
+  \sum_{f} q^{\sum_{x}(f(x)-1)}
+  &=\sum_{\pi\in\mathcal{L}(P,w)}
+   \frac{q^{\operatorname{comaj}(\pi)}}{(1-q)(1-q^2)(1-q^3)(1-q^4)}\\
+  &=\frac{q+q^2+q^3+q^4+q^5}{(1-q)(1-q^2)(1-q^3)(1-q^4)}.
+\end{align*}
+The series begins $q+2q^2+4q^3+7q^4+12q^5+17q^6+\dotsb$.  For instance, the
+unique $(P,w)$-partition with $\sum_x(f(x)-1)=1$ is
+$(f(a),f(b),f(c),f(d))=(1,1,2,1)$, and the two with sum $2$ are $(1,1,3,1)$
+and $(1,1,2,2)$.
+
+Our $(P,w)$-partitions are order-preserving, which is why the comajor index
+appears.  For the order-reversing $(P,\omega)$-partitions of
+\cite[Sec.~3.15]{StanleyEC1}, the analogous formula has the major index in
+the numerator instead.
+\end{example*}
+
+
 
 
 \subsection[pPartitionPsiExp]{Quasisymmetric powersum expansion}
@@ -387,7 +446,7 @@ The $P$-partition generating functions $\pPartition_{(P,w)}(\xvec)$ are in
 general not \hyperref[lorentzianPolynomial]{Lorentzian}, nor even normalized
 Lorentzian, not even for naturally labeled $P$.
 For example, the poset on three vertices with relations $2\leq 1 \geq 3$
-(forming a $V$) gives a generating function that is not normalized Lorentzian.
+(an inverted $V$, with $1$ on top) gives a generating function that is not normalized Lorentzian.
 
 
 \section[pPartitionsFlagged]{Flagged $(P,w)$-partitions}

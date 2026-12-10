@@ -1,0 +1,35 @@
+\documentclass[tikz,border=2mm]{standalone}
+\usepackage{amsmath,amssymb}
+\usetikzlibrary{positioning}
+% The N-shaped poset a<c, b<c, b<d with the labeling w(a)=2, w(b)=3,
+% w(c)=1, w(d)=4.  Covers along which the label decreases are strict.
+\definecolor{pBlue}{RGB}{86,139,190}
+\definecolor{pOrange}{RGB}{211,153,80}
+\definecolor{pAlgae}{RGB}{87,115,135}
+\begin{document}
+\begin{tikzpicture}[
+    weak/.style={draw=pAlgae, line width=1.4pt},
+    strict/.style={draw=pOrange, line width=2.4pt},
+    v/.style={circle, draw=pBlue, fill=white, line width=1.1pt,
+      minimum size=20pt, inner sep=0pt, font=\normalsize},
+    elname/.style={font=\small, text=black!60},
+    legend/.style={font=\small, anchor=west}
+  ]
+  \node[v] (a) at (0,0)     {$2$};
+  \node[v] (b) at (2.2,0)   {$3$};
+  \node[v] (c) at (0,2.2)   {$1$};
+  \node[v] (d) at (2.2,2.2) {$4$};
+  \node[elname, left=3pt of a]  {$a$};
+  \node[elname, right=3pt of b] {$b$};
+  \node[elname, left=3pt of c]  {$c$};
+  \node[elname, right=3pt of d] {$d$};
+  \draw[strict] (a) -- (c);
+  \draw[strict] (b) -- (c);
+  \draw[weak]   (b) -- (d);
+  % legend
+  \draw[strict] (4.0,1.75) -- (4.8,1.75);
+  \node[legend] at (4.9,1.75) {strict cover $x\lessdot y$: $f(x)< f(y)$};
+  \draw[weak]   (4.0,0.75) -- (4.8,0.75);
+  \node[legend] at (4.9,0.75) {weak cover $x\lessdot y$: $f(x)\leq f(y)$};
+\end{tikzpicture}
+\end{document}

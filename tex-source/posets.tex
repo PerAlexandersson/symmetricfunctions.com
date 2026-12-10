@@ -306,14 +306,58 @@ The same story appears in the theory of
 order-preserving maps $P\to [m]$, and its generating function has numerator
 the $P$-Eulerian polynomial.
 
-\section[posetStableTamari]{Stable Tamari lattice}
+\section[posetStableTamari]{Tamari lattices}
+
+The \defin{Tamari lattice}\label{tamariLattice} $T_n$ was introduced by
+\name{Dov Tamari} on the bracketings of a product of $n+1$ factors: the
+cover relations are the rotations $(xy)z\lessdot x(yz)$, applied to any
+sub-product \cite{Tamari1962}.  \name{Samuel Huang} and \name{Dov Tamari}
+gave a short proof that this partial order is a
+\hyperref[latticePoset]{lattice} \cite{HuangTamari1972}; see also
+\cite{StanleyCatalan}.
+
+We use an equivalent description on Dyck paths.  Write a Dyck path of
+semilength $n$ as a word in up steps $U$ and down steps $D$.  Whenever a down
+step is immediately followed by an up step, let $w$ be the shortest nonempty
+Dyck path that begins with this up step.  The cover relations of $T_n$ move
+the down step past $w$:
+\[
+  \dotsm D\,w \dotsm \;\lessdot\; \dotsm w\,D \dotsm.
+\]
+To translate, view a bracketing as a binary tree and send a tree with left
+subtree $L$ and right subtree $R$ to $\varphi(L)\,U\,\varphi(R)\,D$, where a
+single factor goes to the empty path.  This bijection turns each rotation
+into one of the moves above.  The minimum of $T_n$ is $(UD)^n$ and the
+maximum is $U^nD^n$.
+
+\begin{example*}[The Tamari lattice $T_4$]
+The lattice $T_4$ has $14$ elements and $21$ cover relations, and every
+element takes part in exactly three cover relations.  Unlike the Boolean
+lattice, $T_4$ is not graded: its maximal chains have lengths $3$, $4$, $5$
+and $6$.  A shortest one is
+\[
+  UDUDUDUD \lessdot UDUDUUDD \lessdot UDUUUDDD \lessdot UUUUDDDD,
+\]
+and a longest one is
+\begin{align*}
+  UDUDUDUD &\lessdot UUDDUDUD \lessdot UUDUDDUD \lessdot UUDUDUDD\\
+  &\lessdot UUUDDUDD \lessdot UUUDUDDD \lessdot UUUUDDDD.
+\end{align*}
+
+\begin{figure}
+\svgimg[width=0.8\textwidth]{svg-images/posetsTamariLattice.svg}{Hasse diagram of the Tamari lattice T_4. Each of the 14 elements is drawn as a Dyck path of semilength 4, with the zigzag path UDUDUDUD at the bottom and the single mountain UUUUDDDD at the top; the 21 edges are the cover relations.}
+\end{figure}
+The figure shows the Hasse diagram of $T_4$, with each element drawn as a
+Dyck path and smaller elements lower.
+\end{example*}
 
 The \defin{stable Tamari lattice}\label{stableTamariLattice} of
 \name{Herman Chau}, \name{Spencer Daugherty}, \name{Sean Grate},
 \name{Mark D. Haiman}, \name{Juan Carlos Martínez Mori}, and \name{Anna Pun}
 is an infinite lattice on $\setN^n$ containing the $r$-Tamari lattices as
 nested principal lower ideals \cite{ChauDaughertyGrateHaimanMoriPun2026x}.
-Every interval is isomorphic to an interval in a classical Tamari lattice
+Every interval is isomorphic to an interval in a classical
+\hyperref[tamariLattice]{Tamari lattice}
 and admits an EL-labeling. Their coordinate formulas give the Möbius
 function and longest-chain lengths, and recover the interval generating
 functions arising in \hyperref[diagonalHarmonics]{higher diagonal harmonics}.
