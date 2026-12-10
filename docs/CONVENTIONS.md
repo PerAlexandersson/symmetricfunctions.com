@@ -19,6 +19,16 @@ All sections must have a label in brackets:
 `stanleyMonotonicity`, `ehrhartMacdonaldReciprocity`). Kebab-case labels exist
 in some older files (e.g., `parking-functions`) but camelCase is preferred.
 
+### Text and definitions
+
+- Write accented letters directly in UTF-8 (Schröder, Erdős, Pólya), also in
+  `bibliography.bib`; do not use TeX accent escapes such as `\"o` or `{\'e}`.
+- Define a term with `\defin{...}\label{...}` on one canonical page only. Other
+  pages link to it with `\hyperref[label]{...}`; a page that needs a local anchor
+  may keep its own `\label` next to the link.
+- Link the first mention of a defined term on a page (or in a long section),
+  but not generic one-word terms such as "lattice" or "tableau".
+
 ### Key macros
 
 | Macro | Purpose |
