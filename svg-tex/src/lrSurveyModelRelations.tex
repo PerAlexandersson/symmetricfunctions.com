@@ -1,0 +1,71 @@
+\documentclass[border=2mm]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+% How the models on the page littlewoodRichardsonTilings are related.
+% Only correspondences stated on that page are drawn:
+%   linear (solid straight):  tableaux--BZ triangles, tableaux--hives,
+%       BZ triangles--hives [Pak--Vallejo 2005, Thms 4.1, 5.2],
+%       hives--honeycombs [Knutson--Tao 1999];
+%   piecewise linear (double): hives--skeps, octahedron recurrence [Speyer];
+%   explicit combinatorial or geometric bijection (dashed):
+%       puzzles--tableaux (Tao, [Vakil 2006, Sec. 4.1]),
+%       puzzles--honeycombs [KTW 2004, Sec. 5],
+%       puzzles--mosaics and mosaics--tableaux [Purbhoo 2008],
+%       puzzles--path tangles/TFPLs [Nadeau 2013; Fischer--Nadeau 2015],
+%       checker games--tableaux and checker games--puzzles [Vakil 2006],
+%       interlacing triangles--puzzles [Gaetz--Gao 2025];
+%   equal counts only (dotted): Mondrian tableaux--puzzles.
+\begin{document}
+\begin{tikzpicture}[
+  model/.style={draw=black!70, fill=black!6, rounded corners=3pt,
+    inner sep=4pt, align=center, font=\normalsize, minimum height=7mm},
+  linear/.style={line width=1.4pt},
+  pl/.style={double, double distance=2pt, line width=0.7pt},
+  bij/.style={line width=1.4pt, dash pattern=on 5pt off 2.5pt},
+  count/.style={line width=1.1pt, dash pattern=on 1.2pt off 2.4pt},
+  x=1cm, y=1cm]
+
+\node[model] (T)  at (0, 2.4)    {LR tableaux};
+\node[model] (P)  at (0, -1.0)   {puzzles};
+\node[model] (M)  at (-3.0, 0.7) {mosaics};
+\node[model] (C)  at (2.5, 0.7)  {checker\\games};
+\node[model] (BZ) at (5.6, 2.4)  {BZ triangles};
+\node[model] (H)  at (5.6, 0.7)  {hives};
+\node[model] (HC) at (5.6, -1.0) {honeycombs};
+\node[model] (S)  at (8.4, 0.7)  {skeps};
+\node[model] (PT) at (0, -3.0)   {path tangles\\TFPLs};
+\node[model] (I)  at (3.6, -3.0) {interlacing\\triangles};
+\node[model] (MO) at (-3.6, -3.0) {Mondrian\\tableaux};
+
+% linear
+\draw[linear] (T) -- (BZ);
+\draw[linear] (T) -- (H);
+\draw[linear] (BZ) -- (H);
+\draw[linear] (H) -- (HC);
+% piecewise linear
+\draw[pl] (H) -- (S);
+% explicit bijections
+\draw[bij] (P) -- (T);
+\draw[bij] (P) -- (HC);
+\draw[bij] (P) -- (M);
+\draw[bij] (M) -- (T);
+\draw[bij] (C) -- (T);
+\draw[bij] (C) -- (P);
+\draw[bij] (P) -- (PT);
+\draw[bij] (P) -- (I);
+% counts only
+\draw[count] (P) -- (MO);
+
+% legend
+\begin{scope}[shift={(-1.6,-4.5)}]
+  \draw[linear] (0,0) -- (1.2,0);
+  \node[right] at (1.3,0) {linear};
+  \draw[pl] (0,-0.7) -- (1.2,-0.7);
+  \node[right] at (1.3,-0.7) {piecewise linear};
+  \draw[bij] (5.2,0) -- (6.4,0);
+  \node[right] at (6.5,0) {explicit bijection};
+  \draw[count] (5.2,-0.7) -- (6.4,-0.7);
+  \node[right] at (6.5,-0.7) {equal counts only};
+\end{scope}
+\end{tikzpicture}
+\end{document}

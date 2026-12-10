@@ -1,0 +1,87 @@
+\documentclass[border=2mm]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+% One branching move of Vakil's checker game: R. Vakil, "A geometric
+% Littlewood-Richardson rule", Ann. of Math. 164 (2006), arXiv:math/0302294v1,
+% Sect. 2.2-2.3, Table 2 (central entry: "swap if no blocker or stay").
+% The example is the first branching in Vakil's running example, Figure 7
+% (k = 3, n = 6, A = B = {2,4,6}, i.e. alpha = beta = (2,1), computing
+% c^{(3,2,1)}_{(2,1),(2,1)} = 2): move 2 of the 15 moves of the specialization
+% order for n = 6, which swaps the black checkers in rows 4 and 5.
+%   Before:   black (1,6) (2,5) (3,4) (4,3) (5,1) (6,2); white (2,6) (4,4) (6,2).
+%   Black move: descending checker (4,3) -> (5,3), rising checker (5,1) -> (4,1).
+%   Critical row 4 holds white (4,4) (not on the descending checker); the top
+%   white on the critical diagonal (5,1),(6,2) is (6,2) (not on the rising
+%   checker); no blocker in rows 4-6, columns 2-4, so both choices occur:
+%   stay: white (2,6) (4,4) (6,2);
+%   swap: rows swap to (6,4), (4,2); Phase 2 slides (4,2) left to (4,1):
+%         white (2,6) (4,1) (6,4).
+% These two boards are the two boards below "swap" in Vakil's Figure 7.
+% Convention (Vakil, Fig. 1): square (r,c) = row r counted from the top,
+% column c counted from the left; here cell (r,c) has centre (c-1/2, 1/2-r).
+% A black and a white checker on the same square are drawn side by side,
+% black up-left and white down-right, as in Vakil's figures.
+% Verified by svg-tex/generators/checker_game.py: an exact implementation of
+% Vakil's rule whose game counts agree with an independent LR-tableau count
+% for all ordered pairs of Schubert classes in Gr(k,n), n <= 8;
+% `python3 checker_game.py trace 6 2,4,6 2,4,6` prints this branching.
+\begin{tikzpicture}[x=0.5cm,y=0.5cm,line join=round,line cap=round,
+    boardgrid/.style={black!22,line width=0.4pt},
+    frame/.style={black!55,line width=0.6pt},
+    blackchk/.style={fill=black,draw=black,line width=0.4pt},
+    whitechk/.style={fill=white,draw=black,line width=1.1pt},
+    ghost/.style={draw=black!60,line width=0.6pt,dash pattern=on 1.2pt off 1pt},
+    move/.style={-{Stealth[length=1.6mm,width=1.4mm]},line width=0.8pt,
+      shorten <=0.5mm,shorten >=0.3mm},
+    whitemove/.style={-{Stealth[length=1.4mm,width=1.2mm,open]},black!60,
+      line width=0.6pt},
+    stagearrow/.style={-{Stealth[length=2.2mm,width=2mm]},line width=0.7pt,black!70}]
+  % ---- macros (cell (r,c) has centre (c-0.5, 0.5-r)) ----
+  \newcommand\board{\draw[boardgrid,step=1] (0,0) grid (6,-6); \draw[frame] (0,0) rectangle (6,-6);}
+  \newcommand\blk[2]{\fill[blackchk] ({#2-0.5},{0.5-#1}) circle (0.28);}
+  \newcommand\wht[2]{\filldraw[whitechk] ({#2-0.5},{0.5-#1}) circle (0.27);}
+  \newcommand\both[2]{% black and white checker on the same square
+    \fill[blackchk] ({#2-0.68},{0.68-#1}) circle (0.2);
+    \filldraw[whitechk] ({#2-0.3},{0.3-#1}) circle (0.19);}
+  \newcommand\ghost[2]{\draw[ghost] ({#2-0.5},{0.5-#1}) circle (0.28);}
+  %
+  % ---- panel 1: position before the move ----
+  \begin{scope}[shift={(0,0)}]
+    \board
+    \blk{1}{6} \blk{2}{5} \wht{2}{6} \blk{3}{4} \blk{4}{3} \wht{4}{4}
+    \blk{5}{1} \both{6}{2}
+  \end{scope}
+  \draw[stagearrow] (6.5,-3) -- (8.5,-3);
+  %
+  % ---- panel 2: the black checkers in rows 4 and 5 trade rows ----
+  \begin{scope}[shift={(9,0)}]
+    \board
+    \ghost{4}{3} \ghost{5}{1}
+    \draw[move] (2.5,-3.78) -- (2.5,-4.22);   % descending checker (4,3) -> (5,3)
+    \draw[move] (0.5,-4.22) -- (0.5,-3.78);   % rising checker (5,1) -> (4,1)
+    \blk{1}{6} \blk{2}{5} \wht{2}{6} \blk{3}{4} \blk{4}{1} \wht{4}{4}
+    \blk{5}{3} \both{6}{2}
+  \end{scope}
+  \draw[stagearrow] (15.5,-2.4) -- (17.6,-0.6);
+  \draw[stagearrow] (15.5,-3.6) -- (17.6,-5.4);
+  %
+  % ---- panel 3a: white checkers stay ----
+  \begin{scope}[shift={(18,3.6)}]
+    \board
+    \blk{1}{6} \blk{2}{5} \wht{2}{6} \blk{3}{4} \blk{4}{1} \wht{4}{4}
+    \blk{5}{3} \both{6}{2}
+  \end{scope}
+  \node[font=\small] at (21,-3) {or};
+  %
+  % ---- panel 3b: white checkers swap rows (then (4,2) slides left) ----
+  \begin{scope}[shift={(18,-3.6)}]
+    \board
+    \draw[whitemove] (3.5,-3.75) -- (3.5,-5.2);           % (4,4) -> (6,4)
+    \draw[whitemove,-] (1.5,-5.2) -- (1.5,-3.5);          % (6,2) -> (4,2) ...
+    \draw[whitemove,dash pattern=on 1.5pt off 1.2pt] (1.5,-3.5) -- (0.82,-3.5); % ... -> (4,1)
+    \blk{1}{6} \blk{2}{5} \wht{2}{6} \blk{3}{4} \both{4}{1}
+    \blk{5}{3} \blk{6}{2} \wht{6}{4}
+  \end{scope}
+\end{tikzpicture}
+\end{document}
