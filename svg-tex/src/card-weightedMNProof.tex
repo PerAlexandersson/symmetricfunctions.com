@@ -1,0 +1,18 @@
+\documentclass[tikz,border=0mm]{standalone}
+\definecolor{iconblue}{RGB}{70,140,255}
+\begin{document}
+\begin{tikzpicture}[line width=1.2mm,line cap=round,line join=round]
+  \useasboundingbox (-1,-1) rectangle (1,1);
+  \draw[rounded corners=0.25cm] (-0.9,-0.9) rectangle (0.9,0.9);
+  % In the diamond, 1 is the root and 4 is deleted first.
+  \coordinate (a) at (-.54,0);
+  \coordinate (b) at (0,.54);
+  \coordinate (c) at (.54,0);
+  \coordinate (d) at (0,-.54);
+  \draw[line width=.45mm] (a)--(b)--(c);
+  \draw[line width=.45mm,dash pattern=on .7mm off .7mm] (a)--(d)--(c);
+  \foreach \p in {b,c,d}
+    \filldraw[line width=.4mm,fill=white] (\p) circle (.135);
+  \filldraw[line width=.4mm,fill=iconblue] (a) circle (.135);
+\end{tikzpicture}
+\end{document}

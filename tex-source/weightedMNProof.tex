@@ -1,0 +1,177 @@
+\metatitle{The weighted Murnaghan--Nakayama rule for labeled posets}
+\metadescription{A proof of the Alexandersson--Nabawanda rule for weighted P-partitions by deleting the largest label in each fiber.}
+
+\section[weightedMNProof]{The weighted Murnaghan--Nakayama rule for labeled posets}
+
+Why does only the weight of the root appear in the contribution of a
+border strip? We count one marked vertex at a time and delete vertices
+in decreasing order of their labels. A deletion at the bottom gives a minus sign,
+a deletion at the top gives a plus sign, and only the mark at the root
+survives.
+
+\begin{remark}
+OpenAI Codex suggested the deletion argument and helped write up this proof.
+\end{remark}
+
+\subsection[weightedMNRule]{The weighted rule}
+
+Let $P$ be a finite poset with distinct labels $w(x)$ and positive integer
+weights $d(x)$. A cover $x\lessdot y$ is strict if $w(x)\gt w(y)$ and
+weak otherwise. We weight the
+\hyperref[pPartitionDefinition]{$(P,w)$-partitions} by setting
+\[
+  \pPartition^d_{(P,w)}(\xvec)
+  =\sum_g \prod_{x\in P} x_{g(x)}^{d(x)},
+\]
+where $g:P\to\setP$ increases weakly along every cover and strictly along strict covers.
+
+In a nonempty subposet $Q$, put a minus sign at the lower end of each
+strict cover and a plus sign at the upper end of each weak cover.
+We count repeated signs at a vertex only once. Following
+\name[R.I. Liu]{Ricky Ini Liu} and \name{Michael Weselcouch}
+\cite{LiuWeselcouch2020}, we call $Q$ a \defin{rooted border strip}
+if no vertex gets both signs and exactly one vertex gets neither.
+This vertex is the root $r(Q)$. Write $m(Q)$ for the number of vertices
+with a minus sign.
+
+\begin{theorem}[Alexandersson and Nabawanda, \cite{AlexanderssonNabawanda2026}]
+Let $\alpha=(\alpha_1,\dotsc,\alpha_k)$ be a composition of $\sum_{x\in P}d(x)$.
+The coefficient of $\qPsi_\alpha/z_\alpha$ in the
+\hyperref[qPsi]{quasisymmetric power sum expansion} of $\pPartition^d_{(P,w)}$ is
+\[
+  \sum_f \prod_{i=1}^k (-1)^{m(Q_i)} d(r(Q_i)).
+\]
+We sum over weakly order-preserving surjections $f:P\to[k]$ whose
+fibers $Q_i=f^{-1}(i)$ are rooted border strips of total weight $\alpha_i$.
+\end{theorem}
+
+Even the endpoints of a strict cover may lie in the same fiber of $f$.
+The signs account for strictness.
+
+\begin{example}
+Here is a diamond, with vertices named by their labels and larger
+elements of the poset drawn higher.
+\[
+ \begin{array}{ccccc}
+   &&2&&\\
+   &\nearrow&&\nwarrow&\\
+   1&&&&3\\
+   &\nwarrow&&\nearrow&\\
+   &&4&&
+ \end{array}
+ \qquad
+ \begin{array}{c|cccc}
+   x&1&2&3&4\\ \hline
+   d(x)&5&2&1&3\\
+   \text{sign}&\ast&+&-&-
+ \end{array}
+\]
+Both covers above $4$ are strict, but $4$ contributes just one minus
+sign. The coefficient for $\alpha=(11)$ is $(-1)^2 d(1)=5$.
+\end{example}
+
+\subsection[weightedMNReach]{Marking a vertex}
+
+For now, let $E$ be any set of pairs $(a,b)$ with $a\lt_P b$.
+We require $g$ to be weakly increasing on $P$ and strictly increasing
+on the pairs in $E$. We use inclusion-exclusion as in
+\name{Per Alexandersson} and \name{Ezgi Kantarcı Oğuz}
+\cite[Prop.~13]{AlexanderssonOguz2023x} for the unweighted case.
+
+For a fiber $Q$ let $E(Q)$ consist of the pairs in $E$ with both ends
+in $Q$. Given $S\subseteq E(Q)$, direct all covers of $Q$ upwards and
+add a downward arrow $b\to a$ for each $(a,b)\in S$. We allow paths
+of length zero. For $v\in Q$ put
+\[
+  c_v(Q)=\sum_{\substack{S\subseteq E(Q)\\v\text{ reaches all of }Q}}
+          (-1)^{|S|},
+  \qquad
+  c(Q)=\sum_{v\in Q}d(v)c_v(Q).
+\]
+
+\begin{lemma}
+For arbitrary $E$, the coefficient of $\qPsi_\alpha/z_\alpha$ is $\sum_f\prod_i c(Q_i)$,
+where we keep only the order and weight conditions on the surjections.
+\end{lemma}
+\begin{proof}
+Start with weak inequalities. For $S\subseteq E$ impose equality on
+each pair in $S$, with sign $(-1)^{|S|}$. In the resulting directed graph
+a weakly increasing map must be constant on every strongly connected
+component. Contract each component and give it the sum of its vertex
+weights. We now have a poset with only weak inequalities.
+
+By the weighted formula of \name{Per Alexandersson} and
+\name{Robin Sulzgruber} \cite[Thm.~6.3]{AlexanderssonSulzgruber2019},
+a surjection on this poset contributes the product of the weights of
+the minima of its fibers, or zero if any minimum is missing.
+Lifting the surjection gives a weakly order-preserving $f$ on $P$
+constant on the pairs in $S$, and conversely.
+
+For fixed $f$, every selected pair lies in a single fiber. So does
+every directed path between two vertices with the same $f$-value,
+since $f$ never decreases along a path. Thus we may choose the pairs
+independently in each fiber. The vertices in its minimum component
+are exactly those that reach the entire fiber. Summing their weights
+and then summing over the selected pairs gives $c(Q_i)$.
+\end{proof}
+
+There is a useful test for a mark $v$ to reach all of $Q$.
+Every nonempty order ideal $J$ of $Q$ missing $v$ must have a pair
+$(a,b)\in S$ with $a\in J$ and $b\notin J$. Indeed, a path from $v$
+must first enter $J$ along such a downward arrow. Conversely, the
+vertices out of reach form an order ideal with no arrow entering it.
+
+\subsection[weightedMNDeletion]{Deleting the largest label}
+
+We return to strict covers given by the labeling. Each fiber is
+order-convex, so its covers are covers of $P$. Let $x$ have the largest
+label in $Q$, where $|Q|\gt 1$. All covers below $x$ are weak and all
+covers above $x$ are strict. We claim that
+\[
+ c(Q)=
+ \begin{cases}
+  -c(Q\setminus\{x\}) & \text{if }x\text{ is minimal but not maximal},\\
+   c(Q\setminus\{x\}) & \text{if }x\text{ is maximal but not minimal},\\
+   0 & \text{otherwise}.
+ \end{cases}
+\]
+
+If $x$ is isolated, no mark reaches the whole fiber. If $x$ is maximal
+and has a lower neighbor, no arrow leaves $x$. Any mark reaching the
+rest of $Q$ reaches $x$ as well, proving the second case.
+
+Suppose now that $x$ has upper neighbors. Fix a mark $v$ and all
+choices of downward arrows except those into $x$. Let $J$ be the
+order ideal out of reach before we add any arrows into $x$.
+
+\begin{itemize}
+\item If $x\notin J$, adding arrows into $x$ changes nothing. Toggling
+any one of them pairs the terms with opposite signs.
+\item If some upper neighbor $y$ of $x$ lies in $J$, toggle $y\to x$.
+Indeed, the only new way into $J$ is through $x$. We must therefore
+reach $x$ before we can use $y\to x$, so this arrow changes nothing.
+\item Otherwise $x\in J$ and every upper neighbor is reachable.
+Adding arrows into $x$ can then give us only $x$ itself, since all
+arrows out of $x$ go to these neighbors. Thus we need $J=\{x\}$.
+\end{itemize}
+
+Since $J$ is an ideal, $J=\{x\}$ forces $x$ to be minimal.
+Conversely, for minimal $x$ this is exactly the situation obtained
+by taking a mark and a choice of arrows that reach all of
+$Q\setminus\{x\}$ in the smaller poset. Any nonempty subset of the
+arrows into $x$ now works. The signs of these subsets sum to $-1$,
+proving the recurrence.
+
+In the diamond, mark $1$. Without $2\to 3$, the mark cannot reach
+$3$ before we add arrows into $4$, so we may toggle $3\to 4$.
+With $2\to 3$, the mark reaches both upper neighbors of $4$.
+We may use $1\to 4$, $3\to 4$, or both. These choices give the
+factor $-1-1+1=-1$ for deleting $4$.
+
+Deleting an extremal vertex leaves the other covers unchanged.
+Each cover puts its sign at the endpoint with larger label. Thus when
+we come to delete a vertex, all the covers giving it a sign are still
+present. Before the last step, a vertex with both signs is neither
+minimal nor maximal, and one with no sign is isolated. Either gives
+zero. The last vertex has no sign and contributes its weight. Hence precisely the rooted border strips survive,
+with one factor $-1$ per minus sign, as desired.
