@@ -126,6 +126,50 @@ $0<q<1$ and $\theta>-1$, its row polynomials have simple negative zeros and
 are \hyperref[gammaPositivePolynomial]{gamma-positive} after palindromic normalization
 \cite[Thm.~9.2 and Cor.~9.4]{Zeng2026qNarayana}.
 
+\begin{example*}[Genus-zero two-point monotone Hurwitz numbers]
+\label{monotoneHurwitzGenusZeroTwoPoint}
+The $t$-monotone Hurwitz numbers $H^t_{g,n}(\mu_1,\dotsc,\mu_n)$ of
+\name{Xavier Coulter}, \name{Norman Do} and \name{Ellena Moskovsky} are
+defined with the \hyperref[conjMonotoneHurwitz]{open problem}; for
+$(g,n)=(0,1)$ they are the classical Narayana polynomials.  Let
+$B_m(t)=\sum_{k=0}^m\binom{m}{k}^2t^k$ be the type $B$ Narayana polynomials
+above, with $B_0=1$.  For $\mu_1,\mu_2\geq1$,
+\[
+  2(\mu_1+\mu_2)\,H^t_{0,2}(\mu_1,\mu_2)
+  = B_{\mu_1}(t)B_{\mu_2}(t)-(1-t)^2B_{\mu_1-1}(t)B_{\mu_2-1}(t).
+\]
+For example, $H^t_{0,2}(1,1)=t$, $H^t_{0,2}(2,1)=t+t^2$ and
+$H^t_{0,2}(2,2)=t+\tfrac52t^2+t^3$.
+Since $B_m(t)=(1-t)^mP_m(x)$ with $x=(1+t)/(1-t)$ and $P_m$ the Legendre
+polynomial,
+\[
+  2(\mu_1+\mu_2)\,H^t_{0,2}(\mu_1,\mu_2)
+  =(1-t)^{\mu_1+\mu_2}\bigl(P_{\mu_1}(x)P_{\mu_2}(x)-P_{\mu_1-1}(x)P_{\mu_2-1}(x)\bigr).
+\]
+
+\name{Khaled Abdelli} proved that $H^t_{0,2}(\mu_1,\mu_2)$ is a simple zero
+at $t=0$ times a polynomial with $\mu_1+\mu_2-2$ simple negative zeros, and
+that the negative zeros of $H^t_{0,2}(\mu_1,\mu_2)$ and
+$H^t_{0,2}(\mu_1+1,\mu_2)$ strictly interlace
+\cite{Abdelli2026MonotoneHurwitz}.  By symmetry the same holds when $\mu_2$
+is increased, so both parts of the conjecture hold for $(g,n)=(0,2)$.
+
+The map $t\mapsto x$ sends $(-\infty,0)$ increasingly onto $(-1,1)$.  Let
+\[
+  U_{\mu_1,\mu_2}(x)\coloneqq
+  \frac{P_{\mu_1-1}(x)P_{\mu_2-1}(x)-P_{\mu_1}(x)P_{\mu_2}(x)}{1-x^2},
+\]
+a polynomial of degree $\mu_1+\mu_2-2$.  The Christoffel--Darboux formula and Turán's inequality
+$P_{m+1}(x)^2>P_m(x)P_{m+2}(x)$ on $(-1,1)$ show that
+$U_{\mu_1+1,\mu_2}$ and the derivative $U'_{\mu_1,\mu_2}$ have opposite
+signs at every zero of $U_{\mu_1,\mu_2}$ in $(-1,1)$.  Induction on $\mu_1$,
+starting from $U_{1,\mu_2}=P'_{\mu_2}/\mu_2$, then places one zero of
+$U_{\mu_1+1,\mu_2}$ between consecutive zeros of $U_{\mu_1,\mu_2}$ and one
+beyond each end.  The closed form comes from the topological recursion for
+these numbers; the argument from the closed form onwards is
+\href{https://github.com/1khvled/monotone-hurwitz-02}{formalized in Lean}.
+\end{example*}
+
 
 
 \subsubsection[generalizedNarayanaPolynomialsRealRooted]{Generalized Narayana polynomials}

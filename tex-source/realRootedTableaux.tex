@@ -121,3 +121,44 @@ The corresponding $h^*$-polynomials appear to be real-rooted even for skew
 shapes; see the \hyperref[conjSkewSchurHStar]{open problem}.
 For non-skew shapes, this is proved by \name{Francesco Brenti} \cite{Brenti1989}.
 \end{example*}
+
+\subsection[parkingPolytopesRealRooted]{Parking-function polytopes}
+
+\begin{example*}[Magic positivity of $\mathbf{b}$-parking-function polytopes]
+\label{parkingPolytopeMagicSmallDimension}
+Let $\mathbf{b}\in\setN_{\gt0}^n$ have partial sums
+$S_i=b_1+\dotsb+b_i$.  A vector $\mathbf{x}\in\setN_{\gt0}^n$ is a
+\emph{$\mathbf{b}$-parking function} if its non-decreasing rearrangement
+$x_{(1)}\leq\dotsb\leq x_{(n)}$ satisfies $x_{(i)}\leq S_i$ for all $i$, and
+$\mathfrak{X}_n(\mathbf{b})$ is the convex hull of these vectors; up to a
+shift by $\mathbf{1}$ it is a
+\hyperref[parkingFunctionPolytopeDefinition]{parking function polytope}.
+\name{Charlie Hill}, \name{Ambrose Luo}, \name{Vu Trinh} and
+\name[Andrés R. Vindas-Meléndez]{Andrés R. Vindas-Meléndez} show that each
+slice of $\mathfrak{X}_n(\mathbf{b})$ with fixed last coordinate is a
+polytope $\mathfrak{X}_{n-1}(\mathbf{b}')$, and that
+$t\,\mathfrak{X}_n(\mathbf{b})$ is a lattice translate of
+$\mathfrak{X}_n\bigl(t(b_1-1)+1,tb_2,\dotsc,tb_n\bigr)$
+\cite[Thm.~3.5 and Lem.~5.1]{HillLuoTrinhVindasMelendez2026x}.  The number
+of lattice points is therefore a polynomial in $\mathbf{b}$, and so is every
+coefficient $\mu_i$ in
+\[
+  E_{\mathfrak{X}_n(\mathbf{b})}(t)=\sum_{i=0}^n\mu_i\,t^i(t+1)^{n-i}.
+\]
+For example, $\mathfrak{X}_3(3,2,2)$ has Ehrhart polynomial
+$1+15t+84t^2+172t^3$, with $(\mu_0,\dotsc,\mu_3)=(1,12,57,102)$ and
+\hyperref[hStarPolynomial]{$h^*$-polynomial} $1+268z+661z^2+102z^3$.
+
+\name{Khaled Abdelli} proved that for $3\leq n\leq6$ every $\mu_i$ is a
+polynomial in $b_1-1,\dotsc,b_n-1$ with positive coefficients
+\cite{Abdelli2026BParkingMagic}.  Hence $\mathfrak{X}_n(\mathbf{b})$ is
+\hyperref[magicPositivePolynomial]{magic positive} and its $h^*$-polynomial
+is real-rooted for all $\mathbf{b}\in\setN_{\gt0}^n$ with $n\leq6$.  The
+only vanishing coefficient is $\mu_3=0$ for $\mathbf{b}=(1,1,1)$.  For
+$n=3$ and $n=4$ the closed forms, the positivity and the real-rootedness are
+\href{https://github.com/1khvled/b-parking-magic}{formalized in Lean},
+starting from the slice recursion; for $n=5$ and $n=6$ the polynomials
+$\mu_i$, with up to $924$ terms, are computed exactly from the same
+recursion.  The general case is an
+\hyperref[conjParkingPolytopeMagic]{open problem}.
+\end{example*}
