@@ -1,0 +1,182 @@
+\metatitle{The cylindric Murnaghan--Nakayama rule by exterior algebra}
+\metadescription{A proof of the cylindric Murnaghan--Nakayama rule using a cyclic shift on an exterior power and a specialization at roots of unity.}
+
+\section[cylindricMNProof]{The cylindric Murnaghan--Nakayama rule by exterior algebra}
+
+\begin{remark}
+OpenAI Codex suggested much of the argument below and helped write it up.
+\end{remark}
+
+Why does a pure \hyperref[cylindricStackedRibbon]{stacked ribbon} carry a
+factor equal to the width of the cylinder? We encode the boundary by a word
+of zeros and ones. Each part $k$ of the cycle type moves one zero back $k$
+places. If the move takes the zero a whole number of times around the word,
+we get the same boundary whichever zero we choose.
+
+We give a proof of the
+\hyperref[cylindricMurnaghanNakayamaRule]{cylindric Murnaghan--Nakayama rule}
+of \name{Per Alexandersson} and \name{Ezgi Kantarcı Oğuz}
+\cite[Thm.~16]{AlexanderssonOguz2023x}, using the
+\hyperref[cylindricMurnaghanNakayama]{height convention on SymCat}.
+\name{Christian Korff} and \name{David Palazzo} use alternating tensors
+and cyclic shifts in their power-sum expansion of cylindric Schur functions
+\cite[Lemma~5.35 and Thm.~5.39]{KorffPalazzo2020}.
+Here we obtain the single move directly from the tableau definition
+by specializing the variables to roots of unity.
+
+Let $D$ be a \hyperref[cylindricSkewShape]{cylindric skew shape} with
+$d$ boxes, $\ell$ columns and $m$ rows per period. Put $N=\ell+m$.
+For $\nu\vdash d$, let $\chi_D(\nu)$ denote the coefficient of
+$\powerSum_\nu/z_\nu$ in the
+\hyperref[cylindricSchurFunction]{cylindric Schur function} $\schurCylindric_D$,
+where $z_\nu=\prod_{i\geq 1}i^{m_i}m_i!$ and $m_i$ counts the parts equal to $i$.
+
+\begin{theorem}
+For $\nu=(\nu_1,\dotsc,\nu_s)\vdash d$ we have
+\[
+  \chi_D(\nu)=\sum_{f\in\mathrm{RT}(D,\nu)}
+  \prod_{j=1}^s (-1)^{\mathrm{ht}(f_j)}\mathrm{wd}(f_j),
+\]
+where the sum is over \hyperref[cylindricRibbonTableau]{cylindric ribbon tableaux}
+and $f_j$ is the stacked ribbon filled with $j$.
+\end{theorem}
+
+
+\subsection[cylindricMNStrips]{Horizontal strips}
+
+Read each boundary from southwest to northeast, writing $0$ for a right
+step and $1$ for an up step. Number the steps by the sum of the coordinates
+of their starting points, modulo $N$, with a common choice of origin.
+Write $I$ and $O$ for the inner and outer words.
+Given the inner path, the word $O$ and the area $d$ determine the outer path.
+Indeed, a path with a given word is determined by its vertex on
+$x+y=0$. Moving this vertex by $(1,-1)$ translates the whole
+path, adding a
+\hyperref[cylindricLoopRibbon]{loop ribbon} of $N$ boxes.
+
+Take a complex vector space with basis $e_0,\dotsc,e_{N-1}$ and put
+\[
+ e_{i+N}=(-1)^{\ell-1}e_i,\qquad T e_i=e_{i-1}.
+\]
+For a word $W$ with zeros in positions $i_1<\dotsb<i_\ell$, write
+$e_W=e_{i_1}\wedge\dotsb\wedge e_{i_\ell}$.
+We may use any $N$ consecutive indices to form this wedge.
+Moving the first factor to the end introduces the sign $(-1)^{\ell-1}$,
+which cancels the sign from increasing its index by $N$.
+
+The operator $H(u)=\bigwedge\nolimits^\ell(1+uT)$ acts by
+\[
+ H(u)e_W=\bigwedge_{j=1}^\ell(e_{i_j}+u e_{i_j-1}).
+\]
+Choosing the second term moves a zero back one place. Geometrically,
+we lower the corresponding horizontal step by one unit, adding a box
+in that column. This gives another boundary
+unless two consecutive right steps occur and we lower only the second.
+In that case two indices coincide and the wedge vanishes.
+The remaining terms preserve cyclic order, so each horizontal strip of
+size $a$ contributes $u^a$ with positive sign.
+
+A \hyperref[cylindricSemistandardTableau]{cylindric semistandard tableau}
+is a chain of horizontal strips. Thus $\schurCylindric_D(x_1,\dotsc,x_b)$
+is the homogeneous part of degree $d$ of the coefficient of $e_O$ in
+\[
+ H(x_b)\dotsm H(x_1)e_I.
+\]
+
+
+\subsection[cylindricMNPowerSums]{One move for each power sum}
+
+\begin{proof}
+For each part $k=\nu_j$ take a separate block of variables
+\[
+ B_k(u_j)=(u_j,\zeta_k u_j,\dotsc,\zeta_k^{k-1}u_j),
+\]
+where $\zeta_k$ is a primitive $k$th root of unity. We claim that
+\[
+ \chi_D(\nu)=[u_1^{\nu_1}\dotsm u_s^{\nu_s}]
+ \schurCylindric_D\bigl(B_{\nu_1}(u_1),\dotsc,B_{\nu_s}(u_s)\bigr).
+\]
+Indeed, the \hyperref[powerSum]{power sum} $\powerSum_a$ on $B_k(u)$
+is zero unless $k\mid a$, in which case it is $ku^a$.
+To get degree $k$ in this block we must therefore assign it exactly
+one factor $\powerSum_k$. Only $\powerSum_\nu$ contributes, and the
+$m_k!$ assignments of equal parts together with the factors $k^{m_k}$
+give precisely $z_\nu$.
+
+Since $\prod_{a=0}^{k-1}(1-\zeta_k^a t)=1-t^k$ and exterior powers
+respect products, a whole block gives
+\[
+ \prod_{a=0}^{k-1}H(\zeta_k^a u)
+ =\bigwedge\nolimits^\ell\bigl(1-(-uT)^k\bigr).
+\]
+To get $u^k$ we must apply $(-1)^{k-1}T^k$ to exactly one wedge factor.
+Write $k=qN+r$ with $0\leq r<N$. A full turn leaves the word unchanged
+and adds $N$ boxes, so it translates the boundary by $(1,-1)$.
+Thus we first add $q$ loop ribbons, each contributing the sign
+\[
+ (-1)^N(-1)^{\ell-1}=(-1)^{m+1},
+\]
+since $T^N=(-1)^{\ell-1}$.
+
+Suppose first that $r>0$. The chosen zero must land on a one, since
+otherwise the wedge vanishes. The change in the cyclic word is
+\[
+  1\,w\,0 \longmapsto 0\,w\,1,\qquad |w|=r-1.
+\]
+The two paths enclose an $r$-ribbon. Starting with one box, we attach
+the next box to the right for each zero of $w$ and above for each one.
+Conversely, we can trace any non-loop ribbon this way from its southwest
+box, since a branch in a skew shape would force a $2\times2$ square.
+Thus the height $h$ of this ribbon is the number of ones in $w$.
+
+Start the word at the displayed $1$. The moving factor
+passes the $r-1-h$ zeros of $w$, so the remaining sign is
+$(-1)^{r-1}(-1)^{r-1-h}=(-1)^h$.
+Together with the $q$ loops this gives the sign $(-1)^{q(m+1)+h}$.
+The two changed positions determine the move uniquely, giving width one.
+
+If $r=0$, all $\ell$ choices give the same stack of $q$ loops.
+The exponent $k-1=qN-1$ leaves one extra minus sign, so together
+they contribute
+\[
+ \ell(-1)^{q(m+1)-1}=\ell(-1)^{(q-1)(m+1)+m}.
+\]
+This is the signed width of a pure stacked ribbon.
+
+Applying the blocks in order and taking the coefficient of $e_O$ now
+sums over precisely the required chains of stacked ribbons.
+\end{proof}
+
+
+\subsection[cylindricMNFiveBoxes]{Five boxes on a cylinder}
+
+Consider the \hyperref[cylindricMurnaghanNakayamaRule]{five-box example}
+with $\ell=m=2$ and $\lambda/\mu=(5,3)/(2,1)$.
+The two tableaux below have contents $(5)$ and $(4,1)$, respectively.
+The gray boxes are periodic copies.
+\begin{figure}
+\begin{ytableau}
+\none & \none & \none & *(lightgray) 1 & *(lightgray) 1 \\
+\none & \none & 1 & 1 & 1 \\
+\none & 1 & 1 \\
+*(lightgray) 1 & *(lightgray) 1 & *(lightgray) 1
+\end{ytableau}
+\begin{ytableau}
+\none & \none & \none & *(lightgray) 1 & *(lightgray) 1 \\
+\none & \none & 1 & 1 & 2 \\
+\none & 1 & 1 \\
+*(lightgray) 1 & *(lightgray) 1 & *(lightgray) 2
+\end{ytableau}
+\end{figure}
+Give the up step of the inner path in the second row index $0$.
+The two up steps move to the right by $2$ and $3$ places as we pass
+from the inner to the outer path, reading from bottom to top.
+Thus $I=1010$ and $O=0110$, so we want to go from
+$e_1\wedge e_3$ to $e_0\wedge e_3$.
+
+For $\nu=(5)$ only the first factor can give the desired word.
+Since $T^4=-1$, we have $T^5e_1=-e_0$, giving $\chi_D(5)=-1$.
+
+For $\nu=(4,1)$ we first apply $-T^4$ to either factor.
+Both choices leave the wedge unchanged, and the last move takes
+$e_1$ to $e_0$. Thus $\chi_D(4,1)=2$.
