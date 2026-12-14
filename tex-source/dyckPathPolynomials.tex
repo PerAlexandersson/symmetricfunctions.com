@@ -165,49 +165,107 @@ $\lambda_i\geq i$, and the multivariate ascent-set enumerator is \hyperref[sameP
 stable}.
 \end{theorem}
 
-The \defin{peak polynomial}\label{dyckPathPeakPolynomial} counts them by
-interior peaks, positions $1<i<n$ with $\sigma_{i-1}<\sigma_i>\sigma_{i+1}$,
+The \defin{peak polynomial}\label{dyckPathPeakPolynomial} counts the
+permutations in the interval by interior peaks, positions $1\lt i\lt n$
+with $\sigma_{i-1}\lt\sigma_i\gt\sigma_{i+1}$. Thus
 \[
   P_D(t)\coloneqq\sum_{\sigma\leq\pi_D}t^{\operatorname{pk}(\sigma)}.
 \]
 
-\begin{theorem}[Alexandersson--Jal--Quemener, \cite{AlexanderssonJalQuemener2025x}]
-For every Ferrers board with weakly increasing rows and $\lambda_i\geq i$, the
-peak polynomial of its row-complete rook placements is real-rooted.  In
-particular $P_D(t)$ is real-rooted.
+\name{Per Alexandersson} used AI to find the following proof.
+The idea is to sign the entries so that the interlacing argument for
+ascents in \cite{AlexanderssonJalQuemener2025x} applies to peaks as well.
+
+\begin{theorem}
+Let $\lambda_1\leq\dotsb\leq\lambda_n$ be the row lengths of a Ferrers
+board with $\lambda_i\geq i$ and $n\geq1$. Write $S_\lambda$ for its
+row-complete rook placements, that is, words $\sigma$ of distinct
+positive integers with $\sigma_i\leq\lambda_i$. Then
+\[
+  P^\lambda(t)=\sum_{\sigma\in S_\lambda}t^{\operatorname{pk}(\sigma)}
+\]
+is real-rooted. In particular, taking $\lambda=\lambda_D$ gives the
+real-rootedness of $P_D(t)$ for every lower Bruhat interval whose
+top element avoids $312$.
 \end{theorem}
 
-The inversions can be kept as well: for every $q\geq0$,
+\begin{proof}
+Give each entry of $\sigma$ a sign and count descents of the resulting
+word $w$ in the usual order on the integers. In each adjacent comparison
+the sign of the entry with larger absolute value decides whether we
+have a descent. At a peak, either sign gives exactly one descent in
+the two comparisons. If $\sigma$ has $p$ peaks, this leaves $n-1-2p$
+entries deciding one comparison each and $p+1$ entries deciding none.
+Thus for fixed $\sigma$ we get
+\[
+  \sum_{w:\,|w_i|=\sigma_i} x^{\operatorname{des}(w)}
+  =2^{p+1}(2x)^p(1+x)^{n-1-2p}.
+\]
+See \cite[Lemma~2.1]{KantarciOguz2024} and
+\cite[Prop.~5.8]{AguiarBergeronNyman2004} for the descent-set version.
+Hence the signed descent enumerator is
+\[
+  F^\lambda(x)=
+  2(1+x)^{n-1}P^\lambda\left(\frac{4x}{(1+x)^2}\right).
+\]
+
+Put $m=\lambda_1$ and let $F^\lambda_j(x)$ count the signed words
+starting with $j$, still by descents. We show that these polynomials
+form an \hyperref[interlacingSequenceDefinition]{interlacing sequence}
+in the order
+\[
+  -m,\dotsc,-1,1,\dotsc,m.
+\]
+For one row they are all $1$. For the induction step put
+$\lambda^+=(r,\lambda_1+1,\dotsc,\lambda_n+1)$, where $1\leq r\leq m+1$.
+Every board with at least two rows arises this way.
+
+Fix the first signed entry $\pm k$, with $1\leq k\leq r$.
+Delete the first row and column $k$, closing the gap in the column
+labels and keeping all signs. This gives a bijection with signed
+placements on $\lambda$, preserving all comparisons except the first.
+If the new first entry is $j$, the deleted comparison was a descent
+precisely when $j\leq-k$ for the start $-k$, or $j\lt k$ for the start
+$k$. Thus, writing
+\[
+  H_c=x\sum_{j\leq c}F^\lambda_j+\sum_{j\gt c}F^\lambda_j,
+\]
+we have
+\[
+  F^{\lambda^+}_{-k}=H_{-k},\qquad
+  F^{\lambda^+}_k=H_{k-1}.
+\]
+The cuts in the new signed order are $-r,\dotsc,-1,0,\dotsc,r-1$.
+In particular $H_{-1}=H_0$, since there is no entry $0$.
+Each matrix row therefore consists of an initial string of $x$'s
+followed by $1$'s, and the lengths of the initial strings increase
+weakly. By \name{Petter Brändén}'s
+\hyperref[matrixPreservesInterlacingSequences]{interlacing criterion}
+\cite[Cor.~7.8.7]{Branden2015}, this preserves interlacing.
+
+The sum $F^\lambda=\sum_j F^\lambda_j$ is therefore real-rooted
+by \hyperref[tnnMixingInterlacing]{taking the all-ones row}.
+If $z$ were a nonreal zero of $P^\lambda$, any solution of
+$z(1+x)^2=4x$ would be nonreal and different from $-1$.
+The signing identity would then give a nonreal zero of $F^\lambda$.
+\end{proof}
+
+The same signing argument gives the
+\hyperref[schubertMatroidZPermutations]{signed-descent formula} for
+$Z$-polynomials of \hyperref[schubertMatroidDefinition]{Schubert matroids}.
+
+For complete placements we can also keep track of inversions. For every
+$q\geq0$, the polynomial
 \[
   \sum_{\sigma\leq\pi_D}q^{\operatorname{inv}(\sigma)}t^{\operatorname{pk}(\sigma)}
 \]
-is real-rooted in $t$.  Indeed, if $\sigma_1=k$, then $\sigma$ has $k-1$
-inversions involving its first entry, and removing the first row and column $k$
-leaves a placement on a smaller board of the same kind.  So the inversion
-weight multiplies each refinement by the first entry, in the induction of
-\name{Per Alexandersson}, \name{Aryaman Jal} and \name{Maena Quemener}, by a
-positive scalar, which preserves its interlacing conditions.  By the matching
-bijection above, the peaks of the closer word, weighted by $q$ to the number
-of crossings, therefore also give a real-rooted polynomial for each set of
-openers.
-
-Signing the entries connects peaks and descents.  Give each entry of
-$\sigma$ a sign, and count ordinary descents of the signed word in the usual
-order of the integers.  Each comparison of adjacent entries is decided by the
-sign of the entry with larger absolute value.  An interior peak owns two
-comparisons and gives exactly one descent for either sign, an entry owning one
-comparison gives $1+x$ over its two signs, and the remaining $p+1$ entries own
-none.  Hence a word with $p$ peaks gives
-$\sum_{\epsilon}x^{\operatorname{des}(\epsilon\sigma)}
-=2^{2p+1}x^p(1+x)^{n-2p-1}$, and
-\[
-  \sum_{\sigma\leq\pi_D}\ \sum_{\epsilon\in\{\pm1\}^n}
-  x^{\operatorname{des}(\epsilon\sigma)}
-  =2(1+x)^{n-1}\,P_D\Bigl(\frac{4x}{(1+x)^2}\Bigr).
-\]
-The same argument is used for the
-\hyperref[schubertMatroidZPermutations]{signed-descent formula} for
-$Z$-polynomials of \hyperref[schubertMatroidDefinition]{Schubert matroids}.
+is real-rooted in $t$. Indeed, a first entry of absolute value $k$
+contributes $k-1$ inversions to the unsigned permutation, since all
+smaller columns occur later. For $q\gt0$ this simply scales both new
+refinements indexed by $\pm k$ by $q^{k-1}$, preserving interlacing.
+For $q=0$ only the identity remains. By the matching bijection above,
+the peaks of the closer word, weighted by $q$ to the number of crossings,
+therefore also give a real-rooted polynomial for each set of openers.
 
 Keeping the whole \hyperref[descentSet]{descent set} instead of the number of descents gives the
 quasisymmetric function $\sum_{\sigma\leq\pi_D}\gessel_{n,\DES(\sigma)}$.  It is
