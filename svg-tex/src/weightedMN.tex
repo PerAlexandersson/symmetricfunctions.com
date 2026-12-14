@@ -1,0 +1,121 @@
+\documentclass[tikz,border=2mm]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta,calc}
+\newcommand{\tikzsetnextfilename}[1]{}
+
+\definecolor{ink}{HTML}{223953}
+\definecolor{sea}{HTML}{006957}
+\definecolor{mist}{HTML}{CCEFE6}
+\definecolor{rust}{HTML}{B33D16}
+\definecolor{faint}{HTML}{DCE3EA}
+\definecolor{slate}{HTML}{64788B}
+\tikzset{
+  every picture/.style={line cap=round,line join=round,text=ink},
+  vertex/.style={circle,draw=ink,line width=.9pt,fill=white,inner sep=0pt,
+    minimum size=17pt,font=\large},
+  start/.style={vertex,draw=sea,fill=sea,text=white,double=white,
+    double distance=1pt,line width=.8pt},
+  reached/.style={vertex,draw=sea,fill=mist},
+  gone/.style={vertex,draw=faint,text=slate,fill=faint,densely dotted},
+  forwardedge/.style={draw=ink,line width=.9pt,-{Stealth[length=4.5pt,width=4pt]}},
+  pathstep/.style={forwardedge,draw=sea,line width=1.45pt},
+  option/.style={forwardedge,draw=rust,line width=1.15pt,dash pattern=on 2.4pt off 1.8pt},
+  move/.style={draw=slate,line width=1pt,-{Stealth[length=6pt,width=5pt]}},
+  cell/.style={draw=ink,line width=.85pt,fill=white},
+  copycell/.style={draw=slate,dashed,fill=faint},
+  cross/.style={preaction={draw=white,line width=3.3pt,-},pathstep}
+}
+\newcommand{\fourvertices}[4]{%
+  \node[#1] (one) at (-1,0) {$1$};
+  \node[#2] (two) at (0,1) {$2$};
+  \node[#3] (three) at (1,0) {$3$};
+  \node[#4] (four) at (0,-1) {$4$};
+}
+\begin{document}
+
+% All edges weak. Place the last block first.
+\tikzsetnextfilename{weightedMNBlocks}
+\begin{tikzpicture}
+  \fourvertices{start}{reached}{vertex}{vertex}
+  \draw[forwardedge] (four)--(one);
+  \draw[forwardedge] (four)--(three);
+  \draw[forwardedge] (three)--(two);
+  \draw[pathstep] (one)--(two);
+  \node[font=\large] at (0,-1.85) {$Q_3=\{1,2\}$};
+  \draw[move] (1.55,0)--(2.35,0);
+  \begin{scope}[xshift=3.9cm]
+    \fourvertices{gone}{gone}{start}{vertex}
+    \draw[forwardedge] (four)--(three);
+    \node[font=\large] at (0,-1.85) {$Q_2=\{3\}$};
+  \end{scope}
+  \draw[move] (5.45,0)--(6.25,0);
+  \begin{scope}[xshift=7.8cm]
+    \fourvertices{gone}{gone}{gone}{start}
+    \node[font=\large] at (0,-1.85) {$Q_1=\{4\}$};
+  \end{scope}
+\end{tikzpicture}
+
+% The two possible reachable sets before we choose returns to 4.
+\tikzsetnextfilename{weightedMNReturns}
+\begin{tikzpicture}
+  \foreach \k in {0,1}{
+    \begin{scope}[xshift=\k*4.85cm]
+      \ifnum\k=0
+        \fourvertices{start}{reached}{vertex}{vertex}
+      \else
+        \fourvertices{start}{reached}{reached}{vertex}
+        \draw[pathstep] (two) to[bend left=40] (three);
+      \fi
+      \draw[pathstep] (one)--(two);
+      \draw[forwardedge] (three)--(two);
+      \draw[forwardedge] (four)--(one);
+      \draw[forwardedge] (four)--(three);
+      \draw[option] (one) to[bend right=40] node[below left,text=rust] {$a$} (four);
+      \draw[option] (three) to[bend left=40] node[below right,text=rust] {$b$} (four);
+      \ifnum\k=0
+        \node[font=\large] at (0,-1.85) {$\{1,2\}$};
+      \else
+        \node[font=\large] at (0,-1.85) {$\{1,2,3\}$};
+      \fi
+    \end{scope}
+  }
+\end{tikzpicture}
+
+% A lift of the loop, then the five boxes, then the contracted graph.
+\newcommand{\loopboxes}[1]{%
+  \foreach \i/\j in {0/0,1/0,1/1,2/1}
+    \draw[cell,fill=mist] (\i,\j) rectangle ++(1,1);
+  \foreach \i/\w in {2/3,3/4}{
+    \draw[copycell] (\i,2) rectangle ++(1,1);
+    \node[text=slate] at (\i+.5,2.5) {$\w$};
+  }
+  \node at (.5,.5) {$3$};
+  \node at (1.5,1.5) {$1$};
+  \ifnum#1=0
+    \node[start,minimum size=13pt] at (1.5,.5) {$4$};
+    \node[start,minimum size=13pt] at (2.5,1.5) {$2$};
+  \else
+    \node at (1.5,.5) {$4$};
+    \node at (2.5,1.5) {$2$};
+    \draw[cell] (3,1) rectangle ++(1,1);
+    \node[start,minimum size=13pt] at (3.5,1.5) {$5$};
+    \draw[option] (3.5,1.84)--(3.5,2.27);
+  \fi
+  \draw[cross] (.73,.5)--(1.16,.5);
+  \draw[cross] (1.5,.84)--(1.5,1.27);
+  \draw[cross] (1.73,1.5)--(2.16,1.5);
+  \draw[cross] (2.5,1.84)--(2.5,2.27);
+}
+\tikzsetnextfilename{weightedMNLoop}
+\begin{tikzpicture}[font=\large]
+  \loopboxes{0}
+  \begin{scope}[xshift=4.9cm]
+    \loopboxes{1}
+  \end{scope}
+  \draw[move] (9.25,1.5)--(10.08,1.5);
+  \node[reached,minimum size=21pt] (x) at (10.95,2.5) {$x$};
+  \node[start,minimum size=21pt] (v) at (10.95,.5) {$5$};
+  \draw[forwardedge] (x) to[bend right=25] (v);
+  \draw[option] (v) to[bend right=25] (x);
+\end{tikzpicture}
+\end{document}

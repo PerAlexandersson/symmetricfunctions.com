@@ -32,9 +32,10 @@ arrow in $S$, keeping the original arrows. Write $v\leadsto_S Q$ if
 $v$ can reach every vertex of $Q$ by directed paths, allowing a path
 of length zero. Put
 \[
-  c_v(Q)=\sum_{S:\,v\leadsto_S Q}(-1)^{|S|},
-  \qquad
-  c(Q)=\sum_{v\in Q} d(v)c_v(Q).
+  \begin{aligned}
+    c_v(Q)&=\sum_{S:\,v\leadsto_S Q}(-1)^{|S|},\\
+    c(Q)&=\sum_{v\in Q}d(v)c_v(Q).
+  \end{aligned}
 \]
 
 \begin{theorem}
@@ -74,8 +75,8 @@ and the colors in increasing order, gives a weakly increasing surjection $f$.
 
 Conversely, fix a weakly increasing surjection $f$ refining $g$,
 so that $g$ is obtained by merging consecutive blocks of $f$.
-Consider the blocks $Q_1,\dotsc,Q_r$ of one color, in order. When we are about to remove $Q_j$, the
-remaining vertices are $Q_1\cup\dotsb\cup Q_j$. No arrow goes from
+Consider the blocks $Q_1,\dotsc,Q_r$ of one color, in order.
+When we are about to remove $Q_j$, the remaining vertices are $Q_1\cup\dotsb\cup Q_j$. No arrow goes from
 $Q_j$ to an earlier block. Hence we remove exactly $Q_j$ if and only
 if we choose a vertex reaching all of $Q_j$ inside that block.
 The probability of the list is therefore
@@ -99,9 +100,45 @@ Thus the choices of reversed arrows and their signs separate over the
 fibers, giving precisely $c(Q_i)$ in each.
 \end{proof}
 
+\begin{example}[Reading the blocks backwards]
+Take the diamond below with all arrows weak and use one color.
+The numbers are vertex names, with weights
+\[
+  (d(1),d(2),d(3),d(4))=(5,2,1,3).
+\]
+Choose $1$, then $3$, then $4$. The double circle marks our choice
+at each step. Gray vertices have already been removed.
+\begin{figure}
+\svgimg[width=1]{svg-images/weightedMNBlocks.svg}{A diamond with 4 below 1 and 3, and 2 above them. Starting at 1 removes 1 and 2 as the last block. Starting at 3 removes 3 alone. Only 4 remains for the first block.}
+\end{figure}
+The first choice removes weight $5+2=7$, leaving weight $4$.
+The next removes weight $1$, leaving weight $3$.
+Reading the blocks from right to left gives $\alpha=(3,1,7)$.
+The probability of this splitting is
+\[
+  \frac{5}{11}\cdot\frac{1}{4}\cdot\frac{3}{3}
+  =\frac{3\cdot1\cdot5}{3\cdot(3+1)\cdot(3+1+7)}.
+\]
+\end{example}
+
 More generally, allow ties on arrows $e\in E$ and give each such
-tie a factor $t_e$. In the sum for $c_v(Q)$ replace $(-1)^{|S|}$ by $\prod_{e\in S}(t_e-1)$, since a tie
-then contributes $1+(t_e-1)=t_e$.
+tie a factor $t_e$. In the sum for $c_v(Q)$ replace $(-1)^{|S|}$
+by $\prod_{e\in S}(t_e-1)$, since a tie then contributes $1+(t_e-1)=t_e$.
+
+\begin{example}[One arrow]
+Consider $u\to v$ with $d(u)=2$ and $d(v)=1$. Give a tie weight $t$.
+Separate fibers contribute $2\cdot 1$. In a single fiber only $u$
+can start. Adding the reverse arrow lets us start at either vertex.
+This gives $2+(t-1)(2+1)=3t-1$. Thus the generating function is
+\[
+  \begin{aligned}
+    K_t&=\qmonom_{(2,1)}+t\qmonom_{(3)}\\
+       &=2\frac{\qPsi_{(2,1)}}{z_{(2,1)}}
+         +(3t-1)\frac{\qPsi_{(3)}}{z_{(3)}}.
+  \end{aligned}
+\]
+Taking $t=0$ gives the strict arrow and $t=1$ the weak arrow.
+\end{example}
 
 
 \subsection[weightedMNReturn]{One cancellation}
@@ -171,37 +208,29 @@ continue exactly when each vertex except the last has one sign.
 The last vertex contributes its weight.
 \end{proof}
 
-\begin{example}
-Here is a diamond, with vertices named by their labels.
+\begin{example}[Two ways back to the largest label]
+Return to the diamond, now with the numbers as labels. Only
+$1\to 2$ is weak. Start at $1$ and consider the two possible returns
+$a=(1\to 4)$ and $b=(3\to 4)$, drawn dashed. The sets below the
+diamonds show what we reach before using either return.
+\begin{figure}
+\svgimg[width=0.85]{svg-images/weightedMNReturns.svg}{Both diamonds have optional returns a from 1 to 4 and b from 3 to 4. Starting at 1 reaches just 1 and 2 on the left. The added arrow from 2 to 3 on the right makes 3 reachable as well.}
+\end{figure}
+Count only the signs of $a$ and $b$ for the moment.
+A zero means that we cannot reach the whole diamond.
 \[
- \begin{array}{ccccc}
-   &&2&&\\
-   &\nearrow&&\nwarrow&\\
-   1&&&&3\\
-   &\nwarrow&&\nearrow&\\
-   &&4&&
- \end{array}
- \qquad
- \begin{array}{c|cccc}
-   x&1&2&3&4\\ \hline
-   d(x)&5&2&1&3\\
-   \text{sign}&\ast&+&-&-
+ \begin{array}{c|rrrr|r}
+    &\emptyset&\{a\}&\{b\}&\{a,b\}&\text{sum}\\ \hline
+   \text{left}  &0&-1& 0&1&0\\
+   \text{right} &0&-1&-1&1&-1
  \end{array}
 \]
-To see the probabilities first, take all arrows weak and use one color.
-Choosing $1$, then $3$, then $4$ removes $\{1,2\}$, $\{3\}$, $\{4\}$
-in that order. Reading backwards gives $\alpha=(3,1,7)$, and the
-probability is
-\[
-  \frac{5}{11}\cdot\frac{1}{4}\cdot\frac{3}{3}
-  =\frac{3\cdot1\cdot5}{3\cdot(3+1)\cdot(3+1+7)}.
-\]
+On the left we need $a$, so we may toggle $b$. On the right either
+return suffices. The extra arrow $2\to 3$ on the right carries its
+own minus sign. Thus $c_1(Q)=0-(-1)=1$.
 
-Now impose the strict covers and start at $1$.
-Without $2\to 3$, we may toggle $3\to 4$.
-With $2\to 3$ we reach everything except $4$. We may use $1\to 4$,
-$3\to 4$, or both. Thus $4$ contributes just one minus sign,
-$-1-1+1=-1$. Deleting $4,3,2$ leaves $1$, giving $c(Q)=(-1)^2 d(1)=5$.
+Equivalently, deleting $4,3,2$ gives signs $-,-,+$ and leaves
+the root $1$. Hence $c(Q)=(-1)^2 d(1)=5$.
 \end{example}
 
 
@@ -281,22 +310,29 @@ one minus sign per vertical step. Hence we need a single ribbon,
 with the stated sign and starting box.
 \end{proof}
 
-\begin{example}
-Here is the \hyperref[cylindricMurnaghanNakayama]{five-box example}
-with weights written in the boxes. Gray boxes are periodic copies.
+\begin{example}[From a loop to a single vertex]
+Take the \hyperref[cylindricMurnaghanNakayama]{five-box shape} with
+$m=\ell=2$. This time the numbers are weights. The gray boxes repeat
+the bottom row one period up and to the right. The double circles
+mark the surviving starts.
 \begin{figure}
-\begin{ytableau}
-\none & \none & \none & *(lightgray) 3 & *(lightgray) 4 \\
-\none & \none & 1 & 2 & 5 \\
-\none & 3 & 4 \\
-*(lightgray) 1 & *(lightgray) 2 & *(lightgray) 5
-\end{ytableau}
+\svgimg[width=1]{svg-images/weightedMNLoop.svg}{On the left the loop runs from 3 through 4, 1 and 2 to the periodic copy of 3. The starting boxes have weights 4 and 2. In the middle, an extra box of weight 5 can step up to a copy of 4. On the right the loop contracts to x, with an arrow down to 5 and a dashed return.}
 \end{figure}
-Remove the box of weight $5$ for a moment. The remaining loop has
-two possible starts, of weights $2$ and $4$, so it contributes $6$.
-Put the box back. Contracting the loop leaves just one downward step
-and its optional return. The only surviving start now has weight $5$,
-so the whole shape contributes $(-1)^3\cdot 5=-5$.
+On the left, follow the arrows from $4$ to $1$, then to $2$,
+then to the copy of $3$. One more step to the right closes the loop.
+The two upward steps give sign $+1$, so $c(L)=4+2=6$.
+
+In the middle, the extra box of weight $5$ lies below the copy of
+$4$. Contract the loop to $x$ as on the right. We must now start
+at $5$ and take the dashed return, giving one more minus sign.
+Thus $c(Q)=-5$.
+
+We can read off two coefficients. For $\alpha=(15)$ the whole
+shape is one fiber, so the coefficient of $\qPsi_{(15)}/z_{(15)}$
+is $-5$. For $\alpha=(10,5)$ the last fiber must contain the box
+of weight $5$, since every box can reach it by going right and down.
+This fills the last fiber, leaving precisely the loop. The coefficient
+of $\qPsi_{(10,5)}/z_{(10,5)}$ is therefore $6\cdot5=30$.
 \end{example}
 
 With all weights equal to $1$, the sum over $B(F)$ is precisely the
