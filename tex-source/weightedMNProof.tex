@@ -1,56 +1,178 @@
-\metatitle{The weighted Murnaghan--Nakayama rule for labeled posets}
-\metadescription{A proof of the Alexandersson--Nabawanda rule for weighted P-partitions by deleting the largest label in each fiber.}
+\metatitle{One Murnaghan--Nakayama rule for weighted posets and cylindric shapes}
+\metadescription{A random choice of a starting vertex explains the quasisymmetric power sums. One cancellation gives both the root weight of a labeled border strip and the width of a cylindric ribbon.}
 
-\section[weightedMNProof]{The weighted Murnaghan--Nakayama rule for labeled posets}
+\section[weightedMNProof]{One Murnaghan--Nakayama rule for weighted posets and cylindric shapes}
 
-Why does only the weight of the root appear in the contribution of a
-border strip? We count one marked vertex at a time and delete vertices
-in decreasing order of their labels. A deletion at the bottom gives a minus sign,
-a deletion at the top gives a plus sign, and only the mark at the root
-survives.
+Why does a \hyperref[pPartitionMNrule]{labeled border strip} contribute
+the weight of its root, while a \hyperref[cylindricStackedRibbon]{pure
+stacked ribbon} contributes the width of the cylinder?
+
+In both cases we start at one vertex and try to reach all the others.
+After cancellation the labeled strip has just one possible start.
+On a loop we can start once in each column. If the boxes have weights,
+we simply add the weights of these starting boxes.
 
 \begin{remark}
-OpenAI Codex suggested the deletion argument and helped write up this proof.
+OpenAI Codex suggested the proof below and helped write it up.
 \end{remark}
 
-\subsection[weightedMNRule]{The weighted rule}
+\subsection[weightedMNReach]{Marking a vertex}
 
-Let $P$ be a finite poset with distinct labels $w(x)$ and positive integer
-weights $d(x)$. A cover $x\lessdot y$ is strict if $w(x)\gt w(y)$ and
-weak otherwise. We weight the
-\hyperref[pPartitionDefinition]{$(P,w)$-partitions} by setting
+Let $G$ be a finite directed graph with positive integer vertex weights.
+Mark some of its arrows as strict and denote their set by $E$. We consider
 \[
-  \pPartition^d_{(P,w)}(\xvec)
-  =\sum_g \prod_{x\in P} x_{g(x)}^{d(x)},
+  K^d_{G,E}(\xvec)=\sum_g\prod_{v\in V(G)}x_{g(v)}^{d(v)},
 \]
-where $g:P\to\setP$ increases weakly along every cover and strictly along strict covers.
+where $g:V(G)\to\setP$ increases weakly along every arrow and strictly
+along the arrows in $E$. Write $d(Q)=\sum_{v\in Q}d(v)$.
 
-In a nonempty subposet $Q$, put a minus sign at the lower end of each
-strict cover and a plus sign at the upper end of each weak cover.
-We count repeated signs at a vertex only once. Following
-\name[R.I. Liu]{Ricky Ini Liu} and \name{Michael Weselcouch}
-\cite{LiuWeselcouch2020}, we call $Q$ a \defin{rooted border strip}
-if no vertex gets both signs and exactly one vertex gets neither.
-This vertex is the root $r(Q)$. Write $m(Q)$ for the number of vertices
-with a minus sign.
-
-\begin{theorem}[Alexandersson and Nabawanda, \cite{AlexanderssonNabawanda2026}]
-Let $\alpha=(\alpha_1,\dotsc,\alpha_k)$ be a composition of $\sum_{x\in P}d(x)$.
-The coefficient of $\qPsi_\alpha/z_\alpha$ in the
-\hyperref[qPsi]{quasisymmetric power sum expansion} of $\pPartition^d_{(P,w)}$ is
+For a nonempty vertex set $Q$, keep the arrows inside $Q$. For each
+subset $S$ of the strict arrows inside $Q$, add the reverse of each
+arrow in $S$, keeping the original arrows. Write $v\leadsto_S Q$ if
+$v$ can reach every vertex of $Q$ by directed paths, allowing a path
+of length zero. Put
 \[
-  \sum_f \prod_{i=1}^k (-1)^{m(Q_i)} d(r(Q_i)).
+  c_v(Q)=\sum_{S:\,v\leadsto_S Q}(-1)^{|S|},
+  \qquad
+  c(Q)=\sum_{v\in Q} d(v)c_v(Q).
 \]
-We sum over weakly order-preserving surjections $f:P\to[k]$ whose
-fibers $Q_i=f^{-1}(i)$ are rooted border strips of total weight $\alpha_i$.
+
+\begin{theorem}
+For $\alpha=(\alpha_1,\dotsc,\alpha_k)$ a composition of $d(V(G))$, the
+coefficient of $\qPsi_\alpha/z_\alpha$ in $K^d_{G,E}$ is
+\[
+  \sum_f \prod_{i=1}^k c(Q_i),\qquad Q_i=f^{-1}(i),
+\]
+where we sum over surjections $f:V(G)\to[k]$ with $d(Q_i)=\alpha_i$
+that increase weakly along every arrow. We allow $f$ to be constant
+even on a strict arrow.
 \end{theorem}
 
-Even the endpoints of a strict cover may lie in the same fiber of $f$.
-The signs account for strictness.
+For a poset with only weak covers, a vertex reaches its whole fiber
+exactly when it is the minimum. This gives the weighted formula of
+\name{Per Alexandersson} and \name{Robin Sulzgruber}
+\cite[Thm.~6.3]{AlexanderssonSulzgruber2019}. The alternating sum
+for unit weights occurs in \name{Per Alexandersson} and
+\name{Ezgi Kantarcı Oğuz} \cite[Prop.~13]{AlexanderssonOguz2023x}.
+The probabilistic argument below extends the weighted chain calculation
+in \cite[Lemma~25]{AlexanderssonNabawanda2024x}.
+
+\begin{proof}
+First suppose all arrows are weak. Fix a weakly increasing coloring $g$.
+We split each color class into blocks, independently of the other colors.
+
+\begin{itemize}
+\item
+Choose a vertex with probability proportional to its weight.
+Remove all vertices it can reach within the remaining color class.
+This is the last block. Repeat until the class is empty.
+\end{itemize}
+
+Each block is closed under following arrows at the time we remove it.
+Thus, ordering the blocks in reverse order of removal within each color,
+and the colors in increasing order, gives a weakly increasing surjection $f$.
+
+Conversely, fix a weakly increasing surjection $f$ refining $g$,
+so that $g$ is obtained by merging consecutive blocks of $f$.
+Consider the blocks $Q_1,\dotsc,Q_r$ of one color, in order. When we are about to remove $Q_j$, the
+remaining vertices are $Q_1\cup\dotsb\cup Q_j$. No arrow goes from
+$Q_j$ to an earlier block. Hence we remove exactly $Q_j$ if and only
+if we choose a vertex reaching all of $Q_j$ inside that block.
+The probability of the list is therefore
+\[
+  \prod_{j=1}^r
+  \frac{c(Q_j)}{d(Q_1)+\dotsb+d(Q_j)}.
+\]
+
+These denominators are exactly the partial sums in the
+\hyperref[quasisymmetricPowerSumPsi]{definition of $\qPsi_\alpha/z_\alpha$}.
+Indeed, a term assigns weakly increasing colors to the blocks of $f$
+and starts a new product of partial sums at each change of color.
+The factor $\prod_i c(Q_i)$ supplies the numerators. Thus the terms
+giving our coloring $g$ have total weight $1$, the sum of the
+probabilities of all its splittings.
+
+Finally, use inclusion-exclusion on the strict arrows.
+To force equality on an arrow we simply add its reverse.
+Every such pair of opposite arrows lies in a single fiber of $f$.
+Thus the choices of reversed arrows and their signs separate over the
+fibers, giving precisely $c(Q_i)$ in each.
+\end{proof}
+
+More generally, allow ties on arrows $e\in E$ and give each such
+tie a factor $t_e$. In the sum for $c_v(Q)$ replace $(-1)^{|S|}$ by $\prod_{e\in S}(t_e-1)$, since a tie
+then contributes $1+(t_e-1)=t_e$.
+
+
+\subsection[weightedMNReturn]{One cancellation}
+
+Suppose we can step from $x$ to each of $y_1,\dotsc,y_r$, where
+$r\geq 1$, and these are all the steps out of $x$. We may take any
+subset of the return arrows $y_i\to x$, each with a minus sign.
+Fix all other arrows and a starting vertex $v$.
+
+\begin{lemma}
+The signed sum over choices for which $v$ reaches the whole graph is
+$-1$ if, before adding the return arrows, $v$ reaches everything except
+$x$. In every other case the sum is zero.
+\end{lemma}
+\begin{proof}
+If we already reach $x$, toggle any return arrow. If some $y_i$ is out
+of reach, toggle $y_i\to x$. Indeed, to reach $y_i$ for the first time
+using the new arrows we must already have visited $x$.
+
+This leaves the case where we reach all the $y_i$ but miss $x$.
+Visiting $x$ gives us only $x$ itself, since every step out of $x$
+leads somewhere we have already been. So $x$ must be the only
+missing vertex. Every nonempty subset now works, giving $(1-1)^r-1=-1$.
+\end{proof}
+
+
+\subsection[weightedMNRule]{The root of a labeled border strip}
+
+Give a poset $P$ distinct labels $w(x)$ and direct its covers upwards.
+A cover $x\lessdot y$ is strict if $w(x)\gt w(y)$, and weak otherwise.
+This gives the weighted \hyperref[pPartitionDefinition]{$(P,w)$-partitions}.
+
+A fiber $Q$ is order-convex, so it inherits its covers from $P$.
+Put a minus sign at the lower end of each strict cover
+and a plus sign at the upper end of each weak cover. Count repeated
+signs at a vertex only once. Following \name[R.I. Liu]{Ricky Ini Liu}
+and \name{Michael Weselcouch} \cite{LiuWeselcouch2020}, we call $Q$ a
+\defin{rooted border strip} if no vertex gets both signs and exactly
+one vertex, the root $u$, gets neither.
+
+\subsection[weightedMNDeletion]{Deleting the largest label}
+
+The following evaluation gives the weighted Murnaghan--Nakayama rule of
+\name{Per Alexandersson} and \name{Olivia Nabawanda}
+\cite{AlexanderssonNabawanda2026}.
+
+\begin{proposition}
+If $Q$ is a rooted border strip with $b$ minus signs, then
+$c(Q)=(-1)^b d(u)$. Otherwise $c(Q)=0$.
+\end{proposition}
+\begin{proof}
+Let $x$ have the largest label and suppose $|Q|\gt 1$.
+All covers below $x$ are weak, and all covers above $x$ are strict.
+
+If $x$ has an upper neighbor, apply the \hyperref[weightedMNReturn]{lemma}.
+To reach everything except $x$ we cannot have a lower neighbor of $x$,
+since reaching it would give us $x$ as well. Thus two signs give zero.
+With just a minus sign, $x$ is minimal and we get $-c(Q\setminus\{x\})$.
+
+With just a plus sign, $x$ is maximal. No arrow leaves $x$, and reaching
+the rest gives us $x$ for free. We get $c(Q\setminus\{x\})$.
+With no sign, $x$ is isolated and we get zero.
+
+Each cover puts its sign at the larger label. Deleting an extremal
+vertex therefore preserves all remaining signs and covers. We can
+continue exactly when each vertex except the last has one sign.
+The last vertex contributes its weight.
+\end{proof}
 
 \begin{example}
-Here is a diamond, with vertices named by their labels and larger
-elements of the poset drawn higher.
+Here is a diamond, with vertices named by their labels.
 \[
  \begin{array}{ccccc}
    &&2&&\\
@@ -66,112 +188,123 @@ elements of the poset drawn higher.
    \text{sign}&\ast&+&-&-
  \end{array}
 \]
-Both covers above $4$ are strict, but $4$ contributes just one minus
-sign. The coefficient for $\alpha=(11)$ is $(-1)^2 d(1)=5$.
+To see the probabilities first, take all arrows weak and use one color.
+Choosing $1$, then $3$, then $4$ removes $\{1,2\}$, $\{3\}$, $\{4\}$
+in that order. Reading backwards gives $\alpha=(3,1,7)$, and the
+probability is
+\[
+  \frac{5}{11}\cdot\frac{1}{4}\cdot\frac{3}{3}
+  =\frac{3\cdot1\cdot5}{3\cdot(3+1)\cdot(3+1+7)}.
+\]
+
+Now impose the strict covers and start at $1$.
+Without $2\to 3$, we may toggle $3\to 4$.
+With $2\to 3$ we reach everything except $4$. We may use $1\to 4$,
+$3\to 4$, or both. Thus $4$ contributes just one minus sign,
+$-1-1+1=-1$. Deleting $4,3,2$ leaves $1$, giving $c(Q)=(-1)^2 d(1)=5$.
 \end{example}
 
-\subsection[weightedMNReach]{Marking a vertex}
 
-For now, let $E$ be any set of pairs $(a,b)$ with $a\lt_P b$.
-We require $g$ to be weakly increasing on $P$ and strictly increasing
-on the pairs in $E$. We use inclusion-exclusion as in
-\name{Per Alexandersson} and \name{Ezgi Kantarcı Oğuz}
-\cite[Prop.~13]{AlexanderssonOguz2023x} for the unweighted case.
+\subsection[weightedMNCylinder]{The width of a cylindric ribbon}
 
-For a fiber $Q$ let $E(Q)$ consist of the pairs in $E$ with both ends
-in $Q$. Given $S\subseteq E(Q)$, direct all covers of $Q$ upwards and
-add a downward arrow $b\to a$ for each $(a,b)\in S$. We allow paths
-of length zero. For $v\in Q$ put
+Draw a \hyperref[cylindricSkewShape]{cylindric skew shape} in English
+notation, with each row repeated $m$ rows down and $\ell$ columns to the
+left. Give each box a positive integer weight, repeated periodically.
+The arrows go right and down, with the downward arrows strict.
+We can therefore step up along a selected vertical edge.
+
+Each fiber $Q$ is again a cylindric skew shape, the difference between
+two successive sublevel sets of $f$. Peel inner loops as in the
+\hyperref[cylindricStackedRibbon]{definition of a stacked ribbon},
+leaving the last piece $F$. For a stacked ribbon let $B(F)$ consist of
+the bottom box of the leftmost column if $F$ is an ordinary ribbon,
+and the bottom box of each column in one period if $F$ is a loop.
+
+\begin{proposition}
+For a stacked ribbon $Q$ we have
 \[
-  c_v(Q)=\sum_{\substack{S\subseteq E(Q)\\v\text{ reaches all of }Q}}
-          (-1)^{|S|},
-  \qquad
-  c(Q)=\sum_{v\in Q}d(v)c_v(Q).
+  c(Q)=(-1)^{\mathrm{ht}(Q)}\sum_{v\in B(F)}d(v).
 \]
+For every other shape $c(Q)=0$.
+\end{proposition}
 
-\begin{lemma}
-For arbitrary $E$, the coefficient of $\qPsi_\alpha/z_\alpha$ is $\sum_f\prod_i c(Q_i)$,
-where we keep only the order and weight conditions on the surjections.
-\end{lemma}
 \begin{proof}
-Start with weak inequalities. For $S\subseteq E$ impose equality on
-each pair in $S$, with sign $(-1)^{|S|}$. In the resulting directed graph
-a weakly increasing map must be constant on every strongly connected
-component. Contract each component and give it the sum of its vertex
-weights. We now have a poset with only weak inequalities.
+A mark $v$ with a box immediately below it contributes zero. Indeed,
+we may toggle the step back up to $v$. So we need only consider marks
+at column bottoms.
 
-By the weighted formula of \name{Per Alexandersson} and
-\name{Robin Sulzgruber} \cite[Thm.~6.3]{AlexanderssonSulzgruber2019},
-a surjection on this poset contributes the product of the weights of
-the minima of its fibers, or zero if any minimum is missing.
-Lifting the surjection gives a weakly order-preserving $f$ on $P$
-constant on the pairs in $S$, and conversely.
+We use a simple test valid in any poset. A mark reaches the whole
+poset if and only if every nonempty order ideal missing the mark
+has a selected arrow pointing out of it. Indeed, we must enter the
+ideal along such an arrow in reverse. Conversely, the vertices out of
+reach form an ideal with no way in.
 
-For fixed $f$, every selected pair lies in a single fiber. So does
-every directed path between two vertices with the same $f$-value,
-since $f$ never decreases along a path. Thus we may choose the pairs
-independently in each fiber. The vertices in its minimum component
-are exactly those that reach the entire fiber. Summing their weights
-and then summing over the selected pairs gives $c(Q_i)$.
+Suppose the inner boundary contains a full loop $L$. In row $i$ it
+runs from the first column $a_i$ to $a_{i-1}$, the first column of
+the row above. Thus $L$ has one vertical edge per row. We must select
+all $m$ of them. To see this, take the upper box of such an edge and
+all boxes above it in its column. They all start their rows, since the
+left endpoints move weakly right as we go up. No column bottom lies in
+this ideal, and the only way in is the step up along our edge.
+
+We can now go right and up all the way around $L$. If $Q=L$,
+every column bottom works and the sign is $(-1)^m$.
+
+Otherwise contract $L$ to a single vertex $x$, dropping internal
+arrows. Every box outside $L$ in row $i$ has a box above it. Indeed,
+its column is strictly to the right of $a_{i-1}$, and the row above
+ends at least as far right. Thus every minimal box outside $L$ lies
+immediately below $L$. From $x$ we can step down to these minima and
+then reach the whole remainder by moving right and down. We may
+therefore discard the horizontal exits from $x$. Each remaining exit
+has an optional return arrow.
+
+Now apply the \hyperref[weightedMNReturn]{same lemma} to $x$.
+Before adding the returns, no arrow enters $x$, since $L$ is an order
+ideal. Thus the starting box must lie outside $L$ and reach the whole
+remainder there. Including the forced steps, we get
+\[
+  c(Q)=(-1)^m(-1)c(Q\setminus L).
+\]
+Here the column bottoms outside $L$ are exactly those of the
+remainder, since $L$ is an ideal. This accounts for the $m+1$ in the
+height of each peeled loop.
+
+If there is no full loop, some row ends before the first column of
+the row above. Cut there to get an ordinary skew shape. Label the boxes
+from left to right, starting with the bottom row and proceeding upwards.
+The \hyperref[weightedMNRule]{labeled rule} applies. A box gets both
+signs exactly when it has a left neighbor and a lower neighbor, which
+complete a $2\times2$ square. Without such a square, each component
+is a ribbon with one root at the bottom of its leftmost column and
+one minus sign per vertical step. Hence we need a single ribbon,
+with the stated sign and starting box.
 \end{proof}
 
-There is a useful test for a mark $v$ to reach all of $Q$.
-Every nonempty order ideal $J$ of $Q$ missing $v$ must have a pair
-$(a,b)\in S$ with $a\in J$ and $b\notin J$. Indeed, a path from $v$
-must first enter $J$ along such a downward arrow. Conversely, the
-vertices out of reach form an order ideal with no arrow entering it.
+\begin{example}
+Here is the \hyperref[cylindricMurnaghanNakayama]{five-box example}
+with weights written in the boxes. Gray boxes are periodic copies.
+\begin{figure}
+\begin{ytableau}
+\none & \none & \none & *(lightgray) 3 & *(lightgray) 4 \\
+\none & \none & 1 & 2 & 5 \\
+\none & 3 & 4 \\
+*(lightgray) 1 & *(lightgray) 2 & *(lightgray) 5
+\end{ytableau}
+\end{figure}
+Remove the box of weight $5$ for a moment. The remaining loop has
+two possible starts, of weights $2$ and $4$, so it contributes $6$.
+Put the box back. Contracting the loop leaves just one downward step
+and its optional return. The only surviving start now has weight $5$,
+so the whole shape contributes $(-1)^3\cdot 5=-5$.
+\end{example}
 
-\subsection[weightedMNDeletion]{Deleting the largest label}
-
-We return to strict covers given by the labeling. Each fiber is
-order-convex, so its covers are covers of $P$. Let $x$ have the largest
-label in $Q$, where $|Q|\gt 1$. All covers below $x$ are weak and all
-covers above $x$ are strict. We claim that
-\[
- c(Q)=
- \begin{cases}
-  -c(Q\setminus\{x\}) & \text{if }x\text{ is minimal but not maximal},\\
-   c(Q\setminus\{x\}) & \text{if }x\text{ is maximal but not minimal},\\
-   0 & \text{otherwise}.
- \end{cases}
-\]
-
-If $x$ is isolated, no mark reaches the whole fiber. If $x$ is maximal
-and has a lower neighbor, no arrow leaves $x$. Any mark reaching the
-rest of $Q$ reaches $x$ as well, proving the second case.
-
-Suppose now that $x$ has upper neighbors. Fix a mark $v$ and all
-choices of downward arrows except those into $x$. Let $J$ be the
-order ideal out of reach before we add any arrows into $x$.
-
-\begin{itemize}
-\item If $x\notin J$, adding arrows into $x$ changes nothing. Toggling
-any one of them pairs the terms with opposite signs.
-\item If some upper neighbor $y$ of $x$ lies in $J$, toggle $y\to x$.
-Indeed, the only new way into $J$ is through $x$. We must therefore
-reach $x$ before we can use $y\to x$, so this arrow changes nothing.
-\item Otherwise $x\in J$ and every upper neighbor is reachable.
-Adding arrows into $x$ can then give us only $x$ itself, since all
-arrows out of $x$ go to these neighbors. Thus we need $J=\{x\}$.
-\end{itemize}
-
-Since $J$ is an ideal, $J=\{x\}$ forces $x$ to be minimal.
-Conversely, for minimal $x$ this is exactly the situation obtained
-by taking a mark and a choice of arrows that reach all of
-$Q\setminus\{x\}$ in the smaller poset. Any nonempty subset of the
-arrows into $x$ now works. The signs of these subsets sum to $-1$,
-proving the recurrence.
-
-In the diamond, mark $1$. Without $2\to 3$, the mark cannot reach
-$3$ before we add arrows into $4$, so we may toggle $3\to 4$.
-With $2\to 3$, the mark reaches both upper neighbors of $4$.
-We may use $1\to 4$, $3\to 4$, or both. These choices give the
-factor $-1-1+1=-1$ for deleting $4$.
-
-Deleting an extremal vertex leaves the other covers unchanged.
-Each cover puts its sign at the endpoint with larger label. Thus when
-we come to delete a vertex, all the covers giving it a sign are still
-present. Before the last step, a vertex with both signs is neither
-minimal nor maximal, and one with no sign is isolated. Either gives
-zero. The last vertex has no sign and contributes its weight. Hence precisely the rooted border strips survive,
-with one factor $-1$ per minus sign, as desired.
+With all weights equal to $1$, the sum over $B(F)$ is precisely the
+width. Since the cylindric Schur function is symmetric and
+$\powerSum_\nu=\sum_{\alpha\sim\nu}\qPsi_\alpha$ over distinct
+rearrangements, the coefficient of $\powerSum_\nu/z_\nu$ is the
+coefficient of $\qPsi_\nu/z_\nu$. This gives the
+\hyperref[cylindricMurnaghanNakayamaRule]{cylindric Murnaghan--Nakayama rule}
+of \name{Per Alexandersson} and \name{Ezgi Kantarcı Oğuz}
+\cite[Thm.~16]{AlexanderssonOguz2023x}. For arbitrary weights the expansion
+is in quasisymmetric power sums.
