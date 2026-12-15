@@ -3,37 +3,40 @@
 
 \section[koganProof]{A two-letter proof of the Kogan face formula}
 
-The pattern of a tableau may lie on several \hyperref[koganFace]{Kogan faces}.
-How do we count it just once? We give a test on the rows of the tableau.
-Changing one letter at a time then gives the
-\hyperref[keyDefinitionOperators]{Demazure recursion}.
+How do we count a tableau just once when its pattern lies on several
+\hyperref[koganFace]{Kogan faces}? We \hyperref[koganRowTest]{test the rows}
+for membership in the union. The same test gives the
+\hyperref[koganStrings]{Demazure recursion} and the
+\hyperref[koganRightKey]{right key}.
 
 \begin{remark}
 OpenAI Codex suggested this argument and helped write it up.
-The \hyperref[lascouxFaces]{set-valued version} gives a formula for Lascoux polynomials.
 \end{remark}
 
 Let $\lambda$ be a partition with at most $n$ parts and $\sigma\in\symS_n$.
 For a \hyperref[prelimTableaux]{semistandard tableau} $T$ of shape $\lambda$
 on $[n]$, let $g_{a,j}$ count the entries at most $a$ in row $j$,
 numbered from the top. These numbers form its
-\hyperref[gtpatterns]{Gelfand--Tsetlin pattern} $G(T)$.
+\hyperref[gtpatternsAsSSYT]{Gelfand--Tsetlin pattern} $G(T)$.
 
 For $j\lt a$, label the equality $g_{a,j}=g_{a-1,j}$ by $s_{n-a+j}$.
 Choose equalities whose labels, read in increasing order of $a$ and then
 of $j$, form a \hyperref[reducedWord]{reduced word} for $w_0\sigma$,
-where $w_0=n\dotsm21$. Each choice cuts out a reduced Kogan face.
+where $w_0=n\dotsm21$. Each choice cuts out a
+\hyperref[reducedKoganFace]{reduced Kogan face}.
 Write $U_\sigma$ for their union. We retain the labels even when
 equal parts of $\lambda$ force some equalities.
 
 \begin{theorem}[Kiritchenko--Smirnov--Timorin {\cite[Thm.~5.1]{KiritchenkoSmirnovTimorin2010}}]
-The \hyperref[keyKogan]{Kogan face formula} for the key polynomial is
+The \hyperref[keyKogan]{Kogan face formula} for the
+\hyperref[keyPolynomial]{key polynomial} is
 \[
   \sum_{T:\,G(T)\in U_\sigma} x^T
    = \pi_\sigma x^\lambda = \key_{\sigma\lambda}(x).
 \]
 Here $x^T=\prod_{b\in\lambda}x_{T(b)}$,
-$(\sigma\lambda)_j=\lambda_{\sigma^{-1}(j)}$ and
+$(\sigma\lambda)_j=\lambda_{\sigma^{-1}(j)}$ and we use the
+\hyperref[keyDefinitionOperators]{isobaric divided differences}
 $\pi_i f=(x_i f-x_{i+1}s_i f)/(x_i-x_{i+1})$.
 \end{theorem}
 
@@ -54,19 +57,17 @@ $d(j,h)\le R_\sigma(j,h)$ for all $j,h\in[n]$.
 
 \begin{proof}
 Put a dot in square $(j,n+1-a)$ whenever row $j$ contains $a$.
-For $a\gt j$ this rules out precisely the equality labeled above.
-By the correspondence between reduced Kogan faces and
-\hyperref[pipeDream]{pipe dreams} \cite[Sec.~3.2]{KiritchenkoSmirnovTimorin2010},
-we seek a reduced pipe dream for $w_0\sigma$ avoiding the dots.
-Indeed, square $(j,q)$ carries $s_{j+q-1}$.
-Reading by rows from top to bottom and right to left reverses only
-commuting pairs. Squares with $j+q\gt n$ cannot be used.
+For $a\gt j$ a dot rules out the equality $g_{a,j}=g_{a-1,j}$.
+Thus we seek a reduced \hyperref[pipeDream]{pipe dream} for
+$w_0\sigma$ avoiding the dots \cite[Sec.~3.2]{KiritchenkoSmirnovTimorin2010}.
+Indeed, square $(j,q)$ carries $s_{j+q-1}$ for $j+q\le n$, and reading
+rows from top to bottom and right to left reverses only commuting pairs.
 
-We use antidiagonal duality \cite[Thm.~B]{KnutsonMiller2005} in the
-form proved combinatorially in \cite[Thm.~3]{JiaMiller2008}.
-The dots meet every such pipe dream exactly when some northwest rectangle contains an
-antidiagonal of dots longer than its rank. In the first $j$ rows and
-first $n+1-h$ columns the rank is $R_\sigma(j,h)$, since
+By antidiagonal duality \cite[Thm.~B]{KnutsonMiller2005}, in the
+combinatorial form of \cite[Thm.~3]{JiaMiller2008}, the dots meet every
+such pipe dream exactly when some northwest rectangle contains an
+antidiagonal of dots longer than its rank. The first $j$ rows and
+$n+1-h$ columns give rank $R_\sigma(j,h)$, since
 \[
  (w_0\sigma)(k)\le n+1-h
  \iff \sigma(k)\ge h.
@@ -75,7 +76,7 @@ Moving strictly down and left means choosing larger letters in later rows.
 Thus the longest antidiagonal has length $d(j,h)$.
 \end{proof}
 
-Take $\sigma=312$, so $w_0\sigma=132=s_2$. Compare the tableaux
+\label{koganDotsExample}Take $\sigma=312$, so $w_0\sigma=132=s_2$. Compare the tableaux
 with top rows $11$ and $12$, both with a $3$ in the second row.
 We label the grid columns by the letters $3,2,1$.
 
@@ -91,13 +92,14 @@ has rank one.
 \subsection[koganStrings]{What does a divided difference do?}
 
 Suppose $i$ precedes $i+1$ in $\sigma$, and put $\tau=s_i\sigma$.
-Only the bound at $h=i+1$ can change.
+Only the bound at $h=i+1$ can change. We show that $\pi_i$ fills
+out each \hyperref[crystalGraphs]{crystal string} admitted by $\tau$.
 
 \begin{figure}
 \svgimg[width=0.82]{svg-images/keyString.svg}{A string of three tableaux of shape (2,1). The top row changes from 11 to 12 to 22 while the bottom entry stays 3. The lengths d(2,2) are 1, 2 and 2.}
 \end{figure}
 
-Continue the \hyperref[koganRowTest]{example} with $i=1$, so $\tau=321$.
+Continue the \hyperref[koganDotsExample]{two-row example} with $i=1$, so $\tau=321$.
 The bound $R_\sigma(2,2)=1$ admits only the first tableau.
 The new bound is $2$ and we get all three. On their weights this is
 \[
@@ -114,8 +116,8 @@ positions contain neither letter, just $i$, or both, we get
  R_\tau(i+1)&=\min\{R(i),R(i+2)+1\}.
 \end{aligned}
 \]
-The second bound follows from its neighbors. Deleting $i+1$ from a
-strictly increasing subsequence costs at most one letter.
+The $\tau$-bound follows from its neighbors, since
+$d(i+1)\le d(i)$ and deleting $i+1$ costs at most one letter.
 
 We use the usual type $A$ \hyperref[crystalOperators]{crystal operators}
 \cite[Secs.~2.4 and 3.1]{BumpSchilling2017}. In our reading order, match
@@ -153,18 +155,18 @@ weight $\lambda$. Induction on the length of $\sigma$ proves the formula.
 
 \subsection[koganRightKey]{Reading the right key from the rows}
 
-We can read the \hyperref[rightKey]{right key} of
+Consider the \hyperref[rightKey]{right key} $K_+(T)$ of
 \name{Alain Lascoux} and \name{Marcel-Paul Schützenberger}
-\cite{Lascoux1990Keys} directly from the same row counts.
-In each column of height $j$, the right key $K_+(T)$ has exactly
+\cite{Lascoux1990Keys}. Each column of height $j$ has exactly
 $d(j,h)$ entries at least $h$.
 
 \begin{proof}
-Fix a column $c$ of height $j$ and keep only columns $c,c+1,\dotsc$.
-By \cite[Prop.~27]{LapointePena2026Keysx}, the right-key column, read
+Fix a column $c$ of height $j$. In the suffix of columns starting
+at $c$, read the rows from bottom to top, each from left to right.
+By the \hyperref[keyRightKeyDecreasingWords]{decreasing word formula}
+\cite[Prop.~27]{LapointePena2026Keysx}, the right-key column, read
 upwards, is the coordinatewise maximum of the strictly decreasing
-subsequences of the reading word of this suffix, read from bottom
-to top and left to right. Thus its $k$th entry from the bottom is at
+subsequences of this word. Thus its $k$th entry from the bottom is at
 least $h$ precisely when such a subsequence of length $k$ uses only
 letters at least $h$.
 
@@ -174,23 +176,26 @@ entry in column $c$ of its row. The two lists increase strictly, so
 their termwise maximum does too, and these letters occur in the suffix.
 \end{proof}
 
-In the key of $\sigma\lambda$, a column of height $j$ contains
+In the \hyperref[keyTableauSSYTDefinition]{key tableau} of
+$\sigma\lambda$, a column of height $j$ contains
 $\sigma(1),\dotsc,\sigma(j)$ in increasing order. Thus the
 \hyperref[koganRowTest]{row test} compares the two keys entrywise
-at every column height. These heights suffice. If $d(j,h)$ increases
-at row $j$ and $\lambda_j=\lambda_{j+1}$, the box below the last
-chosen box extends the subsequence. Hence on each block of equal
-parts the increments of $d$ are zeros followed by ones. The increments
-of $R_\sigma$ are zero or one, so it suffices to check the endpoints.
-At row zero both counts vanish, and at row $n$ the bound is automatic.
+at every column height.
 
-We have proved the pointwise equivalence
+Why do these heights suffice? If $d(j,h)$ increases at row $j$ and
+$\lambda_j=\lambda_{j+1}$, the box below the last chosen box extends
+the subsequence. On a block of equal parts the increments of $d$ are
+therefore zeros followed by ones. Since $R_\sigma$ increases by zero
+or one, $d-R_\sigma$ attains its maximum at an endpoint. At row zero
+both counts vanish, and at row $n$ the bound is automatic.
+
+\label{koganKeyCriterion}Thus for each tableau $T$ we have
 \[
  G(T)\in U_\sigma \quad\Longleftrightarrow\quad
  K_+(T)\le\mathrm{key}(\sigma\lambda).
 \]
-We use it next to find \hyperref[lascouxFaces]{one face for all choices}
-in a set-valued tableau.
+For set-valued tableaux this gives a
+\hyperref[lascouxFaces]{Kogan face formula for Lascoux polynomials}.
 
 \begin{remark}
 For the underlying bijection in Lean, see
