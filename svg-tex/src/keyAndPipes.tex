@@ -1,0 +1,128 @@
+\documentclass[tikz,border=2mm]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{calc,arrows.meta}
+\newcommand{\tikzsetnextfilename}[1]{}
+\definecolor{ink}{HTML}{183651}
+\definecolor{gr}{HTML}{006955}
+\definecolor{mint}{HTML}{DEF3E9}
+\definecolor{rust}{HTML}{A1381D}
+\definecolor{grayline}{HTML}{7D8D97}
+\definecolor{pale}{HTML}{EAF0F5}
+\tikzset{every picture/.style={line join=round,line cap=round,text=ink},
+ guide/.style={draw=grayline,thin},
+ tab/.style={draw=ink,line width=.75pt,fill=white},
+ pt/.style={circle,fill=ink,inner sep=2.2pt},
+ bold/.style={draw=gr,line width=2.6pt},
+ ar/.style={-{Stealth[length=2.2mm]},draw=ink,line width=.8pt}}
+\newcommand{\tabkey}[4]{\begin{scope}[shift={#1}]
+\draw[tab] (0,0) -- (.52,0) -- (.52,.5) -- (1.04,.5) -- (1.04,1) -- (0,1) --cycle;
+\draw[ink,line width=.7pt] (0,.5)--(.52,.5)--(.52,1);
+\node at (.26,.75) {$1$};\node at (.78,.75) {$#2$};\node at (.26,.25) {$#3$};
+\node[font=\small] at (.52,-.30) {$#4$};
+\end{scope}}
+\begin{document}
+\tikzsetnextfilename{koganSquare}
+\begin{tikzpicture}
+\fill[pale] (0,0)rectangle(3.2,3.2);
+\draw[grayline,line width=.95pt] (0,0)--(3.2,0)--(3.2,3.2);
+\draw[bold] (0,0)--(0,3.2)--(3.2,3.2);
+\node[above,gr] at (1.6,3.25) {$b=1$};
+\node[rotate=90,above,gr] at (-.01,1.6) {$a=1$};
+\node[below] at (1.6,0) {$b=0$};
+\node[rotate=-90,above] at (3.22,1.6) {$a=2$};
+\node at (1.6,1.6) {$\begin{matrix}2&&1&&0\\&a&&b&\\&&1&&\end{matrix}$};
+\foreach \x in {0,3.2}{\foreach \y in {0,3.2}{
+  \draw[guide] (\x,\y)--++({sign(\x-1)*.62},0);
+  \node[pt] at (\x,\y){};
+}}
+\tabkey{(-1.85,2.7)}{3}{2}{(1,1)}
+\tabkey{(4,2.7)}{2}{2}{(2,1)}
+\tabkey{(-1.85,-.5)}{3}{3}{(1,0)}
+\tabkey{(4,-.5)}{2}{3}{(2,0)}
+\draw[rust,line width=1.2pt] (3.07,-.13)--(3.33,.13) (3.07,.13)--(3.33,-.13);
+\end{tikzpicture}
+
+\tikzsetnextfilename{keyString}
+\begin{tikzpicture}
+\foreach \p/\u/\v/\r in {0/1/1/1,3/1/2/2,6/2/2/2}{
+ \begin{scope}[xshift=\p cm]
+ \fill[mint] (0,.58) rectangle (1.16,1.16);
+ \draw[ink,thick] (0,0)--(.58,0)--(.58,.58)--(1.16,.58)--(1.16,1.16)--(0,1.16)--cycle
+ (0,.58)--(.58,.58)--(.58,1.16);
+ \node at (.29,.87) {$\u$};\node at (.87,.87) {$\v$};
+ \node at (.29,.29) {$3$};
+ \node[font=\small] at (.58,-.38) {$d(2,2)=\r$};
+ \end{scope}}
+\foreach \p in {0,3} \draw[ar] (\p+1.43,.83)--(\p+2.72,.83);
+\end{tikzpicture}
+
+\definecolor{link}{HTML}{006955}
+\tikzsetnextfilename{lascouxPipes}
+\begin{tikzpicture}[x=1.05cm,y=.89cm,font=\small,ink,thick]
+\draw[thin,ink!30] (0,0) grid (4,3);
+\draw[gr,dashed,line width=.9pt] (2,0) rectangle (4,3);
+\foreach \x/\a/\b in {.5/4/3,1.5/5/1,2.5/6/5,3.5/7/2}{
+ \node at (\x,-.33){$\a$};\node at (\x,3.33){$\b$};}
+\foreach \y/\a/\b in {.5/3/4,1.5/2/6,2.5/1/7}{
+ \node at (-.32,\y){$\a$};\node at (4.32,\y){$\b$};}
+\foreach \x/\y in {0/1,0/2,1/0,1/1,2/0,2/2,3/0,3/1}{
+ \draw (\x+.5,\y) -- ++(0,1) (\x,\y+.5) -- ++(1,0);}
+\foreach \x/\y in {0/0,1/2,2/1,3/2}{
+ \draw (\x,\y+.5) -- ++(.25,0) arc[start angle=-90,end angle=0,radius=.25]
+ -- ++(0,.25);
+ \draw (\x+.5,\y) -- ++(0,.25) arc[start angle=180,end angle=90,radius=.25]
+ -- ++(.25,0);}
+\draw[link,line width=2pt,preaction={draw=white,line width=3pt}] (2.5,0)--(2.5,1.25)
+ arc[start angle=180,end angle=90,radius=.25]--(4,1.5)
+ (3.5,0)--(3.5,2.25) arc[start angle=180,end angle=90,radius=.25]--(4,2.5);
+\foreach \x/\y in {2.5/-.33,3.5/-.33,4.32/1.5,4.32/2.5}
+  \draw[link,thin] (\x,\y) circle (.21);
+\end{tikzpicture}
+\tikzsetnextfilename{keyDots}
+\begin{tikzpicture}[x=.68cm,y=.68cm]
+\foreach \p/\u/\v in {0/1/1,5.25/2/2}{
+ \begin{scope}[shift={(\p,0)}]
+ \fill[pale] (0,1)rectangle(2,3);
+ \draw[grayline,thin] (0,0)grid[step=.68cm](3,3);
+ \draw[ink,thick] (0,1)rectangle(2,3);
+ \foreach \x/\a in {.5/3,1.5/2,2.5/1}{
+   \node at (\x,3.39) {$\a$};
+   \node at (-.37,\x) {$\a$};
+ }
+ \node[pt] at (2.5,2.5){};
+ \node[pt] at (.5,1.5){};
+ \ifnum\u=1
+   \draw[gr,line width=1.1pt] (1.15,2.15)--(1.85,2.85) (1.15,2.85)--(1.85,2.15);
+ \else
+   \draw[rust,thick,dashed] (.5,1.5)--(1.5,2.5);
+   \node[pt] at (1.5,2.5){};
+ \fi
+ \node at (1.5,-.52) {$d(2,2)=\v$};
+ \end{scope}}
+\end{tikzpicture}
+
+\tikzsetnextfilename{pipeCorner}
+\begin{tikzpicture}[x=.77cm,y=.77cm]
+\foreach \p/\t in {0/{A+1},5.65/{\max(B,C)}}{
+ \begin{scope}[shift={(\p,0)}]
+ \fill[mint] (3,2)rectangle(4,3);
+ \fill[pale] (0,0) rectangle (3,2);
+ \draw[grayline,thin] (0,0)grid[step=.77cm](4,3);
+ \draw[ink,thick] (0,0) rectangle (4,3) (3,0)--(3,3) (0,2)--(4,2);
+ \node[fill=pale,inner sep=2pt] at (1.5,1) {$A$};
+ \draw[ar] (4.11,1)--(4.62,1) node[right] {$B$};
+ \draw[ar] (4.04,2.5)--(4.62,2.5);
+ \ifdim\p pt=0pt
+   \draw[ink,line width=1pt] (3,2.5)--(3.25,2.5) arc(-90:0:.25)--(3.5,3);
+   \draw[gr,line width=1.6pt] (3.5,2)--(3.5,2.25) arc(180:90:.25)--(4,2.5);
+ \else
+   \draw[ink,line width=1pt] (3,2.5)--(4,2.5) (3.5,2)--(3.5,3);
+ \fi
+ \node[fill=white,inner sep=1pt] at (1.4,2.5) {$C-A$};
+ \draw[ar] (2.24,2.5)--(2.94,2.5);
+ \node[fill=white,inner sep=2pt] at (3.5,.74) {$u$};
+ \draw[ar] (3.5,1.1)--(3.5,1.94);
+ \node at (2,-.55) {$\t$};
+ \end{scope}}
+\end{tikzpicture}
+\end{document}

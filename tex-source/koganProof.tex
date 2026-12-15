@@ -1,0 +1,191 @@
+\metatitle{A two-letter proof of the Kogan face formula}
+\metadescription{Increasing subsequences detect Kogan faces and read off the right key. A string of tableaux on two consecutive letters gives the Demazure recursion.}
+
+\section[koganProof]{A two-letter proof of the Kogan face formula}
+
+The pattern of a tableau may lie on several \hyperref[koganFace]{Kogan faces}.
+How do we count it just once? We give a test on the rows of the tableau.
+Changing one letter at a time then gives the
+\hyperref[keyDefinitionOperators]{Demazure recursion}.
+
+\begin{remark}
+OpenAI Codex suggested this argument and helped write it up.
+The \hyperref[lascouxFaces]{set-valued version} gives a formula for Lascoux polynomials.
+\end{remark}
+
+Let $\lambda$ be a partition with at most $n$ parts and $\sigma\in\symS_n$.
+For a \hyperref[prelimTableaux]{semistandard tableau} $T$ of shape $\lambda$
+on $[n]$, let $g_{a,j}$ count the entries at most $a$ in row $j$,
+numbered from the top. These numbers form its
+\hyperref[gtpatterns]{Gelfand--Tsetlin pattern} $G(T)$.
+
+For $j\lt a$, label the equality $g_{a,j}=g_{a-1,j}$ by $s_{n-a+j}$.
+Choose equalities whose labels, read in increasing order of $a$ and then
+of $j$, form a \hyperref[reducedWord]{reduced word} for $w_0\sigma$,
+where $w_0=n\dotsm21$. Each choice cuts out a reduced Kogan face.
+Write $U_\sigma$ for their union. We retain the labels even when
+equal parts of $\lambda$ force some equalities.
+
+\begin{theorem}[Kiritchenko--Smirnov--Timorin {\cite{KiritchenkoSmirnovTimorin2010}}]
+The \hyperref[keyKogan]{Kogan face formula} for the key polynomial is
+\[
+  \sum_{T:\,G(T)\in U_\sigma} x^T
+   = \pi_\sigma x^\lambda = \key_{\sigma\lambda}(x).
+\]
+Here $x^T=\prod_{b\in\lambda}x_{T(b)}$,
+$(\sigma\lambda)_j=\lambda_{\sigma^{-1}(j)}$ and
+$\pi_i f=(x_i f-x_{i+1}s_i f)/(x_i-x_{i+1})$.
+\end{theorem}
+
+\subsection[koganRowTest]{Which tableaux occur?}
+
+Read the rows from top to bottom, each from right to left.
+Let $d(j,h)$ be the greatest length of a strictly increasing subsequence
+of letters at least $h$ in the first $j$ rows.
+Such a subsequence uses at most one letter in each row. Put
+\[
+ R_\sigma(j,h)=\#\{k\le j:\sigma(k)\ge h\}.
+\]
+
+\begin{lemma}
+We have $G(T)\in U_\sigma$ if and only if
+$d(j,h)\le R_\sigma(j,h)$ for all $j,h\in[n]$.
+\end{lemma}
+
+\begin{proof}
+Put a dot in square $(j,n+1-a)$ whenever row $j$ contains $a$.
+For $a\gt j$ this rules out precisely the equality labeled above.
+We therefore seek a reduced \hyperref[pipeDream]{pipe dream} for
+$w_0\sigma$ avoiding the dots. Indeed, square $(j,q)$ carries $s_{j+q-1}$.
+Reading by rows from top to bottom and right to left reverses only
+commuting pairs. Squares with $j+q\gt n$ cannot be used.
+
+By antidiagonal duality \cite[Thm.~3]{JiaMiller2008}, the dots meet every
+such pipe dream exactly when some northwest rectangle contains an
+antidiagonal of dots longer than its rank. In the first $j$ rows and
+first $n+1-h$ columns the rank is $R_\sigma(j,h)$, since
+\[
+ (w_0\sigma)(k)\le n+1-h
+ \iff \sigma(k)\ge h.
+\]
+Moving strictly down and left means choosing larger letters in later rows.
+Thus the longest antidiagonal has length $d(j,h)$.
+\end{proof}
+
+Take $\sigma=312$, so $w_0\sigma=132=s_2$. Compare the tableaux
+with top rows $11$ and $12$, both with a $3$ in the second row.
+We label the grid columns by the letters $3,2,1$.
+
+\begin{figure}
+\svgimg[width=0.74]{svg-images/keyDots.svg}{Two dot grids with the first two rows and columns outlined. On the left a cross can be placed at row 1 and letter 2. On the right dots at letters 2 and 3 form a forbidden antidiagonal.}
+\end{figure}
+
+On the left we can place the required crossing at $(1,2)$.
+On the right both possible positions for $s_2$ are blocked.
+The dashed antidiagonal has length two, but the outlined rectangle
+has rank one.
+
+\subsection[koganStrings]{What does a divided difference do?}
+
+Suppose $i$ precedes $i+1$ in $\sigma$, and put $\tau=s_i\sigma$.
+Only the bound at $h=i+1$ can change.
+
+\begin{figure}
+\svgimg[width=0.82]{svg-images/keyString.svg}{A string of three tableaux of shape (2,1). The top row changes from 11 to 12 to 22 while the bottom entry stays 3. The lengths d(2,2) are 1, 2 and 2.}
+\end{figure}
+
+Continue the \hyperref[koganRowTest]{example} with $i=1$, so $\tau=321$.
+The bound $R_\sigma(2,2)=1$ admits only the first tableau.
+The new bound is $2$ and we get all three. On their weights this is
+\[
+  \pi_1(x_1^2x_3)=(x_1^2+x_1x_2+x_2^2)x_3.
+\]
+
+\begin{proof}[Kogan face formula]
+Fix $j$ and suppress it in the notation. Write $R$ for the common
+bounds away from $i+1$, with $R(n+1)=0$. According as the first $j$
+positions contain neither letter, just $i$, or both, we get
+\[
+\begin{aligned}
+ R_\sigma(i+1)&=\max\{R(i)-1,R(i+2)\},\\
+ R_\tau(i+1)&=\min\{R(i),R(i+2)+1\}.
+\end{aligned}
+\]
+The second bound follows from its neighbors. Deleting $i+1$ from a
+strictly increasing subsequence costs at most one letter.
+
+In the reading word, match each $i+1$ with the nearest unused $i$ to
+its left. Change the first unmatched $i$ to $i+1$. The inverse changes
+the last unmatched $i+1$ to $i$. The pairs remain fixed, and the
+unmatched letters run through $(i+1)^p i^{r-p}$ for $0\le p\le r$.
+
+These moves preserve semistandardness. An $i$ immediately to the right
+of the changed $i$ would be unmatched earlier. An $i+1$ immediately
+below would force a match, since the consecutive $i$'s extending to
+the left all have $i+1$ below them. For the inverse move, an $i+1$
+to the left would be unmatched later, and an $i$ above would supply
+matches for the whole run of $i+1$'s extending to the right.
+
+For $h\le i$, a subsequence using the changed letter still works
+unless it uses both $i$ and $i+1$. In that case the other letter has
+a partner strictly between them. Use this partner in place of the
+changed letter. This works in both directions and in every row prefix.
+For $h\gt i+1$ nothing changes. Thus the $\tau$-test takes whole strings.
+
+At the start of each such string every $i+1$ has an earlier $i$.
+A subsequence starting at $i+1$ can therefore be extended on the left,
+so $d(i+1)\le\max\{d(i)-1,d(i+2)\}$. This gives the $\sigma$-bound.
+After the first move the earliest $i+1$ stays put. Only this first
+occurrence can matter for a subsequence starting at $i+1$, so the
+$\sigma$-test takes either the first tableau or the whole string.
+
+The matched pairs contribute a symmetric factor in $x_i,x_{i+1}$.
+Since $\pi_i x_i^r=\sum_{p=0}^r x_i^{r-p}x_{i+1}^p$ and $\pi_i$ fixes
+this sum, we obtain the whole string in either case. For $\sigma=\id$
+the test bounds each row $j$ by $j$, forcing the unique tableau of
+weight $\lambda$. Induction on the length of $\sigma$ proves the formula.
+\end{proof}
+
+\subsection[koganRightKey]{Reading the right key from the rows}
+
+There is also a direct way to see which \hyperref[rightKey]{right keys}
+occur. In each column of height $j$, the right key $K_+(T)$ has exactly
+$d(j,h)$ entries at least $h$.
+
+\begin{proof}
+Fix a column $c$ of height $j$ and keep only columns $c,c+1,\dotsc$.
+By \cite[Prop.~27]{LapointePena2026Keysx}, the right-key column, read
+upwards, is the coordinatewise maximum of the strictly decreasing
+subsequences of the reading word of this suffix, read from bottom
+to top and left to right. Thus its $k$th entry from the bottom is at
+least $h$ precisely when such a subsequence of length $k$ uses only
+letters at least $h$.
+
+Reverse the reading order. We may now use all of the first $j$ rows.
+Indeed, replace each selected letter by the larger of itself and the
+entry in column $c$ of its row. The two lists increase strictly, so
+their termwise maximum does too, and these letters occur in the suffix.
+\end{proof}
+
+In the key of $\sigma\lambda$, a column of height $j$ contains
+$\sigma(1),\dotsc,\sigma(j)$ in increasing order. Thus the
+\hyperref[koganRowTest]{row test} compares the two keys entrywise
+at every column height. These heights suffice. If $d(j,h)$ increases
+at row $j$ and $\lambda_j=\lambda_{j+1}$, the box below the last
+chosen box extends the subsequence. Hence on each block of equal
+parts the increments of $d$ are zeros followed by ones. The increments
+of $R_\sigma$ are zero or one, so it suffices to check the endpoints.
+At row zero both counts vanish, and at row $n$ the bound is automatic.
+
+We have proved the pointwise equivalence
+\[
+ G(T)\in U_\sigma \quad\Longleftrightarrow\quad
+ K_+(T)\le\mathrm{key}(\sigma\lambda).
+\]
+We use it next to find \hyperref[lascouxFaces]{one face for all choices}
+in a set-valued tableau.
+
+\begin{remark}
+For the underlying bijection in Lean, see
+\href{https://github.com/TauCetiProject/TauCeti/blob/2dfd83479d9e5179b5e51480c656bbff2aeb36f9/TauCeti/RepresentationTheory/ClassicalGroups/GelfandTsetlin/Tableau.lean#L421}{TauCeti's correspondence between patterns and tableaux}.
+\end{remark}

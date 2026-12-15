@@ -1,0 +1,327 @@
+\metatitle{Lascoux polynomials from Kogan faces and square root crystals}
+\metadescription{One Kogan face works for every choice in a set-valued tableau. For rectangular pipe dreams we recover the exit counts from two keys, proving Lascoux positivity one insertion tableau at a time.}
+
+\section[lascouxProof]{Lascoux polynomials from Kogan faces and square root crystals}
+
+We give two ways to recognize a \hyperref[lascoux]{Lascoux polynomial}.
+For a set-valued tableau we ask whether all choices of entries lie on
+\hyperref[lascouxFaces]{one Kogan face}. For rectangular pipe dreams
+we \hyperref[lascouxFixedP]{fix the insertion tableau} and get one
+Lascoux polynomial for each such tableau. This gives a proof of
+\cite[Conj.~4.12]{MarbergTongYu2025x}.
+
+\begin{remark}
+OpenAI Codex suggested the arguments and helped write them up.
+The \hyperref[lascouxLean]{Lean formalization} of the second argument
+takes five insertion properties as hypotheses.
+\end{remark}
+
+\subsection[lascouxFaces]{One face for all choices}
+
+Let the \hyperref[lascouxSetValuedTableau]{set-valued tableau} $S$ have shape $\lambda$ and a nonempty subset of $[n]$ in each box.
+Every choice $T\in S$ of one letter per box must be
+\hyperref[prelimTableaux]{semistandard}. As in the
+\hyperref[koganProof]{two-letter proof}, let $U_\sigma$ be the union
+of the reduced \hyperref[koganFace]{Kogan faces} of type $w_0\sigma$
+in $\GT(\lambda)$.
+
+\begin{theorem}
+If $G(T)\in U_\sigma$ for every $T\in S$, then a single reduced face
+of type $w_0\sigma$ contains all the $G(T)$.
+Consequently
+\[
+  \lascoux^{(\beta)}_{\sigma\lambda}(x)
+    =\sum_S \beta^{|S|-|\lambda|}
+       \prod_{b\in\lambda}\prod_{a\in S(b)}x_a,
+\]
+where we sum once over each $S$ admitting such a face and $|S|$
+counts all the letters.
+\end{theorem}
+
+\begin{proof}
+Put a dot at $(j,n+1-a)$ if any box in row $j$ allows $a$.
+A common face exists exactly when a reduced pipe dream for $w_0\sigma$
+avoids all these dots. Otherwise the \hyperref[koganRowTest]{antidiagonal
+test} supplies an obstruction using at most one dot per row.
+Choose the corresponding letters and fill the remaining boxes arbitrarily.
+We get one $T$ missing every face, a contradiction.
+
+By the \hyperref[koganRightKey]{right-key criterion}, every choice
+lies in the union precisely when the entrywise maximum of the right
+keys of the choices is bounded by $\mathrm{key}(\sigma\lambda)$.
+This is the set-valued tableau formula of \name{Tianyi Yu} \cite{Yu2023}.
+\end{proof}
+
+Take $\lambda=(2,1,0)$ and $\sigma=312$. In the
+\hyperref[keyDefinitionGT]{three-row pattern}, fix $g_{1,1}=1$ and
+write $a=g_{2,1}$ and $b=g_{2,2}$. Since $w_0\sigma=s_2$, the two
+faces cut out the left and top edges of this square.
+
+\begin{figure}
+\svgimg[width=0.82]{svg-images/koganSquare.svg}{Four tableaux at the corners of a square of patterns. The left edge a equals 1 and the top edge b equals 1 meet at the upper left tableau. The lower right tableau is excluded.}
+\end{figure}
+
+The upper left tableau belongs to both faces and contributes once.
+Why can we not take the lower left and upper right tableaux together?
+Allowing both choices also allows the lower right tableau, with a $2$
+in row one followed by a $3$ in row two. This violates $d(2,2)\le1$.
+
+\subsection[lascouxPipes]{Rectangular pipe dreams}
+
+We now use the reverse tableau formula of
+\cite[Thm.~1.1]{ShimozonoYu2021} and set $\beta=1$.
+Let $\mathcal C$ be a union of connected components of the
+\hyperref[grothendieckStableMoreInfo]{square root crystal} of $n$-by-$m$
+rectangular pipe dreams
+\cite[Sec.~4]{MarbergTongYu2025x}. Each bump in row $j$ contributes
+$x_j$ to the weight $x^D$ of the diagram $D$.
+
+Label the inputs $1,\dotsc,n$ down the left edge and $n+1,\dotsc,n+m$
+along the bottom from left to right. At a bump the lower input turns
+right and the left input turns up. At a crossing the smaller label
+goes right and the larger one goes up. Read the top exits from left
+to right, then the right exits from top to bottom, to obtain $\rho$.
+
+\begin{figure}
+\svgimg[width=0.72]{svg-images/lascouxPipes.svg}{Three rows and four columns. The two largest labels, 6 and 7, turn right in the dashed rectangle and exit in rows 2 and 1. The right edge reads 7, 6, 4.}
+\end{figure}
+
+Here $\rho=3152764$. We shall keep track of the right
+exits of labels larger than $n$. In decreasing order of label they
+leave in rows $1,2,3$.
+
+Let $\bar\rho$ be the representative of \cite[Def.~4.6]{MarbergTongYu2025x}.
+In the double coset obtained by permuting the small labels $1,\dotsc,n$
+and the right exits, it has the right exits in decreasing order and
+the small labels in decreasing order of appearance.
+For $w\in\symS_n$, the set $\mathcal C_w$ of
+\cite[Def.~4.9]{MarbergTongYu2025x} consists of the $D\in\mathcal C$ with
+\[
+ \rho=u\bar\rho(1^m\times v),\qquad u,v\in\symS_n,\quad v\le w
+\]
+in \hyperref[bruhatOrder]{Bruhat order}. Here $u$ relabels the small
+labels and $v$ acts on the right exit positions.
+
+\subsection[lascouxFixedP]{One Lascoux polynomial per insertion tableau}
+
+Number the columns from the right, starting at $1$.
+Read the bumps from the bottom row up, from right to left within each
+row. Record their column numbers $a$ and row numbers $i$.
+The \hyperref[lascouxPipes]{diagram above} gives $(a,i)=(4213,3211)$.
+
+Apply decreasing Hecke column insertion to $(a,i)$
+\cite[Sec.~2]{ShimozonoYu2021}. We use the order reversal of
+\cite[Def.~3.1]{MarbergTongYu2025x}, bumping the first strictly smaller
+entry from the top of a decreasing column. We get a strictly decreasing
+tableau $P$ and a reverse set-valued recording tableau $Q$. In $Q$,
+every choice has weakly decreasing rows and strictly decreasing columns.
+Record the row letter even when insertion ends in an existing box.
+
+Write $R=K_+(P)$ and $L=K_-(\max Q)$ for the right and left keys
+in the reverse convention. We take the maximum in each box of $Q$.
+The columns of each key are nested sets, written in decreasing order.
+Here are the two column rules
+\cite[Defs.~3.11 and 4.10]{ShimozonoYu2021}.
+\begin{itemize}
+\item To find $R_c$, read columns $c,c+1,\dotsc$ of $P$ from bottom
+to top. Start with the empty set. Each letter $x$ replaces the least
+entry at least $x$, or joins the set if none exists.
+\item To find $L_c$, start with column $c$ of $\max Q$ and work left.
+Match the current letters in increasing order to the least unused
+letters at least as large in the next column to the left. Keep the
+matched letters and repeat until we reach the first column.
+\end{itemize}
+
+If $R_1=\{r_1\lt\dotsb\lt r_d\}$, replace $r_j$ throughout $R$ by $j$
+to obtain $\overline R$. Let $\alpha(P)$ be its weight padded with
+zeros to length $n$.
+
+\begin{theorem}
+Fix a tableau $P$ occurring in $\mathcal C$.
+Starting with $\alpha(P)$, read a reduced word for $w$ from left to
+right. At $s_j$ sort parts $j,j+1$ into weakly increasing order.
+If the result is $\gamma$, then
+\[
+ \sum_{\substack{D\in\mathcal C_w\\P(D)=P}} x^D
+   = \lascoux^{(1)}_\gamma(x_1,\dotsc,x_n).
+\]
+In particular, summing over the distinct $P$ proves the positivity
+conjectured by \name{Eric Marberg}, \name{Kam Hung Tong} and
+\name{Tianyi Yu} \cite[Conj.~4.12]{MarbergTongYu2025x}.
+\end{theorem}
+
+In the \hyperref[lascouxPipes]{example} the last insertion bumps $2$ into the second column.
+We get
+\[
+ P=\begin{matrix}4&2\\3&\\1&\end{matrix},\qquad
+ Q=\begin{matrix}3&1\\2&\\1&\end{matrix},
+\]
+\[
+ R=\begin{matrix}4&2\\2&\\1&\end{matrix},\qquad
+ L=\begin{matrix}3&1\\2&\\1&\end{matrix}.
+\]
+Reading $1342$ from the columns of $P$ gives the successive sets
+$\{1\},\{1,3\},\{1,3,4\},\{1,2,4\}$ for $R_1$.
+Closing the gap in $1,2,4$ gives $\alpha(P)=(1,2,1)$.
+For $w=s_2$ the summand is $\lascoux^{(1)}_{(1,1,2)}$.
+
+\subsection[lascouxRecording]{What remains after fixing the insertion tableau?}
+
+Write each column as the set of its bump rows, from left to right.
+A half turn reverses the order of the sets and complements every
+letter $j$ to $n+1-j$. It exchanges $e_j$ and $f_{n-j}$ on each
+factor, hence on the tensor product since reversing the factors
+exchanges the two comparisons in \cite[Eq.~(2.1)]{MarbergTongYu2025x}.
+Thus we still have a union of components.
+
+By \cite[Def.~3.8]{MarbergTongYu2025x} the rotated insertion input
+is $(m+1-a,n+1-i)$, entry by entry. Complementing the two output
+alphabets gives $(P,Q)$. By \cite[Thm.~3.14]{MarbergTongYu2025x},
+each fixed $P$ therefore occurs with every reverse set-valued $Q$ of
+its shape on $[n]$ exactly once, with $x^D=x^{Q}$.
+
+By \cite[Thm.~1.1]{ShimozonoYu2021} it remains to show that
+\[
+ D\in\mathcal C_w
+ \quad\Longleftrightarrow\quad L\le\mathrm{key}(\gamma)
+ \quad\text{entrywise}.
+\]
+Here column $c$ of the reverse key on the right is
+$\{j:\gamma_j\ge c\}$ in decreasing order.
+
+\subsection[lascouxExitCounts]{How the two keys count exits}
+
+Color the largest $t$ labels green, where $0\le t\le m$.
+Let $d(t,p)$ count green right exits below row $p$, for $0\le p\le n$.
+The \hyperref[lascouxPipes]{two highlighted pipes} give
+$d(2,0)=2$ and $d(2,1)=1$.
+
+\begin{lemma}
+For the keys of the full diagram we have
+\[
+ d(t,p)=\max_{c\ge1}\bigl(|R_c\cap[t]|-|L_c\cap[p]|\bigr).
+\]
+We allow empty columns and take $[0]=\varnothing$.
+\end{lemma}
+
+\begin{proof}
+First look only at the rows below $p$ and the rightmost $t$ columns.
+We claim that $d(t,p)$ is the largest number of bumps we can visit
+by moving strictly down and left.
+
+The bottom inputs are green and the left inputs are not.
+Consider the top right tile. Let $A$ count the green right exits
+strictly below and to the left of this tile, measured at the right
+edge of the shaded rectangle. Let $B$ be the count when we include
+the last column and $C$ the count when we include the top row instead.
+Empty rectangles have count zero.
+
+\begin{figure}
+\svgimg[width=0.95]{svg-images/pipeCorner.svg}{A bump and a crossing at the top right corner. The green indicators are C minus A from the left and u from below. The resulting exit counts are A plus one and the maximum of B and C.}
+\end{figure}
+
+The top row sends $C-A$ green labels into the corner from the left.
+Below the corner, the last column receives $A$ green labels from
+the left and one from below. It sends $B$ to the right, so the
+green indicator of the lower input at the corner is $u=1+A-B$.
+
+At a bump we get $B+u=A+1$ exits. At a crossing both inputs must
+be green for the right output to be green, so the count is
+\[
+ B+\min(u,C-A)=\max(B,C).
+\]
+Indeed, if $B=A$ we get $C$, and if $B=A+1$ we get $B$.
+These are exactly the recurrences for the longest sequence of bumps.
+Without the corner we must omit its row or its column. With a corner
+bump we can prepend it to a longest sequence in the shaded rectangle,
+and deleting its row or column costs at most one.
+
+Now stop insertion just after the rows below $p$. All left counts
+are zero. By \cite[Prop.~2.18, Lemma~4.8 and Def.~4.10]{ShimozonoYu2021},
+we obtain the current first right-key column by scanning the inserted
+word backwards with the \hyperref[lascouxFixedP]{rule for $R_c$}.
+The $k$th smallest entry is the least possible last letter of a
+strictly increasing subsequence of length $k$. Indeed, if $k-1$
+current entries are smaller than $x$, then $x$ extends a subsequence
+of length $k-1$ but none of length $k$. Thus only the $k$th minimum
+can change.
+The scan runs down the rows, in decreasing column number within
+each row. Thus its increasing subsequences on $[t]$ are precisely
+the sequences of bumps above. The first column has $d(t,p)$ entries
+at most $t$, and the other columns are subsets of it.
+
+Resume insertion. Write $u_c=|R_c\cap[t]|$ and $v_c=|L_c\cap[p]|$.
+By \cite[Lemmas~4.14--4.15 and 4.18--4.19]{ShimozonoYu2021}, a step
+without a new box changes neither key. A new box in column $c$ adds
+one letter to each key in that column alone. The new right letter is
+$\min(R_c^{\rm new}\setminus R_{c+1})$. The new left letter is the
+recording letter for $c=1$, and $\min(L_{c-1}\setminus L_c^{\rm old})$
+otherwise.
+
+All remaining recording letters are at most $p$. If only $u_c$ rises,
+then $c\gt1$ and $v_c=v_{c-1}$, so the new difference is at most the
+one to its left. If only $v_c$ rises, then $u_c=u_{c+1}$, so the old
+difference was at most the one to its right. Thus the maximum stays
+fixed.
+\end{proof}
+
+\subsection[lascouxBruhatTest]{From Bruhat order to the left key}
+
+Put $b_t=d(t,0)=|R_1\cap[t]|$ and
+$B_w(p,k)=\#\{j\le p:w(j)\le k\}$.
+In the \hyperref[lascouxPipes]{factorization of the pipe permutation},
+$v^{-1}(1),\dotsc,v^{-1}(d)$ must be the rows in which the large
+labels exit to the right, listed in decreasing order of label. This suffices, since $u$
+permutes the small labels freely. Completing $v^{-1}$ increasingly
+gives the Bruhat-minimal choice. By the rank criterion, $v\le w$
+is possible precisely when
+\[
+ b_t-d(t,p)\ge B_w(p,b_t)\qquad\text{for all }p,t.
+\]
+Indeed, the left side counts how many of the first $b_t$ prescribed
+rows are at most $p$, and $b_t$ takes every value from $0$ to $d$.
+After $d$, the increasing completion adds one at each step until
+the count reaches $p$.
+
+By the \hyperref[lascouxExitCounts]{exit formula}, for each column
+$U=\overline R_c$ the condition becomes
+\[
+ |L_c\cap[p]|\ge
+ \max_k\bigl(|U\cap[k]|-k+B_w(p,k)\bigr).
+\]
+We take $0\le k\le n$. For $k=b_t$ we have $|U\cap[k]|=|R_c\cap[t]|$, and $k\gt d$
+cannot increase the maximum.
+
+This maximum counts the entries at most $p$ in column $c$ of
+$\mathrm{key}(\gamma)$. For $w=\id$ it is attained at $k=p$,
+since $B_{\id}(p,k)=\min(p,k)$. On replacing $w$ by $ws_i$ with
+$w(i)\lt w(i+1)$, only the cut $p=i$ can change.
+At fixed $k$ put $H_p=B_w(p,k)$. Since $w(i+1)$ is the larger letter,
+\[
+ B_{ws_i}(i,k)=\max\{H_{i-1},H_{i+1}-1\}.
+\]
+Adding $|U\cap[k]|-k$ and maximizing over $k$ gives the same rule
+for our expression.
+Sorting parts $i,i+1$ increasingly does exactly this to the column
+counts, moving $i$ to $i+1$ if only $i$ occurs. Induction proves
+the claim. In equal-sized columns, larger prefix counts mean smaller
+entries. This proves the \hyperref[lascouxRecording]{left-key bound}
+in both directions and completes the proof.
+
+\subsection[lascouxLean]{Related Lean}
+
+In \href{https://github.com/PerAlexandersson/AFPublic/tree/e27589aceddba55fc0533c6fdd402b4dca721c8e/AFPublic/Shared/MarbergTong}{AFPublic},
+we define Lascoux polynomials at $\beta=1$ by the reverse tableau sum.
+The local
+\href{https://github.com/PerAlexandersson/AFPublic/blob/e27589aceddba55fc0533c6fdd402b4dca721c8e/AFPublic/Shared/MarbergTong/Grid.lean#L92-L104}{tile rule}
+is the one in the \hyperref[lascouxExitCounts]{corner diagram}.
+The five hypotheses in
+\href{https://github.com/PerAlexandersson/AFPublic/blob/e27589aceddba55fc0533c6fdd402b4dca721c8e/AFPublic/Shared/MarbergTong/Insertion.lean#L112-L125}{InsertionFacts}
+concern validity, weight, the bijection at fixed $P$, the first right-key
+column and the two key updates. From these,
+\href{https://github.com/PerAlexandersson/AFPublic/blob/e27589aceddba55fc0533c6fdd402b4dca721c8e/AFPublic/Shared/MarbergTong/Character.lean#L66-L110}{fiber and expansion}
+give the individual summands and the character formula.
+For the matching step, see also PaperLib's
+\href{https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/KeyPolynomial/ReverseTableau.lean#L891-L893}{left-key operation}
+and its
+\href{https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/KeyPolynomial/GreedyMatching.lean#L319-L320}{rule for matching two disjoint sets of letters}.
