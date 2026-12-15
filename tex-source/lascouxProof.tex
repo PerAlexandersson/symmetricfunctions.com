@@ -42,14 +42,17 @@ counts all the letters.
 Put a dot at $(j,n+1-a)$ if any box in row $j$ allows $a$.
 A common face exists exactly when a reduced pipe dream for $w_0\sigma$
 avoids all these dots. Otherwise the \hyperref[koganRowTest]{antidiagonal
-test} supplies an obstruction using at most one dot per row.
+test} of \cite[Thm.~3]{JiaMiller2008} supplies an obstruction using at
+most one dot per row.
 Choose the corresponding letters and fill the remaining boxes arbitrarily.
 We get one $T$ missing every face, a contradiction.
 
 By the \hyperref[koganRightKey]{right-key criterion}, every choice
 lies in the union precisely when the entrywise maximum of the right
 keys of the choices is bounded by $\mathrm{key}(\sigma\lambda)$.
-This is the set-valued tableau formula of \name{Tianyi Yu} \cite{Yu2023}.
+This maximum is the right key of $S$ in the sense of
+\name{Tianyi Yu} \cite[Def.~3.6]{Yu2023}. The formula now follows
+from \cite[Thm.~3.16]{Yu2023}.
 \end{proof}
 
 Take $\lambda=(2,1,0)$ and $\sigma=312$. In the
@@ -66,9 +69,19 @@ Why can we not take the lower left and upper right tableaux together?
 Allowing both choices also allows the lower right tableau, with a $2$
 in row one followed by a $3$ in row two. This violates $d(2,2)\le1$.
 
+For a related geometric formula, \name{Ekaterina Presnova} and
+\name{Evgeny Smirnov} sum over cells in a union of dual Kogan faces
+\cite[Thm.~4.3.3]{PresnovaSmirnov2024}. In \cite[Sec.~6.3]{Smirnov2026x},
+\name{Evgeny Smirnov} asks how the right-key bound behaves under
+his tableau-to-cell bijection. Our argument uses only the ordinary
+patterns $G(T)$ obtained by choosing one entry in each box.
+
 \subsection[lascouxPipes]{Rectangular pipe dreams}
 
-We now use the reverse tableau formula of
+We follow the numbering in the arXiv versions of
+\href{https://arxiv.org/abs/2106.13922}{Shimozono--Yu} and
+\href{https://arxiv.org/abs/2501.16640}{Marberg--Tong--Yu}.
+We use the reverse tableau formula of
 \cite[Thm.~1.1]{ShimozonoYu2021} and set $\beta=1$.
 Let $\mathcal C$ be a union of connected components of the
 \hyperref[grothendieckStableMoreInfo]{square root crystal} of $n$-by-$m$
@@ -109,10 +122,13 @@ Read the bumps from the bottom row up, from right to left within each
 row. Record their column numbers $a$ and row numbers $i$.
 The \hyperref[lascouxPipes]{diagram above} gives $(a,i)=(4213,3211)$.
 
-Apply decreasing Hecke column insertion to $(a,i)$
-\cite[Sec.~2]{ShimozonoYu2021}. We use the order reversal of
-\cite[Def.~3.1]{MarbergTongYu2025x}, bumping the first strictly smaller
-entry from the top of a decreasing column. We get a strictly decreasing
+Apply Hecke column insertion
+\cite[Sec.~3.1]{BuchKreschShimozonoTamvakisYong2007} to $(a,i)$
+in the decreasing convention of \cite[Sec.~2.3]{ShimozonoYu2021}.
+To fix the comparison, we reverse the order in
+\cite[Def.~3.1]{MarbergTongYu2025x}. Thus we bump the largest entry
+strictly smaller than the incoming letter, the first such entry from
+the top. We get a strictly decreasing
 tableau $P$ and a reverse set-valued recording tableau $Q$. In $Q$,
 every choice has weakly decreasing rows and strictly decreasing columns.
 Record the row letter even when insertion ends in an existing box.
@@ -273,8 +289,8 @@ In the \hyperref[lascouxPipes]{factorization of the pipe permutation},
 $v^{-1}(1),\dotsc,v^{-1}(d)$ must be the rows in which the large
 labels exit to the right, listed in decreasing order of label. This suffices, since $u$
 permutes the small labels freely. Completing $v^{-1}$ increasingly
-gives the Bruhat-minimal choice. By the rank criterion, $v\le w$
-is possible precisely when
+gives the Bruhat-minimal choice. By the rank criterion
+\cite[Thm.~2.1.5]{Bjorner2005}, $v\le w$ is possible precisely when
 \[
  b_t-d(t,p)\ge B_w(p,b_t)\qquad\text{for all }p,t.
 \]
