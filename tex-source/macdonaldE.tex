@@ -129,9 +129,77 @@ This proves the \hyperref[SNP]{saturated Newton polytope property} conjectured
 by Monical--Tokcan--Yong, and also gives $M$-convex supports for affine
 \hyperref[demazureCharacter]{Demazure characters} of type $\mathrm{GL}$.
 
-A model using \defin{multiline queues}\label{multilineQueueMacdonald} is
-introduced in \cite{CorteelMandelshtamWilliams2018x}, and further explored in
-\cite{CorteelMandelshtamMasonWilliams2019x}.
+\name{Evgeny Feigin}, \name{Anton Khoroshkin}, and
+\name{Ievgen Makedonskyi} introduce parasymmetric Macdonald polynomials,
+interpolating between symmetric and nonsymmetric Macdonald polynomials and
+depending on a parabolic subalgebra \cite{FeiginKhoroshkinMakedonskyi2023x}.
+They categorify specializations of these polynomials using cyclic modules for
+parahoric subalgebras of affine Kac--Moody Lie algebras.
+
+
+\subsection[macdonaldEQueues]{Multiline queues}
+
+In the \hyperref[macdonaldPQueues]{formula for Macdonald $P$ polynomials},
+we sum over \defin{multiline queues}\label{multilineQueueMacdonald}
+of a given shape $\lambda$. Reading the labels along the bottom row,
+with a zero in each empty position, gives the \emph{type} $\mu$ of a queue.
+For instance, the lower middle queue in the
+\hyperref[macdonaldPQueueExample]{example for $(2,1)$} has type $(2,0,1)$.
+
+Write $F_\mu$ for the sum of the weights of queues of type $\mu$.
+Summing $F_\mu$ over the distinct rearrangements of $\lambda$ gives
+$\macdonaldP_\lambda$. When $\mu=\lambda$ is a partition, $F_\lambda$
+is the nonsymmetric Macdonald polynomial $\macdonaldE_\lambda$ in the
+conventions of \cite[Prop.~1.10]{CorteelMandelshtamWilliams2018x}.
+See also \cite{CorteelMandelshtamMasonWilliams2019x}.
+
+\begin{example}[Pairing at $t=0$]
+% Related Rust: sym-poly/multipoly/src/multiline_queue.rs and
+% sym-poly/multipoly/examples/multiline_queue_site_example.rs
+In the \defin{Ferrari--Martin pairing algorithm}\label{ferrariMartinPairingAlgorithm}
+we start at the top and work downwards. In row $r$ we give each
+unlabelled ball the label $r$. We process larger labels first, going
+from left to right for equal labels as in
+\cite[Def.~3.12 and Ex.~3.16]{MandelshtamValenciaPorras2024x}.
+Each ball above row $1$ passes its label to the first free ball weakly to its right
+in the next row down. In the queue $M$ shown here we continue
+from column $6$ to column $1$.
+
+\begin{figure}
+\svgimg{svg-images/ferrari-martin-pairing.svg}{Four rows on six columns.
+The dashed pairs go from column 5 to 2 in the first step, and from 5 to 1
+and 6 to 4 in the last step. Their weights are q, q cubed and q.
+The bottom labels are 4, 2, 4, 2, 0, 0.}
+\end{figure}
+
+For example, the top ball in column $3$ pairs straight down.
+The ball in column $5$ wraps around to column $2$. In the last step
+the two balls labelled $4$ take columns $3$ and $1$, in that order.
+This leaves columns $2$ and $4$ for the two balls labelled $2$.
+The type is therefore $(4,2,4,2,0,0)$.
+
+A dashed pair starting in row $r$ with label $i$ contributes $i-r+1$
+to the major index. Thus the wrap from column $5$ to column $1$
+contributes $4-2+1=3$. We get
+\[
+  \begin{aligned}
+    \operatorname{maj}(M)&=1+3+1=5,\\
+    \operatorname{wt}(M)&=q^5 x_1^2x_2^2x_3^4x_4x_5^2x_6.
+  \end{aligned}
+\]
+Reading the row numbers in each column from top to bottom gives the
+column word
+\[
+  21 \mid 31 \mid 4321 \mid 1 \mid 42 \mid 2.
+\]
+\end{example}
+
+The two pairing conventions treat equal labels in opposite orders.
+At $t=0$ the order can change individual strands, but the labels and
+the major index are unchanged \cite[Rem.~3.14]{MandelshtamValenciaPorras2024x}.
+\name{Olya Mandelshtam} and \name{Jerónimo Valencia-Porras} use twisted
+multiline queues to model Macdonald polynomials at $t=0$
+\cite{MandelshtamValenciaPorras2024x}.
 
 \name{Emma Yu Jin} and \name{Xiaowei Lin} compress the
 Haglund--Haiman--Loehr filling formula by introducing quadruple-inversion
@@ -150,72 +218,12 @@ structure of multiline queues.  He conjectures that their weighted sum is
 when every box of the non-basement diagram hits at most one box
 \cite[Conj.~1.1 and Thm.~1.2]{Stewart2026x}.
 
-\begin{example}
-% Related Rust: sym-poly/multipoly/src/multiline_queue.rs and
-% sym-poly/multipoly/examples/multiline_queue_site_example.rs
-The following small example fixes the row and weight conventions at $t=0$.
-In the notation of \cite[Defs.~3.1, 3.12 and Ex.~3.16]{MandelshtamValenciaPorras2024x},
-let $n=6$ and consider the multiline queue
-\[
-  M=
-  \bigl(
-    \{1,2,3,4\},
-    \{1,3,5,6\},
-    \{2,3\},
-    \{3,5\}
-  \bigr),
-\]
-where the rows are listed from bottom to top.  As a diagram, this is
-\[
-\begin{array}{c|cccccc}
-     & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline
-  4  &   &   & \bullet &   & \bullet &   \\
-  3  &   & \bullet & \bullet &   &   &   \\
-  2  & \bullet &   & \bullet &   & \bullet & \bullet \\
-  1  & \bullet & \bullet & \bullet & \bullet &   &
-\end{array}
-\]
-The column word is
-\[
-  21 \mid 31 \mid 4321 \mid 1 \mid 42 \mid 2.
-\]
-Running the \defin{Ferrari--Martin pairing algorithm}
-\label{ferrariMartinPairingAlgorithm} gives the pairing data
-\[
-  (4,4,0),(4,4,1),(3,4,0),(3,4,0),
-  (2,4,0),(2,4,1),(2,2,0),(2,2,1),
-\]
-where the last coordinate records whether the pairing wraps around the ring.
-Thus the major index is
-\[
-  \operatorname{maj}(M)=1+3+1=5,
-\]
-and the queue contributes
-\[
-  \operatorname{wt}(M)=x_1^2x_2^2x_3^4x_4x_5^2x_6q^5.
-\]
-This is the Ferrari--Martin, or TASEP-side, part of the $t=0$ theory; the
-enhanced and twisted versions of multiline queues add the extra data needed
-for the Macdonald-polynomial formulas.
-\end{example}
-
-\name{Olya Mandelshtam} and \name{Jerónimo Valencia-Porras} use twisted
-multiline queues to model Macdonald polynomials at $t=0$
-\cite{MandelshtamValenciaPorras2024x}.
-
 \name{Arvind Ayyer}, \name{James Martin}, and \name{Lauren Williams} connect
 ASEP polynomials and nonsymmetric Macdonald polynomials at $q=1$ to the
 stationary distribution of an inhomogeneous multispecies $t$-PushTASEP on a
 ring \cite{AyyerMartinWilliams2024x}.  The normalizing partition function is
 the corresponding Macdonald $P$ polynomial at $q=1$, and the proof uses
 multiline diagrams.
-
-\name{Evgeny Feigin}, \name{Anton Khoroshkin}, and
-\name{Ievgen Makedonskyi} introduce parasymmetric Macdonald polynomials,
-interpolating between symmetric and nonsymmetric Macdonald polynomials and
-depending on a parabolic subalgebra \cite{FeiginKhoroshkinMakedonskyi2023x}.
-They categorify specializations of these polynomials using cyclic modules for
-parahoric subalgebras of affine Kac--Moody Lie algebras.
 
 
 \subsection[macdonaldEMonks]{Monk's rule}
