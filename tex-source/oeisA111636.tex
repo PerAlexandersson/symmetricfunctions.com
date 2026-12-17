@@ -1,0 +1,46 @@
+\metatitle{OEIS A111636}
+\metadescription{The row polynomials of OEIS A111636, counting bicolored labeled graphs, have only
+real zeros by Kurtz's coefficient criterion.}
+
+
+\section[oeisProofA111636]{Real zeros of the rows of A111636}
+
+This page is part of the \hyperref[oeisProofs]{OEIS proof collection}.
+
+The triangle \oeis{A111636} has entries $T(n,k)=\binom{n}{k}2^{k(n-k)}$ for $0\leq k\leq n$: the
+number of labeled graphs on $n$ nodes, $k$ of them blue and $n-k$ green, in which only nodes of
+different colors may be adjacent.  The entry records the observation, due to \name{Peter Bala}
+(2013), that the row polynomials appear to have only real zeros.  We show that this holds for
+a one-parameter family of rows.  For a real number $q$, let
+\[
+ R_n(x;q)\coloneqq\sum_{k=0}^n\binom{n}{k}q^{k(n-k)}x^k,
+\]
+so that $R_n(x;2)$ is row $n$ of \oeis{A111636} and $R_n(x;1)=(1+x)^n$.
+
+\begin{proposition}
+Let $q\geq2$.  For every $n\geq0$, the polynomial $R_n(x;q)$ has only real zeros, and for
+$n\geq1$ they are simple and negative.
+\end{proposition}
+
+\begin{proof}
+For $n\leq1$ there is nothing to show.  Let $n\geq2$ and write $a_k=\binom{n}{k}q^{k(n-k)}$.
+All $a_k$ are positive.  For $1\leq k\leq n-1$ the exponents satisfy
+\[
+ 2k(n-k)-(k-1)(n-k+1)-(k+1)(n-k-1)=2,
+\]
+and consecutive binomial coefficients give
+$\binom{n}{k}^2/\bigl(\binom{n}{k-1}\binom{n}{k+1}\bigr)=\frac{(k+1)(n-k+1)}{k(n-k)}$.  Hence
+\[
+ \frac{a_k^2}{a_{k-1}a_{k+1}}=q^2\,\frac{(k+1)(n-k+1)}{k(n-k)} > q^2 \geq 4.
+\]
+These are the strict inequalities of \hyperref[kurtzTheorem]{Kurtz's theorem}
+\cite{Kurtz1992}, so $R_n(x;q)$ has $n$ distinct real zeros.  They are negative because all
+coefficients are positive.
+\end{proof}
+
+The same computation shows that the rows are strictly log-concave for every $q\geq1$, which is
+the log-concavity recorded in \oeis{A111636}.
+
+The proposition for all $q\geq2$, and the case of \oeis{A111636}, are formalized in Lean in the
+\href{https://github.com/PerAlexandersson/RealRooted}{RealRooted} library
+(\texttt{RealRooted.A111636.bicoloredRow\_splits}).
