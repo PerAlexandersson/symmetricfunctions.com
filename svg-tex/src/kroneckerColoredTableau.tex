@@ -1,0 +1,68 @@
+% A ballot colored tableau of shape (4,3,1), level (3,3,2) and content (4,3,1)
+% (Guo--Kang--Xiong), and the skew shape obtained by sliding the three colors
+% apart.  Reading the rows of the skew shape from top to bottom, each from
+% right to left, gives the ballot word 112 212 13.
+\documentclass[tikz,border=2mm]{standalone}
+\usepackage{amsmath}
+\usetikzlibrary{arrows.meta}
+\newcommand{\tikzsetnextfilename}[1]{}
+
+\definecolor{ink}{HTML}{223953}
+\definecolor{slate}{HTML}{64788B}
+\definecolor{colA}{HTML}{CFE3F4}
+\definecolor{colB}{HTML}{F3E2B8}
+\definecolor{colC}{HTML}{F4CDD3}
+\definecolor{edgeA}{HTML}{3F6F9E}
+\definecolor{edgeB}{HTML}{9A7A2E}
+\definecolor{edgeC}{HTML}{A8475A}
+
+\tikzset{
+  every picture/.style={line cap=round,line join=round,text=ink},
+  cellA/.style={draw=ink,line width=.8pt,fill=colA},
+  cellB/.style={draw=ink,line width=.8pt,fill=colB},
+  cellC/.style={draw=ink,line width=.8pt,fill=colC},
+  ghost/.style={draw=slate!45,line width=.4pt,dash pattern=on 1.5pt off 1.5pt},
+  move/.style={draw=slate,line width=1pt,-{Stealth[length=6pt,width=5pt]}},
+  lab/.style={font=\small,text=slate}
+}
+
+% \cell{style}{column}{row}{colour letter}{number}; rows grow downwards.
+\newcommand{\cell}[5]{%
+  \draw[#1] (#2-1,-#3+1) rectangle (#2,-#3);
+  \node at (#2-0.5,-#3+0.5) {$\mathrm{#4}#5$};}
+
+\begin{document}
+\begin{tikzpicture}[x=0.82cm,y=0.82cm]
+  % The tableau T of shape (4,3,1).
+  \cell{cellA}{1}{1}{A}{1} \cell{cellA}{2}{1}{A}{1}
+  \cell{cellB}{3}{1}{B}{1} \cell{cellB}{4}{1}{B}{2}
+  \cell{cellA}{1}{2}{A}{2} \cell{cellB}{2}{2}{B}{2} \cell{cellC}{3}{2}{C}{1}
+  \cell{cellC}{1}{3}{C}{3}
+  \node[lab,anchor=north] at (2,-3.35) {level $(3,3,2)$, content $(4,3,1)$};
+
+  \draw[move] (4.7,-1.5) -- node[lab,above=2pt] {separate} node[lab,below=2pt] {colors} (6.7,-1.5);
+
+  \begin{scope}[shift={(7.4,1.5)}]
+    % Dashed cells: the inner shape (6,6,4,3,2) of the skew shape (8,7,6,4,3,1)/(6,6,4,3,2).
+    \foreach \c/\r in {1/1,2/1,3/1,4/1,5/1,6/1,1/2,2/2,3/2,4/2,5/2,6/2,1/3,2/3,3/3,4/3,1/4,2/4,3/4,1/5,2/5}
+      \draw[ghost] (\c-1,-\r+1) rectangle (\c,-\r);
+    % Color A: the shape (2,1), in the top right.
+    \cell{cellA}{7}{1}{A}{1} \cell{cellA}{8}{1}{A}{1}
+    \cell{cellA}{7}{2}{A}{2}
+    % Color B: the skew shape (4,2)/(2,1).
+    \cell{cellB}{5}{3}{B}{1} \cell{cellB}{6}{3}{B}{2}
+    \cell{cellB}{4}{4}{B}{2}
+    % Color C: the skew shape (4,3,1)/(4,2).
+    \cell{cellC}{3}{5}{C}{1}
+    \cell{cellC}{1}{6}{C}{3}
+    % Reading word, row by row, each row from right to left.
+    \node[anchor=west,font=\small] at (8.4,-0.5) {$1\,1$};
+    \node[anchor=west,font=\small] at (8.4,-1.5) {$2$};
+    \node[anchor=west,font=\small] at (8.4,-2.5) {$2\,1$};
+    \node[anchor=west,font=\small] at (8.4,-3.5) {$2$};
+    \node[anchor=west,font=\small] at (8.4,-4.5) {$1$};
+    \node[anchor=west,font=\small] at (8.4,-5.5) {$3$};
+    \node[lab,anchor=north] at (4,-6.35) {word $\textcolor{edgeA}{112}\;\textcolor{edgeB}{212}\;\textcolor{edgeC}{13}$};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

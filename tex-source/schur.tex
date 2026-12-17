@@ -680,16 +680,25 @@ $\mu$ is a filling of the diagram of $\nu$ with colored numbers such that
 color in turn, read the cells of that color row by row from top to bottom,
 each row from right to left, and record only the numbers.
 \end{itemize}
-Let $\mathrm{BCT}_a(\mu,\nu)$ denote the set of such tableaux.  The tableau
-below has shape and content $(4,3,1)$, level $(3,3,2)$ and word
-$112\,212\,13$.
-\begin{figure}
-\begin{ytableau}
-\mathrm{A}1 & \mathrm{A}1 & \mathrm{B}1 & \mathrm{B}2 \\
-\mathrm{A}2 & \mathrm{B}2 & \mathrm{C}1 \\
-\mathrm{C}3
-\end{ytableau}
-\end{figure}
+Let $\mathrm{BCT}_a(\mu,\nu)$ denote the set of such tableaux.
+
+\begin{example}[A ballot colored tableau]
+The tableau on the left has shape $\nu=(4,3,1)$.  Its colors $\mathrm{A}$,
+$\mathrm{B}$, $\mathrm{C}$ occur $3$, $3$ and $2$ times, so its level is
+$a=(3,3,2)$.  Its numbers $1$, $2$, $3$ occur $4$, $3$ and $1$ times, so its
+content is $\mu=(4,3,1)$.  The cells of color at most $i$ form the partitions
+$(2,1)\subseteq(4,2)\subseteq(4,3,1)$.  So the cells of each single color form
+a skew shape.  On the right, these three skew shapes are moved apart so that
+each lies strictly below and to the left of the previous one.  The
+result is a semistandard tableau of skew shape
+$(8,7,6,4,3,1)/(6,6,4,3,2)$.  Reading its rows from top to bottom, each from
+right to left, gives the word $112\,212\,13$.  Its three parts come from the
+colors $\mathrm{A}$, $\mathrm{B}$ and $\mathrm{C}$, so this is the word of the
+third condition.  Every prefix
+has at least as many $1$s as $2$s and at least as many $2$s as $3$s, so it is
+a ballot word.
+\svgimg[width=1]{svg-images/kroneckerColoredTableau.svg}{On the left, a tableau of shape 4,3,1 with first row A1, A1, B1, B2, second row A2, B2, C1 and third row C3, cells shaded by color. An arrow labelled separate colors leads to the skew shape on the right: A1 A1 over A2 in the top right, then B1 B2 over B2, then C1, then C3 in the bottom left. The row words 11, 2, 21, 2, 1, 3 are written beside the rows, giving the word 112 212 13.}
+\end{example}
 
 \begin{proposition}[Stembridge, \cite[Prop.~2.1]{GuoKangXiong2026Kronecker}]
 For partitions $a,\mu,\nu\vdash n$,
@@ -793,11 +802,20 @@ $K_{(3),(1,1,1)}+K_{(2,1),(1,1,1)}=1+2=3$ of the four tableaux.  One tableau
 remains, so $g_{(1,1,1),(2,1),(2,1)}=1$.
 \end{example*}
 
+\begin{remark*}[On membership in $\#P$]
 The set of circled tableaux depends on the chosen orders, but its size does
-not.  To decide whether a given tableau is circled, one runs the covering
-process through all the higher levels.  So the rule does not by itself show
-that computing $g_{\lambda\mu\nu}$ lies in $\#P$, which is how
-\name{Igor Pak} formalizes the question \cite{Pak2024}.
+not.  Whether a given tableau is circled is decided by the covering process,
+which runs through every tableau at all the higher levels, and there can be
+exponentially many of them.  So the rule gives no polynomial-time test for
+whether a tableau is circled.  It therefore does not by itself show that
+computing $g_{\lambda\mu\nu}$ lies in $\#P$, which is how \name{Igor Pak}
+formalizes the search for a combinatorial interpretation \cite{Pak2024}.  The
+covering argument uses only that the numbers $|\mathrm{BCT}_a(\mu,\nu)|$
+count explicit objects and that the Kostka matrix is unitriangular with
+nonnegative entries.  The same construction works for any family of
+nonnegative integers that is related to counts of explicit objects by such a
+matrix.
+\end{remark*}
 
 A combinatorial interpretation for $(g_{\lambda\mu\nu})^2$ is discussed in \cite{GelounRamgoolam2020},
 by using \emph{ribbon graphs}.
