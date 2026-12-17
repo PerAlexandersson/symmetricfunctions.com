@@ -786,6 +786,106 @@ positive combinatorial formulas.
 \name{Matthew Samuel} maintains \texttt{schubmult}, a Python package for
 computing products of Schubert polynomials.
 
+\name{Thomas Lam} expresses every Schubert structure constant as the number of
+source words that survive a parity test \cite{Lam2026x}.  Let
+$u,v,w\in\symS_n$ with $\ell(w)=\ell(u)+\ell(v)$, and recall the
+\hyperref[inversionSet]{inversion sets} $\INV(u)$, $\INV(v)$ and $\INV(w)$.
+A \defin{placement}\label{schubertPlacement} is a bijection
+\[
+ \psi\colon \INV(u)\sqcup\INV(v)\to\INV(w)
+ \quad\text{such that}\quad
+ \psi(i,j)=(a,b) \text{ implies } a\leq i<j\leq b.
+\]
+The \defin{source word} $\sigma_\psi$ lists the first coordinates $a$ of the
+images $\psi(i,j)$, first for the pairs in $\INV(u)$ and then for those in
+$\INV(v)$.  Within each part the pairs are read by increasing $i$, and the
+values $a$ coming from pairs with the same $i$ are sorted increasingly.  The
+\defin{target word} $\tau_\psi$ lists the second coordinates $b$ in the same
+way, reading the pairs by increasing $j$.  Write $m(\sigma,\tau)$ for the
+number of placements with source word $\sigma$ and target word $\tau$, and
+order the source words lexicographically.  A source word $\sigma$ is
+\defin{odd}\label{schubertOddSourceWord} if there is a set $S$ of target words
+such that $\sum_{\tau\in S}m(\sigma,\tau)$ is odd, while
+$\sum_{\tau\in S}m(\sigma',\tau)$ is even for every source word $\sigma'$
+before $\sigma$.
+
+\begin{theorem}[Lam, \cite[Thm.~1.3 and Thm.~1.6]{Lam2026x}]
+For $u,v,w\in\symS_n$, the Schubert structure constant $c^w_{uv}$ is the
+number of odd source words.  Equivalently, $c^w_{uv}$ is the rank over
+$\mathbb{F}_2$ of the matrix $M=(m(\sigma,\tau))$.  Moreover, if each
+placement is weighted by the sign of $\psi$ as a bijection, with both sides
+ordered lexicographically and $\INV(u)$ before $\INV(v)$, the signed matrix
+has rank $c^w_{uv}$ over every field.
+\end{theorem}
+
+The odd source words are the rows of $M$ that are not in the span of the
+earlier rows over $\mathbb{F}_2$, so their number is the rank.  The proof of
+the rank formula realizes $\schubert_u\schubert_v$ as the character of a
+tensor product of Kraśkiewicz--Pragacz modules, the modules over upper
+triangular matrices whose characters are Schubert polynomials
+\cite{KraskiewiczPragacz2004}.  It shows that this tensor product has a
+filtration by Kraśkiewicz--Pragacz modules that is detected by explicit linear
+functionals.
+The signed matrix records how these functionals pair with a spanning set of
+the tensor product.
+
+\begin{example}[Lam's rule for $\schubert_{132}^2$]
+Let $u=v=132$ and $w=231$.  Then $\INV(u)=\INV(v)=\{(2,3)\}$ and
+$\INV(w)=\{(1,3),(2,3)\}$.  The two placements send the pair of $u$ to $(1,3)$
+and the pair of $v$ to $(2,3)$, or the other way around.  Their source words
+are $1|2$ and $2|1$, and both have the target word $3|3$.  So
+$M=\begin{pmatrix}1\\1\end{pmatrix}$, with rows in the order $1|2$, $2|1$.
+Only $1|2$ is odd, and indeed $c^{231}_{132,132}=1$, since
+\[
+ \schubert_{132}^2=(x_1+x_2)^2=\schubert_{231}+\schubert_{1423}.
+\]
+\end{example}
+
+\begin{example*}[A structure constant equal to $2$]
+Let $u=135246$, $v=531642$ and $w=642531$, which is
+\cite[Ex.~1.5]{Lam2026x}.  Here
+$\INV(u)=\{(2,4),(3,4),(3,5)\}$, and the conditions $a\leq i<j\leq b$ force
+every placement to fix each pair of $\INV(v)$.  The three pairs of $\INV(u)$
+must then go to the remaining pairs $(1,4)$, $(2,5)$ and $(3,6)$ of $\INV(w)$,
+with $(2,4)\not\mapsto(3,6)$ and $(3,5)\not\mapsto(1,4)$.  This leaves three
+placements.  Only the parts coming from $\INV(u)$ differ, so we list only
+those parts of the words.
+\[
+\begin{array}{ccc|cc}
+ (2,4) & (3,4) & (3,5) & \sigma & \tau \\ \hline
+ (1,4) & (2,5) & (3,6) & 123 & 456 \\
+ (1,4) & (3,6) & (2,5) & 123 & 465 \\
+ (2,5) & (1,4) & (3,6) & 213 & 456
+\end{array}
+\qquad
+M=\begin{array}{c|cc}
+ & 456 & 465\\ \hline
+ 123 & 1 & 1\\
+ 213 & 1 & 0
+\end{array}
+\]
+For $S=\{456\}$ the row sums are $1,1$, so $123$ is odd.  For
+$S=\{456,465\}$ they are $2,1$, so $213$ is odd as well.  Hence
+$c^w_{uv}=2$.
+\end{example*}
+
+\begin{remark*}[On membership in $\#P$]
+Deciding whether a given source word is odd requires the rows of all earlier
+source words, and the number of source words can grow exponentially.  So the
+rule does not show that Schubert structure constants are in $\#P$; see
+\cite[Conj.~10.1]{Pak2024}, where it is conjectured that they are not.
+\end{remark*}
+
+\name{Hunter Spink} and \name{Vasu Tewari} give a manifestly nonnegative
+formula of a different kind \cite{SpinkTewari2026x}.  They write
+$c^w_{uv}$ as a sum of squares of integers with positive rational weights.
+Each integer is computed by an explicit algorithm in the exterior algebra of
+strictly upper triangular matrices, and is a difference of the sizes of two
+combinatorially defined sets.  The formula comes from Kostant's harmonic
+representatives of Schubert classes, and the authors prove it by linear
+algebra, without geometry.  This formula does not show membership in $\#P$
+either.
+
 
 \begin{problem}
 Can one give an efficient algorithm to decide if $c^w_{uv} = 0$ or not?
