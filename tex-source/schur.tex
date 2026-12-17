@@ -661,6 +661,144 @@ g( (n,\nu),\; (n+|\lambda|,\mu),\; (n+|\mu|,\lambda) ) = c^{\nu}_{\lambda \mu}.
 \begin{problem}[Murnaghan 1938]
 It is a major open problem to find a combinatorial interpretation for the Kronecker coefficients.
 \end{problem}
+
+\name{Peter L. Guo}, \name{Mingyang Kang}, and \name{Rui Xiong} give a
+combinatorial interpretation in terms of colored tableaux
+\cite{GuoKangXiong2026Kronecker}.  Write $\mathrm{A}j$, $\mathrm{B}j$,
+$\mathrm{C}j,\dotsc$ for the number $j$ with color $1,2,3,\dotsc$, and order
+the colored numbers first by color and then by value:
+\[
+ \mathrm{A}1<\mathrm{A}2<\dotsb<\mathrm{B}1<\mathrm{B}2<\dotsb<\mathrm{C}1<\mathrm{C}2<\dotsb.
+\]
+For partitions $a,\mu,\nu\vdash n$, a \defin{ballot colored
+tableau}\label{ballotColoredTableau} of shape $\nu$, level $a$ and content
+$\mu$ is a filling of the diagram of $\nu$ with colored numbers such that
+\begin{itemize}
+\item the entries weakly increase along rows and strictly increase down columns;
+\item color $i$ occurs $a_i$ times and the number $j$ occurs $\mu_j$ times;
+\item the following word is a \hyperref[ballotWord]{ballot word}: for each
+color in turn, read the cells of that color row by row from top to bottom,
+each row from right to left, and record only the numbers.
+\end{itemize}
+Let $\mathrm{BCT}_a(\mu,\nu)$ denote the set of such tableaux.  The tableau
+below has shape and content $(4,3,1)$, level $(3,3,2)$ and word
+$112\,212\,13$.
+\begin{figure}
+\begin{ytableau}
+\mathrm{A}1 & \mathrm{A}1 & \mathrm{B}1 & \mathrm{B}2 \\
+\mathrm{A}2 & \mathrm{B}2 & \mathrm{C}1 \\
+\mathrm{C}3
+\end{ytableau}
+\end{figure}
+
+\begin{proposition}[Stembridge, \cite[Prop.~2.1]{GuoKangXiong2026Kronecker}]
+For partitions $a,\mu,\nu\vdash n$,
+\[
+ |\mathrm{BCT}_a(\mu,\nu)| = \sum_{\rho\vdash n} g_{\rho\mu\nu}\,K_{\rho a},
+\]
+where $K_{\rho a}$ are the \hyperref[kostkaCoefficients]{Kostka coefficients}.
+\end{proposition}
+
+\begin{proof}
+Compare coefficients of $x_1^{a_1}x_2^{a_2}\dotsm\,\schurS_\mu(\yvec)$ in the
+expansion of $\schurS_\nu[XY]$ above.  Give the number $j$ of color $i$ the
+weight $x_iy_j$.  Then $\schurS_\nu[XY]$ is the sum of the weights of all
+fillings of $\nu$ that satisfy the first condition.  In such a filling, the
+cells of color at most $i$ form a partition $\tau_i$, and the numbers of color
+$i$ form a semistandard tableau of shape $\tau_i/\tau_{i-1}$.  Hence the
+coefficient of $x_1^{a_1}x_2^{a_2}\dotsm$ is the sum of
+$\prod_i\schurS_{\tau_i/\tau_{i-1}}(\yvec)$ over chains
+$\emptyset=\tau_0\subseteq\tau_1\subseteq\dotsb$ ending at $\nu$ with
+$|\tau_i/\tau_{i-1}|=a_i$.
+
+Place the pieces $\tau_i/\tau_{i-1}$ so that each one lies strictly below and
+strictly to the left of the previous one.  The product is the skew Schur
+function of the resulting skew shape.  By the
+\hyperref[schurLittlewoodRichardson]{Littlewood--Richardson rule}, the
+coefficient of $\schurS_\mu$ counts tableaux of this shape and content $\mu$
+whose rows, read from top to bottom and each from right to left, give a ballot
+word.  This word is the word in the third condition.  On the other side, the
+coefficient of $x_1^{a_1}x_2^{a_2}\dotsm$ in
+$\sum_\rho g_{\rho\mu\nu}\schurS_\rho(\xvec)$ is
+$\sum_\rho g_{\rho\mu\nu}K_{\rho a}$.
+\end{proof}
+
+Since $K_{aa}=1$ and $K_{\rho a}=0$ unless $\rho\trianglerighteq a$ in
+\hyperref[dominanceOrder]{dominance order}, the proposition determines the
+Kronecker coefficients one level at a time.  The tableaux carry out this
+recursion.  Fix $\lambda$, list the partitions $a\trianglerighteq\lambda$ in
+decreasing lexicographic order, and order each set $\mathrm{BCT}_a(\mu,\nu)$
+in any way.  Every tableau of level $(n)$ is \defin{circled}.  At each later
+level $a$, take the circled tableaux of the earlier levels in the order in
+which they were circled.  A circled tableau of level $\rho$ \defin{covers} the
+first $K_{\rho a}$ tableaux of level $a$ that are not yet covered.  The
+tableaux of level $a$ that remain uncovered are circled.
+
+\begin{theorem}[Guo--Kang--Xiong, \cite[Thm.~1.1]{GuoKangXiong2026Kronecker}]
+For partitions $\lambda,\mu,\nu\vdash n$, the Kronecker coefficient
+$g_{\lambda\mu\nu}$ is the number of circled tableaux of level $\lambda$.
+\end{theorem}
+
+\begin{proof}
+We show by induction that level $a$ has $g_{a\mu\nu}$ circled tableaux.  The
+circled tableaux of the earlier levels cover
+$\sum_{\rho\triangleright a}g_{\rho\mu\nu}K_{\rho a}$ tableaux of level $a$.
+By the proposition and $K_{aa}=1$, this is
+$|\mathrm{BCT}_a(\mu,\nu)|-g_{a\mu\nu}$.
+\end{proof}
+
+\begin{example*}[Kronecker coefficients from colored tableaux]
+Let $\lambda=(1,1,1)$ and $\mu=\nu=(2,1)$.  The levels are $(3)$, $(2,1)$
+and $(1,1,1)$.  Level $(3)$ has a single ballot colored tableau:
+\begin{figure}
+\begin{ytableau}
+\mathrm{A}1 & \mathrm{A}1 \\
+\mathrm{A}2
+\end{ytableau}
+\end{figure}
+Level $(2,1)$ has two:
+\begin{figure}
+\begin{ytableau}
+\mathrm{A}1 & \mathrm{A}1 \\
+\mathrm{B}2
+\end{ytableau}
+\begin{ytableau}
+\mathrm{A}1 & \mathrm{B}1 \\
+\mathrm{A}2
+\end{ytableau}
+\end{figure}
+Level $(1,1,1)$ has four:
+\begin{figure}
+\begin{ytableau}
+\mathrm{A}1 & \mathrm{B}1 \\
+\mathrm{C}2
+\end{ytableau}
+\begin{ytableau}
+\mathrm{A}1 & \mathrm{B}2 \\
+\mathrm{C}1
+\end{ytableau}
+\begin{ytableau}
+\mathrm{A}1 & \mathrm{C}1 \\
+\mathrm{B}2
+\end{ytableau}
+\begin{ytableau}
+\mathrm{A}1 & \mathrm{C}2 \\
+\mathrm{B}1
+\end{ytableau}
+\end{figure}
+The tableau of level $(3)$ is circled.  Since $K_{(3),(2,1)}=1$, it covers
+one of the two tableaux of level $(2,1)$, and the other is circled.  At level
+$(1,1,1)$, the two circled tableaux cover
+$K_{(3),(1,1,1)}+K_{(2,1),(1,1,1)}=1+2=3$ of the four tableaux.  One tableau
+remains, so $g_{(1,1,1),(2,1),(2,1)}=1$.
+\end{example*}
+
+The set of circled tableaux depends on the chosen orders, but its size does
+not.  To decide whether a given tableau is circled, one runs the covering
+process through all the higher levels.  So the rule does not by itself show
+that computing $g_{\lambda\mu\nu}$ lies in $\#P$, which is how
+\name{Igor Pak} formalizes the question \cite{Pak2024}.
+
 A combinatorial interpretation for $(g_{\lambda\mu\nu})^2$ is discussed in \cite{GelounRamgoolam2020},
 by using \emph{ribbon graphs}.
 
