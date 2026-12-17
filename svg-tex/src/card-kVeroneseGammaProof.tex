@@ -1,0 +1,17 @@
+\documentclass[tikz,border=0mm]{standalone}
+\definecolor{iconblue}{RGB}{70,140,255}
+
+\begin{document}
+\begin{tikzpicture}[line width=1.2mm,line cap=round,line join=round]
+  \useasboundingbox (-1,-1) rectangle (1,1);
+  \draw[rounded corners=0.25cm] (-0.9,-0.9) rectangle (0.9,0.9);
+
+  % The row 1,4,6,4,1. The blue entries form two pairs at distance three.
+  \foreach \x/\h in {-0.56/1,-0.28/4,0/6,0.28/4,0.56/1} {
+    \fill (\x-0.1,-0.6) rectangle (\x+0.1,-0.6+0.2*\h);
+  }
+  \foreach \x in {-0.56,-0.28,0.28,0.56} {
+    \fill[iconblue] (\x-0.1,-0.6) rectangle (\x+0.1,-0.4);
+  }
+\end{tikzpicture}
+\end{document}

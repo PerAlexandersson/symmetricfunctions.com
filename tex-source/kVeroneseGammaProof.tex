@@ -1,0 +1,105 @@
+\metatitle{Gamma coefficients from Pascal's triangle}
+\metadescription{A path interpretation of the gamma coefficients of the k-Veronese binomial polynomial. At each step we carry at most one pair of weights.}
+
+\section[kVeroneseGammaProof]{Gamma coefficients from Pascal's triangle}
+
+Take every $k$th entry in row $nk$ of Pascal's triangle, starting at the left edge.
+For $n\geq 0$ and $k\geq 1$, this gives the
+\hyperref[veroneseSectionsPF]{Veronese section}
+\[
+  P_{n,k}(z) \coloneqq \sum_{m=0}^n \binom{nk}{mk}z^m.
+\]
+We give a counting proof that $P_{n,k}$ is
+\hyperref[gammaPositivePolynomial]{gamma-positive}.
+We read binary words in blocks of $k$ letters, using $x$ to count the ones.
+Two weights $i$ and $i+k$ give $x^i(1+x^k)$. We can set aside the factor
+$1+x^k$ since it becomes $1+z$ when we take the section.
+The surprise is that on each path we need to carry at most one pair
+of weights to the next block.
+
+\subsection[veronesePairStep]{One block}
+
+Write $E_d=1+x^d$ for $0<d<k$ and $E_0=1$ for a single weight.
+For example, suppose $k=3$ and we carry the weights $0$ and $1$.
+The next block gives $(1+x)(1+x)^3$. We pair as many entries as possible
+three columns apart.
+\[
+  \begin{array}{c|ccccc}
+    \text{Weight} & 0 & 1 & 2 & 3 & 4 \\ \hline
+    \text{All} & 1 & 4 & 6 & 4 & 1 \\
+    \text{Paired} & 1 & 1 & 0 & 1 & 1 \\
+    \text{Left over} & 0 & 3 & 6 & 3 & 0
+  \end{array}
+\]
+Reading the last row from both ends towards the centre gives
+\[
+  E_1(1+x)^3=(1+x^3)E_1+3xE_2+6x^2E_0.
+\]
+Thus we have one way to set aside a factor and keep the original pair,
+three ways to carry a pair at distance two, and six ways to carry a singleton.
+
+In general, let $R_i$ be the coefficient of $x^i$ in $E_d(1+x)^k$.
+Columns $0,\dotsc,d$ and $k,\dotsc,k+d$ are disjoint since $d<k$.
+For each $0\leq i\leq d$ we pair columns $i$ and $k+i$ as many times
+as possible. By symmetry the number of pairs is
+\[
+  B_i=\min(R_i,R_{k+i})=\min(R_i,R_{d-i}).
+\]
+Writing $B(x)=\sum_{i=0}^d B_i x^i$, we obtain
+\[
+  E_d(1+x)^k=(1+x^k)B(x)+T(x).
+\]
+The rows of $B$ and $T$ are symmetric about $d/2$ and $(k+d)/2$, respectively.
+
+Why are all remaining pairs closer than $k$?
+For $0\leq 2i\leq d$ we have $i\leq d-i\leq k-i$, so by symmetry
+and unimodality of Pascal's row,
+\[
+  R_i=\binom{k}{i}\leq\binom{k}{d-i}\leq R_{d-i}.
+\]
+Thus $B_i=R_i$ and \emph{nothing remains in $T$ through column $d/2$}.
+Every reflected pair in $T$ therefore starts at some $i>d/2$ and has
+distance $k+d-2i<k$. In $B$ the distance is at most $d$.
+
+\subsection[veronesePairPaths]{Counting paths}
+
+Start with $E_0=1$. At each step multiply by $(1+x)^k$ and split as above.
+In each of the two rows $B$ and $T$, read reflected columns together.
+Equal entries $c$ in reflected columns $i<j$ give $c$ distinct branches labelled
+$x^i E_{j-i}$. A central entry $c$ in column $i$ gives $c$ branches labelled $x^i E_0$.
+On a branch from $B$ we also set aside a factor $1+x^k$.
+Thus each path contributes $x^a E_d(1+x^k)^b$, where $a$ is the sum of
+the chosen indices $i$ and $b$ counts the steps from $B$.
+
+\begin{theorem}
+Let $\gamma_j$ count the paths of $n$ steps ending with $d=0$ and $a=jk$. Then
+\[
+  P_{n,k}(z)=\sum_{j=0}^{\lfloor n/2\rfloor}
+    \gamma_j z^j(1+z)^{n-2j}.
+\]
+\end{theorem}
+
+\begin{proof}
+After $n$ steps the path contributions sum to $(1+x)^{nk}$.
+Each branch of the split has the same centre of symmetry as $E_d(1+x)^k$.
+Hence every step moves the centre by $k/2$. After $n$ steps the extreme
+exponents on each path satisfy
+\[
+  2a+d+bk=nk.
+\]
+All exponents are congruent to $a$ or $a+d$ modulo $k$.
+By the displayed identity, if either is divisible by $k$, both are.
+Since $0\leq d<k$, they coincide.
+Only singletons with $a=jk$ survive, and then $b=n-2j$.
+Replacing $x^k$ by $z$ gives the result.
+\end{proof}
+
+For $k=2$ we start with a singleton and the split
+$(1+x)^2=(1+x^2)+2x$ gives only singletons.
+We choose the $2j$ steps that contribute $x$ and one of two branches
+at each such step. Hence $\gamma_j=4^j\binom{n}{2j}$.
+
+\begin{remark}
+We found this proof with the help of OpenAI Codex and formalized the path
+interpretation in Lean~4.
+\end{remark}
