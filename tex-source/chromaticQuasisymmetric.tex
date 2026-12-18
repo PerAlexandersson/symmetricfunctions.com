@@ -773,6 +773,84 @@ In fact, no tree on $20$ vertices with maximal degree $10$ is
 See also \cite{PrietoMartinWagnerZamora2024x} for polynomial invariants of
 trees.
 
+\subsection[chromaticTreeTruncation]{Two trees with the same 3-truncated chromatic symmetric function}
+
+The \defin{3-truncated chromatic symmetric function} of a tree $T$ is
+obtained from $X_T$ by setting $\powerSum_j=0$ for $j>3$ in the
+\hyperref[powerSum]{power-sum expansion}. We keep arbitrarily many
+parts of sizes $1$, $2$ and $3$.
+
+\name{Sam Heil} and \name{Caleb Ji} proved that this truncation
+distinguishes all trees on at most $29$ vertices and asked whether it
+distinguishes all unrooted trees \cite[Thm.~4.4 and Question~1]{HeilJi2018}.
+The following pair on $33$ vertices gives a negative answer.
+
+\begin{example}
+Let $S$ be the tree on vertices $0,\ldots,10$ obtained from the path
+$9,8,7,6,0,1,2,3,4$ by attaching leaf $10$ at $0$ and leaf $5$ at $3$.
+We use three copies of $S$. The two outer copies are rooted at $2$
+and $6$, respectively. In $T$ we join these roots to $6$ and $2$ of
+the middle copy, respectively. In $T'$ we interchange the outer copies.
+
+\svgimg[width=1]{svg-images/chromatic-tree-truncation.svg}{The labeled tree S and two chains of three copies. In T the two joining edges each connect 2 to 6. In T prime one connects 6 to 6 and the other connects 2 to 2.}
+
+The two trees have the same $3$-truncated chromatic symmetric function.
+Their ordinary chromatic symmetric functions satisfy
+\[
+ [\powerSum_{16,11,6}]X_T=3,\qquad
+ [\powerSum_{16,11,6}]X_{T'}=2.
+\]
+Thus the trees are nonisomorphic and the
+\hyperref[treesChromaticQuasisymmetric]{original question for trees} remains open.
+\end{example}
+
+\begin{proof}
+For a forest $F$, let $P_F(x,y)$ count spanning subforests with
+components of orders at most three. Give a singleton weight $1$,
+an edge weight $x$ and a three-vertex path weight $y$.
+By the power-sum expansion, $[x^i y^j]P_T$ is $(-1)^i$ times the
+coefficient indexed by $(3^j,2^i,1^{33-3j-2i})$ in $X_T$.
+
+For a vertex $v$ of $S$, put
+\[
+ D_v=P_{S-v},\qquad H_v=\sum_{w\sim v}P_{S-\{v,w\}}.
+\]
+The permutation
+\[
+ (2\,6)(0\,8\,3)(1\,7\,4)(5\,10\,9)
+\]
+restricts to an isomorphism $S-6\to S-2$ taking $2$ to $6$.
+In particular $D_6=D_2$.
+
+Start with both outer copies rooted at $6$. At site $v$ of the
+middle copy, change the outer root from $6$ to $2$. Let $R_v$ consist
+of the middle copy and the unchanged outer copy joined at the other site.
+If we omit the joining edge at $v$, the contribution is unchanged.
+If we keep it and its component uses only one vertex of the outer copy,
+the contributions agree since $D_6=D_2$. Otherwise this component
+consists of $v$ and an edge of the outer copy. Thus the change is
+\[
+ y(H_2-H_6)P_{R_v-v}.
+\]
+The isomorphism above extends over the unchanged outer copy, so
+$R_6-6$ and $R_2-2$ are isomorphic. The change is the same at either
+site, giving $P_T=P_{T'}$.
+
+Finally, let $e$ be the edge $\{0,1\}$ in the middle copy and $f$ the
+same edge in the outer copy rooted at $2$. Let $g$ and $h$ be the
+joining edges to the outer copies rooted at $2$ and $6$, respectively.
+Among the $\binom{32}{2}$ pairs of edges, precisely the following
+deletions give component orders $(16,11,6)$.
+\[
+\begin{aligned}
+ T  &\quad \{e,f\},\ \{e,g\},\ \{f,h\},\\
+ T' &\quad \{e,h\},\ \{f,h\}.
+\end{aligned}
+\]
+The sign in the power-sum expansion is $(-1)^{33-3}=1$.
+\end{proof}
+
+
 \subsection[chromaticTreeVariants]{Kneser chromatic functions}
 
 \name{Yusaku Nishimura} proves that the second Kneser chromatic function
