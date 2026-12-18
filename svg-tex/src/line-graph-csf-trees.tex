@@ -1,0 +1,35 @@
+\documentclass[tikz,border=5pt]{standalone}
+\definecolor{graphblue}{HTML}{245B85}
+\definecolor{graphteal}{HTML}{136659}
+\definecolor{divider}{HTML}{CCD7DF}
+\begin{document}
+\begin{tikzpicture}[
+  line cap=round,
+  vertex/.style={circle,draw,fill=white,minimum size=16pt,inner sep=0pt,
+    line width=0.8pt,font=\small},
+  edge/.style={line width=0.95pt},
+  title/.style={font=\large}
+]
+  \draw[divider] (2.65,-0.28) -- (2.65,3.54);
+  \begin{scope}[graphblue]
+    \node[title] at (0,3.48) {$T$};
+    \foreach \v/\x/\y in {0/0/2.88,1/-1.25/1.95,2/-1.98/1.00,3/-2.37/0,
+        4/-1.62/0,5/-0.55/1.00,6/-0.92/0,7/-0.17/0,8/1.34/1.95,
+        9/0.92/1.00,10/0.92/0,11/2.02/1.00}{
+      \node[vertex] (t\v) at (\x,\y) {\v};
+    }
+    \foreach \u/\v in {0/1,1/2,2/3,2/4,1/5,5/6,5/7,0/8,8/9,9/10,8/11}
+      \draw[edge] (t\u) -- (t\v);
+  \end{scope}
+  \begin{scope}[xshift=5.65cm,graphteal]
+    \node[title] at (0,3.48) {$T'$};
+    \foreach \v/\x/\y in {0/0/2.88,1/-1.39/1.95,2/-1.93/1.00,3/-2.33/0,
+        4/-1.55/0,5/-0.90/1.00,6/0.08/1.95,7/0.08/1.00,8/-0.34/0,
+        9/0.50/0,10/1.56/1.95,11/1.56/1.00}{
+      \node[vertex] (s\v) at (\x,\y) {\v};
+    }
+    \foreach \u/\v in {0/1,1/2,2/3,2/4,1/5,0/6,6/7,7/8,7/9,0/10,10/11}
+      \draw[edge] (s\u) -- (s\v);
+  \end{scope}
+\end{tikzpicture}
+\end{document}

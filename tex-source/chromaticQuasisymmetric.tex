@@ -784,6 +784,59 @@ $X_{K_{\setN,1}}(G)$ is Stanley's chromatic symmetric function and the whole
 family is a complete invariant for finite graphs.
 
 
+\subsection[chromaticLineGraphCollisions]{Equal chromatic symmetric functions of line graphs}
+
+Write $X_G=\chrom_G(\xvec;1)$ and let $L(G)$ be the
+\hyperref[lineGraph]{line graph} of $G$. Then $X_{L(G)}$ enumerates proper
+edge colorings of $G$. The following pairs have nonisomorphic line graphs
+with equal chromatic symmetric functions.
+
+\svgimg[width=0.92]{svg-images/line-graph-csf-unicyclic.svg}{Two labeled unicyclic graphs with their triangles highlighted. The edge sets are given below.}
+
+\begin{example*}[Two unicyclic graphs]
+\[
+\begin{aligned}
+E(G)&=\{05,15,26,34,36,46,56\},\\
+E(G')&=\{03,16,26,35,45,46,56\}.
+\end{aligned}
+\]
+Here $ij$ denotes the edge $\{i,j\}$. The line graphs have different
+degree sequences and the common monomial expansion is
+\[
+\begin{aligned}
+X_{L(G)}=X_{L(G')}
+={}&5040\monomial_{1^7}+1200\monomial_{2,1^5}+264\monomial_{2^2,1^3}\\
+   &+48\monomial_{2^3,1}+48\monomial_{3,1^4}+8\monomial_{3,2,1^2}.
+\end{aligned}
+\]
+\end{example*}
+
+\svgimg[width=0.96]{svg-images/line-graph-csf-trees.svg}{Two labeled twelve-vertex trees with equal line-graph chromatic symmetric functions. The edge sets are given below.}
+
+\begin{example*}[Two trees]
+\[
+\begin{aligned}
+E(T)=\{&(0,1),(1,2),(2,3),(2,4),(1,5),(5,6),\\
+       &(5,7),(0,8),(8,9),(9,10),(8,11)\},\\
+E(T')=\{&(0,1),(1,2),(2,3),(2,4),(1,5),(0,6),\\
+        &(6,7),(7,8),(7,9),(0,10),(10,11)\}.
+\end{aligned}
+\]
+The two trees have nonisomorphic line graphs and $X_{L(T)}=X_{L(T')}$.
+The chromatic symmetric functions of the trees themselves distinguish them
+since $[\powerSum_{8,3,1}]X_T=-10$ and $[\powerSum_{8,3,1}]X_{T'}=-11$.
+\end{example*}
+
+% Related Rust: sym-poly/sym/src/chromatic.rs, chromatic_symmetric_function;
+% combinatoric-core/src/graph/operations.rs, Graph::line_graph.
+We checked equality for each pair by counting stable set partitions and,
+independently, by enumerating the edge subsets in Stanley's power-sum
+expansion \cite[Thm.~2.5]{Stanley1995}. Among connected simple graphs
+with the same number of vertices, the unicyclic pair is the only pair
+with equal $X_{L(G)}$ through $7$ vertices. The tree pair is the only such
+pair among trees through $14$ vertices.
+
+
 \section[chromaticQuasisymmetricGeneralGraphs]{Other graph families and positivity obstructions}
 
 
