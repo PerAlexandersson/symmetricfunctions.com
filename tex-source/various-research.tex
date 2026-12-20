@@ -58,86 +58,25 @@ satisfy $\nu(f)\leq 1$?
 both quantities vanish for every $n$?
 \end{enumerate}
 
-Both families are real-rooted. We have $\nu(N_n)=0$ through $n=13$
+Both families are real-rooted. We have $\nu(N_n)=0$ through $n=15$
 and $\nu(A_n)=0$ through $n=10$. Curiously, both first fail to have an
 ordinary unit interval graph realization at $n=9$. See the
 \hyperref[eulerianMatchingComparison]{comparison and explicit graphs}.
 
 \subsubsection[signedIndependenceExistence]{Why the minimum exists}
 
-Write $f(t)=1+\sum_{j=1}^d a_jt^j$. The empty graph gives $1$.
-For $d\geq1$ we first use integer edge weights, multiplying the weights
-of the edges in each matching. Start with a path $v_0,\dotsc,v_{d-1}$
-whose edges have weight $-1$. Attach a leaf by an edge of weight $1$
-at every vertex except the last. Call this tree $T$.
-
-The two edges at the last step both lead to leaves and have opposite
-weights. Switching them cancels all matchings that use either edge.
-Repeating this gives $\mu_T(t)=1$. After deleting $v_i$, the same
-cancellation removes the steps after $i$. At step $i$ only the positive
-edge remains. Hence $Q_i=\mu_{T-v_i}(t)$ satisfies
-\[
- Q_0=1,\qquad Q_i=1+tQ_{i-1}.
-\]
-Add a vertex joined to $v_i$ by an edge of weight $a_{i+1}-a_{i+2}$,
-where $a_{d+1}=0$. Counting by the edge used at the new vertex gives
-\[
- 1+t\sum_{i=0}^{d-1}(a_{i+1}-a_{i+2})Q_i(t)=f(t),
-\]
-since $Q_i=1+t+\dotsb+t^i$.
-
-Replace an edge of weight $a$ by $|a|$ parallel copies with its sign,
-omitting zero weights. Take the \hyperref[lineGraph]{line graph} with
-one vertex per copy. It is claw-free and has the required signed
-independence polynomial.
+Every integer polynomial with constant term one has a
+\hyperref[signedLineGraphConstruction]{signed line graph realization}.
+Thus $\nu(f)$ is finite.
 
 \subsubsection[oneNegativeVertex]{One negative vertex can make every zero nonreal}
 
-If $\nu(f)=0$, then $f$ is real-rooted \cite{ChudnovskySeymour2007}.
-Even arbitrary nonnegative vertex weights preserve real-rootedness
-\cite{Engstrom2007,LeakeRyder2019}. Can we bound the number of nonreal
-zeros in terms of $\nu(f)$?
-
-\begin{proposition}
-For every positive even $m$ there is a polynomial of degree $m$ with
-strictly positive coefficients, $m$ distinct nonreal zeros and $\nu(f)=1$.
-\end{proposition}
-\begin{proof}
-Take the path on $2m-1$ vertices and give just its middle vertex a
-negative sign. Write $B_j$ for the matching polynomial of the path
-on $j$ vertices, so $B_0=B_1=1$ and $B_j=B_{j-1}+tB_{j-2}$.
-The signed path is the line graph of a path on $2m$ vertices with
-one negative middle edge. According as we omit or use that edge,
-\[
- f(t)=B_m(t)^2-tB_{m-1}(t)^2.
-\]
-For $t<0$ this is positive since consecutive $B_j$ cannot vanish
-together, by the recurrence. To see the coefficients, note that
-$B_m^2-B_{m-1}B_{m+1}=(-t)^m$ by induction. Hence for even $m$,
-\[
- f(t)=B_m(t)B_{m-1}(t)+t^m.
-\]
-The product has positive coefficients in degrees $0$ through $m-1$.
-This also excludes nonnegative zeros.
-
-Finally, differentiating the first formula modulo two gives $f'=B_{m-1}^2$.
-A common zero of $f$ and $f'$ would be a common zero of $B_m$ and
-$B_{m-1}$, again impossible
-by the recurrence. Since $f$ is monic, square-freeness modulo two implies
-square-freeness over the rationals.
-\end{proof}
-
-The smallest example is the three-vertex path with signs $(+,-,+)$.
-Its polynomial is $1+t+t^2$.
-
-We can even require palindromicity and
-\hyperref[gammaPositivePolynomial]{gamma-positivity}.
-Attach one positive leaf edge to each vertex of the path on $2m$
-vertices and take the line graph again. This gives
-\[
- (1+t)^{2m} f\left(\frac{t}{(1+t)^2}\right).
-\]
-It is positive for every real $t\neq-1$ and takes the value $1$ at $-1$.
+There is no bound on the number of nonreal zeros in terms of $\nu(f)$.
+For every positive even $m$, a
+\hyperref[signedPathZeros]{path with one negative vertex}
+gives a polynomial with strictly positive coefficients and $m$ distinct
+nonreal zeros. Here $\nu(f)=1$, since ordinary claw-free independence
+polynomials are real-rooted \cite{ChudnovskySeymour2007}.
 
 
 \subsection[recurrenceRealRootedLocus]{Real-rootedness for every term of a recurrence}

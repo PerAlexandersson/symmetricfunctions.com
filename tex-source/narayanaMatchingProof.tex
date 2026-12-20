@@ -177,6 +177,61 @@ We can check each row by taking the matching polynomial $B_i$ of the
 first $i$ vertices. According as the last vertex is unmatched or matched,
 we get $B_i=B_{i-1}+w_{i-1}tB_{i-2}$ with $B_0=B_1=1$.
 
+\subsection[narayanaRationalPath]{A rational path for every size}
+
+What happens if we allow positive rational edge weights? We give
+each matching the product of its edge weights.
+
+\begin{proposition}
+Take the path on $1,\dotsc,r$, where $r\geq2$.
+Give the first edge weight $w_1=r-1$. For $2\leq i<r$, give
+the edge from $i$ to $i+1$ weight
+\[
+ w_i=\frac{(r-i)(r+i+1)}{i(i+1)}.
+\]
+Attach a new leaf to each vertex by an edge of weight one.
+The weighted matching polynomial is $N_{r+1}(t)$.
+\end{proposition}
+
+For example, when $r=4$ the three weights are $3,7/3,2/3$.
+They sum to $6$, and the two end weights have product $2$.
+The leaves therefore give
+\[
+ (1+t)^4+6t(1+t)^2+2t^2=N_5(t).
+\]
+
+\begin{proof}
+Before attaching the leaves, let $F_i$ count matchings of the
+path on vertices $i,\dotsc,r$. Then $F_r=F_{r+1}=1$ and
+\[
+ F_i=F_{i+1}+w_i t F_{i+2}.
+\]
+For $2\leq i\leq r+1$, put $m=r-i+1$. We claim that
+\[
+ [t^j]F_i=b_{i,j}\coloneqq
+ \frac{m!}{(m-2j)!\,j!\,(i)_j},
+\]
+where $(i)_j=i(i+1)\dotsm(i+j-1)$, $(i)_0=1$, and the coefficient
+is zero when $2j>m$. Indeed, for $1\leq 2j\leq m$,
+\[
+ \begin{aligned}
+ b_{i,j}-b_{i+1,j}
+ &=b_{i,j}\frac{j(m+2i)}{m(i+j)}\\
+ &=w_i b_{i+2,j-1}.
+ \end{aligned}
+\]
+Together with the two initial values this proves the claim by
+backward induction.
+
+At the first edge, $b_{2,j}=C_j\binom{r-1}{2j}$ and
+$(r-1)b_{3,j-1}=C_j\binom{r-1}{2j-1}$ for $1\leq 2j\leq r$.
+Pascal's identity gives $[t^j]F_1=C_j\binom r{2j}$.
+The \hyperref[narayanaClawFree]{expansion above} now gives the result.
+\end{proof}
+
+For $r\geq4$ the last weight is $2/(r-1)<1$, so we cannot simply
+replace each weight by that many parallel edges.
+
 \subsection[narayanaNine]{The first separation}
 
 \begin{proposition}
@@ -256,9 +311,10 @@ palindromic polynomial $f$ of degree $r$ with $f(0)=1$. Write
 \[
  f(t)=\sum_j \gamma_j t^j(1+t)^{r-2j}.
 \]
-Indeed, monicity gives the unique maximum independent set, and
-palindromicity equates the coefficients of $t$ and $t^{r-1}$.
-These are the only properties of $N_n$ used to construct the multigraph. Thus we need a multigraph on $r$
+Monicity gives the unique maximum independent set, and palindromicity
+equates the coefficients of $t$ and $t^{r-1}$ for $r\geq1$.
+These are the only properties of $N_n$ used to construct the multigraph.
+Thus we need a multigraph on $r$
 vertices with $m_j=\gamma_j$, restricted to a path with multiplicities
 in the unit interval case. For both families $r=n-1$.
 
@@ -356,8 +412,35 @@ take the line graph to obtain the desired claw-free graph.
  N_{12} & w=(2,10,1,1,3,1,1,1,1)\\
         & s=(0,0,9,4,5,8,0,1,7,0)\\[3pt]
  N_{13} & w=(2,10,1,1,1,1,1,3,1,1)\\
-        & s=(0,0,2,7,17,0,2,8,0,5,3)
+        & s=(0,0,2,7,17,0,2,8,0,5,3)\\[3pt]
+ N_{14} & w=(1,1,1,5,9,1,1,4,2,1,1)\\
+     & s=(5,3,0,3,1,0,2,9,5,0,23,0)
 \end{array}
 \]
+
+For $N_{15}$ we form $H$ by adding two vertices to a path on $1,\dotsc,12$.
+Use the following path multiplicities $w$ and multiplicities $s$
+from vertex $14$ to the path.
+\[
+ \begin{aligned}
+ w&=(1,1,1,1,1,6,1,1,1,15,1),\\
+ s&=(1,10,4,13,1,4,10,7,0,3,1,4).
+ \end{aligned}
+\]
+Join vertex $13$ only to $2,5,11$, once each. If $D$ denotes the
+graph without vertex $13$, then
+\[
+ \begin{aligned}
+ \mu_H(t)&=\mu_D(t)+t\sum_{i\in\{2,5,11\}}\mu_{D-i}(t)\\
+ &=1+91t+2002t^2+15015t^3\\
+ &\quad{}+42042t^4+42042t^5\\
+ &\quad{}+12012t^6+429t^7.
+ \end{aligned}
+\]
+We can use the same path recurrence for each term in the sum,
+since deleting $i$ splits the path into two paths.
+Attaching leaves and taking the line graph gives a claw-free
+realization on $91+14=105$ vertices.
+
 Do claw-free realizations exist for all $n$ in both families?
 See the \hyperref[signedIndependencePolynomials]{problem on negative vertices}.

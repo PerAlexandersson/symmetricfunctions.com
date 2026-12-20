@@ -1,0 +1,112 @@
+\metatitle{Signed independence polynomials}
+\metadescription{Every integer polynomial with constant term one comes from a signed line graph. On a path, one negative vertex can make every zero nonreal.}
+
+\section[signedIndependenceProof]{Signed independence polynomials}
+
+Give each vertex $v$ of a graph $G$ a sign $\epsilon_v\in\{-1,1\}$.
+In the \hyperref[independencePolynomial]{independence polynomial},
+give each independent set the product of its signs,
+\[
+ I_G(t;\epsilon)=\sum_{S\text{ independent}}
+ t^{|S|}\prod_{v\in S}\epsilon_v.
+\]
+For example, on a three-vertex path with signs $(+,-,+)$ the
+three singletons contribute $t-t+t=t$. The two endpoints give
+$t^2$, so the polynomial is $1+t+t^2$.
+
+With positive signs, every \hyperref[clawFreeGraph]{claw-free graph}
+has a real-rooted independence polynomial \cite{ChudnovskySeymour2007}.
+This also holds for arbitrary nonnegative vertex weights
+\cite{Engstrom2007,LeakeRyder2019}. What happens if we change
+just one sign?
+
+\subsection[signedPathZeros]{One negative vertex}
+
+\begin{proposition}
+For every positive even $m$, give the middle vertex of the path on
+$2m-1$ vertices a negative sign and all other vertices positive signs.
+Its independence polynomial has degree $m$, strictly positive
+coefficients and $m$ distinct nonreal zeros.
+\end{proposition}
+\begin{proof}
+Let $B_j$ count matchings in a path on $j$ vertices, so
+$B_0=B_1=1$ and $B_j=B_{j-1}+tB_{j-2}$ for $j\geq2$.
+Our signed path is the \hyperref[lineGraph]{line graph} of a path
+on $2m$ vertices with one negative middle edge.
+According as we omit or use that edge, we get
+\[
+ f(t)=B_m(t)^2-tB_{m-1}(t)^2.
+\]
+For $t<0$ this is positive, since consecutive $B_j$ cannot vanish
+together by the recurrence. To see the coefficients, note that
+$B_m^2-B_{m-1}B_{m+1}=(-t)^m$ by induction. Hence for even $m$,
+\[
+ f(t)=B_m(t)B_{m-1}(t)+t^m.
+\]
+The product has positive coefficients in degrees zero through $m-1$.
+This also excludes nonnegative zeros.
+
+Finally, differentiating the first formula modulo two gives
+$f'=B_{m-1}^2$. A common zero of $f$ and $f'$ would be a common
+zero of $B_m$ and $B_{m-1}$, again impossible by the recurrence.
+Since $f$ is monic, square-freeness modulo two implies
+square-freeness over the rationals.
+\end{proof}
+
+We can even require palindromicity and
+\hyperref[gammaPositivePolynomial]{gamma-positivity} while keeping
+all zeros nonreal. Attach a positive leaf edge to each vertex of
+the path on $2m$ vertices and take the line graph again.
+Each matching of size $j$ leaves $2m-2j$ leaf edges available,
+so we get
+\[
+ (1+t)^{2m} f\left(\frac{t}{(1+t)^2}\right).
+\]
+This is positive for every real $t\neq-1$ and equals $1$ at $-1$.
+
+\subsection[signedLineGraphConstruction]{Which polynomials can we get?}
+
+\begin{theorem}
+Every polynomial in $\setZ[t]$ with constant term one is the
+signed independence polynomial of a claw-free graph.
+We can take the line graph of a loopless multigraph.
+\end{theorem}
+\begin{proof}
+Write $f(t)=1+\sum_{j=1}^d a_jt^j$. The empty graph gives $1$.
+For $d\geq1$ we first use integer edge weights, multiplying the weights
+of the edges in each matching. Write $\mu_G$ for the resulting
+\hyperref[matchingPolynomial]{matching polynomial}.
+
+Start with a path $v_0,\dotsc,v_{d-1}$ whose edges have weight $-1$.
+Attach a leaf by an edge of weight $1$ at every vertex except the
+last. Call the tree $T$. For $d\geq2$, the last path edge and the
+leaf edge at $v_{d-2}$ both lead to leaves and have opposite weights.
+Switching them cancels the matchings that use either edge. Repeating
+this leaves just the one-vertex tree, so $\mu_T(t)=1$.
+
+After deleting $v_i$, the same cancellation removes all steps
+after $i$. For $i>0$ the positive leaf edge at $v_{i-1}$ survives
+without its partner. According as we omit or use it,
+$Q_i=\mu_{T-v_i}$ satisfies
+\[
+ Q_0=1,\qquad Q_i=1+tQ_{i-1}.
+\]
+Thus $Q_i=1+t+\dotsb+t^i$.
+Add a vertex joined to $v_i$ by an edge of weight $a_{i+1}-a_{i+2}$,
+where $a_{d+1}=0$. Counting by the edge used at the new vertex gives
+\[
+ 1+t\sum_{i=0}^{d-1}(a_{i+1}-a_{i+2})Q_i(t).
+\]
+The coefficient of $t^j$ is the telescoping sum
+$\sum_{i=j-1}^{d-1}(a_{i+1}-a_{i+2})=a_j$ for $1\leq j\leq d$.
+
+Replace an edge of weight $a$ by $|a|$ parallel copies with its sign,
+omitting zero weights. Take the line graph with one vertex per copy.
+Independent sets now correspond to matchings with the same signs.
+Among any three edges meeting a given edge, two meet the same endpoint,
+so the line graph is claw-free.
+\end{proof}
+
+See also the \hyperref[signedIndependencePolynomials]{problem of minimizing
+the number of negative vertices}, in particular for the Narayana and
+Eulerian polynomials.
