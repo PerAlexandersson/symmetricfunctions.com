@@ -80,13 +80,141 @@ and points, which rules out this set.
 What if the initial polynomials and recurrence coefficients all have
 degree at most one? For which orders is the resulting set semialgebraic?
 
-There is also an algorithmic question. Given rational input coefficients,
-can we decide whether every nonzero term is real-rooted?
-Even for constant recurrence coefficients this includes deciding whether
-every term of a rational linear recurrence sequence $(u_n)$ is nonnegative.
-Indeed, take $F_n(t)=t^2-u_n$. The differences $F_{n+1}-F_n$ satisfy the
-recurrence for $u_n$, so the $F_n$ satisfy a recurrence of order at most
-one higher.
+\subsection[decidingRecurrenceRealRootedness]{Can we decide real-rootedness for all indices?}
+
+Suppose now that the initial polynomials and the $a_j$ in the
+\hyperref[recurrenceRealRootedLocus]{linear recurrence above} belong to
+$\setQ[t]$. Is there an algorithm that always terminates and decides
+whether every nonzero $F_n$ is real-rooted?
+A negative instance has a finite witness. We can test successive terms
+by \hyperref[sturmRootCounting]{Sturm's theorem} until we find one with
+a nonreal zero. How can we recognize the positive instances?
+
+\subsubsection[recurrencePositivityProblem]{The Positivity Problem}
+
+Even with constant recurrence coefficients we encounter the
+\emph{Positivity Problem}. Given a rational linear recurrence sequence
+$(u_n)$, is $u_n\geq 0$ for every $n$? The Skolem problem asks whether
+some $u_n$ vanishes. For real-rootedness we need the sign.
+Indeed, set
+\[
+  F_n(t)=t^2-u_n.
+\]
+The differences $F_{n+1}-F_n$ satisfy the recurrence for $u_n$, so
+the $F_n$ satisfy a linear recurrence of order at most one higher.
+All the $F_n$ are real-rooted precisely when all the $u_n$ are nonnegative.
+
+For monic polynomials of fixed degree and constant rational recurrence
+coefficients we can also go in the other direction. By the
+\hyperref[hermiteSylvesterTheorem]{Hermite--Sylvester criterion}
+\cite{Nathanson2019x}, we need every principal minor of the
+\hyperref[hermiteMatrix]{Hermite matrix} to be nonnegative.
+Newton's identities express each such minor as a polynomial in the
+coefficients of $F_n$. Each coefficient follows the same scalar recurrence.
+Sums and termwise products of linear recurrence sequences again satisfy
+linear recurrences, using direct sums and tensor products of the transition
+matrices. Thus finitely many Positivity tests suffice.
+
+If the characteristic roots are distinct, the resulting sequences are
+again simple. After discarding a possible contribution from a zero root
+at $n=0$, we need only multiply exponential sums and collect equal bases.
+We can clear denominators by scaling by $CD^n$ for suitable positive
+integers $C,D$. The decidability result for simple integer recurrences in
+\cite[Thm.~1.1]{HeJian2026x} therefore applies to this case.
+
+\subsubsection[recurrenceEffectiveBKW]{A finite check from a dominant pair}
+
+For some families of growing degree, a pair of conjugate terms gives
+an explicit cutoff. See \name{Ethan Torres}'s proof for the
+\hyperref[zigZagEulerianRealRooted]{zig-zag Eulerian polynomials}
+\cite[Prop.~5.7 and Thm.~7.1]{Torres2026x}.
+The following sign argument underlies the
+\href{https://github.com/PerAlexandersson/RealRooted/blob/ab6c583c60d8f90ad7bf6b8bbadb4aa579e8e5c2/RealRooted/EffectiveBKW/ZeroCount.lean#L202}{effective Beraha--Kahane--Weiss criterion in RealRooted}.
+
+Suppose that, for $n\geq N$, we can write on a real interval
+\[
+ F_n(t)=2R_n(t)\cos\phi_n(t)+E_n(t).
+\]
+Here $R_n$ and $\phi_n$ are the modulus and a continuous argument of
+one of the two terms. Suppose $|E_n(t)|<2R_n(t)$ throughout the interval.
+At points where $\phi_n(t)=k\pi$, the sign is
+$(-1)^k$. If the phase crosses $\deg F_n+1$ consecutive multiples of
+$\pi$ in order, the intervening gaps account for every zero.
+It remains to check $n<N$ exactly. The work lies in proving a uniform
+error bound and enough phase crossings for every later index.
+This gives a sufficient criterion for a family with such estimates.
+The general algorithmic question above allows arbitrary rational input.
+
+\subsubsection[nonlinearRecurrenceRealRootedness]{A fixed nonlinear recurrence}
+
+For nonlinear recurrences we can give a negative answer even if we
+require a single sequence of polynomials in one variable.
+
+\begin{proposition}
+For some fixed $q$ and $P\in\setZ[X_1,\dotsc,X_q]$, the following
+problem is undecidable. Given the first $q$ terms of
+\[
+ F_n=P(F_{n-1},\dotsc,F_{n-q}),
+\]
+are all terms real-rooted? This holds even under the promise that
+every term is a monic quadratic with strictly positive integer coefficients.
+\end{proposition}
+
+\begin{proof}
+We use the comparison construction of \name{Marcel Moosbrugger}
+\cite[Thm.~1 and Cor.~2]{Moosbrugger2026x}. There is a fixed polynomial
+map $G$ on nonnegative integer vectors, with nonnegative integer
+coefficients, and two fixed coordinates $x,y$ such that it is undecidable
+whether $x\leq y$ at every step of the orbit. Only the initial vector varies.
+
+We first encode a comparison by a quadratic. Put
+\[
+ Q(x,y)=(t+y+2)^2+2(x-y)-1.
+\]
+Its constant term is $y^2+2y+2x+3$ and its discriminant is
+$4(2y-2x+1)$. Thus it is real-rooted precisely when $x\leq y$.
+
+We next encode each vector $v$ by a block $A(v)$ of length $L$,
+numbering the positions from zero. Start with the same polynomial
+$B=(t+2)^2-1$ everywhere.
+\begin{itemize}
+\item Put $B-1$ at positions $0$ and $3$, and $B+t$ at position $7$.
+\item Starting at position $11$, use every fourth position.
+For each coordinate $u$ of $v$, store the two entries
+$B+ut$ and $B+u(t+1)$ in successive available positions.
+\item Store $Q(x,y)$ in the next available position and finish
+with three copies of $B$.
+\end{itemize}
+All entries have the required degree and coefficients. Outside the
+comparison entry they are real-rooted. In particular the two entries
+for $u$ have discriminants $u^2+8u+4$ and $(u+2)^2$.
+
+From an aligned block we recover $t$ by subtracting entry $1$ from
+entry $7$, and each $u$ by taking $(B+u(t+1))-(B+ut)$.
+Consequently, for each $0\leq j<L$ there is an integer polynomial $R_j$
+in $L$ inputs giving entry $j$ of $A(G(v))$ from $A(v)$. Thus $R_j$ depends only on the block entries.
+
+It remains to use the same update at every index. In a concatenation of
+blocks put
+\[
+ D_p=(F_{p+1}-F_p)(F_{p+2}-F_{p+3}).
+\]
+At a block start $D_p=1$. Elsewhere $D_p=0$, since four consecutive
+entries can differ from $B$ in both the first pair and the last pair
+only at the two markers in positions $0$ and $3$.
+
+Use two copies of the initial block as input. For $n\geq 2L$ set
+$p_j=n-L-j$ and use the single recurrence
+\[
+ F_n=\sum_{j=0}^{L-1}D_{p_j}
+ R_j(F_{p_j},\dotsc,F_{p_j+L-1}).
+\]
+All indices on the right are among the previous $2L$ positions.
+If $n$ is in position $j$ of its block, only the term with that $j$
+survives. It reads the preceding block. Induction therefore gives the
+blocks for $v,v,G(v),G^2(v),\dotsc$. The comparison entries are all
+real-rooted exactly when the orbit satisfies every comparison.
+\end{proof}
 
 
 \subsection[qInequality]{A $q$-generalization of an inequality}
