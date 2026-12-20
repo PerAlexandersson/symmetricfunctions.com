@@ -1,5 +1,5 @@
 \metatitle{Narayana polynomials and matchings}
-\metadescription{We determine which Narayana polynomials count matchings in simple graphs. A weighted path criterion separates unit interval graphs from claw-free graphs at n=9.}
+\metadescription{We determine which Narayana polynomials count matchings in simple graphs. For Narayana and Eulerian polynomials, unit interval and claw-free realizations first differ at n=9.}
 
 \section[narayanaMatchingProof]{Narayana polynomials and matchings}
 
@@ -242,3 +242,122 @@ Does every $N_n$ occur as the independence polynomial of a claw-free
 graph? The multigraph criterion reduces this to realizing the prescribed
 matching counts on $n-1$ vertices. See also the
 \hyperref[recognizingGraphPolynomials]{graph polynomial recognition problems}.
+
+\subsection[eulerianMatchingComparison]{The same separation for Eulerian polynomials}
+
+The \hyperref[eulerianPolynomial]{Eulerian polynomial} $A_n(t)$ counts
+permutations by descents. Just as for $N_n$, the first index at which
+$A_n$ is the independence polynomial of a claw-free graph but has no
+unit interval realization is $n=9$.
+
+Indeed, the \hyperref[narayanaClawFree]{claw-free criterion} and its
+\hyperref[narayanaUnitInterval]{unit interval version} apply to any
+palindromic polynomial $f$ of degree $r$ with $f(0)=1$. Write
+\[
+ f(t)=\sum_j \gamma_j t^j(1+t)^{r-2j}.
+\]
+Indeed, monicity gives the unique maximum independent set, and
+palindromicity equates the coefficients of $t$ and $t^{r-1}$.
+These are the only properties of $N_n$ used to construct the multigraph. Thus we need a multigraph on $r$
+vertices with $m_j=\gamma_j$, restricted to a path with multiplicities
+in the unit interval case. For both families $r=n-1$.
+
+For $A_1$ and $A_2$ use zero and one vertices, respectively, in the
+auxiliary graph. The following path multiplicities work for $A_3$
+through $A_8$, as we can check by the path recurrence above.
+\[
+\begin{array}{c|l}
+ n & \text{Successive multiplicities}\\ \hline
+ 3 & 2\\
+ 4 & 8,0\\
+ 5 & 4,14,4\\
+ 6 & 4,14,34,0\\
+ 7 & 2,12,68,30,2\\
+ 8 & 2,6,10,118,102,2
+\end{array}
+\]
+
+\subsubsection[eulerianNinePath]{Why the path fails at nine}
+
+For $A_9$ the required matching counts in sizes one through four are
+\[
+ (494,11616,34304,7936).
+\]
+Write the path weights as $(a,x,b,y,c,z,d)$. As before, $abcd=7936$
+and the seven weights sum to $494$. There are $520$ ordered choices
+of $(a,b,c,d)$ whose sum is at most $494$. Only $26$ paths with the
+required sum and product have $m_2=11616$. Among these the smallest
+$m_3$ is $39728$, already too large.
+
+Here is a short check. Fix $a,b,c,d,y$ and put $s=x+z$.
+Put $L=s+c+d-a-b$. Substituting $z=s-x$ gives
+\[
+ m_2(x)=m_2(0)+Lx-x^2.
+\]
+We need only check the integer roots of one quadratic.
+\begin{lstlisting}
+from itertools import product, combinations
+from math import isqrt, prod
+
+def M(w, k):
+    return sum(prod(w[i] for i in I)
+        for I in combinations(range(7), k)
+        if all(j-i > 1 for i,j in zip(I,I[1:])))
+
+def candidates():
+    D = [i for i in range(1,495) if 7936%i == 0]
+    for a,b,c in product(D, repeat=3):
+        d,r = divmod(7936,a*b*c)
+        if r:
+            continue
+        total = 494-a-b-c-d
+        for y in range(total+1):
+            s = total-y
+            L = s+c+d-a-b
+            C = M([a,0,b,y,c,s,d],2)-11616
+            delta = L*L+4*C
+            if delta < 0:
+                continue
+            h = isqrt(delta)
+            if h*h != delta:
+                continue
+            for x in {(L+h)//2, (L-h)//2}:
+                if 0 <= x <= s:
+                    yield [a,x,b,y,c,s-x,d]
+
+rows = list(candidates())
+assert len(rows) == 26
+assert min(M(w,3) for w in rows) == 39728
+\end{lstlisting}
+
+\subsubsection[clawFreeFanExamples]{Claw-free realizations for both families}
+
+We can go further by adding one vertex to a path. Use path
+multiplicities $w$ on $1,\dotsc,r-1$, and join vertex $r$ to $i$
+with multiplicity $s_i$. Let $B_{a,b}$ count matchings of the subpath
+on vertices $a$ through $b$, with $B_{a,b}=1$ for $b\leq a$.
+Splitting according to the edge used at vertex $r$ gives
+\[
+ B_{1,r-1}+t\sum_{i=1}^{r-1}s_i B_{1,i-1} B_{i+1,r-1}.
+\]
+For each pair below this equals $\sum_j\gamma_j t^j$ for the indicated
+polynomial. Attach a new leaf at every vertex of this multigraph and
+take the line graph to obtain the desired claw-free graph.
+\[
+\begin{array}{c|l}
+ A_9 & w=(2,2,25,1,5,1)\\
+     & s=(68,30,125,3,151,81,0)\\[3pt]
+ A_{10} & w=(3,1,2,44,4,4,2)\\
+        & s=(574,40,0,274,37,1,18,0)\\[3pt]
+ N_{10} & w=(2,8,1,1,1,1,1)\\
+        & s=(0,6,3,4,2,4,2,0)\\[3pt]
+ N_{11} & w=(2,10,1,1,1,1,1,1)\\
+        & s=(1,0,10,0,0,0,0,10,6)\\[3pt]
+ N_{12} & w=(2,10,1,1,3,1,1,1,1)\\
+        & s=(0,0,9,4,5,8,0,1,7,0)\\[3pt]
+ N_{13} & w=(2,10,1,1,1,1,1,3,1,1)\\
+        & s=(0,0,2,7,17,0,2,8,0,5,3)
+\end{array}
+\]
+Do claw-free realizations exist for all $n$ in both families?
+See the \hyperref[signedIndependencePolynomials]{problem on negative vertices}.
