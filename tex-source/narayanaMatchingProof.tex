@@ -1,0 +1,244 @@
+\metatitle{Narayana polynomials and matchings}
+\metadescription{We determine which Narayana polynomials count matchings in simple graphs. A weighted path criterion separates unit interval graphs from claw-free graphs at n=9.}
+
+\section[narayanaMatchingProof]{Narayana polynomials and matchings}
+
+We divide the \hyperref[classicalNarayanaPolynomialsRealRooted]{Narayana polynomial}
+$P_n(t)$ by $t$ so that the empty matching contributes $1$. Thus for $n\geq 1$,
+\[
+  N_n(t)\coloneqq \frac{P_n(t)}{t}
+  =\frac{1}{n}\sum_{k=0}^{n-1}\binom nk\binom n{k+1}t^k.
+\]
+Write $m_j(G)$ for the number of matchings of size $j$ in a finite graph $G$.
+We use the unsigned \hyperref[matchingPolynomial]{matching polynomial}
+$\mu_G(t)=\sum_j m_j(G)t^j$.
+
+\begin{theorem}
+There is a simple graph $G$ with $\mu_G(t)=N_n(t)$ if and only if $n\leq 4$.
+\end{theorem}
+
+For example, $N_4(t)=1+6t+6t^2+t^3$ counts matchings in a triangle
+with a leaf attached to each vertex. Why does this construction break down
+at the next step? On four vertices there are three ways to form two pairs.
+The Narayana coefficients allow only two.
+
+\subsection[narayanaNearMaximum]{One edge short of maximum}
+
+\begin{proof}
+Put $r=n-1$ and suppose first that $r\geq 4$. Since $N_n$ is monic of
+degree $r$, there is a unique maximum matching $M$ of size $r$.
+Every edge outside $M$ meets two different edges of $M$. Otherwise
+we could enlarge $M$ or replace one of its edges.
+
+We can make a matching of size $r-1$ in two ways. We can delete one
+edge of $M$, or we can choose an outside edge and replace the two edges
+it meets by this one edge. This gives $m_1(G)$ distinct matchings.
+By palindromicity $m_{r-1}(G)=m_1(G)$, so we have found them all.
+
+Contract the edges of $M$ and discard isolated vertices of the original
+graph. The outside edges now form a loopless multigraph $H$ on $r$ vertices.
+\emph{Two disjoint outside edges stay disjoint after contraction.} Indeed, if
+they met the same edge of $M$, we could insert both and remove just two
+or three edges of $M$. This would give another maximum matching or a
+matching of size $r-1$ missed by our count.
+
+Each $j$-edge matching of $H$ therefore leaves $r-2j$ edges of $M$
+that we can include or omit independently. Hence
+\[
+  N_{r+1}(t)=\sum_j m_j(H)t^j(1+t)^{r-2j}.
+\]
+Comparing the coefficients of $t$ and $t^2$ gives
+\[
+\begin{aligned}
+  m_1(H)&=\binom{r+1}{2}-r=\binom r2,\\
+  m_2(H)&=m_2(G)-(r-1)\binom r2\\
+         &=2\binom r4.
+\end{aligned}
+\]
+If $H$ is simple, the first count forces $H=K_r$, which has
+$3\binom r4$ matchings of size two.
+
+We still have to rule out parallel edges. Between two edges of $M$
+there are at most two outside edges, since any three would contain
+a disjoint pair. If there are two, they run from one endpoint of the
+first matched edge to both endpoints of the second, after relabeling.
+The second matched edge becomes a vertex with only one neighbor in $H$.
+Indeed, an edge to a third matched edge would be disjoint from one of
+the two outside edges, yet meet it after contraction.
+
+For each of the $d$ doubled pairs choose one such vertex.
+The chosen vertices are distinct and pairwise nonadjacent. Deleting
+them leaves a simple graph, so
+\[
+   \binom r2\leq \binom{r-d}{2}+2d,
+   \qquad d\leq r-1.
+\]
+This gives $d(2r-5-d)\leq 0$. For $r\geq4$ the only possibility with
+$d>0$ is $r=4$ and $d=3$. Then $H$ is a star with every edge doubled.
+It has no matching of size two, whereas we need two.
+
+For $0\leq r\leq 3$, take $K_r$ and attach a new leaf to each vertex.
+We get $(1+t)^r$ from the leaf edges alone. For $r=2,3$ we also get
+$\binom r2 t(1+t)^{r-2}$ by using one edge of $K_r$. The four cases give $N_1,N_2,N_3,N_4$ in order.
+\end{proof}
+
+For a related count of near-maximum rook placements, see
+\name{Peter Taylor}'s
+\href{https://mathoverflow.net/questions/495739/can-a-product-of-non-palindromic-mathcalp-rook-polynomials-be-palindromic}{MathOverflow answer}.
+
+\subsection[narayanaClawFree]{What if we allow claw-free graphs?}
+
+The \hyperref[independencePolynomial]{independence polynomial} of a
+\hyperref[lineGraph]{line graph} counts matchings in the original graph.
+If we allow arbitrary \hyperref[clawFreeGraph]{claw-free graphs}, the same
+counting argument leads to an exact criterion. Put $C_j=\binom{2j}{j}/(j+1)$.
+
+\begin{proposition}
+$N_{r+1}$ is the independence polynomial of a claw-free graph if and only
+if there is a loopless multigraph $H$ on $r$ vertices with
+\[
+  m_j(H)=C_j\binom r{2j}
+  \qquad (0\leq 2j\leq r).
+\]
+Equivalently, $N_{r+1}$ is the matching polynomial of a loopless multigraph.
+\end{proposition}
+\begin{proof}
+Let $S$ be the unique maximum independent set in a claw-free realization.
+Every vertex outside $S$ has exactly two neighbors in $S$. Fewer would
+contradict maximality or uniqueness, and three would give a claw.
+Use each such vertex as an edge between its two neighbors in $S$ to form $H$.
+
+Two outside vertices are adjacent exactly when their pairs intersect.
+Indeed, if the pairs are disjoint, an adjacency would give a claw centered
+at the first vertex, with its two neighbors in $S$ and the second vertex
+as leaves. If the pairs intersect and the vertices are nonadjacent,
+insert both into $S$ and remove their neighbors. We get a second maximum
+set or an extra set of size $r-1$. As before, deleting one member of $S$
+or inserting just one outside vertex already accounts for all sets of
+size $r-1$ by palindromicity.
+
+Thus we get the same expansion as in the proof above. Its coefficients
+are unique since the $j$th summand starts in degree $j$. To see that
+\[
+ N_{r+1}(t)=\sum_{j=0}^{\lfloor r/2\rfloor}
+ C_j\binom r{2j}t^j(1+t)^{r-2j},
+\]
+extract the coefficient of $t^k$ on the right. By Vandermonde's identity
+it is
+\[
+ \begin{aligned}
+ &\frac{\binom rk}{k+1}
+ \sum_j\binom{k+1}{j+1}\binom{r-k}{j}\\
+ &\qquad =\frac{\binom rk}{k+1}\binom{r+1}{k}.
+ \end{aligned}
+\]
+
+Conversely, attach a new leaf to every vertex of such an $H$.
+The expansion shows that the resulting multigraph has matching polynomial
+$N_{r+1}$. The line graph of any loopless multigraph is simple and claw-free
+when we give each edge copy its own vertex. Indeed, among three edges
+meeting a given edge, two must meet the same endpoint.
+\end{proof}
+
+\subsection[narayanaUnitInterval]{Unit interval graphs and weighted paths}
+
+For a \hyperref[unitIntervalGraph]{unit interval graph}, we can say more.
+Such graphs are claw-free, since three disjoint closed unit intervals
+cannot all meet a fourth. Order the intervals of $S$ from left to right.
+Any interval meeting two of them meets all those in between.
+Thus each edge of $H$ joins consecutive vertices.
+
+Conversely, let $w_i\geq 0$ be the integer multiplicity of the edge
+between $i$ and $i+1$ on a path with $r$ vertices.
+For $r\geq 2$, choose $0<\varepsilon<1/(2r)$ and use closed unit intervals
+with the following centers.
+\begin{itemize}
+\item For $S$, use $i(1+\varepsilon)$ for $1\leq i\leq r$.
+\item For each $1\leq i<r$, put $w_i$ centers at $i+1/2$.
+\end{itemize}
+The intervals of $S$ are disjoint. Each new interval meets just the $i$th
+and $(i+1)$st members of $S$. Two new intervals meet exactly when their
+pairs intersect. This gives the required line graph after attaching leaves.
+
+Hence the criterion for unit interval graphs is the same as above with
+$H$ restricted to a path with edge multiplicities, allowing zero.
+For $r\leq 3$ we can put all $\binom r2$ edges on a single pair when
+$r\geq 2$, and use no edges otherwise. The next four examples are
+\[
+\begin{array}{c|l|l}
+ n & (w_1,\dotsc,w_{r-1}) & (m_1,m_2,\dotsc)\\ \hline
+ 5 & (1,3,2)       & (6,2)\\
+ 6 & (2,3,5,0)     & (10,10)\\
+ 7 & (5,7,1,1,1)   & (15,30,5)\\
+ 8 & (1,15,1,1,1,2)& (21,70,35)
+\end{array}
+\]
+We can check each row by taking the matching polynomial $B_i$ of the
+first $i$ vertices. According as the last vertex is unmatched or matched,
+we get $B_i=B_{i-1}+w_{i-1}tB_{i-2}$ with $B_0=B_1=1$.
+
+\subsection[narayanaNine]{The first separation}
+
+\begin{proposition}
+$N_9$ is the independence polynomial of a claw-free graph.
+No unit interval graph has independence polynomial $N_9$.
+\end{proposition}
+\begin{proof}
+We need $(m_1,m_2,m_3,m_4)=(28,140,140,14)$ on eight vertices.
+Start with a path on $1,\dotsc,6$ with multiplicities $(1,2,2,1,1)$
+and an isolated vertex $7$. Call this graph $D$. Join vertex $8$ to
+$1,5,6,7$ with multiplicities $7,3,4,7$, respectively.
+Counting according to the edge used at $8$ gives
+\[
+\begin{aligned}
+ \mu_H(t)&=\mu_D(t)\\
+          &\quad {}+t\bigl(7\mu_{D-1}(t)+3\mu_{D-5}(t)\bigr)\\
+          &\quad {}+t\bigl(4\mu_{D-6}(t)+7\mu_{D-7}(t)\bigr)\\
+          &=1+28t+140t^2\\
+          &\qquad {}+140t^3+14t^4.
+\end{aligned}
+\]
+Here $D-i$ means that we delete vertex $i$. Attaching leaves and taking
+the line graph gives the claw-free example.
+
+For a path, write the multiplicities as $(a,x,b,y,c,z,d)$.
+The only possible perfect matching uses the odd positions, so $abcd=14$.
+Up to order, $(a,b,c,d)$ is either $(14,1,1,1)$ or $(7,2,1,1)$.
+The sum of all seven multiplicities is $28$. This leaves
+$4\binom{13}{2}+12\binom{19}{2}=2364$ candidates.
+In every case the number of two-edge matchings differs from $140$.
+Here is the complete check in Python. We choose two nonconsecutive
+positions and multiply their multiplicities.
+\begin{lstlisting}
+import itertools as it
+
+def pairs(w):
+  return sum(w[i]*w[j]
+    for i in range(7)
+    for j in range(i+2,7))
+
+def triples(s):
+  for x in range(s+1):
+    for y in range(s-x+1):
+      yield x,y,s-x-y
+
+def check(p):
+  s = 28 - sum(p)
+  perm = it.permutations(p)
+  cases = it.product(
+    set(perm), triples(s))
+  for odd,even in cases:
+    a,b,c,d = odd
+    x,y,z = even
+    w = [a,x,b,y,c,z,d]
+    assert pairs(w) != 140
+
+check((14,1,1,1))
+check((7,2,1,1))
+\end{lstlisting}
+\end{proof}
+
+Does every $N_n$ occur as the independence polynomial of a claw-free
+graph? The multigraph criterion reduces this to realizing the prescribed
+matching counts on $n-1$ vertices. See also the
+\hyperref[recognizingGraphPolynomials]{graph polynomial recognition problems}.

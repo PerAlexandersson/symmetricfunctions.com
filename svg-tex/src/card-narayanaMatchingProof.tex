@@ -1,0 +1,15 @@
+\documentclass[tikz,border=0mm]{standalone}
+\definecolor{iconblue}{RGB}{70,140,255}
+\begin{document}
+\begin{tikzpicture}[line width=1.2mm,line cap=round,line join=round]
+  \useasboundingbox (-1,-1) rectangle (1,1);
+  \draw[rounded corners=0.25cm] (-0.9,-0.9) rectangle (0.9,0.9);
+  % One of the three perfect matchings on four vertices.
+  \draw[line width=.52mm] (-.48,-.48)--(-.48,.48)--(.48,-.48)--(.48,.48)--cycle;
+  \foreach \y in {-.48,.48} {
+    \draw[iconblue,line width=1.35mm] (-.48,\y)--(.48,\y);
+    \foreach \x in {-.48,.48}
+      \filldraw[fill=iconblue,line width=.42mm] (\x,\y) circle (.14);
+  }
+\end{tikzpicture}
+\end{document}

@@ -10,6 +10,85 @@ own conjectures, are collected on the
 \hyperref[realrootedOpenProblems]{open problems on real-rootedness} page.
 
 
+\subsection[recognizingGraphPolynomials]{Which polynomials come from graphs?}
+
+Let $f(t)\in\setN[t]$ with $f(0)=1$. We count matchings and independent
+sets by size, so all signs are positive. We take graphs to be finite and simple.
+
+\begin{enumerate}
+\item Which $f$ are \hyperref[matchingPolynomial]{matching polynomials}
+$\mu_G(t)$? How does the answer change if we require $G$ to be a
+\hyperref[unitIntervalGraph]{unit interval graph}?
+\item Which $f$ are \hyperref[independencePolynomial]{independence polynomials}
+$I(G,t)$ of unit interval graphs?
+\end{enumerate}
+
+We seek criteria on the coefficients. There is always a finite search.
+If $m$ is the coefficient of $t$, a matching realization has $m$ edges
+and hence at most $2m$ vertices once we discard isolated vertices.
+An independence realization has exactly $m$ vertices.
+
+Real-rootedness is necessary in both questions
+\cite{HeilmannLieb1972,ChudnovskySeymour2007}, since unit interval graphs
+are \hyperref[clawFreeGraph]{claw-free}.
+For an example where the answers differ, see
+\hyperref[narayanaMatchingProof]{Narayana polynomials and matchings}.
+The polynomial $1+10t+20t^2+10t^3+t^4$ occurs in the second question
+and has no matching realization in any simple graph.
+
+
+\subsection[recurrenceRealRootedLocus]{Real-rootedness for every term of a recurrence}
+
+Fix an order $1\leq q\leq k$ and a degree bound $d\geq 0$.
+Choose initial polynomials $F_0,\dotsc,F_{q-1}$ and coefficients
+$a_1,\dotsc,a_q$ in $\setR[t]$, all of degree at most $d$. Set
+\[
+  F_n(t)=\sum_{j=1}^q a_j(t) F_{n-j}(t)
+  \qquad (n\geq q).
+\]
+The bound $d$ applies only to the input. We identify the input with
+a point of $\setR^{2q(d+1)}$ by listing its coefficients.
+We treat the possible orders separately.
+
+Is the set of inputs for which every nonzero $F_n$ is
+\hyperref[realRootedPolynomial]{real-rooted} semialgebraic?
+We allow constants and repeated roots. For any fixed finite list of terms
+the answer is yes. Indeed, the existence of a nonreal root $x+iy$ of a
+nonzero term can be expressed by polynomial conditions on the input,
+$x$ and $y$, with $y\neq 0$. We can then eliminate $x$ and $y$.
+
+\begin{proposition}
+For $q=d=2$ the set is not semialgebraic, even when we fix the recurrence
+and require every term to be monic with nonnegative coefficients.
+\end{proposition}
+\begin{proof}
+For $u\geq 0$ take
+\[
+  F_n(t)=(t+n)(t+u)+\tfrac{1}{16}.
+\]
+This is affine in $n$, so $F_{n+2}=2F_{n+1}-F_n$.
+Its discriminant is $(u-n)^2-\tfrac14$. Hence every term has real roots
+exactly when $u$ is at distance at least $1/2$ from every nonnegative integer.
+On our line of initial values this leaves just
+\[
+  u=\tfrac12,\ \tfrac32,\ \tfrac52,\ \dotsc .
+\]
+A semialgebraic subset of the real line is a finite union of intervals
+and points, which rules out this set.
+\end{proof}
+
+What if the initial polynomials and recurrence coefficients all have
+degree at most one? For which orders is the resulting set semialgebraic?
+
+There is also an algorithmic question. Given rational input coefficients,
+can we decide whether every nonzero term is real-rooted?
+Even for constant recurrence coefficients this includes deciding whether
+every term of a rational linear recurrence sequence $(u_n)$ is nonnegative.
+Indeed, take $F_n(t)=t^2-u_n$. The differences $F_{n+1}-F_n$ satisfy the
+recurrence for $u_n$, so the $F_n$ satisfy a recurrence of order at most
+one higher.
+
+
 \subsection[qInequality]{A $q$-generalization of an inequality}
 
 In \cite{AlexanderssonAmini2018}, we used the following inequality,
