@@ -1,22 +1,21 @@
 \metatitle{Real-rooted polynomials: open problems}
 
-\metadescription{Open conjectures on real-rootedness and interlacing of
-combinatorial polynomials, with definitions, formulas, first polynomials
-and partial results, and a list of counterexamples.}
+\metadescription{Open problems on real-rootedness and interlacing of
+combinatorial polynomials, with examples, partial results and counterexamples.}
 
 
 \section[realrootedOpenProblems]{Open problems on real-rootedness}
 
-Below are open conjectures on the
+We collect questions about the
 \hyperref[realRootedPolynomial]{real-rootedness} and
-\hyperref[interlacingPolynomials]{interlacing} of combinatorial
-polynomials, with their first polynomials and the known partial results.
-The interlacing convention $f\interl g$ is the one on the
-\hyperref[interlacesPolynomial]{interlacing page}.  A family $(P_n)_n$
+\hyperref[interlacingPolynomials]{interlacing} of combinatorial polynomials.
+We give examples and describe what is known.
+We use the convention $f\interl g$ from the
+\hyperref[interlacesPolynomial]{interlacing page}. A family $(P_n)_n$
 \emph{interlaces consecutively} if $P_{n}\interl P_{n+1}$ for all $n$ in
-the stated range.  The last section lists
-\hyperref[realRootedCounterexamples]{counterexamples}: families that look
-real-rooted for small parameters but are not.
+the stated range. The last section gives
+\hyperref[realRootedCounterexamples]{counterexamples} to conjectures
+that hold for small parameter values.
 
 Formal proofs of real-rootedness and interlacing are collected in
 \href{https://github.com/PerAlexandersson/RealRooted}{RealRooted}, an
@@ -27,13 +26,13 @@ together with a short informal write-up; see
 \hyperref[aiResearchSharing]{sharing a solution}.  I receive many such
 messages and cannot check every informal argument personally.
 
-The general theory is on the pages on
+For the general theory, see
 \hyperref[polynomialRootIntro]{real-rooted polynomials} and
-\hyperref[interlacingPolynomials]{interlacing polynomials}; proved examples
-are on the pages on \hyperref[realRootedWords]{permutation statistics},
+\hyperref[interlacingPolynomials]{interlacing polynomials}. For proofs
+in specific families, see \hyperref[realRootedWords]{permutation statistics},
 \hyperref[realRootedCatalan]{Catalan families},
 \hyperref[sturmSetPartitions]{set partitions},
-\hyperref[realRootedTableaux]{tableaux and polytopes} and
+\hyperref[realRootedTableaux]{tableaux and polytopes}, and
 \hyperref[realRootedMatching]{graph polynomials}.
 
 
@@ -41,59 +40,67 @@ are on the pages on \hyperref[realRootedWords]{permutation statistics},
 
 \subsection[openProblemsCycleRestricted]{Permutations with long cycles}
 
-The excedance polynomials $E_{n,k}(t)$ of permutations with all cycles of
-length at least $k$ are \hyperref[realRootedPolynomial]{real-rooted} and interlace consecutively for every
-$k\geq3$, by a Lean-verified theorem of Zuo and ProgramComputer; see
-\hyperref[conjLongCycleExcedances]{permutation statistics}.
+Let $\symS_n^{(k)}$ consist of the permutations whose cycles all have
+length at least $k$. For $k\geq3$, the excedance polynomials $E_{n,k}(t)$
+are \hyperref[realRootedPolynomial]{real-rooted} and interlace consecutively.
+See the \hyperref[conjLongCycleExcedances]{Lean-verified theorem}
+of \name{Bowen Zuo} and \name{ProgramComputer}.
 
-The descent polynomials $D_{n,k}(t)\coloneqq\sum_{\pi\in\symS_n^{(k)}}t^{\des(\pi)}$,
-conjectured here earlier to be real-rooted for $k\geq3$, are real-rooted by a
-theorem of \name{Bowen Zuo}, which covers every nonnegative combination of
-the rows $D_{n,1},\dotsc,D_{n,n}$; see
-\hyperref[longCycleDescentsRealRooted]{permutation statistics}.  Whether
-they interlace consecutively is open.  For $k=3$ and $k=6$ they do for
-$n\leq22$; for $k=4$ and $k=5$ the only failure in this range is
-$D_{5,k}\interl D_{6,k}$, where $D_{6,4}=D_{6,5}=D_{6,6}=9t+53t^2+47t^3+11t^4$
-counts the $6$-cycles.  For $k=2$ consecutive interlacing is impossible,
+What happens if we count descents instead of excedances?
+Write $D_{n,k}(t)\coloneqq\sum_{\pi\in\symS_n^{(k)}}t^{\des(\pi)}$.
+For fixed $n$, Zuo proved that every nontrivial linear combination of
+the \hyperref[longCycleDescentsRealRooted]{descent polynomials}
+$D_{n,1},\dotsc,D_{n,n}$ with nonnegative coefficients is real-rooted.
+This settles the earlier conjecture for $k\geq3$.
+
+For which fixed $k$ do these polynomials interlace consecutively as $n$ varies?
+For $k=3$ and $k=6$, interlacing holds for $n\leq22$. For $k=4$ and $k=5$,
+the only failure in this range occurs between $D_{5,k}$ and $D_{6,k}$.
+Here $D_{6,4}=D_{6,5}=D_{6,6}=9t+53t^2+47t^3+11t^4$ counts the $6$-cycles.
+For $k=2$ consecutive interlacing is impossible,
 since the decreasing involution gives $\deg D_{2m,2}=2m-1$ while
 $\deg D_{2m-1,2}=2m-3$.
 
 
 \subsection[openProblemsEulerianInterlacing]{Interlacing of Eulerian-type polynomials}
 
-Consecutive interlacing of the \hyperref[typeDEulerianPolynomial]{type $D$
-Eulerian polynomials}, asked by Chow \cite[Sec.~5]{Chow2022}, is proved by
-\name{Dawson Metzger-Fleetwood}; see the
-\hyperref[conjTypeDEulerianInterlacing]{classical types}.
+\name{Chak-On Chow} asked whether the \hyperref[typeDEulerianPolynomial]{type $D$
+Eulerian polynomials} interlace consecutively \cite[Sec.~5]{Chow2022}.
+\name{Dawson Metzger-Fleetwood} proved that they do. See
+\hyperref[conjTypeDEulerianInterlacing]{Eulerian polynomials of classical types}.
 
 The \hyperref[binomialEulerianPolynomial]{binomial Eulerian polynomials}
 \[
   \tilde{A}_n(t)=\sum_{\sigma\in\symS_n}(1+t)^{\fix(\sigma)}t^{\exc(\sigma)}
 \]
-interlace consecutively, $\tilde{A}_n(t)\interl\tilde{A}_{n+1}(t)$; this
-was listed here as an open problem.\label{conjBinomialEulerianInterlacing}
-Real-rootedness of every $\tilde{A}_n(t)$, conjectured by
-\name{Christos A. Athanasiadis}, is proved by \name{Jim Haglund} and
-\name[P.B. Zhang]{Philip B. Zhang} \cite{HaglundZhang2019}, and consecutive
-interlacing follows from their construction: $\tilde{A}_n(t)$ is the first
-polynomial of their interlacing sequence at the next level, and
-$\tilde{A}_{n+1}(t)$ is the sum of that sequence plus $t\tilde{A}_n(t)$.
-This argument is formalized in the RealRooted Lean library.
-\name{Khaled Abdelli} proved the strict version, with simple zeros, as a
-special case of an interlacing criterion for Eulerian-type triangular
-recurrences \cite{Abdelli2026EulerianInterlacing}, which he also applies to
-several other Eulerian-type families.
-The coefficients form \oeis{A046802}.
+interlace consecutively, $\tilde{A}_n(t)\interl\tilde{A}_{n+1}(t)$.
+\label{conjBinomialEulerianInterlacing}
+\name{Christos A. Athanasiadis} conjectured that every $\tilde{A}_n(t)$
+is real-rooted. The proof by \name{Jim Haglund} and
+\name[P.B. Zhang]{Philip B. Zhang} \cite{HaglundZhang2019} also gives
+consecutive interlacing. Indeed, $\tilde{A}_n(t)$ is the first polynomial
+in their interlacing sequence at the next level, and $\tilde{A}_{n+1}(t)$
+is the sum of that sequence plus $t\tilde{A}_n(t)$.
+The RealRooted Lean library contains a formalization of this argument.
 
-The zig-zag Eulerian polynomials $Z_n(t)$, the $P$-Eulerian polynomials of
-the zig-zag posets, were conjectured to be real-rooted by Petersen and
-Zhuang \cite[Conj.~6.1(a)]{PetersenZhuang2024x}.\label{conjZigZagEulerian}
-This is proved: $Z_n(t)/t$ has only simple negative zeros for $n\geq3$
-\cite[Thm.~7.1]{Alexandersson2026Eulerian}, and independently, with strict
-log-concavity, by Torres \cite[Thm.~1.1, Cor.~1.2]{Torres2026x}; see the
-\hyperref[zigZagEulerianRealRooted]{permutation page}.  Petersen and Zhuang
-also ask whether the generalizations $Z_n^r(t)$, which interpolate between
-Eulerian and Narayana polynomials, are real-rooted; this remains open.
+\name{Khaled Abdelli} proved strict interlacing and simplicity of the zeros
+using a criterion for triangular recurrences
+\cite{Abdelli2026EulerianInterlacing}. The criterion also applies to
+several other Eulerian-type families.
+The coefficients of the binomial Eulerian polynomials form \oeis{A046802}.
+
+\name{T. Kyle Petersen} and \name{Yan Zhuang} conjectured that the
+zig-zag Eulerian polynomials $Z_n(t)$, the $P$-Eulerian polynomials of
+the zig-zag posets, are real-rooted
+\cite[Conj.~6.1(a)]{PetersenZhuang2024x}.\label{conjZigZagEulerian}
+For $n\geq3$, the polynomial $Z_n(t)/t$ has only simple negative zeros
+\cite[Thm.~7.1]{Alexandersson2026Eulerian}. \name{Ethan Torres} proved
+this independently and also proved strict log-concavity of the coefficients
+\cite[Thm.~1.1, Cor.~1.2]{Torres2026x}. See the
+\hyperref[zigZagEulerianRealRooted]{proofs for zig-zag Eulerian polynomials}.
+Petersen and Zhuang also ask whether the polynomials
+$Z_n^r(t)$, which interpolate between Eulerian and Narayana polynomials,
+are real-rooted. This remains open.
 
 \begin{conjecture}[Gessel--Zhuang, \cite[Conj.~7.1]{GesselZhuang2024TwoSided}]
 \label{conjInversePeaks}
@@ -231,21 +238,26 @@ $\{b_1<\dotsb<b_r\}$ with $b_i\leq q_i$.  Then the $Z$-polynomial $Z_M(t)$ of
 $M$ \cite{ProudfootXuYoung2018} is \hyperref[realRootedPolynomial]{real-rooted}.
 \end{conjecture}
 
-Real-rootedness of $Z_M(t)$ was conjectured for all \hyperref[matroidDefinition]{matroids} by
-\name{Nicholas Proudfoot}, \name{Yuan Xu} and \name{Ben Young}
-\cite{ProudfootXuYoung2018}, but \name{Jens Niklas Eberhardt} showed that it
-fails for the extended binary Golay matroid \cite{Eberhardt2026x}; see the
-\hyperref[realRootedCounterexamples]{counterexamples}.  It holds for \hyperref[sparsePavingMatroid]{sparse
-paving} matroids, including all \hyperref[uniformMatroid]{uniform matroids}, by \name{Matthew H. Y. Xie} and
-\name{Philip B. Zhang} \cite[Thm.~1.1]{XieZhang2026SparsePaving}; in particular
-rectangular shapes are covered.  $\gamma$-positivity of $Z_M(t)$ holds for every
-matroid \cite[Thm.~1.8]{FerroniMatherneStevensVecchi2022x}.  The conjecture
-holds for nested matroids with at most $24$ elements and for nested matroids
-of rank at most $20$.
-\name{Ian Mogensen} \cite{Mogensen2026NestedMatroidZ} reports proofs, in every rank, for
-two-block shapes whose first block has rank at most $3$, for single-column boards, and for
-boards with at most $14$ nonempty rows (in particular all nested matroids of rank at most $15$),
-together with counterexamples to $15$ natural proof strategies.
+\name{Nicholas Proudfoot}, \name{Yuan Xu} and \name{Ben Young} conjectured
+real-rootedness of $Z_M(t)$ for all \hyperref[matroidDefinition]{matroids}
+\cite{ProudfootXuYoung2018}. \name{Jens Niklas Eberhardt} found a
+\hyperref[realRootedCounterexamples]{counterexample}, the extended binary
+Golay matroid \cite{Eberhardt2026x}.
+
+For \hyperref[sparsePavingMatroid]{sparse paving matroids}, including all
+\hyperref[uniformMatroid]{uniform matroids}, \name{Matthew H. Y. Xie} and
+\name{Philip B. Zhang} proved real-rootedness
+\cite[Thm.~1.1]{XieZhang2026SparsePaving}. This covers rectangular shapes.
+Every matroid has a $\gamma$-positive $Z_M(t)$
+\cite[Thm.~1.8]{FerroniMatherneStevensVecchi2022x}.
+
+For nested matroids, real-rootedness holds if the matroid has at most $24$
+elements or rank at most $20$. \name{Ian Mogensen} \cite{Mogensen2026NestedMatroidZ}
+reports proofs in arbitrary rank for two-block shapes whose first block
+has rank at most $3$, single-column boards and boards with at most $14$
+nonempty rows. The last case includes all nested matroids of rank at most $15$.
+He also gives counterexamples to $15$ proposed approaches to the conjecture.
+
 For the shifted staircase $S_r$ ($q_i=2i$), the Catalan matroid satisfies
 $Z(\mathrm{Cat}_{r+1})=(1+t)Z(S_r)$.  \name{Yiming Chen}, \name{Yao Li} and
 \name{Ming Yao} express the $Z$-polynomials of all $(a,b)$-Catalan matroids
@@ -260,12 +272,12 @@ $(1,190,658,143)$, $(1,618,3899,2684)$, $(1,2047,20726,29812,3723)$ for
 $r=2,\dotsc,8$.  Here $\gamma_1=\sum_{k=1}^{r}C_k-r$ \oeis{A284968}, with $C_k$ the
 Catalan numbers.  Consecutive $Z(S_r)$ interlace for $r\leq100$.
 
-Connected ribbon lattice path matroids of rank $r$, conjectured here earlier to
-have the Narayana $Z$-polynomial $N_{r+1}(t)$ independently of the
-composition of their row lengths, are now known to do so; see
-\hyperref[conjRibbonMatroidZ]{the ribbon theorem} on the page on
-\hyperref[schubertMatroidZ]{$Z$-polynomials of Schubert matroids}, which also
-collects combinatorial formulas for $Z_M(t)$ of nested matroids.
+Every connected ribbon lattice path matroid of rank $r$ has
+$Z$-polynomial $N_{r+1}(t)$, the Narayana polynomial, regardless of the
+composition of its row lengths. This was conjectured here and follows from
+\hyperref[conjRibbonMatroidZ]{the ribbon theorem}. For combinatorial
+formulas for $Z_M(t)$ when $M$ is nested, see
+\hyperref[schubertMatroidZ]{$Z$-polynomials of Schubert matroids}.
 
 \begin{conjecture}[Binder--Vecchi, \cite[Conj.~1.5]{BinderVecchi2026x}]
 \label{conjRefinedChow}
@@ -318,10 +330,11 @@ n & P^{(2,4)}_n(q) \\
 \bottomrule
 \end{array}
 \]
-For $r=2$ the conjecture holds for $4\leq d\leq12$ and $n\leq40$, with
-consecutive interlacing in $n$.  For rank two there is a formula through matchings in complete
-multipartite graphs, but real-rootedness of the \hyperref[matchingPolynomial]{matching polynomials} does
-not transfer to $q$.
+For $r=2$, the conjecture holds for $4\leq d\leq12$ and $n\leq40$,
+with consecutive interlacing in $n$. In rank two we can express the
+polynomials in terms of matchings in complete multipartite graphs.
+It is unclear how to deduce real-rootedness in $q$ from that of the
+\hyperref[matchingPolynomial]{matching polynomials}.
 
 
 \section[openProblemsPolytopes]{Tableaux, polytopes and Ehrhart theory}
@@ -421,28 +434,32 @@ $H_{\lambda,\sigma}(t)$ is real-rooted.
 
 Here $\key_{\lambda,\sigma}=\pi_\sigma(x^\lambda)$ is the
 \hyperref[keyPolynomialOperatorDefinition]{key polynomial} indexed by a
-partition and a permutation.  The value $\key_{k\lambda,\sigma}(1^n)$ is a
-polynomial in $\lambda_1,\dotsc,\lambda_n$ and $k$, and for fixed $\lambda$,
+partition and a permutation. The value $\key_{k\lambda,\sigma}(1^n)$ is a
+polynomial in $\lambda_1,\dotsc,\lambda_n$ and $k$. For fixed $\lambda$,
 $P_{\lambda,\sigma}$ is the Ehrhart polynomial of a union of faces of a
 \hyperref[gtpolytopes]{Gelfand--Tsetlin polytope}
-\cite{AlexanderssonAlhajjar2018}; see also
-\hyperref[keyKogan]{key polynomials from Kogan faces}.  The same conjecture is stated
-by \name{Alice L. L. Gao}, \name{Xin-Bei Liu}, \name{Arthur L. B. Yang},
-and \name{James J. Y. Zhao} as the real-rootedness of the numerators of the
-Lascoux series \cite[Conj.~6.3]{GaoLiuYangZhao2026x}.  Known cases, all for $\lambda=\delta_n$, include
-Young-subgroup longest elements, where the numerator is an Eulerian
-polynomial, and the permutations $[2,3,\dotsc,n,1]$ and
-$[n,1,2,\dotsc,n-1]$, where it is a parking-function descent polynomial
-\cite[Thm.~1.2]{GaoLiuYangZhao2026x}.  The
-\hyperref[pitmanStanleyPolytope]{Pitman--Stanley polytopes} give a further
-case.
+\cite{AlexanderssonAlhajjar2018}. See also
+\hyperref[keyKogan]{key polynomials from Kogan faces}.
 
-A stronger form asked that the numerators $H_{\delta_n,\sigma}$ along every
-saturated chain in \hyperref[bruhatOrderDefinition]{Bruhat order} form a \hyperref[sturmSequenceDefinition]{Sturm sequence}
-\cite[Conj.~6.4]{GaoLiuYangZhao2026x}.  This fails: strong Bruhat covers
-need not interlace, already in $\symS_6$.  Right weak-order covers
-interlace for $n\leq7$ but not in general (Alexandersson, 2026); whether
-all left weak-order covers interlace is open.
+\name{Alice L. L. Gao}, \name{Xin-Bei Liu}, \name{Arthur L. B. Yang},
+and \name{James J. Y. Zhao} state the same conjecture in terms of the
+numerators of the Lascoux series \cite[Conj.~6.3]{GaoLiuYangZhao2026x}.
+For $\lambda=\delta_n$, several cases reduce to familiar polynomials.
+If the permutation is the longest element of a Young subgroup, the numerator
+is an Eulerian polynomial. For $[2,3,\dotsc,n,1]$ and $[n,1,2,\dotsc,n-1]$
+it is a parking-function descent polynomial
+\cite[Thm.~1.2]{GaoLiuYangZhao2026x}. Another known case comes from
+\hyperref[pitmanStanleyPolytope]{Pitman--Stanley polytopes}.
+
+The same authors conjectured that the numerators $H_{\delta_n,\sigma}$
+form a \hyperref[sturmSequenceDefinition]{Sturm sequence} along every
+saturated chain in \hyperref[bruhatOrderDefinition]{Bruhat order}
+\cite[Conj.~6.4]{GaoLiuYangZhao2026x}. This stronger conjecture fails
+already in $\symS_6$, where the numerators for a cover in strong Bruhat
+order need not interlace.
+For covers in right weak order, interlacing holds for $n\leq7$ but fails
+in general (Alexandersson, 2026). Do the numerators interlace for every
+cover in left weak order?
 
 \begin{conjecture}[Hill--Luo--Trinh--Vindas-Meléndez,
 \cite[Conj.~8.1]{HillLuoTrinhVindasMelendez2026x}]
@@ -589,27 +606,30 @@ it interlaces each of the $n$ polynomials obtained by increasing one part
 $\mu_i$ by one.
 \end{conjecture}
 
-Here a monotone factorization $(a_1\,b_1)\dotsm(a_r\,b_r)$ is weighted by
-$t$ to the number of distinct values among $b_1,\dotsc,b_r$, and
-$H^t_{g,n}(\mu)$ is the weighted count of transitive monotone factorizations
-of length $|\mu|+2g-2+n$ of a permutation of cycle type $\mu$, divided by
-$\mu_1\dotsm\mu_n$.  At $t=1$ these are the monotone Hurwitz numbers.  For
-$(g,n)=(0,1)$ one obtains the \hyperref[classicalNarayanaPolynomialsRealRooted]{Narayana
-polynomials}: $(d+1)H^t_{0,1}(d+1)$ is the Narayana polynomial of order
-$d$, whose coefficients form the Narayana triangle \oeis{A001263}.  Both
-parts are proved for $(g,n)=(0,1)$ and $(1,1)$, and the interlacing
-statement holds for $g\leq5$, $n\leq5$ and $|\mu|\leq15$.
+We weight a monotone factorization $(a_1\,b_1)\dotsm(a_r\,b_r)$ by a power
+of $t$ whose exponent is the number of distinct values among $b_1,\dotsc,b_r$.
+To obtain $H^t_{g,n}(\mu)$, we count transitive monotone factorizations
+of length $|\mu|+2g-2+n$ of a permutation of cycle type $\mu$ with these
+weights and divide by $\mu_1\dotsm\mu_n$. At $t=1$ we recover the
+monotone Hurwitz numbers. For $(g,n)=(0,1)$, the polynomial
+$(d+1)H^t_{0,1}(d+1)$ is the
+\hyperref[classicalNarayanaPolynomialsRealRooted]{Narayana polynomial} of order
+$d$, whose coefficients form the Narayana triangle \oeis{A001263}.
+
+Both parts of the conjecture hold for $(g,n)=(0,1)$ and $(1,1)$.
+Interlacing also holds for $g\leq5$, $n\leq5$ and $|\mu|\leq15$.
 \name{Khaled Abdelli} proved both parts for $(g,n)=(0,2)$
-\cite{Abdelli2026MonotoneHurwitz}, using a closed form in terms of type $B$
-Narayana polynomials; see
-\hyperref[monotoneHurwitzGenusZeroTwoPoint]{Catalan families}.  He also
-proved both parts for $(g,n)=(2,1)$ and $(3,1)$
-\cite{Abdelli2026MonotoneHurwitzGenusTwo,Abdelli2026MonotoneHurwitzGeneralGenus},
-using closed forms in terms of derivatives of Legendre polynomials, and
-showed that for $n=1$ and every $g\geq1$, interlacing between consecutive
-genera implies the consecutive interlacing in $d$.  These proofs come with
-Lean formalizations.  The conjecture is open for all remaining $(g,n)$,
-in particular for $n=1$ and $g\geq4$.
+\cite{Abdelli2026MonotoneHurwitz} using a closed form in terms of type $B$
+Narayana polynomials. See
+\hyperref[monotoneHurwitzGenusZeroTwoPoint]{Catalan families}.
+
+For $(g,n)=(2,1)$ and $(3,1)$, Abdelli proved both parts
+\cite{Abdelli2026MonotoneHurwitzGenusTwo,Abdelli2026MonotoneHurwitzGeneralGenus}
+using closed forms in terms of derivatives of Legendre polynomials.
+He also showed that for $n=1$
+and $g\geq1$, interlacing between consecutive genera implies consecutive
+interlacing in $d$. These proofs have Lean formalizations. The remaining
+cases are open, including $n=1$ and $g\geq4$.
 
 \name{Xavier Coulter} and \name{Norman Do} conjecture the same for the
 two-parameter $bt$-monotone Hurwitz numbers, for every real

@@ -26,9 +26,9 @@ It is palindromic of degree $n$, so there are unique numbers $\gamma_k$ with
 and we write $\Gamma_M(y)\coloneqq\sum_k\gamma_k y^k$ for the
 \hyperref[gammaPolynomial]{gamma polynomial}.  The $\gamma_k$ are nonnegative
 for every matroid \cite[Thm.~1.8]{FerroniMatherneStevensVecchi2022x}.
-The polynomial $Z_M$ depends only on the \hyperref[latticeOfFlats]{lattice of flats}, so parallel
-elements may be removed, and it is multiplicative on direct sums; in particular
-each coloop contributes a factor $1+t$.  For the circuit $U_{n,n+1}$,
+Since $Z_M$ depends only on the \hyperref[latticeOfFlats]{lattice of flats},
+we may remove parallel copies of an element. The polynomial is multiplicative
+on direct sums, so each coloop contributes a factor $1+t$. For the circuit $U_{n,n+1}$,
 the polynomial $Z_{U_{n,n+1}}(t)$ is the \hyperref[narayanaNumbers]{Narayana polynomial}
 \cite{ProudfootXuYoung2018}
 \[
@@ -348,8 +348,8 @@ exactly the Motzkin paths that are positive in every row with a rook.
 \subsection[schubertMatroidZRibbons]{Ribbons and outerplanar graphs}
 
 A ribbon contains no $2\times2$ square, so the board is empty and the formula
-above reduces to the Narayana polynomial.  This case is proved directly, and
-is used in the proof above.
+above reduces to the Narayana polynomial. We need an independent argument
+for ribbons since the proof of the general formula uses this special case.
 
 \begin{theorem}[Raj, 2026, \cite{Raj2026Outerplanarity}; ProgramComputer, 2026,
 \cite{ProgramComputer2026RibbonMatroids}]
@@ -595,17 +595,17 @@ The sum is $Z=1+4t+t^2$.  In the partition $123$ the arcs $(1,2)$ and $(2,3)$
 meet at $2$, so neither passes over it.
 \end{example*}
 
-There is also a formula that starts from an actual basis rather than from the
-board.  Read a basis $A$ of $M_\lambda$ in increasing order, and call
-$b\in A$ \hyperref[internallyActive]{internally active} if no smaller element
-$e\notin A$ makes $(A\setminus\{b\})\cup\{e\}$ a basis.  Then $\gamma_k$ counts pairs of
-a basis $A$ and a Motzkin path with $k$ down-steps, in which an internally
-active element is read as a step $U$ or $H$, and any other element as $U$, $H$
-or $D$, but only from positive height.
+We can also compute $\gamma_k$ directly from the bases of $M_\lambda$.
+Read a basis $A$ in increasing order. An element $b\in A$ is
+\hyperref[internallyActive]{internally active} if no smaller element
+$e\notin A$ makes $(A\setminus\{b\})\cup\{e\}$ a basis.
+Pair $A$ with a Motzkin path with $k$ down-steps. At an internally
+active element we may take a step $U$ or $H$. At any other element we
+must start at positive height and may take a step $U$, $H$ or $D$.
+Then $\gamma_k$ counts all such pairs.
 
-Further descriptions of $Z_{M_\lambda}(t)$ in the same spirit sum
-$t^{s}\,W_B(E)$ over the following objects, for the stated statistic $s$ and
-set $E$:
+Each of the following models gives $Z_{M_\lambda}(t)$ by summing
+$t^{s}\,W_B(E)$. We specify the statistic $s$ and the set $E$ in each case.
 \begin{itemize}
 \item lists $u_1<\dotsb<u_k$ and $v_1<\dotsb<v_k$ in $[n]$ with $u_i\leq v_i$,
   with $s=k$, and $j\in E$ if $u_i\leq j<v_i$ for some $i$;
@@ -632,9 +632,9 @@ after step $j$.
 
 \subsection[schubertMatroidZRowRecursion]{Adding a row and real-rootedness}
 
-The word formula builds $Z$ one row at a time.  Appending a letter $q$ to a
-word with last letter $p$ is allowed when $p\geq q-1$, contributes $t$ if $q$
-is odd, and, if $q\geq2$, allows a rook in the new row of the board in any
+In the word formula we can build $Z$ one row at a time. We may append
+$q$ to a word ending in $p$ if $p\geq q-1$. An odd $q$ contributes a
+factor of $t$. If $q\geq2$, we may place a rook in the new row in any
 column to the left of the last rook.
 
 Let $\lambda$ have $m+1$ positive parts, let $Z_m$ be the $Z$-polynomial of
@@ -664,10 +664,11 @@ ending in $0$ and in $3$ give $1+3t+t^2$ and $t^2$, but $1+3t+3t^2$ is not
 real-rooted, so the polynomials by last letter do not form an interlacing
 family.
 
-In the same unpublished work \cite{Alexandersson2026SchubertMatroidZ}, the
-coefficient sequences of $Z_{M_\lambda}$ and $\Gamma_{M_\lambda}$ are shown to
-be strictly \hyperref[logConcavePolynomial]{log-concave} for every Schubert matroid, and $Z_{M_\lambda}$ is
-shown to be real-rooted for every Schubert matroid of rank at most $27$.
+The same unpublished work \cite{Alexandersson2026SchubertMatroidZ}
+proves strict \hyperref[logConcavePolynomial]{log-concavity} of the
+coefficients of both $Z_{M_\lambda}$ and $\Gamma_{M_\lambda}$ for every
+Schubert matroid. It also proves real-rootedness of $Z_{M_\lambda}$ for
+Schubert matroids of rank at most $27$.
 
 \name{Chengyi Fang} reports strict interlacing for rectangular boards with
 a row added in a selected subset of columns, and for two successive nested

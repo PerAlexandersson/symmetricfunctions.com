@@ -45,33 +45,31 @@ Then
 \[
  D_n(t) = t\left( D'_{n-1}(t) + (n-1) D_{n-2}(t) \right)
 \]
-and $D_{n-1}(t)$ and $D_n(t)$ have interlacing roots, see
+and consecutive polynomials $D_{n-1}(t)$ and $D_n(t)$ have interlacing zeros
 \cite[Thm.~1]{BonaHezo2016}.
 The degree of $D_n(t)$ is $\lfloor n/2 \rfloor$, and the coefficients are
 the associated Stirling numbers of the second kind \oeis{A008299}; for
 example, $D_6(t)=t+25t^2+15t^3$.
 
 
-The proof is short by using Wagner's lemma and induction.
-The base case is immediate; assume $D_{n-2} \interl D_{n-1}$ for some
-$n \geq 2$.
-We then know that
+We prove interlacing by induction using Wagner's lemma.
+The base case is immediate. Suppose $D_{n-2} \interl D_{n-1}$ for some
+$n \geq 2$. Then
 \[
 D'_{n-1} \interl D_{n-1} \text{ and } (n-1)D_{n-2} \interl D_{n-1}.
 \]
-Wagner's lemma now gives that
+By Wagner's lemma,
 \[
 D'_{n-1} + (n-1)D_{n-2} \interl D_{n-1}
 \implies
 D_{n-1} \interl t \left( D'_{n-1} + (n-1)D_{n-2} \right),
 \]
-and this is precisely $D_{n-1} \interl D_n$, which completes the induction step.
+which gives $D_{n-1} \interl D_n$ by the recurrence.
 
-This result also follows from the general machinery in
-\cite[Subsec.~3.4]{Hitczenko2024x}.
-A recursion for set partitions into blocks of size at least $s$ is also mentioned
-there (originally due to \name{Louis Comtet})
-but it does not immediately imply real-rootedness.
+Interlacing also follows from \cite[Subsec.~3.4]{Hitczenko2024x}.
+The same section gives a recurrence due to \name{Louis Comtet} for
+set partitions with all blocks of size at least $s$. Real-rootedness
+does not follow immediately from this recurrence.
 Counting all set partitions by their blocks of size at least $j$ gives
 another family that is \hyperref[conjBigBlocks]{conjectured} to be
 \hyperref[realRootedPolynomial]{real-rooted}.
@@ -142,9 +140,9 @@ uses the corresponding polynomial recurrence.
 
 \begin{example*}[Type $B$ set partitions]
 
-\name{David Wang} considers a type $B$ version, and more generally a colored
-version, of counting blocks in set partitions \cite{Wang2014}.
-The polynomials considered satisfy the (general) recursion
+\name{David Wang} counts set partitions of type $B$ by number of blocks
+and extends the count to colored set partitions \cite{Wang2014}.
+The resulting polynomials satisfy the recurrence
 \[
   T_n(x) = (x+c) \cdot  T_{n-1}(x) + mx\cdot T'_{n-1}(x),
 \]
@@ -160,12 +158,13 @@ $M_n(t)=\sum_k b_{n,k}t^k$, then
 \]
 with $M_0(t)=1$ and $M_1(t)=t$.
 The polynomials $M_n(t)$ are real-rooted and consecutive members interlace
-\cite[Prop.~27 and Cor.~28]{AlexanderssonBeyeneMantaci2026x};
-the paper also proves real-rootedness for the block polynomials of type $B$
-partitions that are both merging-free and separated
+\cite[Prop.~27 and Cor.~28]{AlexanderssonBeyeneMantaci2026x}.
+The authors also prove real-rootedness of the block polynomials for
+type $B$ partitions that are both merging-free and separated
 \cite[Thm.~33]{AlexanderssonBeyeneMantaci2026x}.
-Its flattened signed-permutation descent polynomial is \hyperref[gammaPositivePolynomial]{gamma-positive} and
-real-rooted \cite[Thm.~59 and Cor.~60]{AlexanderssonBeyeneMantaci2026x}.
+They show that the descent polynomial of flattened signed permutations
+is \hyperref[gammaPositivePolynomial]{gamma-positive} and real-rooted
+\cite[Thm.~59 and Cor.~60]{AlexanderssonBeyeneMantaci2026x}.
 
 \end{example*}
 

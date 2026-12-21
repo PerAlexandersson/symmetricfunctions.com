@@ -724,22 +724,21 @@ $\prod_i\schurS_{\tau_i/\tau_{i-1}}(\yvec)$ over chains
 $\emptyset=\tau_0\subseteq\tau_1\subseteq\dotsb$ ending at $\nu$ with
 $|\tau_i/\tau_{i-1}|=a_i$.
 
-Place the pieces $\tau_i/\tau_{i-1}$ so that each one lies strictly below and
-strictly to the left of the previous one.  The product is the skew Schur
-function of the resulting skew shape.  By the
-\hyperref[schurLittlewoodRichardson]{Littlewood--Richardson rule}, the
-coefficient of $\schurS_\mu$ counts tableaux of this shape and content $\mu$
-whose rows, read from top to bottom and each from right to left, give a ballot
-word.  This word is the word in the third condition.  On the other side, the
-coefficient of $x_1^{a_1}x_2^{a_2}\dotsm$ in
+Place each piece $\tau_i/\tau_{i-1}$ strictly below and to the left of the
+preceding piece. The product is the skew Schur function of the resulting
+shape. By the \hyperref[schurLittlewoodRichardson]{Littlewood--Richardson rule},
+the coefficient of $\schurS_\mu$ counts tableaux of this shape and content
+$\mu$ whose reading word is ballot. Reading the rows from top to bottom
+and each row from right to left gives exactly the word in the third condition.
+On the other hand, the coefficient of $x_1^{a_1}x_2^{a_2}\dotsm$ in
 $\sum_\rho g_{\rho\mu\nu}\schurS_\rho(\xvec)$ is
 $\sum_\rho g_{\rho\mu\nu}K_{\rho a}$.
 \end{proof}
 
 Since $K_{aa}=1$ and $K_{\rho a}=0$ unless $\rho\trianglerighteq a$ in
-\hyperref[dominanceOrder]{dominance order}, the proposition determines the
-Kronecker coefficients one level at a time.  The tableaux carry out this
-recursion.  Fix $\lambda$, list the partitions $a\trianglerighteq\lambda$ in
+\hyperref[dominanceOrder]{dominance order}, we can determine the Kronecker
+coefficients one level at a time. To carry out this recursion on tableaux,
+fix $\lambda$, list the partitions $a\trianglerighteq\lambda$ in
 decreasing lexicographic order, and order each set $\mathrm{BCT}_a(\mu,\nu)$
 in any way.  Every tableau of level $(n)$ is \defin{circled}.  At each later
 level $a$, take the circled tableaux of the earlier levels in the order in
@@ -807,22 +806,22 @@ remains, so $g_{(1,1,1),(2,1),(2,1)}=1$.
 \end{example*}
 
 \begin{remark*}[On membership in $\#P$]
-The set of circled tableaux depends on the chosen orders, but its size does
-not.  Whether a given tableau is circled is decided by the covering process,
-which runs through every tableau at all the higher levels, and there can be
-exponentially many of them.  So the rule gives no polynomial-time test for
-whether a tableau is circled.  It therefore does not by itself show that
-computing $g_{\lambda\mu\nu}$ lies in $\#P$, which is how \name{Igor Pak}
-formalizes the search for a combinatorial interpretation \cite{Pak2024}.  The
-covering argument uses only that the numbers $|\mathrm{BCT}_a(\mu,\nu)|$
-count explicit objects and that the Kostka matrix is unitriangular with
-nonnegative entries.  The same construction works for any family of
-nonnegative integers that is related to counts of explicit objects by such a
-matrix.
+The choice of orders determines which tableaux are circled, but their
+number is independent of this choice. To decide whether a given tableau
+is circled, the covering procedure visits all tableaux at higher levels.
+There may be exponentially many. Thus the procedure gives no polynomial-time
+test for membership in the set of circled tableaux. In particular, it does
+not show that computing $g_{\lambda\mu\nu}$ belongs to $\#P$, the criterion
+\name{Igor Pak} proposes for a combinatorial interpretation \cite{Pak2024}.
+
+The covering argument uses only two facts. The numbers $|\mathrm{BCT}_a(\mu,\nu)|$
+count explicit objects, and the Kostka matrix is unitriangular
+with nonnegative entries. The same construction works whenever such a
+matrix takes a family of nonnegative integers to counts of explicit objects.
 \end{remark*}
 
-A combinatorial interpretation for $(g_{\lambda\mu\nu})^2$ is discussed in \cite{GelounRamgoolam2020},
-by using \emph{ribbon graphs}.
+For a combinatorial interpretation of $(g_{\lambda\mu\nu})^2$ in terms
+of \emph{ribbon graphs}, see \cite{GelounRamgoolam2020}.
 
 
 \begin{theorem}[Bürgisser and Ikenmeyer, \cite{BurgisserIkenmeyer2008}]
@@ -831,8 +830,8 @@ Computing $g_{\lambda\mu\nu}$ is $\#P$-hard in general.
 
 \begin{theorem}[Ikenmeyer and Panova, \cite{IkenmeyerPanova2023x}]
 Every Kronecker coefficient is a reduced Kronecker coefficient.
-The reduction can be done in polynomial time, which means that reduced Kronecker coefficients
-are as hard as computing $g_{\lambda\mu\nu}$.
+The reduction takes polynomial time, so computing reduced Kronecker
+coefficients is at least as hard as computing $g_{\lambda\mu\nu}$.
 \end{theorem}
 
 \name{Tao Gui} formulates conjectures on reduced Kronecker coefficients

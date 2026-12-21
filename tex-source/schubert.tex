@@ -567,11 +567,10 @@ See also a similar result in \cite{FinkMeszarosDizier2018},
 using the integer point transforms of
 \hyperref[generalizedPermutohedron]{generalized permutohedra}.
 
-Top-degree components of \hyperref[lascouxPolynomialDefinition]{Lascoux polynomials} provide another bridge to
-Schubert polynomials.  In \cite{Yu2025}, \name{Tianyi Yu} shows that
-top Lascoux polynomials are reverse-complement transforms of Schubert
-polynomials and that their structure constants coincide with Schubert
-structure constants.
+\name{Tianyi Yu} shows that the top-degree components of
+\hyperref[lascouxPolynomialDefinition]{Lascoux polynomials} are
+reverse-complement transforms of Schubert polynomials \cite{Yu2025}.
+Their structure constants coincide with the Schubert structure constants.
 
 \name{Sylvester W. Zhang} relates back stable Schubert calculus to the
 Heisenberg algebra \cite{Zhang2024x}.  The Hilbert space with basis indexed by
@@ -842,14 +841,14 @@ Only $1|2$ is odd, and indeed $c^{231}_{132,132}=1$, since
 \end{example}
 
 \begin{example*}[A structure constant equal to $2$]
-Let $u=135246$, $v=531642$ and $w=642531$, which is
-\cite[Ex.~1.5]{Lam2026x}.  Here
+Following \cite[Ex.~1.5]{Lam2026x}, take $u=135246$, $v=531642$ and
+$w=642531$. Here
 $\INV(u)=\{(2,4),(3,4),(3,5)\}$, and the conditions $a\leq i<j\leq b$ force
 every placement to fix each pair of $\INV(v)$.  The three pairs of $\INV(u)$
 must then go to the remaining pairs $(1,4)$, $(2,5)$ and $(3,6)$ of $\INV(w)$,
-with $(2,4)\not\mapsto(3,6)$ and $(3,5)\not\mapsto(1,4)$.  This leaves three
-placements.  Only the parts coming from $\INV(u)$ differ, so we list only
-those parts of the words.
+with $(2,4)\not\mapsto(3,6)$ and $(3,5)\not\mapsto(1,4)$. This leaves three
+placements. We display only the parts of the words coming from $\INV(u)$,
+since the other parts agree in all three placements.
 \[
 \begin{array}{ccc|cc}
  (2,4) & (3,4) & (3,5) & \sigma & \tau \\ \hline
@@ -870,21 +869,20 @@ $c^w_{uv}=2$.
 \end{example*}
 
 \begin{remark*}[On membership in $\#P$]
-Deciding whether a given source word is odd requires the rows of all earlier
-source words, and the number of source words can grow exponentially.  So the
-rule does not show that Schubert structure constants are in $\#P$; see
-\cite[Conj.~10.1]{Pak2024}, where it is conjectured that they are not.
+The test for an odd source word uses the rows of all earlier source words.
+There can be exponentially many such rows. Thus the rule does not establish
+membership in $\#P$ for Schubert structure constants.
+\name{Igor Pak} conjectures that they lie outside $\#P$
+\cite[Conj.~10.1]{Pak2024}.
 \end{remark*}
 
-\name{Hunter Spink} and \name{Vasu Tewari} give a manifestly nonnegative
-formula of a different kind \cite{SpinkTewari2026x}.  They write
-$c^w_{uv}$ as a sum of squares of integers with positive rational weights.
-Each integer is computed by an explicit algorithm in the exterior algebra of
-strictly upper triangular matrices, and is a difference of the sizes of two
-combinatorially defined sets.  The formula comes from Kostant's harmonic
-representatives of Schubert classes, and the authors prove it by linear
-algebra, without geometry.  This formula does not show membership in $\#P$
-either.
+\name{Hunter Spink} and \name{Vasu Tewari} express $c^w_{uv}$ as a sum
+of squares of integers with positive rational weights \cite{SpinkTewari2026x}.
+Each integer is the difference of the cardinalities of two combinatorially
+defined sets. The authors compute these integers in the exterior algebra of
+strictly upper triangular matrices. Kostant's harmonic representatives of
+Schubert classes motivate the formula, which they prove by linear algebra
+alone. This formula, too, leaves membership in $\#P$ open.
 
 \name{Matthew Jason Samuel} reports positive formulas for mixed and
 equivariant products of double Schubert polynomials. The formulas split
@@ -893,17 +891,19 @@ monomials of a monomial ideal \cite{Samuel2026MixedSchubertHexagon}.
 
 
 \begin{problem}
-Can one give an efficient algorithm to decide if $c^w_{uv} = 0$ or not?
+Is there an efficient algorithm to decide whether $c^w_{uv} = 0$?
 \end{problem}
-This problem is discussed in \cite{PakRobichaux2025xI}, where it is shown
-that, assuming GRH, this problem lies in $AM \cap coAM$,
-where $AM$ denotes the Arthur--Merlin probabilistic proof class.
+Assuming GRH, this decision problem lies in $AM \cap coAM$
+\cite{PakRobichaux2025xI}, where $AM$ denotes the Arthur--Merlin
+probabilistic proof class.
 
-\name{Oliver Pechenik} has deposited a note that claims a deterministic
-polynomial-time algorithm for this problem \cite{Pechenik2026Hexagon}.  The
-note is marked as primarily AI-generated, and its provenance statement says
-that the proofs have not been checked by a human referee or formally
-verified.  Put $(t_1,t_2,t_3)=(u,v,w_0w)$, let $L_h$ be the span of the matrix
+A note deposited by \name{Oliver Pechenik} claims a deterministic
+polynomial-time algorithm for this problem \cite{Pechenik2026Hexagon}.
+The note is marked as primarily AI-generated.
+Its provenance statement says that the proofs have neither been checked
+by a human referee nor formally verified.
+
+Put $(t_1,t_2,t_3)=(u,v,w_0w)$, let $L_h$ be the span of the matrix
 units $E_{ij}$ with $(i,j)\in\INV(t_h)$, and let $X_h$, $Z_h$ be upper
 triangular matrices with independent variable entries.  The note first shows
 that $c^w_{uv}$ is the rank of the coefficient matrix of the determinant of

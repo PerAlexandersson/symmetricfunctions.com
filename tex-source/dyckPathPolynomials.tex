@@ -12,22 +12,22 @@ polynomials,peaks,acyclic orientations,natural descents,Z-polynomials}
 
 \section[dyckPathPolynomials]{Polynomials indexed by Dyck paths}
 
-Many \hyperref[realRootedPolynomial]{real-rooted} families in algebraic combinatorics are indexed by a Catalan
-object: a Dyck path, a Ferrers board inside a staircase, a $312$-avoiding
-permutation, a unit interval graph or a \hyperref[skewShapeDefinition]{skew shape}.  This page fixes one
-correspondence between these objects, so that the polynomials can be compared
-directly.  Polynomials that look unrelated in one model are sometimes simple
-statistics in another.
+A single Dyck path determines a Ferrers board inside a staircase,
+a $312$-avoiding permutation, a unit interval graph and a
+\hyperref[skewShapeDefinition]{skew shape}. We use these correspondences
+to compare several families of \hyperref[realRootedPolynomial]{real-rooted}
+polynomials. For example, the same polynomial counts permutations by
+inversions and acyclic orientations by ascents.
 
 
 \subsection[dyckPathObjects]{One Dyck path, several objects}
 
 Let $D$ be a \hyperref[qtCatalan]{Dyck path} of semilength $n$, with steps
-$U$ and $D$.  Its \hyperref[areaSequence]{area sequence}
-$a=(a_1,\dotsc,a_n)$ records the height of the path just before its $j$th
-up-step, so $a_1=0$ and $a_{j+1}\leq a_j+1$.
-The objects below are shown in the figure for $a=(0,1,2,2,3)$; the
-\hyperref[dyckPathRunningExample]{example} after the list explains it.
+$U$ and $D$. In its \hyperref[areaSequence]{area sequence}
+$a=(a_1,\dotsc,a_n)$, the entry $a_j$ is the height just before the $j$th
+up-step. Thus $a_1=0$ and $a_{j+1}\leq a_j+1$.
+The figure shows the objects associated with $a=(0,1,2,2,3)$.
+We work through this \hyperref[dyckPathRunningExample]{example} after the list.
 \begin{figure}
 \svgimg[width=0.75\textwidth]{./svg-images/dyck-path-objects.svg}{The board (3,5,5,5,5) with the rooks of the permutation 35421, the unit interval graph with its two maximal cliques, and the skew shape (3,2) with the possible north-step positions in each row.}
 \end{figure}
@@ -135,15 +135,17 @@ The number of inversions is the length in the \hyperref[bruhatOrderDefinition]{B
   X_D(q)\coloneqq\sum_{\sigma\leq\pi_D}q^{\operatorname{inv}(\sigma)}
   =\prod_{j=1}^{n}[a_j+1]_q.
 \]
-This is the \hyperref[aoRooks]{rook model} for the weight
-$X_D(q)$ on the page on \hyperref[unitIntervalAO]{Touchard--Riordan
-polynomials}.  The same product counts the
-\hyperref[aoOnUnitIntervalGraphs]{acyclic orientations} of $G_D$ by ascents
-\cite[Sec.~9]{AlexanderssonPanova2018}: inserting vertex $j$ into an \hyperref[acyclicOrientation]{acyclic
-orientation} of the earlier vertices, its $a_j$ earlier neighbors form a clique
-that is already ordered, and the $a_j+1$ slots for $j$ give $0,\dotsc,a_j$ new
-ascents.  It also counts the perfect matchings of $[2n]$ whose openers are at
-the up-steps of $D$, by crossings, so summing over all Dyck paths gives the
+This is the \hyperref[aoRooks]{rook model} for the weight $X_D(q)$ in the
+\hyperref[unitIntervalAO]{Touchard--Riordan polynomials}. The same product
+counts \hyperref[aoOnUnitIntervalGraphs]{acyclic orientations} of $G_D$
+by ascents \cite[Sec.~9]{AlexanderssonPanova2018}.
+To see this, insert the vertices in order. The $a_j$ earlier neighbors of
+vertex $j$ form a clique, so an \hyperref[acyclicOrientation]{acyclic
+orientation} orders them linearly. The $a_j+1$ possible positions of $j$
+in this order give $0,\dotsc,a_j$ new ascents.
+
+The product also counts perfect matchings of $[2n]$ by crossings when the
+openers occur at the up-steps of $D$. Summing over all Dyck paths gives the
 \hyperref[touchardRiordanPolynomialDefinition]{Touchard--Riordan polynomial}
 $T_n(q)$.  Explicitly, read the closers of such a matching $M$ from left to
 right and record, for each closer, the index of its opener among the openers.
@@ -267,12 +269,12 @@ For $q=0$ only the identity remains. By the matching bijection above,
 the peaks of the closer word, weighted by $q$ to the number of crossings,
 therefore also give a real-rooted polynomial for each set of openers.
 
-Keeping the whole \hyperref[descentSet]{descent set} instead of the number of descents gives the
-quasisymmetric function $\sum_{\sigma\leq\pi_D}\gessel_{n,\DES(\sigma)}$.  It is
-not symmetric unless $a=(0,\dotsc,0)$ or $a=(0,1,\dotsc,n-1)$, but it is
-positive in the quasisymmetric power-sum basis, by a sign-reversing involution;
-see \hyperref[bruhatIntervalPsiPositive]{lower Bruhat intervals} on the page on
-$P$-partitions.
+If we keep the entire \hyperref[descentSet]{descent set}, we obtain the
+quasisymmetric function $\sum_{\sigma\leq\pi_D}\gessel_{n,\DES(\sigma)}$.
+It is symmetric only if $a=(0,\dotsc,0)$ or $a=(0,1,\dotsc,n-1)$.
+A sign-reversing involution proves positivity in the quasisymmetric
+power-sum basis. See \hyperref[bruhatIntervalPsiPositive]{lower Bruhat intervals}
+in the discussion of $P$-partitions.
 
 
 \begin{example*}[Bruhat statistics for semilength four]
@@ -314,19 +316,21 @@ $72$ permutations below $\pi_D=35421$ give
 \subsection[dyckPathGraphPolynomials]{Chromatic quasisymmetric functions}
 
 The graph $G_D$ is the natural unit interval graph $H_h$ with Hessenberg
-function $h=\lambda_D$, so the Dyck path also indexes its
+function $h=\lambda_D$. Consider the elementary expansion of the
 \hyperref[chromaticQuasisymmetric]{chromatic quasisymmetric function}
+of \name{John Shareshian} and \name{Michelle L. Wachs}
+\cite{ShareshianWachs2016}.
 \[
   \chrom_{G_D}(\xvec;q)=\sum_{\lambda}c_\lambda(q)\,\elementaryE_\lambda(\xvec)
 \]
-of \name{John Shareshian} and \name{Michelle L. Wachs}
-\cite{ShareshianWachs2016}.  It is symmetric and \hyperref[schurPositiveDefinition]{Schur-positive}, it is
-elementary-positive at $q=1$ by \name{Tatsuyuki Hikita}'s proof of the
+
+This function is symmetric and
+\hyperref[schurPositiveDefinition]{Schur-positive}. At $q=1$, elementary
+positivity follows from \name{Tatsuyuki Hikita}'s proof of the
 \hyperref[stanleyStembridgeConjecture]{Stanley--Stembridge conjecture}
-\cite{Hikita2024x}, and it is related to the cohomology of regular
-semisimple \hyperref[chromaticQuasisymmetricHessenberg]{Hessenberg
-varieties}.  Several of the polynomials on this page are specializations of
-it.
+\cite{Hikita2024x}. The function also occurs in the cohomology of regular
+semisimple \hyperref[chromaticQuasisymmetricHessenberg]{Hessenberg varieties}.
+Several polynomials on this page are specializations of this function.
 
 A sink of an orientation is a vertex with no outgoing edge.  Let
 \[
@@ -451,17 +455,19 @@ $c_1=R_D(1)$, and comparing the coefficients of $t$ gives
 $[t]N_D=c_1-(m+1)$.
 \end{proof*}
 
-For two-row shapes there is an identity of whole polynomials after changing
-the board.  If the top row has $s$ cells, the bottom row has $b$ cells, and the
-top row starts $d\geq0$ columns to the right of the bottom row, then the
-natural-descent polynomial equals the non-nesting rook polynomial of the
-Ferrers board with rows $\theta_j=\min(s,s+d-j)$, for $1\leq j\leq b$.
-A bijection records a tableau by its word in the letters $A$ (top row)
-and $B$ (bottom row).  At each occurrence of $BA$, let $x$ and $y$ count the
-letters $A$ and $B$ up to and including that $B$, and place a rook in row $y$
-and column $s-x$; between two such occurrences, the word is a run of $A$
-followed by a run of $B$.  For example, the shape $(3,2)$ gives the board $(2,1)$, and both
-polynomials are $1+3t+t^2$.
+For two-row shapes, changing the board gives equality of the two polynomials.
+Suppose the top row has $s$ cells, the bottom row has $b$ cells and the
+top row starts $d\geq0$ columns to the right of the bottom row.
+The natural-descent polynomial then equals the non-nesting rook polynomial
+of the Ferrers board with row lengths $\theta_j=\min(s,s+d-j)$ for $1\leq j\leq b$.
+
+To describe the bijection, encode the tableau by its row word, using $A$
+for the top row and $B$ for the bottom row. At each occurrence of $BA$,
+count the letters $A$ and $B$ up to and including that $B$. If the counts
+are $x$ and $y$, respectively, place a rook in row $y$ and column $s-x$.
+Between successive occurrences, the word consists of a run of $A$ followed
+by a run of $B$. For example, the shape $(3,2)$ gives the board $(2,1)$,
+and both polynomials are $1+3t+t^2$.
 
 Real-rootedness of natural-descent polynomials of straight shapes is
 \hyperref[conjSYTNaturalDescents]{conjectured}.  The non-nesting rook numbers
