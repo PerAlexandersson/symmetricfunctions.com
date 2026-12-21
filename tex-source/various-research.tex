@@ -12,8 +12,8 @@ own conjectures, are collected on the
 
 \subsection[recognizingGraphPolynomials]{Which polynomials come from graphs?}
 
-Let $f(t)\in\setN[t]$ with $f(0)=1$. We count matchings and independent
-sets by size, so all signs are positive. We take graphs to be finite and simple.
+Let $f(t)\in\setN[t]$ with $f(0)=1$. We consider finite simple graphs
+and count matchings and independent sets by size, with positive signs throughout.
 
 \begin{enumerate}
 \item Which $f$ are \hyperref[matchingPolynomial]{matching polynomials}
@@ -23,18 +23,19 @@ $\mu_G(t)$? How does the answer change if we require $G$ to be a
 $I(G,t)$ of unit interval graphs?
 \end{enumerate}
 
-We seek criteria on the coefficients. There is always a finite search.
-If $m$ is the coefficient of $t$, a matching realization has $m$ edges
-and hence at most $2m$ vertices once we discard isolated vertices.
-An independence realization has exactly $m$ vertices.
+We seek criteria in terms of the coefficients. In both cases a finite
+search suffices. If $m$ is the coefficient of $t$, a graph with matching
+polynomial $f$ has $m$ edges and hence at most $2m$ vertices after we
+discard isolated vertices. A graph with independence polynomial $f$
+has exactly $m$ vertices.
 
-Real-rootedness is necessary in both questions
-\cite{HeilmannLieb1972,ChudnovskySeymour2007}, since unit interval graphs
-are \hyperref[clawFreeGraph]{claw-free}.
-For an example where the answers differ, see
-\hyperref[narayanaMatchingProof]{Narayana polynomials and matchings}.
-The polynomial $1+10t+20t^2+10t^3+t^4$ occurs in the second question
-and has no matching realization in any simple graph.
+In both cases $f$ must be real-rooted. This holds for matching polynomials
+in general and for independence polynomials of
+\hyperref[clawFreeGraph]{claw-free graphs}, which include all unit interval
+graphs \cite{HeilmannLieb1972,ChudnovskySeymour2007}.
+The polynomial $1+10t+20t^2+10t^3+t^4$ is the independence polynomial
+of a unit interval graph, but no simple graph has this matching polynomial.
+See \hyperref[narayanaMatchingProof]{Narayana polynomials and matchings}.
 
 
 \subsection[signedIndependencePolynomials]{How many negative vertices do we need?}
@@ -59,9 +60,9 @@ both quantities vanish for every $n$?
 \end{enumerate}
 
 Both families are real-rooted. We have $\nu(N_n)=0$ through $n=15$
-and $\nu(A_n)=0$ through $n=10$. Curiously, both first fail to have an
-ordinary unit interval graph realization at $n=9$. See the
-\hyperref[eulerianMatchingComparison]{comparison and explicit graphs}.
+and $\nu(A_n)=0$ through $n=10$. If we require a unit interval graph
+with all signs positive, the first failure in each family occurs at $n=9$.
+See the \hyperref[eulerianMatchingComparison]{comparison and explicit graphs}.
 
 \subsubsection[signedIndependenceExistence]{Why the minimum exists}
 
@@ -75,8 +76,8 @@ There is no bound on the number of nonreal zeros in terms of $\nu(f)$.
 For every positive even $m$, a
 \hyperref[signedPathZeros]{path with one negative vertex}
 gives a polynomial with strictly positive coefficients and $m$ distinct
-nonreal zeros. Here $\nu(f)=1$, since ordinary claw-free independence
-polynomials are real-rooted \cite{ChudnovskySeymour2007}.
+nonreal zeros. Here $\nu(f)=1$, since the ordinary independence polynomial
+of a claw-free graph is real-rooted \cite{ChudnovskySeymour2007}.
 
 
 \subsection[recurrenceRealRootedLocus]{Real-rootedness for every term of a recurrence}
@@ -88,9 +89,9 @@ $a_1,\dotsc,a_q$ in $\setR[t]$, all of degree at most $d$. Set
   F_n(t)=\sum_{j=1}^q a_j(t) F_{n-j}(t)
   \qquad (n\geq q).
 \]
-The bound $d$ applies only to the input. We identify the input with
+The bound $d$ applies only to the initial polynomials and the recurrence
+coefficients. For each order separately, we identify the input with
 a point of $\setR^{2q(d+1)}$ by listing its coefficients.
-We treat the possible orders separately.
 
 Is the set of inputs for which every nonzero $F_n$ is
 \hyperref[realRootedPolynomial]{real-rooted} semialgebraic?
@@ -108,15 +109,15 @@ For $u\geq 0$ take
 \[
   F_n(t)=(t+n)(t+u)+\tfrac{1}{16}.
 \]
-This is affine in $n$, so $F_{n+2}=2F_{n+1}-F_n$.
-Its discriminant is $(u-n)^2-\tfrac14$. Hence every term has real roots
+Since $F_n$ is affine in $n$, we have $F_{n+2}=2F_{n+1}-F_n$.
+The discriminant is $(u-n)^2-\tfrac14$. Hence every term has real roots
 exactly when $u$ is at distance at least $1/2$ from every nonnegative integer.
-On our line of initial values this leaves just
+The admissible initial values on this line therefore correspond to
 \[
   u=\tfrac12,\ \tfrac32,\ \tfrac52,\ \dotsc .
 \]
-A semialgebraic subset of the real line is a finite union of intervals
-and points, which rules out this set.
+This infinite discrete set cannot be semialgebraic, since every
+semialgebraic subset of the real line is a finite union of intervals and points.
 \end{proof}
 
 What if the initial polynomials and recurrence coefficients all have
@@ -128,17 +129,17 @@ Suppose now that the initial polynomials and the $a_j$ in the
 \hyperref[recurrenceRealRootedLocus]{linear recurrence above} belong to
 $\setQ[t]$. Is there an algorithm that always terminates and decides
 whether every nonzero $F_n$ is real-rooted?
-A negative instance has a finite witness. We can test successive terms
-by \hyperref[sturmRootCounting]{Sturm's theorem} until we find one with
-a nonreal zero. How can we recognize the positive instances?
+If the answer is no, testing successive nonzero terms by
+\hyperref[sturmRootCounting]{Sturm's theorem} will eventually reveal
+a nonreal zero. How can we recognize the cases where the answer is yes?
 
 \subsubsection[recurrencePositivityProblem]{The Positivity Problem}
 
 Even with constant recurrence coefficients we encounter the
 \emph{Positivity Problem}. Given a rational linear recurrence sequence
 $(u_n)$, is $u_n\geq 0$ for every $n$? The Skolem problem asks whether
-some $u_n$ vanishes. For real-rootedness we need the sign.
-Indeed, set
+some $u_n$ vanishes. To see how the sign enters the real-rootedness
+question, set
 \[
   F_n(t)=t^2-u_n.
 \]
@@ -146,22 +147,23 @@ The differences $F_{n+1}-F_n$ satisfy the recurrence for $u_n$, so
 the $F_n$ satisfy a linear recurrence of order at most one higher.
 All the $F_n$ are real-rooted precisely when all the $u_n$ are nonnegative.
 
-For monic polynomials of fixed degree and constant rational recurrence
-coefficients we can also go in the other direction. By the
+Conversely, suppose the $F_n$ are monic of fixed degree and the recurrence
+coefficients are rational constants. We can reduce real-rootedness to
+finitely many instances of the Positivity Problem. By the
 \hyperref[hermiteSylvesterTheorem]{Hermite--Sylvester criterion}
 \cite{Nathanson2019x}, we need every principal minor of the
 \hyperref[hermiteMatrix]{Hermite matrix} to be nonnegative.
 Newton's identities express each such minor as a polynomial in the
-coefficients of $F_n$. Each coefficient follows the same scalar recurrence.
+coefficients of $F_n$, each of which satisfies the same scalar recurrence.
 Sums and termwise products of linear recurrence sequences again satisfy
-linear recurrences, using direct sums and tensor products of the transition
-matrices. Thus finitely many Positivity tests suffice.
+linear recurrences, as we see by taking direct sums and tensor products
+of the transition matrices. Thus each principal minor gives one Positivity test.
 
 If the characteristic roots are distinct, the resulting sequences are
-again simple. After discarding a possible contribution from a zero root
-at $n=0$, we need only multiply exponential sums and collect equal bases.
-We can clear denominators by scaling by $CD^n$ for suitable positive
-integers $C,D$. The decidability result for simple integer recurrences in
+again simple. After accounting separately for a possible zero root
+at $n=0$, we need only multiply exponential sums and collect terms with
+the same base. Multiplying by $CD^n$ for suitable positive integers $C,D$
+clears denominators. The decidability result for simple integer recurrences in
 \cite[Thm.~1.1]{HeJian2026x} therefore applies to this case.
 
 \subsubsection[recurrenceEffectiveBKW]{A finite check from a dominant pair}
@@ -173,24 +175,25 @@ an explicit cutoff. See \name{Ethan Torres}'s proof for the
 The following sign argument underlies the
 \href{https://github.com/PerAlexandersson/RealRooted/blob/ab6c583c60d8f90ad7bf6b8bbadb4aa579e8e5c2/RealRooted/EffectiveBKW/ZeroCount.lean#L202}{effective Beraha--Kahane--Weiss criterion in RealRooted}.
 
-Suppose that, for $n\geq N$, we can write on a real interval
+Suppose that on a real interval we have, for $n\geq N$,
 \[
  F_n(t)=2R_n(t)\cos\phi_n(t)+E_n(t).
 \]
 Here $R_n$ and $\phi_n$ are the modulus and a continuous argument of
 one of the two terms. Suppose $|E_n(t)|<2R_n(t)$ throughout the interval.
-At points where $\phi_n(t)=k\pi$, the sign is
+At each point where $\phi_n(t)=k\pi$, the sign of $F_n(t)$ is
 $(-1)^k$. If the phase crosses $\deg F_n+1$ consecutive multiples of
-$\pi$ in order, the intervening gaps account for every zero.
-It remains to check $n<N$ exactly. The work lies in proving a uniform
-error bound and enough phase crossings for every later index.
-This gives a sufficient criterion for a family with such estimates.
-The general algorithmic question above allows arbitrary rational input.
+$\pi$ in order, the signs alternate. There is a zero between each
+successive pair of crossings, accounting for all the zeros of $F_n$.
+Once we prove the uniform error bound and establish enough crossings
+for every $n\geq N$, only the terms with $n<N$ remain to be checked exactly.
+This gives a sufficient criterion for such families. The question for
+arbitrary rational input remains.
 
 \subsubsection[nonlinearRecurrenceRealRootedness]{A fixed nonlinear recurrence}
 
-For nonlinear recurrences we can give a negative answer even if we
-require a single sequence of polynomials in one variable.
+For nonlinear recurrences the problem is undecidable even for a
+single sequence of polynomials in one variable.
 
 \begin{proposition}
 For some fixed $q$ and $P\in\setZ[X_1,\dotsc,X_q]$, the following
@@ -204,10 +207,10 @@ every term is a monic quadratic with strictly positive integer coefficients.
 
 \begin{proof}
 We use the comparison construction of \name{Marcel Moosbrugger}
-\cite[Thm.~1 and Cor.~2]{Moosbrugger2026x}. There is a fixed polynomial
-map $G$ on nonnegative integer vectors, with nonnegative integer
-coefficients, and two fixed coordinates $x,y$ such that it is undecidable
-whether $x\leq y$ at every step of the orbit. Only the initial vector varies.
+\cite[Thm.~1 and Cor.~2]{Moosbrugger2026x}. It gives a fixed polynomial
+map $G$ on nonnegative integer vectors and two fixed coordinates $x,y$.
+The map has nonnegative integer coefficients. Given an initial vector,
+it is undecidable whether $x\leq y$ at every step of its orbit.
 
 We first encode a comparison by a quadratic. Put
 \[
@@ -216,9 +219,9 @@ We first encode a comparison by a quadratic. Put
 Its constant term is $y^2+2y+2x+3$ and its discriminant is
 $4(2y-2x+1)$. Thus it is real-rooted precisely when $x\leq y$.
 
-We next encode each vector $v$ by a block $A(v)$ of length $L$,
-numbering the positions from zero. Start with the same polynomial
-$B=(t+2)^2-1$ everywhere.
+We encode each vector $v$ by a block $A(v)$ of length $L$ so that
+we can recover its coordinates and test the comparison in the same block.
+Number the positions from zero and initially put $B=(t+2)^2-1$ in every position.
 \begin{itemize}
 \item Put $B-1$ at positions $0$ and $3$, and $B+t$ at position $7$.
 \item Starting at position $11$, use every fourth position.
@@ -227,17 +230,17 @@ $B+ut$ and $B+u(t+1)$ in successive available positions.
 \item Store $Q(x,y)$ in the next available position and finish
 with three copies of $B$.
 \end{itemize}
-All entries have the required degree and coefficients. Outside the
-comparison entry they are real-rooted. In particular the two entries
+All entries have the required degree and coefficients. Only the
+comparison entry can have nonreal zeros. In particular, the two entries
 for $u$ have discriminants $u^2+8u+4$ and $(u+2)^2$.
 
-From an aligned block we recover $t$ by subtracting entry $1$ from
+Given the start of a block, we recover $t$ by subtracting entry $1$ from
 entry $7$, and each $u$ by taking $(B+u(t+1))-(B+ut)$.
-Consequently, for each $0\leq j<L$ there is an integer polynomial $R_j$
-in $L$ inputs giving entry $j$ of $A(G(v))$ from $A(v)$. Thus $R_j$ depends only on the block entries.
+Thus for each $0\leq j<L$ we can express entry $j$ of $A(G(v))$ as
+an integer polynomial $R_j$ in the $L$ entries of $A(v)$.
 
-It remains to use the same update at every index. In a concatenation of
-blocks put
+To use a single recurrence at every index, we need to recognize the
+start of a block. In a concatenation of blocks put
 \[
  D_p=(F_{p+1}-F_p)(F_{p+2}-F_{p+3}).
 \]
@@ -252,8 +255,9 @@ $p_j=n-L-j$ and use the single recurrence
  R_j(F_{p_j},\dotsc,F_{p_j+L-1}).
 \]
 All indices on the right are among the previous $2L$ positions.
-If $n$ is in position $j$ of its block, only the term with that $j$
-survives. It reads the preceding block. Induction therefore gives the
+If $n$ is in position $j$ of its block, then $p_j$ is the start of
+the preceding block. Only the corresponding term survives, so the
+recurrence applies $R_j$ to that block. Induction gives the
 blocks for $v,v,G(v),G^2(v),\dotsc$. The comparison entries are all
 real-rooted exactly when the orbit satisfies every comparison.
 \end{proof}

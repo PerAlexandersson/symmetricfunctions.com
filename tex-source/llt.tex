@@ -354,17 +354,19 @@ determined by its weighted graph \cite{Tom2023}.
 
 \subsection[lltCumulants]{Schur positivity of LLT cumulants}
 
-Does Schur positivity survive the cancellations in an LLT cumulant?
-\name{Maciej Dołęga} and \name{Maciej Kowalski} conjecture that it does.
-The question remains open in general.
+An LLT cumulant is an alternating sum of products of LLT polynomials
+divided by a power of $q-1$. Does Schur positivity survive these
+operations? \name{Maciej Dołęga} and \name{Maciej Kowalski} conjecture
+that it does. The question remains open in general.
 
-We color the shapes in a tuple $\nuvec$ of $k$ skew shapes by a surjection
-$f\colon [k]\to[r]$. For each nonempty $B\subseteq[r]$, keep the shapes
-whose colors lie in $B$, in their original order.
-Write $L_B$ for the \hyperref[lltPolynomialDefinition]{LLT polynomial}
-of this subtuple in the cospin normalization. That is, we subtract the
-minimum number of \hyperref[lltInversion]{inversions} among its semistandard
-fillings from the inversion number of each filling.
+Let $\nuvec$ be a tuple of $k$ skew shapes and color its components by
+a surjection $f\colon [k]\to[r]$. For each nonempty $B\subseteq[r]$,
+form the subtuple of shapes with colors in $B$, keeping their original order.
+Write $L_B$ for its \hyperref[lltPolynomialDefinition]{LLT polynomial}
+in the cospin normalization. We first find the minimum number of
+\hyperref[lltInversion]{inversions} among the semistandard fillings
+of this subtuple. We then subtract this minimum from the inversion
+number of each filling to obtain its exponent of $q$.
 
 Let $\Pi_r$ denote the collection of \hyperref[setPartitions]{set partitions} of $[r]$.
 The \defin{LLT cumulant}\label{lltCumulantDefinition} is
@@ -378,8 +380,9 @@ With one color we recover the LLT polynomial in the cospin normalization.
 With two colors we get
 $(L_{\{1,2\}}-L_{\{1\}}L_{\{2\}})/(q-1)$.
 For instance, take two single boxes of the same content, one of each color.
-Only fillings with an inversion survive the subtraction, and each contributes
-a factor of $q-1$. Thus the cumulant is $\elementaryE_2=\schurS_{11}$.
+In the numerator, the terms for fillings without an inversion cancel.
+Each remaining term has a factor of $q-1$, so the cumulant is
+$\elementaryE_2=\schurS_{11}$.
 
 \begin{conjecture}[Dołęga--Kowalski \cite[Conj.~7]{DolegaKowalski2021x}]
 \label{lltCumulantSchurPositivity}
@@ -388,7 +391,7 @@ For every colored tuple of skew shapes, each coefficient in the
 is a polynomial in $q$ with nonnegative integer coefficients.
 \end{conjecture}
 
-This would also imply Schur positivity of
+The conjecture would also imply Schur positivity of
 \hyperref[macdonaldHCumulants]{Macdonald cumulants}
 \cite[Thm.~11]{DolegaKowalski2021x}.
 
@@ -396,17 +399,19 @@ This would also imply Schur positivity of
 
 Write $\kappa^{\mathrm{inv}}_{\nuvec,f}$ for the cumulant obtained by using
 the weight $q^{\inv(T)}$ in each $L_B$, without subtracting the minimum.
-For tuples of vertical strips, Dołęga and Kowalski prove that
+For tuples of vertical strips, \name{Maciej Dołęga} and \name{Maciej Kowalski}
+prove that
 $\kappa^{\mathrm{inv}}_{\nuvec,f}(\xvec;q+1)$ has an elementary expansion
 with coefficients in $\setN[q]$ \cite[Thm.~30]{DolegaKowalski2021x}.
 \name{Per Alexandersson} and \name{Lilan Dai} refine this expansion by
 \hyperref[unicellularLLTFlipClasses]{flip classes}
 \cite[Cor.~7.2]{AlexanderssonDai2026Flipx}.
-By the \hyperref[schurPieriRule]{Pieri rule}, each elementary product is
-Schur-positive, so we also get Schur positivity after the shift.
+By the \hyperref[schurPieriRule]{Pieri rule}, each product of elementary
+symmetric functions is Schur-positive. Thus the shifted cumulant is
+Schur-positive as well.
 
 Even for single boxes, where the two normalizations agree, we cannot
-deduce the conjecture by undoing the shift. For example, the polynomial
+deduce the conjecture simply by reversing the shift. For example, the polynomial
 $q^2-q+1$ has a negative coefficient, but replacing $q$ by $q+1$ gives
 $q^2+q+1$.
 

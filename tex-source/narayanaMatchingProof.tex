@@ -18,22 +18,23 @@ There is a simple graph $G$ with $\mu_G(t)=N_n(t)$ if and only if $n\leq 4$.
 \end{theorem}
 
 For example, $N_4(t)=1+6t+6t^2+t^3$ counts matchings in a triangle
-with a leaf attached to each vertex. Why does this construction break down
-at the next step? On four vertices there are three ways to form two pairs.
-The Narayana coefficients allow only two.
+with a leaf attached to each vertex. Why can no simple graph realize
+the next polynomial? The obstruction comes from counting matchings
+with one edge fewer than a maximum matching.
 
 \subsection[narayanaNearMaximum]{One edge short of maximum}
 
 \begin{proof}
-Put $r=n-1$ and suppose first that $r\geq 4$. Since $N_n$ is monic of
-degree $r$, there is a unique maximum matching $M$ of size $r$.
+Put $r=n-1$ and suppose first that $r\geq 4$. If a simple graph $G$
+has matching polynomial $N_n$, then it has a unique maximum matching
+$M$ of size $r$, since $N_n$ is monic of degree $r$.
 Every edge outside $M$ meets two different edges of $M$. Otherwise
 we could enlarge $M$ or replace one of its edges.
 
-We can make a matching of size $r-1$ in two ways. We can delete one
-edge of $M$, or we can choose an outside edge and replace the two edges
-it meets by this one edge. This gives $m_1(G)$ distinct matchings.
-By palindromicity $m_{r-1}(G)=m_1(G)$, so we have found them all.
+Each edge of $G$ gives a matching of size $r-1$. If the edge belongs
+to $M$, delete it. Otherwise, insert it and delete the two edges of
+$M$ that it meets. The resulting $m_1(G)$ matchings are distinct.
+Since $N_n$ is palindromic, $m_{r-1}(G)=m_1(G)$, so we have found them all.
 
 Contract the edges of $M$ and discard isolated vertices of the original
 graph. The outside edges now form a loopless multigraph $H$ on $r$ vertices.
@@ -42,7 +43,8 @@ they met the same edge of $M$, we could insert both and remove just two
 or three edges of $M$. This would give another maximum matching or a
 matching of size $r-1$ missed by our count.
 
-Each $j$-edge matching of $H$ therefore leaves $r-2j$ edges of $M$
+Thus the outside edges of a matching in $G$ form a matching in $H$.
+Conversely, each $j$-edge matching of $H$ leaves $r-2j$ edges of $M$
 that we can include or omit independently. Hence
 \[
   N_{r+1}(t)=\sum_j m_j(H)t^j(1+t)^{r-2j}.
@@ -55,8 +57,9 @@ Comparing the coefficients of $t$ and $t^2$ gives
          &=2\binom r4.
 \end{aligned}
 \]
-If $H$ is simple, the first count forces $H=K_r$, which has
-$3\binom r4$ matchings of size two.
+If $H$ is simple, the first count forces $H=K_r$. Each set of four
+vertices can then be paired in three ways, giving $3\binom r4$
+matchings of size two, more than the second count allows.
 
 We still have to rule out parallel edges. Between two edges of $M$
 there are at most two outside edges, since any three would contain
@@ -66,7 +69,8 @@ The second matched edge becomes a vertex with only one neighbor in $H$.
 Indeed, an edge to a third matched edge would be disjoint from one of
 the two outside edges, yet meet it after contraction.
 
-For each of the $d$ doubled pairs choose one such vertex.
+Let $d$ be the number of vertex pairs joined by two edges in $H$.
+For each such pair choose an endpoint with only one neighbor.
 The chosen vertices are distinct and pairwise nonadjacent. Deleting
 them leaves a simple graph, so
 \[
@@ -78,8 +82,9 @@ $d>0$ is $r=4$ and $d=3$. Then $H$ is a star with every edge doubled.
 It has no matching of size two, whereas we need two.
 
 For $0\leq r\leq 3$, take $K_r$ and attach a new leaf to each vertex.
-We get $(1+t)^r$ from the leaf edges alone. For $r=2,3$ we also get
-$\binom r2 t(1+t)^{r-2}$ by using one edge of $K_r$. The four cases give $N_1,N_2,N_3,N_4$ in order.
+The leaf edges alone contribute $(1+t)^r$. For $r=2,3$ the matchings
+using one edge of $K_r$ contribute another $\binom r2 t(1+t)^{r-2}$.
+The four cases give $N_1,N_2,N_3,N_4$, respectively.
 \end{proof}
 
 For a related count of near-maximum rook placements, see
@@ -91,7 +96,8 @@ For a related count of near-maximum rook placements, see
 The \hyperref[independencePolynomial]{independence polynomial} of a
 \hyperref[lineGraph]{line graph} counts matchings in the original graph.
 If we allow arbitrary \hyperref[clawFreeGraph]{claw-free graphs}, the same
-counting argument leads to an exact criterion. Put $C_j=\binom{2j}{j}/(j+1)$.
+counting argument gives the following criterion. Write
+$C_j=\binom{2j}{j}/(j+1)$ for the $j$th Catalan number.
 
 \begin{proposition}
 $N_{r+1}$ is the independence polynomial of a claw-free graph if and only
@@ -106,19 +112,23 @@ Equivalently, $N_{r+1}$ is the matching polynomial of a loopless multigraph.
 Let $S$ be the unique maximum independent set in a claw-free realization.
 Every vertex outside $S$ has exactly two neighbors in $S$. Fewer would
 contradict maximality or uniqueness, and three would give a claw.
-Use each such vertex as an edge between its two neighbors in $S$ to form $H$.
+We construct $H$ on the vertex set $S$ by adding, for each outside
+vertex, an edge joining its two neighbors in $S$.
 
-Two outside vertices are adjacent exactly when their pairs intersect.
-Indeed, if the pairs are disjoint, an adjacency would give a claw centered
+Two outside vertices are adjacent exactly when they have a common
+neighbor in $S$. Indeed, if their neighbor sets in $S$ are disjoint,
+an edge between the two vertices would give a claw centered
 at the first vertex, with its two neighbors in $S$ and the second vertex
-as leaves. If the pairs intersect and the vertices are nonadjacent,
+as leaves. If they share a neighbor in $S$ but are nonadjacent,
 insert both into $S$ and remove their neighbors. We get a second maximum
 set or an extra set of size $r-1$. As before, deleting one member of $S$
 or inserting just one outside vertex already accounts for all sets of
 size $r-1$ by palindromicity.
 
-Thus we get the same expansion as in the proof above. Its coefficients
-are unique since the $j$th summand starts in degree $j$. To see that
+Thus choosing the outside vertices amounts to choosing a matching
+in $H$. As in the preceding proof, a matching of size $j$ leaves
+$r-2j$ vertices of $S$ free to use. The coefficients in this expansion
+are unique since the $j$th basis polynomial starts in degree $j$. To see that
 \[
  N_{r+1}(t)=\sum_{j=0}^{\lfloor r/2\rfloor}
  C_j\binom r{2j}t^j(1+t)^{r-2j},
@@ -160,10 +170,10 @@ The intervals of $S$ are disjoint. Each new interval meets just the $i$th
 and $(i+1)$st members of $S$. Two new intervals meet exactly when their
 pairs intersect. This gives the required line graph after attaching leaves.
 
-Hence the criterion for unit interval graphs is the same as above with
-$H$ restricted to a path with edge multiplicities, allowing zero.
-For $r\leq 3$ we can put all $\binom r2$ edges on a single pair when
-$r\geq 2$, and use no edges otherwise. The next four examples are
+Thus the criterion for unit interval graphs is the same as for claw-free
+graphs, with $H$ restricted to a path with nonnegative integer edge
+multiplicities. For $r<2$ we need no edges. For $r=2,3$ we can put all
+$\binom r2$ edges on a single pair. The next four examples are
 \[
 \begin{array}{c|l|l}
  n & (w_1,\dotsc,w_{r-1}) & (m_1,m_2,\dotsc)\\ \hline
@@ -173,14 +183,15 @@ $r\geq 2$, and use no edges otherwise. The next four examples are
  8 & (1,15,1,1,1,2)& (21,70,35)
 \end{array}
 \]
-We can check each row by taking the matching polynomial $B_i$ of the
-first $i$ vertices. According as the last vertex is unmatched or matched,
-we get $B_i=B_{i-1}+w_{i-1}tB_{i-2}$ with $B_0=B_1=1$.
+To check the table, let $B_i$ be the matching polynomial of the subpath
+on the first $i$ vertices. Separating the matchings according to whether
+they cover the last vertex gives $B_i=B_{i-1}+w_{i-1}tB_{i-2}$ with $B_0=B_1=1$.
 
-\subsection[narayanaRationalPath]{A rational path for every size}
+\subsection[narayanaRationalPath]{Paths with positive rational edge weights}
 
-What happens if we allow positive rational edge weights? We give
-each matching the product of its edge weights.
+If we allow positive rational weights on the path, we can give a
+construction for every size. The weight of a matching is the product
+of its edge weights.
 
 \begin{proposition}
 Take the path on $1,\dotsc,r$, where $r\geq2$.
@@ -195,14 +206,14 @@ The weighted matching polynomial is $N_{r+1}(t)$.
 
 For example, when $r=4$ the three weights are $3,7/3,2/3$.
 They sum to $6$, and the two end weights have product $2$.
-The leaves therefore give
+After attaching the leaves we obtain
 \[
  (1+t)^4+6t(1+t)^2+2t^2=N_5(t).
 \]
 
 \begin{proof}
-Before attaching the leaves, let $F_i$ count matchings of the
-path on vertices $i,\dotsc,r$. Then $F_r=F_{r+1}=1$ and
+Before attaching the leaves, let $F_i$ be the weighted matching polynomial
+of the subpath on vertices $i,\dotsc,r$. Then $F_r=F_{r+1}=1$ and
 \[
  F_i=F_{i+1}+w_i t F_{i+2}.
 \]
@@ -229,8 +240,8 @@ Pascal's identity gives $[t^j]F_1=C_j\binom r{2j}$.
 The \hyperref[narayanaClawFree]{expansion above} now gives the result.
 \end{proof}
 
-For $r\geq4$ the last weight is $2/(r-1)<1$, so we cannot simply
-replace each weight by that many parallel edges.
+For $r\geq4$ the last weight is $2/(r-1)<1$, so these weights cannot
+serve as edge multiplicities.
 
 \subsection[narayanaNine]{The first separation}
 
@@ -243,7 +254,8 @@ We need $(m_1,m_2,m_3,m_4)=(28,140,140,14)$ on eight vertices.
 Start with a path on $1,\dotsc,6$ with multiplicities $(1,2,2,1,1)$
 and an isolated vertex $7$. Call this graph $D$. Join vertex $8$ to
 $1,5,6,7$ with multiplicities $7,3,4,7$, respectively.
-Counting according to the edge used at $8$ gives
+Call the resulting multigraph $H$. Matchings that leave $8$ uncovered
+contribute $\mu_D(t)$. Grouping the others by the edge at $8$ gives
 \[
 \begin{aligned}
  \mu_H(t)&=\mu_D(t)\\
@@ -257,13 +269,13 @@ Here $D-i$ means that we delete vertex $i$. Attaching leaves and taking
 the line graph gives the claw-free example.
 
 For a path, write the multiplicities as $(a,x,b,y,c,z,d)$.
-The only possible perfect matching uses the odd positions, so $abcd=14$.
+Every perfect matching uses the odd positions, so $abcd=14$.
 Up to order, $(a,b,c,d)$ is either $(14,1,1,1)$ or $(7,2,1,1)$.
 The sum of all seven multiplicities is $28$. This leaves
 $4\binom{13}{2}+12\binom{19}{2}=2364$ candidates.
-In every case the number of two-edge matchings differs from $140$.
-Here is the complete check in Python. We choose two nonconsecutive
-positions and multiply their multiplicities.
+None has $140$ two-edge matchings. The following Python code checks
+all candidates by summing the products of the multiplicities at pairs
+of nonconsecutive positions.
 \begin{lstlisting}
 import itertools as it
 
@@ -301,9 +313,10 @@ matching counts on $n-1$ vertices. See also the
 \subsection[eulerianMatchingComparison]{The same separation for Eulerian polynomials}
 
 The \hyperref[eulerianPolynomial]{Eulerian polynomial} $A_n(t)$ counts
-permutations by descents. Just as for $N_n$, the first index at which
-$A_n$ is the independence polynomial of a claw-free graph but has no
-unit interval realization is $n=9$.
+permutations by descents. Both $A_n$ and $N_n$ occur as independence
+polynomials of unit interval graphs through $n=8$. At $n=9$ both
+still admit claw-free realizations, but neither admits a unit interval
+realization.
 
 Indeed, the \hyperref[narayanaClawFree]{claw-free criterion} and its
 \hyperref[narayanaUnitInterval]{unit interval version} apply to any
@@ -311,15 +324,16 @@ palindromic polynomial $f$ of degree $r$ with $f(0)=1$. Write
 \[
  f(t)=\sum_j \gamma_j t^j(1+t)^{r-2j}.
 \]
-Monicity gives the unique maximum independent set, and palindromicity
-equates the coefficients of $t$ and $t^{r-1}$ for $r\geq1$.
+In any realization, monicity implies that the maximum independent set
+is unique. By palindromicity the coefficients of $t$ and $t^{r-1}$
+agree for $r\geq1$.
 These are the only properties of $N_n$ used to construct the multigraph.
-Thus we need a multigraph on $r$
-vertices with $m_j=\gamma_j$, restricted to a path with multiplicities
-in the unit interval case. For both families $r=n-1$.
+Thus we seek a multigraph on $r$ vertices with $m_j=\gamma_j$.
+For a unit interval realization we must use a path with multiplicities.
+In both families $r=n-1$.
 
-For $A_1$ and $A_2$ use zero and one vertices, respectively, in the
-auxiliary graph. The following path multiplicities work for $A_3$
+For $A_1$ take the empty graph as the auxiliary graph, and for $A_2$
+take a single vertex. The following path multiplicities work for $A_3$
 through $A_8$, as we can check by the path recurrence above.
 \[
 \begin{array}{c|l}
@@ -345,12 +359,12 @@ of $(a,b,c,d)$ whose sum is at most $494$. Only $26$ paths with the
 required sum and product have $m_2=11616$. Among these the smallest
 $m_3$ is $39728$, already too large.
 
-Here is a short check. Fix $a,b,c,d,y$ and put $s=x+z$.
-Put $L=s+c+d-a-b$. Substituting $z=s-x$ gives
+To check these counts, fix $a,b,c,d,y$. The total multiplicity
+determines $s=x+z$. With $L=s+c+d-a-b$, substituting $z=s-x$ gives
 \[
  m_2(x)=m_2(0)+Lx-x^2.
 \]
-We need only check the integer roots of one quadratic.
+For each choice we therefore need only test the integer roots of one quadratic.
 \begin{lstlisting}
 from itertools import product, combinations
 from math import isqrt, prod
@@ -388,15 +402,16 @@ assert min(M(w,3) for w in rows) == 39728
 
 \subsubsection[clawFreeFanExamples]{Claw-free realizations for both families}
 
-We can go further by adding one vertex to a path. Use path
+To construct claw-free examples, we add one vertex to a path. Use path
 multiplicities $w$ on $1,\dotsc,r-1$, and join vertex $r$ to $i$
-with multiplicity $s_i$. Let $B_{a,b}$ count matchings of the subpath
+with multiplicity $s_i$. Let $B_{a,b}$ be the matching polynomial of the subpath
 on vertices $a$ through $b$, with $B_{a,b}=1$ for $b\leq a$.
-Splitting according to the edge used at vertex $r$ gives
+Separating the matchings that avoid vertex $r$ from those that use
+an edge incident to it gives
 \[
  B_{1,r-1}+t\sum_{i=1}^{r-1}s_i B_{1,i-1} B_{i+1,r-1}.
 \]
-For each pair below this equals $\sum_j\gamma_j t^j$ for the indicated
+For each pair of lists below, this equals $\sum_j\gamma_j t^j$ for the indicated
 polynomial. Attach a new leaf at every vertex of this multigraph and
 take the line graph to obtain the desired claw-free graph.
 \[
