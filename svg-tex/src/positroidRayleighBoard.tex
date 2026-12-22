@@ -1,0 +1,20 @@
+\documentclass[tikz,border=2mm]{standalone}
+\definecolor{ink}{HTML}{193555}
+\definecolor{sea}{HTML}{006B66}
+\definecolor{plum}{HTML}{62418C}
+\definecolor{rust}{HTML}{A43318}
+\begin{document}
+\begin{tikzpicture}[x=8mm,y=-8mm,line join=round,font=\sffamily\bfseries\large]
+  % Rows 1--6 count empty rows. Columns 7--12 count occupied columns.
+  \fill[sea!13] (0,4) rectangle (2,6);
+  \fill[plum!13] (3,0) rectangle (6,3);
+  \fill[orange!28] (0,3) rectangle (6,4) (2,0) rectangle (3,6);
+  \fill[rust!80] (2,3) rectangle (3,4);
+  \draw[ink!65,thin,step=8mm] (0,3) grid (3,6) (2,0) grid (6,4);
+  \draw[ink,very thick] (0,3)--(2,3)--(2,0)--(6,0)--(6,4)--(3,4)--(3,6)--(0,6)--cycle;
+  \foreach \r/\colorname in {1/plum,2/plum,3/plum,4/rust,5/sea,6/sea}
+    \node[text=\colorname] at (-.5,\r-.5) {\r};
+  \foreach \c/\colorname in {7/sea,8/sea,9/rust,10/plum,11/plum,12/plum}
+    \node[text=\colorname] at (\c-6.5,-.5) {\c};
+\end{tikzpicture}
+\end{document}

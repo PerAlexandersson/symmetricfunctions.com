@@ -1,0 +1,311 @@
+\metatitle{Positive correlation in positroids}
+\metadescription{A rook matroid on twelve elements is not Rayleigh. We count its 700 bases, prove a coefficientwise inequality for adjacent cyclic intervals and classify a family of skew boards.}
+\metakeywords{positroid, Rayleigh matroid, negative correlation, rook matroid, lattice path matroid, strong Rayleigh property}
+
+\section[positroidRayleighProof]{Positive correlation in positroids}
+
+Choose a basis $B$ of a \hyperref[positroidDefinition]{positroid} uniformly at
+random. If we know that $4$ belongs to $B$, can this make $9$ more likely
+to belong to $B$? For the board below the answer is yes. We have
+\[
+  \Pr(9\in B\mid 4\in B)=\frac{170}{290}
+  >\frac{410}{700}=\Pr(9\in B).
+\]
+For \hyperref[positroidAdjacentIntervals]{adjacent elements} in the cyclic
+order, we prove that the reverse inequality always holds.
+
+\subsection[positroidRayleighBoard]{A rook matroid with 700 bases}
+
+Consider the \hyperref[rookMatroidDefinition]{rook matroid}
+$\mathcal R_{666633/222}$ of the skew shape $(6,6,6,6,3,3)/(2,2,2)$.
+Every rook matroid is a positroid \cite[Thm.~3.26]{AlexanderssonJal2024x}.
+A basis records the empty rows and the occupied columns of a
+\hyperref[nonNestingRookPlacement]{non-nesting rook placement}.
+Rotating the board by $180^\circ$ gives $\mathcal R_{666444/33}$,
+with both the row labels and the column labels reversed.
+
+\begin{figure}
+\svgimg[width=0.46]{svg-images/positroidRayleighBoard.svg}{The top three rows use columns 9 through 12, row 4 uses every column, and the bottom two rows use columns 7 through 9. Row 4 and column 9 are highlighted.}
+\end{figure}
+
+Put $p=4$, $r=9$ and group the remaining labels into
+\[
+  Q=\{5,6,7,8\},\qquad S=\{1,2,3,10,11,12\}.
+\]
+Write $i$ and $j$ for the indicators of $p\in B$ and $r\in B$,
+respectively. A six-element set $B$ is a basis precisely when
+\[
+ |B\cap Q|+i\le 3,\qquad |B\cap S|+i\le 4.
+\]
+Indeed, columns $7,8$ need rooks in rows $4,5,6$, and columns
+$10,11,12$ need rooks in rows $1,2,3,4$. These are the only
+restrictions. Match the occupied columns from right to left to the
+nonempty rows from top to bottom. Column $9$ fits in any row.
+
+Let $N_{ij}$ count the bases with indicators $i,j$. For
+$h=|B\cap Q|$ there are $\binom{4}{h}\binom{6}{6-i-j-h}$ choices.
+Thus
+\[
+\begin{array}{c|c|r}
+ (i,j)&\text{possible }h&N_{ij}\\ \hline
+ (0,0)&2,3&6\cdot15+4\cdot20=170\\
+ (0,1)&1,2,3&4\cdot15+6\cdot20+4\cdot15=240\\
+ (1,0)&2&6\cdot20=120\\
+ (1,1)&1,2&4\cdot20+6\cdot15=170
+\end{array}
+\]
+The covariance of $i$ and $j$ is therefore
+\[
+ \frac{N_{00}N_{11}-N_{10}N_{01}}{700^2}
+ =\frac{170^2-120\cdot240}{700^2}=\frac{1}{4900}.
+\]
+
+\subsection[positroidRayleighComparison]{Rayleigh inequalities and stability}
+
+For the \hyperref[basisGeneratingPolynomial]{basis-generating polynomial}
+$F(\mathbf{x})=\sum_{B} \mathbf{x}^B$, put
+\[
+ \Delta_{pr}F=(\partial_p F)(\partial_r F)-F\partial_p\partial_r F.
+\]
+If $F=F_{00}+x_p F_{10}+x_r F_{01}+x_p x_r F_{11}$ with the $F_{ij}$
+independent of $x_p,x_r$, then
+$\Delta_{pr}F=F_{10}F_{01}-F_{00}F_{11}$. At positive weights,
+$\Delta_{pr}F\ge 0$ means that the two membership indicators are
+nonpositively correlated when each basis has probability proportional
+to $\mathbf{x}^B$.
+
+A matroid is \hyperref[weakRayleighProperty]{Rayleigh} if these inequalities
+hold for every pair of distinct elements at all positive real weights
+\cite{ChoeWagner2006}. It is \hyperref[stronglyRayleighProperty]{strongly
+Rayleigh} if they hold at all real arguments. By \name{Petter Brändén}'s
+theorem, the latter condition is equivalent to
+\hyperref[stablePolynomial]{real stability} of $F$, since $F$ is
+\hyperref[multiAffinePolynomial]{multi-affine} \cite[Thm.~5.6]{Branden2007}.
+
+The \hyperref[latticePathMatroidDefinition]{lattice path matroid}
+$\mathcal P_{666333}$ of \name{Per Alexandersson} and \name{Aryaman Jal}
+is Rayleigh by \cite[Sec.~3.5]{Xu2015}. Its basis polynomial specializes to
+\[
+ F(t,t,t,t,t,t,1,1,1,1,1,1)=t^3(t^3+36t^2+225t+400).
+\]
+The cubic has discriminant $-602100$, so this matroid is not strongly
+Rayleigh \cite[Thm.~4.3]{AlexanderssonJal2024x}. Evaluating at $t=1$
+gives $662$ bases. The rook matroid above has the same rank and ground
+set size, but has $700$ bases and fails even the ordinary Rayleigh
+inequality, since $\Delta_{4,9}F(\mathbf{1})=-100$.
+Both basis polynomials are \hyperref[lorentzianPolynomial]{Lorentzian}
+\cite{BrandenHuh2020}.
+
+\begin{remark}
+\name{Yan Xu} asked whether all positroids are Rayleigh
+\cite[Question~2]{Xu2015}. The count above gives a negative answer.
+It also rules out the weaker assertion that all positroids are balanced,
+which requires nonpositive correlations at all ones in every minor.
+These two assertions appear in \cite[Thm.~1.1 and Cor.~4.1]{Marcott2016x}.
+The proposed injection in \cite[Algorithm~3.1 and Lemma~3.2]{Marcott2016x}
+acts on colored paths. A basis can have several path representations.
+Reversibility on paths does not give injectivity after retaining only
+the two output bases. Here such an injection would have to send
+$28\,900$ ordered pairs into a set of size $28\,800$.
+
+The Rayleigh claim also appears in \cite[Thm.~4.3]{Purbhoo2018Stable}.
+The stability theorem in \cite[Thm.~1.1]{Purbhoo2018Stable} uses the
+actual Plücker coordinates as coefficients. The example shows what can
+go wrong when we replace every nonzero coordinate by $1$.
+\end{remark}
+
+\subsection[positroidAdjacentIntervals]{Adjacent cyclic intervals}
+
+Let $I,J$ be disjoint nonempty \hyperref[cyclicIntervalDefinition]{cyclic intervals}
+of a positroid $M$ on $[n]$, with $J$ starting immediately after $I$.
+For the two intersection sizes define
+\[
+ A_{ij}=\sum_{\substack{B\in\mathcal B(M)\\
+                |B\cap I|=i,\ |B\cap J|=j}}\mathbf{x}^B.
+\]
+
+\begin{theorem}
+For $i<k$ and $j<\ell$, the polynomial
+\[
+ A_{i\ell}A_{kj}-A_{ij}A_{k\ell}
+\]
+has nonnegative coefficients. In particular, the Rayleigh difference
+for two cyclically adjacent elements has nonnegative coefficients.
+\end{theorem}
+
+\begin{proof}
+Cut the circle between $I$ and $J$, so $J$ comes first and $I$ last.
+Take a pair $(B,C)$ counted by $A_{ij}A_{k\ell}$. We will exchange the
+two counts on $J$ while keeping the counts on $I$ and the monomial
+$\mathbf{x}^B\mathbf{x}^C$ fixed.
+
+At each cut $t$ put $D(t)=|B\cap[t]|-|C\cap[t]|$.
+We identify cuts $0$ and $n$, since $D(0)=D(n)=0$. In particular,
+\[
+ D(|J|)=j-\ell<0,\qquad D(n-|I|)=k-i>0.
+\]
+For the clockwise interval $K=(u,v]$ write
+$m(K)=|B\cap K|+|C\cap K|$. The two rank bounds on $K$ say exactly that
+\[
+ |D(v)-D(u)|\le 2\operatorname{rk}_M(K)-m(K).
+\]
+Here we use that $D(v)-D(u)=|B\cap K|-|C\cap K|$ even when $K$
+passes through the initial cut.
+
+Make a graph on the cuts. For each such interval join $u$ to $v$ if
+\[
+ |D(u)|+|D(v)|>2\operatorname{rk}_M(K)-m(K).
+\]
+An edge forces $D(u)$ and $D(v)$ to have the same strict sign.
+Thus the two displayed cuts of opposite sign lie in different components.
+
+Negate $D$ on the component of $|J|$. All rank bounds survive.
+Within a component the absolute difference is unchanged, and between
+components even the sum of absolute values satisfies the bound.
+
+Keep the prefix sums $m([t])$ fixed. The new prefix counts are
+$(m([t])\pm D(t))/2$, which are integers and have the same endpoints as
+before. Each step is at most one by the singleton rank bound and at
+least zero by the complementary interval bound. Hence we obtain two
+sets of the right size. They are bases by the
+\hyperref[positroidPolytopes]{cyclic interval description of positroids}
+\cite{ArdilaRinconWilliams2014}.
+
+The new pair contributes to $A_{i\ell}A_{kj}$. The graph depends only on
+$m$ and $|D|$, so the same operation recovers the original pair.
+This gives the required weight-preserving injection. For singleton
+intervals the difference in the theorem is $x_p x_r\Delta_{pr}F$.
+\end{proof}
+
+\subsection[positroidRayleighFamily]{Which boards in the family are Rayleigh?}
+
+Let $a,b\ge 1$ and $k=a+b+1$. Consider the skew board
+\[
+  (k^{b+1},(a+1)^a)/(a^b).
+\]
+Mark the full row $p=b+1$ and the full column $r=k+a+1$.
+Let $Q$ consist of the bottom $a$ rows and the leftmost $a$ columns,
+and $S$ of the top $b$ rows and the rightmost $b$ columns.
+The same matching argument as above gives the bases. They are the
+$k$-subsets $B$ such that
+\[
+ |B\cap (Q\cup\{p\})|\le a+1,\qquad
+ |B\cap (S\cup\{p\})|\le b+1.
+\]
+
+\begin{theorem}
+The rook matroid of this board is Rayleigh if and only if
+\[
+ \left(\frac{a}{a+1}\right)^2+
+ \left(\frac{b}{b+1}\right)^2\le 1.
+\]
+Every pair other than $\{p,r\}$ has a coefficientwise nonnegative
+Rayleigh difference.
+\end{theorem}
+
+\begin{proof}
+Write $q_i=e_i(\mathbf{x}_Q)$ and $s_j=e_j(\mathbf{x}_S)$ for the
+\hyperref[elementaryE]{elementary symmetric polynomials} in the two
+sets of variables. With $x=x_p$ and $y=x_r$, the two bounds give
+\[
+ F=
+ \begin{pmatrix}q_{a-1}&q_a&q_{a+1}\end{pmatrix}
+ \underbrace{\begin{pmatrix}
+ 0&xy&y\\
+ xy&x+y&1\\
+ y&1&0
+ \end{pmatrix}}_{H}
+ \begin{pmatrix}s_{b-1}\\s_b\\s_{b+1}\end{pmatrix}.
+\]
+Taking the Rayleigh difference gives
+\[
+ \Delta_{pr}F
+ =q_a^2s_b^2-q_{a-1}q_{a+1}s_b^2-q_a^2s_{b-1}s_{b+1}.
+\]
+By the \hyperref[newtonInequalities]{Newton inequalities} on the $2a$ variables of $Q$,
+\[
+ \frac{q_{a-1}q_{a+1}}{q_a^2}
+ \le \frac{\binom{2a}{a-1}\binom{2a}{a+1}}{\binom{2a}{a}^2}
+ =\left(\frac{a}{a+1}\right)^2.
+\]
+The analogous bound holds for $S$. Both are equalities at all ones,
+giving the claimed criterion for this pair.
+
+The cyclic order is $p,Q,r,S$. We may permute labels within either
+block without changing the bases. Thus the
+\hyperref[positroidAdjacentIntervals]{adjacent case} covers every remaining
+pair except $u\in Q$, $v\in S$.
+
+For this last case let $E_i=e_i(\mathbf{x}_{Q\setminus\{u\}})$,
+where $E_i=0$ outside the degree range, and put
+\[
+ L=\begin{pmatrix}E_{a-1}&E_a&E_{a+1}\\
+                   E_{a-2}&E_{a-1}&E_a\end{pmatrix}.
+\]
+Define $R$ similarly for $S,v,b$. Since $q_i=E_i+x_u E_{i-1}$, the
+matrix of coefficients of $1,x_v,x_u,x_ux_v$ in $F$, arranged by
+the exponents of $x_u$ and $x_v$, is $LHR^{\mathsf T}$.
+Its determinant is $-\Delta_{uv}F$.
+
+Every two-by-two minor of $L$ or $R$ is coefficientwise nonnegative.
+Indeed, for $i<j$ the
+\hyperref[schurJacobiTrudi]{dual Jacobi--Trudi identity} gives
+$E_iE_{j-1}-E_{i-1}E_j=s_{(2^i,1^{j-i-1})}$ in the same alphabet.
+Every two-by-two minor of $H$ is coefficientwise nonpositive by
+inspection. Cauchy--Binet now gives $\Delta_{uv}F$ coefficientwise
+nonnegative.
+\end{proof}
+
+\begin{example}
+The rook matroid $\mathcal R_{4433/2}$ in
+\cite[Example~3.27]{AlexanderssonJal2024x} has $(a,b)=(2,1)$.
+It is Rayleigh since $4/9+1/4<1$. We have $\Delta_{2,7}F(\mathbf{1})=44$,
+yet the coefficient of $x_1x_3x_4x_5x_6x_8$ in $\Delta_{2,7}F$ is
+$6\cdot 2-4\cdot 2-6\cdot 1=-2$.
+Thus coefficientwise nonnegativity is a strictly stronger requirement.
+The board with $700$ bases has $(a,b)=(2,3)$, and
+$4/9+9/16=145/144$.
+\end{example}
+
+\subsection[positroidRayleighOdds]{The family of Divoux and Wang}
+
+For $a=b=m$ we recover the construction of \name{Alexander Divoux}
+and \name{Shouda Wang} in
+\href{https://github.com/icarm/matroid-correlation-constants/blob/19d656cfde0530e40306e64b2018ed515d91a3ef/src/mathematics.ts#L255-L278}{Family 1 of the ICARM catalogue}.
+See also \cite[Sec.~5]{McBee2026CorrelationHexagon}.
+Start with two copies of the \hyperref[uniformMatroid]{uniform matroid}
+$U_{m,2m}$ on $Q$ and $S$. Freely extend their direct sum by $r$,
+then freely coextend by $p$. Indeed, the bases containing $p$ lose
+$p$ to give exactly the $2m$-sets with at most $m$ elements in each
+block. The bases avoiding $p$ are the $(2m+1)$-sets containing such
+a $2m$-set, precisely the sets allowed by our bounds.
+
+Putting all weights equal to one gives their odds ratio
+\[
+ \frac{N_{00}N_{11}}{N_{10}N_{01}}
+ =\frac{4m^2}{3m^2+2m+1}\longrightarrow\frac43.
+\]
+For $m\ge 3$ this exceeds one. The theorem shows that $\{p,r\}$
+is the unique pair attaining the maximum, answering the question
+about the maximizing pair in the catalogue.
+
+In fact, for $m\ge 3$ even allowing arbitrary positive weights cannot
+increase this maximum. Put
+\[
+ u_\pm=q_{m\pm1}/q_m,\qquad v_\pm=s_{m\pm1}/s_m,\qquad
+ A=\sqrt{u_-u_+},\quad B=\sqrt{v_-v_+}.
+\]
+The odds ratio for the marked pair is
+\[
+ \frac{F_{00}F_{11}}{F_{10}F_{01}}
+ =1+\frac{A^2+B^2-1}{1+u_-v_++u_+v_-}.
+\]
+If it exceeds one, the arithmetic--geometric mean inequality bounds
+it above by $(A+B)^2/(1+2AB)$. This is increasing in each argument
+on $[0,1]^2$, since the derivative in $A$ has the sign of
+$(A+B)(1+AB-B^2)$. The Newton inequalities give $A,B\le m/(m+1)$,
+with equality throughout at unit weights.
+
+\begin{remark}
+OpenAI Codex helped find the examples and proofs and write up this note.
+\end{remark}
