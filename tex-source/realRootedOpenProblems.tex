@@ -54,8 +54,11 @@ $D_{n,1},\dotsc,D_{n,n}$ with nonnegative coefficients is real-rooted.
 This settles the earlier conjecture for $k\geq3$.
 
 For which fixed $k$ do these polynomials interlace consecutively as $n$ varies?
-For $k=3$ and $k=6$, interlacing holds for $n\leq22$. For $k=4$ and $k=5$,
-the only failure in this range occurs between $D_{5,k}$ and $D_{6,k}$.
+\name{Vlad Podoliako} tested $D_{n,k}$ against $D_{n+1,k}$ for
+$k\leq n\leq199$ when $3\leq k\leq6$, through $n=189$ for $k=7$,
+through $n=69$ for $8\leq k\leq20$ and through $n=39$ for $21\leq k\leq39$
+\cite[Prop.~V3.2]{Podoliako2026Skew}. The only failures in these ranges
+occur between $D_{5,k}$ and $D_{6,k}$ for $k=4,5$.
 Here $D_{6,4}=D_{6,5}=D_{6,6}=9t+53t^2+47t^3+11t^4$ counts the $6$-cycles.
 For $k=2$ consecutive interlacing is impossible,
 since the decreasing involution gives $\deg D_{2m,2}=2m-1$ while
@@ -100,7 +103,9 @@ this independently and also proved strict log-concavity of the coefficients
 \hyperref[zigZagEulerianRealRooted]{proofs for zig-zag Eulerian polynomials}.
 Petersen and Zhuang also ask whether the polynomials
 $Z_n^r(t)$, which interpolate between Eulerian and Narayana polynomials,
-are real-rooted. This remains open.
+are real-rooted. \name{Scott Schubr} gives a proof for $2\leq r\leq6$
+at every length, and for every $r\geq2$ when $n\geq2^{64}(r+2)^{24}$
+\cite[Thms.~1.1--1.2]{Schubr2026Chainlink}.
 
 \begin{conjecture}[Gessel--Zhuang, \cite[Conj.~7.1]{GesselZhuang2024TwoSided}]
 \label{conjInversePeaks}
@@ -187,7 +192,7 @@ For $j\geq2$, let
   O_{n,j}(t)\coloneqq\sum_{\pi}t^{\#\{\text{blocks of $\pi$ of size at least $j$}\}},
 \]
 where the sum is over all ordered set partitions $\pi$ of $[n]$.
-For $j\geq3$, the polynomials $O_{n,j}(t)$ are real-rooted and
+For $j\geq5$, the polynomials $O_{n,j}(t)$ are real-rooted and
 $O_{n,j}\interl O_{n+1,j}$.
 \end{conjecture}
 
@@ -195,14 +200,20 @@ $O_{n,j}\interl O_{n+1,j}$.
 \hyperref[orderedBigBlocksThresholdTwo]{case $j=2$}
 \cite[Sec.~2]{Abdelli2026OrderedBigBlocks}.  For $j=3$ he also proved
 real-rootedness and interlacing for ordered set partitions with no blocks of
-size two \cite[Sec.~3]{Abdelli2026OrderedBigBlocks}; with all block sizes
-allowed the conjecture remains open for $j\geq3$.
+size two \cite[Sec.~3]{Abdelli2026OrderedBigBlocks}.
+With all block sizes allowed, \name{Bowen Zuo} gives proofs for $j=3,4$
+\cite{Zuo2026ThresholdThree,Zuo2026ThresholdFour}.
+\name{Scott Schubr} obtains simple negative zeros and strict interlacing
+of $O_{n,j}$ with $O_{n+h,j}$ for $1\leq h\leq j$ whenever $j=2,3,4$,
+and for every fixed $j\geq2$ once $n$ is sufficiently large
+\cite[Thms.~1.2 and 1.4]{Schubr2026OrderedBlocks}.
 
 The exponential generating function is $1/(1-B_j(z,t))$, where
 $B_j(z,t)=\sum_{r=1}^{j-1}z^r/r!+t\bigl(e^z-\sum_{r=0}^{j-1}z^r/r!\bigr)$ is the exponent
 for \hyperref[conjBigBlocks]{unordered set partitions}.  For $j=3$ the first rows are $1$, $3$, $12+t$, $66+9t$, $450+91t$,
 $3690+973t+20t^2$; the values $O_{n,j}(1)$ are the Fubini numbers \oeis{A000670}.  The
-conjecture has been checked for $3\leq j\leq5$ and $n\leq30$.
+computations of Podoliako cover consecutive interlacing for
+$3\leq j\leq40$ and $n\leq400$ \cite[Sec.~4.5]{Podoliako2026Skew}.
 
 \begin{conjecture}[Lin--Ma, \cite[Conj.~5.1]{LinMa2025}]
 \label{conjReducedSchett}
@@ -225,6 +236,12 @@ left to right.  These polynomials refine the multiset Schett polynomials.
 \name{Zhicong Lin} and \name{Jun Ma} prove their gamma-positivity and verify
 the conjecture for plane trees and increasing trees with fewer than eleven
 nodes.
+
+\name{Scott Schubr} proves real-rootedness of every nonzero slice for
+ordered multiplicities $(K,1^r)$ and $(1,K,1^r)$, where $K\geq1$ and
+$r\geq0$, and whenever the total multiplicity below the largest label
+is at most five \cite[Thms.~1.1--1.2]{Schubr2026Schett}.
+Podoliako reports checks for all $|M|\leq19$ \cite[Sec.~4.4]{Podoliako2026Skew}.
 
 
 \section[openProblemsGraphs]{Graphs, matroids and arrays}
@@ -313,8 +330,10 @@ is real-rooted for all $n$, $r$ and $d$.
 
 Here $\elementaryE_j$ is the elementary symmetric polynomial in
 $x_1,\dotsc,x_d$; the possible rows are the independent sets of the uniform
-matroid $U_{r,d}$.  The degree is $\lfloor rn/d\rfloor$.  The first open
-case is $r=2$, $d=4$:
+matroid $U_{r,d}$. The degree is $\lfloor rn/d\rfloor$.
+For $r=2$ and $d=4$, \name{ProgramComputer} and \name{Scott Schubr}
+give proofs that all $\lfloor n/2\rfloor$ zeros are simple and negative
+\cite{ProgramComputer2026Balanced,Schubr2026Balanced}. The first rows are
 \[
 \begin{array}{rl}
 \toprule
@@ -331,7 +350,10 @@ n & P^{(2,4)}_n(q) \\
 \end{array}
 \]
 For $r=2$, the conjecture holds for $4\leq d\leq12$ and $n\leq40$,
-with consecutive interlacing in $n$. In rank two we can express the
+with consecutive interlacing in $n$. Podoliako reports real-rootedness
+checks in ranks three and four, including $n\leq49$ for $(r,d)=(3,4)$
+and $n\leq34$ for $(r,d)=(4,5)$ \cite[Sec.~4.6]{Podoliako2026Skew}.
+In rank two we can express the
 polynomials in terms of matchings in complete multipartite graphs.
 It is unclear how to deduce real-rootedness in $q$ from that of the
 \hyperref[matchingPolynomial]{matching polynomials}.
@@ -402,10 +424,13 @@ Rectangles are covered by Brenti's theorem on Gaussian posets
 shapes, the \hyperref[twoRowSkewNonrealZeros]{two-row shape $(51,44)/(6)$}
 gives a counterexample for both natural and ordinary descents
 \cite[Thm.~1.1]{Alexandersson2026TwoRowZeros}.
+Podoliako reports that the natural-descent polynomials of all connected
+skew shapes with at most $21$ cells are real-rooted
+\cite[Sec.~4.2]{Podoliako2026Skew}.
 
 \begin{conjecture}[Skew Schur Ehrhart polynomials]
 \label{conjSkewSchurHStar}
-For skew shapes $\lambda/\mu$ and $k\geq1$, the
+Let $k\geq1$ and let $\lambda/\mu$ be a skew shape whose columns have height at most $k$. The
 \hyperref[hStarPolynomial]{$h^*$-polynomial} of
 $n\mapsto|\SSYT(n\lambda/n\mu,k)|$ is real-rooted.
 \end{conjecture}
@@ -417,8 +442,14 @@ due to \name{Francesco Brenti} \cite{Brenti1989}; see
 shapes, the counting function itself can have non-real zeros: for
 $\lambda/\mu=(3,2)/(1)$ and $k=3$ it is
 $\frac14(n+1)^2(7n^2+10n+4)$, while its $h^*$-polynomial
-$1+16t+22t^2+3t^3$ is real-rooted.  The conjecture holds for
-$|\lambda|\leq8$ and $k\leq4$.
+$1+16t+22t^2+3t^3$ is real-rooted.
+
+\name{Elias Badalov} gives proofs for $k=3,4$
+\cite[Thms.~1 and 11]{Badalov2026SkewSchur}.
+\name{Scott Schubr} treats $k=3$ \cite{Schubr2026SkewSchur} and connected
+two-row shapes for $2\leq k\leq30$ \cite[Thm.~1.2]{Schubr2026TwoRows}.
+Podoliako reports checks for connected shapes with $|\lambda|\leq20$
+and $2\leq k\leq10$ \cite[Sec.~4.3]{Podoliako2026Skew}.
 
 \begin{conjecture}[Alexandersson, May 2020]
 \label{keyHStarRealRootedConjecture}\label{keyRealRootedHstar}
@@ -442,6 +473,11 @@ $P_{\lambda,\sigma}$ is the Ehrhart polynomial of a union of faces of a
 \hyperref[gtpolytopes]{Gelfand--Tsetlin polytope}
 \cite{AlexanderssonAlhajjar2018}. See also
 \hyperref[keyKogan]{key polynomials from Kogan faces}.
+
+For $\lambda_n=0$, Podoliako checked all permutations when $n=4$ and
+$\lambda_1\leq8$, when $n=5$ and $\lambda_1\leq5$, and when $n=6$,
+$\lambda_1\leq7$ and the parts are distinct
+\cite[Prop.~V3.3]{Podoliako2026Skew}.
 
 \name{Alice L. L. Gao}, \name{Xin-Bei Liu}, \name{Arthur L. B. Yang},
 and \name{James J. Y. Zhao} state the same conjecture in terms of the
@@ -484,17 +520,31 @@ $1+268t+661t^2+102t^3$.  The conjecture holds for
 $n\leq6$ \cite{Abdelli2026BParkingMagic}.
 
 
-\begin{conjecture}[Thawinrak, \cite[Conj.~6.3]{Thawinrak2026x}]
+\begin{example*}[Integral polymatroids]
 \label{conjPolymatroidHStar}
-For every integral polymatroid $P\subset\setR^n$, the
-\hyperref[hStarPolynomial]{$h^*$-polynomial} of $P$ is real-rooted.
-\end{conjecture}
+Thawinrak conjectured that every integral \hyperref[polymatroid]{polymatroid}
+has a real-rooted \hyperref[hStarPolynomial]{$h^*$-polynomial}
+\cite[Conj.~6.3]{Thawinrak2026x}. \name{Scott Schubr} and
+\name{Yoon-Jong Lee} give the following counterexample
+\cite{Schubr2026Polymatroid,Lee2026Magic}.
+Partition $E$ into three classes of sizes $3$, $561$ and $600$, and let $P$ be the
+independence polytope of the rank-two matroid with these parallel classes.
+Writing $x(S)=\sum_{i\in S}x_i$, we have
+\[
+ P=\{x\in\setR_{\geq0}^E:x(E)\leq2,\ x(C)\leq1\text{ for each class }C\}.
+\]
+The polynomial $H(t)=h^*(P;t)$ has degree $564$ and satisfies
+$H'(-660)^2-H(-660)H''(-660)<0$, contradicting Laguerre's inequality
+for real-rooted polynomials \cite[Prop.~4.2]{Schubr2026Polymatroid}.
 
-This holds for \hyperref[preorderPolytope]{preorder polytopes} and the
-related preorder-filter polytopes, whose Ehrhart polynomials are magic
-positive \cite{Thawinrak2026x}.  Thawinrak also conjectures magic positivity
-for the flow-type polytopes $P_G(\mathbf y)$ of bipartite graphs with
-$\mathbf 1\in P_G$ \cite[Conj.~6.1]{Thawinrak2026x}.
+Thawinrak proved \hyperref[magicPositivePolynomial]{magic positivity}
+for \hyperref[preorderPolytope]{preorder polytopes} and preorder-filter
+polytopes. Lee gives a counterexample to the proposed extension to
+$P_G(\mathbf y)$ with $\mathbf1\in P_G$ \cite[Conj.~6.1]{Thawinrak2026x}.
+Take six unit weights and neighborhoods $\{i,i+1,i+2\}$ modulo $6$.
+The coefficient of $m^5(m+1)$ in the magic basis of the Ehrhart polynomial
+is $-1$ \cite[Ex.~1.1]{Lee2026Magic}.
+\end{example*}
 
 
 \subsection[openProblemsCubeSlices]{Slices of cubes}
@@ -586,9 +636,15 @@ blocks form a matching, so $W_P(t)$ has only real zeros by the
 \cite{HeilmannLieb1972}.  For paths on three, four and five vertices this
 gives $1+2t$, $1+3t+t^2$ and $1+4t+3t^2$, respectively.
 
-Podoliako reports that every unit interval order on at most $19$ elements
-has a real-rooted $W_P(t)$ \cite{Podoliako2026Semiorder}. The second
-property has been checked for $n\leq10$.
+\name{Elias Badalov} gives affirmative answers to both questions when
+all orders involved have width at most three \cite[Thms.~1--2]{Badalov2026WidthThree}.
+\name{Scott Schubr} proves real-rootedness when every block of $G$ is
+complete \cite{Schubr2026Cliques}. Podoliako allows each block to be
+complete, a union of two cliques sharing at least two vertices, or a
+graph on at most $16$ vertices \cite[Thm.~7.1]{Podoliako2026SemiorderBlocks}.
+He reports checks of the first property through $19$ elements
+\cite{Podoliako2026Semiorder} and of the second through $16$
+\cite[Thm.~9.3]{Podoliako2026SemiorderBlocks}.
 
 \section[openProblemsGeometry]{Moduli spaces and Hurwitz numbers}
 
@@ -612,7 +668,8 @@ the Poincaré polynomial of $\overline{\mathcal{M}}_{0,n+1}$ and $B_0=1$,
   1+122x+482x^2+122x^3+x^4.
 \]
 Every $B_n$ is palindromic and \hyperref[gammaPositivePolynomial]{gamma-positive}, and $B_n$ is real-rooted
-for $n\leq300$.  This is the type $B$ analogue of the conjecture
+for $n\leq340$ according to Podoliako's computations
+\cite[Prop.~V3.4]{Podoliako2026Skew}. This is the type $B$ analogue of the conjecture
 of \name{Paolo Aluffi}, \name{Stephanie Chen} and \name{Matilde Marcolli}
 that the polynomials $A_n(x)$ are real-rooted.
 
@@ -635,6 +692,9 @@ $(d+1)H^t_{0,1}(d+1)$ is the
 $d$, whose coefficients form the Narayana triangle \oeis{A001263}.
 
 Both parts of the conjecture hold for $(g,n)=(0,1)$ and $(1,1)$.
+\name{Bowen Zuo} and \name{Xiaojuan Luo} prove real-rootedness in genus
+zero for all profiles of size $d\geq2$. The zeros are a simple zero at
+the origin and $d-2$ distinct negative zeros \cite{ZuoLuo2026GenusZero}.
 Interlacing also holds for $g\leq5$, $n\leq5$ and $|\mu|\leq15$.
 \name{Khaled Abdelli} proved both parts for $(g,n)=(0,2)$
 \cite{Abdelli2026MonotoneHurwitz} using a closed form in terms of type $B$
@@ -646,13 +706,20 @@ For $(g,n)=(2,1)$ and $(3,1)$, Abdelli proved both parts
 using closed forms in terms of derivatives of Legendre polynomials.
 He also showed that for $n=1$
 and $g\geq1$, interlacing between consecutive genera implies consecutive
-interlacing in $d$. These proofs have Lean formalizations. The remaining
-cases are open, including $n=1$ and $g\geq4$.
+interlacing in $d$. These proofs have Lean formalizations.
 
 \name{Xavier Coulter} and \name{Norman Do} conjecture the same for the
 two-parameter $bt$-monotone Hurwitz numbers, for every real
 $b\notin\{0,-1\}$ \cite[Conjs.~4.21--4.22]{CoulterDo2025x}.  Here $b=0$
 recovers the polynomials above, and $b=1$ is the orthogonal case.
+
+Zuo proves both assertions for one part of size at least two in genus
+$1/2$ \cite{Zuo2026HalfGenus}. In genus two he proves that the nonzero
+roots for $(3,2)$ and $(4,2)$ strictly alternate \cite{Zuo2026GenusTwo}.
+Podoliako reports exact checks of both conjectures simultaneously for
+all admissible real $b$, for $n\leq5$ and $2\leq|\mu|\leq8$ throughout
+$0\leq2g\leq9$. The upper bound on $|\mu|$ reaches $13$ for $2g=0,1,2$
+\cite[Prop.~5.3 and Table~1]{Podoliako2026Hurwitz}.
 
 
 \section[openProblemsTransformations]{Matrices and recurrences}
