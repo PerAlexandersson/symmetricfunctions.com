@@ -1,0 +1,16 @@
+\documentclass[tikz,border=0mm]{standalone}
+\definecolor{iconblue}{RGB}{70,140,255}
+\begin{document}
+\begin{tikzpicture}[line width=1.2mm,line cap=round,line join=round]
+  \useasboundingbox (-1,-1) rectangle (1,1);
+  \draw[rounded corners=0.25cm] (-0.9,-0.9) rectangle (0.9,0.9);
+  % Two chosen cells per column. Mark the top one in the second column.
+  \foreach \x in {-.51,-.17,.17,.51}
+    \foreach \y in {-.51,-.17,.17,.51}
+      \fill[black!35] (\x,\y) circle (.045);
+  \foreach \x/\y in {-.51/.51,-.17/.51,.17/.17,.51/.17,
+                      -.51/-.17,.17/-.17,-.17/-.51,.51/-.51}
+    \fill[iconblue] (\x,\y) circle (.115);
+  \draw[line width=.43mm] (-.17,.51) circle (.16);
+\end{tikzpicture}
+\end{document}

@@ -315,7 +315,7 @@ The conjecture of Caiolo--Ferroni--Hoster that dual Chow polynomials of
 matroids are real-rooted is false in rank five; see the
 \hyperref[counterexamplesDualChow]{counterexamples}.
 
-\begin{conjecture}[Balanced arrays of uniform matroids]
+\begin{theorem}[Balanced arrays of uniform matroids]
 \label{conjBalancedArrays}
 For $1\leq r\leq d$ and $n\geq0$, let $a^{(r,d)}_{n,k}$ count the
 $n\times d$ zero-one matrices in which every column sum is $k$ and every row
@@ -325,12 +325,15 @@ sum is at most $r$.  Then
   =\sum_{k\geq0}q^k\,[x_1^k\dotsm x_d^k]\,
   \bigl(1+\elementaryE_1+\dotsb+\elementaryE_r\bigr)^n
 \]
-is real-rooted for all $n$, $r$ and $d$.
-\end{conjecture}
+has only negative real zeros, and $P^{(r,d)}_n\interl P^{(r,d)}_{n+1}$.
+\end{theorem}
 
 Here $\elementaryE_j$ is the elementary symmetric polynomial in
 $x_1,\dotsc,x_d$; the possible rows are the independent sets of the uniform
 matroid $U_{r,d}$. The degree is $\lfloor rn/d\rfloor$.
+This was conjectured here. See the \hyperref[balancedArraysProof]{proof by marking a one}
+and the \href{https://github.com/PerAlexandersson/RealRooted/blob/e8153a3f0708b8ca2b369ea99b3e7bc0a76bb4a4/RealRooted/Challenges/Combinatorial/BalancedArrays.lean}{Lean formalization}.
+
 For $r=2$ and $d=4$, \name{ProgramComputer} and \name{Scott Schubr}
 give proofs that all $\lfloor n/2\rfloor$ zeros are simple and negative
 \cite{ProgramComputer2026Balanced,Schubr2026Balanced}. The first rows are
@@ -349,14 +352,16 @@ n & P^{(2,4)}_n(q) \\
 \bottomrule
 \end{array}
 \]
-For $r=2$, the conjecture holds for $4\leq d\leq12$ and $n\leq40$,
-with consecutive interlacing in $n$. Podoliako reports real-rootedness
-checks in ranks three and four, including $n\leq49$ for $(r,d)=(3,4)$
-and $n\leq34$ for $(r,d)=(4,5)$ \cite[Sec.~4.6]{Podoliako2026Skew}.
-In rank two we can express the
-polynomials in terms of matchings in complete multipartite graphs.
-It is unclear how to deduce real-rootedness in $q$ from that of the
-\hyperref[matchingPolynomial]{matching polynomials}.
+For earlier computations in ranks three and four, see
+\cite[Sec.~4.6]{Podoliako2026Skew}.
+
+What happens if the rows may be the independent sets of an arbitrary
+matroid $M$ on $[d]$? Is
+\[
+  \sum_{k\geq0} q^k [x_1^k\dotsm x_d^k]
+  \left(\sum_{S\text{ independent in }M}\prod_{i\in S}x_i\right)^n
+\]
+always real-rooted?
 
 
 \section[openProblemsPolytopes]{Tableaux, polytopes and Ehrhart theory}
