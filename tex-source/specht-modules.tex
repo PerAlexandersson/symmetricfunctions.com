@@ -206,35 +206,52 @@ where $I_\mu$ is the Tanisaki ideal.  It is isomorphic to the cohomology of
 the \hyperref[springerFibers]{Springer fiber} of Jordan type $\mu$, with its
 Springer $\symS_n$-action.  Write $\operatorname{ctype}(S)$ for the partition
 obtained from the \hyperref[catabolism]{catabolizability} algorithm.
+We write $\trianglerighteq$ for the \hyperref[dominanceOrder]{dominance order}
+and $\SYT(\lambda)$ for the set of standard tableaux of shape $\lambda$.
 
-\begin{theorem}[Chou--Gillespie--Hanada,
-\cite[Thm.~1.4]{ChouGillespieHanada2026x}]
-Let $\mu$ have at most three rows, or let $\mu$ be a hook.  Then
+\begin{theorem}[Folkerts, \cite[Thm.~1.1]{Folkerts2026Specht}]
+For every partition $\mu\vdash n$, the set
 \[
   \mathcal B_\mu
   =
-  \left\{F_T^S:
-  S,T\text{ are standard tableaux of size }n,\quad
-  \operatorname{shape}(S)=\operatorname{shape}(T),\
-  \operatorname{ctype}(S)\trianglerighteq\mu\right\}
+  \left\{F_T^S :
+  \begin{array}{l}
+    \lambda\vdash n,\ S,T\in\SYT(\lambda),\\
+    \operatorname{ctype}(S)\trianglerighteq\mu
+  \end{array}
+  \right\}
 \]
-projects to a higher Specht basis of $R_\mu$.  For these shapes, this basis
-agrees with the earlier Gillespie--Rhoades construction.
+projects to a higher Specht basis of $R_\mu$.  For each $S\in\SYT(\lambda)$
+with $\operatorname{ctype}(S)\trianglerighteq\mu$, the images of the
+$F_T^S$ as $T$ ranges over $\SYT(\lambda)$ form a basis of a copy of $S^\lambda$.
 \end{theorem}
 
-The same paper gives useful nonvanishing tests before passing to a quotient.
+More generally, \name{Caius Folkerts} proves the Chou--Hanada conjecture
+\cite[Conj.~E]{ChouHanada2025x} by constructing higher Specht bases for the
+\hyperref[deltaSpringerVariety]{$\Delta$-Springer} rings $R_{n,\mu,s}$
+for all $\mu\vdash k\leq n$ and $s\geq\ell(\mu)$
+\cite[Thm.~4.1]{Folkerts2026Specht}.  When $k=n$, we recover the theorem
+above since $R_{n,\mu,s}=R_\mu$.  Folkerts gives a
+\href{https://github.com/caiusdfolkerts/research/tree/main/higher_specht_bases}{Lean 4 formalization}
+of both results.
+
+\name{Raymond Chou}, \name{Maria Gillespie} and \name{Mitsuki Hanada}
+had already proved the basis theorem for $R_\mu$ when $\mu$ has at most
+three rows or is a hook
+\cite[Thm.~1.4]{ChouGillespieHanada2026x}.  For these shapes, the
+Chou--Hanada construction agrees with the earlier proposal of
+\name{Maria Gillespie} and \name{Brendon Rhoades} \cite{GillespieRhoades2021}.
+The two constructions differ for $\mu=(2,2,2,2)$, and for
+$\mu=(2,2,2,2,2)$ the Gillespie--Rhoades family contains the zero polynomial.
+
+In \cite{ChouGillespieHanada2026x}, the authors also give nonvanishing
+criteria in the polynomial ring.
 For fixed $A$, either all $F_T^A$ are zero or all are nonzero; in the latter
 case they span a copy of $S^\lambda$.  A semistandard exponent filling $A$
 always gives nonzero polynomials.  When $\lambda$ has two columns,
 $F_T^A\neq0$ precisely when entries of $A$ can be permuted within rows so
 that neither column contains a repeated entry
 \cite[Prop.~1.6, Cor.~1.14, Prop.~3.26]{ChouGillespieHanada2026x}.
-
-The shape restriction in the basis theorem reflects a real change in the
-known constructions.  The Gillespie--Rhoades candidate can contain the zero
-polynomial for the five-row shape $(2,2,2,2,2)$, and the two candidate bases
-already differ for the four-row shape $(2,2,2,2)$.  The Chou--Hanada basis
-remains conjectural for general shapes.
 
 \subsection[spechtZeroHeckeComparison]{Comparison with the 0-Hecke picture}
 
