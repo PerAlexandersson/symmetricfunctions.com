@@ -1,0 +1,117 @@
+\metatitle{A balanced positroid that is not Rayleigh}
+\metadescription{A rank-five positroid on twelve elements has nonpositive pairwise covariance in every minor at unit weights. Doubling three weights gives positive correlation.}
+
+\section[balancedPositroidProof]{A balanced positroid that is not Rayleigh}
+
+Choose a basis of a \hyperref[matroidDefinition]{matroid} uniformly at random.
+The matroid is \defin{balanced}\label{balancedMatroid} if the indicators of
+any two distinct elements have nonpositive covariance, both in the matroid
+and in every \hyperref[matroidMinors]{minor} \cite{FederMihail1992}.
+Can we then give a basis $B$ probability proportional to
+$\prod_{i\in B}x_i$ for arbitrary positive $x_i$ and keep the same inequality?
+
+\name{Youngbin Choe} and \name{David G. Wagner} gave an eight-element
+counterexample \cite[proof of Theorem~5.11]{ChoeWagner2006}.
+We give an example among \hyperref[positroidDefinition]{positroids}.
+For a positroid with positive correlation at unit weights, see the
+\hyperref[positroidRayleighBoard]{rook matroid with 700 bases}.
+
+\begin{proposition}
+There is a balanced positroid of rank five on twelve elements
+which is not \hyperref[weakRayleighProperty]{Rayleigh}.
+\end{proposition}
+
+\begin{proof}
+In cyclic order on $[12]$, put $L_0=R_0=\varnothing$ and
+\[
+\begin{aligned}
+ L_1&=\{2,3\}, & L_2&=\{2,\dotsc,6\},\\
+ R_1&=\{10,11,12\}, & R_2&=\{8,\dotsc,12\}.
+\end{aligned}
+\]
+Take all five-element sets $B$ satisfying, for $0\leq i,j\leq 2$,
+\[
+ |B\cap(L_i\cup\{1\}\cup R_j)|\leq i+j+1.
+\]
+
+To see that these are the bases of a matroid, take the direct sum of
+two loopless rank-two matroids on $L_2$ and $R_2$, with $L_1$ and $R_1$
+as their respective nonsingleton parallel classes.
+On the left, the nullity $|X|-r(X)$ of a set $X$ is
+$\max_i(|X\cap L_i|-i)$, and similarly on the right.
+Thus our inequalities allow total nullity at most $1-\mathbf 1_{1\in B}$
+on the two sides.
+
+Freely extend the sum by $7$. A four-set is now a basis if its elements
+on the two sides are independent, and a five-set spans if their total
+nullity is at most one. Freely coextend by $1$, that is, freely extend
+the \hyperref[matroidDual]{dual} and dualize again. The new bases are
+the old bases with $1$ adjoined and the old spanning five-sets.
+This gives precisely the two cases above.
+
+All nine bounds are on \hyperref[cyclicIntervalDefinition]{cyclic intervals}.
+Thus a five-set is a basis exactly when it satisfies every cyclic
+interval rank bound. In each cyclic order the greedy basis attains
+the rank of every prefix. These bounds are therefore the
+\hyperref[positroidGrassmannNecklace]{cyclic Schubert conditions}
+that characterize positroids \cite{Oh2011}.
+
+For the pair $1,7$, give $10,11,12$ weight $t$ and every other element
+weight one. Let $F_{ij}$ be the total weight of the bases for which
+the indicators of $1,7$ are $i,j$, respectively.
+Grouping the $486$ bases by $|B\cap R_1|$ gives
+\[
+ \begin{aligned}
+ F_{00}&=54t^2+87t+10,\\
+ F_{01}&=57t^2+105t+30,\\
+ F_{10}&=54t+9,\\
+ F_{11}&=57t+23.
+ \end{aligned}
+\]
+The \hyperref[positroidRayleighComparison]{Rayleigh difference} is
+\[
+ F_{10}F_{01}-F_{00}F_{11}=-2(3t-4)(3t+5).
+\]
+It equals $16$ at $t=1$ and $-44$ at $t=2$.
+
+To check balancedness, fix a pair and require, forbid or leave free each
+remaining element. Every minor retaining the pair occurs this way.
+Indeed, contracting a nonloop requires it and deleting a noncoloop
+forbids it. For a loop or coloop we take the forced choice.
+The following calculation checks $F_{10}F_{01}\geq F_{00}F_{11}$ at
+unit weights for all $\binom{12}{2}3^{10}$ choices.
+\end{proof}
+
+\subsection[balancedPositroidCalculation]{Checking the minors}
+
+The Python code below uses one bit per basis and requires Python 3.10
+or later. The integer $M_e$ records the bases containing
+$e$, and $S$ records the bases still allowed by the choices made so far.
+
+\begin{lstlisting}
+from itertools import combinations
+
+E = set(range(1, 13))
+L = [set(), {2, 3}, set(range(2, 7))]
+R = [set(), {10, 11, 12}, set(range(8, 13))]
+bounds = [({1} | X | Y, i+j+1)
+          for i, X in enumerate(L) for j, Y in enumerate(R)]
+bases = [B for B in combinations(sorted(E), 5)
+         if all(len(A.intersection(B)) <= d for A, d in bounds)]
+assert len(bases) == 486
+M = {e: sum(1 << i for i, B in enumerate(bases) if e in B)
+     for e in E}
+
+for p, q in combinations(sorted(E), 2):
+    A, B = M[p], M[q]
+    masks = [(1 << len(bases)) - 1]
+    for e in E - {p, q}:
+        masks = [T for S in masks for T in (S, S & M[e], S & ~M[e])]
+    for S in masks:
+        assert ((S & A & ~B).bit_count() * (S & ~A & B).bit_count()
+                >= (S & A & B).bit_count() * (S & ~A & ~B).bit_count())
+\end{lstlisting}
+
+\begin{remark}
+OpenAI Codex helped find the example and write the proof.
+\end{remark}

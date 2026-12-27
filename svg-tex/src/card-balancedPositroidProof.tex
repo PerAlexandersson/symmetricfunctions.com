@@ -1,0 +1,17 @@
+\documentclass[tikz,border=0mm]{standalone}
+\definecolor{iconblue}{RGB}{70,140,255}
+\begin{document}
+\begin{tikzpicture}[line width=1.2mm,line cap=round,line join=round]
+  \useasboundingbox (-1,-1) rectangle (1,1);
+  \draw[rounded corners=0.25cm] (-0.9,-0.9) rectangle (0.9,0.9);
+  % Elements 1 and 7 are opposite. We double the weights of 10,11,12.
+  \draw[line width=.41mm] (0,0) circle (.585);
+  \draw[line width=.45mm,densely dotted] (0,.585)--(0,-.585);
+  \foreach \i in {2,...,6,8,9}
+    \fill ({120-30*\i}:.585) circle (.073);
+  \foreach \i in {1,7}
+    \filldraw[fill=white,line width=.55mm] ({120-30*\i}:.585) circle (.105);
+  \foreach \i in {10,11,12}
+    \fill[iconblue] ({120-30*\i}:.585) circle (.115);
+\end{tikzpicture}
+\end{document}

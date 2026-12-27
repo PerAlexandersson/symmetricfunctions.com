@@ -1,0 +1,147 @@
+\metatitle{Algebraic matroids and circuit lifts}
+\metadescription{A simple algebraic matroid on 27 elements in characteristic two shows that Walsh's circuit construction need not recover deletion from contraction.}
+
+\section[algebraicMatroidLiftProof]{Algebraic matroids and circuit lifts}
+
+Can we recover a \hyperref[matroidDeletion]{deletion} $K\setminus F$
+from the \hyperref[matroidContraction]{contraction} $K/F$ by putting a
+matroid on the \hyperref[matroidBasisCircuitBound]{circuits} of $K/F$?
+\name{Daniel Irving Bernstein} and \name{Zach Walsh} prove this for
+\hyperref[realizableMatroid]{linearly representable matroids}.
+They ask which matroids have this property for every $F$, and suggest
+testing algebraic matroids \cite[Question~16]{BernsteinWalsh2024}.
+
+In an \defin{algebraic matroid}\label{algebraicMatroidDefinition}, the
+elements are represented by elements of a field extension. The
+\hyperref[rankFunction]{rank} of a set is the transcendence degree
+of the field it generates over the base field.
+Contracting $F$ amounts to adjoining its elements to the base field.
+
+\subsection[circuitLiftConstruction]{The circuit construction}
+
+Let $\mathcal C(X)$ be the set of circuits (minimal dependent sets)
+of a \hyperref[matroidDefinition]{matroid} $T$ contained in $X$.
+In the construction of \cite[Theorem~2]{BernsteinWalsh2024},
+$N$ is a matroid on the circuits of $T$.
+Whenever two distinct circuits $C,D$ have union $X$ with
+$|X|-r_T(X)=2$, they must span $\mathcal C(X)$ in $N$.
+The resulting \defin{lift}\label{matroidCircuitLift} $T^N$ has rank function
+\[
+ r_{T^N}(X)=r_T(X)+r_N(\mathcal C(X)).
+\]
+
+We use one consequence of \cite[Proposition~8]{BernsteinWalsh2024}.
+Fix a basis $B$ of the \hyperref[matroidRestriction]{restriction} $T|X$.
+For each $e\in X\setminus B$ take the
+unique circuit in $B\cup\{e\}$. These fundamental circuits span
+$\mathcal C(X)$ in $N$. Indeed, each has its own element outside $B$,
+and their union has nullity $|X|-|B|$, so they form a perfect collection
+in the terminology of that proposition. Their union contains every
+circuit of $T|X$, since the omitted elements are precisely its coloops.
+
+\begin{theorem}
+There is a simple rank-five algebraic matroid $K$ on $27$ elements
+over $\mathbb F_2$ and an independent triple $F$ for which
+$K\setminus F$ is not isomorphic to $(K/F)^N$ for any such $N$.
+\end{theorem}
+
+\begin{proof}
+We first keep the labels fixed. Take $x,y,z,a,b$ algebraically
+independent over $\mathbb F_2$. Put $F=\{x,y,z\}$, $w=y+z$ and $c=a+b$.
+Define
+\[
+ \begin{aligned}
+ a'&=a+z,& s&=x+ay,\\
+ b'&=b+y,& r&=x+bz,\\
+ c'&=c+w,& t&=x+y^2+cy.
+ \end{aligned}
+\]
+Finally put $f=x+ay+bz$, $g=f+yz$ and $h=f+y^2$.
+On the twelve labels
+\[
+ \begin{aligned}
+ E={}&\{a,a',s\}\sqcup\{b,b',r\}\\
+     &\sqcup\{c,c',t\}\sqcup\{f,g,h\}
+ \end{aligned}
+\]
+let $A$ and $T$ be the algebraic matroids over $\mathbb F_2$ and
+$\mathbb F_2(x,y,z)$, respectively. In $T$ the four triples are
+parallel classes of a rank-two matroid. Their directions as affine
+forms in $a,b$ are $(1,0),(0,1),(1,1),(y,z)$.
+
+Suppose $A=T^N$ on these labels. Each of the first three triples
+$\{u,u',v\}$ has rank three in $A$. Indeed, $u,u'$ recover $u$ and
+one of $z,y,w$, and $v$ involves the independent variable $x$.
+Thus its circuits in $T$ span a line $\ell_u$ in $N$.
+Consider the three circuits $P=\{a,b,f\}$, $Q=\{a',b',g\}$ and
+$H=\{a,b,h\}$. Each is independent in $A$, hence a nonloop of $N$.
+The table gives the incidences we need. Each entry expresses the
+last label of the circuit in its column, namely $f$, $g$ or $h$.
+\[
+ \begin{array}{c|ccc}
+ &P&Q&H\\ \hline
+ \ell_a & s+bz & s+b'z &\\
+ \ell_b & r+ay & r+a'y & r+ay+y^2\\
+ \ell_c & & t+b'w & t+bw
+ \end{array}
+\]
+For each filled cell, adjoining the circuit to the triple in its row
+raises the rank in $T$ by one. The identities show that the
+rank in $A$ rises by at most one. For example, to adjoin $Q$ to
+$\{c,c',t\}$ we need only $b'$, since $a'=c'+b'$ and $w=c+c'$.
+The rank formula puts the circuit on the line in that row.
+
+The line $\ell_b$ differs from both other lines. For $u=a,c$ the
+five labels $u,u',b,b',g$ recover $x,y,z,a,b$. Thus the fundamental
+circuits over $\{u',b'\}$,
+\[
+ \{u,u'\},\qquad \{b,b'\},\qquad \{u',b',g\},
+\]
+have rank three in $N$. The first and third lie on $\ell_u$
+(for $u=c$ use $g=t+b'w$), and the second lies on $\ell_b$.
+It follows that $P$ and $Q$ are parallel, since two distinct lines
+cannot share two independent points. The same holds for $H$ and $Q$.
+Yet $\{a,b,f,h\}$ has rank four in $A$, since $h+f=y^2$ and $f$
+involves $x$. Its fundamental circuits $P,H$ over $\{a,b\}$ must
+be independent in $N$, a contradiction.
+
+We now rule out \hyperref[matroidIsomorphism]{relabelings}.
+Enlarge each of the first three triples $\{u,u',v\}$ by adjoining
+the four sums of two or three of
+\[
+ u,\qquad (u')^2,\qquad v.
+\]
+Over $\mathbb F_2$ each enlarged triple represents a Fano plane.
+Indeed, the seven nonzero binary
+linear combinations of three algebraically independent elements
+represent the Fano plane, and replacing $(u')^2$ by $u'$ preserves
+all algebraic ranks. Over $\mathbb F_2(x,y,z)$ every new sum is
+a nonconstant polynomial in $u$. It either has a quadratic term or
+is $u+v$, where the coefficient of $u$ in $v$ is $y$ or $z$.
+
+Let $K$ be the algebraic matroid on these $24$ labels together with
+$F$, over $\mathbb F_2$. Its rank is five since $x,y,z,a,b$ occur
+among the labels and generate all the others.
+The parallel classes of $K/F$ have sizes
+$7,7,7,3$. The matroid $K$ is simple. Each Fano plane is simple,
+and $f,g,h$ are independent since they recover $f,yz,y^2$.
+Elements in different classes remain independent after contraction,
+and no element outside $F$ lies in its span.
+
+Under an isomorphism $K\setminus F\to(K/F)^N$, the preimages of
+the four classes are \hyperref[matroidFlat]{flats}, since every
+flat of $K/F$ remains a flat of the lift by the rank formula.
+Their intersections with each Fano plane are flats of that plane.
+They cannot split it. Its proper nonempty flats are
+points and lines, and two lines intersect. Thus four disjoint
+proper flats cover at most $3+1+1+1=6$ points.
+Each Fano plane must therefore be an entire preimage.
+The isomorphism permutes the parallel classes, so it is an
+automorphism of the loopless rank-two matroid $K/F$.
+Transporting $N$ back and restricting to circuits contained in
+$E$ gives the forbidden construction on the original twelve labels.
+\end{proof}
+
+\begin{remark}
+OpenAI Codex helped find the example and write the proof.
+\end{remark}

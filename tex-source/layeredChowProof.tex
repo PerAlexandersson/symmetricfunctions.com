@@ -1,0 +1,108 @@
+\metatitle{Nonreal zeros for two-layer Chow polynomials}
+\metadescription{Two layers of size 1126 give nonreal zeros both for the characteristic Chow polynomial and for the difference of gamma-polynomials in Zhang's conjecture.}
+
+\section[layeredChowProof]{Nonreal zeros for two-layer Chow polynomials}
+
+For $a,b\geq1$, consider the \hyperref[layeredPermutation]{layered permutation}
+\[
+ a,\dotsc,2,1,\ a+b,\dotsc,a+2,a+1.
+\]
+Let $H_{a,b}(t)$ be the characteristic \hyperref[chowPolynomialDefinition]{Chow polynomial}
+of the interval from the empty permutation to this permutation in
+\hyperref[permutationPattern]{pattern containment order}.
+We show that $H_{1126,1126}(t)$ has a nonreal zero.
+
+We can identify the patterns in the interval with
+\hyperref[compositionDefinition]{compositions} obtained from $(a,b)$ by
+decreasing or deleting parts. To compute $H_{a,b}$, sum over all chains
+starting at the empty composition and ending anywhere in the interval.
+A chain contributes the product of $t+t^2+\dotsb+t^{d-1}$ over its jumps,
+where $d$ is the increase in size. A jump of size one has weight zero,
+and the chain with no jumps contributes one
+\cite[Theorem~4.1]{FerroniMatherneVecchi2024x}.
+For example, $H_{2,2}(t)=1+5t+5t^2+t^3$.
+
+\name{Jiahao Zhang} studies the \hyperref[gammaPolynomial]{gamma-polynomials}
+$\Gamma_{a,b}$ defined by
+\[
+ H_{a,b}(t)=(1+t)^{a+b-1}\Gamma_{a,b}\left(\frac{t}{(1+t)^2}\right).
+\]
+Set $\Gamma_{0,b}=\Gamma_{a,0}=1$ and write
+$\Delta_{a,b}=\Gamma_{a,b}-\Gamma_{a,b-1}$.
+According to \cite[Conjecture~2.14]{Zhang2026LayeredChowx}, each nonzero
+$\Delta_{a,b}$ should be \hyperref[realRootedPolynomial]{real-rooted}.
+
+\begin{proposition}
+For $n=1126$, each of $\Delta_{n,n}$, $\Gamma_{n,n}$ and $H_{n,n}$
+has a nonreal zero.
+\end{proposition}
+
+\begin{proof}
+A real-rooted polynomial $P$ satisfies the Laguerre inequality
+$(P')^2-PP''\geq 0$ on the real line. Indeed, away from the zeros,
+division by $P^2$ gives $\sum_r (s-r)^{-2}$, summed over the zeros
+with multiplicity.
+
+Write $P((z-1)/m)=h+jz+kz^2$ modulo $z^3$. Then
+\[
+ j^2-2hk=\frac{(P')^2-PP''}{m^2}\bigg|_{s=-1/m}.
+\]
+The following integer calculation gives
+\[
+\begin{array}{c|r|r}
+ P & m & \lfloor (j^2-2hk)/h^2\rfloor\\ \hline
+ \Delta_{n,n} &52& -5\,439\,386\\
+ \Gamma_{n,n} &56& -4\,761\,045
+\end{array}
+\]
+so both polynomials fail the inequality.
+For a nonreal zero $s$ of $\Gamma_{n,n}$, each solution of
+$t=s(1+t)^2$ is nonreal and gives a zero of $H_{n,n}$.
+\end{proof}
+
+\subsection[layeredChowCalculation]{Checking the two integers}
+
+Set $f_{-1}=0$, $f_0=1$ and $f_j=f_{j-1}-sf_{j-2}$ for $j\geq1$.
+For $1\leq a\leq b$, \cite[Propositions~2.11--2.12]{Zhang2026LayeredChowx}
+give
+\[
+ \Delta_{a,b}(s)=s\left(\sum_{i=0}^{a-1}\Gamma_{i,b-1}(s)
+               -\mathbf 1_{a=b}f_{b-1}(s)\right).
+\]
+On the diagonal we use $\Gamma_{b,b-1}=\Gamma_{b-1,b}$ by symmetry.
+
+In column $b$ we multiply all triples $(h,j,k)$ by $m^b$.
+This clears denominators and leaves the quotient in the table unchanged.
+Multiplication by $z-1$ takes $(h,j,k)$ to $(-h,h-j,j-k)$.
+At the start of each iteration, $u$ and $v$ store the triples for
+$m^{b-2}f_{b-2}$ and $m^{b-1}f_{b-1}$, respectively.
+
+\begin{lstlisting}
+def check(m):
+    col = [(1, 0, 0)]
+    u, v = (0, 0, 0), (1, 0, 0)
+    for b in range(1, 1127):
+        new = []
+        x = y = z = 0
+        for h, j, k in col:
+            new.append((m*h-x, m*j+x-y, m*k+y-z))
+            x, y, z = x+h, y+j, z+k
+        x, y, z = x-v[0], y-v[1], z-v[2]
+        delta = (-x, x-y, y-z)
+        new.append(tuple(a+d for a, d in zip(new[-1], delta)))
+        col = new
+        u, v = v, (m*(v[0]+u[0]), m*(v[1]+u[1]-u[0]),
+                   m*(v[2]+u[2]-u[1]))
+    return delta, col[-1]
+
+def value(triple):
+    h, j, k = triple
+    return (j*j - 2*h*k) // (h*h)
+
+assert value(check(52)[0]) == -5439386
+assert value(check(56)[1]) == -4761045
+\end{lstlisting}
+
+\begin{remark}
+OpenAI Codex helped find the example and write the proof.
+\end{remark}
