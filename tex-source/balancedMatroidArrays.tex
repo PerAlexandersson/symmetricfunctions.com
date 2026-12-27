@@ -1,0 +1,139 @@
+\metatitle{Balanced arrays on matroids}
+\metadescription{If every element of a matroid occurs equally often in a list of independent sets, does counting by this common multiplicity give a real-rooted polynomial?}
+
+\section[balancedMatroidArrays]{Balanced arrays on matroids}
+
+Take a graph with at least one edge. Choose $n$ forests of the graph,
+in order, allowing repetitions.
+Suppose that every edge occurs in exactly $k$ of the forests.
+If we count these lists by $k$, must the resulting polynomial have
+only real zeros?
+
+This is the \hyperref[graphicMatroid]{graphic matroid} case of a
+\hyperref[matroidArraysQuestion]{more general question}.
+Let $M$ be a \hyperref[matroidDefinition]{matroid} on $[d]$, with $d\geq1$.
+A \defin{balanced array}\label{balancedMatroidArray} is an $n\times d$
+zero-one array in which all column sums agree. We require the support
+of each row to be independent in $M$. Write $a_{n,k}$ for the number
+of such arrays with common column sum $k$, and put
+\[
+  P_{M,n}(q)=\sum_{k=0}^n a_{n,k}q^k.
+\]
+Equivalently, if $\mathcal I(M)$ denotes the independent sets of $M$, then
+\[
+  a_{n,k}=[x_1^k\dotsm x_d^k]\,
+  \left(\sum_{S\in\mathcal I(M)}\prod_{i\in S}x_i\right)^n .
+\]
+
+\subsection[matroidArraysQuestion]{Two questions}
+
+\begin{enumerate}
+\item Is $P_{M,n}(q)$ \hyperref[realRootedPolynomial]{real-rooted}
+for every $M$ and every $n\geq1$?
+\item More strongly, do consecutive polynomials
+\hyperref[interleavesPolynomial]{interleave}, $P_{M,n}\interl P_{M,n+1}$?
+\end{enumerate}
+
+Any real zero is negative, since the coefficients are nonnegative and
+$a_{n,0}=1$. A loop forces $P_{M,n}=1$.
+
+For a \hyperref[transversalMatroids]{transversal matroid}, each element
+has a list of eligible slots. In each row we must be able to assign the
+chosen elements to distinct slots. We count the row once, however many
+assignments work. Both questions are open for general transversal matroids.
+
+\begin{example*}[Two forests of the complete graph on four vertices]
+Take $n=2$. For $k=1$ the two forests partition the six edges of $K_4$.
+Each must therefore be a spanning tree. A star leaves a triangle,
+whereas a path leaves another path. There are $4!/2=12$ choices of
+the first path, and the second is then determined. For $k=2$ both
+rows would contain all six edges. Thus $P_{M,2}(q)=1+12q$.
+\end{example*}
+
+
+\subsection[matroidArraysDegree]{Which coefficients are positive?}
+
+Let $r$ be the \hyperref[rankFunction]{rank function} of $M$. Then
+\[
+  \deg P_{M,n}=\left\lfloor n\min_{\varnothing\neq A\subseteq[d]}
+  \frac{r(A)}{|A|}\right\rfloor .
+\]
+Indeed, the columns in $A$ contain $k|A|$ ones and each row contributes
+at most $r(A)$ of them. Conversely, let $k\geq1$ and suppose
+$k|A|\leq nr(A)$ for every $A$. Replace each element by $k$ parallel
+copies. A set of copies with support exactly $A$ has at most $k|A|$
+elements and rank $r(A)$.
+By the matroid partition theorem of \name{Jack Edmonds}
+\cite[Sec.~11.3]{Oxley2011}, we can partition the copies into at most $n$
+independent sets. Use these as rows, adding empty rows as needed.
+This proves that every coefficient through the stated degree is positive.
+
+
+\subsection[matroidArraysCases]{Three ways to get real zeros}
+
+\subsubsection[matroidArraysUniform]{Uniform matroids}
+For $M=U_{r,d}$ the only restriction on a row is that its sum be at
+most $r$. Both questions have affirmative answers.
+See the \hyperref[balancedArraysProof]{proof by marking a one}
+and the \hyperref[conjBalancedArrays]{examples and Lean formalization}.
+
+\subsubsection[matroidArraysDirectSum]{Direct sums}
+Once we fix $k$, we can fill the two parts independently. Hence
+\[
+  P_{M_1\oplus M_2,n}=P_{M_1,n}\odot P_{M_2,n},
+\]
+where $\odot$ denotes the \hyperref[hadamardProductDefinition]{coefficientwise product}.
+By the \hyperref[hadamardProductTheorems]{Hadamard product theorems},
+both properties pass to direct sums. In particular, both hold for
+\hyperref[partitionMatroid]{partition matroids}.
+
+\subsubsection[matroidArraysQuadratic]{Degree two}
+Suppose the degree is two and write $a_k=a_{n,k}$. In an array counted
+by $a_2$, color one of the two ones in each column red and the other
+blue. Each color gives an array counted by $a_1$, since subsets of
+independent sets are independent. We recover the colored array from
+this ordered pair.
+The two arrays have disjoint supports, so a pair of identical arrays
+never occurs. Since each array admits $2^d$ colorings, we obtain
+\[
+  a_1^2>2^d a_2.
+\]
+For $d\geq2$ this gives a positive discriminant.
+For $d=1$ the loopless case gives $(1+q)^n$.
+
+
+\subsection[matroidArraysProgress]{Partial results and open cases}
+
+Some further arguments appear in unpublished notes prepared with AI
+assistance. The following claims await independent verification.
+
+\begin{itemize}
+\item For every $n$, the notes give both properties for
+\hyperref[laminarMatroid]{laminar matroids} and for transversal
+presentations with at most three distinct lists of eligible slots,
+allowing arbitrary overlaps. See \emph{Balanced arrays with nested
+quotas and shared slots}.
+\item For arbitrary matroids, the notes give real-rootedness for
+$n\leq7$, for degree at most three, and for degree four when $n\geq24$.
+See \emph{The first zeros of balanced arrays at finite row counts},
+\emph{Fractional base packings and balanced arrays with seven rows}
+and \emph{A quantitative closure inequality for matroids}.
+\item At the other end, \emph{Completing spanning sets in balanced arrays}
+gives real-rootedness in degree $n-1$ for every $n$ and degree $n-2$
+for $n\geq220$.
+\item In \emph{Eventual real zeros of balanced arrays in arbitrary rank},
+the proposed argument gives both properties for all sufficiently large
+$d$ and then all sufficiently large $n$ depending on $d$.
+\end{itemize}
+
+One difficulty with extending the \hyperref[balancedArraysBoard]{uniform
+proof} is that it compares arrays with column sums $k-a_i$ as one
+offset $a_i$ increases by one. The note \emph{A limit on interlacing
+for matroid arrays} gives a counterexample to this stronger comparison
+on $641$ elements. The offsets in the example are unequal, so the
+example leaves both questions above open.
+
+A concrete case left by these arguments is to prove real-rootedness for
+$n=8$ and $\deg P_{M,8}=4$. By the
+\hyperref[matroidArraysDegree]{degree formula}, this means that the
+minimum rank ratio lies in $[1/2,5/8)$.
