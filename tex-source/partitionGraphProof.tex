@@ -1,0 +1,48 @@
+\metatitle{Forgotten positivity of partition graphs}
+\metadescription{A cancellation among the possible centers of a star gives strict positivity in the forgotten basis for signed partition graphs.}
+
+\section[partitionGraphProof]{Forgotten positivity of partition graphs}
+
+Let $\lambda\vdash d$ have $r$ parts, all at least two.
+Following \name{Per Alexandersson} and \name{Boris Shapiro}
+\cite[Sec.~2.1]{AlexanderssonShapiro2012}, we draw disjoint stars with
+$\lambda_1,\dotsc,\lambda_r$ leaves and direct every edge outwards.
+We add isolated vertices to reach $n\geq d+r$ vertices and set
+\[
+ b_\lambda^{(n)}=\sum_{\sigma\in\symS_n}
+ \prod_{u\to v}(x_{\sigma(u)}-x_{\sigma(v)}).
+\]
+
+\begin{theorem}
+Every coefficient of $(-1)^{d-r}b_\lambda^{(n)}$ in the
+\hyperref[forgotten]{forgotten basis} $\forgotten_\mu=\omega(\monomial_\mu)$,
+$\mu\vdash d$, is strictly positive.
+\end{theorem}
+
+\begin{proof}
+Fix the labels on a star with $a$ leaves and sum over the possible centers.
+If a monomial involves $k$ variables and one is repeated, that variable
+must be the center. The other $k-1$ variables are leaves, giving sign $(-1)^{k-1}$.
+
+Now fix a squarefree monomial. It uses $a$ of the $a+1$ labels.
+Each of the $a$ possible centers in its support gives sign $(-1)^{a-1}$.
+The omitted label as center gives the opposite sign, leaving $a-1$ copies.
+
+Since the stars are disjoint, the sign of each nonzero
+$\monomial_\nu$ coefficient is $(-1)^{\length(\nu)-r}$.
+After the overall sign change we thus have a nonnegative combination of
+$(-1)^{d-\length(\nu)}\monomial_\nu$.
+Each is forgotten-positive by applying $\omega$ to
+\hyperref[forgotten]{Stanley's monomial expansion} \cite[Ex.~7.9]{StanleyEC2}.
+Choosing a squarefree term on every star gives a positive multiple of
+\[
+ \monomial_{(1^d)}=\omega(\completeH_d)=\sum_{\mu\vdash d}\forgotten_\mu.
+\]
+\end{proof}
+
+For example, $-b_{(2)}^{(3)}=4\forgotten_{(2)}+2\forgotten_{(1,1)}$.
+Doubling every edge can give mixed signs. For the same star with one
+isolated vertex, the sum over $\symS_4$ of the squares of the edge products is
+\[
+ 12\forgotten_{(2,2)}-8\forgotten_{(3,1)}-10\forgotten_{(4)}.
+\]
