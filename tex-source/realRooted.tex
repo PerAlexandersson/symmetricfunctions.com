@@ -656,6 +656,16 @@ classes of posets are still important, especially because $P$-Eulerian
 polynomials are $h^*$-polynomials of \hyperref[orderPolytope]{order
 polytopes}.
 
+The conjecture fails even for graded posets. In a one-page note,
+\name{Luis Ferroni} gives a graded poset on $175$ elements
+\cite{Ferroni2026GradedHexagon}. Its $P$-Eulerian polynomial $h$ violates
+Laguerre's inequality at $x=-4600$,
+\[
+  h'(x)^2 < h(x)h''(x).
+\]
+Ferroni reports that Claude found the example and that he checked it
+independently in SageMath.
+
 \begin{example*}[P-Eulerian polynomials for series-parallel posets]
 Let $E(P,t)$ denote the Eulerian polynomial associated with the naturally
 labeled poset $P$.
@@ -681,6 +691,75 @@ real-rooted Eulerian polynomials,
 see \cite{Wagner1992,Wagner1992en}.
 This result extends to labeled posets, see \cite{Branden2004operators}.
 \end{example*}
+
+\subsubsection[posetEulerianULC]{Ultra-log-concavity in the actual degree}
+
+Write $W_P(t)=\sum_{k=0}^d w_k t^k$, where $d=\deg W_P$ and $w_k$
+counts linear extensions with $k$ descents. If $W_P$ has only real zeros,
+the \hyperref[newtonInequalities]{Newton inequalities} imply that
+the sequence $w_k/\binom{d}{k}$ is log-concave.
+The following example from unpublished work of \name{Per Alexandersson}
+with AI assistance shows that this stronger form of log-concavity can fail.
+
+\begin{example}
+Let $R,A$ be chains of $16$ elements each and let $S,V$ be antichains
+of $63$ elements each. Put
+\[
+ R<A,\qquad S<A,\qquad R<V,
+\]
+where $R<A$ means that every element of $R$ lies below every element
+of $A$, and similarly for the other two relations. There are no other
+comparisons between blocks. Give this $158$-element poset any natural labeling.
+
+Then $d=126$. At $k=125$, ultra-log-concavity would require
+$w_{125}^2\geq(252/125)w_{124}w_{126}$. Instead,
+\[
+  125w_{125}^2 < 252w_{124}w_{126}.
+\]
+This does not contradict ordinary log-concavity, which only requires
+$w_{125}^2\geq w_{124}w_{126}$ at this index.
+\end{example}
+
+\begin{proof*}
+Let $B_j$ count strictly order-preserving maps $P\to[32+j]$.
+The chain $R<A$ uses at least $32$ levels. Sort the elements by their
+images, breaking ties in decreasing label order. This gives a linear
+extension. Conversely, along an extension with $k$ descents the images
+must increase weakly, with strict increases at its $157-k$ ascents.
+Thus the smallest possible number of levels is $158-k$. Distributing
+the extra levels before, between and after the entries gives the
+\hyperref[orderPolynomial]{order polynomial} identity
+\[
+  \sum_{j\geq0}B_jz^j
+  =\frac{\sum_{k=0}^{126}w_kz^{126-k}}{(1-z)^{159}}.
+\]
+
+Suppose the largest image on $R$ is $16+i$ and the smallest on $A$
+is $17+i+c$. Write $j=i+c+h$. There are $\binom{15+i}{15}$ ways to
+place the remaining elements of $R$ and $\binom{15+h}{15}$ ways for $A$.
+Each element of $S$ has $16+i+c$ choices, and each element of $V$ has
+$16+h+c$ choices. Both antichains can use the $c$ levels between the chains.
+Summing over nonnegative $i,c,h$ gives
+\[
+\begin{aligned}
+ B_0 &= 16^{126},\\
+ B_1 &= 17^{126}+32\cdot272^{63},\\
+ B_2 &= 18^{126}+32\cdot306^{63}\\
+     &\quad +272\cdot288^{63}+256\cdot17^{126}.
+\end{aligned}
+\]
+Multiplying by $(1-z)^{159}$ and comparing coefficients gives
+\[
+\begin{aligned}
+ w_{126}&=B_0,\\
+ w_{125}&=B_1-159B_0,\\
+ w_{124}&=B_2-159B_1+\binom{159}{2}B_0.
+\end{aligned}
+\]
+In particular $w_{126}>0$, so the degree is $126$. Substitution gives
+$w_{125}<3377w_{126}$ and $w_{124}>5658000w_{126}$.
+The result follows from $125\cdot3377^2<252\cdot5658000$.
+\end{proof*}
 
 \subsection[generalizedSnakeRealRooted]{Generalized snake posets}
 
