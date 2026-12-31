@@ -10,17 +10,21 @@ symmetric function, chordal graph, parking function, Schur log-concavity}
 
 \name{Rafael S. González D'León} and \name{Michelle L. Wachs} associate two
 symmetric functions with the multiweighted bond posets of a graph
-\cite{DLeonWachs2026x}.  The first refines the Möbius invariant of the bond
-lattice; the second refines the \hyperref[chromaticPolynomial]{chromatic polynomial}.  The latter is different
-from \name{Richard Stanley}'s
-\hyperref[chromaticSymmetricFunction]{chromatic symmetric function}.
+\cite{DLeonWachs2026x}. The weights are assigned to connected blocks of
+vertices. The first function uses maximal weighted partitions to refine
+the Möbius invariant of the bond lattice. The second uses all weighted
+partitions to refine the \hyperref[chromaticPolynomial]{chromatic polynomial}.
 
 
 \subsection[weightedBondPoset]{Multiweighted bond posets}
 
 Let \(G=(V,E)\).  Its \defin{bond lattice}\label{bondLattice} \(\Pi_G\) is the
 subposet of the partition lattice consisting of set partitions whose blocks
-induce connected subgraphs of \(G\).
+induce connected subgraphs of \(G\), ordered by refinement. Each bond
+partition can be obtained from the connected components of a spanning
+subgraph of \(G\), as in the \hyperref[pExpansionTutte]{Tutte expansion}.
+Here the partitions describe connectivity, while color classes of a
+\hyperref[properColoring]{proper coloring} are independent sets.
 
 For \(r\in\setP\), an \defin{\(r\)-weighted partition} has the form
 
@@ -31,10 +35,10 @@ For \(r\in\setP\), an \defin{\(r\)-weighted partition} has the form
 
 where \(\{B_1,\dotsc,B_k\}\) is a set partition and each \(\nu_i\) is a
 \hyperref[weakCompositionDefinition]{weak \(r\)-composition} of
-\(\lvert B_i\rvert-1\).  Refinement is allowed to merge blocks; when several
-blocks are merged, the new weight must dominate the sum of their old weights.
-Equivalently, a cover merges two blocks and adds one \hyperref[standardBasis]{standard basis} vector to
-the sum of their weights.
+\(\lvert B_i\rvert-1\). When several blocks are merged, the new weight
+must be at least the sum of their old weights in every coordinate.
+Equivalently, a cover merges two blocks and adds one unit vector
+\(\mathbf e_j\) to the sum of their weights.
 
 The \defin{\(r\)-weighted bond poset} \(\Pi_G^r\) is the induced subposet on
 weighted partitions whose underlying partition lies in \(\Pi_G\).  We write
@@ -56,7 +60,7 @@ parts.  If \(G\) has \(n\) vertices and \(k\) connected components, then
   Category & Other \\
 \end{polydata}
 
-For a maximal element \(\boldsymbol{\pi}\) of \(\Pi_G^\infty\), let
+For an element \(\boldsymbol{\pi}\) of \(\Pi_G^\infty\), let
 \(w(\boldsymbol{\pi})\) be the sum of its block weights.  The
 \defin{Möbius symmetric function of \(G\)} is
 
@@ -82,6 +86,17 @@ connected, symmetry gives the equivalent monomial expansion
 The specializations \(M_G(1,0,0,\dotsc)\) and \(M_G(1,t,0,\dotsc)\) are,
 respectively, the Möbius invariant of \(\Pi_G\) and the Möbius polynomial of
 the ordinary weighted bond poset.
+
+\begin{example}
+\label{weightedBondSingleEdge}
+For \(K_2\), the underlying bond partitions are the two singletons and
+the single block containing both endpoints. The two singleton blocks
+have weight zero. Merging them adds a unit vector \(\mathbf e_j\), giving
+one maximal weighted partition for every choice of \(j\). Each covers
+the minimum \(\widehat{0}\), so its Möbius value is \(-1\) and its
+monomial is \(x_j\). Hence \(M_{K_2}=-\sum_j x_j=-\elementaryE_1\).
+The variable \(x_j\) records which coordinate was added in the merge.
+\end{example}
 
 % Related Rust: rust/sym-poly/sym/examples/weighted_bond_symmetric_site_example.rs
 \begin{example}
@@ -173,6 +188,26 @@ polynomial:
   \Psi_G(t,0,0,\dotsc)=t^n\chi_G(t^{-1}).
 \]
 
+\begin{example}
+\label{weightedBondChromaticSingleEdge}
+For \(K_2\), summing over all the weighted partitions in the
+\hyperref[weightedBondSingleEdge]{single-edge example} adds the minimum,
+whose contribution is \(1\), to \(M_{K_2}\). Thus
+\begin{align*}
+ \Psi_{K_2}&=1-\elementaryE_1,\\
+ \Psi_{K_2}(z,0,\dotsc)&=1-z\\
+ &=z^2\chi_{K_2}(z^{-1}).
+\end{align*}
+Here \(z\) is the surviving symmetric-function variable and
+\(\chi_{K_2}(z)=z(z-1)\). The same two underlying bond partitions yield
+the \hyperref[tutteSingleEdge]{Tutte terms}
+\(\powerSum_1^2\) and \(t\powerSum_2\), whose degrees record component
+sizes. For \(\Psi_{K_2}\) the degrees are \(0,1\), recording how many
+merges occurred.
+\hyperref[chromaticSymmetricFunction]{Stanley's chromatic symmetric function}
+\(\chrom_{K_2}\) is homogeneous of degree \(2\).
+\end{example}
+
 For the two three-vertex examples above,
 
 \begin{align*}
@@ -213,14 +248,26 @@ is
   =3\schurS_{11}+2\schurS_2.
 \]
 
-Finally, the first two equal-variable specializations for the complete graph
-are
+Setting all variables after \(x_r\) to zero keeps the terms from
+\(\Pi_G^r\). The interval below each surviving partition already lies
+in \(\Pi_G^r\), since weights only increase, so its Möbius value stays
+the same. Setting each of the first \(r\) variables equal to \(t\) gives
+the monomial \(t^{\rho(\boldsymbol{\pi})}\), where
+\(\rho(\boldsymbol{\pi})=\sum_{B\in\pi}(|B|-1)\) counts the merges.
+For \(K_n\), the rank of the poset is \(n-1\). Equations (7.3) and (7.4)
+of \cite{DLeonWachs2026x} print the characteristic polynomials
+\(\prod_{i=1}^{n-1}(t-i)\) and \((t-n)^{n-1}\), which use the corank
+exponent \(n-1-\rho(\boldsymbol{\pi})\). The second polynomial is the
+authors' earlier \href{https://arxiv.org/abs/1309.5527v3}{Theorem 2.8}.
+To obtain the specializations of \(\Psi_{K_n}\) defined in (7.1) of their
+preprint, we replace \(t\) by \(t^{-1}\) and multiply by \(t^{n-1}\).
+This gives
+\begin{align*}
+ \Psi_{K_n}(t,0,\dotsc)&=\prod_{i=1}^{n-1}(1-it),\\
+ \Psi_{K_n}(t,t,0,\dotsc)&=(1-nt)^{n-1}.
+\end{align*}
 
-\[
-  \Psi_{K_n}(t,0,\dotsc)=\prod_{i=1}^{n-1}(t-i),
-  \qquad
-  \Psi_{K_n}(t,t,0,\dotsc)=(t-n)^{n-1}.
-\]
-
+For \(n=2\) these give \(1-t\) and \(1-2t\), respectively, by setting one
+or two variables equal to \(t\) in \(1-\elementaryE_1\).
 Finding comparably simple formulas after setting \(r>2\) variables equal to
 \(t\) is another open problem.

@@ -27,11 +27,48 @@
 \end{polydata}
 
 
-\name{Logan Crew} and \name{Sophie Spirkl} \cite{CrewSpirkl2019x} introduce a vertex-weighted version of 
-the \hyperref[chromaticQuasisymmetric]{chromatic symmetric functions}.
-This has the advantage that it satisfies a deletion-contraction relation.
-Furthermore, this family of polynomials is also $\omega \powerSum$-positive. 
-This can easily be seen from \cite{AlexanderssonSulzgruber2019}.
+\name{Logan Crew} and \name{Sophie Spirkl} \cite[Sec.~3]{CrewSpirkl2019x}
+extend the \hyperref[chromaticSymmetricFunction]{chromatic symmetric
+function} to a graph \(G\) with positive integer vertex weights \(w(v)\).
+The colorings are still \hyperref[properColoring]{proper}, with one color
+per vertex. We use the weight of each vertex as the exponent of its
+color variable and sum over proper colorings,
+\[
+  \chrom_{(G,w)}(\xvec)
+  =\sum_{\kappa\text{ proper}}\prod_{v\in V(G)}x_{\kappa(v)}^{w(v)}.
+\]
+Taking all weights equal to \(1\) gives \(\chrom_G\).
+
+For an edge \(e=uv\), a proper coloring of \(G\setminus e\) either gives
+distinct colors to \(u,v\) or gives them a common color. The first case
+counts toward \(\chrom_{(G,w)}\). The second case gives a proper coloring
+of \(G/e\), where the merged vertex has weight \(w(u)+w(v)\). Subtracting
+the second case gives deletion--contraction.
+
+\begin{example}
+\label{weightedChromaticSingleEdge}
+Give the endpoints of \(K_2\) weights \(1\) and \(2\). The color pair
+\((i,j)\) with \(i\ne j\) contributes \(x_i x_j^2\). Deleting the edge
+allows every pair, giving \(\powerSum_1\powerSum_2\), and contracting it
+gives one vertex of weight \(3\), giving \(\powerSum_3\). Thus
+\[
+  \chrom_{(K_2,w)}
+  =\powerSum_1\powerSum_2-\powerSum_3=\monomial_{21}.
+\]
+With weights \(1,1\), the same subtraction gives
+\(\chrom_{K_2}=\powerSum_1^2-\powerSum_2\). The
+\hyperref[tutteSingleEdge]{Tutte calculation} keeps the common-color
+case and gives it an edge factor.
+\end{example}
+
+For a graph on \(n\) vertices of total weight \(d\),
+\((-1)^{d-n}\omega(\chrom_{(G,w)})\) has nonnegative coefficients in the
+\hyperref[powerSum]{power-sum basis}, where \(\omega\) is the
+\hyperref[standardInvolution]{standard involution}
+\cite[Sec.~3]{CrewSpirkl2019x}. In the example \(d-n=1\), and the signed
+image is \(\powerSum_1\powerSum_2+\powerSum_3\).
+See \cite{AlexanderssonSulzgruber2019} for related expansions that keep
+track of ascents.
 
 \name{Azzurra Ciliberti} extends chromatic symmetric homology to
 vertex-weighted graphs \cite{Ciliberti2024}.  This categorifies the
@@ -73,7 +110,12 @@ These triangular expansions are the first instances of the fact that the
 $r_\lambda$ form a basis.
 \end{example*}
 
-The deletion-contraction relation does not extend to the $q$-weighted version with ascents.
+With an ascent weight \(q\), deleting an oriented edge can change the
+weights of proper colorings with distinct endpoint colors. Crew and
+Spirkl give a modified relation that includes the two orientations of
+the edge \cite[Sec.~5]{CrewSpirkl2019x}. This parameter counts ascents,
+while \(t\) on the \hyperref[tutteSymmetric]{Tutte page} controls
+monochromatic edges.
 
 \name{Yosuke Sato} introduces a common generalization of vertex-weighted
 chromatic symmetric functions and chromatic functions coming from universal

@@ -21,34 +21,50 @@ The \defin{Tutte symmetric functions} were introduced by
 \hyperref[chromaticSymmetricFunction]{chromatic symmetric functions}.
 See also \cite{AlistePrietoCrewSpirklZamora2020x} for a vertex-weighted generalization.
 
-The Tutte symmetric functions are indexed by graphs, and defined as
+Assign one color to each vertex, allowing adjacent vertices to have the
+same color. Each monochromatic edge contributes a factor \(1+t\).
+For a coloring \(\kappa:V(G)\to\setP\), write \(m(\kappa)\) for
+the number of such edges. Summing over all colorings gives
 \begin{equation}
- \tutte_G(\xvec;t) \coloneqq \sum_{\pi \vdash V(G)} (1+t)^{a(\pi)} \tilde{\monomial}_{\lambda(\pi)}
+ \tutte_G(\xvec;t) \coloneqq
+ \sum_{\kappa}(1+t)^{m(\kappa)}
+ \prod_{v\in V(G)}x_{\kappa(v)}.
 \end{equation}
-where the $\tilde{\monomial}$ denote augmented monomial symmetric functions,
-and the sum is taken over all set-partitions of the vertex set of $G$.
-Here, $a(\pi)$ denotes the number of \defin{attacking edges} --- edges where both endpoints are in the
-same block of $\pi$.
+At \(t=-1\), a coloring contributes only if \(m(\kappa)=0\), so we recover
+\(\chrom_G\). If the monochromatic-edge factor is written as \(y=1+t\),
+the same specialization is \(y=0\).
 
-Alternatively, for a graph on $n$ vertices, we have
+Grouping colorings by their color classes gives
 \begin{equation}
- \tutte_G(\xvec;t) \coloneqq \sum_{\kappa : V(G) \to \setN} (1+t)^{m(\kappa)} x_{\kappa(1)} \dotsm
- x_{\kappa(n)}
+ \tutte_G(\xvec;t)
+ =\sum_{\pi\vdash V(G)}(1+t)^{a(\pi)}\tilde{\monomial}_{\lambda(\pi)},
 \end{equation}
-where the sum is over all vertex colorings of $G$, and $m(\kappa)$ counts
-the number of monochromatic edges in the coloring.
-
-Note that $\tutte_G(\xvec; -1) = \chrom_G(\xvec)$, that is, we recover the
-\hyperref[chromaticQuasisymmetric]{chromatic symmetric function} at $t=-1$.
+where \(\pi\) ranges over set partitions and \(\lambda(\pi)\) lists their
+block sizes in decreasing order. Here \(a(\pi)\) counts the
+\defin{attacking edges}, those with both endpoints in the same block.
+The \hyperref[augmentedMonomial]{augmented monomial}
+\(\tilde{\monomial}_{\lambda(\pi)}\) counts the distinct color assignments
+to the blocks, including permutations among blocks of equal size.
 
 \begin{example}
-For the graph $K_2$ with one edge,
-\[
- \tutte_{K_2}(\xvec;t) =
- \tilde{\monomial}_{11} + (1+t)\tilde{\monomial}_{2}.
-\]
-At $t=-1$, only the \hyperref[properColoring]{proper colorings} remain, giving
-$\chrom_{K_2}(\xvec) = \tilde{\monomial}_{11}$.
+\label{tutteSingleEdge}
+On the single edge \(K_2\), distinct colors contribute
+\(\tilde{\monomial}_{11}\) and a common color contributes
+\((1+t)\tilde{\monomial}_2\). Since
+\(\tilde{\monomial}_{11}=\powerSum_1^2-\powerSum_2\) and
+\(\tilde{\monomial}_2=\powerSum_2\), this gives
+\begin{align*}
+ \tutte_{K_2}(\xvec;t)
+ &=\tilde{\monomial}_{11}+(1+t)\tilde{\monomial}_2\\
+ &=\powerSum_1^2+t\powerSum_2.
+\end{align*}
+If the endpoints have weights \(1,2\), the vertex-weighted version
+uses the same factor \(1+t\) but raises the colors to the corresponding
+powers. It gives \(\powerSum_1\powerSum_2+t\powerSum_3\), which at
+\(t=-1\) agrees with the
+\hyperref[weightedChromaticSingleEdge]{weighted chromatic calculation}.
+In the \hyperref[kromaticSingleEdge]{kromatic calculation}, a vertex
+can instead receive several colors.
 \end{example}
 
 
@@ -65,13 +81,25 @@ functions \cite{CrewSpirkl2022Plethysm}.  This yields short proofs of several
 plethystic identities and chromatic-symmetric-function identities.
 
 
-\subsection[pExpansionTutte]{Powersum expansion}
+\subsection[pExpansionTutte]{Power-sum expansion}
 
-Stanley's powersum expansion is
+The power-sum expansion in \cite[Thm.~3.2]{Stanley1998} is
 \[
  \tutte_G(\xvec;t) = \sum_{S \subseteq E(G)} t^{|S|} \powerSum_{\lambda(S)}(\xvec)
 \]
-where $\lambda(S)$ denotes the sizes of the connected components induced by $S$.
+where \(\lambda(S)\) lists the component sizes of \((V(G),S)\),
+including isolated vertices. Expand the factors \(1+t\) by choosing
+the term \(t\) for the edges of \(S\). Those edges force their endpoints
+to share a color. Each component of size \(j\) can choose its own color
+and contributes \(\powerSum_j\). With vertex weights, \(j\) is replaced by
+the sum of the vertex weights in the component.
+
+For \(K_2\) the two edge sets give the two
+\hyperref[weightedBondSingleEdge]{bond partitions}. The empty edge set
+contributes \(\powerSum_1^2\), and the whole edge set contributes
+\(t\powerSum_2\). In general, several choices of \(S\) may give the same
+bond partition. Its coefficient before passing to the component-size
+partition is the sum of \(t^{|S|}\) over those choices.
 
 
 \subsection[tutteSpanningTrees]{Spanning tree expansion}

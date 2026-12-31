@@ -17,11 +17,50 @@
 \end{polydata}
 
 
-A $K$-theoretical analog of the \hyperref[chromaticSymmetricFunction]{chromatic symmetric functions} was introduced in \cite{CrewPechenikSpirkl2023x},
-called the \defin{kromatic symmetric function}.
-It serves as a non-homogeneous lift of the \hyperref[chromaticQuasisymmetricDefinition]{chromatic symmetric functions} introduced by \name{Richard Stanley} \cite{Stanley1995}.
-One main feature is that these expand positively into \hyperref[grothendieckStable]{Grothendieck symmetric functions} 
-whenever the graph is a \hyperref[clawFreeGraph]{claw-free} incomparability graph of a poset.
+\name{Logan Crew}, \name{Oliver Pechenik}, and \name{Sophie Spirkl}
+\cite{CrewPechenikSpirkl2023x} introduce the \defin{kromatic symmetric
+function} as a \(K\)-theoretic lift of \name{Richard Stanley}'s
+\hyperref[chromaticSymmetricFunction]{chromatic symmetric function}
+\cite{Stanley1995}.
+A proper set coloring assigns each vertex \(v\) a nonempty finite set
+\(C(v)\) of colors, with \(C(u)\cap C(v)=\emptyset\) along every edge.
+Multiplying the color variables at each vertex and summing over proper
+set colorings gives
+\[
+  \overline{X}_G(\xvec)
+  =\sum_C\prod_{v\in V(G)}\prod_{i\in C(v)} x_i.
+\]
+We take this generating series with positive monomial weights. Its
+degree-\(|V(G)|\) component comes from choosing a singleton at each vertex
+and equals \(\chrom_G\).
+
+\begin{example}
+\label{kromaticSingleEdge}
+On \(K_2\), the two sets are disjoint, so every monomial is squarefree.
+For a fixed set of \(j\) colors, choose which go to the first vertex and
+put the rest on the second. Excluding the two empty-set choices gives
+\[
+  \overline{X}_{K_2}
+  =\sum_{j\geq 2}(2^j-2)\elementaryE_j.
+\]
+The degree-two part \(2\elementaryE_2\) is the same ordinary chromatic
+function as in the \hyperref[tutteSingleEdge]{Tutte example at \(t=-1\)}.
+In degree three the term \(6\elementaryE_3\) comes from choosing which
+vertex gets two colors and which color goes to the other vertex.
+For comparison, a vertex of weight \(2\) in the
+\hyperref[weightedChromaticSingleEdge]{vertex-weighted example} uses a
+single color and squares its variable.
+\end{example}
+
+When \(G\) is a \hyperref[clawFreeGraph]{claw-free} incomparability graph,
+\(\overline{X}_G\) expands positively in the signed stable
+\hyperref[grassmannGrothendieckPolynomialDefinition]{Grothendieck
+functions} \cite[Sec.~2.2 and Thm.~3.11]{CrewPechenikSpirkl2023x}. In this
+basis, \(\beta=-1\) weights a tableau \(T\) of shape \(\lambda\) by
+\((-1)^{|T|-|\lambda|}\). Section 2.2 prints \(\ell(\lambda)\) in the
+exponent. The box count \(|\lambda|\) gives the Schur lowest-degree
+component stated there. Each proper set coloring contributes with
+coefficient \(+1\) to \(\overline{X}_G\).
 
 \name{Eric Marberg} gives a Hopf-algebraic construction of the kromatic
 symmetric function and proves that it has a positive expansion into
@@ -32,13 +71,22 @@ multifundamental-positive but is symmetric only for cluster graphs
 into stable Grothendieck functions when the graph is the incomparability
 graph of a natural \hyperref[unitIntervalOrder]{unit interval order} \cite[Thm.~4.21]{Marberg2025}.
 
-\name{Laura Pierson} gives an explicit expansion of the kromatic symmetric
-function in the $K$-analogue of the power-sum basis and proves integrality
-and a sign rule for the coefficients \cite[Thm.~1.1 and
-Cor.~1.5]{Pierson2026}.  A later refinement gives a Lyndon-heap
-interpretation of these coefficients and proves that the
-$\omega$-image is positive in the same $K$-power-sum basis
-\cite[Thms.~1.2 and~1.3]{Pierson2025}.
+In the \(K\)-analogue of the power-sum basis, the generator
+\(\overline{p}_k=\prod_{i\geq 1}(1+x_i^k)-1\) enumerates nonempty color
+sets at a vertex of weight \(k\). The basis element \(\overline{p}_\lambda\)
+is the product of these generators over the parts of \(\lambda\).
+Its lowest-degree component is the ordinary power sum
+\(\powerSum_\lambda\). For \(K_2\), the basis terms with index size \(2\)
+are therefore \(\overline{p}_{11}-\overline{p}_2\),
+lifting \(\powerSum_1^2-\powerSum_2\).
+
+\name{Laura Pierson} gives the expansion in this basis and proves
+integrality of its coefficients \cite[Thm.~1.1 and Cor.~1.5]{Pierson2026}.
+For unweighted graphs, Pierson interprets the coefficients by Lyndon
+heaps. A nonzero coefficient at \(\overline{p}_\lambda\) has sign
+\((-1)^{|\lambda|-\ell(\lambda)}\), where \(\ell(\lambda)\) counts the
+parts. Pierson also proves that the \(\omega\)-image is positive in the
+same basis \cite[Thms.~1.2 and~1.3]{Pierson2025}.
 
 The kromatic symmetric function contains more information than the ordinary
 chromatic symmetric function.  In particular, knowing it is equivalent to
