@@ -170,12 +170,13 @@ Given a cell $u = (r,c)$ in a skew diagram, with row $r$ and column $c$, the
 \defin{content}\label{skewDiagramContent} of $u$ is defined as
 $c(u)\coloneqq c-r$.
 
-Entries $T^i(u) \gt T^j(v)$ in a tuple form an
-\defin{LLT inversion}\label{lltInversion} if either
-\begin{itemize}
-\item $i \lt j$ and $c(u) = c(v)$, or
-\item $i \gt j$ and $c(u) = c(v)-1$.
-\end{itemize}
+For a box $u$ in component $i$, use the shifted content $kc(u)+i$,
+where $k$ is the number of components. A pair of boxes attacks when the
+second shifted content is greater than the first by less than $k$.
+This happens for equal ordinary contents with $i<j$, or for
+$c(u)=c(v)-1$ with $i>j$. An attacking pair is an
+\defin{LLT inversion}\label{lltInversion} if the entry of the first box
+is greater than the entry of the second.
 Finally, we can define the \defin{LLT polynomial}\label{lltPolynomialDefinition}
 \[
 \LLT_\nuvec(\xvec;q)
@@ -195,11 +196,11 @@ Tuples $\nuvec$ are traditionally illustrated
 in the \hyperref[prelimPartitions]{French notation} when dealing with LLT polynomials.
 Below, the $3$-tuple $32/1$, $31$, $33/21$ of skew shapes is illustrated.
 Note that boxes with same content are placed on the same diagonal (oriented up-right).
-The numbers indicate the \defin{reading order}\label{lltReadingOrder}, which
-controls the LLT inversion statistic.
-
-If $F$ is a filling of the diagram, we have for example inversions if
-$F(1)\lt F(2)$ or $F(2)\lt F(3)$.
+The numbers indicate the \defin{reading order}\label{lltReadingOrder}.
+We read by increasing shifted content and break ties from southwest to
+northeast along a diagonal. For example, boxes $1$ and $2$ attack, as
+do boxes $2$ and $3$. They contribute inversions when $F(1)\gt F(2)$
+and $F(2)\gt F(3)$, respectively.
 
 \begin{figure}
 \begin{ytableau}
@@ -217,7 +218,8 @@ The skew boxes have been marked with $\square$.
 
 \end{example}
 
-\begin{example*}[Three one-box shapes]
+\begin{example}[Three one-box shapes]
+\label{lltThreeBoxes}
 % Related Rust: sym-poly/sym/examples/llt_site_example.rs
 Let $\nuvec$ be the tuple consisting of three single boxes, all of content
 $0$.  A filling is a word $abc$ of positive integers, and the LLT inversion
@@ -225,25 +227,31 @@ statistic is the ordinary \hyperref[inversionNumber]{inversion number}
 \[
 \inv(abc)=\#\{(i,j):i<j,\ a_i>a_j\}.
 \]
-Equivalently, the attacking graph is the complete graph $K_3$ on the three
-boxes.  Thus
+Here the boxes are in tuple order and all pairs attack. The
+\hyperref[unicellularLLTGraphModel]{graph model} reads the boxes in reverse
+order, turning tuple inversions into graph ascents on the complete graph
+$K_3$, of area sequence $(0,1,2)$. Single boxes have no row or column
+constraints, so every word occurs, including words with repeated entries.
+Thus
 \[
 \LLT_\nuvec(\xvec;q)
   = \sum_{a,b,c\geq 1} q^{\inv(abc)}x_ax_bx_c.
 \]
 Grouping the words by their color multiplicities gives the monomial expansion
-\[
+\begin{align*}
 \LLT_\nuvec(\xvec;q)
-  = \monomial_3
-    +(1+q+q^2)\monomial_{21}
-    +(1+2q+2q^2+q^3)\monomial_{111}.
-\]
+  &=\monomial_3+(1+q+q^2)\monomial_{21}\\
+  &\quad +(1+2q+2q^2+q^3)\monomial_{111}.
+\end{align*}
 In the Schur basis, this is
 \[
 \LLT_\nuvec(\xvec;q)
   = \schurS_3+(q+q^2)\schurS_{21}+q^3\schurS_{111}.
 \]
-\end{example*}
+Shifting one box changes which pairs attack. The
+\hyperref[unicellularLLTPath011]{three-box model for $(0,1,1)$} gives a
+path with just two attacking pairs.
+\end{example}
 
 
 The original spin LLT polynomials and the modern LLT polynomials are related as

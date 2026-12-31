@@ -65,11 +65,48 @@ polynomials} in the Haglund--Haiman--Loehr model
 \cite{HaglundHaimanLoehr2005}.  The explicit bijection between tuples of
 single boxes and Dyck diagrams is described in \cite{AlexanderssonPanova2018}.
 
+\begin{example}
+\label{unicellularLLTPath011}
+For $(0,1,1)$, each row after the first has one edge box immediately
+to the left of its vertex. The edges are $\{1,2\}$ and $\{2,3\}$.
+\begin{figure}
+\begin{ytableau}
+\square & & 3\\
+ & 2\\
+1
+\end{ytableau}
+\end{figure}
+We can obtain the same path from the ordered tuple of single-box shapes
+$((1),(2)/(1),(1))$. Their shifted contents are $1,5,3$ in tuple order.
+The \hyperref[lltReadingOrder]{LLT reading order} has shifted contents
+$1,3,5$. Assign graph labels $1,2,3$ in the reverse order, with shifted
+contents $5,3,1$. Consecutive labels attack because the difference is
+$2\lt3$, while the endpoints differ by $4$. A graph ascent is therefore
+an inversion in the tuple reading order.
+
+The coloring $(1,2,1)$ gives the reading word $(1,2,1)$ and one inversion.
+The coloring $(1,1,2)$ gives the reading word $(2,1,1)$ and also one
+inversion. Both contribute $q x_1^2x_2$ here, while only the first
+contributes to the \hyperref[chromaticPath011]{proper-coloring sum}.
+For a fixed multiset of colors with exactly two equal, its three words
+have zero, one and one ascent. With three distinct colors the ascents
+are the same as in the proper-coloring sum. Thus
+\begin{align*}
+ \LLT_{011}(\xvec;q)
+ &=\monomial_3+(1+2q)\monomial_{21}\\
+ &\quad +(1+4q+q^2)\monomial_{111}.
+\end{align*}
+\end{example}
+
 \begin{example*}[Bijection between tuples and Dyck diagrams]
-The $3$-tuple of \hyperref[skewShapeDefinition]{skew shapes} $3211/211$, $4221/321$, $421/31$ gives a
-unicellular LLT polynomial.  The boxes are labeled in reading order, and the
-corresponding boxes are labeled in the Dyck diagram with area sequence
-$011101012$.
+The \hyperref[skewShapeDefinition]{skew shapes} pictured from left to right
+are $3211/211$, $4221/321$, and $421/31$. They have nine isolated boxes,
+so their entries are independent. In the first diagram, the labels increase
+in shifted content for the tuple ordered with the middle shape first,
+then the right shape and then the left shape. The same labels give the
+Dyck diagram with area sequence $011101012$. In this increasing order,
+an inversion corresponds to an ascent after reversing the colors in any
+fixed finite alphabet. By symmetry, this reversal preserves the polynomial.
 \begin{figure}
 \begin{ytableau}
 &  &  &  &  &   &  &  & *(lightblue) 3 &   &   &  \\
@@ -96,23 +133,59 @@ $011101012$.
 *(yellow) 1
 \end{ytableau}
 \end{figure}
-In general, if the tuple consists of possibly disconnected ribbons of size at
-most $k$, then the entries in the corresponding area sequence are less than
-$k$.
+In a tuple of $k$ shapes with at most one box of each content per shape,
+the shifted-content interval of length $k$ below any box contains at most
+one attacking box from each other shape.
+Thus each entry of the area sequence is less than $k$.
 \end{example*}
 
 
 \subsection[unicellularLLTChromaticRelation]{Relation with chromatic quasisymmetric functions}
 
-The same graph and ascent statistic control both families.  The \hyperref[chromaticQuasisymmetricFunction]{chromatic
-quasisymmetric function} imposes properness; the LLT polynomial does not.  In
+Both families use the same graph and ascent statistic, and the
+\hyperref[chromaticQuasisymmetricFunction]{chromatic quasisymmetric function}
+sums only over proper colorings. In
 \cite{CarlssonMellit2017}, \name{Erik Carlsson} and \name{Anton Mellit} prove
 the plethystic relation
 \[
-(q-1)^{-n}\LLT_\avec[\xvec(q-1);q]
-=
-\chrom_{\Gamma_\avec}(\xvec;q).
+\LLT_\avec[(q-1)X;q]=(q-1)^n\chrom_{\Gamma_\avec}(X;q).
 \]
+The brackets indicate substitution on power sums,
+$\powerSum_r[(q-1)X]=(q^r-1)\powerSum_r[X]$. Thus each $q^r-1$ contributes
+a factor $q-1$. The identity shows divisibility by $(q-1)^n$ for the
+whole polynomial, including terms indexed by partitions of length less
+than $n$. We cancel this factor before evaluating at $q=1$.
+
+\begin{example*}[Plethystic substitution for the three-vertex path]
+\label{unicellularLLTPathPlethysm}
+The Schur expansion for $(0,1,1)$ gives the power-sum expression
+\begin{align*}
+ \LLT_{011}
+ &=\frac{1+4q+q^2}{6}\powerSum_1^3\\
+ &\quad +\frac{1-q^2}{2}\powerSum_1\powerSum_2
+   +\frac{(q-1)^2}{3}\powerSum_3.
+\end{align*}
+For the mixed term, the factor $1-q^2$ in its coefficient combines with
+$(q-1)(q^2-1)$ from the substitution. Their product is
+$-(q-1)^3(q+1)^2$. The first term gets three factors of $q-1$
+from $\powerSum_1^3$, and the third gets its last one from $q^3-1$.
+After division the three coefficients are
+\[
+ \frac{1+4q+q^2}{6},\qquad -\frac{(q+1)^2}{2},\qquad
+ \frac{1+q+q^2}{3}.
+\]
+These are the coefficients of $\powerSum_1^3$, $\powerSum_1\powerSum_2$,
+and $\powerSum_3$ in
+$(1+q+q^2)\elementaryE_3+q\elementaryE_{21}$, the
+\hyperref[chromaticEPath011]{chromatic elementary expansion}.
+We can now set $q=1$ to get $3\elementaryE_3+\elementaryE_{21}$.
+\end{example*}
+
+In the signed-coloring proof of Carlsson and Mellit, colorings with equal
+absolute colors at the ends of an edge cancel in pairs. Each remaining
+proper coloring contributes a factor $q-1$ per vertex from the sum over
+signs.
+
 This relation motivates an analogous
 \hyperref[macdonaldJElementaryPositivity]{elementary-positivity conjecture
 for normalized integral-form Macdonald polynomials}.
@@ -129,9 +202,13 @@ the \hyperref[chromaticSinkRealRooted]{ascent-refined acyclic sink polynomial}.
 It is \hyperref[realRootedPolynomial]{real-rooted} in $t$ for every real $q\geq0$
 \cite[Thm.~5.2 and Sec.~5.4]{AlexanderssonLeite2026x}.
 At $q=1$ we first cancel $(q-1)^n$ using the polynomial identity.
-The direct specialization $\Phi_t(\LLT_\avec[X;1+u])$ is different:
-it counts orientations by half-sinks (vertices with no outgoing edge
-to a larger label), rather than \hyperref[acyclicOrientation]{acyclic orientations} by sinks.
+The direct specialization $\Phi_t(\LLT_\avec[X;1+u])$ counts all
+orientations with weight $u$ per ascending edge and $t$ per half-sink,
+a vertex with no outgoing edge to a larger label
+\cite[Prop.~5.2]{AlexanderssonPanova2018}.
+For example, in $1\to2\leftarrow3$, vertex $2$ is the only sink,
+while both $2$ and $3$ are half-sinks. The orientation has weight $qt$
+in the acyclic sink polynomial and $ut^2$ in the shifted LLT specialization.
 
 \subsection[unicellularLLTProperties]{Basic properties}
 
@@ -148,6 +225,7 @@ $K_n$, one has
 Here $\macdonaldH_{(n)}(\xvec;q,t)$ is a
 \hyperref[macdonaldH]{modified Macdonald polynomial}, and the last sum is a
 \hyperref[hallLittlewoodH]{modified Hall--Littlewood polynomial}.
+The sum ranges over standard tableaux of all shapes of size $n$.
 
 In joint work with \name{Greta Panova}, we prove that for any area sequence
 $\avec$ of length $n$,
@@ -186,7 +264,10 @@ relations between LLT polynomials, see \cite{Tom2020x} and \cite{Keating2021x}.
 \subsection[unicellularLLTSchurExpansion]{Schur expansion}
 
 The \hyperref[hawkesLLTRule]{proposed rule for general LLT polynomials}
-also applies to tuples of single boxes. For melting lollipop graphs,
+also applies to tuples of single boxes. Schur positivity concerns each
+coefficient of $q$ in the Schur basis. A positive expansion in ribbon
+Schur functions is stronger, since every ribbon Schur function is
+Schur-positive. For melting lollipop graphs,
 \name{JiSun Huh}, \name{Seung Jin Nam}, and
 \name{Meesue Yoo} give a combinatorial formula for the Schur expansion
 \cite{HuhNamYoo2020}.
@@ -215,7 +296,11 @@ the coefficient of $q^4$ is Schur-positive but fails ribbon positivity
 \cite[Thm.~4.2]{Kim2026RibbonLLT}.
 
 \begin{example*}[Schur expansions for length 3 area sequences]
-For area sequences of length $3$, one has
+\label{unicellularLLTLengthThree}
+The \hyperref[unicellularLLTPath011]{coloring model for $(0,1,1)$}
+gives the third row after changing from monomials to Schur functions.
+The last row comes from the \hyperref[lltThreeBoxes]{three boxes of
+equal content}, where all three pairs attack.
 \begin{align*}
 \LLT_{000}(\xvec;q)&=\schurS_{3}+2\schurS_{21}+\schurS_{111}, \\
 \LLT_{001}(\xvec;q)&=\schurS_{3}+(1+q)\schurS_{21}+q\schurS_{111}, \\
