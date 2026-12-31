@@ -5,15 +5,24 @@ avoidance classes, direct sums and skew sums.}
 
 \section[permutationPattern]{Permutation patterns}
 
-A permutation $\pi \in \symS_n$ is said to \defin{contain} the pattern $\sigma \in \symS_k$,
-if there is a subsequence of $\pi$ which is order-isomorphic to $\sigma$.
-For example, $\pi = [1, 8, 5, 3, 7, 4, 6, 2]$ contains the pattern $[2,3,1]$
-because the subsequence $3,6,2$ has the same relative order as $2,3,1$.
+A permutation $\pi\in\symS_n$ \defin{contains} a pattern
+$\sigma\in\symS_k$ if choosing positions $i_1<\dotsb<i_k$ and replacing
+the chosen values by their ranks gives $\sigma$. We say that $\pi$
+avoids $\sigma$ when there is no such choice.
+
+\begin{example}
+\label{permutationPattern2413}
+In the \hyperref[permutation2413]{word $\pi=[2,4,1,3]$}, positions
+$1,2,3$ give values $2,4,1$, whose ranks are $2,3,1$. Positions $1,2,4$
+give values $2,4,3$, whose ranks are $1,3,2$. Thus the same word contains
+both $231$ and $132$. The second occurrence skips a position.
+\end{example}
 
 \begin{example*}[A permutation in $\symS_8$ and the pattern 231]
 The \hyperref[permutationMatrixDefinition]{permutation matrices} associated with $\pi = [1, 8, 5, 3, 7, 4, 6, 2]$
-and $\sigma = [2,3,1]$. Here we see that $\pi$ contains the pattern $\sigma$
-(there are other instances of this pattern in $\pi$).
+and $\sigma = [2,3,1]$ are shown below. The marked dots in columns
+$4,7,8$ have heights $3,6,2$. Retaining those columns and the three
+corresponding value rows gives the smaller matrix.
 \begin{figure}
 \begin{ytableau}
  \, & \bullet & \, & \, & \, & \, & \, & \, \\
@@ -36,13 +45,19 @@ and $\sigma = [2,3,1]$. Here we see that $\pi$ contains the pattern $\sigma$
 
 
 \begin{example*}[Structure of 132-avoiding permutations]
-The number of permutations in $\symS_n$ avoiding $132$ is given by the Catalan number $\frac{1}{n+1}\binom{2n}{n}$.
-The structure of a permutation matrix avoiding the pattern $132$ can be seen in the figure below.
-The larger regions on the left and right are also $132$-avoiding.
+The number of permutations in $\symS_n$ avoiding $132$ is the Catalan
+number $C_n=\frac{1}{n+1}\binom{2n}{n}$.
+Split the word at its largest value. A smaller value to its left than
+one to its right would make a $132$ pattern with that maximum. So every
+value on the left is larger than every value on the right. Once that
+condition holds, a $132$ occurrence has to lie wholly in one block.
+The figure shows the two blocks.
 \begin{figure}
   \svgimg[width=0.35\textwidth]{svg-images/132PermutationStructure.svg}{Structure of a 132-avoiding permutation.}
 \end{figure}
-This structure explains why 132-avoiding permutations satisfy the recursion for Catalan numbers.
+For a fixed left-block size $k$, the values in both blocks are then forced.
+Choosing their relative orders independently gives the product
+$C_k C_{n-1-k}$ in the Catalan recurrence.
 \end{example*}
 
 
@@ -71,16 +86,25 @@ are exactly $[k]$ \cite{FerreriMartinez2026x}.
 
 \subsection[arrowPatterns]{Arrow patterns and shallow permutations}
 
-Arrow patterns are variants of permutation patterns designed to remember some
-information from cycle notation while still being checked through one-line
-notation.  An arrow pattern consists of an ordinary pattern together with
-arrows between labels, and an occurrence must realize both the usual
-order-isomorphism and the corresponding arrows under the permutation map.
-
 \name{Yosef Berman} and \name{Bridget Eileen Tenner} introduced arrow
-patterns in their study of pattern-functions and shallow permutations
-\cite{BermanTenner2022}.  Let $I(\pi)$ be the \hyperref[inversionNumber]{inversion number}, let
-$T(\pi)$ be the reflection length, and let
+patterns to retain information about the permutation map while reading
+a word \cite[Def.~4.1]{BermanTenner2022}. Write each cycle with its
+maximum first, order the cycles by increasing maximum, and erase the
+parentheses. In this word, the selected values must match the ranks in
+the pattern and realize any required adjacencies. An arrow between two
+ranks requires the permutation itself to map the value at the first
+rank to the value at the second. A rank appearing only in an arrow can
+be realized by a value outside the selected subsequence.
+
+For \hyperref[permutation2413]{$\pi=[2,4,1,3]$}, the cycle
+$(4\,3\,1\,2)$ gives the word $4312$. The final two letters match the
+increasing pattern $12$ with the arrow $1\to2$, because $\pi(1)=2$.
+The \hyperref[eulerianDescentExcedance]{Eulerian bijection} uses the
+same cycle convention on $\pi^{-1}$.
+
+Let $I(\pi)$ be the \hyperref[inversionNumber]{inversion number}, let
+$T(\pi)$ be the reflection length, the minimum number of transpositions
+in a factorization of $\pi$. Let
 $D(\pi)=\sum_i |\pi_i-i|$ be the total displacement.  The
 Diaconis--Graham inequalities say
 \[
@@ -113,7 +137,11 @@ and the \defin{skew sum} of $\pi$ and $\sigma$ as
  [\pi_1+n,\dotsc,\pi_m+n,\sigma_1,\dotsc,\sigma_n]
  \in \symS_{m+n}.
 \end{align}
-Note that these operations are not commutative, but they are associative.
+Both operations concatenate the words in the same order. The direct sum
+puts the smaller values first, whereas the skew sum puts the larger values
+first. For instance, $21\oplus21=[2,1,4,3]$ and
+$21\ominus21=[4,3,2,1]$. Both operations are associative and generally
+depend on the order of the two operands.
 
 
 \subsection[patternAvoidanceClasses]{Pattern-avoidance classes}
@@ -126,14 +154,16 @@ Here are some of the most common ones:
 \item \defin{Grassmannian} (at most one descent), see \oeis{A000325}.
 \item \defin{Separable} (avoids $2413$ and $3142$), see \oeis{A006318}.
 \item \defin{Baxter} (avoids $2\text{-}41\text{-}3$ and
-$3\text{-}14\text{-}2$), see \oeis{A001181}.
+$3\text{-}14\text{-}2$), see \oeis{A001181}. In these vincular patterns
+the middle two selected positions must be adjacent.
 \item \defin{Fully commutative} (321-avoiding), counted by Catalan numbers
 \oeis{A000108}.
 \end{itemize}
 
 Let $a_n$ count the permutations in $\symS_n$ avoiding $1324$.
 \name{Rong-Hua Wang} and \name{Michael X. X. Zhong} prove that
-$(a_n)_{n\geq0}$ is not $P$-recursive \cite{WangZhong2026Avoiding}.
+$(a_n)_{n\geq0}$ is not $P$-recursive in their December 2026 preprint
+\cite{WangZhong2026Avoiding}.
 Thus no nontrivial linear recurrence with polynomial coefficients
 holds for all sufficiently large $n$. Equivalently, the ordinary
 generating function $\sum_{n\geq0}a_n x^n$ is not $D$-finite.

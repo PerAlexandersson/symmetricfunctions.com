@@ -17,49 +17,92 @@
   Category & Other \\
   PositiveIn & gessel | ShareshianWachs2010 \\
   PositiveIn & schurS | HendersonWachs2012 \\
-  PositiveIn & powerSum | SaganShareshianWachs2011 | scope=lambda=(n) \\
+  PositiveIn & powerSum | ShareshianWachs2010,SaganShareshianWachs2011,HendersonWachs2012 | scope=all cycle types by plethysm; semiring=QQ_nonnegative \\
 \end{polydata}
 
 
 
 The Eulerian quasisymmetric functions are in fact symmetric.  They refine the
 \hyperref[eulerianPolynomial]{classical Eulerian polynomials} by retaining
-cycle-type and descent-set data in addition to the excedance number.
+cycle type and a modified descent set in addition to the excedance number.
 They were introduced in \cite{ShareshianWachs2010}.
 
 \subsection[eulerianSymmetricDefinition]{Definition}
 
-Let $\bar{1} \lt \bar{2} \lt \dotsb \lt \bar{n} \lt 1 \lt 2 \lt \dotsb \lt n$.
-For $\sigma \in \symS_n$, let $\overline{\sigma}$ be defined as the word
-obtained from $\sigma$ by replacing $\sigma_i$ with $\overline{\sigma}_i$ whenever $\sigma_i \gt i$.
-Let
+For $\sigma\in\symS_n$, place a bar on the entry $\sigma_i$ precisely
+at an \hyperref[permutationExcedanceSet]{excedance position} $i$.
+Barred entries precede unbarred entries in the alphabet, and both
+groups are ordered by value.
 \[
-\DEX(\sigma) = \{ i \in [n-1] : \overline{\sigma}(i)>\overline{\sigma}(i+1) \}
+\bar{1}\lt\bar{2}\lt\dotsb\lt\bar{n}\lt1\lt2\lt\dotsb\lt n.
 \]
-that is, the set of descents in the modified alphabet.
+The resulting word $\bar{\sigma}$ has modified descent set
+\[
+\DEX(\sigma)=\{i\in[n-1]:\bar{\sigma}_i>\bar{\sigma}_{i+1}\}.
+\]
 
-The \defin{Eulerian quasisymmetric function} indexed by $n$ and $j$ is then
-described using the \hyperref[gessel]{Gessel quasisymmetric functions}:
+For $\lambda\vdash n$, the \defin{Eulerian quasisymmetric function}
+indexed by $\lambda$ and $j$ is the sum of
+\hyperref[gessel]{fundamental quasisymmetric functions}
 \[
-\eulerianQ_{\lambda,j}(\xvec) \coloneqq \sum_{\substack{\sigma \in \symS_n,\ \type(\sigma) = \lambda \\ \exc(\sigma)=j}} \gessel_{n,\DEX(\sigma)}(\xvec).
+\eulerianQ_{\lambda,j}(\xvec)
+\coloneqq\sum_{\substack{\sigma\in\symS_n,\ \type(\sigma)=\lambda\\\exc(\sigma)=j}}
+ \gessel_{n,\DEX(\sigma)}(\xvec).
 \]
+Here $\type(\sigma)$ lists the cycle lengths as a partition.
 
 \begin{example}
-For example,
-\begin{align*}
-\eulerianQ_{33,2}(\xvec) &=
-\gessel_{6,\emptyset} +
-\gessel_{6,\{2\}} +
-\gessel_{6,\{3\}} +
-\gessel_{6,\{4\}} +
-\gessel_{6,\{1,3\}}  \\
-&+\gessel_{6,\{1,4\}} +
-\gessel_{6,\{1,5\}} +
-\gessel_{6,\{2,4\}} +
-\gessel_{6,\{2,5\}} +
-\gessel_{6,\{3,5\}}.
-\end{align*}
+\label{eulerianDEX2413}
+For $\sigma=[2,4,1,3]$, the entries in positions $1,2$ are barred.
+The resulting word $\bar{2}\,\bar{4}\,1\,3$ is increasing, so
+$\DEX(\sigma)=\emptyset$. The
+\hyperref[permutation2413]{cycle $(1\,2\,4\,3)$} has length four,
+so this permutation contributes
+$\gessel_{4,\emptyset}=\completeH_4$ to $\eulerianQ_{(4),2}$.
 \end{example}
+
+\begin{example*}[Two cycles of length three]
+For $\lambda=(3,3)$ and $j=2$, each cycle must have one excedance.
+Each partition of the six values into two triples gives one such
+permutation by writing each cycle in decreasing order. For example,
+the triples $\{1,3,5\}$ and $\{2,4,6\}$ give $561234$ with
+$\DEX=\emptyset$. The ten choices give
+\begin{align*}
+\eulerianQ_{33,2}(\xvec)
+ &=\gessel_{6,\emptyset}+\gessel_{6,\{2\}}+\gessel_{6,\{3\}}\\
+ &\quad+\gessel_{6,\{4\}}+\gessel_{6,\{1,3\}}+\gessel_{6,\{1,4\}}\\
+ &\quad+\gessel_{6,\{1,5\}}+\gessel_{6,\{2,4\}}+\gessel_{6,\{2,5\}}\\
+ &\quad+\gessel_{6,\{3,5\}}.
+\end{align*}
+\end{example*}
+
+\subsection[eulerianPrincipalSpecialization]{Principal specialization}
+
+When a run of barred positions begins at $a$ and ends at $b$, barring
+adds a descent at $a-1$ if $a>1$ and removes the descent at $b$.
+Comparisons within a run keep their order. The change in the sum of
+descent positions is $a-1-b$, the negative of the length of the run.
+This proves
+\[
+\sum_{i\in\DEX(\sigma)}i=\maj(\sigma)-\exc(\sigma).
+\]
+In \cite{ShareshianWachs2010} the fundamental functions are defined
+with weakly decreasing indices. Their principal specialization has
+exponent $\sum_{i\in S}i$. Our
+\hyperref[gesselSpecializations]{weakly increasing convention} gives
+$\sum_{i\in S}(n-i)$ on an individual fundamental function.
+The two sums defining an Eulerian quasisymmetric function agree because
+the sum is symmetric and the conventions exchange the order of every
+finite alphabet. Thus the stable principal specialization satisfies
+\begin{align*}
+ &\eulerianQ_{\lambda,j}(1,q,q^2,\dotsc)\prod_{r=1}^n(1-q^r)\\
+ &\qquad=\sum_{\substack{\type(\sigma)=\lambda\\\exc(\sigma)=j}}
+ q^{\maj(\sigma)-j}.
+\end{align*}
+At $q=1$ the polynomial on the right counts the permutations of that
+cycle type and excedance number. Summing over cycle types and weighting
+each excedance count by $t^j$ gives the
+\hyperref[eulerianDescentExcedance]{ordinary Eulerian polynomial}.
 
 \subsection[eulerianSymmetricPlethystic]{Plethystic formula}
 
@@ -73,24 +116,39 @@ Then
 \]
 \end{theorem}
 
+In the plethysm, $\powerSum_k[t^j f]=t^{kj}\powerSum_k[f]$.
+For example, the only transposition on two letters has one excedance
+and empty modified descent set. Hence $\eulerianQ_{(2),1}=\completeH_2$,
+and two cycles of length two contribute
+$t^2\completeH_2[\completeH_2]$ in the product formula.
+
 
 \subsection[eulerianSymmetricSchurPositivity]{Schur positivity}
 
-In \cite{HendersonWachs2012} it is proved that $\eulerianQ_{\lambda,j} = \frobChar V_{\lambda,j}$,
-that is, it is the \hyperref[frobeniusCharacteristic]{Frobenius characteristic} of a
-certain vector space $V_{\lambda,j}$ spanned by forests of marked trees.
-This implies Schur positivity.
+\name{Anthony Henderson} and \name{Michelle Wachs} construct a
+representation $V_{\lambda,j}$ of $\symS_n$ spanned by forests of marked trees
+whose \hyperref[frobeniusCharacteristic]{Frobenius characteristic}
+is $\eulerianQ_{\lambda,j}$ \cite{HendersonWachs2012}.
+The Schur coefficients are the multiplicities of its irreducible constituents.
 
 \subsection[eulerianSymmetricPowerSumPositivity]{Power-sum positivity}
 
-In \cite{SaganShareshianWachs2011}, it is proved that $\eulerianQ_{(n),j}$ expand positively in the power-sum basis.
+The expansion of $\eulerianQ_{\lambda,j}$ in the
+\hyperref[powerSum]{power-sum basis} has nonnegative rational
+coefficients for every cycle type $\lambda$. This result of
+\cite{SaganShareshianWachs2011}, also recorded in the introduction
+of \cite{HendersonWachs2012}, answers the question raised here by
+\name{Per Alexandersson} in 2018.
 
-\begin{conjecture}[Alexandersson (2018)]
- It seems like all $\eulerianQ_{\lambda,j}$ are $\powerSum_\mu$-positive.
-\end{conjecture}
+To see how the one-cycle case implies the result, expand
+each $\completeH_{m_i}$ in power sums with nonnegative coefficients.
+Substituting the one-cycle series into $\powerSum_k$ replaces
+$\powerSum_r$ by $\powerSum_{kr}$ and $t$ by $t^k$. Each factor in
+the \hyperref[plethysmLetters]{plethystic product} therefore has nonnegative power-sum coefficients
+in every degree in $t$.
 
-The stronger statement, positivity in the \hyperref[completeH]{complete homogeneous basis}, is not true.
-For example,
+A negative coefficient can occur in the
+\hyperref[completeH]{complete homogeneous basis}. For instance,
 \[
 \eulerianQ_{(6),3} = \completeH_{321} - \completeH_{411}+2\completeH_{42} + \completeH_{51}.
 \]
@@ -103,7 +161,22 @@ In \cite{SaganShareshianWachs2011}, it is shown that
 \[
 \left(\symS_{\lambda,j}, C_n, \sum_{\sigma \in \symS_{\lambda,j}} q^{\maj(\sigma) - \exc(\sigma)} \right)
 \]
-exhibits the \hyperref[cyclicSieving]{cyclic sieving phenomenon}, where $C_n$ acts by conjugation.
+exhibits the \hyperref[cyclicSieving]{cyclic sieving phenomenon}.
+The generator of $C_n$ acts by conjugation with $(1\,2\,\dotsc\,n)$.
+This relabels the entries cyclically. If $n$ is in a nontrivial cycle,
+the step entering $n$ loses its excedance and the step leaving $n$
+gains one. The other comparisons keep their order.
+
+\begin{example}
+\label{eulerianCSPThree}
+The three transpositions in $\symS_3$ have one excedance each.
+In one-line notation, $213$, $132$, and $321$ have
+$\maj-\exc$ equal to $0$, $1$, and $2$, respectively.
+Thus the polynomial is $1+q+q^2$. Conjugation by $(1\,2\,3)$
+cycles the three transpositions, so the two nonidentity elements
+have no fixed points. This agrees with the evaluations at the
+primitive cube roots of unity.
+\end{example}
 
 
 \begin{conjecture}[Alexandersson (2018)]
@@ -114,6 +187,14 @@ Let $\lambda$ be a partition of $n$. Then
 evaluates to non-negative integers at $q = e^{2 \pi i k/n}$, and there should be some action $C_n$
 that completes this to a cyclic sieving phenomenon.
 \end{conjecture}
+
+The nonnegative integer evaluations follow from power-sum positivity.
+At an $n$th root of unity of order $d$, the specialized $\powerSum_r$
+equals $n$ if $d$ divides $r$ and equals zero otherwise. The result is a
+nonnegative rational number. It is also an algebraic integer because
+the specialization is an integer polynomial in $q$, so it is an
+integer. The conjecture also asks for an action realizing these
+evaluations.
 
 
 \section[eulerianSymmetricColored]{Colored Eulerian quasisymmetric functions}
@@ -132,15 +213,19 @@ that completes this to a cyclic sieving phenomenon.
 
 
 
-In \cite{Hyatt2012}, the notion of Eulerian quasisymmetric functions is generalized to the wreath product of
-a cyclic group and the symmetric group, also known as the group of \emph{colored permutations}.
-The notion of descents, fixed points and so on generalizes naturally to this setting,
-and thus allows for a definition of \emph{colored Eulerian quasisymmetric functions}.
+In \cite{Hyatt2012}, the notion of Eulerian quasisymmetric functions is
+generalized to \hyperref[permutationsColored]{colored permutations}.
+Hyatt compares letters in the color order, with larger colors first.
+An excedance must have color zero, since the comparison at position
+$i$ is with $i^{(0)}$. The modified descent set bars these excedance
+entries and places the barred letters before all the colored letters.
 
-A special case would be to choose the cyclic group to be $\setZ_2$, which can then be
-called a \defin{type $B$ Eulerian quasisymmetric function}.
-In \cite{Lin2013}, the author shows that these are symmetric functions.
+A choice of two colors gives the
+\defin{type $B$ Eulerian quasisymmetric functions}.
 These are believed to satisfy a cyclic sieving phenomenon as above.
+\name{Zhicong Lin} proves symmetry for the refinement that records
+the length of each cycle and the counts of its colors
+\cite[Thm.~5]{Lin2013}.
 \name{Vassilis-Dionyssis Moustakas} studies specializations of colored
 quasisymmetric functions and obtains Euler--Mahonian identities for colored
 permutations \cite{Moustakas2021}, working in the basis of colored

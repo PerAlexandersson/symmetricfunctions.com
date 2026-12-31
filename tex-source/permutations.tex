@@ -5,14 +5,39 @@
 
 
 
-For special families of permutations, see \hyperref[namedPermutations]{the named permutations page}.
+\section[permutationOneLine]{One-line notation and statistics}
+
+Write a permutation as $\pi=[\pi_1,\dotsc,\pi_n]$, where $\pi_i=\pi(i)$
+is the value at position $i$. Inverse notation gives the position
+$\pi^{-1}(j)$ of a value $j$.
+The \hyperref[descentSet]{descent set} compares adjacent values
+$\pi_i$ and $\pi_{i+1}$. An \defin{excedance position}
+\label{permutationExcedanceSet} compares the value $\pi_i$ with its own
+position $i$, and requires $\pi_i>i$. We write $\exc(\pi)$ for the
+number of excedance positions.
+
+\begin{example}
+\label{permutation2413}
+For $\pi=[2,4,1,3]$, the only descent is at position $2$ because $4>1$.
+The excedances are at positions $1,2$, where the values are $2,4$.
+The inverse is $[3,1,4,2]$, with descents at positions $1,3$.
+Following the images of $1$ gives the cycle $(1\,2\,4\,3)$.
+The \hyperref[permutationPattern2413]{pattern example} ranks a
+subsequence of the same word. The
+\hyperref[eulerianDescentExcedance]{Eulerian enumerator} compares
+the two statistics, and the \hyperref[eulerianDEX2413]{barred word}
+combines them.
+\end{example}
+
+For examples of membership tests, see the
+\hyperref[namedPermutations]{named permutations page}.
 
 
 \section[permutationMatrix]{Permutation matrices}
 
 
-For permutations $\pi,\sigma \in \symS_n$, we think
-of multiplication as composition of functions, so that
+We multiply permutations by composing functions. The right-hand factor
+acts first, so
 \[
   (\pi \circ \sigma)(k) = \pi(\sigma(k)) \text{ for $k \in [n]$.}
 \]
@@ -25,8 +50,9 @@ The permutation matrix of the composition $\pi \circ \sigma$ is $P_{\pi} P_{\sig
 We follow the convention in \cite{Kitaev2011}
 and illustrate permutation matrices by letting row indices start at the \emph{bottom},
 as in the figure below.
-Throughout this page, this is the picture we have in mind when referring to
-permutation matrices.
+In this convention, column $i$ gives a position, and the dot in it lies at
+height $\pi_i$. Right multiplication by an adjacent transposition swaps
+two adjacent columns. Left multiplication swaps two adjacent value rows.
 
 \begin{example*}[The permutation matrix for 18537462]
 The permutation matrix $P_\pi$ associated with $\pi = [1, 8, 5, 3, 7, 4, 6, 2]$
@@ -68,8 +94,8 @@ denoted $D(\pi)$, is defined as the set
 \[
 D(\pi) \coloneqq \{(\pi_j,i) : i < j \text{ and } \pi_i > \pi_j \}.
 \]
-That is, we draw the permutation matrix for $\pi$ and strike out the boxes
-appearing somewhere to the right or above a dot, using our convention.
+To draw $D(\pi)$, cross out every dot and every box above it or to its
+right, using our row and column convention.
 This is illustrated in the figure below.
 \begin{figure}
   \svgimg[width=0.25\textwidth]{svg-images/rothe-diagram.svg}{The Rothe diagram for the permutation $\pi = [1, 8, 5, 3, 7, 4, 6, 2]$.}
@@ -78,8 +104,9 @@ This is illustrated in the figure below.
 \subsection[rotheDiagram]{Rothe diagram properties}
 
 The number of boxes in column $i$ of $D(\pi)$ equals the number of inversions
-involving position $i$,
-i.e., $|\{j > i : \pi_j < \pi_i\}|$.
+whose first position is $i$, namely $|\{j > i : \pi_j < \pi_i\}|$.
+For $\pi=[2,4,1,3]$, the inversion $(2,4)$ has second value $\pi_4=3$,
+so it gives the box in row $3$, column $2$.
 The total number of boxes is $|D(\pi)| = \inv(\pi)$.
 
 \name{Ben Gillen} and \name{Jonathan Michala} give intrinsic criteria for when
@@ -102,6 +129,8 @@ Note that $0 \leq c_i \leq n-i$ for all $i$, and $c_i$ equals the number of
 boxes in column $i$ of $D(\pi)$.
 The map $\pi \mapsto c(\pi)$ is a bijection from $\symS_n$ to the set of
 sequences $(c_1, \dotsc, c_n)$ with $0 \leq c_i \leq n - i$.
+To recover the permutation, read the code from left to right. At
+position $i$, take the unused value of rank $c_i+1$.
 In particular, $\inv(\pi) = c_1 + c_2 + \dotsb + c_n$.
 
 \begin{example*}[Lehmer code]
@@ -116,8 +145,10 @@ Therefore $\inv(\pi) = 0+6+3+2+3+2+1+0 = 17$.
 \section[reducedWord]{Reduced words}
 
 The \defin{simple transpositions}\label{simpleTranspositionDefinition}
-$s_1, s_2, \dotsc, s_{n-1}$
-are the generators of $\symS_n$, where $s_i$ swaps positions $i$ and $i+1$.
+$s_1, s_2, \dotsc, s_{n-1}$ are the transpositions $(i\,\,i+1)$.
+Right multiplication by $s_i$ swaps the entries in positions $i$ and
+$i+1$. Left multiplication swaps the values $i$ and $i+1$ wherever they
+occur.
 Every permutation $\sigma \in \symS_n$ can be written as a product
 $\sigma = s_{i_1} s_{i_2} \dotsm s_{i_\ell}$.
 The minimum such $\ell$ is the \defin{length}\label{permutationLengthDefinition}

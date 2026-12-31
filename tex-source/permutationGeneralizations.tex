@@ -6,6 +6,11 @@
 
 The set of \defin{affine permutations} $\symAff_n$ is the set of bijections $\pi: \setZ \to \setZ$
 satisfying $\pi(i+n)=\pi(i)+n$ for all $i\in \setZ$ and $\pi(1)+\pi(2)+\dotsb+\pi(n)=1+2+\dotsb+n$.
+The window $[\pi(1),\dotsc,\pi(n)]$ determines the entire map by
+periodicity. Its values occupy distinct residue classes modulo $n$.
+For instance, the window $[6,4,1,-1]$ for $n=4$ has the residues of
+the \hyperref[permutation2413]{permutation $[2,4,1,3]$}. Its entries sum
+to $10$, and its periodic extension has $\pi(5)=10$ and $\pi(0)=-5$.
 
 
 \section[permutationsCayley]{Cayley permutations}
@@ -15,6 +20,8 @@ $w=(w_1,\dotsc,w_n)$ of positive integers whose set of values is $[k]$ for
 some $k$.  Equivalently, these are packed words.
 They are enumerated by the ordered Bell, or Fubini, numbers
 \oeis{A000670}.
+The word $2213$ is packed and has one descent, at position $2$. Equal
+neighbors do not contribute a descent.
 
 \name{Giulio Cerbai} and \name{Anders Claesson} count fixed-point-free Cayley
 permutations using two-sort species and differential equations for the
@@ -26,11 +33,16 @@ connected.
 
 \section[permutationsTypeB]{Permutations of type $B$}
 
-The permutations of type $B$ are the permutations of
-$B_n\coloneqq\{\pm1,\pm2,\dotsc,\pm n\}$ satisfying
-$\pi(-i)=-\pi(i)$.  They form the
+The permutations of type $B$ are permutations of the signed set
+$\{\pm1,\pm2,\dotsc,\pm n\}$ satisfying $\pi(-i)=-\pi(i)$.
+They form the group $B_n$, also called the
 \hyperref[weylLieGroups]{hyperoctahedral group}, which has order
 $2^n n!$; see \oeis{A000165}.
+We specify a signed permutation by its values at $1,\dotsc,n$.
+For Coxeter descents, compare adjacent entries in the usual integer order,
+starting with $\pi_0=0$ \cite{Hyatt2012}. Thus the signed window
+$[-2,4,1,3]$ has descent set $\{0,2\}$ because $0>-2$ and $4>1$.
+The initial comparison with $0$ records a negative first entry.
 
 \name{Eli Bagno}, \name{Riccardo Biagioli}, \name{Frédéric Jouhet}, and
 \name{Yuval Roichman} study fully commutative elements in type $B$ through
@@ -60,10 +72,19 @@ For example,
   3^{(2)}\,1^{(0)}\,2^{(1)}
 \]
 is a $3$-colored permutation of size $3$.
+In \name{Matthew Hyatt}'s alphabet, larger color indices come first,
+and values increase within each color \cite{Hyatt2012}. With that order,
+this word has a descent at position $2$. An excedance at position $i$
+requires the colored letter to exceed $i^{(0)}$. The displayed word has
+no such position. These comparisons are used in the
+\hyperref[eulerianSymmetricColored]{colored Eulerian refinement}.
 
 When $r=1$ we recover ordinary \hyperref[notationPermutations]{permutations};
 when $r=2$ we recover the signed permutations, or type $B$ permutations, after
-identifying the two colors with signs.  Many permutation statistics, including
+identifying the two colors with signs. Hyatt's alphabet orders the
+color-$1$ letters by increasing absolute value. The usual integer order
+in the Coxeter descent definition orders the negative letters by decreasing
+absolute value. Many permutation statistics, including
 \hyperref[descentSet]{descents} and \hyperref[majorIndex]{major index}, have
 colored analogues; see
 \cite{GarsiaGessel1979,Hyatt2012}.  Colored permutations also appear in
@@ -79,6 +100,13 @@ introduced the set of \defin{Stirling permutations, $Q_n$}.
 These are permutations of the multiset $\{1,1,2,2,3,3,\dotsc,n,n\}$ with the
 additional property that between the two entries equal to $i \in [n]$, only
 entries larger than $i$ may appear.
-For example, $12234431$ is an element in $Q_n$.
+For example, $12234431$ is an element of $Q_4$. Its internal descents
+occur at positions $6,7$. The convention of Gessel and Stanley includes
+one further descent by appending $0$. With this convention the three
+words $1122$, $1221$ and $2211$ in $Q_2$ give the descent enumerator
+$t+2t^2$.
 
 The cardinality is $|Q_n|=(2n-1)!!$; see \oeis{A001147}.
+Indeed, the two copies of the largest label must be adjacent. Deleting
+them gives a word in $Q_{n-1}$, and they can be reinserted in any of
+its $2n-1$ slots.

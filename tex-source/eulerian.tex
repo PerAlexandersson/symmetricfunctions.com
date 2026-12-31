@@ -11,9 +11,9 @@ Pólya frequency sequence, permutohedron, hypersimplex}
 
 \section[eulerian]{Eulerian polynomials}
 
-For a permutation $\sigma=\sigma_1\sigma_2\dotsb\sigma_n\in\symS_n$, a
-\defin{descent} is an index $i\in[n-1]$ such that
-$\sigma_i>\sigma_{i+1}$.  Write $\des(\sigma)$ for the number of descents.
+For a permutation $\sigma=\sigma_1\sigma_2\dotsb\sigma_n\in\symS_n$,
+write $\des(\sigma)$ for the number of \hyperref[descentSet]{descents},
+the positions $i\in[n-1]$ where $\sigma_i>\sigma_{i+1}$.
 
 \begin{definition}[Eulerian polynomials and numbers]
 \label{eulerianPolynomial}\label{eulerianPolynomialDefinition}
@@ -23,8 +23,8 @@ For $n\geq1$, the \defin{Eulerian polynomial} is
  =\sum_{k=0}^{n-1}A(n,k)t^k,
 \]
 where the \defin{Eulerian number} $A(n,k)$ counts permutations in $\symS_n$
-with $k$ descents.  We set $A_0(t)=1$ and take $A(n,k)=0$ outside
-$0\leq k\leq n-1$.
+with $k$ descents. We set $A(0,0)=1$ for the empty permutation, so
+$A_0(t)=1$. For $n\geq1$ we take $A(n,k)=0$ outside $0\leq k\leq n-1$.
 \end{definition}
 
 The first polynomials are
@@ -41,9 +41,30 @@ n&A_n(t)\\
 \end{array}
 \]
 Their coefficients form the Eulerian triangle \oeis{A008292}; the version
-with a row for $n=0$ and a terminal zero is \oeis{A173018}.  The same numbers
-enumerate permutations by excedances, and, by inversion, by descents of
-$\sigma^{-1}$.
+with a row for $n=0$ and a terminal zero is \oeis{A173018}.
+In $\symS_3$, one permutation has no descents ($123$), one has two ($321$),
+and each of the other four has one. This gives $A_3(t)=1+4t+t^2$.
+
+\begin{example}[Descents and excedances]
+\label{eulerianDescentExcedance}
+The \hyperref[permutation2413]{permutation $[2,4,1,3]$} contributes $t$
+to the descent sum and $t^2$ to the excedance sum. To see why the two
+sums agree, write the cycles of the inverse with their largest elements
+first and order the cycles by increasing largest element. Then erase
+the parentheses. In this example the inverse has cycle $(4\,2\,1\,3)$,
+so the resulting word is $4213$, with two descents.
+
+An \hyperref[permutationExcedanceSet]{excedance position} of $\sigma$
+corresponds to a decreasing step of $\sigma^{-1}$ around its cycle.
+The step closing a cycle returns to its largest element, and successive
+cycles start with larger elements, so neither kind of boundary contributes
+a descent. The starts of the cycles can be recovered as the entries that
+exceed every earlier entry in the word. This bijection shows that
+$A_n(t)=\sum_{\sigma\in\symS_n}t^{\exc(\sigma)}$. Inversion itself is also
+a bijection, so inverse descents have the same distribution as descents.
+The \hyperref[eulerianSymmetric]{Eulerian quasisymmetric functions} refine
+the excedance sum.
+\end{example}
 
 \name{Tyler B. Hughes} reports that $A(n,k)$ also counts EW-tableaux of
 size $n$ with $k$ columns containing a zero. The bijection uses
@@ -59,13 +80,14 @@ continues through gamma-positivity, polytopes, and Coxeter groups.  See also
 
 \subsection[eulerianRecurrences]{Recurrences}
 
-Inserting $n$ into a permutation of $[n-1]$ gives
+For $n\geq2$, inserting $n$ into a permutation of $[n-1]$ gives
 \begin{equation}
  A(n,k)=(k+1)A(n-1,k)+(n-k)A(n-1,k-1).
 \end{equation}
-Indeed, a permutation with $k$ descents has $k+1$ insertion slots that
-preserve this number.  A permutation with $k-1$ descents has $n-k$ slots
-that create one new descent.
+Inserting $n$ at the end or between the two entries of a descent preserves
+the descent number. Insertion at the start or at an ascent creates one
+descent. Thus a word with $k$ descents has $k+1$ slots that preserve
+the count, and a word with $k-1$ descents has $n-k$ slots that raise it.
 Multiplying by $t^k$ and summing gives the differential recurrence
 \begin{equation}
  A_{n+1}(t)=(1+nt)A_n(t)+t(1-t)A'_n(t),
@@ -224,14 +246,16 @@ tableau (crystal) graph.
 
 \subsection[eulerianGeneralizations]{Generalizations}
 
-Joint
-distributions such as
+Joint distributions such as
 \[
  \sum_{\sigma\in\symS_n}q^{\maj(\sigma)}t^{\des(\sigma)}
 \]
 give $q$-Eulerian, or Euler--Mahonian, polynomials and specialize to $A_n(t)$
-at $q=1$.  See \cite{ShareshianWachs2007} and the
-\hyperref[eulerianSymmetric]{Eulerian quasisymmetric-function page}.  A
+at $q=1$. The statistic $\maj(\sigma)$ is the sum of the descent
+positions. The \hyperref[eulerianPrincipalSpecialization]{principal
+specialization of Eulerian quasisymmetric functions} instead records
+$\maj(\sigma)-\exc(\sigma)$ at a fixed excedance count.
+See \cite{ShareshianWachs2007}. A
 \hyperref[ex:stableMultivariateEulerianOperator]{multivariate stable
 refinement} gives another route to the real-rootedness theorem.
 
