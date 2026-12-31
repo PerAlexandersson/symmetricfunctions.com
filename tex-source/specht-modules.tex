@@ -8,23 +8,26 @@ tableaux, and their role in representing the symmetric group.}
 
 \subsection[spechtModulesIntro]{Introduction to Specht modules}
 
-The \defin{Specht module} $S^\lambda$ is the basic irreducible
-$\symS_n$-module attached to a partition $\lambda\vdash n$.
+Fix a partition $\lambda\vdash n$. We construct the
+\defin{Specht module} $S^\lambda$ by first ignoring the order of
+entries within each row of a tableau and then alternating over the
+permutations within its columns.
 Over $\setC$, the modules $S^\lambda$, as $\lambda$ ranges over all
 partitions of $n$, form a complete set of pairwise non-isomorphic irreducible
-$\symS_n$-modules.  Their characters are sent by the
+$\symS_n$-modules. Their characters are sent by the
 \hyperref[frobeniusCharacteristic]{Frobenius characteristic} to the
-\hyperref[schurFunction]{Schur functions}:
+\hyperref[schurFunction]{Schur functions},
 \[
   \frobChar(S^\lambda)=\schurS_\lambda.
 \]
-The construction below is the standard tableau construction; see
-\cite{Fulton1997,Sagan2001,JamesKerber1984}.
+For the construction and the classification see
+\cite{Fulton1997,Sagan2001,JamesKerber1984}. In the
+\hyperref[spechtStandardExample]{example of shape $(2,1)$} we
+compute the character directly.
 
 \subsection[spechtTabloids]{Tabloids}
 
-In order to construct an $\symS_n$-module, we first need a vector space on
-which $\symS_n$ acts.  A \defin{tableau} of shape $\lambda$ is a filling of
+A \defin{tableau} of shape $\lambda$ is a filling of
 the \hyperref[youngDiagram]{Young diagram} $\lambda$ with $\{1,2,3,\dotsc,n\}$, using each entry once.
 The \defin{row-stabilizer} $R_T$ of a tableau $T$ is the set of permutations
 that keep entries within rows.  Similarly, the
@@ -100,10 +103,12 @@ of shape $\lambda$ is
   \langle e_T : T\text{ is a tableau of shape }\lambda\rangle_{\setC}
   \subseteq M^\lambda.
 \]
-Since $\sigma e_T=e_{\sigma T}$, the space $S^\lambda$ is stable under the
-action of $\symS_n$.
+Since $C_{\sigma T}=\sigma C_T\sigma^{-1}$ and conjugation preserves
+sign, $\sigma e_T=e_{\sigma T}$. Thus $S^\lambda$ is stable under
+the action of $\symS_n$.
 
-\begin{example}
+\begin{example}[The standard representation of $\symS_3$]
+\label{spechtStandardExample}
 Let $\lambda=(2,1)$ and let $T$ be the tableau
 \begin{figure}
 \begin{ytableau}
@@ -125,25 +130,42 @@ The column-stabilizer is $C_T=\{e,(13)\}$, so the corresponding polytabloid is
   1
   \end{array}\right\}.
 \]
-The row order is not part of the tabloid data: for instance
+The order within the first row is immaterial, so
 \[
   \left\{\begin{array}{cc}1&2\\3\end{array}\right\}
   =
   \left\{\begin{array}{cc}2&1\\3\end{array}\right\}.
 \]
-For this shape, $S^{(2,1)}$ is the standard two-dimensional \hyperref[irreducibleRepresentationDefinition]{irreducible
-representation} of $\symS_3$.
+Write $u_i$ for the tabloid with $i$ alone in the second row.
+Then $e_T=u_3-u_1$. Permuting the entries gives all differences
+$u_i-u_j$, so $S^{(2,1)}$ consists of vectors in $M^{(2,1)}$
+whose coefficients sum to zero. A basis is $u_2-u_1,u_3-u_1$.
+
+The line spanned by $u_1+u_2+u_3$ is a complementary trivial
+submodule. On the full permutation module the trace of $\sigma$
+counts fixed letters. Subtracting the trace on this line gives
+\[
+ \chi^{(2,1)}(\sigma)=\#\{i:\sigma(i)=i\}-1.
+\]
+At the identity, a transposition and a three-cycle we get
+$2,0,-1$. This is the standard two-dimensional
+\hyperref[irreducibleRepresentationDefinition]{irreducible representation}
+of $\symS_3$.
 \end{example}
 
 \subsection[spechtFrobenius]{Frobenius characteristic}
 
-The Specht modules explain why Schur functions are the natural character
-basis for $\symS_n$-representations.  If $\chi^\lambda$ is the irreducible
-character of $S^\lambda$, then
+For the irreducible character $\chi^\lambda$ of $S^\lambda$, the
+\hyperref[frobeniusCharacteristic]{Frobenius characteristic} satisfies
 \[
   \frobChar(\chi^\lambda)=\schurS_\lambda.
 \]
-Consequently, if an $\symS_n$-module decomposes as
+For instance, the \hyperref[frobeniusStandardExample]{three traces above}
+give $\schurS_{(2,1)}=(\powerSum_1^3-\powerSum_3)/3$.
+We can also compute them by the
+\hyperref[mnStandardExample]{Murnaghan--Nakayama rule}.
+
+More generally, if an $\symS_n$-module decomposes as
 \[
   M \cong \bigoplus_{\lambda\vdash n}
   (S^\lambda)^{\oplus c_\lambda},
@@ -152,9 +174,10 @@ then its Frobenius characteristic is
 \[
   \frobChar(M)=\sum_{\lambda\vdash n} c_\lambda\schurS_\lambda.
 \]
-Thus Schur positivity is the statement that a symmetric function is the
-Frobenius characteristic of an honest $\symS_n$-module, or at least behaves
-as if it were one.
+Thus the Schur coefficients are the multiplicities of the Specht
+modules. Conversely, every homogeneous symmetric function of degree
+$n$ with nonnegative integer Schur coefficients is the Frobenius
+characteristic of such a module.
 
 The dimension of $S^\lambda$ is the number $f^\lambda$ of \hyperref[standardYoungTableau]{standard Young
 tableaux} of shape $\lambda$, given by the
@@ -171,7 +194,11 @@ ring.  If $T$ is a tableau, its \defin{Specht polynomial} is
   \prod_{\substack{i\text{ above }j\\i,j\in C}}(x_i-x_j).
 \]
 As $T$ ranges over the standard tableaux of shape $\lambda$, these
-polynomials span a copy of $S^\lambda$.
+polynomials form a basis of a copy of $S^\lambda$. For the
+\hyperref[spechtStandardExample]{tableau of shape $(2,1)$ above},
+$g_T=x_1-x_3$. Sending $u_i$ to $-x_i$ identifies the polytabloid
+$u_3-u_1$ with $g_T$ and the whole module with the span of the
+differences $x_i-x_j$.
 
 Higher Specht polynomials replace the row-number exponents behind $g_T$ by a
 more general filling.  Let $A$ be a filling of $\lambda$ by nonnegative

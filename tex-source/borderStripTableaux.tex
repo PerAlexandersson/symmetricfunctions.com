@@ -3,10 +3,12 @@
 
 \section[borderStripTableaux]{Border strip tableaux and the Littlewood map}
 
-The notion of border-strip tableaux, also known as rim-hook tableaux,
-show up in several areas, most notably
-the \hyperref[murnaghanNakayamaRule]{Murnaghan--Nakayama rule} 
-and the original definition of \hyperref[LLT]{LLT polynomials}.
+Border-strip tableaux, also called rim-hook tableaux, record how
+to build a Young diagram by adding one connected strip at a time.
+The \hyperref[murnaghanNakayamaRule]{Murnaghan--Nakayama rule}
+uses their signs to compute symmetric-group characters. A
+\hyperref[kRibbonTableaux]{semistandard version} appears in the
+original definition of \hyperref[LLT]{LLT polynomials}.
 Holmes gives an efficient recursion for irreducible symmetric-group character
 values \cite{Holmes2017x}.
 \name{Alexander R. Miller} uses a reformulation of the
@@ -19,15 +21,44 @@ distinguishing irreducible characters of the symmetric group
 
 \subsection[borderStripTableauxDefinition]{Border strip tableaux}
 
-A \defin{border strip tableau} (also known as \defin{ribbon tableau} or \defin{rim-hook tableau})
-of shape $\lambda$ and weight $\mu$
-is a filling of the diagram $\lambda$ such that exactly $\mu_i$ boxes are labeled $i$,
-and rows and columns are weakly increasing.
-Moreover, for each $i$, the boxes labeled $i$ must form a \hyperref[skewShapes]{border strip}.
-We let \defin{$\BST(\lambda,\mu)$} denote this set of \hyperref[borderStrip]{border strip} tableaux.
+Let $\lambda\vdash n$ and let $\mu=(\mu_1,\dotsc,\mu_r)$ be an
+ordered list of positive integers summing to $n$.
+A \defin{border strip tableau} (also called a \defin{ribbon tableau}
+or \defin{rim-hook tableau}) of shape $\lambda$ and weight $\mu$
+has weakly increasing rows and columns. For each $i$, the boxes
+labeled $i$ form a \hyperref[borderStrip]{border strip} of size
+$\mu_i$, that is, an edge-connected \hyperref[skewShapes]{skew shape}
+containing no $2\times2$ square. We denote the set of such tableaux by
+\defin{$\BST(\lambda,\mu)$}.
+
+The boxes with labels at most $i$ form a Young diagram. Thus we can
+build a tableau by adding strips in the order $\mu_1,\dotsc,\mu_r$,
+or remove them in reverse order. The \defin{height} $\ht(B)$ of a
+tableau $B$ is the sum of the strip heights, each equal to the
+number of occupied rows minus one. Its sign is $(-1)^{\ht(B)}$.
+
+\begin{example}[Two dominoes of opposite signs]
+\label{borderStripStandardExample}
+For $\lambda=(2,1)$ and $\mu=(2,1)$ the two possible fillings are
+\[
+ \begin{array}{cc}1&1\\2&\end{array}
+ \qquad
+ \begin{array}{cc}1&2\\1&\end{array}.
+\]
+In the first tableau the domino of ones is horizontal, of height
+zero. In the second it is vertical, of height one. Both singletons
+have height zero, so the signs are $+1$ and $-1$.
+
+If we reverse the order to $(1,2)$, the first box must occupy the
+northwest corner. The two remaining boxes are disconnected, so no
+tableau exists. The signed sum is zero in both orders, as required
+by the \hyperref[mnStandardExample]{character calculation for $\symS_3$}.
+\end{example}
 
 \begin{example*}[Border-strip tableaux for $\lambda=44321$, $\mu=5333$]
-Here are the 9 tableaux in $\BST(44321, 5333)$.
+Here are the nine tableaux in $\BST(44321,5333)$. In the first,
+the strips labeled $1,2,3,4$ have heights $4,0,2,1$, respectively.
+Thus its sign is $(-1)^7=-1$.
 \begin{figure}
 \begin{ytableau}
 1 & 2 & 2 & 2\\
@@ -93,14 +124,15 @@ Here are the 9 tableaux in $\BST(44321, 5333)$.
 4\\
 \end{ytableau}
 \end{figure}
+Six tableaux have positive sign and three have negative sign,
+giving $\chi^{44321}_{5333}=6-3=3$.
 \end{example*}
-The \defin{height} of such a tableau is the sum of the heights of the border strips,
-where the height of a border strip is the number of rows it touches, minus one.
-We let $\ht(B)$ denote the height of $B$.
 
-When all strips have the same size, several additional properties hold,
-and we let \defin{$\BST(\lambda,d)$} denote the set of 
-border-strip tableaux of shape $\lambda$ and all strips have size $d$.
+For strips of a common size $d$ and $|\lambda|=dm$, we write
+\defin{$\BST(\lambda,d)$} for $\BST(\lambda,(d^m))$.
+For a skew shape $\lambda/\nu$ we start with $\nu$ and add strips
+until we reach $\lambda$. We write $\BST(\lambda/\nu,\mu)$ for
+the resulting set of tableaux.
 
 \name{Yinsong Chen} and \name{Vladislav Kargin} study ribbon tilings of large
 rectangles and fixed-width strips \cite{ChenKargin2023x}.  For order-$n$
@@ -113,25 +145,30 @@ $n\leq 8$ and produce the corresponding generating functions.
 
 \subsection[kRibbonTableaux]{$k$-ribbon tableaux}
 
-There is a semi-standard version of border strip tableaux,
-called \defin{$k$-ribbon tableaux}. Let $k \geq 1$ be an integer.
-A \defin{$k$-horizontal strip} is a \hyperref[skewShapeDefinition]{skew shape} formed by a 
-disjoint union of $k$-ribbons such that all their heads are in different columns.
-A \defin{$k$-ribbon tableau} of shape $\lambda/\mu$ and weight $\nu$, 
-is a sequence of shapes 
-\[
-\mu = \mu^0 \subseteq \mu^1 \subseteq \dotsb \subseteq \mu^{\ell} = \lambda
-\]
-such that each $\mu^{i+1}/\mu^{i}$ is a horizontal $k$-ribbon
-consisting of $\nu_i$ ribbons labeled $i$.
-This definition is from \cite{Oguz2020}; see \cite{Descouens2008} for an alternative
-way to phrase this.
+In a semistandard version called \defin{$k$-ribbon tableaux},
+every ribbon has $k$ boxes, and several ribbons may share a label.
+Here the weight counts ribbons of each label.
 
-We let $\SSYT^{(k)}(\lambda/\mu,\nu)$ denote the set of $k$-ribbon tableaux of shape $\lambda/\mu$
-and weight $\nu$. Moreover, we let $K^{(k)}_{\lambda/\mu,\nu}$ be the cardinality of this set.
-Note that for $k=1$ we recover the set of
-\hyperref[semistandardYoungTableau]{semistandard Young tableaux}, and the
-\hyperref[kostkaCoefficient]{Kostka coefficients}.
+A \defin{$k$-horizontal strip} is a
+\hyperref[skewShapeDefinition]{skew shape} tiled by $k$-ribbons
+whose \hyperref[ribbonHead]{heads} lie at the tops of their
+respective columns in the skew shape. We draw the first row at the
+top, so the head is the northeast end of the ribbon.
+
+A \defin{$k$-ribbon tableau} of shape $\lambda/\mu$ and weight
+$\nu=(\nu_1,\dotsc,\nu_\ell)$ is a chain
+\[
+ \mu=\mu^0\subseteq\mu^1\subseteq\dotsb\subseteq\mu^\ell=\lambda
+\]
+in which $\mu^i/\mu^{i-1}$ is a $k$-horizontal strip of $\nu_i$
+ribbons labeled $i$ \cite{Oguz2020,DesarmenienLeclercThibon1994}.
+See also \cite{Descouens2008} for another description.
+
+Write $\SSYT^{(k)}(\lambda/\mu,\nu)$ for the set of these tableaux
+and $K^{(k)}_{\lambda/\mu,\nu}$ for its cardinality. For $k=1$ we
+recover \hyperref[semistandardYoungTableau]{semistandard Young tableaux}
+and the \hyperref[kostkaCoefficient]{Kostka coefficients}. For
+$\nu=(1^m)$ we recover $\BST(\lambda/\mu,k)$.
 
 \name{Florence Maas-Gariépy} and \name{Rebecca Patrias} introduce
 set-valued domino tableaux and shifted set-valued domino tableaux
@@ -156,7 +193,9 @@ $\SSYT^{(3)}(4422,1111)$ where we have put the label of each $3$-ribbon on its h
   \svgimg[width=0.1\textwidth]{svg-images/ribbon-tableau-6.svg}{The last of six 3-ribbon tableaux with shape 4422 and weight 1111.}
 \end{figure}
 
-The following figure shows the elements in $\SSYT^{(3)}(4422,211)$.
+For weight $(2,1,1)$ the two ribbons labeled $1$ must form a single
+$3$-horizontal strip. The three tableaux in $\SSYT^{(3)}(4422,211)$
+are shown below.
 \begin{figure}
   \svgimg[width=0.1\textwidth]{svg-images/ribbon-tableau-7.svg}{The first of the three 3-ribbon tableaux with shape 4422 and weight 211.}
   \svgimg[width=0.1\textwidth]{svg-images/ribbon-tableau-8.svg}{The second of the three 3-ribbon tableaux with shape 4422 and weight 211.}
@@ -169,30 +208,47 @@ The notion of $k$-ribbon tableaux appears frequently when studying \hyperref[ple
 \hyperref[prelimEvalAtRootsOfUnity]{evaluations at roots of unity}, and in
 the study of \hyperref[lltPolynomialDefinition]{LLT polynomials}.
 
-We have \cite[p. 29]{DesarmenienLeclercThibon1994} that
+All standard $k$-ribbon tableaux of a given skew shape have the
+same sign. Write $\varepsilon_k(\lambda/\mu)$ for this sign,
+or zero if there is no such tableau. Multiplication by a
+\hyperref[plethysm]{plethysm} gives the expansion
+\cite[p.~29]{DesarmenienLeclercThibon1994}
 \[
- \schurS_\nu[ \powerSum_k \circ \completeH_\mu ] = \sum_{\lambda}
- \epsilon_k(\lambda/\mu) K^{(k)}_{\lambda/\nu,\mu} \schurS_\lambda.
+ \begin{aligned}
+ &\schurS_\mu\cdot(\powerSum_k\circ\completeH_\nu)\\
+ &\quad=\sum_\lambda\varepsilon_k(\lambda/\mu)
+ K^{(k)}_{\lambda/\mu,\nu}\schurS_\lambda.
+ \end{aligned}
 \]
+For $\nu=(1)$ this adds a single $k$-ribbon, as in the
+\hyperref[murnaghanNakayamaRule]{Murnaghan--Nakayama rule}.
 
-
-\begin{theorem}[See \cite[p.29]{DesarmenienLeclercThibon1994}]
-Let $\lambda/\mu$ be a skew shape and $\nu$ a
-\hyperref[weakCompositionDefinition]{weak composition}.
-Let $\xi$ be a primitive $j^\thsup$ root of unity.
-Then
- \[
-  K^{(j)}_{\lambda/\mu,\nu} =  (-1)^{|\nu|(j-1)}\varepsilon_k(\lambda/\mu) K_{\lambda/\mu,\nu^j}(\xi),
- \]
-where $K_{\lambda/\mu,\nu^j}(q)$ is a \hyperref[kostkaFoulkes]{Kostka--Foulkes polynomial}.
+\begin{theorem}[See \cite[p.~29]{DesarmenienLeclercThibon1994}]
+Let $\lambda/\mu$ be a skew shape of size $k|\nu|$, where $\nu$ is a
+\hyperref[weakCompositionDefinition]{weak composition}. Write $\nu^k$
+for the partition obtained by repeating each part $k$ times,
+discarding zeros and sorting. For a primitive $k$th root of unity $\xi$,
+\[
+ K^{(k)}_{\lambda/\mu,\nu}
+ =(-1)^{|\nu|(k-1)}\varepsilon_k(\lambda/\mu)
+ K_{\lambda/\mu,\nu^k}(\xi),
+\]
+where $K_{\lambda/\mu,\nu^k}(q)$ is the skew
+\hyperref[kostkaFoulkes]{Kostka--Foulkes polynomial}.
 \end{theorem}
-For example, $K_{4422,2^31^31^3}(q)$ is given by
+
+For example, the polynomial $K_{4422,2^31^31^3}(q)$ is
 \begin{align*}
- &q^{25}+q^{24}+4 q^{23}+5 q^{22}+10 q^{21}+13 q^{20}+21 q^{19}+ \\
- &24 q^{18}+33 q^{17}+34 q^{16}+39 q^{15}+36 q^{14}+36 q^{13}+ \\
- &27 q^{12}+23 q^{11}+14 q^{10}+9 q^9+4 q^8+2 q^7
+ &q^{25}+q^{24}+4q^{23}+5q^{22}\\
+ &\quad+10q^{21}+13q^{20}+21q^{19}\\
+ &\quad+24q^{18}+33q^{17}+34q^{16}\\
+ &\quad+39q^{15}+36q^{14}+36q^{13}\\
+ &\quad+27q^{12}+23q^{11}+14q^{10}\\
+ &\quad+9q^9+4q^8+2q^7.
 \end{align*}
-and it evaluates to $-3$ at $q=e^{2\pi i/3}$, so $K^{(3)}(4422,211)=3$.
+At $\xi=e^{2\pi i/3}$, grouping exponents modulo three gives
+$110+113\xi+113\xi^2=-3$. The shape has $3$-sign $-1$, so
+$K^{(3)}_{4422,211}=3$ as in the figure.
 
 
 
@@ -222,7 +278,8 @@ with the following properties.
 is injective, and $|\lambda|  = |\widetilde{\lambda}| + \ell |\lambda^0| + \dotsb  + \ell |\lambda^{\ell-1}|$.
 This explains the usage of the word \emph{quotient}.
 \item 
-Conjugating $\lambda$ conjugates the core and all partitions in the quotient.
+Conjugation conjugates the core and each quotient partition,
+with a permutation of the components that depends on their indexing.
 \end{itemize}
 
 Conventions for ordering the entries of the $\ell$-tuple differ by a
@@ -233,14 +290,15 @@ For several methods of computing the quotient, see
 In the next example we use the boundary of the Young diagram.
 
 \begin{example}[Computing the quotient]
-Let $\lambda = 8766641$ and $\ell=3$. We label the path outlining the partition
-as follows. Each east step is labeled with the content (row index minus column index)
-of the box above it, while north steps are labeled with the content of the box to its right.
-We only consider the remainder of the content mod $\ell$, which gives the labeling as in the figure.
+Let $\lambda=8766641$ and $\ell=3$. Follow the southeast boundary
+from southwest to northeast. Label each east step under column $c$
+by $c-\lambda'_c$, and each north step beside row $r$ by
+$\lambda_r-r+1$, reducing both labels modulo $\ell$.
+These are the contents (column minus row) of the box just above
+an east step and the box just to the right of a north step.
 
-To find $\lambda^j$, simply consider all boxes in $\lambda$, such that the label of the horizontal step in the same row,
-and the vertical step in the same column are both labeled $j$.
-After removing empty columns and rows, these boxes form the shape $\lambda^j$.
+To obtain $\lambda^j$, keep the boxes whose row and column both
+carry label $j$, then remove the empty rows and columns.
 \begin{figure}
 \svgimg[width=0.4\textwidth]{svg-images/partition-quotient.svg}{A partition and the 3-quotient}
 
@@ -249,19 +307,21 @@ After removing empty columns and rows, these boxes form the shape $\lambda^j$.
 \ytableaushort{{\;}{\;},{\;},{\;}}
 \end{figure}
 
-The $3$-quotient of $\lambda$ is therefore $(33,\;2,\; 211)$ in this case.
-For example, $\lambda^0$ has shape $33$ as the boxes marked $\blacksquare$ form this shape.
+The $3$-quotient is $(33,2,211)$. For instance, rows $2,4$ and
+columns $1,3,5$ carry label zero. Their six intersections, marked
+$\blacksquare$, give $\lambda^0=(3,3)$.
 
-The partition $\lambda$ defines a binary word, by considering the outline,
-starting from the first column. A vertical step is represented by a 0, and a horizontal one by a $1$.
-In this case, we have the word $\dotsc0010111011000101011\dotsc$.
-Taking every third entry in this word gives the outline associated to one of the $\lambda^j$ ---
-this can easily be seen from the above definition of quotient.
+Equivalently, record a north step as $0$ and an east step as $1$.
+With vertical and horizontal extensions at the two ends the boundary
+word is $\dotsc0010111011000101011\dotsc$. Each step increases
+the boundary label by one modulo three. Reading every third step
+therefore gives the outline of one quotient partition.
 \end{example}
 
 
-The quotient map extends to the so-called \hyperref[littlewoodMap]{Littlewood quotient map} described below.
-The name \emph{Littlewood map} appears in \cite[p.92]{qtCatalanBook} so I stick with that.
+We use the name \emph{Littlewood map} for the extension to tableaux
+described \hyperref[littlewoodMap]{below}, following
+\cite[p.~92]{qtCatalanBook}.
 
 See also the article \cite{BrunatNath2019}, which explores the quotient map from 
 a \hyperref[prelimPartitions]{Frobenius coordinate} perspective.
@@ -270,12 +330,19 @@ a \hyperref[prelimPartitions]{Frobenius coordinate} perspective.
 
 \subsection[littlewoodMap]{Littlewood's quotient map}
 
-The \defin{Littlewood quotient map} sends an element in $\BST(\lambda,\ell)$
-to an $\ell$-tuple $(T_0,\dotsc,T_{\ell-1})$ of \hyperref[standardYoungTableau]{standard Young tableaux},
-but where the entries $1,2\dotsc,$ are distributed among the tableaux.
-The shape of $T_j$ is $\lambda^j$, the $j^\thsup$ element in the $\ell$-quotient of $\lambda$.
+Let $\widetilde\lambda$ be the $\ell$-core of $\lambda$.
+The \defin{Littlewood quotient map} is a bijection from
+$\BST(\lambda/\widetilde\lambda,\ell)$ to tuples
+$(T_0,\dotsc,T_{\ell-1})$ of shapes
+$(\lambda^0,\dotsc,\lambda^{\ell-1})$. The labels
+$1,\dotsc,(|\lambda|-|\widetilde\lambda|)/\ell$ occur once each
+across the tuple. Within each component the rows and columns increase
+strictly, so renumbering its entries in order gives a
+\hyperref[standardYoungTableau]{standard Young tableau}.
 
-It is easiest to explain the map with an example.
+Starting at the core, add the ribbons in label order. Each addition
+adds one box to a single quotient partition. Put the label of the
+ribbon into this new box \cite[pp.~29--30]{DesarmenienLeclercThibon1994}.
 
 \begin{example}
 Let $\lambda = 8766641$ and $\ell=3$. The $3$-core of $\lambda$ is $(2)$,
@@ -297,18 +364,20 @@ and the $3$-quotient is $(33,\;2,\; 211)$.
 \end{ytableau}
 \end{figure}
 
-The figure shows a border-strip tableau $B$, where the label has been written in each strip.
-Recall that the content of a box $(r,c)$ is given by $c-r$.
-In each strip, there is a unique box with minimal content --- this is where the label has been written.
-Each label has a content whose remainder is in $\{0,1,\dotsc,\ell-1\}$, mod $\ell$.
-Labels whose content-remainder is $j$ are in correspondence with boxes in $T_j$.
-Furthermore, labels with the same content in $B$ also have the same content in $T_j$.
+The figure shows a border-strip tableau $B$ of shape
+$\lambda/(2)$. Each label is written at the
+\hyperref[ribbonTail]{tail}, the box of minimal content $c-r$.
+With our ordering of the quotient, the residue of this content
+modulo $\ell$ specifies the component $T_j$. Labels on the same
+content diagonal go to a common diagonal in that component.
 
-For example, the strips with labels in $\{1,2,3,8,11,12\}$ have content-remainder $0$,
-and are therefore the labels in $T_0$.
+For example, the tails of the strips labeled $1,2,3,8,11,12$
+have contents divisible by three, so these labels appear in $T_0$.
 \end{example}
 
-
+In the code below the component order depends on the length of the
+input list. For a skew shape, pad the two partitions with zeros to
+the same length before computing their quotients.
 \begin{lstlisting}
 (* This code follows the description in [Macdonald1995] *)
 PartitionCore[lam_List, d_Integer] := 
@@ -383,40 +452,57 @@ see \cite{Wildon2018}.
 
 \subsection[borderStripHookFormulas]{Hook formulas for border strip tableaux}
 
-Using Littlewood's \hyperref[littlewoodMap]{quotient map} the following result follows.
+Write $d$ for the ribbon size and $\ell$ for the number of ribbons.
+A straight shape $\mu\vdash d\ell$ admits such a tableau precisely
+when its $d$-core is empty. Otherwise $|\BST(\mu,d)|=0$.
 
 \begin{theorem}[Hook formula for border-strip tableaux, see \cite{JamesKerber1984,FominLulov1997}]
-Let $\mu \vdash d\ell$. Then 
+Suppose $\mu\vdash d\ell$ has empty $d$-core and
+\hyperref[partitionQuotient]{$d$-quotient}
+$(\mu^0,\dotsc,\mu^{d-1})$. Set $a_j=|\mu^j|$. Then
 \[
-|\BST(\mu,\ell)| = \binom{\ell}{|\mu^0|,|\mu^1|,\dotsc,|\mu^d|} f^{\mu^0} f^{\mu^1}\dotsm f^{\mu^{d-1}},
+ |\BST(\mu,d)|=
+ \binom{\ell}{a_0,\dotsc,a_{d-1}}\prod_{j=0}^{d-1}f^{\mu^j}.
 \]
-where the $\mu^j$ are the partitions in the \hyperref[partitionQuotient]{$d$-quotient} of $\mu$.
 \end{theorem}
-There are analogs of this formula for shifted shapes as well as for trees.
 
+Indeed, the \hyperref[littlewoodMap]{Littlewood map} lets us first
+choose the labels for each component and then fill each component
+in $f^{\mu^j}$ ways. There are analogues for shifted shapes and trees.
 
-The above formula can also be phrased as follows.
 \begin{theorem}[The modular hook formula, see \cite{FominLulov1997}]
-Let $\mu \vdash d\ell$. Then 
+For $\mu\vdash d\ell$ with empty $d$-core, the same count is
 \[
-|\BST(\mu,\ell)| = \frac{d!}{\prod_{\substack{s \in \mu \\ \ell | h(s) } } h(s)/\ell }
+ |\BST(\mu,d)|=\frac{\ell!}{\prod_{s\in\mu,\ d\mid h(s)}(h(s)/d)},
 \]
-where the product is over all boxes in $\mu$ such that the hook value is divisible by $\ell$.
+where $h(s)$ is the hook length at $s$.
 \end{theorem}
-A $q$-analog of this formula is given in \cite{MendesLindbloomAirey2019}.
+
+For $\mu=(4,4,2,2)$ the hook lengths divisible by three are
+$6,3,6,3$. Thus the number of standard $3$-ribbon tableaux is
+$4!/(2\cdot1\cdot2\cdot1)=6$, as in the
+\hyperref[kRibbonTableaux]{example above}.
+See \cite[Sec.~5]{Swanson2018} for another proof of the modular
+hook formula and \cite{MendesLindbloomAirey2019} for a $q$-analogue.
 
 
 
 \begin{theorem}[See \cite[Corollary 9]{White1983} and \cite[Thm. 2.7.27]{JamesKerber1984}]
-Let $\lambda \vdash d\ell$. Then 
-$|\BST(\lambda,d)| = |\chi^{\lambda}(d^\ell)|$.
-In other words, the \hyperref[schurMurnaghanNakayama]{Murnaghan--Nakayama rule} is cancellation-free.
+Let $\lambda\vdash d\ell$. Then
+$|\BST(\lambda,d)|=|\chi^\lambda(d^\ell)|$.
+In other words, the \hyperref[schurMurnaghanNakayama]{Murnaghan--Nakayama rule}
+is cancellation-free for equal parts.
 
-In fact, \cite[Thm. 2.7.27]{JamesKerber1984} is the following statement.
-Let $\lambda \vdash d\ell + m$ where the $d$-core $\widetilde{\lambda}$ has size $m$.
-Suppose $\sigma \in \symS_n$ such that the type of $\sigma$ is $d^\ell,\mu$ where $\mu \vdash m$.
-Then
+More generally, let $\lambda\vdash d\ell+m$ have $d$-core
+$\widetilde\lambda$ of size $m$, and put $D=\lambda/\widetilde\lambda$.
+For $\mu\vdash m$, we have \cite[Thm.~2.7.27]{JamesKerber1984}
 \[
-\chi^{\lambda}(\sigma) = \sign(\sigma) |\BST(\lambda/\tilde{\lambda},d)| \chi^{\tilde{\lambda}}(\mu) .
+ \chi^\lambda(d^\ell,\mu)
+ =\varepsilon_d(D)\,|\BST(D,d)|\,\chi^{\widetilde\lambda}(\mu).
 \]
 \end{theorem}
+
+For instance, $(2,1)$ is a single $3$-ribbon of height one.
+Its ribbon sign is $-1$, although a three-cycle has permutation
+sign $+1$. The ribbon sign gives
+\hyperref[mnStandardExample]{$\chi^{(2,1)}_{(3)}=-1$}.

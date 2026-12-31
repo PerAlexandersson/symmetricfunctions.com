@@ -6,21 +6,52 @@ rule.}
 \section[murnaghanNakayamaRule]{The Murnaghan--Nakayama rule}
 
 
-The expansion of \hyperref[schurS]{Schur polynomials} in the
-\hyperref[powerSum]{power-sum} basis gives the
-irreducible \hyperref[representationCharacter]{characters of the symmetric group} as coefficients:
-\begin{equation*}
- \schurS_\lambda(\xvec) 
-  = \sum_{\mu} \frac{\chi^{\lambda}_{\mu}}{z_\mu} \powerSum_{\mu}(\xvec)
-  = \sum_{\mu} \frac{\powerSum_{\mu}(\xvec)}{z_\mu} \sum_{T \in \BST(\lambda,\mu)} (-1)^{\mathrm{ht}(T)}
-\end{equation*} 
-where the sum is taken over \hyperref[borderStripTableaux]{border strip
-tableaux} of shape $\lambda$ and weight $\mu$.
+Let $\lambda,\mu\vdash n$. We write $\chi^\lambda_\mu$ for the
+\hyperref[representationCharacter]{character} of the
+\hyperref[spechtModules]{Specht module} $S^\lambda$ at cycle type
+$\mu$. The \defin{Murnaghan--Nakayama rule}\label{murnaghanNakayamaRuleDefinition}
+computes this integer as a signed sum
+\cite{Murnaghan1937,Nakayama1940},
+\[
+ \chi^\lambda_\mu=\sum_{T\in\BST(\lambda,\mu)}(-1)^{\ht(T)}.
+\]
+We sum over \hyperref[borderStripTableaux]{border strip tableaux}
+of shape $\lambda$ and weight $\mu$. The boxes labeled $i$ form a
+\hyperref[borderStrip]{border strip} of size $\mu_i$. Its height
+is the number of rows it meets minus one, and $\ht(T)$ is the sum
+of the strip heights.
+
+\begin{example}[The three cycle types in $\symS_3$]
+\label{mnStandardExample}
+Take $\lambda=(2,1)$. We can read the signs directly from the
+\hyperref[borderStripStandardExample]{possible fillings}.
+\begin{itemize}
+\item For $1^3$ each box is a separate strip. The two standard
+tableaux both have height zero, so $\chi^{(2,1)}_{1^3}=2$.
+\item For $(2,1)$ the two boxes labeled $1$ form either a horizontal
+domino or a vertical domino. The singleton contributes height zero.
+Thus $\chi^{(2,1)}_{(2,1)}=1-1=0$.
+\item For $(3)$ the entire shape is one strip of height one, so
+$\chi^{(2,1)}_{(3)}=-1$.
+\end{itemize}
+These are the \hyperref[spechtStandardExample]{traces on $S^{(2,1)}$}.
+Dividing each by its \hyperref[prelimPartitionStatistics]{centralizer
+size} gives the \hyperref[frobeniusStandardExample]{power-sum expansion}
+$\schurS_{(2,1)}=(\powerSum_1^3-\powerSum_3)/3$.
+\end{example}
+
+The same calculation works in every degree. The
+\hyperref[frobeniusCharacteristic]{Frobenius characteristic} expresses
+\hyperref[schurS]{Schur functions} in the
+\hyperref[powerSum]{power-sum basis} as
+\[
+ \schurS_\lambda=\sum_{\mu\vdash n}
+ \frac{\chi^\lambda_\mu}{z_\mu}\powerSum_\mu.
+\]
+
 
 \begin{example}[Computing $\chi^{332}_{3221}$]
 We compute $\chi^{\lambda}_{\mu}$ for $\lambda=332$ and $\mu=3221$.
-The height of a \hyperref[borderStrip]{border strip} is the number of rows it meets, minus one,
-and $\mathrm{ht}(T)$ is the sum of the heights of the strips in $T$.
 There are six border strip tableaux in $\BST(332,3221)$.
 In the figure below, thick lines separate the strips, the strips of
 positive height are shaded, and under each tableau we write
@@ -39,16 +70,18 @@ Four tableaux have sign $+1$ and two have sign $-1$, so
 \end{example}
 
 
-Another way to phrase the Murnaghan--Nakayama rule is the following:
-\begin{equation*}
-\powerSum_r(\xvec) \schurS_\lambda(\xvec) = \sum_{\mu} (-1)^{\mathrm{ht}(\mu/\lambda)} \schurS_\mu(\xvec)
-\end{equation*} 
-where the sum ranges over all $\mu$ such that $\mu/\lambda$ is a border-strip with $r$ boxes.
-The combinatorial rule was first stated in \cite{Murnaghan1937,Nakayama1940}.
-
-A completely combinatorial proof of the
-\defin{Murnaghan--Nakayama rule}\label{murnaghanNakayamaRuleDefinition}
-is provided in \cite{Mendes2019}, using only a sign-reversing involution.
+Equivalently, multiplication by $\powerSum_r$ adds a border strip
+of size $r$ in all possible ways,
+\[
+ \powerSum_r\schurS_\lambda=
+ \sum_\nu(-1)^{\ht(\nu/\lambda)}\schurS_\nu,
+\]
+where $\nu/\lambda$ runs over such strips.
+Starting with $1=\schurS_\varnothing$ and multiplying successively
+by $\powerSum_{\mu_1},\powerSum_{\mu_2},\ldots$ builds a tableau
+one strip at a time. The signs multiply to $(-1)^{\ht(T)}$.
+For a combinatorial proof by a sign-reversing involution, see
+\cite{Mendes2019}.
 
 \name{Stephan Pfannerer} gives a descent refinement of the
 Murnaghan--Nakayama rule for border-strip tableaux
@@ -56,19 +89,19 @@ Murnaghan--Nakayama rule for border-strip tableaux
 while recovering the classical rule after summing over the refined statistic.
 
 
-We can also write the power-sum expansion as the average
-\begin{equation*}
- \schurS_\lambda(\xvec) 
-  = \frac{1}{n!} \sum_{\sigma \in \symS_n} \chi^{\lambda}(\sigma) \powerSum_{\text{type}(\sigma)}(\xvec).
-\end{equation*}
-
-The characters $\chi^{\lambda}_{\mu}$ also show up in the Schur expansion of
-power-sum symmetric functions.
-\begin{equation*}
- \powerSum_\mu(\xvec) =  \sum_{\lambda} \chi^{\lambda}_{\mu} \schurS_{\lambda}(\xvec).
-\end{equation*}
-This is a consequence of the fact that the characters are orthogonal, so
-inverting the transition matrix is essentially transposition.
+The factor $1/z_\mu$ in the Schur expansion in power sums comes from
+grouping the terms of the character average by cycle type,
+\[
+ \schurS_\lambda=\frac{1}{n!}\sum_{\sigma\in\symS_n}
+ \chi^\lambda(\sigma)\powerSum_{\mathrm{type}(\sigma)}.
+\]
+In the opposite direction, repeated strip addition gives
+\[
+ \powerSum_\mu=\sum_{\lambda\vdash n}\chi^\lambda_\mu\schurS_\lambda.
+\]
+Indeed, $\langle\powerSum_\mu,\powerSum_\mu\rangle=z_\mu$ in the
+\hyperref[hallInnerProduct]{Hall inner product}, so the factor
+$1/z_\mu$ cancels when we pair with $\powerSum_\mu$.
 
 \name{Karlee J. Westrem} studies character sums over the multiset
 $\operatorname{Ev}(\lambda)$ obtained from a partition $\lambda$ by replacing
@@ -107,21 +140,29 @@ where $\ell$ is at least the number of parts of $\lambda$.
 
 \subsection[mnRecursion]{Murnaghan--Nakayama recursion}
 
-One can reformulate the Murnaghan--Nakayama rule as a recursive rule,
-see e.g. \cite[Sec.~2.4.4]{JamesKerber1984}.
-
-Let $\lambda \vdash n$ and $\mu \vdash n-m$.
+The power sums commute, so we may choose any part $m$ of the cycle
+type and add its strip last. Reading the construction backwards gives
+the recursion in \cite[Sec.~2.4.4]{JamesKerber1984}.
+For $\lambda\vdash n$, $1\leq m\leq n$ and $\mu\vdash n-m$,
 \[
-\chi^{\lambda}(\mu,m) = \sum_{\nu} (-1)^{\mathrm{ht}(\lambda /\nu)} \chi^{\nu}(\mu)
+ \chi^\lambda(\mu,m)
+ =\sum_\nu(-1)^{\ht(\lambda/\nu)}\chi^\nu(\mu).
 \]
-where the sum ranges over all $\nu$ such that $\lambda/\nu$ is a border-strip of size $m$.
+Here $\lambda/\nu$ runs over the removable border strips of size
+$m$, and $\chi^\varnothing(\varnothing)=1$. If there are no such
+strips, the value is zero.
+
+For instance, removing a domino first from $(2,1)$ would have to
+leave the northwest box. The two other boxes meet only at a corner,
+so no domino is removable. This recovers
+$\chi^{(2,1)}_{(2,1)}=0$ without cancellation.
 
 \begin{example}[One step of the recursion]
 We compute $\chi^{332}_{3221}$ again, now with the recursion.
-Since $\chi^{\lambda}$ is a class function, we may list the parts of $3221$
-in any order, and we take $\mu=221$ and $m=3$.
-The figure shows the only \hyperref[borderStrip]{border strip} with three boxes that can be
-removed from $332$; it has height $1$ and leaves $\nu=311$.
+To remove a strip of size $3$ first we order the parts as
+$(2,2,1,3)$, so $\mu=221$ and $m=3$. The figure shows the only
+removable \hyperref[borderStrip]{border strip} of size three.
+It has height $1$ and leaves $\nu=311$.
 \begin{figure}
 \svgimg[width=0.4\textwidth]{svg-images/mnRecursionStep.svg}{The diagram
 of 332 with the border strip of three boxes in rows two and three marked,
@@ -137,36 +178,36 @@ Hence $\chi^{311}_{221}=-2$ and
 \[
  \chi^{332}_{3221} = (-1)^{1}\chi^{311}_{221} = 2,
 \]
-as in the previous example.
+Changing the order of the parts reduced the six tableaux above
+to two without changing the signed sum.
 \end{example}
 
 
 
 \subsection[roichmanChi]{Y. Roichman's formula}
 
-Y. Roichman has an alternative way of expressing the coefficients
-$\chi^{\lambda}_{\mu}$.  This generalizes to so-called
-Kazhdan--Lusztig characters; see \cite{Roichman1997} and
-\cite{Roichman1999}.
+Roichman's formula uses the descents of standard Young tableaux
+\cite{Roichman1997,Roichman1999}. It extends to Kazhdan--Lusztig
+characters. For a tableau $Q$, let $D=\DES(Q)$ consist of those
+$i$ for which $i+1$ lies in a lower row than $i$. Let $B(\mu)$
+be the set of partial sums of $\mu$, including $n$.
+
 \begin{theorem}[Y. Roichman, 1997]
-We have that
+For $\lambda,\mu\vdash n$ we have
 \[
 \chi^{\lambda}_{\mu} = \sum_{Q \in \SYT(\lambda)} \mathrm{weight}_\mu(Q)
 \]
 where
 \[
-\mathrm{weight}_\mu(Q) \coloneqq \prod_{\substack{1 \leq i \leq n \\ i \notin B(\mu)}} f_\mu(i,Q),
-\quad 
-B(\mu) \coloneqq \{ \mu_1 + \dotsb + \mu_r : 1\leq r \leq \length(\mu)\}
+\mathrm{weight}_\mu(Q)=\prod_{i\in[n]\setminus B(\mu)}f_\mu(i,Q),
 \]
-and 
+with
 \[
-f_\mu(i,Q) \coloneqq \begin{cases}
--1 &\text{ if $i+1$ is southwest of $i$} \\
-0  &\text{ if $i+1$ is northeast of $i$, $i+2$ southwest of $i+1$,
-and $i+1 \notin B(\mu)$} \\
-1  & \text{ otherwise}.
-\end{cases}
+ f_\mu(i,Q)=\begin{cases}
+ -1 & i\in D,\\
+ 0 & i\notin D,\ i+1\in D\setminus B(\mu),\\
+ 1 & \text{otherwise}.
+ \end{cases}
 \]
 \end{theorem}
 
@@ -184,7 +225,7 @@ symmetric functions is given by
 \frac{\powerSum_\mu(\xvec)}{z_\mu}
 %
 \sum_{\substack{ T \in \SYT(\lambda) \\  \DES(T) \in U_\mu }}
-(-1)^{\DES(T) \setminus S_\mu}
+(-1)^{|\DES(T) \setminus S_\mu|}
 \,,
 \end{align}
 where $S_\mu$ and $U_\mu$ are defined in the
@@ -199,9 +240,9 @@ where $S_\mu$ and $U_\mu$ are defined in the
 \name{Gordon James} and \name{Adalbert Kerber}
 \cite[Sec.~2.4.3]{JamesKerber1984}.
 This gives a recursive method of computing $\chi^{\lambda}_{\mu}$.
-The interesting aspect of this recursion is that one computes characters of
-$\symS_n$ by using only character values for $\symS_{n-1}$
-(and not smaller groups as with the Murnaghan--Nakayama recursion).
+It uses values for $\symS_{n-1}$ together with values for $\symS_n$
+at cycle types with a smaller last part. Thus we can compute the
+table one degree at a time.
 
 The following set of relations is enough to compute all
 $\chi^{\lambda}_{\mu}$.
@@ -225,21 +266,20 @@ at the $i^\thsup$ coordinate.
 		\chi^{\lambda - \epsilon_i}_{\mu}.
 \]
 
-\emph{\defin{R. Holmes recursion}\label{holmesCharacterRecursion}}, $m \geq 2$ and
-$(\mu,m)$ a partition, so that $m$ is at most every part of $\mu$:
+For the \defin{R. Holmes recursion}\label{holmesCharacterRecursion},
+let $(\mu,m)$ be a partition with last part $m\geq2$.
+Let $I$ consist of the indices $i$ with $\lambda_i>\lambda_{i+1}$,
+and let $J$ contain the first index of each distinct part of $\mu$.
+For $j\in J$, let $M_j$ be the multiplicity of $\mu_j$ in $\mu$.
+Then
 \[
-	\chi^{\lambda}_{(\mu,m)} = \frac{1}{m-1} \left[
-	
-	\sum_{\substack{ 1 \leq i \leq \length(\lambda) \\ \lambda_i \gt \lambda_{i+1} }}
-		(\lambda_i - i) \chi^{\lambda - \epsilon_i}_{(\mu,m-1)}
-	-
-	\sum_{\substack{ 1 \leq j \leq \length(\mu) \\ \mu_{j-1} \gt \mu_{j} }}
-		M_j \cdot \mu_j \cdot \chi^{\lambda}_{(\mu+\epsilon_j,m-1)}
-	\right].
+\begin{aligned}
+ (m-1)\chi^\lambda_{(\mu,m)}
+ &=\sum_{i\in I}(\lambda_i-i)\chi^{\lambda-\epsilon_i}_{(\mu,m-1)}\\
+ &\quad-\sum_{j\in J}M_j\mu_j
+             \chi^\lambda_{(\mu+\epsilon_j,m-1)}.
+\end{aligned}
 \]
-In the second sum, we use the convention that $\mu_0 = \infty$
-and $M_j$ denotes the number of parts equal to $\mu_j$
-in the partition $(\mu,m-1)$.
 
 
 To speed up computation, one can also add the following special case.
@@ -250,7 +290,9 @@ To speed up computation, one can also add the following special case.
 \]
 where $f^\lambda$ is the number of
 \hyperref[standardYoungTableau]{standard Young tableaux} of shape $\lambda$.
-This quantity can be computed using the \hyperref[partitionCores]{hook formula}.
+This quantity can be computed using the
+\hyperref[hookFormula]{hook formula} and the
+\hyperref[partitionCores]{hook lengths} of $\lambda$.
 
 
 

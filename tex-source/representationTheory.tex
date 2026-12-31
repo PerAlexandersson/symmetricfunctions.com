@@ -8,63 +8,58 @@ of the symmetric group $\symS_n$ and the general linear group $\GL_n$.}
 \subsection[representationDefinition]{Representation of a group}
 
 
-Let $G$ be a group and $V$ a vector space. A
+Let $G$ be a group and $V$ a complex vector space. A
 \defin{representation}\label{groupRepresentation}
-is a map $\rho$ that sends elements in $G$ to linear maps on $V$,
-with the condition that it is compatible with the group structure.
-To be precise, let $\psi_g : V \to V$ be the linear map on $V$ we associate
-with $g \in G$.
-Then
+of $G$ on $V$ is a group homomorphism $\rho:G\to\GL(V)$.
+Writing $gv=\rho(g)v$, we have
 \[
-\psi_{g_1 g_2} = \psi_{g_1} \circ \psi_{g_2} \text{ for all } g_1,g_2 \in G.
+ 1v=v,\qquad (gh)v=g(hv).
 \]
-Thus, a representation is a group homomorphism $\rho : G \to \GL(V)$.
+We also call $V$ a $G$-module.
 
 \begin{example}
-Let $G = \symS_n$ and $V=\setC[x_1,\dotsc,x_n]$.
-Note that $V$ is not finite-dimensional.
-Then we let $G$ act on $V$ by permuting the indices of the variables.
-After choosing a monomial basis of $V$, the map $\rho$ sends a permutation
-$g \in G$ to a \hyperref[permutationMatrixDefinition]{permutation matrix} in $\GL(V)$.
+The symmetric group $\symS_n$ acts on $V=\setC[x_1,\dotsc,x_n]$
+by $\sigma x_i=x_{\sigma(i)}$, extended multiplicatively and linearly.
+Although $V$ is infinite-dimensional, the subspace of homogeneous
+polynomials of each fixed degree is finite-dimensional and invariant.
+In its monomial basis each $\sigma$ acts by a
+\hyperref[permutationMatrixDefinition]{permutation matrix}.
 \end{example}
 
 
 \subsection[representationIrreducible]{Irreducible representation}
 
-Let $W \subset V$ be a subspace and let $\rho:G \to \GL(V)$ be a representation.
-If $\rho(g)w \in W$ for all $w \in W$, then we say that $W$ is $G$-invariant.
-
-If the only $G$-invariant subspaces of $V$ are $V$ itself and $\{0\}$, then
-we say that $\rho$ is an
+A subspace $W\subseteq V$ is $G$-invariant if $\rho(g)w\in W$ for
+every $g\in G$ and every $w\in W$. If $V\ne\{0\}$ and its only
+$G$-invariant subspaces are $V$ and $\{0\}$, we call $\rho$ an
 \defin{irreducible representation}\label{irreducibleRepresentationDefinition}.
 
-For a finite group $G$ over $\setC$, every finite-dimensional representation
-can be decomposed as a direct sum of irreducible representations.  That is, if
-$\rho: G \to \GL(V)$ is such a representation, we can write
-$V = V_1 \oplus \dotsb \oplus V_k$ such that for every $i$ we have
-\[
-\rho(g) v \in V_i \; \text{ for all }\; v \in V_i
-\]
-and the restricted representation on $V_i$ is irreducible.
+For a finite group $G$ over $\setC$, every finite-dimensional
+representation decomposes into irreducibles. We can write
+$V=V_1\oplus\dotsb\oplus V_k$ with each $V_i$ invariant and
+the action on each $V_i$ irreducible.
 
 
 \subsection[representationTensorProduct]{Tensor products}
 
-If $\rho_1$ and $\rho_2$ are two representations of $G$, sending group
-elements to elements in $\GL(V)$ and $\GL(W)$, then we define the
-\defin{tensor product of representations}\label{tensorProductRepresentationDefinition}
-as the map
-sending $g$ to the tensor product of the individual images:
+For representations $\rho_1$ on $V$ and $\rho_2$ on $W$ of the same
+group $G$, the \defin{tensor product of representations}\label{tensorProductRepresentationDefinition}
+is the action on $V\otimes W$ given on simple tensors by
 \[
-(\rho_1 \otimes \rho_2)(g) \coloneqq (\rho_1(g) \otimes \rho_2(g))
+ g(v\otimes w)=\rho_1(g)v\otimes\rho_2(g)w.
 \]
 
 \subsection[representationCharacter]{Character}
 
-Let $\rho: G \to \GL(V)$ be a representation of $G$.
-Then the \defin{character}\label{representationCharacterDefinition} is the
-map $\chi_{\rho}:G \to \setC$, defined as
-$\chi_{\rho}(g) \coloneqq \operatorname{tr}(\rho(g))$.
+For a finite-dimensional representation $\rho:G\to\GL(V)$, the
+\defin{character}\label{representationCharacterDefinition}
+is the function $\chi_\rho:G\to\setC$ given by
+\[
+ \chi_\rho(g)=\operatorname{tr}(\rho(g)).
+\]
+Conjugate matrices have the same trace, so $\chi_\rho$ is a class
+function. In particular, $\chi_\rho(1)=\dim V$. Direct sums add
+characters and tensor products multiply them pointwise.
 
 A character is irreducible if it is the character of an
 \hyperref[representationIrreducible]{irreducible representation}.
@@ -72,40 +67,75 @@ A character is irreducible if it is the character of an
 
 \section[SnRepresentationTheory]{Representation theory of $\symS_n$}
 
-It is very common to consider $\symS_n$ acting on some vector space.
-This is then an $\symS_n$-module, and a representation of $\symS_n$.
+Two permutations are conjugate precisely when they have the same
+cycle type. Thus the character of an $\symS_n$-module $M$ has
+one value $\chi_M(\mu)$ for each partition $\mu\vdash n$.
 
-As a typical example of $\symS_n$-modules, we have the
-\hyperref[spechtModules]{Specht modules}.
+The irreducible complex modules are the
+\hyperref[spechtModules]{Specht modules} $S^\lambda$, indexed by
+partitions $\lambda\vdash n$ \cite{Sagan2001}. We write
+$\chi^\lambda(\mu)$ or $\chi^\lambda_\mu$ for the value of the
+character of $S^\lambda$ at cycle type $\mu$.
 
 
 \subsection[frobeniusCharacteristic]{Frobenius characteristic}
 
-Let $\chi$ be a class function on $\symS_n$.
-We then define the \defin{Frobenius characteristic}
+Let $\chi$ be a class function on $\symS_n$. For $\mu\vdash n$,
+write $m_i$ for the number of parts of size $i$. There are $n!/z_\mu$
+permutations of type $\mu$, where
+\hyperref[prelimPartitionStatistics]{$z_\mu=\prod_i i^{m_i}m_i!$}.
+Grouping the permutations by type gives the
+\defin{Frobenius characteristic}
 (or \defin{Frobenius image}\label{frobeniusImage})
-as the map
 \[
-\frobChar(\chi) \coloneqq \frac{1}{n!} \sum_{\sigma \in \symS_n} \chi(\sigma) \powerSum_\sigma(\xvec)
-= \sum_{\mu} \chi_\mu \frac{\powerSum_\mu(\xvec)}{z_\mu}.
+\begin{aligned}
+ \frobChar(\chi)
+ &=\frac1{n!}\sum_{\sigma\in\symS_n}\chi(\sigma)
+        \powerSum_{\mathrm{type}(\sigma)}\\
+ &=\sum_{\mu\vdash n}\chi(\mu)\frac{\powerSum_\mu}{z_\mu}.
+\end{aligned}
 \]
-This map has the property that for the irreducible characters $\chi^\lambda$ of $\symS_n$,
-which are class functions, we have
-\[
-\frobChar(\chi^\lambda) = \schurS_\lambda(\xvec).
-\]
+We write $\frobChar(M)=\frobChar(\chi_M)$. In particular,
+$\frobChar(S^\lambda)=\schurS_\lambda$.
 
-Note that the \defin{Hilbert series}\label{hilbertSeries}
-can be recovered from the Frobenius characteristic.
-If $M = \bigoplus_k M^k$ is a graded $\symS_n$-module, and
+\begin{example}[From traces to a Schur function]
+\label{frobeniusStandardExample}
+On the \hyperref[spechtStandardExample]{Specht module $S^{(2,1)}$}
+the character $\chi=\chi^{(2,1)}$ counts fixed letters minus one. For each cycle
+type we divide by the centralizer size to get the corresponding
+power-sum coefficient.
 \[
-\frobChar(M) =
-\sum_{k \geq 0} t^k
-\sum_{\lambda \vdash n} a(\lambda,k) \schurS_\lambda(\xvec),
+ \begin{array}{c|r|r|r}
+ \mu&\chi(\mu)&z_\mu&\chi(\mu)/z_\mu\\ \hline
+ 1^3&2&6&1/3\\
+ (2,1)&0&2&0\\
+ (3)&-1&3&-1/3
+ \end{array}
 \]
-then the Hilbert series is given by
+It follows that
 \[
-\sum_{k \geq 0} t^k \sum_{\lambda \vdash n} a(\lambda,k) f^{\lambda},
+ \schurS_{(2,1)}=\frac{\powerSum_1^3-\powerSum_3}{3}.
+\]
+The \hyperref[mnStandardExample]{Murnaghan--Nakayama rule} computes
+the same character values by adding signs. To obtain these values
+by evaluating a symmetric function on permutation eigenvalues, use
+the \hyperref[stableCharacterStandard]{stable character function}
+$\chSym_{(1)}=\powerSum_1-1$.
+\end{example}
+
+\subsubsection[gradedFrobeniusCharacteristic]{Graded modules}
+
+Let $M=\bigoplus_{k\geq0}M^k$ be a graded $\symS_n$-module with
+finite-dimensional graded pieces. Its graded Frobenius characteristic
+records $\frobChar(M^k)$ as the coefficient of $t^k$. If
+\[
+\frobChar(M)=\sum_{k\geq0}t^k
+\sum_{\lambda\vdash n}a(\lambda,k)\schurS_\lambda,
+\]
+then the \defin{Hilbert series}\label{hilbertSeries} is
+\[
+ \sum_{k\geq0}t^k\dim M^k
+ =\sum_{k\geq0}t^k\sum_{\lambda\vdash n}a(\lambda,k)f^\lambda,
 \]
 where $f^\lambda$ is the number of
 \hyperref[prelimTableaux]{standard Young tableaux} of shape $\lambda$.
@@ -141,76 +171,41 @@ symmetric group.
 
 \subsection[computingSnCharacters]{Computing characters of $\symS_n$}
 
-Suppose we have an $\symS_n$-module $M$ and wish to compute its
-\hyperref[frobeniusCharacteristic]{Frobenius characteristic}
-$\frobChar_M(\xvec)$.
-This gives a step-by-step guide (inspired by lecture notes by \name{Mike Zabrocki}).
-
-The same method can be adapted to compute characters for arbitrary finite groups.
+To compute the \hyperref[frobeniusCharacteristic]{Frobenius characteristic}
+of a finite-dimensional module $M$, we need one matrix trace per
+cycle type. We follow the method in lecture notes by \name{Mike Zabrocki}.
 
 \begin{enumerate}
-\item
-We assume that $M$ is the span of some set of polynomials in $\setC[x_1,\dotsc,x_n]$.
-
-\item
-Use linear algebra and find a basis for $M = \langle \bvec_1,\bvec_2,\dotsc,\bvec_d \rangle$.
-
-\item
-For each $\sigma \in \symS_n$, we compute its character $\chi_M(\sigma)$ as follows.
-For each $i \in [d]$, solve the linear system
- \[
- \sigma(\bvec_i) = c_{i1} \bvec_1 + c_{i2} \bvec_2 + \dotsb +  c_{id} \bvec_d.
- \]
- Then $\chi_M(\sigma) \coloneqq c_{11} + c_{22} + \dotsb + c_{dd}$.
- This is a type of trace and independent of the choice of basis.
-
- It is in fact sufficient to compute $\chi_M(\sigma)$ for each type $\mu$,
- as $\chi_M(\sigma)=\chi_M(\tau)$ whenever $\sigma$ and $\tau$ have the same cycle type.
-
-
-\item
-
-Now that we have computed $\chi_M(\sigma)$, we use the above formula and get that
+\item Choose a basis $\bvec_1,\dotsc,\bvec_d$ of $M$. For a polynomial
+span we first check that permuting variable indices preserves the span.
+\item For each partition $\mu\vdash n$, choose one permutation $\sigma$
+of cycle type $\mu$. Express the images in this basis,
 \[
-\frobChar_M(\xvec) = \frac{1}{n!} \sum_{\sigma \in \symS_n} \chi_M(\sigma) \powerSum_\sigma(\xvec).
+ \sigma(\bvec_i)=\sum_{j=1}^d c_{ji}\bvec_j.
 \]
-
-Using the fact that $\frac{n!}{z_\mu}$ is the number of permutations of type $\mu$
-and the above observations, we see that
+Then $\chi_M(\mu)=\sum_i c_{ii}$. This trace is independent of the basis.
+\item Form the sum
 \[
-\frobChar_M(\xvec) = \sum_{\mu \vdash n} \chi_M(\mu) \frac{\powerSum_\mu(\xvec)}{z_\mu},
+ \frobChar(M)=\sum_{\mu\vdash n}\chi_M(\mu)
+                   \frac{\powerSum_\mu}{z_\mu}.
 \]
-where $\chi_M(\mu)$ is the character of some permutation of type $\mu$.
-
-\item
-
-We then have the following relation:
- \[
-  M = \bigoplus_{\lambda \vdash n} \left(S^{\lambda} \right)^{\oplus c_\lambda} \qquad
-  \Longleftrightarrow
-  \qquad
-  \frobChar_M(\xvec) = \sum_{\lambda \vdash n} c_\lambda \schurS_\lambda(\xvec).
- \]
- Here, we have expressed $M$ as a sum of irreducible $\symS_n$-modules, denoted $S^{\lambda}$.
- In particular, we must have that the coefficients $c_\lambda$ are non-negative integers.
- Note that $\dim(S^{\lambda}) = f^\lambda$, the number of
- \hyperref[prelimTableaux]{standard Young tableaux} of shape $\lambda$.
-
+\item Expand the result in Schur functions. Each coefficient
+$c_\lambda$ is the multiplicity of $S^\lambda$ in $M$, so it is a
+nonnegative integer. As a check, $\sum_\lambda c_\lambda f^\lambda=d$,
+where $f^\lambda$ counts \hyperref[prelimTableaux]{standard Young tableaux}.
 \end{enumerate}
 
 In the following polynomial examples, $\symS_n$ acts by permuting variable indices.
 
 \begin{example}
-Let $M = \langle x_1 + x_2 + x_3 \rangle$. This is a one-dimensional vector space,
-and all elements in $\symS_3$ fix $M$.
+Let $M=\langle x_1+x_2+x_3\rangle$. Every element of $\symS_3$
+fixes the spanning vector.
 Thus, $\chi_M(\sigma)=1$ for all $\sigma \in \symS_3$ and
 \[
-\frobChar_M(\xvec)
-=
-\frac{1}{3!} \sum_{\sigma \in \symS_3} \powerSum_\sigma(\xvec)
-= \schurS_{3}(\xvec).
+\frobChar(M)=\frac{\powerSum_1^3+3\powerSum_2\powerSum_1+2\powerSum_3}{6}
+=\schurS_{(3)}.
 \]
-The same thing happens for $M = \langle x_1 x_2 x_3 \rangle$.
+We obtain the same character for $\langle x_1x_2x_3\rangle$.
 \end{example}
 
 \begin{example}
@@ -219,19 +214,19 @@ This is also a one-dimensional vector space,
 but odd permutations change the sign of the basis vector.
 Thus, $\chi_M(\sigma)=\sign(\sigma)$ and
 \[
-\frobChar_M(\xvec)
-=
-\frac{1}{3!}
-\sum_{\sigma \in \symS_3} \sign(\sigma) \powerSum_\sigma(\xvec)
-= \schurS_{111}(\xvec).
+\frobChar(M)=\frac{\powerSum_1^3-3\powerSum_2\powerSum_1+2\powerSum_3}{6}
+=\schurS_{(1^3)}.
 \]
 \end{example}
 
 \begin{example}
-Let $M = \langle x_1 , x_2 , x_3 \rangle$.
-Note that $\langle x_1 + x_2 + x_3 \rangle$ is an invariant subspace.
-
-Then $\frobChar_M(\xvec) = \schurS_{3}(\xvec) + \schurS_{21}(\xvec)$.
+Let $M=\langle x_1,x_2,x_3\rangle$. The invariant line
+$\langle x_1+x_2+x_3\rangle$ has the complementary submodule
+$\langle x_2-x_1,x_3-x_1\rangle$. The latter is the
+\hyperref[spechtStandardExample]{standard representation}, so
+\[
+ \frobChar(M)=\schurS_{(3)}+\schurS_{(2,1)}.
+\]
 \end{example}
 
 
@@ -240,7 +235,8 @@ Let $\Delta = \prod_{1\leq i < j \leq n} (x_j-x_i)$.
 Let $M$ be the module spanned by $\Delta$ and all partial derivatives of all orders of $\Delta$.
 Then the graded Frobenius characteristic is given by
 \[
- \frobChar_M(\xvec) = \sum_{\lambda \vdash n} \schurS_\lambda(\xvec) \sum_{T \in SYT(\lambda)} q^{\maj(T)}.
+ \frobChar(M)=\sum_{\lambda\vdash n}\schurS_\lambda
+ \sum_{T\in\SYT(\lambda)}q^{\maj(T)}.
 \]
 In particular, $M$ has dimension $n!$; as a graded $\symS_n$-module it is
 isomorphic to the \hyperref[coinvariantAlgebra]{coinvariant algebra}.
@@ -532,28 +528,36 @@ For broader lecture notes on representation theory, see
 
 A \defin{representation}\label{glRepresentation} of $\GL_n(\setC)$ is
 a group homomorphism $\phi : \GL_n(\setC) \to \GL_m(\setC)$ for some $m$.
-We will only study the cases when $\phi$ is
-\defin{homogeneous}\label{homogeneousRepresentation}
-and \defin{rational}\label{rationalRepresentation},
-meaning that $\phi(\alpha A) = \alpha^k \phi(A)$
-for some $k \in \setZ$ and all $\alpha \in \setC \setminus \{0\}$.
-The integer $k$ is called the \defin{degree}\label{representationDegree}
-of $\phi$, and if $k\geq 0$, we say that $\phi$ is a
-\defin{polynomial representation}\label{polynomialRepresentation}.
+We call $\phi$ \defin{rational}\label{rationalRepresentation}
+if each entry of $\phi(A)$ is a polynomial in the entries of $A$
+and $\det(A)^{-1}$. If the entries of $A$ alone suffice, we call
+$\phi$ a \defin{polynomial representation}\label{polynomialRepresentation}.
+
+A representation is \defin{homogeneous}\label{homogeneousRepresentation}
+of \defin{degree}\label{representationDegree} $k\in\setZ$ if
+$\phi(\alpha A)=\alpha^k\phi(A)$ for every nonzero scalar $\alpha$.
+For example, the conjugation action on matrices $X\mapsto AXA^{-1}$
+is rational and homogeneous of degree zero. For $n\geq2$, it involves
+the ratio $x_1/x_2$ on diagonal matrices $A=\operatorname{diag}(x_1,\dotsc,x_n)$,
+so it is not polynomial.
 
 As a concrete example, $\phi : \GL_n(\setC) \to \GL_1(\setC)$ defined as
 $\phi(A) = \det(A)$ is a homogeneous polynomial representation of degree $n$.
 
 
 Let $\phi$ be a rational representation of $\GL_n(\setC)$.
-If $A$ has eigenvalues $x_1,\dotsc,x_n$, there is a Laurent polynomial
+On diagonal matrices its eigenvalues are Laurent monomials $x^\alpha$
+with multiplicities $m_\alpha$. The symmetric Laurent polynomial
 \[
-\glChar(\phi)(\xvec) = \sum_{\alpha \in \setZ^n} m_\alpha x^\alpha
+ \glChar(\phi)(\xvec)=\sum_{\alpha\in\setZ^n}m_\alpha x^\alpha
 \]
-called the \defin{character}\label{glCharacter} of $\phi$,
-such that $\phi(A)$ has eigenvalue $x^\alpha$ with multiplicity $m_\alpha$.
-Moreover, if $\phi$ is polynomial, then $\glChar(\phi)(\xvec)$ is a polynomial
-in $x_1,\dotsc,x_n$.
+is the \defin{character}\label{glCharacter} of $\phi$.
+Evaluated at the eigenvalues of any $A$, it gives the trace of $\phi(A)$.
+In particular, evaluating on the eigenvalues of a permutation matrix
+gives the character of the restriction to $\symS_n$. See
+\hyperref[characterEigenvalueEvaluation]{character symmetric functions}
+for the corresponding evaluation rule. For a polynomial representation
+all exponents are nonnegative.
 
 
 
@@ -567,14 +571,14 @@ for some partition $\lambda$ with at most $n$ parts, where
 $\schurS_\lambda$ is a \hyperref[schurS]{Schur polynomial}.
 \end{theorem}
 
-Given two characters $\phi$ and $\varphi$, we can define the tensor product
-$\phi \otimes \varphi$.  We then have
+For two rational representations $\phi$ and $\varphi$, the character
+of their tensor product satisfies
 \[
 \glChar(\phi \otimes \varphi)(\xvec) = \glChar(\phi)(\xvec) \cdot \glChar(\varphi)(\xvec).
 \]
-In particular, if $\phi$ and $\varphi$ are irreducible, then
-the character $\glChar(\phi \otimes \varphi)(\xvec)$ decomposes into irreducible
-representations via the \hyperref[schurLittlewoodRichardson]{Littlewood--Richardson rule}.
+If $\phi$ and $\varphi$ are irreducible polynomial representations,
+the \hyperref[schurLittlewoodRichardson]{Littlewood--Richardson rule}
+therefore gives the irreducible multiplicities in their tensor product.
 
 For dominant weights $\lambda,\mu$ and a Weyl-group element $w$,
 \name{Manika Gupta}, \name{K.~N.~Raghavan}, and

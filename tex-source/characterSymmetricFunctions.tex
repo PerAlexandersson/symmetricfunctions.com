@@ -43,50 +43,120 @@
 \end{polydata}
 
 
-In \cite{OrellanaZabrocki2018}, the authors define
-the \defin{irreducible character basis}, $\{\chSym_\lambda\}$,
-the \defin{induced character basis}, $\{\indCharBasis_\lambda\}$, and
-the \defin{induced trivial character basis}, $\{\indTrivBasis_\lambda\}$.
+The \hyperref[frobeniusCharacteristic]{Frobenius characteristic}
+$\schurS_\rho$ records one irreducible character of $\symS_n$,
+where $\rho\vdash n$. What happens if we vary the length of the
+first row of $\rho$ and keep the remaining rows fixed?
+
+\name{Rosa Orellana} and \name{Mike Zabrocki} introduce the
+\defin{irreducible character symmetric functions} $\chSym_\lambda$
+to encode this family of characters \cite{OrellanaZabrocki2016}.
+Here $\lambda$ consists of the rows \emph{below} the first.
+The functions form the \defin{irreducible character basis} of
+symmetric functions. They are generally inhomogeneous.
+\name{David Speyer} and \name{Sami Assaf} call these functions
+\defin{stable Specht polynomials} \cite{AssafSpeyer2019}.
+
+\subsection[characterEigenvalueEvaluation]{Evaluation on a cycle type}
+
+Let $\mu\vdash n$ and let $\Xi_\mu$ be the multiset of eigenvalues
+of a \hyperref[permutationMatrixDefinition]{permutation matrix} of
+cycle type $\mu$. Each $i$-cycle contributes all $i$th roots of unity
+once. For $n\geq|\lambda|+\lambda_1$, we have
+\[
+ \chSym_\lambda[\Xi_\mu]=\chi^{(n-|\lambda|,\lambda)}(\mu).
+\]
+The bound ensures that the new first row is long enough.
+These values for all such $n$ and $\mu$ determine $\chSym_\lambda$
+uniquely \cite{OrellanaZabrocki2016}.
+
+We can evaluate without finding any eigenvalues. Write $m_i(\mu)$
+for the number of $i$-cycles. The trace of the $j$th power of the
+matrix counts the fixed points of the $j$th power of the permutation,
+so we substitute
+\[
+ \powerSum_j[\Xi_\mu]=\sum_{i\mid j}i\,m_i(\mu).
+\]
+
+\begin{example}[The standard representation]
+\label{stableCharacterStandard}
+For $n\geq2$, the \hyperref[spechtModules]{Specht module}
+$S^{(n-1,1)}$ is the sum-zero subspace of the permutation module
+on $n$ letters. Removing the trivial summand subtracts one from
+the number of fixed points. Hence
+\[
+ \chSym_{(1)}=\powerSum_1-1,\qquad
+ \chSym_{(1)}[\Xi_\mu]=m_1(\mu)-1.
+\]
+At $n=3$ we obtain the character of
+\hyperref[spechtStandardExample]{$S^{(2,1)}$}. Its values at
+$1^3$, $(2,1)$ and $(3)$ are $2,0,-1$, respectively.
+For instance, a transposition has eigenvalues $1,1,-1$, giving
+$1+1-1-1=0$.
+
+The \hyperref[frobeniusStandardExample]{Frobenius characteristic}
+of this same module is $\schurS_{(2,1)}$. We read its character
+values from power-sum coefficients. Direct evaluation at the identity
+eigenvalues gives $\schurS_{(2,1)}(1,1,1)=8$, whereas
+$\chSym_{(1)}(1,1,1)=2$.
+\end{example}
+
+\subsection[characterBasisFormulas]{Three character bases}
+
+Two related families are the \defin{induced character basis}
+$\{\indCharBasis_\lambda\}$ and the
+\defin{induced trivial character basis} $\{\indTrivBasis_\lambda\}$
+\cite[Sec.~2.2]{OrellanaZabrocki2018}.
+For $r=|\lambda|$ and $n\geq r$, evaluation at $\Xi_\mu$ gives
+the values at cycle type $\mu$ of the following induced characters.
+\begin{itemize}
+\item For $\indCharBasis_\lambda$, induce from
+$\symS_{n-r}\times\symS_r$, taking the trivial representation on
+the first factor and $S^\lambda$ on the second.
+\item For $\indTrivBasis_\lambda$, induce the trivial representation
+from $\symS_{n-r}\times\symS_{\lambda_1}\times\cdots\times\symS_{\lambda_\ell}$,
+where $\ell=\length(\lambda)$.
+\end{itemize}
+For example, $\indCharBasis_{(1)}=\indTrivBasis_{(1)}=\powerSum_1$
+counts all fixed points.
+
+To write the three bases in power sums, invert the cycle-count
+substitution using the number-theoretic Möbius function $\mu$.
+Set
+\[
+ X_i=\frac1i\sum_{d\mid i}\mu(i/d)\powerSum_d.
+\]
+Thus $X_i[\Xi_\rho]=m_i(\rho)$. With $(x)_a$ denoting a
+\hyperref[fallingFactorialDefinition]{falling factorial} and
+$(x)_0=1$, define
+\[
+\begin{aligned}
+ \bar{\powerSum}_{i^a}&=i^a(X_i)_a,\\
+ \hat{\powerSum}_{i^a}
+ &=\sum_{k=0}^a(-1)^{a-k}\binom ak\bar{\powerSum}_{i^k}.
+\end{aligned}
+\]
+For a partition $\gamma$, multiply the factors for
+$i^{m_i(\gamma)}$ over the distinct part sizes $i$ to obtain
+$\bar{\powerSum}_\gamma$ and $\hat{\powerSum}_\gamma$.
+Then \cite[Sec.~2.2]{OrellanaZabrocki2018} gives
+\[
+\begin{aligned}
+ \chSym_\lambda&=\sum_{\gamma\vdash r}\chi^\lambda(\gamma)
+          \frac{\hat{\powerSum}_\gamma}{z_\gamma},\\
+ \indCharBasis_\lambda&=\sum_{\gamma\vdash r}\chi^\lambda(\gamma)
+          \frac{\bar{\powerSum}_\gamma}{z_\gamma},\\
+ \indTrivBasis_\lambda&=\sum_{\gamma\vdash r}
+  \langle\completeH_\lambda,\powerSum_\gamma\rangle
+          \frac{\bar{\powerSum}_\gamma}{z_\gamma}.
+\end{aligned}
+\]
+Here $z_\gamma$ is the \hyperref[prelimPartitionStatistics]{centralizer size}
+and the pairing is the \hyperref[hallInnerProduct]{Hall inner product}.
 See also the \href{https://www.youtube.com/watch?v=4fDmCz9gWac}{OPAC YouTube lectures on this topic}.
-The induced character basis was previously studied by \name{David Speyer}
-and \name{Sami Assaf} \cite{AssafSpeyer2019} under the name
-\defin{stable Specht polynomials}.
 
-To define these three families, we need some additional notation.
-First, let
-\[
-  \bar{\powerSum}_{i^r} \coloneqq i^r \left( \frac{1}{i} \sum_{d \mid i } \mu(i/d) \powerSum_d \right)_i
-  \text{ and }
-  \hat{\powerSum}_{i^r} \coloneqq \sum_{k=0}^r (-1)^{r-k} \binom{r}{k} \bar{\powerSum}_{i^k},
-\]
-where $(\cdot)_i$ denotes a \hyperref[fallingFactorialDefinition]{falling factorial} in the first expression.
-With these definitions, we can define $\bar{\powerSum}_\gamma$ and
-$\hat{\powerSum}_\gamma$, for partitions $\gamma$.
-Finally, we set
-\[
-	\chSym_\lambda \coloneqq \sum_{\gamma} \chi^{\lambda}(\gamma) \frac{ \hat{\powerSum}_\gamma }{z_\gamma}
-	\qquad 
-	\indCharBasis_\lambda \coloneqq \sum_{\gamma} \chi^{\lambda}(\gamma) \frac{ \bar{\powerSum}_\gamma }{z_\gamma}
-	\quad
-	\indTrivBasis_\lambda \coloneqq \sum_{\gamma} \langle \completeH_\gamma, \powerSum_\gamma \rangle \frac{ \bar{\powerSum}_\gamma }{z_\gamma}
-\]
-
-
-The \defin{irreducible character symmetric functions} $\{\chSym_\lambda\}$ were
-introduced by \name{Rosa Orellana} and \name{Mike Zabrocki} already in \cite{OrellanaZabrocki2016}.
-They are non-homogeneous symmetric functions and can alternatively be defined as follows.
-
-Let $\lambda$ be a fixed partition, and $n \geq |\lambda|+\lambda_1$.
-Then for all partitions $\gamma \vdash n$,
-\[
-\chSym_\lambda(\zeta_{1},\dotsc,\zeta_{n}) = \chi^{(n-|\lambda|,\lambda)}(\gamma)
-\]
-where $\zeta_{1},\dotsc,\zeta_{n}$ are the eigenvalues of 
-a \hyperref[permutationMatrixDefinition]{permutation matrix} with cycle structure $\gamma$.
-This property uniquely defines the $\chSym_\lambda$.
-
-This definition makes the connection with \defin{character polynomials}
-evident; see the paper \cite{GarsiaGoupil2009} for more background.
+Expressing the character values in the cycle counts $m_i$ gives
+\defin{character polynomials} \cite{GarsiaGoupil2009}.
 \name{Mikołaj Marciniak} studies the quadratic coefficients of the
 Goulden--Rattan character polynomials \cite{Marciniak2021GouldenRattan}.
 In particular, he proves the Goulden--Rattan positivity conjecture for the
@@ -112,25 +182,34 @@ the \emph{reduced} \hyperref[schurKroneckerCoefficients]{Kronecker coefficients}
 \[
 \chSym_\lambda \chSym_\mu = \sum_{\nu} \bar{g}^{\nu}_{\lambda,\mu} \chSym_\nu.
 \]
-Moreover, this property plus $\schurS_{1^r} = \chSym_{1^r}+\chSym_{1^{r-1}}$
-uniquely defines the character symmetric functions.
+Together with $\chSym_\varnothing=1$ and
+$\schurS_{1^r}=\chSym_{1^r}+\chSym_{1^{r-1}}$ for $r\geq1$,
+this multiplication rule determines the character basis
+\cite{OrellanaZabrocki2016}.
 
 
-The $\{\chSym_\mu\}$ are the unique set of solutions to the system of equations
+Restricting a polynomial representation of $\GL_n(\setC)$ to the
+permutation matrices gives another characterization. The
+$\{\chSym_\mu\}$ are the unique solutions to
 \[
  \schurS_\lambda = \sum_{\mu : |\mu| \leq |\lambda|} A_{\lambda,(n-|\mu|,\mu)} \chSym_\mu
 \]
 for all $n$ sufficiently large.
-Here,
-$A_{\lambda,\mu}
- = \langle \schurS_\lambda,
- \schurS_\mu[1 + \completeH_1 + \completeH_2 + \dotsb] \rangle$,
-where we use plethystic notation.
-It is an open problem to combinatorially describe the $A_{\lambda,\mu}$.
+The multiplicity of $S^\rho$ in the restriction of the irreducible
+module with character $\schurS_\lambda$ is
+\[
+ A_{\lambda,\rho}
+ =\langle \schurS_\lambda,
+ \schurS_\rho[1+\completeH_1+\completeH_2+\dotsb]\rangle,
+\]
+where the brackets denote plethysm. A general positive combinatorial
+rule for these multiplicities remains open.
 
 For a brief overview, see \href{https://realopacblog.wordpress.com/2019/11/17/the-restriction-problem/}{this OPAC blog post}.
 
-\name{Rosa Orellana} and \name{Mike Zabrocki} prove a Murnaghan--Nakayama type identity.
+\name{Rosa Orellana} and \name{Mike Zabrocki} also prove an analogue
+of the \hyperref[murnaghanNakayamaRule]{Murnaghan--Nakayama rule}
+for the irreducible character basis \cite[Sec.~6]{OrellanaZabrocki2016}.
 
 
 The restriction problem is closely related to character polynomials.
