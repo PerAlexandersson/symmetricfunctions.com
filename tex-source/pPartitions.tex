@@ -1,7 +1,7 @@
 \metatitle{P-partitions}
 \metadescription{An introduction to P-partitions, their definition via labeled posets,
 their expansions in the fundamental quasisymmetric and quasisymmetric powersum
-bases, and related conjectures and properties.}
+bases, and the characterization of symmetric P-partition generating functions.}
 \metakeywords{P-partitions,quasisymmetric functions,fundamental quasisymmetric
 basis,quasisymmetric powersum basis,Murnaghan-Nakayama rule,Lorentzian
 polynomials,flagged P-partitions}
@@ -179,19 +179,49 @@ quasisymmetric expansion is
 \end{example*}
 
 
-\begin{conjecture}[Stanley, \cite{Stanley1972}]
-The function $\pPartition_{(P,w)}(\xvec)$ is symmetric if and only if $(P,w)$
-describes the weak and strict inequalities in a skew Young diagram,
-required for generating skew
-\hyperref[semistandardYoungTableau]{semistandard Young tableaux}.
+\subsection[pPartitionSymmetry]{When is the generating function symmetric?}
 
-In other words, every symmetric $\pPartition_{(P,w)}(\xvec)$ is a
-\hyperref[schurSkew]{skew Schur function}.
-\end{conjecture}
-See \cite[Statement~3.11]{McNamara2006} for possible generalizations of this
-conjecture.
+In a skew Young diagram, order the cells coordinatewise, with row numbers
+increasing downwards. Label the cells so that labels increase to the right
+and upwards. The resulting $(P,w)$-partitions are precisely the
+\hyperref[semistandardYoungTableau]{semistandard Young tableaux} of that
+shape. In particular, $\pPartition_{(P,w)}$ is a
+\hyperref[schurSkew]{skew Schur function} and hence symmetric.
 
+\name{Richard P. Stanley} conjectured the converse in 1972
+\cite[Sec.~21]{Stanley1972}. \name{Teresa Xueshan Li}, \name{Yong Liao},
+and \name{Houyi Yu} prove it in \cite[Thm.~1.1]{LiLiaoYu2026PPartitions}.
 
+\begin{theorem}
+Let $(P,w)$ be a finite labeled poset. Then
+$\pPartition_{(P,w)}(\xvec)$ is symmetric if and only if we can identify
+$P$ with the cells of a skew Young diagram so that the weak covers are
+the steps one cell to the right and the strict covers are the steps
+one cell down.
+\end{theorem}
+
+For example, suppose $w$ is a \hyperref[naturalLabeling]{natural labeling}.
+All covers are weak, so a skew diagram realizing $P$ has at most one
+cell in each column. Thus
+$\pPartition_P$ is symmetric precisely when $P$ is a disjoint union of chains.
+
+The proof rules out six configurations on three elements in a poset
+with symmetric generating function. Four consist
+of two covers of the same type with a common upper or lower endpoint.
+The other two are three-element intervals with one weak and one strict
+cover. The authors use a four-letter alphabet to exclude these intervals.
+They credit discussions with ChatGPT for part of the argument involving
+virtual alphabets. For a proposed generalization of Stanley's conjecture,
+see \cite[Statement~3.11]{McNamara2006}.
+
+By the \hyperref[schurLittlewoodRichardson]{Littlewood--Richardson rule},
+symmetry implies \hyperref[schurPositiveDefinition]{Schur positivity}.
+It also passes to every convex subposet with the induced labeling, as
+conjectured by \name{Claudia Malvenuto}. Here a subposet is convex if it
+contains every interval between two of its elements. For nonempty $P$
+with symmetric generating function, $\pPartition_{(P,w)}$ is irreducible
+in $\spaceQSym$ if and only if $P$ is connected
+\cite[Cors.~9.1--9.3]{LiLiaoYu2026PPartitions}.
 
 
 \subsection[orderPolynomials]{The order polynomial}

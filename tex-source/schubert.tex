@@ -741,19 +741,17 @@ Schubert polynomials gives the following
 \subsection[schubertLittlewoodRichardson]{Littlewood--Richardson rule}
 
 
-\begin{problem}
-Give a combinatorial interpretation of the coefficients in the product
+Write the product of two Schubert polynomials as
 \[
 \schubert_u(\xvec) \schubert_v(\xvec) = \sum_{w} c^w_{uv} \schubert_w(\xvec).
 \]
-\end{problem}
-Because of the geometric interpretation of Schubert polynomials,
-it is known that the coefficients $c^w_{uv}$ are nonnegative integers.
+The geometric interpretation of Schubert polynomials shows that the
+structure constants $c^w_{uv}$ are nonnegative integers.
 
 Note that the coefficients $c^w_{uv}$ generalize the classical \hyperref[littlewoodRichardsonCoefficient]{Littlewood--Richardson
 coefficients} in \hyperref[schurLittlewoodRichardson]{the Littlewood--Richardson rule for Schur polynomials}.
-Finding a positive combinatorial rule is a major open problem in
-\hyperref[schubertCalculus]{Schubert calculus} and algebraic combinatorics.
+The \hyperref[schubertConsistentLabels]{counting rule below}
+expresses these integers as sums of absolute values of determinants.
 \name{Nantel Bergeron} and \name{Frank Sottile} relate these structure
 constants to the \hyperref[bruhatOrder]{Bruhat order} and the geometry of
 \hyperref[flagVarieties]{flag manifolds}
@@ -766,15 +764,14 @@ property for Schubert coefficients \cite{PakRobichaux2026x}.  They show that
 the failure occurs for a large family of instances, also refute saturation
 under bit scaling, and discuss consequences for computational complexity.
 
-This problem is closely related to
+The search for a positive rule is closely related to
 \defin{the Fomin--Kirillov conjecture}\label{fominKirillovConjecture},
 see \cite[Conjecture 8.1 and Problem 8.3]{FominKirillov1999}.
 It concerns the evaluation of Schubert polynomials at Dunkl elements.
 
 
-There are many special cases proved for this problem.  One such case,
-concerning products of two permutations with separated descents, is treated
-in \cite{Huang2022}.
+\name{Daoji Huang} gives a rule for products indexed by permutations
+with separated descents \cite{Huang2022}.
 
 \name{Oliver Pechenik} and \name{Anna Weigandt} introduce backstable clans and
 prove an inverse Grassmannian Littlewood--Richardson rule
@@ -872,8 +869,6 @@ $c^w_{uv}=2$.
 The test for an odd source word uses the rows of all earlier source words.
 There can be exponentially many such rows. Thus the rule does not establish
 membership in $\#P$ for Schubert structure constants.
-\name{Igor Pak} conjectures that they lie outside $\#P$
-\cite[Conj.~10.1]{Pak2024}.
 \end{remark*}
 
 \name{Hunter Spink} and \name{Vasu Tewari} express $c^w_{uv}$ as a sum
@@ -882,7 +877,7 @@ Each integer is the difference of the cardinalities of two combinatorially
 defined sets. The authors compute these integers in the exterior algebra of
 strictly upper triangular matrices. Kostant's harmonic representatives of
 Schubert classes motivate the formula, which they prove by linear algebra
-alone. This formula, too, leaves membership in $\#P$ open.
+alone.
 
 \name{Matthew Jason Samuel} reports positive formulas for mixed and
 equivariant products of double Schubert polynomials. The formulas split
@@ -890,10 +885,44 @@ the variables of a lifted double Schubert polynomial and count standard
 monomials of a monomial ideal \cite{Samuel2026MixedSchubertHexagon}.
 
 
+\subsubsection[schubertConsistentLabels]{Counting Schubert structure constants}
+
+\name{Reuven Hodges} and \name{Hanzhang Yin} give a counting rule for
+type $A$ Schubert structure constants \cite[Thm.~1.5]{HodgesYin2026Flags}.
+Suppose $\ell(w)=\ell(u)+\ell(v)$ and $u,v\leq w$ in
+\hyperref[bruhatOrder]{Bruhat order}. The rule groups the solutions of
+a generic Schubert intersection problem by labels $L$. Each consistent
+label determines an integer matrix $E_L$, and precisely $|\det E_L|$
+solutions have that label. Thus
+\[
+ c^w_{uv}=\sum_{L\text{ consistent}}|\det E_L|.
+\]
+
+To count a label with the correct multiplicity, we count pairs $(L,j)$
+with $1\leq j\leq|\det E_L|$. The authors show that consistency and
+the bounds on $j$ can be checked in deterministic polynomial time.
+This proves membership in $\#P$, disproving a conjecture of
+\name{Igor Pak} \cite[Conj.~10.1]{Pak2024}. Together with the known
+hardness result, this gives $\#P$-completeness under polynomial-time
+Turing reductions \cite[Thm.~1.1 and Cor.~1.2]{HodgesYin2026Flags}.
+
+The authors describe the role of AI in developing the consistency test.
+They provide a
+\href{https://github.com/rhodges-math/schubert-counting}{Lean formalization}
+and an \href{https://rhodges-math.github.io/consistent-label-explorer/}{interactive
+explorer for consistent labels}.
+
+\subsubsection[schubertVanishing]{Vanishing of Schubert structure constants}
+
 \begin{problem}
-Is there an efficient algorithm to decide whether $c^w_{uv} = 0$?
+Is there a deterministic polynomial-time algorithm to decide whether
+$c^w_{uv}=0$?
 \end{problem}
-Assuming GRH, this decision problem lies in $AM \cap coAM$
+
+\name{Igor Pak} and \name{Colleen Robichaux} give a probabilistic
+polynomial-time algorithm \cite{PakRobichaux2025xII}.
+Their earlier result, conditional on the generalized Riemann hypothesis,
+places the decision problem in $AM \cap coAM$
 \cite{PakRobichaux2025xI}, where $AM$ denotes the Arthur--Merlin
 probabilistic proof class.
 
@@ -1074,6 +1103,14 @@ which maximizes $\schubert_w(1,1,\dotsc,1)$ and find the maximal value.
 The sequence is given as \oeis{A284661}.
 See also \cite{Stanley2017SchubertShenanigans}.
 
+Let $u(n)$ denote this maximum. \name{Linus Setiabrata} answers a
+question of \name{Richard P. Stanley} by proving that the limit
+$\lim_{n\to\infty} n^{-2}\log_2 u(n)$ exists \cite[Thm.~1.1]{Setiabrata2026Growth}. The same limit is obtained
+if we replace $u(n)$ by the total number of reduced
+\hyperref[schubertPipeDream]{pipe dreams} for permutations in $\symS_n$.
+Setiabrata credits Claude with the proof of the estimate on pipe dreams
+used to establish convergence.
+
 \name{Philippe Nadeau} and \name{Vasu Tewari} relate the permutahedral
 variety, mixed Eulerian numbers, and \hyperref[principalSpecialization]{principal specializations} of Schubert
 polynomials \cite{NadeauTewari2021}.
@@ -1118,9 +1155,13 @@ of jump rates that divides it.
 
 \subsection[schubertComplexity]{Complexity}
 
-Deciding whether a monomial coefficient, or a Schubert structure constant
-coefficient $c^w_{uv}$, is nonzero can be done in probabilistic polynomial
-time; see \cite{AdveRobichauxYong2021x,PakRobichaux2025xII}.
+Computing a type $A$ Schubert structure constant is
+\hyperref[schubertConsistentLabels]{$\#P$-complete}.
+
+We can decide whether a monomial coefficient vanishes in polynomial
+time \cite{AdveRobichauxYong2021x}. For
+\hyperref[schubertVanishing]{vanishing of structure constants}, a
+probabilistic polynomial-time algorithm is known \cite{PakRobichaux2025xII}.
 \name[Avery St. Dizier]{Avery St.~Dizier} and \name{Alexander Yong} connect
 \hyperref[generalizedPermutohedron]{generalized permutahedra} with
 \hyperref[schubertCalculus]{Schubert calculus}
