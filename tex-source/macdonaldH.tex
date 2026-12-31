@@ -20,15 +20,214 @@
   SpecializesTo & hallLittlewoodH | Macdonald1987 | map=q=0 \\
 \end{polydata}
 
-The modified (or transformed) \hyperref[macdonaldPolynomialDefinition]{Macdonald polynomials}
-$\macdonaldH_{\lambda}(\xvec;q,t)$ appear as a combinatorial
-version of the \hyperref[macdonaldP]{Macdonald $P$ polynomials}.
-This family is indexed by partitions $\lambda$ and is symmetric in $\xvec$.
-It was proved by \name{Mark Haiman} in \cite{Haiman2001} that the modified
-Macdonald polynomials are
+We obtain the modified \hyperref[macdonaldPolynomialDefinition]{Macdonald polynomials}
+from the \hyperref[macdonaldP]{monic polynomials} in two steps. First we
+multiply by the hook product to obtain the \hyperref[macdonaldJ]{integral
+form}. Then we change the alphabet and the parameter $t$.
+
+\subsection[macdonaldHDefinitionViaMacdonaldJ]{From the integral form to the modified form}
+
+Write $X=x_1+x_2+\dotsb$ and
+$n(\mu)=\sum_i(i-1)\mu_i$. In
+\hyperref[plethysm]{plethystic notation}, the
+\defin{modified Macdonald polynomials}\label{modifiedMacdonaldPolynomial}
+are given by
+\[
+ \macdonaldH_\mu[X;q,t]
+ = t^{n(\mu)}\macdonaldJ_\mu[X/(1-t^{-1});q,t^{-1}].
+\]
+The shape $\mu$ and parameter $q$ stay fixed. For $u=t^{-1}$ the
+substitution sends each \hyperref[powerSum]{power sum} $\powerSum_j[X]$
+to $\powerSum_j[X]/(1-u^j)$.
+
+\begin{example}[The coefficient of $x_1x_2x_3$]
+\label{macdonaldHDegreeThree}
+For $(2,1)$, the \hyperref[macdonaldJ]{integral form}
+$\macdonaldJ_{21}[X;q,u]$ has coefficient
+\[
+ (1-u)^3(2+q+u+2qu)
+\]
+at $x_1x_2x_3$. Of the degree-three power sums, only $\powerSum_1^3$ contains $x_1x_2x_3$.
+The change of alphabet therefore divides this coefficient by $(1-u)^3$.
+Since $n(21)=1$, we get
+\begin{align*}
+ [x_1x_2x_3]\macdonaldH_{21}
+ &=t(2+q+u+2qu)\\
+ &=1+2q+2t+qt.
+\end{align*}
+We can also read this coefficient from the
+\hyperref[macdonaldHSixFillings]{six standard fillings}.
+\end{example}
+
+\subsection[macdonaldHUniqueDefinition]{Inner product characterization}
+
+The modified Macdonald polynomials $\{\macdonaldH_{\mu} \}_{\mu \vdash n}$
+are the unique family of symmetric functions with coefficients in $\setQ(q,t)$,
+such that
+\begin{itemize}
+\item
+$
+\macdonaldH_{\mu}[X(1-q);q,t]
+\in
+\setQ(q,t)\{ \schurS_\lambda : \lambda \trianglerighteq \mu \}.
+$
+\item
+$
+\macdonaldH_{\mu}[X(1-t);q,t]
+\in
+\setQ(q,t)\{ \schurS_\lambda : \lambda \trianglerighteq \mu' \}.
+$
+\item $\langle \macdonaldH_\mu,\schurS_{(n)}\rangle=1$.
+\end{itemize}
+Here we use the \hyperref[hallInnerProduct]{Hall inner product} and
+\hyperref[dominanceOrder]{dominance order} \cite[Eq.~4]{HaglundHaimanLoehr2005}.
+
+Equivalently, the first two conditions require
+$\langle\macdonaldH_\mu,\schurS_\lambda[X(1-q)]\rangle=0$
+unless $\lambda$ dominates $\mu$, and
+$\langle\macdonaldH_\mu,\schurS_\lambda[X(1-t)]\rangle=0$
+unless $\lambda$ dominates $\mu'$. Indeed, these substitutions act
+diagonally on the orthogonal power sums, so they are self-adjoint.
+
+\subsection[macdonaldHCombinatorialFormula]{Haglund's combinatorial formula}
+
+A combinatorial formula for the modified Macdonald polynomials was obtained in
+\cite{HaglundHaimanLoehr2005}.
+It is given by
+\[
+\macdonaldH_{\lambda}(\xvec;q,t)
+=
+\sum_{T:\lambda \to \setP}
+q^{\inv_\lambda(T)} t^{\maj_\lambda(T)} \xvec^T,
+\]
+where $\inv_\lambda(T)$ and $\maj_\lambda(T)$ are certain combinatorial statistics.
+
+For background on the discovery of these statistics, see
+\name{Jim Haglund}'s \emph{The genesis of the Macdonald polynomial statistics}
+\cite{Haglund2005GenesisMacdonaldStatistics}.
+
+We recall the statistics in the Haglund--Haiman--Loehr convention.  Draw
+$\lambda$ in French notation and let $T$ be a positive-integer filling of its
+cells.  A \defin{descent} is a vertical adjacent pair with the upper entry
+larger than the lower entry; the upper cell is recorded in
+$\mathrm{Des}(T)$.  The \defin{major index} is
+\[
+  \maj_\lambda(T)
+  =
+  \sum_{u\in \mathrm{Des}(T)}(\leg(u)+1),
+\]
+where $\leg(u)$ is the number of cells strictly above $u$ in its column.
+
+Two cells are \defin{attacking} if they are in the same row, or if they are in
+adjacent rows and the cell in the upper row is strictly to the right of the
+cell in the lower row.  Reading cells row by row from top to bottom and left
+to right, let $\mathrm{Inv}(T)$ be the set of attacking pairs whose earlier
+entry is larger than the later entry.  Then
+\[
+  \inv_\lambda(T)
+  =
+  |\mathrm{Inv}(T)|
+  -
+  \sum_{u\in \mathrm{Des}(T)}\arm(u),
+\]
+where $\arm(u)$ is the number of cells strictly to the right of $u$ in its
+row.  This subtraction is nonnegative; equivalently, it counts certain
+\hyperref[inversionTriple]{inversion triples} together with the row inversions in the bottom row.
+
+\begin{example}[Haglund's statistics for one filling]
+Let $\lambda=332$ and let $T$ be the filling whose rows, read from the bottom
+row up, are $381$, $627$ and $54$.
+The figure shows $T$ twice in French notation.
+Reading from top to bottom gives $5,4,6,2,7,3,8,1$.
+The left diagram joins the eleven attacking pairs.
+Within rows the inversions are $(5,4)$, $(6,2)$, $(3,1)$ and $(8,1)$.
+Of the four attacking pairs in adjacent rows, only $(7,3)$ is an
+inversion. Thus $|\mathrm{Inv}(T)|=5$.
+On the right, the descents are shaded; each descent $u$ carries
+$\leg(u)+1$ in its lower right corner and $\arm(u)$ in its upper right corner.
+\begin{figure}
+\svgimg[width=0.7\textwidth]{svg-images/macdonaldHHaglundFilling.svg}{A
+filling of the shape 332 in French notation with rows 381, 627 and 54 from
+the bottom. Left: the eleven attacking pairs, five of them inversions.
+Right: the descent cells 6, 7 and 4 with their legs and arms.}
+\end{figure}
+The descents are the cells containing $6$, $7$ and $4$, which lie directly
+above $3$, $1$ and $2$.  Hence
+\begin{align*}
+ \maj_\lambda(T)&=2+1+1=4,\\
+ \inv_\lambda(T)&=5-(2+0+0)=3,
+\end{align*}
+and $T$ contributes $q^3t^4x_1x_2\dotsm x_8$ to $\macdonaldH_{332}(\xvec;q,t)$.
+\end{example}
+
+\begin{example}[Standard fillings of $\lambda=21$]
+\label{macdonaldHSixFillings}
+The coefficient of $x_1x_2x_3$ in $\macdonaldH_{21}(\xvec;q,t)$ is the sum of
+$q^{\inv_\lambda(T)}t^{\maj_\lambda(T)}$ over the six fillings of $21$ with
+entries $1$, $2$, $3$.  In French notation these are
+\begin{figure}
+\ytableaushort{1,23}
+\ytableaushort{2,31}
+\ytableaushort{1,32}
+\ytableaushort{3,12}
+\ytableaushort{2,13}
+\ytableaushort{3,21}
+\end{figure}
+The only attacking pair is the bottom row, and the top cell has arm $0$ and
+leg $0$.  So $\inv_\lambda(T)$ is $1$ when the bottom row decreases, and
+$\maj_\lambda(T)$ is $1$ when the top entry exceeds the entry below it.
+For instance, in the last filling the bottom row $2,1$ decreases
+and $3$ lies above $2$. Its weight is $qt$.
+The weights in order are $1,q,q,t,t,qt$, giving
+\hyperref[macdonaldHDegreeThree]{$1+2q+2t+qt$}. This agrees with
+\[
+  \macdonaldH_{21}=\schurS_3+(q+t)\schurS_{21}+qt\,\schurS_{111},
+\]
+since the coefficient of $x_1x_2x_3$ in $\schurS_\nu$ is the number of
+standard Young tableaux of shape $\nu$, and these numbers are $1$, $2$, $1$.
+\end{example}
+
+\begin{example*}[Macdonald polynomials for $|\lambda|=4$.]
+
+The modified Macdonald polynomials $\macdonaldH_{\lambda}(\xvec;q,t)$ have the
+following Schur expansions:
+
+\begin{array}{llllll}
+\toprule
+ \; & \textbf{4} & \textbf{31} & \textbf{22} & \textbf{211} & \textbf{1111} \\
+\midrule
+ \textbf{4} & 1 & q^3+q^2+q & q^4+q^2 & q^5+q^4+q^3 & q^6 \\
+ \textbf{31} & 1 & q^2+q+t & q^2+q t & q^3+q^2 t+q t & q^3 t \\
+ \textbf{22} & 1 & q t+q+t & q^2+t^2 & q^2 t+q t^2+q t & q^2 t^2 \\
+ \textbf{211} & 1 & q+t^2+t & q t+t^2 & q t^2+q t+t^3 & q t^3 \\
+ \textbf{1111} & 1 & t^3+t^2+t & t^4+t^2 & t^5+t^4+t^3 & t^6 \\
+ \bottomrule
+ \end{array}
+
+For example, $\macdonaldH_{31}(\xvec;q,t)$ is given by
+ \[
+	 \schurS_{4}(\xvec) + (q+q^2+t) \schurS_{31}(\xvec)
+	 +(q^2+q t) \schurS_{22}(\xvec)
+	 +(q^3+q^2 t+q t) \schurS_{211}(\xvec)
+	 + q^3 t \schurS_{1111}(\xvec)
+ \]
+\end{example*}
+
+% Table[
+%    Coefficient[
+%     ToSchurBasis[MacdonaldHSymmetric[lam, q, t], ss], ss[mu]]
+%    , {lam, IntegerPartitions[4]}, {mu, IntegerPartitions[4]}] // TableForm // TeXForm
+% The Mathematica output above has q and t swapped relative to the HHL formula
+% on this page; the table is recomputed from that formula in
+% svg-tex/generators/macdonald_h_haglund_example.py.
+
+\subsection[macdonaldHPositivity]{Frobenius characteristics and positivity}
+
+
+\name{Mark Haiman} proved that the modified Macdonald polynomials are
 \hyperref[frobeniusCharacteristic]{bigraded Frobenius characteristics} of
 certain $\symS_n$-modules that appear in
-\hyperref[diagonalHarmonics]{diagonal harmonics}.
+\hyperref[diagonalHarmonics]{diagonal harmonics} \cite{Haiman2001}.
 For details on this story, see \name{Joshua P. Swanson}'s notes from the
 $n!$ conjecture seminar \cite{Swanson2017NFactorialSeminar}.
 
@@ -50,8 +249,10 @@ raising-operator formula for the modified Macdonald polynomials
 \cite{BlasiakHaimanMorsePunSeelinger2023xRaising}.  Their formula follows
 from a formula for $\nabla$ on LLT polynomials together with the
 Haglund--Haiman--Loehr expansion.  The same method produces
-$1,n$-Macdonald polynomials, conjecturally \hyperref[schurPositiveDefinition]{Schur-positive} with coefficients in
-$\setN[q,t]$.
+$(1,n)$-Macdonald polynomials. The authors conjectured
+\hyperref[schurPositiveDefinition]{Schur positivity} over $\setN[q,t]$
+for these polynomials. For $n\geq3$ there are
+\hyperref[macdonaldHSkew]{counterexamples} \cite[Thm.~1]{JingLiu2026Negative}.
 \name{Adriano M. Garsia} and \name{Mark D. Haiman} factor the
 Stanley--Macdonald Pieri rules by embedding Macdonald polynomials into
 polynomials indexed by lattice square diagrams \cite{GarsiaHaiman1995Pieri}.
@@ -129,202 +330,18 @@ Haglund's statistics; the other uses the insertion algorithm of
 Bhattacharya--Ratheesh--Viswanath and realizes the fermionic formula for the
 $m_{1^n}$-coefficient of a \hyperref[qWhittaker]{$q$-Whittaker polynomial}.
 
-\subsection[macdonaldHDefinitionViaMacdonaldJ]{Definition}
-
-The \defin{modified Macdonald polynomials}\label{modifiedMacdonaldPolynomial}
-were originally defined via \hyperref[macdonaldJ]{the Macdonald $J$
-polynomials}, as
-\[
-\macdonaldH_{\mu}(\xvec;q,t)
-\coloneqq
-t^{n(\mu)} \macdonaldJ_\mu[X/(1-t^{-1});q,1/t].
-\]
-Note that we use \hyperref[plethysm]{plethystic notation} here.
-
-
-\subsection[macdonaldHUniqueDefinition]{Inner product characterization}
-
-The modified Macdonald polynomials $\{\macdonaldH_{\mu} \}_{\mu \vdash n}$
-are the unique family of symmetric functions with coefficients in $\setQ(q,t)$,
-such that
-\begin{itemize}
-\item
-$
-\macdonaldH_{\mu}[X(1-q);q,t]
-\in
-\setQ(q,t)\{ \schurS_\lambda : \lambda \trianglerighteq \mu \}.
-$
-\item
-$
-\macdonaldH_{\mu}[X(1-t);q,t]
-\in
-\setQ(q,t)\{ \schurS_\lambda : \lambda \trianglerighteq \mu' \}.
-$
-\item $\langle \macdonaldH_{\mu} , \schurS_\mu \rangle = 1$.
-\end{itemize}
-
-Alternatively, they are the unique family of polynomials that satisfies
-\begin{itemize}
-\item
-$
-\langle \macdonaldH_{\mu}[X;q,t], \schurS_\lambda[X/(t-1)] \rangle =0
-$
-whenever $\lambda \triangleright \mu$,
-\item
-$
-\langle \macdonaldH_{\mu}[X;q,t], \schurS_\lambda[X/(1-q)] \rangle =0
-$
-whenever $\lambda \triangleleft \mu$,
-\item $\langle \macdonaldH_{\mu} , \schurS_{(n)} \rangle = 1$.
-\end{itemize}
-
-
-
-\subsection[macdonaldHCombinatorialFormula]{Haglund's combinatorial formula}
-
-A combinatorial formula for the modified Macdonald polynomials was obtained in
-\cite{HaglundHaimanLoehr2005}.
-It is given by
-\[
-\macdonaldH_{\lambda}(\xvec;q,t)
-=
-\sum_{T:\lambda \to \setP}
-q^{\inv_\lambda(T)} t^{\maj_\lambda(T)} \xvec^T,
-\]
-where $\inv_\lambda(T)$ and $\maj_\lambda(T)$ are certain combinatorial statistics.
-
-For background on the discovery of these statistics, see
-\name{Jim Haglund}'s \emph{The genesis of the Macdonald polynomial statistics}
-\cite{Haglund2005GenesisMacdonaldStatistics}.
-
-We recall the statistics in the Haglund--Haiman--Loehr convention.  Draw
-$\lambda$ in French notation and let $T$ be a positive-integer filling of its
-cells.  A \defin{descent} is a vertical adjacent pair with the upper entry
-larger than the lower entry; the upper cell is recorded in
-$\mathrm{Des}(T)$.  The \defin{major index} is
-\[
-  \maj_\lambda(T)
-  =
-  \sum_{u\in \mathrm{Des}(T)}(\leg(u)+1),
-\]
-where $\leg(u)$ is the number of cells strictly above $u$ in its column.
-
-Two cells are \defin{attacking} if they are in the same row, or if they are in
-adjacent rows and the cell in the upper row is strictly to the right of the
-cell in the lower row.  Reading cells row by row from top to bottom and left
-to right, let $\mathrm{Inv}(T)$ be the set of attacking pairs whose earlier
-entry is larger than the later entry.  Then
-\[
-  \inv_\lambda(T)
-  =
-  |\mathrm{Inv}(T)|
-  -
-  \sum_{u\in \mathrm{Des}(T)}\arm(u),
-\]
-where $\arm(u)$ is the number of cells strictly to the right of $u$ in its
-row.  This subtraction is nonnegative; equivalently, it counts certain
-\hyperref[inversionTriple]{inversion triples} together with the row inversions in the bottom row.
-
-\begin{example*}[Haglund's statistics for one filling]
-Let $\lambda=332$ and let $T$ be the filling whose rows, read from the bottom
-row up, are $381$, $627$ and $54$.
-The figure shows $T$ twice in French notation.
-On the left, the eleven attacking pairs are joined, and the five pairs in
-$\mathrm{Inv}(T)$ are drawn solid: $\{5,4\}$ in the top row, $\{6,2\}$ in the
-middle row, $\{8,1\}$ and $\{3,1\}$ in the bottom row, and the pair formed by
-$7$ in the middle row and $3$ in the bottom row.
-On the right, the descents are shaded; each descent $u$ carries
-$\leg(u)+1$ in its lower right corner and $\arm(u)$ in its upper right corner.
-\begin{figure}
-\svgimg[width=0.7\textwidth]{svg-images/macdonaldHHaglundFilling.svg}{A
-filling of the shape 332 in French notation with rows 381, 627 and 54 from
-the bottom. Left: the eleven attacking pairs, five of them inversions.
-Right: the descent cells 6, 7 and 4 with their legs and arms.}
-\end{figure}
-The descents are the cells containing $6$, $7$ and $4$, which lie directly
-above $3$, $1$ and $2$.  Hence
-\[
-  \maj_\lambda(T)=2+1+1=4,
-  \qquad
-  \inv_\lambda(T)=5-(2+0+0)=3,
-\]
-and $T$ contributes $q^3t^4x_1x_2\dotsm x_8$ to $\macdonaldH_{332}(\xvec;q,t)$.
-\end{example*}
-
-\begin{example*}[Standard fillings of $\lambda=21$]
-The coefficient of $x_1x_2x_3$ in $\macdonaldH_{21}(\xvec;q,t)$ is the sum of
-$q^{\inv_\lambda(T)}t^{\maj_\lambda(T)}$ over the six fillings of $21$ with
-entries $1$, $2$, $3$.  In French notation these are
-\begin{figure}
-\ytableaushort{1,23}
-\ytableaushort{2,31}
-\ytableaushort{1,32}
-\ytableaushort{3,12}
-\ytableaushort{2,13}
-\ytableaushort{3,21}
-\end{figure}
-The only attacking pair is the bottom row, and the top cell has arm $0$ and
-leg $0$.  So $\inv_\lambda(T)$ is $1$ when the bottom row decreases, and
-$\maj_\lambda(T)$ is $1$ when the top entry exceeds the entry below it.
-In the order shown, the weights are $1$, $q$, $q$, $t$, $t$ and $qt$, with sum
-$1+2q+2t+qt$.  This agrees with
-\[
-  \macdonaldH_{21}(\xvec;q,t)
-  =
-  \schurS_{3}(\xvec)+(q+t)\schurS_{21}(\xvec)+qt\,\schurS_{111}(\xvec),
-\]
-since the coefficient of $x_1x_2x_3$ in $\schurS_\nu$ is the number of
-standard Young tableaux of shape $\nu$, and these numbers are $1$, $2$, $1$.
-\end{example*}
-
-
-
-\begin{example*}[Macdonald polynomials for $|\lambda|=4$.]
-
-The modified Macdonald polynomials $\macdonaldH_{\lambda}(\xvec;q,t)$ have the
-following Schur expansions:
-
-\begin{array}{llllll}
-\toprule
- \; & \textbf{4} & \textbf{31} & \textbf{22} & \textbf{211} & \textbf{1111} \\
-\midrule
- \textbf{4} & 1 & q^3+q^2+q & q^4+q^2 & q^5+q^4+q^3 & q^6 \\
- \textbf{31} & 1 & q^2+q+t & q^2+q t & q^3+q^2 t+q t & q^3 t \\
- \textbf{22} & 1 & q t+q+t & q^2+t^2 & q^2 t+q t^2+q t & q^2 t^2 \\
- \textbf{211} & 1 & q+t^2+t & q t+t^2 & q t^2+q t+t^3 & q t^3 \\
- \textbf{1111} & 1 & t^3+t^2+t & t^4+t^2 & t^5+t^4+t^3 & t^6 \\
- \bottomrule
- \end{array}
-
-For example, $\macdonaldH_{31}(\xvec;q,t)$ is given by
- \[
-	 \schurS_{4}(\xvec) + (q+q^2+t) \schurS_{31}(\xvec)
-	 +(q^2+q t) \schurS_{22}(\xvec)
-	 +(q^3+q^2 t+q t) \schurS_{211}(\xvec)
-	 + q^3 t \schurS_{1111}(\xvec)
- \]
-\end{example*}
-
-% Table[
-%    Coefficient[
-%     ToSchurBasis[MacdonaldHSymmetric[lam, q, t], ss], ss[mu]]
-%    , {lam, IntegerPartitions[4]}, {mu, IntegerPartitions[4]}] // TableForm // TeXForm
-% The Mathematica output above has q and t swapped relative to the HHL formula
-% on this page; the table is recomputed from that formula in
-% svg-tex/generators/macdonald_h_haglund_example.py.
-
-
-
-
 \subsection[macdonaldHCombinatorialFormula2]{Alternative combinatorial formulas}
 
 A second combinatorial formula is given by \name{Ryan Kaliszewski} and
 \name{Jennifer Morse} in \cite{KaliszewskiMorse2019}.
 We have
 \[
-\macdonaldH_{\lambda}(\xvec;q,t) = \sum_{T} q^{betrayal(T)} t^{\cocharge(T)} \xvec^T,
+\macdonaldH_{\mu}(\xvec;q,t)
+ = \sum_T q^{\operatorname{betrayal}(T)} t^{\cocharge(T)}
+ \xvec^{\operatorname{shape}(T)},
 \]
-where the sum is over all \hyperref[tabloidDefinition]{tabloids} with content $\mu$.
+where the sum is over colored \hyperref[tabloidDefinition]{tabloids}
+with content $\mu$. The exponent of $x_i$ is the length of row $i$.
 
 
 Another formula is given in \cite{CorteelMandelshtamMasonWilliams2022},
@@ -376,15 +393,20 @@ We have the following specializations:
 \]
 where $n=|\lambda|$.
 
-We have the following symmetries:
-\[
-\macdonaldH_{\lambda}(\xvec;q,t) = \macdonaldH_{\lambda'}(\xvec;t,q)
-= t^{n(\lambda)} q^{n(\lambda')}\omega \macdonaldH_{\lambda}(\xvec;q^{-1},t^{-1})
-\]
-where $n(\lambda) = \sum_i (i-1)\lambda_i$.
-The first identity follows immediately from the fact that the modified
-Macdonald polynomials are bigraded
-\hyperref[frobeniusCharacteristic]{Frobenius series} with this symmetry.
+Interchanging $q$ and $t$ transposes the shape and keeps the alphabet
+fixed. Inverting both parameters instead uses the involution $\omega$.
+\begin{align*}
+ \macdonaldH_{\lambda}(\xvec;q,t)
+ &=\macdonaldH_{\lambda'}(\xvec;t,q)\\
+ &=t^{n(\lambda)}q^{n(\lambda')}\omega\macdonaldH_\lambda(\xvec;q^{-1},t^{-1}).
+\end{align*}
+The shape $(2,1)$ is self-conjugate, so its
+\hyperref[macdonaldHDegreeThree]{coefficient $1+2q+2t+qt$} is symmetric
+in $q,t$. For $(3,1)$, swapping $q$ and $t$ gives the polynomial of
+shape $(2,1,1)$.
+
+The first identity also follows from the symmetry of the bigraded
+\hyperref[frobeniusCharacteristic]{Frobenius series}.
 \name{Maria Gillespie} obtained partial bijective results
 \cite{Gillespie2016}. \name{Graham Hawkes} gives a bijective proof of
 the first identity using the \hyperref[macdonaldHCombinatorialFormula]{fillings

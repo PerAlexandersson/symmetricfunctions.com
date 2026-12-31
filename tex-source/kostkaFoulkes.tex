@@ -22,6 +22,12 @@ $K_{\lambda,1^n} = f^{\lambda}$, and that $K_{\lambda\mu}=0$ unless
 $\lambda \trianglerighteq \mu$
 in \hyperref[partialOrderingsOnPartitions]{dominance order}.
 
+For the transition from Schur functions to
+\hyperref[hallLittlewoodP]{Hall--Littlewood $P$ polynomials}, the same
+tableaux are weighted by \hyperref[chargeStatistic]{charge}.
+For example, the \hyperref[kostkaChargeDegreeThree]{two tableaux of shape
+$(2,1)$ and content $(1,1,1)$} contribute $q+q^2$.
+
 \name{Shiliang Gao}, \name{Joshua Kiers}, \name{Gidon Orelowitz}, and
 \name{Alexander Yong} study the semigroup of pairs $(\lambda,\mu)$ with
 positive Kostka coefficient \cite{GaoKiersOrelowitzYong2024}.  They prove that
@@ -546,22 +552,27 @@ weight multiplicities.
 
 \section[kostkaFoulkes]{Kostka--Foulkes polynomials from charge}
 
-For an excellent background on charge, see \cite[Ch.~2.4]{Butler1994}.
-\name{Anatol Kirillov} provides an extensive survey on Kostka--Foulkes
-polynomials in \cite{Kirillov2001}.
+We use $q$ for the single parameter denoted $t$ on the
+\hyperref[kostkaFoulkesPolynomials]{Hall--Littlewood page}. The transition
+coefficients are defined by
+\[
+  \schurS_\lambda=\sum_\mu K_{\lambda,\mu}(q)\hallLittlewoodP_\mu(\xvec;q).
+\]
+Since $\hallLittlewoodQ_\mu=b_\mu(q)\hallLittlewoodP_\mu$, the
+\hyperref[hallLittlewoodQ]{$Q$ basis} gives the coefficients
+$K_{\lambda,\mu}(q)/b_\mu(q)$. At $q=1$ the $P$ basis becomes the
+monomial basis and $K_{\lambda,\mu}(1)=K_{\lambda,\mu}$.
 
-Here is a longer explanation of how to compute the Kostka--Foulkes
-polynomials $K_{\lambda,\mu}(q)$ using charge.
-These coefficients appear in the expansion of Schur polynomials into
-\hyperref[hallLittlewoodP]{Hall--Littlewood polynomials}.
+For background on charge, see \cite[Ch.~2.4]{Butler1994} and the survey
+by \name{Anatol Kirillov} \cite{Kirillov2001}.
 The combinatorial model using charge was first described by
 \name{Alain Lascoux} and
 \name[M. P. Schützenberger]{Marcel-Paul Schützenberger}
 in \cite{LascouxSchutzenberger78}.
 
-First introduce the \defin{charge}\label{chargeStatistic} of a
-permutation.
-For $\sigma \in \symS_k$, we let
+In a permutation $\sigma\in\symS_k$, the pair $i,i+1$ contributes $k-i$
+to the \defin{charge}\label{chargeStatistic} if $i$ occurs before $i+1$.
+Thus
 \begin{equation*}
  \charge(\sigma) \coloneqq \maj(\rev(\sigma^{-1})) = 
  \sum_{i \notin \DES(\sigma^{-1})} (k-i).
@@ -571,8 +582,24 @@ For example,
 \charge(198423765) = \maj(\rev(156498732) ) = \maj(237894651) = 20.
 \]
 
-The \defin{cocharge}\label{cochargeStatistic} of a permutation, $\cocharge(\pi)$ is
-defined as $\binom{n}{2}-\charge(\pi)$.
+If $i+1$ occurs before $i$, we count $k-i$ toward the
+\defin{cocharge}\label{cochargeStatistic} instead. Hence
+$\cocharge(\sigma)=\binom{k}{2}-\charge(\sigma)$.
+
+\begin{example}[Two reading words of shape $(2,1)$]
+\label{kostkaChargeDegreeThree}
+We use English notation and read each row from left to right, starting
+with the bottom row. The two standard tableaux of shape $(2,1)$ are
+\begin{figure}
+\ytableaushort{12,3}
+\ytableaushort{13,2}
+\end{figure}
+The first gives $312$. Since $1$ precedes $2$, the pair $1,2$ contributes
+$3-1=2$ to charge. Since $3$ precedes $2$, the pair $2,3$ contributes
+$3-2=1$ to cocharge. The second word, $213$, has charge $1$ and
+cocharge $2$. Thus the charge sum is $q^2+q$, as in the
+\hyperref[hallLittlewoodDegreeThree]{Hall--Littlewood expansion of $\schurS_{21}$}.
+\end{example}
 
 \begin{example*}[Computing cocharge]
 Computing $\cocharge(198423765)$ can be done as follows.
@@ -582,7 +609,7 @@ Write the permutation and write a 0 as a subscript for $1$.
 \]
 We then move to the next larger element in the permutation with no subscript.
 If moving to the left, the subscript is increased by one, otherwise it stays the same.
-The first two steps here is to the right, so the subscripts are set to $0$.
+The first two steps are to the right, so the subscripts stay at $0$.
 \[
 1_0\; 9\; 8\; 4\; 2_0\; 3_0\; 7\; 6\; 5
 \]
@@ -613,7 +640,8 @@ Start from the right of $w$ and mark the first occurrence of $1$.
 Proceed to the left and mark the first occurrence of $2$,
 then $3$ and so on, wrapping around the end if necessary,
 until $\mu'_1$ entries have been marked.
-This subword is the first standard subword of $w$.
+Read the marked entries in their original order to obtain the first standard
+subword of $w$.
 Remove this subword, and repeat the process to find the second standard subword,
 of length $\mu'_2$.
 
@@ -629,16 +657,22 @@ In total, we have four standard subwords in $w$, with corresponding charge value
  \charge(132)=2  \quad 
  \charge(12) = 1,
 \]
-and we define $\charge(w)$ as the sum of the charge values of the standard subwords.
-Hence  $\charge(w) = 8$ for our particular word.
+and we define $\charge(w)$ and $\cocharge(w)$ by adding the corresponding
+statistics over the standard subwords. Since these have lengths $\mu'_j$,
+\[
+ \charge(w)+\cocharge(w)
+ =\sum_{j\geq1}\binom{\mu'_j}{2}
+ =\partitionN(\mu).
+\]
+Here $\charge(w)=8$ and $\cocharge(w)=10+6+3+1-8=12$.
 
 
 \subsection[computingKostkaFoulkes]{Charge of SSYT}
 
-For a semistandard Young tableau $T \in \SSYT(\lambda,\mu)$, the reading word of $T$, $\rw(T)$
-is given by concatenating the rows of $T$, starting with the bottom-most row.
-We then define $\charge(T) = \charge(\rw(T))$,
-and the \hyperref[kostkaFoulkesPolynomial]{Kostka--Foulkes polynomial}
+For $T\in\SSYT(\lambda,\mu)$, concatenate the rows from bottom to top,
+each read from left to right, to obtain $\rw(T)$. We define
+$\charge(T)=\charge(\rw(T))$ and $\cocharge(T)=\cocharge(\rw(T))$.
+The \hyperref[kostkaFoulkesPolynomial]{Kostka--Foulkes polynomial}
 $K_{\lambda,\mu}(q)$ may be computed as
 \[
  K_{\lambda,\mu}(q) = \sum_{T \in \SSYT(\lambda,\mu)} q^{\charge(T)}.
@@ -655,7 +689,10 @@ We have the relation
 \tilde{K}_{\lambda,\mu}(q) = q^{\partitionN(\mu)} K_{\lambda,\mu}(q^{-1}).
 \]
 
-\begin{example}[Computing a Kostka--Foulkes polynomial]
+These are the Schur coefficients of the
+\hyperref[hallLittlewoodH]{modified Hall--Littlewood polynomials}.
+
+\begin{example*}[Computing a Kostka--Foulkes polynomial]
 
 We now compute $K_{421,3211}(q)$.
 There are four tableaux in $\SSYT(421,3211)$:
@@ -681,7 +718,7 @@ The corresponding standard subwords and charge values are given by
  \underset{2+1+0}{4231,\; 12,\; 1}
 \end{equation*}
 Hence, $K_{\lambda\mu}(q) = q+2q^2+q^3$.
-\end{example}
+\end{example*}
 
 
 

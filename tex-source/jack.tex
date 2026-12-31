@@ -25,36 +25,62 @@ operator}
   TransformsTo & jackJ | Stanley1989 | map=multiply by $H_\lambda(a)$ \\
 \end{polydata}
 
-The Jack polynomials are a family of symmetric functions which extends the
-Schur polynomials.
-They were introduced by \name{Henry Jack} in \cite{Jack1970}.
-They are indexed by integer partitions and constitute a basis for the space of
-symmetric functions.
-For an overview, see \cite{Macdonald1995} and \cite{Stanley1989}.
+\name{Henry Jack} introduced the Jack polynomials \cite{Jack1970}.
+For each partition $\lambda$ of $n$, we use two normalizations.
+The monic $\jackP_\lambda$ has coefficient $1$ at $\monomial_\lambda$.
+The \hyperref[jackJ]{integral form $\jackJ_\lambda$} has coefficient $n!$
+at $\monomial_{1^n}$ \cite{Macdonald1995,Stanley1989}.
 
-The Jack polynomials can be generalized to the
-\hyperref[jackShifted]{shifted Jack polynomials},
-\hyperref[jackPi]{Jack interpolation polynomials}
-and \hyperref[macdonaldP]{Macdonald $P$ polynomials}.
+We keep the alphabet $\xvec$ and the shape $\lambda$ fixed in the
+\hyperref[macdonaldPProperties]{Macdonald limit}. Our Jack parameter is
+$a$ (often written $\alpha$). For $a>0$, set $q=t^a$ and let $t\to1$.
+Then
+\begin{align*}
+ \jackP_\lambda(\xvec;a)
+ &=\lim_{t\to1}\macdonaldP_\lambda(\xvec;t^a,t),\\
+ \jackJ_\lambda(\xvec;a)
+ &=\lim_{t\to1}\frac{\macdonaldJ_\lambda(\xvec;t^a,t)}{(1-t)^n}.
+\end{align*}
+Each box contributes one factor of $1-t$ in the
+\hyperref[macdonaldJ]{integral form} before taking the limit.
+
+\begin{example}[The two normalizations for $(2,1)$]
+\label{jackDegreeThree}
+In the \hyperref[macdonaldPDegreeThree]{Macdonald expansion}, the coefficient
+of $x_1x_2x_3$ contains the ratio $(1-t)/(1-qt^2)$. It tends to
+$1/(a+2)$, and the remaining factor $2+q+t+2qt$ tends to $6$. Thus
+\begin{align*}
+ \jackP_{21}&=\monomial_{21}+\frac{6}{a+2}\monomial_{111},\\
+ \jackJ_{21}&=(a+2)\monomial_{21}+6\monomial_{111}.
+\end{align*}
+The \hyperref[lowerHookLength]{lower hook lengths} are $a+2,1,1$.
+Their product converts $P_{21}$ to $J_{21}$. In particular, at $a=1$
+we get $\schurS_{21}$ and $3\schurS_{21}$, respectively.
+\end{example}
+
+The \hyperref[jackPi]{Jack interpolation polynomials} have
+$\jackP_\lambda$ as their highest homogeneous component.
+Translating the variables relates them to the
+\hyperref[jackShifted]{shifted Jack polynomials}.
 
 \subsection[jackInnerProduct]{Deformed Hall inner product}
 
-Let $\langle \cdot, \cdot \rangle_a$ be the inner product on symmetric functions
-such that
+Each factor $(1-q^j)/(1-t^j)$ in the
+\hyperref[macdonaldInnerProduct]{Macdonald inner product} tends to $a$.
+We thus obtain the following deformation of the \hyperref[hallInnerProduct]{Hall inner product}.
 \[
 \langle \powerSum_\lambda, \powerSum_\mu \rangle_a
 =
 \delta_{\lambda\mu} a^{\length(\lambda)} z_\lambda.
 \]
-Then the family $\jackP_\lambda(x;a)$ is the unique family that satisfies:
+The family $\jackP_\lambda(\xvec;a)$ is uniquely determined by
 
 \begin{itemize}
-\item Orthogonality:
-$\langle \jackP_\lambda, \jackP_\mu \rangle_a = 0$ whenever
-$\lambda \neq \mu$.
-\item Triangularity:
-$\jackP_\lambda = \sum_{\mu \leq_d \lambda } c_{\lambda \mu} \monomial_\mu$.
-\item Normalization: $[\monomial_\lambda]\jackP_\lambda = 1$.
+\item orthogonality, $\langle \jackP_\lambda,\jackP_\mu\rangle_a=0$
+when $\lambda\ne\mu$,
+\item triangularity in \hyperref[dominanceOrder]{dominance order},
+$\jackP_\lambda=\sum_{\mu\leq_d\lambda}c_{\lambda\mu}\monomial_\mu$,
+\item the monic normalization $[\monomial_\lambda]\jackP_\lambda=1$.
 \end{itemize}
 
 These symmetric functions have coefficients which are rational functions in $a$.
@@ -72,18 +98,18 @@ The Jack polynomial $\jackP_\mu(\xvec;a)$ in $n$ variables may be defined as
 \sum_{T \in \textrm{RSSYT}(\mu)} \psi_T(a)
 \prod_{s \in \mu} x_{T(s)},
 \]
-where the sum is taken over all reverse tableaux with entries in $[n]$ and
-shape $\mu$.
-Here, $\psi_T(a)$ is the rational function defined in \cite{Macdonald1995} as
+where $T$ ranges over reverse tableaux of shape $\mu$ with entries in $[n]$.
+Rows weakly decrease from left to right and columns strictly decrease
+from top to bottom. Let $\rho^i$ consist of the boxes with entry at least
+$i$, so $\rho^1=\mu$ and $\rho^{n+1}=\emptyset$. The weight is
+\cite{Macdonald1995}
 \begin{equation*}
 \psi_T(a)
 \coloneqq
-\prod_{i=1}^n \psi_{\rho^i/\rho^{i-1}}(a)
+\prod_{i=1}^n \psi_{\rho^i/\rho^{i+1}}(a).
 \end{equation*}
-where $\rho^i/\rho^{i-1}$ is the \hyperref[skewShapeDefinition]{skew shape} formed by the boxes of $T$
-containing $i$
-($\rho^0 = \emptyset$)
-and
+The entries equal to $i$ form the horizontal strip
+$\rho^i/\rho^{i+1}$. For such a \hyperref[skewShapeDefinition]{skew shape} we set
 \begin{equation*}
 \psi_{\lambda/\mu}(a)
 \coloneqq
@@ -183,8 +209,10 @@ see \cite[Eq.~(2.6)]{Macdonald1992}.  There is also a generalization of the
   PositiveIn & augmentedMonomial | KnopSahi1997 | semiring=NN[a] \\
 \end{polydata}
 
-The \defin{integral form Jack polynomials}\label{integralFormJackPolynomial}
-are defined as the unique family satisfying the following relations:
+For $\lambda\vdash n$, the
+\defin{integral form Jack polynomials}\label{integralFormJackPolynomial}
+satisfy the same orthogonality and triangularity as the
+\hyperref[jackP]{monic polynomials}. We characterize them by
 
 \begin{itemize}
 \item Orthogonality:
@@ -203,7 +231,7 @@ These symmetric functions have coefficients in $\setN[a]$ in the
 u_\mu \coloneqq \prod_i m_i(\mu)!,
 \]
 then $u_\mu^{-1} v_{\lambda\mu}(a) \in \setN[a]$, by the
-\hyperref[jackCombinatorialFormula]{Knop--Sahi formula}.
+\hyperref[jackCombinatorialFormula]{Knop--Sahi formula} \cite{KnopSahi1997}.
 
 It is convenient to introduce the following notation:
 Let $\lambda$ be a diagram, and $\square$ a box in $\lambda$, and define the
@@ -287,19 +315,23 @@ In the augmented monomial basis this is
 
 \subsection[jackSpecializations]{Specializations}
 
-The specializations are
+At $a=1$ the lower hook product $H_\lambda(1)$ is the ordinary hook
+product. At $a=0$ we transpose the shape and write
+$\lambda!=\prod_i\lambda_i!$. We have \cite{Stanley1989}
+\begin{align*}
+ \jackP_\lambda(\xvec;1)&=\schurS_\lambda(\xvec),\\
+ \jackJ_\lambda(\xvec;1)&=H_\lambda(1)\schurS_\lambda(\xvec),\\
+ \jackP_{\lambda'}(\xvec;0)&=\elementaryE_\lambda(\xvec),\\
+ \jackJ_{\lambda'}(\xvec;0)&=\lambda!\elementaryE_\lambda(\xvec).
+\end{align*}
+As $a\to\infty$ the monic polynomial tends to $\monomial_\lambda$.
+For the integral form we must divide out the hook product,
 \[
-\jackP_\lambda(x;1) = \schurS_\lambda(x),\quad
-\jackP_{\lambda'}(x;0) = \elementaryE_{\lambda}(x) \text{ and }
-\jackP_{\lambda}(x;\infty) = \monomial_{\lambda}(x).
+ \lim_{a\to\infty}\frac{\jackJ_\lambda(\xvec;a)}{H_\lambda(a)}
+ =\monomial_\lambda(\xvec).
 \]
-
-Similarly,
-\[
-\jackJ_\lambda(x;1) = H_\lambda \schurS_\lambda(x), \quad
-\jackJ_{\lambda'}(x;0) = \lambda! \elementaryE_{\lambda}(x) \text{ and }
-\jackJ_{\lambda}(x;\infty) = n! \monomial_{\lambda}(x).
-\]
+For example, the coefficient of $\monomial_{21}$ in
+\hyperref[jackDegreeThree]{$\jackJ_{21}$} grows as $a+2$.
 
 We also have that $\jackJ_\lambda(\xvec;2) = \zonal_\lambda(\xvec)$, the
 \hyperref[zonal]{zonal symmetric functions}.

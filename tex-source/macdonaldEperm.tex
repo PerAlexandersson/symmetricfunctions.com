@@ -31,7 +31,14 @@ eigenpolynomials of certain operators.
 Later, in \cite{Alexandersson2015gbMacdonald}, a combinatorial model was introduced.
 For some properties of these formulas, see \cite{AlexanderssonSawhney2017,AlexanderssonSawhney2019}.
 
-A good overview and introduction to this topic is \cite{GuoRam2021x,GuoRam2021xSupp}.
+For an overview, see \cite{GuoRam2021x,GuoRam2021xSupp}.
+
+We keep $\xvec=(x_1,\dotsc,x_n)$ in this order. The composition $\alpha$
+gives the row lengths from top to bottom. The permutation $\sigma$ gives
+the labels in a column to the left of the diagram. Only the entries to
+the right of this \hyperref[basement]{basement} contribute variables.
+For $\alpha=(2,0,1)$, the \hyperref[macdonaldEThreeFilling]{same filling}
+can be read in \hyperref[macdonaldEpermThreeFilling]{two orientations}.
 
 \name{Sylvie Corteel}, \name{Olya Mandelshtam}, and \name{Lauren Williams}
 connect \hyperref[multilineQueueMacdonald]{multiline queues} with \hyperref[macdonaldP]{Macdonald polynomials}
@@ -82,6 +89,8 @@ In the basement convention of
 \hyperref[atom]{Demazure atoms}, $\atom^{\id}_\alpha=\atom_\alpha$, while the
 longest basement gives \hyperref[key]{key polynomials} with reversed index,
 $\atom^{\omega_0}_\alpha=\key_{\rev(\alpha)}$.
+For instance, $\alpha=(2,0,1)$ gives $\atom_{(2,0,1)}(x_1,x_2,x_3)$ for
+$\sigma=(1,2,3)$ and $\key_{(1,0,2)}(x_1,x_2,x_3)$ for $\sigma=(3,2,1)$.
 
 \subsection[tAtom]{Demazure $t$-atoms}
 
@@ -293,7 +302,7 @@ $u = (r,c)$ in a diagram $\alpha$ is defined as the cardinality of the sets
 The \defin{major index}\label{macdonaldFillingMajorIndex} of an augmented
 filling $F$ is defined as
 \begin{align*}
-\maj(F) = \sum_{ u \in \Des(F) } \leg(u)+1.
+\maj(F) = \sum_{u\in\Des(F)}(\leg(u)+1).
 \end{align*}
 The \defin{number of inversions}\label{macdonaldFillingInversionNumber},
 $\inv(F)$, of a filling is the number of inversion triples of either type.
@@ -314,17 +323,53 @@ Let $\sigma \in \symS_n$ and let $\alpha$ be a
 \hyperref[weakCompositionDefinition]{weak composition} with $n$ parts.
 The \defin{non-symmetric permuted basement Macdonald polynomial}
 \label{nonSymmetricPermutedBasementMacdonaldPolynomial}
-$\macdonaldE^\sigma_\alpha(\xvec;q,t)$ is defined as
-
-\begin{equation}
-\macdonaldE^\sigma_\alpha(\xvec; q,t) = \sum_{ F \in \mathrm{NAF}_\sigma(\alpha)}
-\xvec^F q^{\maj(F)} t^{\coinv(F)}
-\prod_{ \substack{ u \in F \\ u \text{ is not in the basement} \\ F(d(u))\neq F(u) }}
-  \frac{1-t}{1-q^{1+\leg(u)} t^{1+\arm(u)}}.
-\end{equation}
-The product is over all boxes $u$ in $F$ not in the basement,
-satisfying $F(d(u))\neq F(u)$.
+$\macdonaldE^\sigma_\alpha(\xvec;q,t)$ is the sum
+\[
+ \macdonaldE^\sigma_\alpha(\xvec;q,t)
+ =\sum_{F\in\mathrm{NAF}_\sigma(\alpha)}\xvec^F\operatorname{wt}(F).
+\]
+Each ordinary entry $i$ contributes $x_i$ to $\xvec^F$. Let $B(F)$ consist
+of the non-basement boxes $u$ with $F(d(u))\neq F(u)$. We set
+\begin{align*}
+ \operatorname{wt}(F)&=q^{\maj(F)}t^{\coinv(F)}\\
+ &\quad\cdot\prod_{u\in B(F)}
+  \frac{1-t}{1-q^{1+\leg(u)}t^{1+\arm(u)}}.
+\end{align*}
 \end{definition}
+
+\begin{example}[From rows to columns]
+\label{macdonaldEpermThreeFilling}
+Rotate the \hyperref[macdonaldEThreeFilling]{filling with basement $(3,2,1)$}
+a quarter turn counterclockwise. The English rows of lengths $(2,0,1)$
+become skyline columns of heights $(1,0,2)$, with basement $(1,2,3)$
+along the bottom.
+\[
+ \begin{array}{c|cc}
+ 3 & 2 & 1\\
+ 2 & {} & {}\\
+ 1 & 1 & {}
+ \end{array}
+ \qquad
+ \begin{array}{ccc}
+ {} & {} & 1\\
+ 1 & {} & 2\\ \hline
+ 1 & 2 & 3
+ \end{array}
+\]
+In the left diagram the rows weakly decrease, so $\maj(F)=0$.
+In the notation $(a,b,c)$ of the \hyperref[typeATriple]{triple rules},
+the type $A$ triple has entries $(3,2,1)$ and the type $B$ triple
+has entries $(1,1,2)$. The increasing orders are $c,b,a$ and $b,a,c$,
+respectively, since the tie in the second triple puts $b$ first.
+Both are inversions, so $\coinv(F)=0$. At $q=t=0$ the product factors
+are $1$, giving $x_1^2x_2$ in $\key_{(1,0,2)}$.
+
+Rotating the whole diagram preserves the labels. If we instead change
+only the left basement to $(1,2,3)$, the bottom ordinary $1$ attacks
+the top basement $1$. Thus this filling does not contribute to
+$\atom_{(2,0,1)}$.
+\end{example}
+
 
 \subsubsection[permutedBasementMacdonaldConventions]{Source conventions}
 
@@ -352,7 +397,7 @@ reversed.  The corrected convention is
 
 \subsubsection[permutedBasementMacdonaldExample]{A worked filling example}
 
-\begin{example}[A four-filling check]
+\begin{example*}[Four fillings with basement $(2,4,1,3)$]
 % Related Rust: sym-poly/core/src/ssaf.rs:
 % test_moura_mandelshtam_permuted_basement_example and
 % sym-poly/core/examples/permuted_basement_macdonald_site_example.rs
@@ -392,10 +437,9 @@ x_2x_3x_4
 \end{aligned}
 \]
 This is the computation in \cite[Ex.~2.13]{MouraMandelshtam2025x}.
-The third filling is the useful sanity check for the corrected product range:
-all ordinary entries equal the entry immediately to their left, so its product
-factor is $1$.
-\end{example}
+In the third filling all ordinary entries equal their left neighbors.
+Thus $B(F_3)=\emptyset$ and the product is $1$.
+\end{example*}
 
 When $\sigma = \omega_0$, we recover
 the \hyperref[macdonaldE]{non-symmetric Macdonald polynomials}
@@ -408,11 +452,12 @@ A formula for the $\macdonaldE^\sigma_\alpha$ using
 \hyperref[setValuedTableaux]{set-valued tableaux} can be found in \cite[Thm.~2.2]{DaughertyRam2022x}.
 The proof relies on a bijection with alcove walks.
 \name{Olya Mandelshtam}, \name{Harper Niergarth}, and \name{Kartik Singh}
-study the $t=0$ specialization of these polynomials
-\cite{MandelshtamNiergarthSingh2026x}.  They prove that every permuted
-basement Macdonald polynomial has a positive expansion in Demazure atoms at
-$t=0$, and describe the structure coefficients using charge on a restricted
-set of semistandard tableaux.
+prove that for every basement $\sigma$, the expansion of
+$\macdonaldE^\sigma_\alpha(\xvec;q,0)$ in \hyperref[atom]{Demazure atoms}
+has coefficients in $\setN[q]$ \cite[Cor.~4.7]{MandelshtamNiergarthSingh2026x}.
+For the \hyperref[macdonaldEQueues]{ASEP polynomials} they describe
+the coefficients by charge on a restricted set of semistandard tableaux
+\cite[Thm.~4.4]{MandelshtamNiergarthSingh2026x}.
 \name{Daniel Orr} and \name{Johnny Rivera} refine the Concha--Lapointe
 partially symmetric Macdonald identity to a subfamily of permuted basement
 Macdonald polynomials and give a combinatorial proof \cite{OrrRivera2025x}.
@@ -539,18 +584,21 @@ The \defin{quasisymmetric Macdonald E polynomials}
 are a quasisymmetric version of the \hyperref[nonSymmetricMacdonaldPolynomial]{non-symmetric Macdonald polynomials}
 introduced in \cite{CorteelMandelshtamMasonWilliams2019x}.
 
-They specialize to the quasisymmetric Schur polynomials at $q=t=0$.
+These are denoted $G_\alpha$ in \cite{CorteelMandelshtamMasonWilliams2019x}.
+They specialize to the \hyperref[quasisymmetricSchurFunction]{quasisymmetric
+Schur polynomials} at $q=t=0$.
 
-
-
-\begin{conjecture}[Alexandersson 2020]
-Let $\alpha$ be a composition. Then the coefficients $K_{\alpha\gamma}(q)$ in
-the expansion
+\name{Per Alexandersson} conjectured the following positivity in 2020.
+It is proved in \cite[Thm.~4.5]{MandelshtamNiergarthSingh2026x}.
+\begin{theorem}
+Let $\alpha$ be a composition. The coefficients in
 \[
-\macdonaldEQuasi_\alpha(\xvec;q,0)
-= \sum_{\gamma} K_{\alpha\gamma}(q) \schurQS_\gamma(\xvec)
+ \macdonaldEQuasi_\alpha(\xvec;q,0)
+ =\sum_\gamma K_{\alpha\gamma}(q)\schurQS_\gamma(\xvec)
 \]
-are in $\setN[q]$. Note that this resembles the
-fact that $\macdonaldE_\alpha(\xvec;q,0)$ are key-positive, with versions of
-\hyperref[kostkaFoulkes]{Kostka--Foulkes polynomials} as coefficients.
-\end{conjecture}
+belong to $\setN[q]$.
+\end{theorem}
+The authors express $K_{\alpha\gamma}(q)$ as a sum of powers of $q$
+weighted by charge. Compare the \hyperref[macdonaldEspec]{key expansion}
+of $\macdonaldE_\alpha(\xvec;q,0)$, whose coefficients refine the
+\hyperref[kostkaFoulkes]{Kostka--Foulkes polynomials}.

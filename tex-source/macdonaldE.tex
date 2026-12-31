@@ -26,9 +26,14 @@ connections to fillings and key polynomials.}
 were introduced in \cite{Opdam1995}, \cite{Macdonald1996}, and
 \cite{Cherednik1995nonsymmetric}.  They are closely related to
 \hyperref[rootSystem]{affine root systems} and the
-\hyperref[doubleAffineHeckeAlgebra]{double affine Hecke algebra}.  Their definition is
-rather indirect, and does not give an efficient way of computing these
-non-symmetric polynomials.
+\hyperref[doubleAffineHeckeAlgebra]{double affine Hecke algebra}.
+
+For type $A$, fix $\xvec=(x_1,\dotsc,x_n)$ and a
+\hyperref[weakCompositionDefinition]{weak composition} $\alpha$ with $n$ parts.
+Our $\macdonaldE_\alpha$ uses the English diagram with row lengths
+$\alpha_1,\dotsc,\alpha_n$ from top to bottom and basement
+$\omega_0=(n,n-1,\dotsc,1)$. In the skyline convention the column heights
+from left to right are $\rev(\alpha)$ \cite{Alexandersson2015gbMacdonald}.
 
 In \cite{HaglundHaimanLoehr2008}, \name{James Haglund},
 \name{Mark Haiman}, and \name{Nicholas Loehr}
@@ -37,17 +42,22 @@ as a sum over \hyperref[nonAttackingFillingMacdonald]{non-attacking fillings}.
 This model is the basis for the
 \hyperref[macdonaldEperm]{permuted basement Macdonald polynomials}, and we
 refer to that page for definitions.
-The specialization $q=t=0$ gives \hyperref[key]{key polynomials}, while the
-limit $q,t\to\infty$ gives \hyperref[atom]{Demazure atoms}.
-In the indexing used on this site (see below),
-$\macdonaldE_\alpha(\xvec;0,0)=\key_{\rev(\alpha)}(\xvec)$ and
-$\macdonaldE_\alpha(x_n,\dotsc,x_1;q,t)\to\atom_\alpha(x_1,\dotsc,x_n)$ as $q,t\to\infty$
-\cite[Sec.~3.1]{Alexandersson2015gbMacdonald}, where $\key$ and $\atom$ use the
-standard indexing of the \hyperref[key]{key polynomial page}.
-Equivalently, the identity basement at $q=t=0$ gives the atom
-$\atom_\alpha(\xvec)$ \cite{Mason2009}.
 
-\begin{example*}[A tiny non-attacking filling]
+Keeping the variables in order, at $q=t=0$ we obtain the
+\hyperref[key]{key polynomial} with reversed index. With the
+\hyperref[permutedBasementAtom]{identity basement} we get the
+\hyperref[atom]{Demazure atom} with the original index
+\cite[Sec.~3.1]{Alexandersson2015gbMacdonald}, \cite{Mason2009}.
+\begin{align*}
+ \macdonaldE^{\omega_0}_\alpha(\xvec;0,0)&=\key_{\rev(\alpha)}(\xvec),\\
+ \macdonaldE^{\id}_\alpha(\xvec;0,0)&=\atom_\alpha(\xvec).
+\end{align*}
+To obtain $\atom_\alpha(x_1,\dotsc,x_n)$ from the longest basement,
+we reverse the variables and let $q,t\to\infty$ in
+$\macdonaldE_\alpha(x_n,\dotsc,x_1;q,t)$.
+
+\begin{example}[A non-attacking filling of shape $(2,0,1)$]
+\label{macdonaldEThreeFilling}
 % Related Rust: sym-poly/core/src/ssaf.rs and
 % sym-poly/multipoly/examples/key_site_example.rs
 The \hyperref[macdonaldEpermDefinition]{permuted-basement page} uses English
@@ -61,12 +71,23 @@ F=
 1 & 1 & {}
 \end{array}.
 \]
-Among equal entries, the only adjacent-column pairs have their right-hand entry
-in the same row as, or in a row above, the other entry.  Hence no right-hand
-entry lies strictly below the other one.  This is one of the non-attacking
-\hyperref[augmentedFilling]{augmented fillings} which contributes $x_1^2x_2$ to
-\(\key_{(1,0,2)}(x_1,x_2,x_3)\).
-\end{example*}
+The vertical bar separates the basement. Equal entries in adjacent
+columns have the right entry in the same row or higher, so this
+\hyperref[augmentedFilling]{augmented filling} is non-attacking.
+The three ordinary entries $2,1,1$ give $x_1^2x_2$.
+The \hyperref[macdonaldEpermThreeFilling]{two triples} explain why this
+term survives at $q=t=0$ in $\key_{(1,0,2)}(x_1,x_2,x_3)$.
+
+For the monomial $x_1x_2x_3$, the bottom entry must be $1$ to avoid
+attacking the basement entries $2$ and $3$. At $q=0$ the top row
+must weakly decrease, so its ordinary entries must be $3,2$.
+Both triples remain inversions. In the top row the
+\hyperref[typeATriple]{tie rule} puts the ordinary $3$ before the
+basement $3$.
+Thus this filling survives at $t=0$, and the coefficient is $1$
+in this key polynomial. The \hyperref[macdonaldPQueueExample]{symmetric
+polynomial of shape $(2,1)$} has coefficient $2$ at $q=t=0$.
+\end{example}
 
 Later, an alternative combinatorial formula using alcove walks was
 proved by \name{Arun Ram} and \name{Martha Yip} \cite{RamYip2011}, which
@@ -385,9 +406,13 @@ specialization of \hyperref[macdonaldH]{modified Macdonald polynomials}.
 There are nevertheless direct comparisons between their filling models; see
 \cite{Ratheesh2024x,Bhattacharya2025}.
 
-The polynomials $\macdonaldE_\mu(\xvec;q,0)$ expand positively in \hyperref[key]{key polynomials},
-and the coefficients are \hyperref[kostkaFoulkes]{Kostka--Foulkes polynomials},
-see \cite{AlexanderssonSawhney2017,Assaf2018Kostka,AssafGonzalez2018}.
+At $t=0$ the polynomials $\macdonaldE_\mu(\xvec;q,0)$ expand in
+\hyperref[key]{key polynomials} with coefficients in $\setN[q]$.
+These coefficients refine the \hyperref[kostkaFoulkes]{Kostka--Foulkes polynomials}
+\cite{AlexanderssonSawhney2017,Assaf2018Kostka,AssafGonzalez2018}.
+The \hyperref[permutedBasementMacdonaldExample]{atom expansion}
+is also positive at $t=0$, even for arbitrary basements
+\cite[Cor.~4.7]{MandelshtamNiergarthSingh2026x}.
 \name{Sami Assaf} and \name{Nicolle González} construct an affine \hyperref[demazureCrystal]{Demazure
 crystal} on semistandard key \hyperref[tabloidDefinition]{tabloids} whose characters realize these
 specialized nonsymmetric Macdonald polynomials \cite{AssafGonzalez2021}.
@@ -426,7 +451,7 @@ permuted-basement polynomial $\macdonaldE^\sigma_\lambda(\xvec;1,t)$ is
 independent of $\sigma$ and $t$, and is equal to
 $\elementaryE_{\lambda'}(\xvec)$ \cite[Thm.~18]{AlexanderssonSawhney2019}.
 
-They expand positively in \hyperref[key]{key polynomials}, with coefficients
-given by ordinary Kostka numbers \cite{Assaf2018Kostka}.  This is the
-$q=1$ specialization of the key-positive expansion of
-$\macdonaldE_\lambda(\xvec;q,0)$ by \hyperref[kostkaFoulkesPolynomial]{Kostka--Foulkes polynomials}.
+Setting $q=1$ in the key expansion of $\macdonaldE_\lambda(\xvec;q,0)$
+gives nonnegative integer coefficients \cite{Assaf2018Kostka}.
+They refine the ordinary Kostka numbers just as the $q$-coefficients
+refine the \hyperref[kostkaFoulkesPolynomial]{Kostka--Foulkes polynomials}.

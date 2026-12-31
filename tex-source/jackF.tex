@@ -18,37 +18,50 @@
   Category & Schur \\
 \end{polydata}
 
-The \emph{Jack interpolation polynomials} $\jackP^{\rho}_\lambda(\xvec)$
-are non-homogeneous extensions of the \hyperref[jackP]{Jack polynomials},
-where $\rho = (\rho_1,\rho_2,\dotsc)$ is a sequence of indeterminates.
-These polynomials were first introduced by \name{Siddhartha Sahi} in 1994, see \cite{Sahi1994}.
-Similar to the \hyperref[jackShifted]{shifted Jack polynomials}, the
-Jack interpolation polynomials are characterized by relatively simple vanishing conditions.
+\name{Siddhartha Sahi} introduced the interpolation polynomials
+$\jackP^\rho_\lambda(\xvec)$ \cite{Sahi1994}. They are symmetric in
+$\xvec=(x_1,\dotsc,x_n)$. Their lower-degree terms are determined by
+vanishing at prescribed points. For a particular shift $\rho$, their
+highest homogeneous part is a \hyperref[jackP]{monic Jack polynomial}.
 
 
 \subsection[jackPiDef]{Definition}
 
-The polynomial $\jackP^{\rho}_\lambda(x_1,\dotsc,x_n)$, is the unique
-symmetric function of total degree $|\lambda|$ which satisfies the following.
+Let $\lambda$ be a partition with at most $n$ parts, and take
+$\rho=(\rho_1,\dotsc,\rho_n)$ to be a vector of indeterminates.
+The unique symmetric polynomial $\jackP^\rho_\lambda(\xvec)$ of degree
+$|\lambda|$ is determined by the two conditions
 \begin{itemize}
-\item For every integer partitions $\mu$, $|\mu| \leq |\lambda|$ and $\mu \neq \lambda$,
-we have $\jackP^{\rho}_\lambda(\mu + \rho) = 0$.
-
-\item The coefficient of $\monomial_\lambda$ in $\jackP^{\rho}_\lambda$ is $1$.
-
+\item $\jackP^\rho_\lambda(\mu+\rho)=0$ for every partition $\mu\ne\lambda$
+with $|\mu|\leq|\lambda|$ and at most $n$ parts,
+\item $[\monomial_\lambda]\jackP^\rho_\lambda=1$.
 \end{itemize}
+We pad partitions with zeros to length $n$ before adding $\rho$.
 
-Let $\delta = (n-1,n-2,\dotsc,1,0)$.
-In the case $\rho = r \delta$, one has that
+Let $\delta=(n-1,n-2,\dotsc,1,0)$ and set $\rho=r\delta$ with $r=1/a>0$.
+Here $a$ is the parameter in the \hyperref[jackP]{Macdonald limit $q=t^a$}.
+The degree-$|\lambda|$ part of $\jackP^{r\delta}_\lambda$ is
+$\jackP_\lambda(\xvec;a)$ \cite{NaqviSahiSergel2021x}. For $n\geq3$,
+the \hyperref[jackDegreeThree]{coefficient of $x_1x_2x_3$ for $(2,1)$}
+remains $6/(a+2)$.
+
+\begin{example}[Interpolation in two variables]
+For $\lambda=(1)$ the only required zero is $\mu+\rho=(r,0)$.
+The monic linear symmetric polynomial vanishing there is
 \[
- \jackP^{r \delta}_\lambda(\xvec) = \jackP_\lambda(\xvec; 1/r) + \text{ lower order terms}.
+ \jackP^{(r,0)}_{(1)}(x_1,x_2)=x_1+x_2-r.
 \]
-That is, a particular choice of $\rho$ allows us to recover the classical
-Jack $P$ polynomial $\jackP_\lambda(\xvec; 1/r)$, as the highest term.
+Its linear part is $\jackP_{(1)}(x_1,x_2;a)=x_1+x_2$.
+\end{example}
+
+Replacing $x_i$ by $x_i+(n-i)/a$ moves the interpolation points
+to $\mu$. The resulting polynomial is symmetric in $x_i-i/a$,
+as in the \hyperref[jackShifted]{shifted Jack convention}.
 
 \subsection[jackJiMonomialPositivity]{Monomial positivity}
 
-In \cite{NaqviSahiSergel2021x}, the authors study the normalized version
+\name{Yusra Naqvi}, \name{Siddhartha Sahi} and \name{Emily Sergel}
+\cite{NaqviSahiSergel2021x} use the normalization
 \[
  \jackJ^{r \delta}_\lambda(\xvec) \coloneqq
  H_\lambda(a) \cdot (-1)^{|\lambda|} \jackP^{r \delta}_\lambda(-\xvec),
@@ -62,11 +75,15 @@ They show that the coefficients $c_{\mu}(a)$ in the expansion
 \]
 are elements in $\setN[a]$.
 
-In fact, in \cite[Thm. 5.4]{NaqviSahiSergel2021x} the authors give a combinatorial expansion,
+For a partition $\lambda$ they give a combinatorial expansion
+\cite[Thm.~5.4]{NaqviSahiSergel2021x},
 \[
-\jackJ^{r \delta}_{\gamma^+}(\xvec) = \sum_{\text{$T$ admissible}} d_T(a) \xvec^{\underline{w(T)}},
+ \jackJ^{r\delta}_\lambda(\xvec)
+ = \sum_{T\text{ admissible}} d_T(a)\xvec^{\underline{w(T)}},
 \]
-where $ \xvec^{\underline{w(T)}}$ is a certain \emph{bar monomial}, which is monomial positive.
+where $\xvec^{\underline{w(T)}}$ is a \emph{bar monomial} with
+coefficients in $\setN[r]$. For example, the normalized polynomial
+in the preceding example is $x_1+x_2+1/a$.
 This formula is the interpolation analog of the \hyperref[jackCombinatorialFormula]{Knop--Sahi formula}.
 The same paper proves the non-symmetric interpolation version of this
 positivity statement.  In that setting partitions are replaced by

@@ -55,6 +55,130 @@ The Hall--Littlewood $P$ polynomials interpolate between
 the Schur polynomials and the monomial symmetric functions.
 They were introduced by \name{Philip Hall} (implicitly) and later by
 \name{Dudley Ernest Littlewood} in \cite{Littlewood1961}.
+
+Setting $q=0$ in the \hyperref[macdonaldPProperties]{monic Macdonald polynomial}
+leaves the alphabet $\xvec$ and the shape $\lambda$ unchanged.
+We write $\hallLittlewoodP_\lambda(\xvec;t)=\macdonaldP_\lambda(\xvec;0,t)$.
+The \hyperref[hallLittlewoodQ]{$Q$ normalization} is dual to $P$ for the
+\hyperref[hallLittlewoodInnerProduct]{Hall--Littlewood inner product}.
+
+\begin{example}[The two normalizations for $(2,1)$]
+\label{hallLittlewoodDegreeThree}
+The \hyperref[macdonaldPQueueExample]{six queues} for $(2,1)$ give
+\[
+ \hallLittlewoodP_{21}=\monomial_{21}+(2-t-t^2)\monomial_{111}.
+\]
+Each positive part occurs once, so $\hallLittlewoodQ_{21}=(1-t)^2\hallLittlewoodP_{21}$.
+Thus the coefficient of $x_1x_2x_3$ is $2-t-t^2$ in $P_{21}$ and
+$(1-t)^2(2-t-t^2)$ in $Q_{21}$.
+
+Since $\schurS_{21}=\monomial_{21}+2\monomial_{111}$ and
+$\hallLittlewoodP_{111}=\monomial_{111}$, we get
+\[
+ \schurS_{21}=\hallLittlewoodP_{21}+(t+t^2)\hallLittlewoodP_{111}.
+\]
+The coefficient $K_{21,111}(t)=t+t^2$ is a
+\hyperref[kostkaFoulkesPolynomials]{Kostka--Foulkes polynomial}.
+Its two terms come from the \hyperref[kostkaChargeDegreeThree]{reading words
+of two tableaux}.
+\end{example}
+
+\subsection[hallLittleWoodPWeylformula]{Definition}
+
+For a partition $\lambda$ of length at most $n$, pad $\lambda$ with zeros
+to length $n$. Let $m_i=m_i(\lambda)$ count the parts equal to $i$,
+including $m_0=n-\length(\lambda)$. Write
+$[m]_t!=\prod_{j=1}^m\frac{1-t^j}{1-t}$.
+The symmetrization formula \cite[Ch.~III, Sec.~2]{Macdonald1995} gives
+\begin{align*}
+ &\hallLittlewoodP_\lambda(x_1,\dotsc,x_n;t)\\
+ &\quad=\frac{1}{\prod_{i\geq 0}[m_i]_t!}
+ \sum_{\sigma\in\symS_n}\sigma\left(
+ \xvec^\lambda\prod_{i<j}\frac{x_i-tx_j}{x_i-x_j}
+ \right).
+\end{align*}
+Compare with the \hyperref[schurWeylformula]{Weyl formula for Schur polynomials}.
+At $t=0$ we obtain $\schurS_\lambda(\xvec)$ and at $t=1$ we obtain
+$\monomial_\lambda(\xvec)$. For a strict partition $\lambda$,
+$\hallLittlewoodP_\lambda(\xvec;-1)$ is the
+\hyperref[schurP]{Schur-$P$ function}.
+
+The Hall--Littlewood polynomials are orthogonal with respect to the
+\defin{Hall--Littlewood inner product}\label{hallLittlewoodInnerProduct}
+$\langle - , - \rangle_t$
+defined via
+\[
+\langle \powerSum_\lambda , \powerSum_\mu \rangle_t
+=
+\delta_{\lambda\mu} z_{\lambda} \prod_{i=1}^{\length(\lambda)}
+\frac{1}{1-t^{\lambda_i} },
+\]
+see \cite[III, \S4]{Macdonald1995}.  This is a $t$-deformation of the usual
+Hall inner product,
+which is recovered at $t=0$.
+
+
+\begin{example*}[The Hall--Littlewood polynomial indexed by 221]
+The polynomial $\hallLittlewoodP_{221}(\xvec;t)$ is
+\[
+\monomial_{221}
++ (2-t-t^2)\monomial_{2111}
++ (5-4 t-4 t^2+t^3+t^4+t^5)\monomial_{11111}.
+\]
+\end{example*}
+
+
+The (skew) Hall--Littlewood $\hallLittlewoodP$ functions can be computed via a
+branching rule as follows.
+For a horizontal strip $\lambda/\mu$ the one-variable specialization is
+$\hallLittlewoodP_{\lambda/\mu}(z;t)
+= z^{|\lambda/\mu|}\psi_{\lambda/\mu}(t)$,
+where
+\[
+\psi_{\lambda/\mu}(t)
+=
+\prod_{\substack{ i \geq 1 \\ m_i(\mu) = m_i(\lambda)+1 }}
+\left( 1-t^{m_i(\mu)} \right).
+\]
+Then the \defin{skew Hall--Littlewood $P$ polynomial}\label{skewHallLittlewoodP}
+is given by
+\[
+\hallLittlewoodP_{\lambda/\mu}(x_1,\dotsc,x_n;t)
+\coloneqq
+\sum_{ \mu = \nu^{0} \prec \dotsb \prec \nu^n = \lambda}
+\prod_{i=1}^n \psi_{\nu^{i}/\nu^{i-1}}(t) x_i^{|\nu^{i}/\nu^{i-1}|}.
+\]
+Here $\mu\prec\lambda$ means that the
+\hyperref[skewShapeDefinition]{skew shape} $\lambda/\mu$ is a horizontal
+strip, possibly empty. In one variable all other skew shapes give zero.
+
+For the \hyperref[hallLittlewoodQ]{dual basis} we have
+$\langle \hallLittlewoodQ_\lambda, \hallLittlewoodP_\mu \rangle_t
+= \delta_{\lambda\mu}$.
+
+
+\subsection[hallLittlewoodCauchy]{Cauchy identity}
+
+We have the Cauchy identity (see \cite[Ch.~III, Eq.~(4.4)]{Macdonald1995}),
+\[
+\prod_{i=1}^n \prod_{j=1}^n \left( \frac{1-tx_i y_j}{1-x_iy_j } \right) =
+\sum_{\mu} \hallLittlewoodP_\mu(x_1,\dotsc,x_n;t) \hallLittlewoodQ_\mu(y_1,\dotsc,y_n;t).
+\]
+\name{Dan Betea} and \name{Michael Wheeler} refine Hall--Littlewood Cauchy
+and Littlewood identities by inserting simple multiplicity factors depending
+on the parts of $\lambda$ \cite{BeteaWheeler2016}.  These refinements have
+plane-partition interpretations, while their closed forms are six-vertex
+model partition functions with domain-wall, off-diagonally symmetric, and
+reflecting boundary conditions.  One refined Hall--Littlewood Cauchy identity
+also includes an extra parameter attached to the zero parts of $\lambda$ and
+evaluates to an Izergin-type determinant.
+\name[S. Ole Warnaar]{S.~Ole Warnaar} proves affine Jacobi--Trudi formulas
+for Hall--Littlewood polynomials indexed by rectangles
+\cite{Warnaar2025x}.  The identities are used to derive $q,t$-Rogers--Ramanujan
+identities and related affine Hall--Littlewood expansions.
+
+\subsection[hallLittlewoodModels]{Lattice models and related families}
+
 \name{Francois Descouens} and \name{Alain Lascoux} define nonsymmetric
 Hall--Littlewood polynomial bases using Yang--Baxter elements of the Hecke
 algebra \cite{DescouensLascoux2006x}.  The ordinary Hall--Littlewood
@@ -179,100 +303,6 @@ and the further specialization $\theta=1$ gives the corresponding type $C$
 universal character in the notation used here.
 \end{example*}
 
-\subsection[hallLittleWoodPWeylformula]{Definition}
-
-For a partition $\lambda$, with $\alpha_i$ parts equal to $i$, we define the
-Hall--Littlewood functions by
-\begin{equation*}
-\hallLittlewoodP_\lambda(x_1,\dotsc,x_n;t)
-=
-\frac{1}{\prod_{i\geq 0} [\alpha_i]_t! }\sum_{\sigma \in \symS_n}
-\sigma\left(
-  \xvec^\lambda
-  \frac{\prod_{i \lt j} 1-tx_j/x_i}{\prod_{i \lt j} 1-x_j/x_i}
-\right).
-\end{equation*}
-Compare with the \hyperref[schurWeylformula]{Weyl formula for Schur polynomials}.
-Note that
-\[
-\hallLittlewoodP_\lambda(\xvec;1) = \monomial_\lambda(\xvec) \text{ and }
-\hallLittlewoodP_\lambda(\xvec;0) = \schurS_\lambda(\xvec).
-\]
-Furthermore, $\hallLittlewoodP_\lambda(\xvec;-1)$ is equal to the
-\hyperref[schurP]{Schur-$P$ function}.
-
-The Hall--Littlewood polynomials are orthogonal with respect to the
-\defin{Hall--Littlewood inner product}\label{hallLittlewoodInnerProduct}
-$\langle - , - \rangle_t$
-defined via
-\[
-\langle \powerSum_\lambda , \powerSum_\mu \rangle_t
-=
-\delta_{\lambda\mu} z_{\lambda} \prod_{i=1}^{\length(\lambda)}
-\frac{1}{1-t^{\lambda_i} },
-\]
-see \cite[III, \S4]{Macdonald1995}.  This is a $t$-deformation of the usual
-Hall inner product,
-which is recovered at $t=0$.
-
-
-\begin{example*}[The Hall--Littlewood polynomial indexed by 221]
-The polynomial $\hallLittlewoodP_{221}(\xvec;t)$ is
-\[
-\monomial_{221}
-+ (2-t-t^2)\monomial_{2111}
-+ (5-4 t-4 t^2+t^3+t^4+t^5)\monomial_{11111}.
-\]
-\end{example*}
-
-
-The (skew) Hall--Littlewood $\hallLittlewoodP$ functions can be computed via a
-branching rule as follows.
-First let the one-variable specialization be
-$\hallLittlewoodP_{\lambda/\mu}(z;t)
-= z^{|\lambda/\mu|}\psi_{\lambda/\mu}(t)$,
-where
-\[
-\psi_{\lambda/\mu}(t)
-=
-\prod_{\substack{ i \geq 1 \\ m_i(\mu) = m_i(\lambda)+1 }}
-\left( 1-t^{m_i(\mu)} \right).
-\]
-Then the \defin{skew Hall--Littlewood $P$ polynomial}\label{skewHallLittlewoodP}
-is given by
-\[
-\hallLittlewoodP_{\lambda/\mu}(x_1,\dotsc,x_n;t)
-\coloneqq
-\sum_{ \mu = \nu^{0} \prec \dotsb \prec \nu^n = \lambda}
-\prod_{i=1}^n \psi_{\nu^{i}/\nu^{i-1}}(t) x_i^{|\nu^{i}/\nu^{i-1}|}.
-\]
-Here, we write $\mu \prec \lambda$ if $\lambda/\mu$ is a \hyperref[skewShapeDefinition]{skew shape}.
-
-The Hall--Littlewood $\hallLittlewoodP$ polynomials are dual to the
-Hall--Littlewood $\hallLittlewoodQ$ basis:
-$\langle \hallLittlewoodQ_\lambda, \hallLittlewoodP_\mu \rangle_t
-= \delta_{\lambda\mu}$.
-
-
-\subsection[hallLittlewoodCauchy]{Cauchy identity}
-
-We have the Cauchy identity (see \cite[Ch.~III, Eq.~(4.4)]{Macdonald1995}),
-\[
-\prod_{i=1}^n \prod_{j=1}^n \left( \frac{1-tx_i y_j}{1-x_iy_j } \right) =
-\sum_{\mu} \hallLittlewoodP_\mu(x_1,\dotsc,x_n;t) \hallLittlewoodQ_\mu(y_1,\dotsc,y_n;t).
-\]
-\name{Dan Betea} and \name{Michael Wheeler} refine Hall--Littlewood Cauchy
-and Littlewood identities by inserting simple multiplicity factors depending
-on the parts of $\lambda$ \cite{BeteaWheeler2016}.  These refinements have
-plane-partition interpretations, while their closed forms are six-vertex
-model partition functions with domain-wall, off-diagonally symmetric, and
-reflecting boundary conditions.  One refined Hall--Littlewood Cauchy identity
-also includes an extra parameter attached to the zero parts of $\lambda$ and
-evaluates to an Izergin-type determinant.
-\name[S. Ole Warnaar]{S.~Ole Warnaar} proves affine Jacobi--Trudi formulas
-for Hall--Littlewood polynomials indexed by rectangles
-\cite{Warnaar2025x}.  The identities are used to derive $q,t$-Rogers--Ramanujan
-identities and related affine Hall--Littlewood expansions.
 
 \subsection[hallLittlewoodSchubertSeries]{Hall--Littlewood--Schubert series}
 
@@ -407,11 +437,13 @@ t^{\sum_{j} \binom{\lambda'_j - \mu'_j}{2} }
 
 The polynomials $K_{\lambda\mu}(t)$ in the expansion
 \[
-\schurS_\lambda(\xvec) = \sum_\mu K_{\lambda\mu}(t) \hallLittlewoodP_\mu(\xvec)
+\schurS_\lambda(\xvec) = \sum_\mu K_{\lambda\mu}(t) \hallLittlewoodP_\mu(\xvec;t)
 \]
 are called \hyperref[kostkaFoulkesPolynomial]{Kostka--Foulkes polynomials} and are
 certain $t$-analogues of the
 \hyperref[schurCombinatorialFormula]{Kostka coefficients}.
+In the \hyperref[hallLittlewoodQ]{$Q$ basis} the coefficient of
+$\hallLittlewoodQ_\mu$ is instead $K_{\lambda\mu}(t)/b_\mu(t)$.
 \name{Alain Lascoux} and \name{Marcel-Paul Schützenberger} prove that
 \[
 K_{\lambda\mu}(t) = \sum_{T \in \mathrm{SSYT}(\lambda,\mu)} t^{\charge(T)},
@@ -662,24 +694,17 @@ polynomials; a counterexample exists for $n=5$.  For the definition of
 \end{polydata}
 
 The \defin{Hall--Littlewood $Q$ polynomials}\label{hallLittlewoodQPolynomial}
-can be defined as
-\begin{equation*}
-\hallLittlewoodQ_\lambda(x_1,\dotsc,x_n;t)
-=
-(1-t)^{\length(\lambda)}[n-\length(\lambda)]_t!
-\sum_{\sigma \in \symS_n}
-\sigma\left(
-  \xvec^\lambda
-  \frac{\prod_{i \lt j} 1-tx_j/x_i}{\prod_{i \lt j} 1-x_j/x_i}
-\right).
-\end{equation*}
-Thus, $\hallLittlewoodQ_\lambda(\xvec;t)$ and
-$\hallLittlewoodP_\lambda(\xvec;t)$ differ only by a factor in $\setZ[t]$.
-See \cite[III. \S2]{Macdonald1995} for this normalization.
-More explicitly, $\hallLittlewoodQ_\lambda=b_\lambda(t)\hallLittlewoodP_\lambda$,
-where
+are scalar multiples of the \hyperref[hallLittlewoodP]{monic polynomials}
+\cite[Ch.~III, Sec.~2]{Macdonald1995}. With $m_i=m_i(\lambda)$ we have
+\begin{align*}
+ b_\lambda(t)&=\prod_{i\geq1}\prod_{j=1}^{m_i}(1-t^j),\\
+ \hallLittlewoodQ_\lambda(\xvec;t)&=b_\lambda(t)\hallLittlewoodP_\lambda(\xvec;t).
+\end{align*}
+Only positive parts enter $b_\lambda(t)$. In the
+\hyperref[hallLittleWoodPWeylformula]{symmetrization formula}, multiplication
+by $b_\lambda(t)$ therefore replaces the prefactor by
 \[
-b_\lambda(t)=\prod_{i\geq 1}\prod_{j=1}^{m_i(\lambda)}(1-t^j).
+ \frac{(1-t)^{\length(\lambda)}}{[n-\length(\lambda)]_t!}.
 \]
 In particular, $\hallLittlewoodQ_{(1)}=(1-t)\schurS_{(1)}$.
 Thus this $Q$-normalization is not
@@ -856,17 +881,17 @@ Equivalently,
 =
 \sum_{\lambda}\tilde{K}_{\lambda\mu}(t)\schurS_\lambda(\xvec).
 \]
-Since $\tilde{K}_{\mu\mu}(t)=1$ and
-$\tilde{K}_{\lambda\mu}(t)=0$ unless $\lambda$ dominates $\mu$, this gives a
-unitriangular Schur expansion.  Thus the modified Hall--Littlewood basis is
-uniquely determined by these coefficients.
-The modified Hall--Littlewood polynomials have a direct combinatorial Schur
-expansion.  They are \hyperref[schurPositiveDefinition]{Schur-positive} and
-are in fact the \hyperref[frobeniusCharacteristic]{Frobenius image} of a
-certain graded vector space.
-
-The modified Hall--Littlewood polynomials are specializations of the
-\hyperref[macdonaldH]{modified Macdonald polynomials}.
+Since $K_{\mu\mu}(t)=1$, the coefficient of $\schurS_\mu$ is
+$t^{\partitionN(\mu)}$. The other terms have shapes strictly above $\mu$
+in \hyperref[dominanceOrder]{dominance order}. The
+\hyperref[modifiedKostkaFoulkesPolynomials]{cocharge formula} gives
+\hyperref[schurPositiveDefinition]{Schur positivity} over $\setN[t]$
+\cite{LascouxSchutzenberger78}. They are the
+\hyperref[macdonaldHProperties]{$q=0$ specialization} of the
+\hyperref[macdonaldH]{modified Macdonald polynomials},
+$\hallLittlewoodH_\mu(\xvec;t)=\macdonaldH_\mu(\xvec;0,t)$, so they are also
+\hyperref[frobeniusCharacteristic]{graded Frobenius characteristics}
+\cite{Haiman2001}.
 Their images under positive powers of the
 \hyperref[nablaOperator]{$\nabla$ operator} satisfy the
 \hyperref[nablaHallLittlewoodBGHT]{Bergeron--Garsia--Haiman--Tesler
