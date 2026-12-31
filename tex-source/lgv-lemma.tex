@@ -5,17 +5,18 @@
 
 \section[lgvLemma]{The Lindström--Gessel--Viennot lemma}
 
-The following result was first proved by \name{Bengt Lindström} \cite{Lindstrom1973}
-and later rediscovered by \name{Ira Gessel} and \name{Xavier Viennot} \cite{GesselViennot1989}.
-It gives a combinatorial interpretation of certain determinants as weighted sums over
-sets of nonintersecting lattice paths.
-For early applications to binomial determinants, \hyperref[hookLength]{hook length} formulae, and
+Suppose we know the weighted number of paths from each source to
+each sink. Under a crossing condition, the determinant of these
+numbers counts families of paths with no shared vertices.
+
+\name{Bengt Lindström} proved the lemma in \cite{Lindstrom1973}.
+\name{Ira Gessel} and \name{Xavier Viennot} rediscovered it
+\cite{GesselViennot1989}. For applications to binomial determinants,
+\hyperref[hookLength]{hook lengths} and
 \hyperref[planePartitions]{plane partitions}, see
-\cite{GesselViennot1985,GesselViennot1989}.  For a
-survey of lattice path enumeration with determinant methods, see
-\cite{Krattenthaler2015}.
-Bera gives a graph-theoretic proof of Cramer's rule using the
-Gessel--Viennot--Lindström lemma \cite{Bera2025x}.
+\cite{GesselViennot1985,GesselViennot1989}. For a survey of lattice
+path enumeration by determinants, see \cite{Krattenthaler2015}.
+\name{Sudip Bera} uses the lemma to prove Cramer's rule \cite{Bera2025x}.
 
 Let $R$ be a commutative ring, let $G=(V,E)$ be a finite directed acyclic graph,
 and let $w : E \to R$ be a weight function.
@@ -24,7 +25,7 @@ Given two vertices $u, v \in V$, a path in $G$ from $u$ to $v$ is a
 sequence of vertices $\omega = (u = v_0, v_1, \dotsc, v_k = v)$ such
 that $(v_i, v_{i+1}) \in E$ for all $0 \le i < k$.  We denote this by
 $\omega : u \to v$.
-The \defin{weight of the path} $\omega$ is defined to be:
+We define the \defin{weight of the path} $\omega$ by
 \[
 w(\omega) = \prod_{i=0}^{k-1} w(v_i, v_{i+1}).
 \]
@@ -48,7 +49,11 @@ an $n \times n$ matrix $M = (m_{ij})$ by
 \[
 m_{ij} \coloneqq \sum_{\omega : A_i \to B_j} w(\omega),
 \]
-where the sum runs over all paths from $A_i$ to $B_j$.
+where the sum runs over all paths from $A_i$ to $B_j$. If the edge
+weights form a matrix $A$ with rows indexed by starting vertices,
+then $m_{ij}$ is the $(A_i,B_j)$ entry of $I+A+A^2+\cdots$.
+This \hyperref[transferMatrixMethod]{transfer matrix} sum is finite
+because $G$ is acyclic.
 
 \begin{theorem}[Lindström--Gessel--Viennot lemma]\label{lindstromGesselViennotLemma}
 Assume that the crossing condition holds.
@@ -63,35 +68,69 @@ where the sum runs over all $n$-tuples $(\omega_1, \dotsc, \omega_n)$ of
 pairwise nonintersecting paths such that $\omega_i : A_i \to B_i$.
 \end{theorem}
 
+\begin{proof*}
+In the determinant expansion, a family with paths from $A_i$ to
+$B_{\pi(i)}$ contributes its weight times the sign of $\pi$.
+Fix a topological ordering of the vertices. At the first vertex
+shared by two paths, choose the two paths with smallest source
+indices through that vertex and exchange their tails.
+
+This preserves the edge weights and transposes two endpoints.
+The same vertex and paths are selected on the next application, so
+the intersecting families cancel in pairs. A permutation with an
+inversion would force a crossing. Thus every surviving family
+connects $A_i$ to $B_i$ for each $i$ and has positive sign.
+\end{proof*}
+
 \subsection[LGVssyt]{Semistandard tableaux}
 
-\hyperref[prelimTableaux]{Semistandard Young tableaux} can be put in
-correspondence with sets of \hyperref[nonintersectingPaths]{nonintersecting}
-lattice paths, and this allows us to prove the two
-\hyperref[schurJacobiTrudi]{Jacobi--Trudi identities},
-by using the Lindström--Gessel--Viennot lemma \cite{Lindstrom1973,GesselViennot1989}.
+The two \hyperref[schurJacobiTrudi]{Jacobi--Trudi identities}
+correspond to two ways of encoding a
+\hyperref[prelimTableaux]{semistandard Young tableau}
+$T\in\SSYT(\lambda/\mu)$ with entries in $[m]$ by
+\hyperref[nonintersectingPaths]{nonintersecting paths}
+\cite{Lindstrom1973,GesselViennot1989}.
 
-Let $T \in \SSYT(\lambda/\mu)$ where the entries are bounded by $m$.
+\emph{Row bijection.}
+For row $i$ take a path from $(\mu_i-i,1)$ to $(\lambda_i-i,m)$.
+It has one east step at height $j$ for each occurrence of $j$ in
+the row, with north steps between successive levels. Give these
+east steps weight $x_j$ and all north steps weight one.
+The path has length $m-1+\lambda_i-\mu_i$.
 
-\emph{Row bijection}:
-Each row $i$ of $T$ is mapped to a lattice path $P_i$, with steps in the set
-$\{ (0,1), (1,0)\}$.
-The starting vertex of $P_i$ is $(-i + \mu_i,1)$,
-the ending vertex is $(-i + \lambda_i, m)$,
-and its number of horizontal steps on $y$-coordinate $j$ is given by the number of entries in
-row $i$ equal to $j$.  The length of path $P_i$ is $m-1 + \lambda_i-\mu_i$.
-This bijection can be used to prove the first \hyperref[skewJacobiTrudi]{Jacobi--Trudi identity}.
+From the start of row $i$ to the end of row $j$ the number of east
+steps is $\lambda_j-\mu_i-j+i$. Their heights form a weakly
+increasing sequence. Thus the path sum is
+$\completeH_{\lambda_j-\mu_i-j+i}(x_1,\ldots,x_m)$.
+Taking the determinant gives the first
+\hyperref[skewJacobiTrudi]{skew Jacobi--Trudi identity}.
 
+\emph{Column bijection.}
+For column $i$ take a path of length $m$ from
+$(2i-2\mu'_i,0)$ to $(2i-2\lambda'_i+m,m)$.
+At step $j$ take $(-1,1)$ with weight $x_j$ if the column contains
+$j$, and $(1,1)$ with weight one otherwise. Each entry occurs at
+most once in a column, so the positions of the left steps specify
+a subset of $[m]$. The single-path sums are now elementary symmetric
+polynomials, giving the second \hyperref[skewJacobiTrudi]{identity}.
 
-\emph{Column bijection}:
-Each column of $T$ is mapped to a path $P'_i$,
-with steps in the set $\{ (-1,1), (1,1)\}$.
-The starting vertex of $P'_i$ is given by $(2i - 2\mu'_i, 0)$,
-the ending vertex is $(2i - 2\lambda'_i + m, m)$
-and the $j$th step of $P'_i$ is $(-1,1)$ if $j$ is present in column $i$,
-otherwise it is $(1,1)$.  Each path has length $m$.
-This bijection can be used to prove the second \hyperref[skewJacobiTrudi]{Jacobi--Trudi identity}.
-
+\begin{example}
+\label{lgvTwoOne}
+Take $\lambda=(2,1)$, $\mu=\varnothing$ and $m=2$.
+The row paths give the determinant
+\[
+ \det\begin{pmatrix}
+ \completeH_2 & 1\\
+ \completeH_3 & \completeH_1
+ \end{pmatrix}
+ =\completeH_2\completeH_1-\completeH_3,
+\]
+with both variables $x_1,x_2$ in each entry.
+At $x_1=x_2=1$ the count is $3\cdot2-4=2$.
+The first column must be $1,2$ and the upper right entry may be
+either $1$ or $2$. Compare the
+\hyperref[flaggedSchurTwoOne]{calculation with row flags}.
+\end{example}
 
 \begin{example}[Bijection to lattice paths]
 
@@ -129,7 +168,7 @@ Then
   \elementaryE_{a'-b'}(x_1,x_2,\dotsc,x_{a'})
 \right]_{a' \in A^c, b' \in B^c}.
 \]
-Moreover, this is related to \name[C. A. Aitken]{Alexander Craig}'s identity;
+A related identity of \name{Alexander Craig Aitken} is
 \[
 \det \left[ \completeH_{b-a}(\xvec) \right]_{a \in A, b \in B}
 =
@@ -155,18 +194,27 @@ See \cite[Thm.~10.7.1]{Krattenthaler2015} and
 Lindström--Gessel--Viennot lemma.
 
 \begin{theorem}
-Let $\lambda$ and $\mu$ be partitions with at most $r$ parts such that
-$\lambda/\mu$ defines a \hyperref[skewShapeDefinition]{skew shape}, and let $c \geq \lambda_1$.
-Then the number of lattice paths contained in $\lambda / \mu$ equals
+Let $\mu\subseteq\lambda$ be partitions with at most $r$ parts
+and let $c\geq\lambda_1$. Draw their boundaries in an $r\times c$
+rectangle. The number of lattice paths weakly between the two
+boundaries of the \hyperref[skewShapeDefinition]{skew shape}
+$\lambda/\mu$ equals
 \[
-  \det \left[ \binom{\lambda_i - \mu_j+1}{i-j+1} \right]_{1\leq i,j \leq r}.
+ \det\left[\binom{\lambda_i-\mu_j+1}{i-j+1}\right]_{1\leq i,j\leq r}.
 \]
+Here a binomial coefficient is zero unless the lower index is
+nonnegative and at most the upper index.
 \end{theorem}
-For non-skew shapes, we can also interpret such partitions $\nu$ as lattice
-points in Stanley--Pitman \hyperref[polytope]{polytopes} \cite{StanleyPitman2002}.
-This is also the number of plane partitions of skew shape $\lambda/\mu$, with binary entries,
-or the number of \hyperref[nonNestingRookPlacement]{nonnesting rook placements}
-on the Ferrers board of shape $\lambda / \mu$.
+
+Each path is the boundary of a partition $\nu$ with
+$\mu\subseteq\nu\subseteq\lambda$. Fill the boxes of $\nu/\mu$
+with ones and the remaining boxes of $\lambda/\mu$ with zeros.
+This gives a bijection with binary \hyperref[planePartitions]{plane
+partitions} of shape $\lambda/\mu$. The same determinant counts
+\hyperref[nonNestingRookPlacement]{nonnesting rook placements}
+on this board. For $\mu=\varnothing$, we can also interpret the
+partitions $\nu$ as lattice points in Stanley--Pitman
+\hyperref[polytope]{polytopes} \cite{StanleyPitman2002}.
 There is also an interpretation of these quantities using certain
 \hyperref[linearExtension]{linear extensions}, see
 \cite{AlexanderssonJal2024x}.
@@ -207,24 +255,30 @@ The weighted version of the determinant above is
 where $\completeH_k$ denotes the
 \hyperref[completeH]{complete homogeneous symmetric function}, with
 $\completeH_0=1$ and $\completeH_k=0$ for $k \lt 0$.
-The matrix entry has degree $i-j+1$, and
-\[
-  \completeH_{i-j+1}(1^{\lambda_i-\mu_j-i+j+1})
-  =
-  \binom{\lambda_i-\mu_j+1}{i-j+1}.
-\]
+Put $d=i-j+1$ and $b=\lambda_i-\mu_j+1$. The entry is zero
+for $d<0$ and is one for $d=0$. For $d>0$ the interval of variables
+has $\max(0,b-d+1)$ letters, so at all ones the entry becomes
+$\binom{b}{d}$.
 This is the one-column case of the
 \hyperref[flaggedSchurPolynomialJacobiTrudi]{flagged Jacobi--Trudi identity}.
 Indeed, the column entries of a flagged semistandard tableau of shape $1^r$
 record precisely the North-step labels of the path.
 
-\begin{remark}[Caveat]
-The appearance of $\completeH$ may look slightly unnatural at first, since
-$F_{\lambda/\mu}(\xvec)$ is square-free. The point is that the single-path
-generating functions in the LGV matrix are complete homogeneous functions;
-the determinant cancels the monomials with repeated North-step labels and
-leaves only the strictly increasing choices.
-\end{remark}
+\begin{example}
+\label{lgvNorthSteps}
+For $\lambda=(2,1)$, $\mu=\varnothing$ and $r=c=2$,
+we have $1\leq p_1\leq3$ and $3\leq p_2\leq4$. The determinant gives
+\begin{align*}
+ F_{21}(\xvec)&=(x_1+x_2+x_3)(x_3+x_4)-x_3^2\\
+ &=x_1x_3+x_1x_4+x_2x_3\\
+ &\quad+x_2x_4+x_3x_4.
+\end{align*}
+The subtracted term is the only choice with $p_1=p_2$.
+The five remaining monomials record the five boundaries inside
+$(2,1)$. In the \hyperref[lgvTwoOne]{tableau example} we used a
+family of two paths. Here each monomial records one path with two
+north steps.
+\end{example}
 
 In particular,
 \[
@@ -234,18 +288,15 @@ In particular,
     \binom{\lambda_i-\mu_j+1}{i-j+1}
   \right]_{1\leq i,j \leq r}.
 \]
-The \hyperref[principalSpecialization]{principal specialization} also has a closed form:
+For the \hyperref[principalSpecialization]{principal specialization}
+let $d=i-j+1$ as above. The matrix entries become
 \[
-  F_{\lambda/\mu}(1,q,q^2,\dotsc)
-  =
-  \det\left[
-    q^{(i-j+1)(i+c-\lambda_i-1)}
-    \qbinom{\lambda_i-\mu_j+1}{i-j+1}_q
-  \right]_{1\leq i,j \leq r}.
+ A_{ij}=q^{d(i+c-\lambda_i-1)}
+ \qbinom{\lambda_i-\mu_j+1}{d}_q,
 \]
-Here the entries with $i-j+1 \lt 0$ are again interpreted as zero.
-This specialization records the sum of the North-step labels, shifted by
-$-1$ on each North step.
+with $A_{ij}=0$ unless $0\leq d\leq\lambda_i-\mu_j+1$.
+Thus $F_{\lambda/\mu}(1,q,q^2,\ldots)=\det A$ records the sum of
+the north-step labels minus the number of north steps.
 
 There is also a shape-dependent specialization to the $W$-Eulerian polynomial
 of a width-two poset. Suppose that the spine-path bijection applies to

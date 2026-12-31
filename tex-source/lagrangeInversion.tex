@@ -1,33 +1,49 @@
 \metatitle{Lagrange inversion}
-
-\metadescription{Lagrange inversion}
-
-
+\metadescription{Lagrange inversion for formal power series, with a coefficient
+calculation for the Fuss--Catalan numbers.}
 
 \section[lagrangeInversion]{Lagrange inversion}
 
-Lagrange inversion is a method to extract formal power series coefficients,
-from the functional inverse of a power series, see \cite{Wilf1994}.
-A proof by induction can be found in \cite{SuryaWarnke2023x}.
+Suppose a generating function $u(t)$ is given by the equation
+$u=t\phi(u)$. Lagrange inversion lets us compute a coefficient of
+$u(t)$, or of a series $f(u(t))$, directly from $\phi$ and $f$.
+When $\phi(0)=1$, the equation says that $u(t)$ is the compositional
+inverse of $z/\phi(z)$ \cite{Wilf1994}.
 
 \begin{theorem}
-Let $f(u)$ and $\phi(u)$ be formal power series,
-with $\phi(0)=1$. Then there is a unique formal power series $u(t)$
-solving $u(t)= t\cdot\phi(u(t))$. Moreover,
+Let $f(z)$ and $\phi(z)$ be formal power series over a field of
+characteristic zero, with $\phi(0)=1$. There is a unique formal power
+series $u(t)$ with constant term zero satisfying $u(t)=t\phi(u(t))$.
+For $n\geq 1$ we have
 \[
- [t^n] f(u(t)) = \frac{1}{n}[u^{n-1}]\{ f'(u)\phi(u)^n \}.
+ [t^n] f(u(t))=\frac{1}{n}[z^{n-1}] f'(z)\phi(z)^n.
+\]
+\end{theorem}
+For a proof by induction, see \cite{SuryaWarnke2023x}.
+
+Taking $f(z)=z$ gives the following coefficient formula.
+\begin{theorem}
+If $u(x)=xR(u(x))$ with $R(0)=1$, then for $n\geq 1$,
+\[
+ [x^n]u(x)=\frac{1}{n}[z^{n-1}]R(z)^n.
 \]
 \end{theorem}
 
-One particular consequence is the following (when taking $f(x)=x$):
+\begin{example}
+\label{lagrangeFussCatalan}
+In an ordered tree in which each internal vertex has $m+1$ children,
+mark each internal vertex by $x$. A tree is either a leaf or an
+internal root with $m+1$ ordered subtrees. Its generating function
+therefore satisfies $C=1+xC^{m+1}$.
 
-\begin{theorem}
-Let $u(x)$ satisfy the equation $u(x) = x \cdot R(u(x))$.
-Then 
-\[
-  [x^n]u = \frac{1}{n} [x^{n-1}] R(x)^n.
-\]
-\end{theorem}
-
-This allows us to find the generating functions (and closed-form formulas)
-for the Fuss--Catalan numbers.
+We need a series with constant term zero, so we put $u=C-1$.
+Then $u=x(1+u)^{m+1}$. For $n\geq1$ we obtain
+\begin{align*}
+ [x^n]C&=\frac{1}{n}[z^{n-1}](1+z)^{(m+1)n}\\
+       &=\frac{1}{n}\binom{(m+1)n}{n-1}\\
+       &=\frac{1}{mn+1}\binom{(m+1)n}{n}.
+\end{align*}
+These are the \hyperref[qFussCatalan]{Fuss--Catalan numbers}.
+For $n=2$ the formula gives $m+1$, since we choose which child
+of the root is the other internal vertex.
+\end{example}

@@ -4,40 +4,52 @@
 
 \section[qAnalogs]{$q$-analogs}
 
-We use the \defin{$q$-integer}\label{qInteger},
-\defin{$q$-factorial}\label{qFactorial}, and
-\defin{$q$-binomial coefficient}\label{qBinomialCoefficient}:
+A $q$-analog can refine a count by recording a statistic in the
+exponent of $q$. For instance, the binary words $001,010,100$ have
+zero, one and two \hyperref[inversionSet]{inversions}, respectively.
+Weighting each word by $q^{\inv(w)}$ gives $1+q+q^2$. At $q=1$
+we recover the number of words.
+
+For $n\geq0$ we use the \defin{$q$-integer}\label{qInteger},
+\defin{$q$-factorial}\label{qFactorial} and
+\defin{$q$-binomial coefficient}\label{qBinomialCoefficient}
+\begin{align*}
+ [n]_q&\coloneqq\frac{1-q^n}{1-q},\\
+ [n]_q!&\coloneqq\prod_{i=1}^n[i]_q,\\
+ \qbinom{n}{k}_q&\coloneqq\frac{[n]_q!}{[k]_q![n-k]_q!}
+ \qquad(0\leq k\leq n).
+\end{align*}
+We take $[0]_q!=1$ and set the binomial coefficient to zero for
+$k<0$ or $k>n$. For a composition $\alpha=(\alpha_1,\ldots,\alpha_\ell)$
+of $n$, the \defin{$q$-multinomial coefficient}\label{qMultinomialCoefficient}
+is
 \[
-[n]_q \coloneqq \frac{1-q^n}{1-q}, \quad
-[n]_q! \coloneqq [n]_q [n-1]_q \dotsm [2]_q [1]_q, \quad
-\qbinom{n}{k}_q \coloneqq \frac{[n]_q!}{[k]_q! [n-k]_q!}.
-\]
-Furthermore, for a composition $\alpha \vDash n$, the
-\defin{$q$-multinomial coefficient}\label{qMultinomialCoefficient} is
-\[
-\qbinom{n}{\alpha}_q \coloneqq \frac{[n]_q!}{[\alpha_1]_q! [\alpha_2]_q! \dotsm [\alpha_\ell]_q!}
+ \qbinom{n}{\alpha}_q=\frac{[n]_q!}{\prod_{i=1}^\ell[\alpha_i]_q!}.
 \]
 
-We have
+The \hyperref[majorIndex]{major index} and
+\hyperref[inversionNumber]{inversion number} have the same distribution
+on permutations,
 \[
-\sum_{\pi \in \symS_n} q^{\maj(\pi)} = \sum_{\pi \in \symS_n} q^{\inv(\pi)} = [n]_q!.
+ \sum_{\pi\in\symS_n}q^{\maj(\pi)}
+ =\sum_{\pi\in\symS_n}q^{\inv(\pi)}=[n]_q!.
 \]
-These identities are true for charge and cocharge as well. Combinatorial
-statistics on permutations with this distribution are called
-\defin{Mahonian}\label{mahonianStatistic}.
+A statistic with this distribution is \defin{Mahonian}\label{mahonianStatistic}.
+The \hyperref[permutationChargeStatistic]{charge} and
+\hyperref[permutationCochargeStatistic]{cocharge} of a permutation
+are also Mahonian.
 
-
-Note that
-\[
-\qbinom{n}{k}_q = \sum_{w \in BW(n,k)} q^{\maj(w)} = \sum_{w \in BW(n,k)} q^{\inv(w)}
-\]
-where $BW(n,k)$ is the set of binary words of length $n$ with exactly $k$ ones.
-This generalizes as follows. Let $W(n,\alpha)$ denote the set of words of length $n$,
-with weight $\alpha$. Then we have the following identity
-for the $q$-multinomial coefficients:
-\[
-\qbinom{n}{\alpha}_q = \sum_{w \in W(n,\alpha)} q^{\maj(w)} = \sum_{w \in W(n,\alpha)} q^{\inv(w)}.
-\]
+Let $BW(n,k)$ be the set of binary words of length $n$ with $k$ ones.
+More generally, let $W(n,\alpha)$ consist of words with $\alpha_i$
+copies of letter $i$. We have
+\begin{align*}
+ \qbinom{n}{k}_q&=\sum_{w\in BW(n,k)}q^{\maj(w)}
+ =\sum_{w\in BW(n,k)}q^{\inv(w)},\\
+ \qbinom{n}{\alpha}_q&=\sum_{w\in W(n,\alpha)}q^{\maj(w)}
+ =\sum_{w\in W(n,\alpha)}q^{\inv(w)}.
+\end{align*}
+For example, the major indices of $001,010,100$ are $0,2,1$.
+The two statistics exchange the weights of the last two words.
 For proofs, see the lecture notes by \name{Dominique Foata} and
 \name{Guo-Niu Han} \cite{FoataHan2011QSeries}.
 
@@ -58,13 +70,12 @@ For $n=4$ and $k=2$ there are six paths in a $2\times 2$ box.
 \begin{figure}
 \svgimg[width=0.8\textwidth]{svg-images/qAnalogsBinomialPaths.svg}{Six lattice paths from the lower left to the upper right corner of a 2 by 2 box, with the cells below each path shaded. The words 0011, 0101, 0110, 1001, 1010 and 1100 have 0, 1, 2, 2, 3 and 4 shaded cells, giving the weights q^0, q^1, q^2, q^2, q^3 and q^4.}
 \end{figure}
-The figure shows each path with its word, the shaded cells below it, and its
-weight $q^{\area(w)}$.  The areas are $0,1,2,2,3,4$, so
-\[
-  \qbinom{4}{2}_q=1+q+2q^2+q^3+q^4
-  =\frac{[4]_q[3]_q}{[2]_q}=(1+q^2)(1+q+q^2),
-\]
-in agreement with the definition.
+Reading off the areas gives
+\begin{align*}
+ \qbinom{4}{2}_q&=1+q+2q^2+q^3+q^4\\
+ &=(1+q^2)(1+q+q^2).
+\end{align*}
+The product also follows by canceling $[2]_q$ in $[4]_q[3]_q/[2]_q$.
 \end{example*}
 
 
@@ -121,7 +132,7 @@ Let \(0 \leq k \leq n\) and let \(\sigma \in D_k\).  Then
 \]
 \end{proposition}
 
-Summing over all derangements \(\sigma \in D_k\) gives
+Summing over all \(k\) and all derangements \(\sigma \in D_k\) gives
 \[
   [n]_q! = \sum_{k=0}^n \qbinom{n}{k}_q d_k(q),
 \]
@@ -159,24 +170,27 @@ $(a)_n \coloneqq a(a+1)\dotsm (a+n-1)$ and the
 
 The $q$-Lucas theorem first appeared in \cite[Eq. (1.2.4)]{Olive1965}
 and later in \cite[Prop. 2.2]{Desarmenien1982}.
-It was perhaps known by Gauß already.
 A combinatorial proof was first given by \name{Volker Strehl} \cite{Strehl1981}.
 
-Let $n=n_1 d + n_0$ and $k=k_1 d + k_0$, where $0\leq n_0, k_0 < d$.
-We have
+Let $d\geq1$. Write $n=n_1d+n_0$ and $k=k_1d+k_0$ with
+$0\leq n_0,k_0<d$. Modulo the $d$th cyclotomic polynomial
+$\Phi_d(q)$ we have
 \[
-\qbinom{n}{k}_q \equiv
-\binom{n_1}{k_1}
-\qbinom{n_0}{k_0}_q  \mod \Phi_d
+ \qbinom{n}{k}_q\equiv\binom{n_1}{k_1}\qbinom{n_0}{k_0}_q.
 \]
-where $\Phi_d$ is the $d^\thsup$ cyclotomic polynomial. In particular
+At a primitive $d$th root of unity $\xi$, this gives the equality
 \[
-\qbinom{n}{k}_q =
-\binom{n_1}{k_1}
-\qbinom{n_0}{k_0}_q \text{ whenever } q=e^{2\pi i \frac{c}{d}}
+ \qbinom{n}{k}_\xi=\binom{n_1}{k_1}\qbinom{n_0}{k_0}_\xi.
 \]
-and $\gcd(c,d)=1$.
-A nice proof using cyclic sieving is given in \cite{Sagan1992}.
+For a proof using a cyclic group action, see \cite{Sagan1992}.
+
+\begin{example}
+\label{qLucasFour}
+For $d=2$, the polynomial $\qbinom{4}{2}_q$ from the lattice paths
+above has value $2$ at $q=-1$. The factorial quotient has a zero
+in both numerator and denominator at this point. The $q$-Lucas
+formula gives $\binom{2}{1}\qbinom{0}{0}_{-1}=2$ directly.
+\end{example}
 
 \name{Sara C. Billey} and \name{Joshua P. Swanson} survey
 \defin{cyclotomic generating functions}\label{cyclotomicGeneratingFunction},
@@ -196,13 +210,22 @@ Cauchy's $q$-binomial theorem states that
 
 \begin{problem}[See background in \name[I. Pak]{Igor Pak}'s survey
 \emph{Combinatorial inequalities}, 2019]
-Find a combinatorial proof that the coefficient of $q^\ell$, $1\leq \ell \leq 1 + n k/2$
-in $(1-q)\qbinom{n+k}{k}_q$ is non-negative.
+For $1\leq\ell\leq\lfloor nk/2\rfloor$, give a direct combinatorial
+proof that
+\[
+ [q^\ell](1-q)\qbinom{n+k}{k}_q\geq0.
+\]
+For example, can we inject the partitions of $\ell-1$ in an
+$n\times k$ rectangle into those of $\ell$ in the same rectangle
+by adding one box?
 \end{problem}
 
-The following is a very useful identity.
+Take a binary word of length $a+b$ with $c$ ones and split it after
+the first $b$ letters. If the first block has $j$ ones, the second
+has $a-c+j$ zeros. The inversions between blocks therefore contribute
+$j(a-c+j)$ to the exponent of $q$.
 \begin{theorem}[$q$-Vandermonde]
-We have
+For $a,b\geq0$ and $0\leq c\leq a+b$, we have
 \[
 \qbinom{a+b}{c}_q  =  \sum_{j} q^{j(a-c+j)} \qbinom{a}{c-j}_q \qbinom{b}{j}_q.
 \]
@@ -225,59 +248,71 @@ where $\mu$ is the number-theoretical Möbius function.
 
 \section[prelimQanalogsCatalan]{Catalan numbers and Fuß--Catalan numbers}
 
-The
-\defin{MacMahon $q$-analog of the Catalan numbers}\label{macMahonQCatalan}
-is the following:
+Let $DP(n)$ be the binary words with $n$ zeros and $n$ ones in which
+each prefix has at least as many zeros as ones. We call these Dyck
+words. To obtain the \hyperref[qtCatalanLengthTwo]{north-east paths}
+above the diagonal we read $0$ as north and $1$ as east, interchanging
+the roles of the letters in the box example.
+The \defin{MacMahon $q$-analog of the Catalan numbers}\label{macMahonQCatalan}
+records their major indices,
 \begin{align*}
-\catalan(n;q) &= \frac{1}{[n+1]_q}\qbinom{2n}{n}_q \\
-			  &= \frac{[2n]_q!}{[n+1]_q![n]_q! } \\
-              &= q^{-n} \qbinom{2n}{n}_q - \qbinom{2n}{n+1}_q \\
-              &= \qbinom{2n}{n}_q - q \qbinom{2n}{n-1}_q
+ \catalan(n;q)&=\sum_{w\in DP(n)}q^{\maj(w)}\\
+ &=\frac{1}{[n+1]_q}\qbinom{2n}{n}_q\\
+ &=\frac{[2n]_q!}{[n+1]_q![n]_q!}.
 \end{align*}
-Note that
-\[
-\catalan(n;q) = \sum_{w \in DP(n)} q^{\maj(w)}
-\]
-where $DP(n)$ is the set of binary words of length $2n$ with $n$ ones such
-that the number of ones in any initial segment never exceeds the number of
-zeros in the same segment.
-
-
-The $q$-analog of \defin{Fuß--Catalan numbers}\label{qFussCatalan}
-can be expressed as
+Two equivalent differences of Gaussian binomials are
 \begin{align*}
-\catalan(n,m;q) &\coloneqq \frac{1}{[n]_q} \qbinom{(m+1)n}{n-1}_q \\
-&=  \frac{1}{[(m+1)n+1]_q}\qbinom{(m+1)n+1}{n}_q \\
-&= \qbinom{(m+1)n}{n}_q - q \frac{[mn]_q}{[n]_q} \qbinom{(m+1)n}{n-1}_q.
+ q^n\catalan(n;q)&=\qbinom{2n}{n}_q-\qbinom{2n}{n+1}_q,\\
+ \catalan(n;q)&=\qbinom{2n}{n}_q-q\qbinom{2n}{n-1}_q.
 \end{align*}
+For $n=2$ only $0011$ and $0101$ remain from the six paths in
+the box. Their major indices are $0$ and $2$, so
+$\catalan(2;q)=1+q^2$.
 
-
-The \defin{rational Catalan numbers}\label{rationalQCatalanNumber}
-$\catalan(a/b;q)$ are defined as
+For $m,n\geq1$ put $N=(m+1)n$. The $q$-analog of the
+\defin{Fuß--Catalan numbers}\label{qFussCatalan} is
+\begin{align*}
+ \catalan(n,m;q)&=\frac{1}{[n]_q}\qbinom{N}{n-1}_q\\
+ &=\frac{1}{[N+1]_q}\qbinom{N+1}{n}_q.
+\end{align*}
+Equivalently,
 \[
-\catalan(a/b;q)= \frac{1}{[a+b]_q} \qbinom{a+b}{a}_q.
+ \catalan(n,m;q)=\qbinom{N}{n}_q
+ -q\frac{[mn]_q}{[n]_q}\qbinom{N}{n-1}_q.
 \]
-This is a $q$-analog of the number of paths from $(0,0)$ to $(b,a)$
-staying weakly above the line $y=\frac{a}{b}x$.
-These objects admit \hyperref[cspRationalCatalan]{cyclic sieving phenomena}.
+At $m=1$ we recover $\catalan(n;q)$. At $q=1$ the first formula
+counts the \hyperref[lagrangeFussCatalan]{ordered trees with $m+1$
+children at each internal vertex}.
 
-
+For relatively prime positive integers $a,b$, the $q$-analog of the
+\defin{rational Catalan numbers}\label{rationalQCatalanNumber} is
+\[
+ \catalan(a/b;q)=\frac{1}{[a+b]_q}\qbinom{a+b}{a}_q.
+\]
+At $q=1$ this counts north-east lattice paths from $(0,0)$ to $(b,a)$
+staying weakly above the line $y=ax/b$. See also the
+\hyperref[cspRationalCatalan]{cyclic sieving phenomena} for rational paths.
 
 \subsection[qNarayana]{q-Narayana numbers}
 
-The \defin{$q$-Narayana numbers}\label{qNarayanaNumber} are defined as
-
-\begin{align*}
-N(n,k;q) &\coloneqq \frac{q^{k(k-1)}}{[n]_q} \qbinom{n}{k}_q \qbinom{n}{k-1}_q \\
-&= \frac{1}{[k]_q} \qbinom{n-1}{k-1}_q \qbinom{n}{k-1}_q \\
-&= q^{k(k - 1)- n} \left(\qbinom{n - 1}{k - 1}_q \qbinom{n + 1}{k}_q
-- \qbinom{n}{k - 1}_q\qbinom{n}{k}_q \right).
-\end{align*}
-Note that $\catalan(n;q) = \sum_{k=1}^n N(n,k;q)$ and that
+A peak in a Dyck word is an occurrence of $01$, where we read $0$
+as an up step and $1$ as a down step. For $1\leq k\leq n$ the
+\defin{$q$-Narayana numbers}\label{qNarayanaNumber} refine the
+MacMahon polynomial by the number of peaks,
 \[
- \sum_{w \in DP(n)} q^{\maj(w)} t^{\text{peaks}(w)} = \sum_{k=1}^n t^k N(n,k;q).
+ \sum_{w\in DP(n)}q^{\maj(w)}t^{\mathrm{peaks}(w)}
+ =\sum_{k=1}^n N(n,k;q)t^k.
 \]
-where the sum is over all Dyck paths.
+For example, $0011$ has one peak and $0101$ has two. Thus for $n=2$
+we obtain $t+q^2t^2$. At $t=1$ we recover $\catalan(n;q)$.
+
+The product formula \cite[Cor.~8]{Branden2004Narayana} gives
+\begin{align*}
+ N(n,k;q)&=\frac{q^{k(k-1)}}{[n]_q}
+ \qbinom{n}{k}_q\qbinom{n}{k-1}_q\\
+ &=\frac{q^{k(k-1)}}{[k]_q}
+ \qbinom{n-1}{k-1}_q\qbinom{n}{k-1}_q.
+\end{align*}
 
 \begin{example*}[Table of $N(n,k;q)$]
 \begin{array}{lllll}
@@ -298,32 +333,32 @@ N(n,k+1;q) = \schurS_{2^k}(q,q^2,\dotsc,q^{n-1}).
 \]
 
 \begin{lemma}
-Let $\xi$ be a primitive $d^\thsup$ root of unity with $d \mid n$ and $d>1$.
-Then
+Let $\xi$ be a primitive $d$th root of unity with $d>1$ and
+$n=ad$. Write $k=bd+r$ with $0\leq r<d$. Then
 \[
-N(n,k;\xi) =
-\begin{cases}
-\binom{n/d}{k/d}\binom{n/d-1}{k/d-1} &\text{ if $k \equiv_d 0$} \\
-\binom{n/d}{(k-1)/d}\binom{n/d-1}{(k-1)/d} &\text{ if $k \equiv_d 1$} \\
-0 &\text{ otherwise.}
-\end{cases}
+ N(n,k;\xi)=
+ \begin{cases}
+ \binom{a}{b}\binom{a-1}{b-1} & r=0,\\
+ \binom{a}{b}\binom{a-1}{b} & r=1,\\
+ 0 & r>1.
+ \end{cases}
 \]
 \end{lemma}
 \begin{proof*}
-The number $N(n,k;q)$ is equal to
- \begin{align*}
-  N(n,k;q) &=
-  q^{k(k - 1)- n} \left(\qbinom{n + 1}{k} \qbinom{n - 1}{k - 1}  - \qbinom{n}{k}\qbinom{n}{k - 1} \right).
+To avoid division by $[n]_\xi=0$, we first rewrite the product
+formula as a difference,
+\begin{align*}
+ q^{n-k(k-1)}N(n,k;q)
+ &= \qbinom{n+1}{k}_q\qbinom{n-1}{k-1}_q\\
+ &\qquad-\qbinom{n}{k}_q\qbinom{n}{k-1}_q.
 \end{align*}
-At $q=\xi$, $q$-Lucas tells us that at least one of the two factors in the
-last term vanishes.
-Hence,
-\[
- N(n,k;\xi) = \xi^{k(k - 1)} \qbinom{n + 1}{k}_{\xi} \qbinom{n - 1}{k - 1}_{\xi}.
-\]
-Using $q$-Lucas on the first factor shows that $d\mid k$ or $d \mid (k-1)$,
-or the expression vanishes.
-Analyzing these two cases immediately gives the formula above.
+At $q=\xi$ the second product vanishes by the
+\hyperref[prelimQanalogsQLucas]{$q$-Lucas theorem}, since $d$ cannot
+divide both $k$ and $k-1$. The first product vanishes unless $k$
+has remainder $0$ or $1$ modulo $d$. In both cases $\xi^{k(k-1)}=1$.
+For $k=bd$ the two surviving factors are
+$\binom{a}{b}$ and $\binom{a-1}{b-1}$. For $k=bd+1$ they are
+$\binom{a}{b}$ and $\binom{a-1}{b}$.
 \end{proof*}
 
 
@@ -340,8 +375,10 @@ f^\lambda(q) \coloneqq \sum_{T \in \SYT(\lambda)} q^{\maj(T)} &=\sum_{T \in \SYT
 &=q^{n(\lambda)} \frac{[n]_q!}{\prod_{\square \in \lambda} [h(\square)]_q} \\
 &=q^{n(\lambda)} \frac{\prod_{i=1}^n (1-q^i)}{\prod_{\square \in \lambda} (1-q^{h(\square)})}.
 \end{align*}
-The identity involving cocharge can be found in \cite[p.~199]{Bergeron2009}.
-Note that the formula on p.~44 is not correct.
+Here $n(\lambda)=\sum_i(i-1)\lambda_i$ and $h(s)$ is the
+\hyperref[hookLength]{hook length} of $s$.
+For the cocharge identity, see \cite[p.~199]{Bergeron2009}.
+The formula on page 44 of that reference contains an error.
 
 A $q$-analog in the skew case can be found in \cite[Prop. 3.3]{MoralesPakPanova2018}.
 \end{theorem}
@@ -354,18 +391,22 @@ f^{\lambda}(q) = q^{\binom{n}{2}} f^{\lambda'}(1/q).
 
 
 \begin{theorem}[From \cite{Macdonald1995}]
-Let $\lambda$ be a partition of $n$. Then
-\[
-\schurS_\lambda(1,q,\dotsc,q^{m-1})=
-q^{n(\lambda)} \prod_{(i,j) \in \lambda} \frac{[m+c(i,j)]_q}{ [h(i,j)]_q}
-=
-q^{n(\lambda)} \prod_{1 \leq i < j \leq m } \frac{1-q^{\lambda_i-\lambda_j +j-i}}{1-q^{j-i}}
-\]
-and
+Let $\lambda\vdash n$ and $m\geq\ell(\lambda)$. Write $c(i,j)=j-i$
+for the content of a box and $h(i,j)$ for its hook length.
+Padding $\lambda$ with zeros to length $m$, we have
 \begin{align*}
-\schurS_\lambda(1,q,q^2,\dotsc) &= \frac{q^{n(\lambda)}}{ \prod_{\square \in \lambda} [h(\square)]_q } \\
- &= \frac{f^\lambda(q)}{(1-q)(1-q^2) \dotsm (1-q^{n})}
- &= \frac{f^\lambda(q)}{(1-q)^n [n]_q!}
+ &\schurS_\lambda(1,q,\ldots,q^{m-1})\\
+ &=q^{n(\lambda)}\prod_{(i,j)\in\lambda}
+ \frac{[m+c(i,j)]_q}{[h(i,j)]_q}\\
+ &=q^{n(\lambda)}\prod_{1\leq i<j\leq m}
+ \frac{[\lambda_i-\lambda_j+j-i]_q}{[j-i]_q}.
+\end{align*}
+The stable \hyperref[principalSpecialization]{principal specialization} is
+\begin{align*}
+ \schurS_\lambda(1,q,q^2,\ldots)
+ &=\frac{q^{n(\lambda)}}{\prod_{s\in\lambda}(1-q^{h(s)})}\\
+ &=\frac{f^\lambda(q)}{\prod_{i=1}^n(1-q^i)}\\
+ &=\frac{f^\lambda(q)}{(1-q)^n[n]_q!}.
 \end{align*}
 \end{theorem}
 For a short proof, see \cite{BandlowDAdderio2009}.
@@ -382,11 +423,23 @@ Let $\lambda/\mu$ be a \hyperref[skewShapeDefinition]{skew shape} with $n$ boxes
 
 
 
-By using \hyperref[rsk]{RSK}, one can show that
+\begin{example}
+\label{qHookThree}
+The hook lengths of $(2,1)$ are $3,1,1$ and $n(2,1)=1$.
+Canceling $[3]_q$ in the $q$-hook formula gives
+$f^{(2,1)}(q)=q[2]_q=q+q^2$. The
+\hyperref[schurRibbonTwoOne]{two tableaux} have major indices $1$ and $2$.
+For the stable principal specialization, we divide by
+$(1-q)(1-q^2)(1-q^3)$ and obtain $q/((1-q)^2(1-q^3))$.
+\end{example}
+
+Under \hyperref[rsk]{RSK}, the recording tableau $Q$ records the
+descents of $\sigma$ and the insertion tableau $P$ records those
+of $\sigma^{-1}$. Hence
 \begin{equation}
   \sum_{\sigma \in \symS_n} t^{\maj(\sigma)} q^{\maj(\sigma^{-1})}
   =
-  \sum_{\lambda \vdash n} \sum_{P,Q \in \SYT(\lambda)} t^{\maj(P)} q^{\maj(Q)}.
+  \sum_{\lambda \vdash n} \sum_{P,Q \in \SYT(\lambda)} t^{\maj(Q)} q^{\maj(P)}.
 \end{equation}
 
 The \hyperref[schurCauchyFormula]{Cauchy identity} then gives that
@@ -403,83 +456,94 @@ Note that Stanley uses a different definition for $[n]_q!$.
 
 
 \begin{theorem}[K. Killpatrick, \cite{Killpatrick2005}]
-
-Let $W_\lambda \subset \symS_n$ be the set of permutations of type $\lambda$.
-Then
+Let $\lambda=(\lambda_1,\ldots,\lambda_r)$ be a composition of $n$.
+Cut each permutation into consecutive blocks of these lengths.
+Let $W_\lambda$ consist of the permutations increasing within each
+block, with no restriction at a cut. Then
 \[
-\sum_{\pi \in W_\lambda} q^{\inv(\pi)}=
-\sum_{\pi \in W_\lambda} q^{\charge(\pi)}.
+ \sum_{\pi\in W_\lambda}q^{\inv(\pi)}
+ =\sum_{\pi\in W_\lambda}q^{\cocharge(\pi)}.
 \]
-Here \(\charge\) denotes the \hyperref[chargeStatistic]{charge statistic}.
 \end{theorem}
+\name{Kendra Killpatrick} calls the statistic on the right
+\emph{charge} \cite[Sec.~2]{Killpatrick2005}. It adds $n-i$ when
+$i+1$ occurs before $i$, which is
+\hyperref[permutationCochargeStatistic]{cocharge} in our
+\hyperref[chargeStatistic]{charge convention}.
 
-
+\begin{example}
+For $\lambda=(2,1)$ we get $123,132,231$. Their inversion numbers
+are $0,1,2$ and their cocharges are $0,1,2$, respectively.
+The cut after position two allows a descent there, but does not
+require one.
+\end{example}
 
 \subsection[prelimFixedDescentSet]{Distribution with fixed number of descents}
 
-In \cite{Keith2018}, some results regarding two-row Young tableaux
-refined by descents are given.
-Let
+\name{William J. Keith} refines the major-index distribution on
+two-row skew tableaux by the number of descents \cite{Keith2018}.
+Write
 \[
-f^{\lambda/\mu}_d(q) \coloneqq  \sum_{\substack{ T \in \SYT(\lambda/\mu) \\ |\DES(T)|=d} } q^{\maj(T)}.
+ f^{\lambda/\mu}_d(q)=
+ \sum_{\substack{T\in\SYT(\lambda/\mu)\\|\DES(T)|=d}}q^{\maj(T)}.
 \]
+
 \begin{theorem}[W. Keith, 2018]
-If $j\leq m$ and $m\geq k\geq 0$, then
-\begin{align}
-f^{(m,k)/(j)}_d(q) =
-  q^{d^2} \left(
- \qbinom{m-j}{d}
- \qbinom{k}{d}
- -
- \qbinom{m+1}{d}
- \qbinom{k-j-1}{d}
- \right).
-\end{align}
+Let $0\leq j\leq m$ and $0\leq k\leq m$. For the skew shape
+$\theta=(m,k)/(j)$ and $d\geq1$ we have
+\begin{align*}
+ q^{-d^2} f^{\theta}_d(q)
+ &=\qbinom{m-j}{d}_q\qbinom{k}{d}_q\\
+ &\;-\qbinom{m+1}{d}_q\qbinom{k-j-1}{d}_q.
+\end{align*}
+Here the second product is zero when $k-j-1<d$.
 \end{theorem}
-The same paper shows that for $\lambda \vdash n$ and $m \geq \lambda_1$,
+For $d=0$ there is one tableau if $j\geq k$ and none otherwise.
+Indeed, to avoid descents we must place the smallest entries in the
+lower row, which is possible exactly when the rows have no column
+in common.
+Keith also shows that for $\lambda \vdash n$ and $m \geq \lambda_1$,
 \begin{equation*}
 f^{(m,\lambda)}_{n}(q) = q^{\binom{n+1}{2}}\schurS_{\lambda}(1,q,q^2,\dotsc,q^{m-1}).
 \end{equation*}
 
 
 
-In \cite{Chen2020}, the author studies the major-index distribution of
-so-called \hyperref[cspIncreasingTableau]{increasing tableaux}, introduced by
-\name{Oliver Pechenik} \cite{Pechenik2014}.  In particular, \name{Xiang Chen}
-provides nice \hyperref[qBinomialCoefficient]{$q$-binomial} formulas in the
-case of two-row skew shapes.
+\name{Xiang Chen} gives \hyperref[qBinomialCoefficient]{$q$-binomial}
+formulas for the major-index distribution on two-row skew
+\hyperref[cspIncreasingTableau]{increasing tableaux} \cite{Chen2020}.
+\name{Oliver Pechenik} introduced these tableaux in \cite{Pechenik2014}.
 
+We can also prescribe the entire descent set. Fix
+$D=\{s_1<\cdots<s_\ell\}\subseteq[n-1]$, put $s_0=0$ and
+$s_{\ell+1}=n$, and let $\alpha_i=s_i-s_{i-1}$.
+The \hyperref[gesselDefinitionSubsets]{composition} $\alpha$ specifies
+the row lengths of a \hyperref[schurRibbon]{ribbon} from bottom to top.
+Write $\SYT(\alpha)$ for its \hyperref[standardYoungTableau]{standard tableaux}.
 
-
-\begin{theorem}[See \cite[Cor. 4.9(ii)]{Huang2013}]
-Let $D \subseteq [n-1]$, and let $\alpha = comp(D)$
-be the \hyperref[gesselDefinitionSubsets]{composition defined by $D$}.
-Furthermore, let $\SYT(\alpha)$ be the set of ribbon
-\hyperref[standardYoungTableau]{standard Young tableaux}
-such that row $i$ from the bottom has length $\alpha_i$.
-We let $D = \{s_1,\dotsc,s_\ell\}$ and $s_0 \coloneqq 0$ and note that
-$s_j = \alpha_1+ \dotsb + \alpha_j$.
-
-Then we have the following equalities.
-\begin{align}
- \sum_{T \in \SYT(\alpha)} q^{\maj(T)}
- &=
- \sum_{\substack{ \sigma \in \symS_n \\ \DES(\sigma) = D }} q^{\cocharge(\sigma)}
- =
- \sum_{\substack{ \sigma \in \symS_n \\ \DES(\sigma) = D }} q^{\inv(\sigma)}
- \\
- &=
- \sum_{\mu \vdash n} \sum_{\substack{ T \in \SYT(\mu) \\ \DES(T) = D}} f^\mu(q)
- =
- [n]_q! \det\left[ \frac{1}{ [s_j-s_{i-1}]_q! } \right]_{1 \leq i,j \leq \ell}
-\end{align}
-We also have a connection with the $q$-multinomials:
+\begin{theorem}[See \cite[Cor.~4.9(ii)]{Huang2013}]
+For these choices we have
+\begin{align*}
+ \sum_{T\in\SYT(\alpha)}q^{\maj(T)}
+ &=\sum_{\substack{\sigma\in\symS_n\\\DES(\sigma)=D}}q^{\cocharge(\sigma)}\\
+ &=\sum_{\substack{\sigma\in\symS_n\\\DES(\sigma)=D}}q^{\inv(\sigma)}\\
+ &=\sum_{\mu\vdash n}\sum_{\substack{T\in\SYT(\mu)\\\DES(T)=D}}f^\mu(q).
+\end{align*}
+The same polynomial has the determinant formula
 \[
-\sum_{ \substack{ \sigma \in \symS_n \\ \DES(\sigma) \subseteq  D }} q^{\inv(\sigma)} = \qbinom{n}{\alpha}_q.
+ [n]_q!\det\left[\frac{1}{[s_j-s_{i-1}]_q!}\right]_{1\leq i,j\leq\ell+1},
+\]
+where a negative factorial argument gives a zero entry.
+If we allow any subset of $D$ as the descent set, we obtain
+\[
+ \sum_{\substack{\sigma\in\symS_n\\\DES(\sigma)\subseteq D}}
+ q^{\inv(\sigma)}=\qbinom{n}{\alpha}_q.
 \]
 \end{theorem}
 
-
+For $n=3$ and $D=\{2\}$, requiring the descent excludes $123$ from
+the preceding example. We get $q+q^2$, which also follows by
+subtracting $1$ from $\qbinom{3}{2}_q$.
 
 Using properties of the \hyperref[rsk]{Robinson--Schensted--Knuth correspondence}
 or \hyperref[jeuDeTaquin]{jeu de taquin}, one can show that for any
@@ -504,6 +568,7 @@ similar polynomials at roots of unity.
 
 
 \begin{definition}[See \cite{Huang2020}]
+ Let $n=|\lambda/\mu|$ and interpret addition on $[n]$ modulo $n$.
  A \defin{cyclic descent map}\label{cyclicDescentMap} for $\lambda/\mu$ is a
  pair $(\cDES, \phi)$
  such that $\cDES$ sends elements in $\SYT(\lambda/\mu)$ to subsets of $[n]$,
@@ -551,8 +616,14 @@ there is a simple \hyperref[borderStripTableaux]{hook-formula for border-strip t
 \end{theorem}
 
 
-The following proposition generalizes the above identity.
-It is easy to prove using the identities for the \hyperref[principalSpecialization]{principal specialization} of Schur polynomials above.
+For example, set $\lambda=(2,1)$ and take a primitive cube root
+$\xi$. From the \hyperref[qHookThree]{$q$-hook calculation} we get
+$f^\lambda(\xi)=\xi+\xi^2=-1$ and $f^\lambda(1)=2$.
+These are the \hyperref[mnStandardExample]{character values} at
+a three-cycle and the identity.
+
+The \hyperref[principalSpecialization]{principal specialization}
+extends the identity to any homogeneous symmetric function.
 \begin{proposition}[See \cite{SaganShareshianWachs2011}]
  Let $F(\xvec)$ be a homogeneous symmetric function of degree $n = md$, such that
  \[
@@ -586,15 +657,17 @@ types $A$, $B$, $C$, and $D$ are evaluated at roots of unity.
 \begin{theorem}[Lee--Oh 2022]
 \name{So-Yeon Lee} and \name{Young-Tak Oh} prove in \cite[Thm.~16]{LeeOh2022}
 the following.
-Let $d \mid n$, and let $\xi$ be a primitive $d^\thsup$ root of unity.
-Then $\schurS_{\lambda/\mu}(1,\xi,\xi^2,\dotsc,\xi^{n-1})$ is zero, unless
-the $d$-quotient of $\lambda/\mu$ exists, in which case
-\[
-\schurS_{\lambda/\mu}(1,\xi,\xi^2,\dotsc,\xi^{n-1}) = \sign(\chi^{\lambda/\mu}((d^m))) \prod_{j=0}^{d-1}
-\schurS_{\lambda^{(j)}/\mu^{(j)}}(\underbrace{1,1,\dotsc,1}_{N/d}),
-\]
-where $|\lambda/\mu| = dm$, and the \hyperref[partitionQuotient]{$d$-quotient} of $\lambda/\mu$
-is given by $\left( \lambda^{(0)}/\mu^{(0)}, \dotsc,  \lambda^{(d-1)}/\mu^{(d-1)} \right)$.
+Let $d\mid N$ and let $\xi$ be a primitive $d$th root of unity.
+The value $\schurS_{\lambda/\mu}(1,\xi,\ldots,\xi^{N-1})$ vanishes
+unless the \hyperref[partitionQuotient]{$d$-quotient} of the skew shape
+exists. In that case put $m=|\lambda/\mu|/d$ and write the quotient as
+$(\lambda^{(j)}/\mu^{(j)})_{j=0}^{d-1}$. Then
+\begin{align*}
+ &\schurS_{\lambda/\mu}(1,\xi,\ldots,\xi^{N-1})\\
+ &=\sign(\chi^{\lambda/\mu}(d^m))
+ \prod_{j=0}^{d-1}\schurS_{\lambda^{(j)}/\mu^{(j)}}(1^{N/d}),
+\end{align*}
+where $1^{N/d}$ denotes an alphabet of $N/d$ ones.
 
 The non-skew version of the above statement
 was first given in \cite[Thm.~16]{ReinerStantonWhite2004}.
@@ -604,8 +677,10 @@ A generalization of this identity for \hyperref[schurFlagged]{flagged Schur
 polynomials} is given in \cite{Kumar2023x}.
 
 
-In \cite{Albion2023}, one notes that the algebra homomorphism $\phi_r$ that sends $\completeH_j$ to $\completeH_{j/r}$
-if $r \mid j$, and $0$ otherwise, corresponds to evaluating the symmetric function at
+Let $\xi$ be a primitive $r$th root of unity. The
+\hyperref[verschiebungOperator]{Verschiebung operator} $\phi_r$ in
+\cite{Albion2023}, which sends $\completeH_j$ to $\completeH_{j/r}$
+if $r \mid j$ and to $0$ otherwise, corresponds to evaluating the symmetric function at
 $(x_i^{1/r}, \xi x_i^{1/r}, \xi^2 x_i^{1/r}, \dotsc, \xi^{r-1} x_i^{1/r})$ for each variable $i$.
 The above theorem by Lee--Oh can then be lifted to the symmetric functions level, see \cite{Albion2023}.
 

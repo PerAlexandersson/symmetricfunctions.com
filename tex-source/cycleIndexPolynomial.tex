@@ -20,20 +20,27 @@ Schur-positive,Foulkes conjecture}
   PositiveIn & schurS | LoehrWarrington2019 \\
 \end{polydata}
 
-The cycle index polynomial (\emph{Zyklenzeiger}) of a group $G$ was
-introduced by \name{George Pólya} in \cite[Eq.~(1,5)]{Polya1937}.
-Let $G \subseteq \symS_n$ be a subgroup.  The
-\defin{cycle index polynomial}\label{cycleIndexPolynomialDefinition} is
-defined in terms of the \hyperref[powerSum]{power-sum symmetric functions} as
-the average
+Let $G\subseteq\symS_n$ act on the positions of a word of length $n$.
+How many colorings of the positions are there up to this action?
+A coloring is fixed by $\pi\in G$ precisely when it is constant on
+each cycle of $\pi$. If color $i$ has weight $x_i$, a cycle of length
+$j$ thus contributes the \hyperref[powerSum]{power sum}
+$\powerSum_j=\sum_i x_i^j$.
+
+Averaging over the group counts each orbit once, with its weight.
+Writing $\type(\pi)$ for the partition of cycle lengths gives the
+\defin{cycle index polynomial}\label{cycleIndexPolynomialDefinition}
+(\emph{Zyklenzeiger}) of \name{George Pólya} \cite[Eq.~(1,5)]{Polya1937},
 \[
-\cyc_G(\xvec) \coloneqq \frac{1}{|G|} \sum_{\pi \in G} \powerSum_{\type(\pi)}(\xvec).
+ \cyc_G(\xvec)=\frac{1}{|G|}\sum_{\pi\in G}
+ \powerSum_{\type(\pi)}(\xvec).
 \]
 
 \begin{example}
 % Related Rust:
 % sym-poly/sym/examples/cycle_index_site_example.rs
-For \(G=\symS_3\), the cycle types are distributed as follows:
+\label{cycleIndexThree}
+For \(G=\symS_3\), we have
 one identity element of type \(1^3\), three transpositions of type \(21\),
 and two three-cycles of type \(3\).  Hence
 \[
@@ -43,44 +50,45 @@ and two three-cycles of type \(3\).  Hence
   +\frac{1}{2}\powerSum_{21}
   +\frac{1}{3}\powerSum_{3}.
 \]
-Since
-\[
-  \schurS_3
-  =
-  \frac{1}{6}\powerSum_{111}
-  +\frac{1}{2}\powerSum_{21}
-  +\frac{1}{3}\powerSum_{3},
-\]
-we get \(\cyc_{\symS_3}=\schurS_3\).  This matches the fact that
-\(\setC[\symS_3/\symS_3]\) is the trivial representation.
+With two colors, each power sum evaluates to $2$ at $(1,1)$, giving
+$(8+3\cdot4+2\cdot2)/6=4$ orbits. We can distinguish them by the
+number of positions of the first color, from zero to three.
+
+With any number of colors, each orbit corresponds to a multiset of
+size three. Hence $\cyc_{\symS_3}=\completeH_3=\schurS_3$.
+This also follows from the trivial action on the single coset
+in $\symS_3/\symS_3$.
 \end{example}
 
-Let $\symS_n/G$ denote the set of left cosets of $G$, and let $\symS_n$ act on $\setC[\symS_n/G]$.
-This makes $\setC[\symS_n/G]$ into an $\symS_n$-module,
-and its \hyperref[frobeniusCharacteristic]{Frobenius characteristic} is given by $\cyc_G(\xvec)$.
-In particular, $\cyc_G(\xvec)$ is \hyperref[schurPositivity]{Schur-positive}.
-For more information on the cycle index polynomial, we refer to
-\cite{LoehrWarrington2019}.
+In general, the \hyperref[frobeniusCharacteristic]{Frobenius characteristic}
+of the permutation module $\setC[\symS_n/G]$ on left cosets is
+$\cyc_G$ \cite{LoehrWarrington2019}. In particular, every cycle index
+polynomial is \hyperref[schurPositivity]{Schur-positive}.
 
+Let $X_{a,b}$ be the set of partitions of $[ab]$ into $a$ blocks of
+size $b$. The symmetric group $\symS_{ab}$ acts transitively on this
+set by permuting the entries. Fix a partition and let $G_{a,b}$ be
+its stabilizer. We can permute the elements within each block and
+permute the blocks themselves. The corresponding
+\hyperref[plethysm]{plethysm} is
+\[
+ \cyc_{G_{a,b}}=\completeH_a[\completeH_b]
+ =\sum_\lambda c_{\lambda,a,b}\schurS_\lambda.
+\]
+The inner index $b$ records the block size. The outer index $a$
+records the number of blocks.
 
 \begin{conjecture}[Foulkes conjecture, \cite{Foulkes1950}]
-Let $X_{a,b}$ be the set of set-partitions of $\{1,2,\dotsc,ab\}$ into
-$a$ blocks of size $b$.  The symmetric group $\symS_{ab}$ acts on $X_{a,b}$
-in the obvious manner.  Let $G_{a,b}$ be the stabilizer subgroup of some fixed
-element in $X_{a,b}$ under this action.
-Let
-\[
-\cyc_{G_{a,b}}(\xvec) = \sum_\lambda c_{\lambda,a,b}\; \schurS_\lambda(\xvec).
-\]
-\hyperref[foulkesConjecture]{Foulkes conjecture} states that if $a\leq b$, then for all $\lambda$,
-$c_{\lambda,a,b} \leq c_{\lambda,b,a}$.
-This is equivalent to the statement that
-$
-\completeH_b[\completeH_a]-\completeH_a[\completeH_b]
-$
-is \hyperref[schurPositivity]{Schur-positive} whenever $a \leq b$.
-The notation here indicates \hyperref[plethysm]{plethysm}.
+For positive integers $a\leq b$ and every $\lambda\vdash ab$,
+we have $c_{\lambda,a,b}\leq c_{\lambda,b,a}$.
 \end{conjecture}
+
+Equivalently, \hyperref[foulkesConjecture]{Foulkes' conjecture}
+asserts that $\completeH_b[\completeH_a]-\completeH_a[\completeH_b]$
+is \hyperref[schurPositivity]{Schur-positive}. For $a=2$ and $b=3$,
+we compare two triples with three pairs. The
+\hyperref[plethysmFoulkesConjecture]{orbit-harmonics example}
+gives $\schurS_{222}$ for the difference.
 
 See also \cite{Tetreault2020x} and \cite{GutierrezSzwej2025x}.
 
@@ -117,22 +125,37 @@ See also \cite[Def.~1.5]{AdinHegedusRoichman2019x} for a
 representation-theoretic definition.
 
 
-The Lyndon symmetric functions are also covered in \cite[p.~480]{StanleyEC2},
-and it was shown by \name{Ira Gessel} and \name{Christophe Reutenauer}
-\cite[Thm.~3.6]{GesselReutenauer1993} that we have
-\begin{equation}
-L_{n}(\xvec) = \frac{1}{n} \sum_{d \mid n} \mu(d)\powerSum_{d}^{n/d},
-\quad
-L_{n^k}(\xvec) = \completeH_k[L_{n}],
-\quad
-\text{ and }
-\quad
-L_{1^{m_1}2^{m_2}\dotsb}(\xvec) = L_{1^{m_1}} L_{2^{m_2}} \dotsm.
-\end{equation}
-These relations uniquely define the $L_{\lambda}(\xvec)$ where
-we write $\lambda = 1^{m_1}2^{m_2}\dotsb$.
-Moreover, since $L_{n}(\xvec)$ can be shown to be \hyperref[schurPositivity]{Schur-positive},
-it follows that the Lyndon symmetric functions are also \hyperref[schurPositiveDefinition]{Schur-positive}.
+\begin{example}
+\label{lyndonThree}
+The two three-cycles in $\symS_3$ have one-line forms $231$ and $312$.
+Their \hyperref[descentSet]{descent sets} are $\{2\}$ and $\{1\}$.
+By the \hyperref[schurRibbonTwoOne]{three-box ribbon expansion},
+\[
+ L_3=\gessel_{3,\{2\}}+\gessel_{3,\{1\}}=\schurS_{21}.
+\]
+Thus $L_3$ encodes the descents of the three-cycles. In the
+\hyperref[cycleIndexThree]{cycle index}, those same permutations
+each contribute $\powerSum_3$ before averaging.
+\end{example}
+
+For a partition $\lambda=1^{m_1}2^{m_2}\cdots$, group the cycles by
+length. The formulas of \name{Ira Gessel} and
+\name{Christophe Reutenauer} \cite[Thm.~3.6]{GesselReutenauer1993}
+give
+\begin{align*}
+ L_n&=\frac{1}{n}\sum_{d\mid n}\mu(d)\powerSum_d^{n/d},\\
+ L_{n^k}&=\completeH_k[L_n],\\
+ L_\lambda&=\prod_{i:m_i>0}L_{i^{m_i}}.
+\end{align*}
+Here $\mu$ is the number-theoretic Möbius function and the brackets
+denote \hyperref[plethysm]{plethysm}. For instance,
+$L_3=(\powerSum_1^3-\powerSum_3)/3$, in agreement with the
+\hyperref[frobeniusStandardExample]{character of $S^{(2,1)}$}.
+See also \cite[p.~480]{StanleyEC2}.
+
+Each $L_n$ is \hyperref[schurPositivity]{Schur-positive}, so the product
+and plethysm formulas give \hyperref[schurPositiveDefinition]{Schur positivity}
+for every $L_\lambda$.
 More generally, \name{Kesen Hou} proves Sundaram's bounded-interval
 higher-Lie positivity conjecture: for every $M,n\geq1$,
 \[
@@ -151,9 +174,12 @@ $\lambda$.
 
 See also \cite[Ex.~7.69c]{StanleyEC2} for some applications of Lyndon
 symmetric functions.
-In particular, \name{Thomas Scharf} shows that a certain character is
+For instance, fix $k\geq1$. By a result of \name{Thomas Scharf},
+the class function counting the $k$th roots of a permutation in
+$\symS_n$ is a character. Its Frobenius characteristic is the
+degree-$n$ component of
 \[
-  \sum_{n\geq 0} \completeH_{n}\left[ \sum_{d\mid k} L_d \right].
+ \sum_{r\geq0}\completeH_r\left[\sum_{d\mid k}L_d\right].
 \]
 
 \name{Mitchell Lee} defines a Frobenius transform from symmetric functions to
@@ -174,11 +200,13 @@ For background and a possible approach to this problem, see the GOCC lecture
 
 
 \begin{problem}[Yuval Roichman, FPSAC 2023]
-Prove that for any $\lambda \vdash n$
+For $\lambda\vdash n$, let
 \[
-  \sum_{k=0}^n \langle L_{\lambda}, \schurS_{k,1^{n-k}} \rangle t^k
+ m_{k,\lambda}=\langle L_\lambda,\schurS_{(n-k,1^k)}\rangle
+ \qquad(0\leq k<n).
 \]
-is unimodal.  This is \cite[Conj.~7.13]{AdinHegedusRoichman2019x}.
+Prove that the sequence $m_{0,\lambda},\ldots,m_{n-1,\lambda}$ is
+unimodal \cite[Conj.~8.1]{AdinHegedusRoichman2019x}.
 \end{problem}
 
 
@@ -192,19 +220,23 @@ $L_\lambda$.
 The functions $L_{n}(\xvec)$ are Lie characters, see
 \cite[Thm.~8.3]{Reutenauer1993}.
 \name{Richard Stanley} discusses these also in \cite{StanleyWhitehouse}.
-One can show that
+Let $a_\lambda$ count standard Young tableaux of shape $\lambda$
+whose \hyperref[tableauMajorIndex]{major index} is congruent to
+$1$ modulo $n$. Then
 \[
-L_{n}(\xvec) = \sum_{\lambda \vdash n} |\{T \in \SYT(n) : \maj(T) \equiv_n 1\}| \schurS_\lambda(\xvec).
+ L_n=\sum_{\lambda\vdash n}a_\lambda\schurS_\lambda.
 \]
+For $n=3$ only the tableau of shape $(2,1)$ with descent set $\{1\}$
+contributes. We recover \hyperref[lyndonThree]{$L_3=\schurS_{21}$}.
 
-There is also the \defin{Whitehouse module}\label{whitehouseModuleDefinition},
-see \cite{StanleyWhitehouse}.
-Its \hyperref[frobeniusCharacteristic]{Frobenius characteristic} is
+For $n\geq2$, the \defin{Whitehouse module}\label{whitehouseModuleDefinition}
+has \hyperref[frobeniusCharacteristic]{Frobenius characteristic}
+\cite{StanleyWhitehouse}
 \[
 \powerSum_{1} L_{n-1}(\xvec) - L_{n}(\xvec)
 \]
 so this is \hyperref[schurPositivity]{Schur-positive}.
-Can we find a combinatorial proof that these are \hyperref[schurPositivity]{Schur-positive}?
+Can we prove this \hyperref[schurPositivity]{Schur positivity} combinatorially?
 
 
 For a different connection between symmetric-group character formulas and

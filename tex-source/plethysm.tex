@@ -1,25 +1,36 @@
 \metatitle{Plethysm}
-\metadescription{Definition of plethysm and some properties.}
+\metadescription{Plethystic substitution in alphabets and power sums, with examples of signs, parameters and Schur plethysm.}
 
 
 \section[plethysm]{Plethysm}
 
 
-See \cite{qtCatalanBook} and \cite{LoehrRemmel2010} for an introduction to calculations with plethysm.
-Another good reference is \name{Mike Zabrocki}'s introduction to symmetric
-functions \cite[Ch.~III]{Zabrocki2003}.
-
-
+In a plethysm $f[g]$ we use the terms of $g$ as the variables of $f$.
+For example, take $X=x+y$ and $g=\completeH_2[X]=x^2+xy+y^2$.
+The \hyperref[powerSum]{power sum} $\powerSum_2$ squares each of
+the three letters in this new alphabet, so
+\[
+ \powerSum_2[\completeH_2[X]]=x^4+x^2y^2+y^4.
+\]
+We use the power-sum rules below to extend this calculation to
+differences of alphabets and to formal parameters.
+For introductions, see \cite{qtCatalanBook,LoehrRemmel2010} and
+\name{Mike Zabrocki}'s notes \cite[Ch.~III]{Zabrocki2003}.
 
 \subsection[plethysmGLn]{Representation-theoretic interpretation}
 
-Plethysm can easily be described using \hyperref[representationGln]{representation theory} of $\GL_n$.
-
-Let $U,V,W$ be vector spaces over $\setC$, and consider
-\hyperref[polynomialRepresentation]{polynomial representations} $\phi : \GL(U) \to \GL(V)$ and $\psi : \GL(V) \to \GL(W)$.
-Let $f$ and $g$ be the corresponding characters (symmetric functions).
-The composition $\psi\circ \phi : \GL(U) \to \GL(W)$ is then also a polynomial representation,
-and $g[f]$ is the \defin{plethysm}\label{plethysmOperation} of $g$ and $f$.
+Let $U,V,W$ be finite-dimensional complex vector spaces. Consider
+\hyperref[polynomialRepresentation]{polynomial representations}
+\[
+ \GL(U)\xrightarrow{\phi}\GL(V)\xrightarrow{\psi}\GL(W)
+\]
+with characters $f$ and $g$, respectively. The character of the
+composite $\psi\circ\phi$ is the \defin{plethysm}\label{plethysmOperation}
+$g[f]$. Indeed, for a diagonal matrix acting on $U$, the monomials
+of $f$, counted with multiplicity, give the eigenvalues on $V$.
+We evaluate $g$ on this list to obtain the trace on $W$.
+See the \hyperref[representationGln]{representation theory of $\GL_n$}
+for the character convention.
 
 \name{Rosa Orellana}, \name{Franco Saliola}, \name{Anne Schilling}, and
 \name{Mike Zabrocki} study plethysm through the uniform block permutation
@@ -29,15 +40,13 @@ algebra, also called the
 They define a Frobenius characteristic map whose character theory naturally
 produces plethysms of \hyperref[schurFunction]{Schur functions}.
 
-This can be made more concrete, and extended to any symmetric function, see below.
-
 \subsection[plethysmDefinition]{Definition}
 
-Plethysm is closely related to the \hyperref[powerSum]{power-sum symmetric functions}.
-The following properties uniquely define plethysm, where $f$, $g$, and $h$
-denote symmetric functions with \emph{integer} coefficients.
-Brackets are commonly used to denote
-\defin{plethystic substitutions}\label{plethysticSubstitution}.
+We write brackets for \defin{plethystic substitutions}\label{plethysticSubstitution}.
+Over the rationals, the power sums freely generate the algebra of
+symmetric functions. We can therefore compute $f[g]$ by expanding
+$f$ and $g$ in power sums and applying the following rules, with
+rational constants fixed.
 \begin{itemize}
 \item $\powerSum_k[\powerSum_m] = \powerSum_{km}$.
 \item $\powerSum_k[f\pm g] = \powerSum_k[f] \pm \powerSum_k[g]$.
@@ -45,21 +54,24 @@ Brackets are commonly used to denote
 \item $(f\pm g)[h] = f[h] \pm g[h]$.
 \item $(f\cdot g)[h] = f[h] \cdot g[h]$.
 \end{itemize}
-Since every symmetric function can be expressed as a sum of products of
-$\powerSum_k(\xvec)$, these properties uniquely determine the expression
-$f[g]$.
+For example, the first three rules give
+$\powerSum_k[g]=g(x_1^k,x_2^k,\ldots)$.
+The last two let us substitute this expression for each
+$\powerSum_k$ in $f$.
 
 The operator sending $f(\xvec)$ to
 $f(\xvec^k) = f[\powerSum_k(\xvec)]$ is called the
 $k$-th \defin{Adams operator}\label{adamsOperator}.
-The adjoint to the Adams operator is the
-\defin{Verschiebung operator}\label{verschiebungOperator} $V_k$,
-which is defined as $V_k(\completeH_r) = \completeH_{r/k}$, if $k \mid r$,
-and $0$ otherwise.
+Its adjoint for the \hyperref[hallInnerProduct]{Hall scalar product}
+is the \defin{Verschiebung operator}\label{verschiebungOperator} $V_k$.
+This algebra homomorphism sends $\completeH_r$ to $\completeH_{r/k}$
+if $k\mid r$ and to zero otherwise. For an alphabet interpretation,
+see \hyperref[prelimEvalAtRootsOfUnity]{evaluation at roots of unity}.
 
 
 \begin{example}
-Let us compute $\powerSum_{22}[\powerSum_{43}]$:
+We can apply the substitution separately to each factor of
+$\powerSum_{22}=\powerSum_2^2$. This gives
 \begin{align*}
 \powerSum_{22}[\powerSum_{43}] &= (\powerSum_{2}[\powerSum_{43}])^2 \\
 &= (\powerSum_{2}[\powerSum_{4}] \cdot \powerSum_{2}[\powerSum_{3}])^2 \\
@@ -67,19 +79,21 @@ Let us compute $\powerSum_{22}[\powerSum_{43}]$:
 &= \powerSum_{8866}.
 \end{align*}
 
-Similarly, $\powerSum_{32}[3\powerSum_{4}]$ can be computed as
+The coefficient $3$ in $3\powerSum_4$ denotes three copies of
+the alphabet. Each factor in the outer product contributes one $3$,
+so
 \begin{align*}
-\powerSum_{32}[3\powerSum_{4}]
-  &= (\powerSum_{3}[\powerSum_{4}+\powerSum_{4}+\powerSum_{4}])
-     (\powerSum_{2}[\powerSum_{4}+\powerSum_{4}+\powerSum_{4}]) \\
-&= (3\powerSum_{3}[\powerSum_{4}])(3\powerSum_{2}[\powerSum_{4}]) \\
-&= 9\powerSum_{12} \cdot \powerSum_{8}.
+ \powerSum_{32}[3\powerSum_4]
+ &=(3\powerSum_{12})(3\powerSum_8)\\
+ &=9\powerSum_{12}\powerSum_8.
 \end{align*}
+Here the subscript $12$ in $\powerSum_{12}$ denotes a single part
+of size twelve.
 \end{example}
 
-
-The situation is a bit more involved if the coefficients of $f$ and $g$
-in the plethysm $f[g]$ are formal power series in, say, $\setC(\qvec)$.
+Now let the coefficients be rational functions in parameters
+$\qvec=(q_1,q_2,\ldots)$. We treat each $q_i$ in the inner
+alphabet as a letter. The coefficients of the outer function stay fixed.
 
 We first define the plethysm $\powerSum_k[g(\xvec)]$.  If
 $g(\xvec) = \sum_{\mu} d_\mu(\qvec) \powerSum_\mu(\xvec)$, then
@@ -94,19 +108,20 @@ f[g(\xvec)] \coloneqq
 \sum_{\lambda} c_\lambda(\qvec)
 \prod_{j=1}^{\length(\lambda)} \powerSum_{\lambda_j}[g(\xvec)].
 \]
-This definition agrees with the previous one in the case $f$ and $g$ are symmetric
-functions with integer coefficients, not depending on formal parameters.
-
+Here $k\mu$ is the partition obtained by multiplying each part of
+$\mu$ by $k$.
 
 \begin{example}
-For example,
-\[
-\powerSum_{k}[5q \cdot \powerSum_{m}] = 5 q^k \powerSum_{km}.
-\]
+\label{plethysmLetters}
+In $\powerSum_k[5q\powerSum_m]=5q^k\powerSum_{km}$ we raise $q$ to
+the $k$th power and keep the multiplicity $5$. In particular,
+if $X=x_1+x_2+\cdots=\elementaryE_1(\xvec)$, then
+\begin{align*}
+ \powerSum_2[2X]&=2\powerSum_2[X],\\
+ \powerSum_2[qX]&=q^2\powerSum_2[X].
+\end{align*}
+Setting $q=2$ in the second answer gives four times $\powerSum_2[X]$.
 \end{example}
-
-Capital letters are sometimes used to denote the sum of the variables in that alphabet.
-For example, $X = x_1+x_2+\dotsb = \elementaryE_1(\xvec)$.
 
 \name{Alessandro D'Andrea}, \name{Enrico Fatighenti}, and
 \name{Claudio Onorati} study a derivation $\mathsf{D}$ on $\spaceSym$ and
@@ -126,7 +141,11 @@ independent of the order and agrees with plethysm defined via power sums.
 
 \subsection[plethysmIdentities]{Identities}
 
-We have the following identities:
+There are two ways to introduce a minus sign. Subtracting the
+alphabet $X$ gives $\powerSum_k[-X]=-\powerSum_k[X]$ by additivity.
+To negate each variable we first treat $\epsilon$ as a letter and
+then set $\epsilon=-1$. For even $k$ this leaves $\powerSum_k[X]$
+unchanged. With this convention we have
 \begin{itemize}
 \item $\powerSum_{k}[qX] = q^k\powerSum_{k}[X]$
 \item $\powerSum_{k}[-X] = -\powerSum_{k}[X]$
@@ -140,14 +159,15 @@ We have the following identities:
 $\schurS_\nu[XY] = \sum_{\lambda,\mu} g^{\nu}_{\lambda\mu} \schurS_\lambda(\xvec) \schurS_\mu(\yvec)$
 where $g^{\nu}_{\lambda\mu}$ are the \hyperref[schurKroneckerCoefficients]{Kronecker coefficients}.
 \end{itemize}
-The last identity generalizes as follows:
+Substituting $f$ for $X$ and $g$ for $Y$ in the last identity gives
 \[
 \schurS_\nu[f\cdot g] = \sum_{\lambda,\mu} g^{\nu}_{\lambda\mu} \schurS_\lambda[f] \schurS_\mu[g].
 \]
 
 
-We have not found a reference for the following useful relation, but it is
-easy to prove.  It is used in \cite{AlexanderssonUhlin2020}.
+The following identity is used in \cite{AlexanderssonUhlin2020}.
+It compares the Adams operator with the
+\hyperref[standardInvolution]{standard involution}.
 \begin{proposition}[Alexandersson, 2019]
 Let $f$ be a homogeneous symmetric function of degree $n$.
 Then
@@ -156,6 +176,12 @@ Then
 \]
 \end{proposition}
 
+\begin{proof*}
+By linearity we may take $f=\powerSum_\lambda$, with $\lambda\vdash n$.
+The involution acts on $\powerSum_\lambda$ by the sign
+$(-1)^{n-\ell(\lambda)}$ and on $\powerSum_{k\lambda}$ by
+$(-1)^{kn-\ell(\lambda)}$. Their ratio is $(-1)^{n(k+1)}$.
+\end{proof*}
 
 \subsection[plethysmOther]{Other identities}
 
@@ -197,8 +223,9 @@ For a \hyperref[weakCompositionDefinition]{weak composition} \(\alpha=(\alpha_1,
   \right).
 \]
 These nonnegative multiplicities are lattice-point counts in weight fibers of
-\(C_{\ell,m}\).  If
-\(\alpha^\sigma(\mu)_i=\mu_i-i+\sigma(i)\), then Jacobi--Trudi gives
+\(C_{\ell,m}\).  For \(\ell(\mu)\leq m\), pad \(\mu\) with zeros and put
+\(\alpha^\sigma(\mu)_i=\mu_i-i+\sigma(i)\). We set the multiplicity
+to zero if any component is negative. Then Jacobi--Trudi gives
 \[
   a^\lambda_{\mu,(2)}
   =
@@ -231,6 +258,14 @@ The \defin{SXP rule}\label{sxpRule} gives a formula for the plethysm
 \[
 \schurS_\lambda[\powerSum_r] = \sum_{\nuvec} \sign_r(\nuvec^\ast) c^{\lambda}_{\nuvec} \schurS_{\nuvec^\ast}.
 \]
+Here $\nuvec$ runs over $r$-tuples of partitions of total size
+$|\lambda|$. The partition $\nuvec^\ast$ has empty $r$-core and
+\hyperref[partitionQuotient]{$r$-quotient} $\nuvec$.
+The coefficient $c^\lambda_{\nuvec}$ is the coefficient of
+$\schurS_\lambda$ in the product of the $r$ Schur functions indexed
+by the tuple. The sign is the product of the signs of the
+\hyperref[borderStripTableaux]{border strips} in a removal of
+$r$-strips down to the empty core.
 See also the \hyperref[plethysticMNRule]{plethystic Murnaghan--Nakayama rule}.
 \name{William F. Doran} gives a tableau formula for
 $\powerSum_\mu[\schurS_{(a)}]$ using roots of unity and a major-index-like
@@ -307,7 +342,7 @@ First, define the following operator on a symmetric function $f$:
 \]
 
 \begin{proposition}
-Let $f$ and $g$ be two homogeneous symmetric functions of degree $d$.
+Let $f$ and $g$ be homogeneous symmetric functions of the same degree $d>0$.
 Then
 \[
  \schurS_r^{\perp} f = \schurS_r^{\perp} g \text{ for all $1\leq r \leq d$}
@@ -322,28 +357,29 @@ $\schurS_r = \completeH_r$ with $\schurS_{1^r} = \elementaryE_r$.
 \subsection[plethysmWithSchur]{Schur plethysm}
 
 \begin{problem}[See \cite{LoehrRemmel2010} for more info]
-Let $\lambda \vdash n$ and $\mu \vdash m$.  Find a formula for the
+Let $\lambda \vdash n$ and $\mu \vdash m$.  Find a positive combinatorial formula for the
 \defin{Schur plethysm coefficients}\label{schurPlethysmCoefficient} in
 \[
 \schurS_\lambda[\schurS_\mu] = \sum_{\nu \vdash mn} p^{\nu}_{\lambda \mu} \schurS_{\nu}.
 \]
-This is a major open problem in the theory of symmetric functions and representation theory of classical groups.
+Equivalently, find objects counted by $p^{\nu}_{\lambda\mu}$ for
+each triple of partitions.
 \end{problem}
 
 \begin{example}
-For example,
-\[
-\schurS_{211}[\schurS_{11}] =
-\schurS_{3 3 2} + \schurS_{3 2 2 1} + \schurS_{4 2 1 1} +
- \schurS_{2 2 2 1 1} + \schurS_{3 2 1 1 1} + \schurS_{3 1 1 1 1 1}.
-\]
+For $\lambda=(2,1,1)$ and $\mu=(1,1)$, all six terms have degree
+eight and multiplicity one,
+\begin{align*}
+ \schurS_{211}[\schurS_{11}]
+ &=\schurS_{332}+\schurS_{3221}+\schurS_{4211}\\
+ &\quad+\schurS_{22211}+\schurS_{32111}+\schurS_{311111}.
+\end{align*}
 \end{example}
 
-
-The Schur plethysm coefficients \emph{stabilize} under some operations.
-In \cite{PagetWildon2025} Paget and Wildon prove a general theorem,
-which specializes to all known stability results regarding plethysm coefficients.
-For example, the main stability result of \cite{LawOkitani2023} is proved.
+A stability result specifies how the indices can change while the
+coefficient stays fixed. The stability theorems of \name{Rowena Paget}
+and \name{Mark Wildon} \cite{PagetWildon2025} include the main
+stability result of \cite{LawOkitani2023}.
 
 For a partition $\lambda$, set
 $\lambda[mn]=(mn-|\lambda|,\lambda_1,\lambda_2,\dotsc)$.
@@ -395,13 +431,12 @@ and
   = \schurS_{6}+q\schurS_{42}.
 \]
 After forgetting the grading by setting $q=1$, these become the plethysms
-\[
+\begin{align*}
   \completeH_3[\completeH_2]
-  = \schurS_{6}+\schurS_{42}+\schurS_{222}
-  \quad\text{and}\quad
+  &= \schurS_{6}+\schurS_{42}+\schurS_{222},\\
   \completeH_2[\completeH_3]
-  = \schurS_{6}+\schurS_{42}.
-\]
+  &= \schurS_{6}+\schurS_{42}.
+\end{align*}
 Thus in this first nontrivial case of Foulkes' conjecture, the difference is
 the single \hyperref[schurPositiveDefinition]{Schur-positive} term
 \[
