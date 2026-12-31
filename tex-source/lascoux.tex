@@ -27,7 +27,7 @@ The \defin{Lascoux polynomials}\label{lascouxPolynomialDefinition} are a
 family of non-symmetric, non-homogeneous polynomials, first introduced by
 \name{Alain Lascoux} in \cite{Lascoux2001}.
 The set $\{ \lascoux_\alpha(x_1,\dotsc,x_n) \}_\alpha$ where $\alpha$
-ranges over all \hyperref[compositionDefinition]{compositions} of length $n$,
+ranges over all \hyperref[weakCompositionDefinition]{weak compositions} of length $n$,
 is a basis for $\setC[x_1,\dotsc,x_n]$.
 
 The Lascoux polynomials are the $K$-theoretic analogue of the
@@ -37,23 +37,19 @@ Similarly, there are \hyperref[lascouxAtom]{Lascoux-atom polynomials}, which
 are $K$-theoretic analogues of the
 \hyperref[atom]{Demazure atom polynomials}.
 
-\emph{Note:} There seem to be other types of polynomials referred to as
-Lascoux polynomials,
-e.g. \cite{BorziChenMotwaniVenturelloVodicka2021}.
-
+For a different use of the name Lascoux polynomials, see
+\cite{BorziChenMotwaniVenturelloVodicka2021}.
 
 \subsection[lascouxDefinition]{Definition}
 
-We use the same notation as in the operator definition of \hyperref[key]{key polynomials}.
-Define the \defin{$\beta$-divided difference operators}
-\label{betaDividedDifferenceOperator} $\partial_i^{(\beta)}$ and
-\(\pi_i^{(\beta)}\):
-\[
-\partial_i^{(\beta)}(f) \coloneqq 
-\partial_i(f + \beta x_{i+1} f)
-\qquad 
-\pi_i^{(\beta)}(f) \coloneqq \partial_i^{(\beta)}(x_i f).
-\]
+Let $s_i$ interchange $x_i$ and $x_{i+1}$, and let $\partial_i$ be the
+\hyperref[dividedDifferenceOperators]{divided difference operator}.
+We define the \defin{$\beta$-divided difference operators}
+\label{betaDividedDifferenceOperator} by
+\begin{align*}
+\partial_i^{(\beta)}(f) &= \partial_i((1+\beta x_{i+1})f),\\
+\pi_i^{(\beta)}(f) &= \partial_i^{(\beta)}(x_i f).
+\end{align*}
 The \defin{Lascoux polynomial} is then defined as
 \[
 \lascoux^{(\beta)}_{\alpha}(\xvec) \coloneqq 
@@ -64,8 +60,24 @@ The \defin{Lascoux polynomial} is then defined as
 & \text{ if $\alpha_i \lt \alpha_{i+1}$}.
 \end{cases}
 \]
-Note that $\key_{\alpha}(\xvec) = \lascoux^{(0)}_{\alpha}(\xvec)$,
-that is, at $\beta=0$ we recover a key polynomial.
+At $\beta=0$ we recover the \hyperref[keyDefinitionOperators]{key
+polynomial} $\key_\alpha$. At $\beta=-1$ the first operator
+$\partial_i^{(-1)}$ is the operator denoted by $\pi_i$ in the
+\hyperref[grothendieckOperatorformula]{Grothendieck recursion}.
+
+\begin{example}
+\label{lascoux12}
+Starting with $\lascoux^{(\beta)}_{21}=x_1^2x_2$, we obtain
+\begin{align*}
+ \lascoux^{(\beta)}_{12}
+ &=\pi_1^{(\beta)}(x_1^2x_2)\\
+ &=x_1^2x_2+x_1x_2^2+\beta x_1^2x_2^2.
+\end{align*}
+The first two terms give the \hyperref[keyAtom12]{key $\key_{12}$}.
+In the \hyperref[grothendieckTableaux21]{set-valued tableau formula}
+for shape $(2,1)$ in two variables, the extra term comes from putting
+$\{1,2\}$ in the upper right box.
+\end{example}
 
 \name{Cara Monical} conjectured combinatorial formulas for Lascoux polynomials
 and Lascoux atoms as sums over

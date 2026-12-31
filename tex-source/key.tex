@@ -35,15 +35,127 @@ $\{ \key_\alpha(x_1,\dotsc,x_n) \}_\alpha$, where $\alpha$ ranges over all
 \hyperref[weakCompositions]{weak compositions} of length $n$, is a basis for
 $\setC[x_1,\dotsc,x_n]$.
 
-The key polynomials generalize the \hyperref[schurS]{Schur polynomials}.
+For a weakly decreasing index we obtain a monomial. Reversing this
+index gives a \hyperref[schurS]{Schur polynomial}. We first compare the
+two cases in \hyperref[keyAtom12]{two variables}, then describe the
+\hyperref[keyTableauModels]{tableau models} and the
+\hyperref[keyDefinitionGT]{Gelfand--Tsetlin construction}.
+
+\subsection[keyDefinitionOperators]{Definition (Operators)}
+
+Let $s_i$ interchange $z_i$ and $z_{i+1}$. Define the
+\hyperref[dividedDifferenceOperators]{divided difference operator} by
+\[
+ \partial_i(f) = \frac{f - s_i(f)}{z_i - z_{i+1}},
+\]
+and let the \defin{isobaric divided difference operator}
+\label{isobaricDividedDifferenceOperator} be
+$\pi_i(f) \coloneqq \partial_i(z_i f)$ for $i=1,\dotsc,n-1$ whenever
+$f \in \setC[z_1,\dotsc,z_n]$.
+The operators satisfy $\pi_i^2 = \pi_i$ and the
+\hyperref[braidRelations]{braid relations}.
+
+For a \hyperref[reducedWord]{reduced word}
+$\sigma=s_{i_1}\cdots s_{i_\ell}$ in $\symS_n$, put
+\[
+ \pi_\sigma \coloneqq \pi_{i_1} \circ \pi_{i_2} \circ \dotsb \circ \pi_{i_\ell}.
+\]
+We apply the rightmost operator first. The braid relations ensure
+that the result is independent of the \hyperref[reducedWordDefinition]{reduced word}.
+
+
+We use the standard indexing by \hyperref[weakCompositions]{weak compositions}
+\cite{Lascoux1990Keys,ReinerShimozono1995}.
+For a \hyperref[weakCompositionDefinition]{weak composition} $\alpha = (\alpha_1,\dotsc,\alpha_n)$, the
+\defin{key polynomial}\label{keyPolynomialOperatorDefinition} $\key_\alpha(z)$
+is defined recursively by
+\[
+ \key_\alpha(z) \coloneqq
+ \begin{cases}
+  z^\alpha = z_1^{\alpha_1}\dotsm z_n^{\alpha_n} & \text{if } \alpha_1 \geq \alpha_2 \geq \dotsb \geq \alpha_n, \\
+  \pi_i\, \key_{s_i \alpha}(z) & \text{if } \alpha_i < \alpha_{i+1},
+ \end{cases}
+\]
+where $s_i\alpha$ interchanges $\alpha_i$ and $\alpha_{i+1}$.
+The result does not depend on the choice of $i$.
+Thus $\key_\lambda(z) = z^\lambda$ for a partition $\lambda$,
+whereas $\key_{(\lambda_n,\dotsc,\lambda_1)}(z)=\schurS_\lambda(z_1,\dotsc,z_n)$.
+For example, $\key_{10}(z) = z_1$ and $\key_{01}(z) = \pi_1(z_1) = z_1+z_2$,
+and the monomial $z^\alpha$ appears in $\key_\alpha(z)$ with coefficient $1$.
+
+Equivalently, key polynomials can be indexed by a partition and a permutation.
+Let $\lambda$ be a partition with at most $n$ parts, and let $\sigma \in \symS_n$.
+Then
+\begin{equation*}
+ \key_{\lambda,\sigma}(z) \coloneqq \pi_\sigma\left( z_1^{\lambda_1} \dotsm z_n^{\lambda_n} \right)
+ = \key_{\sigma\lambda}(z),
+ \qquad \text{where } (\sigma\lambda)_i = \lambda_{\sigma^{-1}(i)}.
+\end{equation*}
+Permutations are multiplied as functions, so $s_1 s_2 = [2,3,1]$ in one-line notation.
+If $\sigma^1\lambda=\sigma^2\lambda$, then
+$\key_{\lambda,\sigma^1}(z) = \key_{\lambda,\sigma^2}(z)$, so one can always take
+$\sigma$ to be the shortest permutation with $\sigma\lambda = \alpha$, that is, the
+\emph{minimal coset representative} for the parabolic subgroup fixing $\lambda$.
+For example, $\alpha = (1,0,3,2)$ corresponds to $\lambda = (3,2,1,0)$ and
+$\sigma = [3, 4, 1, 2]$.
+
+\emph{Note:} Some authors index the same polynomials by the reversed composition
+$(\alpha_n,\dotsc,\alpha_1)$.  When comparing formulas, check which composition
+gives the monomial $z^\lambda$ and which gives the Schur polynomial.
+
+
+For the longest permutation $w_0\in\symS_n$ we have
+\[
+ \key_{\lambda,w_0}(z)=\schurS_\lambda(z_1,\ldots,z_n).
+\]
+
+\begin{example}
+\label{keyAtom12}
+For $\lambda=(2,1)$, the two keys in two variables are
+\begin{align*}
+ \key_{21}(z)&=z_1^2z_2,\\
+ \key_{12}(z)&=\pi_1(z_1^2z_2)=z_1^2z_2+z_1z_2^2.
+\end{align*}
+Replacing $\pi_1$ by $\theta_1=\pi_1-1$ gives the
+\hyperref[atom]{Demazure atom} $\atom_{12}(z)=z_1z_2^2$.
+Thus
+\[
+ \key_{12}=\atom_{21}+\atom_{12}=\schurS_{21}.
+\]
+The two \hyperref[generalizedAtoms21]{identity-basement fillings}
+give the two monomials separately. The
+\hyperref[lascoux12]{Lascoux polynomial} has one additional term.
+\end{example}
+
+\begin{example}[From \cite{AlexanderssonAlhajjar2018}]
+
+Let $\lambda = (2,1,0,0)$ and $\sigma = s_2 s_3 s_2 s_1 = [4,1,3,2] \in \symS_4$,
+so that $\sigma\lambda = (1,0,0,2)$.
+We start with the same calculation of $\pi_1(z_1^2z_2)$ as in the
+\hyperref[keyAtom12]{two-variable example}. Applying $\pi_2$ next gives
+\begin{align*}
+ \pi_2\pi_1(z_1^2z_2)
+ &=z_1^2(z_2+z_3)\\
+ &\quad+z_1(z_2^2+z_2z_3+z_3^2).
+\end{align*}
+Applying $\pi_3$ and then $\pi_2$, we obtain
+\begin{align*}
+ \key_{1002}(z)
+ &=z_1^2(z_2+z_3+z_4)\\
+ &\quad+z_1(z_2^2+z_3^2+z_4^2)\\
+ &\quad+z_1(z_2z_3+z_2z_4+z_3z_4).
+\end{align*}
+Here each monomial occurs once. In general the coefficients can exceed $1$.
+\end{example}
+
+\subsection[keyTableauModels]{Characters and tableau models}
 
 Demazure characters were introduced in \cite{Demazure1974nouvelle,Demazure1974}.
 Geometrically, they are characters of Demazure modules associated with
-Schubert varieties in the \hyperref[flagVarieties]{flag variety}; see
-\hyperref[varietiesForKeys]{varieties in algebraic combinatorics}.
-Later, a combinatorial formula using so-called
-\defin{key tableaux}\label{keyTableau} was discovered in
-\cite{Lascoux1990Keys}.
+Schubert varieties in the \hyperref[flagVarieties]{flag variety}.
+See also the \hyperref[varietiesForKeys]{geometric interpretation}.
+The \defin{key tableaux}\label{keyTableau} of \cite{Lascoux1990Keys}
+give a combinatorial formula.
 Key polynomials are also given as a specialization of
 \hyperref[macdonaldE]{nonsymmetric Macdonald polynomials};
 see \cite{HaglundHaimanLoehr2008}.  This gives several combinatorial
@@ -120,115 +232,6 @@ Schur functions.  The paper gives recurrence definitions using isobaric
 divided differences and Weyl symmetrization operators, a tableau formula,
 and positive expansions in the monomial and monomial-Schur bases for almost
 symmetric functions.
-
-
-
-\subsection[keyDefinitionOperators]{Definition (Operators)}
-
-Define the \hyperref[dividedDifferenceOperators]{divided difference operator}
-$\partial_i$ as
-\[
- \partial_i(f) = \frac{f - s_i(f)}{z_i - z_{i+1}},
-\]
-and let the \defin{isobaric divided difference operator}
-\label{isobaricDividedDifferenceOperator} be
-$\pi_i(f) \coloneqq \partial_i(z_i f)$ for $i=1,\dotsc,n-1$ whenever
-$f \in \setC[z_1,\dotsc,z_n]$.
-The operators satisfy $\pi_i^2 = \pi_i$ and the
-\hyperref[braidRelations]{braid relations}.
-
-Let $\sigma = s_{i_1} s_{i_2} \dotsc s_{i_\ell}$ be a \hyperref[reducedWord]{reduced word} of a permutation $\sigma \in \symS_n$,
-and let
-\[
- \pi_\sigma \coloneqq \pi_{i_1} \circ \pi_{i_2} \circ \dotsb \circ \pi_{i_\ell}.
-\]
-This is well-defined, as the action of $\pi_\sigma$ is independent of the choice of \hyperref[reducedWordDefinition]{reduced word}.
-
-
-We use the standard indexing by \hyperref[weakCompositions]{weak compositions}
-\cite{Lascoux1990Keys,ReinerShimozono1995}.
-For a \hyperref[weakCompositionDefinition]{weak composition} $\alpha = (\alpha_1,\dotsc,\alpha_n)$, the
-\defin{key polynomial}\label{keyPolynomialOperatorDefinition} $\key_\alpha(z)$
-is defined recursively by
-\[
- \key_\alpha(z) \coloneqq
- \begin{cases}
-  z^\alpha = z_1^{\alpha_1}\dotsm z_n^{\alpha_n} & \text{if } \alpha_1 \geq \alpha_2 \geq \dotsb \geq \alpha_n, \\
-  \pi_i\, \key_{s_i \alpha}(z) & \text{if } \alpha_i < \alpha_{i+1},
- \end{cases}
-\]
-where $s_i\alpha$ interchanges $\alpha_i$ and $\alpha_{i+1}$.
-The result does not depend on the choice of $i$.
-Thus $\key_\lambda(z) = z^\lambda$ for a partition $\lambda$,
-whereas $\key_{(\lambda_n,\dotsc,\lambda_1)}(z)=\schurS_\lambda(z_1,\dotsc,z_n)$.
-For example, $\key_{10}(z) = z_1$ and $\key_{01}(z) = \pi_1(z_1) = z_1+z_2$,
-and the monomial $z^\alpha$ appears in $\key_\alpha(z)$ with coefficient $1$.
-
-Equivalently, key polynomials can be indexed by a partition and a permutation.
-Let $\lambda$ be a partition with at most $n$ parts, and let $\sigma \in \symS_n$.
-Then
-\begin{equation*}
- \key_{\lambda,\sigma}(z) \coloneqq \pi_\sigma\left( z_1^{\lambda_1} \dotsm z_n^{\lambda_n} \right)
- = \key_{\sigma\lambda}(z),
- \qquad \text{where } (\sigma\lambda)_i = \lambda_{\sigma^{-1}(i)}.
-\end{equation*}
-Permutations are multiplied as functions, so $s_1 s_2 = [2,3,1]$ in one-line notation.
-If $\sigma^1\lambda=\sigma^2\lambda$, then
-$\key_{\lambda,\sigma^1}(z) = \key_{\lambda,\sigma^2}(z)$, so one can always take
-$\sigma$ to be the shortest permutation with $\sigma\lambda = \alpha$, that is, the
-\emph{minimal coset representative} for the parabolic subgroup fixing $\lambda$.
-For example, $\alpha = (1,0,3,2)$ corresponds to $\lambda = (3,2,1,0)$ and
-$\sigma = [3, 4, 1, 2]$.
-
-\emph{Note:} Some authors index the same polynomials by the reversed composition
-$(\alpha_n,\dotsc,\alpha_1)$.  When comparing formulas, check which composition
-gives the monomial $z^\lambda$ and which gives the Schur polynomial.
-
-
-This definition shows the close connection between \hyperref[schubert]{Schubert polynomials}
-and key polynomials.
-If $w_0$ is the longest permutation in $\symS_n$, then
-\[
- \schurS_\lambda(z_1,\dotsc,z_n) = \key_{\lambda,w_0}(z_1,\dotsc,z_n),
-\]
-so key polynomials generalize the \hyperref[schurS]{Schur polynomials}.
-
-
-
-\begin{example}[From \cite{AlexanderssonAlhajjar2018}]
-
-Let $\lambda = (2,1,0,0)$ and $\sigma = s_2 s_3 s_2 s_1 = [4,1,3,2] \in \symS_4$,
-so that $\sigma\lambda = (1,0,0,2)$.
-We compute the key polynomial $\key_{1002}(z) = \key_{\lambda,\sigma}(z)$ as follows:
-\begin{align*}
- \key_{\lambda,\sigma}(z) &= \pi_2 \pi_3 \pi_2 \pi_1 (z_1^2 z_2) =
- \pi_2 \pi_3 \pi_2 \partial_1 (z_1^3 z_2 ) = \pi_2 \pi_3 \pi_2 \left( \frac{z_1^3z_2 - z_1 z^3_2}{z_1-z_2}\right) \\
- &= \pi_2 \pi_3 \pi_2  (z_1^2z_2 + z_1 z_2^2).
-\end{align*}
-We continue the calculation by applying $\pi_2$ and get
-\begin{align*}
-\key_{\lambda,\sigma}(z) &=
- \pi_2 \pi_3 (z_2 z_1^2+z_3 z_1^2+z_2^2 z_1+z_3^2 z_1+z_2 z_3 z_1).
- \end{align*}
- Applying $\pi_2 \pi_3$ then finally gives
-\begin{equation*}
-\begin{split}
-\key_{1002}(z) &=
-z_1^2 z_2  +
-z_1^2 z_3  +
-z_1^2 z_4  +
-z_1 z_2^2  +
-z_1 z_3^2  \\
-&\phantom{=}+
-z_1 z_4^2  +
-z_1 z_2 z_3  +
-z_1 z_2 z_4  +
-z_1 z_3 z_4 .
- \end{split}
-\end{equation*}
-In general, some monomials may appear multiple times.
-\end{example}
-
 
 
 
@@ -439,25 +442,68 @@ and the key polynomial is a \hyperref[schurFlagged]{flagged Schur polynomial}.
 
 \subsubsection[keyEhrhart]{Ehrhart polynomial}
 
-Fix $\lambda$, $\sigma \in \symS_n$.
-With the above theorem, it follows that the map $k \mapsto \key_{k \lambda,\sigma}(1^n)$
-is a polynomial in $k$.
-This is in fact an \hyperref[ehrhart]{Ehrhart polynomial} of a union of faces
-in a GT-polytope.
-Let $P_{\sigma}(\lambda_1,\dotsc,\lambda_n;k)$ denote this polynomial.
-From the definition via divided difference operators,
-one can see that $P_{\sigma}(\lambda_1,\dotsc,\lambda_n;k)$
-is a polynomial in $\setQ[\lambda_1,\dotsc,\lambda_n,k]$.
+Let $\lambda_1\geq\cdots\geq\lambda_n\geq0$ be integers and
+$w\in\symS_n$. Evaluating $\key_{\lambda,w}$ at $1^n$ counts all
+tableaux in the key, regardless of content. Replacing $\lambda$ by
+$k\lambda$ gives the \hyperref[ehrhart]{Ehrhart polynomial} of the
+union of Kogan faces described above.
 
-See \cite{AlexanderssonAlhajjar2018} for the following conjecture.
-\begin{conjecture}[Alexandersson--Alhajjar, \cite{AlexanderssonAlhajjar2018}]
+Adding $c$ to every part multiplies the key by $(z_1\cdots z_n)^c$,
+since this symmetric factor commutes with every $\pi_i$. Thus the
+evaluation depends only on the gaps $a_i=\lambda_i-\lambda_{i+1}$.
+We take $\lambda_n=0$ and write
+\[
+ \lambda_i=\sum_{j=i}^{n-1}a_j,\qquad
+ F_w(a)=\key_{\lambda,w}(1^n).
+\]
+For instance, $\pi_i(z^\lambda)$ has $a_i+1$ monomials, each with
+coefficient $1$, so $F_{s_i}(a)=1+a_i$.
+
+We use decreasing parts in the conjecture of \name{Per Alexandersson}
+and \name{Elie Alhajjar} \cite{AlexanderssonAlhajjar2018}.
+Thus we sum the gaps from the right, reversing the partial-sum
+convention in \cite[Conj.~10]{AlexanderssonAlhajjar2018x}.
+
+\begin{conjecture}
 \label{keyEhrhartConjecture}
-The polynomial $P_{\sigma}(\lambda_1,\dotsc,\lambda_n;k)$ has nonnegative coefficients.
-
-Moreover, after setting $a_j = \lambda_1+\lambda_2+\dotsb+\lambda_j$, the function
-$P_{\sigma}(a_1,\dotsc,a_n;k)$ is a polynomial in $\setQ[a_1,\dotsc,a_n,k]$
-with nonnegative coefficients.
+For each fixed $\lambda$ and $w$, the polynomial $F_w(ka)$ has
+nonnegative coefficients in $k$. More generally,
+\[
+ F_w(a)\in\setQ_{\geq0}[a_1,\ldots,a_{n-1}].
+\]
 \end{conjecture}
+
+For keys realized as \hyperref[schurFlagged]{flagged Schur polynomials},
+\name{Katharina Jochemko} and \name{Krishna Menon} prove Ehrhart
+positivity in $k$ \cite[Sec.~3.2]{JochemkoMenon2026x}.
+
+The following \href{https://github.com/PerAlexandersson/symmetricfunctions.com/issues/10}{proposed refinement}
+compares two keys with the same dominant weight.
+
+\begin{conjecture}
+\label{keyBruhatGapConjecture}
+If $v\leq w$ in the strong \hyperref[bruhatOrder]{Bruhat order}, then
+\[
+ F_w(a)-F_v(a)\in\setQ_{\geq0}[a_1,\ldots,a_{n-1}].
+\]
+\end{conjecture}
+
+It suffices to check covers, since differences telescope along a
+saturated chain. Taking $v$ to be the identity recovers the first
+conjecture, as $F_{\mathrm{id}}=1$.
+
+\begin{example}
+The cover $132\lessdot 231$ exchanges positions $1$ and $3$, so it
+is not a right weak cover. For $\lambda=(a+b,b,0)$, we obtain
+\begin{align*}
+ F_{132}(a,b)&=b+1,\\
+ F_{231}(a,b)&=(b+1)(a+1+b/2).
+\end{align*}
+Here $a$ and $b$ exchange roles compared with
+\cite[Table~3]{AlexanderssonAlhajjar2018x}.
+The difference is $(b+1)(2a+b)/2$.
+\end{example}
+
 See also the \hyperref[keyHStarRealRootedConjecture]{related conjecture}
 regarding the corresponding \hyperref[hStarPolynomial]{$h^*$-polynomial}.
 
