@@ -33,6 +33,8 @@ a weakly increasing sequence of integers.
 Let $T(\lambda,b)$ denote the set of
 \hyperref[prelimTableaux]{semistandard tableaux}
 of shape $\lambda$ such that the entries in row $i$ do not exceed $b_i$.
+Rows are numbered from top to bottom. The upper bounds $b_i$ are called
+the row flags.
 
 Then the \defin{flagged Schur polynomial}\label{flaggedSchurPolynomialDefinition}
 is defined as
@@ -42,10 +44,11 @@ is defined as
 Note that if $b_1=\dotsb = b_m = n$, then $\schurS_{\lambda,b}(\xvec)$
 is the usual Schur polynomial in $n$ variables.
 
-\begin{example}
-Let $\lambda=(2,1)$ and $b=(1,2)$.
-The first row must contain only $1$'s, while the second row may contain a $2$.
-Thus the only tableau is
+\begin{example}[A change of row flag]
+\label{flaggedSchurTwoOne}
+Fix the alphabet $\{1,2\}$ and the shape $(2,1)$. For $b=(1,2)$ the
+first row is $1,1$. Strict increase down the first column forces the
+bottom entry to be $2$. Thus the only tableau is
 \begin{figure}
 \ytableaushort{11,2}
 \end{figure}
@@ -53,6 +56,10 @@ and
 \[
  \schurS_{(2,1),(1,2)}(x_1,x_2)=x_1^2x_2.
 \]
+Raising the first bound to $2$ adds the tableau with first row $1,2$ and
+bottom entry $2$. The new polynomial is the ordinary
+$\schurS_{21}(x_1,x_2)=x_1^2x_2+x_1x_2^2$. The same diagram is a
+\hyperref[schurRibbonTwoOne]{three-box ribbon}.
 \end{example}
 
 Every flagged Schur polynomial $\schurS_{\lambda,b}(\xvec)$ with $b_i \geq i$ for all $i$ is a \hyperref[key]{key polynomial} (otherwise it is $0$),
@@ -104,6 +111,10 @@ one can prove that
 See also \cite{Wachs1985} or \cite[Cor.~2.6.3]{Manivel2001}.
 This generalizes the classical \hyperref[schurJacobiTrudi]{Jacobi--Trudi identity}
 for Schur polynomials.
+For the flag $(1,2)$ in the \hyperref[flaggedSchurTwoOne]{example},
+the determinant has first row $\completeH_2(x_1),\completeH_3(x_1)$
+and second row $1,\completeH_1(x_1,x_2)$. Its value is
+$x_1^2(x_1+x_2)-x_1^3=x_1^2x_2$.
 \name{Robert A. Proctor} and \name{Matthew J. Willis} refine the row-bound
 conditions needed for such Gessel--Viennot determinants
 \cite{ProctorWillis2021}.  They drop the weak-increase condition on the row

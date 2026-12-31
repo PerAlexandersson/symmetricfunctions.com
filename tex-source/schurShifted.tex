@@ -25,6 +25,10 @@ property,combinatorial formula,Jacobi-Trudi,Littlewood-Richardson rule}
 Shifted Schur functions were studied in \cite{OkounkovOlshanski1996} and are
 closely related to the \hyperref[schurFactorial]{factorial Schur polynomials}.
 The shifted Schur functions are specializations of the \hyperref[jackShifted]{shifted Jack functions}.
+Here the symmetry is in the shifted variables $x_i-i$. In
+\hyperref[schursPTableauformula]{Schur's $P$ and $Q$ tableau model}, by
+contrast, the rows of the diagram are indented and the resulting functions
+are symmetric in the ordinary variables.
 
 \name{Jiyang Gao}, \name{Shiliang Gao}, and \name{Yibo Gao} introduce
 balanced shifted tableaux as type $B/C$ analogues of Edelman--Greene balanced
@@ -38,17 +42,21 @@ quantum immanants.
 
 Define the \defin{falling factorial}\label{fallingFactorialDefinition} as
 \[
-\fallingFactorial{x}{k} \coloneqq x(x-1)\dotsm (x-k+1), \qquad
-\fallingFactorial{x}{0} \coloneqq 1.
+\fallingFactorial{x}{k} \coloneqq x(x-1)\dotsm (x-k+1)
 \]
+for $k\geq 1$, with $\fallingFactorial{x}{0}=1$.
 
-The \defin{shifted Schur polynomials}\label{shiftedSchurPolynomialDefinition}
+For a partition $\mu$ of length at most $n$, the
+\defin{shifted Schur polynomials}\label{shiftedSchurPolynomialDefinition}
 are defined as the quotient
 \[
 \schurShifted_\mu(x_1,\dotsc,x_n) \coloneqq
 \frac{ \det( \fallingFactorial{x_i+n-i}{\mu_j+n-j} ) }
 { \det( \fallingFactorial{x_i+n-i}{n-j} ) }.
 \]
+Both determinants are alternating in $y_i=x_i+n-i$. The denominator is
+the Vandermonde in those variables, so the quotient is symmetric in
+$y_1,\dotsc,y_n$, or equivalently in $x_1-1,\dotsc,x_n-n$.
 
 
 \subsection[schurShiftedProperties]{Properties}
@@ -70,7 +78,7 @@ This is commonly referred to as the
 \defin{vanishing property}\label{shiftedSchurVanishingProperty}.
 
 
-Let $l=|\lambda|$ and $k=|\mu|$. 
+For partitions $\mu\subseteq\lambda$, let $l=|\lambda|$ and $k=|\mu|$.
 Then
 \[
 \frac{f^{\lambda/\mu}}{f^{\lambda}} = \frac{\schurShifted_\mu(\lambda)}{\fallingFactorial{l}{k}}
@@ -88,13 +96,30 @@ There is a combinatorial formula, see \cite{OkounkovOlshanski1996},
 \]
 where $\mathrm{RSSYT}(\mu)$ is the set of
 \defin{reverse semistandard Young tableaux}\label{reverseSemistandardYoungTableau}.
-These are fillings of $\mu$ with weakly decreasing rows and strictly decreasing columns.
+These are fillings of the ordinary diagram of $\mu$ in English notation,
+with rows weakly decreasing to the right and columns strictly decreasing
+downwards. For $n$ variables use entries in $[n]$.
 Here, $c(s)$ is the \hyperref[contentOfBox]{content} of the square $s$.
 
-Note that this formula implies that
+Taking the highest-degree part of each factor removes the content
+correction. Reversing the finite alphabet then gives the ordinary
+semistandard Schur sum. Thus the highest homogeneous component is
+$\schurS_\mu(\xvec)$.
+
+\begin{example}[The shifted polynomial for $(2,1)$]
+\label{shiftedSchurTwoOne}
+In two variables the first column of a reverse tableau must be $2,1$.
+The upper right entry may be $1$ or $2$. The contents of the top left,
+top right, and bottom left boxes are $0,1,-1$, respectively, so
 \[
-\schurShifted_\mu(\xvec) = \schurS_\mu(\xvec) + \text{ lower order terms}.
+ \schurShifted_{21}(x_1,x_2)
+ = x_2(x_1+1)(x_1+x_2-2).
 \]
+Exchanging $x_1+1$ and $x_2$ preserves this expression. Its highest-degree
+part is $x_1x_2(x_1+x_2)$, the ordinary Schur polynomial. The
+\hyperref[schurPQTwoOne]{shifted tableaux for $P_{21}$ and $Q_{21}$}
+use an indented diagram and ordinary monomial weights.
+\end{example}
 
 
 \subsection[schurShiftedJacobiTrudi]{Jacobi--Trudi identities}
