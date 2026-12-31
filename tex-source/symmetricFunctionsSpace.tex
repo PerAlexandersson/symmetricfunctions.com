@@ -6,10 +6,97 @@ operators, and the Hopf algebra structure.}
 
 \section[symmetricFunctionsSpace]{Vector-space properties of symmetric functions}
 
-The ring of symmetric functions is also a graded vector space with several
-natural extra structures.  This page collects the Fock-space viewpoint, the
-Hall inner product, standard involutions and adjoint operators, and the \hyperref[hopfAlgebraDefinition]{Hopf
-algebra} structure on $\spaceSym$.
+The \hyperref[symmetricFunctions]{ring of symmetric functions} has
+several bases indexed by partitions. The Hall inner product lets us
+extract a coefficient by pairing with an element of the dual basis.
+We also use it to define \hyperref[mapsOnSymmetricFunctions]{adjoint
+operators} and to relate multiplication and comultiplication in the
+\hyperref[hopfAlgebraSymmetricFunctions]{Hopf algebra} $\spaceSym$.
+
+\subsection[hallInnerProduct]{Hall inner product}
+
+
+Let $\langle \cdot, \cdot \rangle$ be the inner product on symmetric functions
+such that $\langle \powerSum_\lambda, \powerSum_\mu \rangle = \delta_{\lambda\mu}z_\lambda$,
+that is, the \hyperref[powerSum]{power-sum} functions form an orthogonal basis.
+Then $\langle \schurS_\lambda, \schurS_\mu \rangle = \delta_{\lambda\mu}$,
+so that the Schur polynomials form an orthonormal basis for $\spaceSym$.
+See the \hyperref[prelimPartitionStatistics]{preliminaries} for the definition of $z_\lambda$.
+
+\begin{example}
+For $\lambda=(2,1)$,
+\[
+ \langle \powerSum_{21}, \powerSum_{21} \rangle
+ = z_{21} = 2,
+ \qquad
+ \langle \schurS_{21}, \schurS_{21} \rangle = 1.
+\]
+This illustrates the different normalizations of the power-sum and Schur bases.
+\end{example}
+
+\begin{example}
+\label{hallCoefficient31}
+By orthonormality, pairing the
+\hyperref[standardBases31]{degree-four expansion}
+$\completeH_{31}=\schurS_4+\schurS_{31}$ with $\schurS_{31}$ gives
+$\langle \completeH_{31},\schurS_{31}\rangle=1$.
+To extract a monomial coefficient instead, we use the duality of
+$\monomial_\mu$ and $\completeH_\mu$. Thus
+\[
+ \langle\schurS_{31},\completeH_{211}\rangle
+ = K_{31,211}=2,
+\]
+the number of \hyperref[schurTableau31]{tableaux of weight $(2,1,1)$}.
+\end{example}
+
+The Hall inner product has the following properties.
+\begin{itemize}
+
+\item The \hyperref[monomial]{monomial basis} and the
+\hyperref[completeH]{complete homogeneous basis} are \defin{dual}:
+$\langle \monomial_\lambda, \completeH_\mu \rangle = \delta_{\lambda\mu}$.
+
+\item Any symmetric function $f$ defines a map
+$f:\spaceSym \to \spaceSym$ by multiplication.
+This gives an \defin{adjoint map} $f^{\perp}: \spaceSym \to \spaceSym$
+called \defin{skewing by $f$}.
+That is,
+\[
+\langle f\cdot g, h \rangle = \langle g, f^{\perp} h \rangle.
+\]
+
+For example, multiplication by $\schurS_\mu$ is adjoint to the linear map that
+sends $\schurS_\lambda$ to $\schurS_{\lambda/\mu}$.
+In other words,
+\[
+\langle \schurS_\mu \schurS_\nu, \schurS_{\lambda} \rangle
+=
+\langle \schurS_\nu, \schurS_{\lambda/\mu} \rangle.
+\]
+We also have $\powerSum_n^{\perp} = n \frac{\partial}{\partial \powerSum_n}$.
+
+
+\item The \hyperref[standardInvolution]{$\omega$ involution} is self-adjoint:
+\[
+\langle \omega(f), g \rangle = \langle f, \omega(g) \rangle
+\]
+
+
+\item Multiplication and comultiplication are adjoint; see
+\hyperref[hopfAlgebraSymmetricFunctions]{the Hopf algebra structure} on
+$\spaceSym$.
+
+\item Schur positivity for an operator $T$ implies Schur positivity for the
+adjoint.  More precisely,
+\[
+T(\schurS_\lambda) = \sum_{\mu} c_{\lambda \mu} \schurS_\mu
+\iff
+T^{\perp}(\schurS_\mu) = \sum_{\lambda} c_{\lambda \mu} \schurS_\lambda.
+\]
+This holds since the Schur functions constitute an orthonormal basis.
+\end{itemize}
+
+See also \hyperref[mapsOnSymmetricFunctions]{these other maps on symmetric functions}.
 
 
 \subsection[fockSpace]{Fock space}
@@ -92,77 +179,6 @@ many standard families indexed by partitions or skew partitions, including
 monomial, forgotten, skew complete, skew elementary, Schur, skew Schur,
 Hall--Littlewood, $q$-Whittaker, Macdonald, and integral-form Macdonald
 functions.
-
-\subsection[hallInnerProduct]{Hall inner product}
-
-
-Let $\langle \cdot, \cdot \rangle$ be the inner product on symmetric functions
-such that $\langle \powerSum_\lambda, \powerSum_\mu \rangle = \delta_{\lambda\mu}z_\lambda$,
-that is, the \hyperref[powerSum]{power-sum} functions form an orthogonal basis.
-Then $\langle \schurS_\lambda, \schurS_\mu \rangle = \delta_{\lambda\mu}$,
-so that the Schur polynomials form an orthonormal basis for $\spaceSym$.
-See the \hyperref[prelimPartitionStatistics]{preliminaries} for the definition of $z_\lambda$.
-
-\begin{example}
-For $\lambda=(2,1)$,
-\[
- \langle \powerSum_{21}, \powerSum_{21} \rangle
- = z_{21} = 2,
- \qquad
- \langle \schurS_{21}, \schurS_{21} \rangle = 1.
-\]
-This illustrates the different normalizations of the power-sum and Schur bases.
-\end{example}
-
-The following properties hold for the Hall inner product:
-\begin{itemize}
-
-\item The \hyperref[monomial]{monomial basis} and the
-\hyperref[completeH]{complete homogeneous basis} are \defin{dual}:
-$\langle \monomial_\lambda, \completeH_\mu \rangle = \delta_{\lambda\mu}$.
-
-\item Any symmetric function $f$ defines a map
-$f:\spaceSym \to \spaceSym$ by multiplication.
-This gives an \defin{adjoint map} $f^{\perp}: \spaceSym \to \spaceSym$
-called \defin{skewing by $f$}.
-That is,
-\[
-\langle f\cdot g, h \rangle = \langle g, f^{\perp} h \rangle.
-\]
-
-For example, multiplication by $\schurS_\mu$ is adjoint to the linear map that
-sends $\schurS_\lambda$ to $\schurS_{\lambda/\mu}$.
-In other words,
-\[
-\langle \schurS_\mu \schurS_\nu, \schurS_{\lambda} \rangle
-=
-\langle \schurS_\nu, \schurS_{\lambda/\mu} \rangle.
-\]
-We also have $\powerSum_n^{\perp} = n \frac{\partial}{\partial \powerSum_n}$.
-
-
-\item The \hyperref[standardInvolution]{$\omega$ involution} is self-adjoint:
-\[
-\langle \omega(f), g \rangle = \langle f, \omega(g) \rangle
-\]
-
-
-\item Multiplication and comultiplication are adjoint; see
-\hyperref[hopfAlgebraSymmetricFunctions]{the Hopf algebra structure} on
-$\spaceSym$.
-
-\item Schur positivity for an operator $T$ implies Schur positivity for the
-adjoint.  More precisely,
-\[
-T(\schurS_\lambda) = \sum_{\mu} c_{\lambda \mu} \schurS_\mu
-\iff
-T^{\perp}(\schurS_\mu) = \sum_{\lambda} c_{\lambda \mu} \schurS_\lambda.
-\]
-This holds since the Schur functions constitute an orthonormal basis.
-\end{itemize}
-
-See also \hyperref[mapsOnSymmetricFunctions]{these other maps on symmetric functions}.
-
 
 \subsection[standardInvolution]{Involution on symmetric functions}
 

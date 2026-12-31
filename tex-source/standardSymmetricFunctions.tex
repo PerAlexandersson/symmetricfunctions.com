@@ -17,14 +17,39 @@ we have
 \[
  f(x_1,x_2,\dotsc,x_n) = f(x_{w(1)},x_{w(2)},\dotsc,x_{w(n)}).
 \]
-The space of symmetric functions is denoted \defin{$\spaceSym$}\label{spaceSym}.
-This is a graded vector space, and the \hyperref[hilbertSeries]{Hilbert series} of this space is given
-by the partition numbers, \oeis{A000041}.
+We work over $\setQ$. A symmetric function of degree $d$ gives a
+homogeneous symmetric polynomial of degree $d$ in each finite alphabet.
+Setting the last variable to zero recovers the polynomial in one fewer
+variable. In the graded ring \defin{$\spaceSym$}\label{spaceSym},
+the degree-$d$ component has a basis indexed by the
+\hyperref[partitionDefinition]{partitions} of $d$. Thus its dimension
+is the partition number $p(d)$, \oeis{A000041}, and the
+\hyperref[hilbertSeries]{Hilbert series} is $\sum_{d\geq0}p(d)t^d$.
 
-Further down we list the most common families of symmetric functions.
-These are all bases for the space of symmetric functions.
+The \hyperref[monomial]{monomial functions} $\monomial_\lambda$ and
+\hyperref[schurFunction]{Schur functions} $\schurS_\lambda$ give two
+such bases. Three others are multiplicative. For each of the
+\hyperref[elementaryE]{elementary}, \hyperref[completeH]{complete
+homogeneous} and \hyperref[powerSum]{power-sum} families, we multiply
+one function for each part of $\lambda$. For instance,
+$\completeH_{31}=\completeH_3\completeH_1$.
 
-Here are a few useful references:
+\begin{example}
+\label{standardBases31}
+In degree four the \hyperref[schurJacobiTrudi]{Jacobi--Trudi identity}
+gives
+\[
+ \completeH_{31}=\schurS_4+\schurS_{31}.
+\]
+In three variables, $x_1^2x_2x_3$ occurs three times in
+$\completeH_3\completeH_1$, once for each choice of variable from
+$\completeH_1$. One copy comes from $\schurS_4=\completeH_4$ and
+the other two from the \hyperref[schurTableau31]{tableaux of shape
+$(3,1)$}. We can also recover these coefficients using the
+\hyperref[hallCoefficient31]{Hall inner product}.
+\end{example}
+
+For introductions, see the following references.
 \begin{itemize}
 \item \name{Mike Zabrocki}'s introduction to symmetric functions
 \cite{Zabrocki2003}.
@@ -32,7 +57,9 @@ Here are a few useful references:
 in \cite{Prasad2019}.
 \end{itemize}
 
-There are also colored analogues attached to wreath products.  In
+\subsection[symmetricFunctionExtensions]{Colored and multivariate extensions}
+
+Wreath products give colored analogues of symmetric functions. In
 \cite{IngramJingStitzinger2008x}, \name{Frank Ingram}, \name{Naihuan Jing},
 and \name{Ernie Stitzinger} study wreath product \hyperref[schurFunction]{Schur functions} using colored
 partitions and tableaux, including analogues of the Pieri and

@@ -29,7 +29,9 @@ the \defin{English} way --- which is what is mainly used here --- and the
 \defin{French way}.
 The English way uses matrix coordinates while the French way uses Cartesian
 coordinates in the first quadrant.
-The lengths of the rows are determined by the parts of $\lambda$.
+In both drawings, row $i$ has $\lambda_i$ boxes and column $j$ is the $j$th
+column from the left. Row $1$ is at the top in English notation and at
+the bottom in French notation.
 
 \begin{figure}
 \begin{ytableau}
@@ -253,7 +255,7 @@ For charge on words and tableaux, and its role in
 
 
 The \defin{weight}\label{wordWeight} or \defin{type} of a word $w$ is the
-composition $\alpha$
+weak composition $\alpha$
 such that $\alpha_i$ is the number of entries in $w$ equal to $i$.
 
 A word $w_1,\dotsc,w_n$ is called \defin{Yamanouchi}\label{yamanouchiWord} if
@@ -274,7 +276,9 @@ A \defin{tableau}\label{tableauDefinition} is a filling of the boxes
 determined by a partition, or sometimes a more general configuration of boxes.
 
 The \defin{reading word}\label{readingWord} of a tableau is the word obtained
-by concatenating the rows, starting from the bottom row in English notation.
+by reading each row from left to right, starting with the bottom row in
+English notation. The \hyperref[lrTableaux]{Littlewood--Richardson rule}
+uses the reverse of this word.
 
 The set of \defin{standard Young tableaux}\label{standardYoungTableau} of
 shape $\lambda$, denoted $\SYT(\lambda)$, is the set of bijective fillings
@@ -282,11 +286,17 @@ $\lambda \to [n]$, such that rows and columns are increasing with row and
 column index.
 The set of \defin{semistandard Young tableaux}\label{semistandardYoungTableau},
 $\SSYT(\lambda)$, is defined as the set of fillings with entries in $\setP$,
-with weakly increasing rows and strictly increasing columns.
+with rows weakly increasing from left to right and columns strictly
+increasing from top to bottom in English notation. In French notation the
+same column condition is read from bottom to top.
+For a \hyperref[skewShapeDefinition]{skew shape} $\lambda/\mu$, we omit
+the boxes of $\mu$ and read and compare entries in the remaining boxes.
 We let $\SSYT(\lambda,\mu)$ denote the finite set of
 \defin{semistandard Young tableaux of type $\mu$}
 \label{semistandardYoungTableauOfType} with shape $\lambda$, that is, there
-are $\mu_i$ entries equal to $i$ in each such tableau.
+are $\mu_i$ entries equal to $i$ in each such tableau. This type, also
+called the content, is the \hyperref[wordWeight]{weight of the reading word}.
+The corresponding monomial is $\prod_i x_i^{\mu_i}$.
 
 
 \begin{example}
@@ -300,11 +310,31 @@ Consider the following tableau $T$.
 \end{figure}
 
 The reading word of $T$ is $6341257$, denoted $\rw(T)$.
-Note that if $T$ is a standard or semistandard Young tableau, then $T$
-is uniquely determined by its reading word.
+For a straight standard or semistandard Young tableau, the descents of
+the reading word mark exactly the breaks between rows. The last entry
+of each lower row is at least its first entry, which is strictly larger
+than the first entry in the row above. Thus we can recover $T$ from the word.
 
 Whenever $T \in \SYT(\lambda)$, we define $\charge(T)$ and $\cocharge(T)$ as 
 the charge and cocharge, respectively, of their reading words.
+\end{example}
+
+\begin{example}
+\label{tableauReadingWeight}
+In the left drawing, of shape $(3,1)$, the reading word is $2113$.
+Move the first $1$ in the top row to the start of the bottom row and
+shift the $2$ one place to the right. The new shape is $(3,2)/(1)$.
+\begin{figure}
+\ytableaushort{113,2}
+\ytableaushort{{\none}13,12}
+\end{figure}
+In the skew drawing the only column with two entries has $1$ above $2$.
+The reading word changes to $1213$. Both words have weight $(2,1,1)$,
+so both drawings give the monomial $x_1^2x_2x_3$. The left drawing is one
+of the two tableaux contributing this monomial in the
+\hyperref[schurTableau31]{Schur example}. We can also add an entry in
+the lower right box of the skew drawing to make a
+\hyperref[setValuedTableauReadingWeight]{set-valued tableau}.
 \end{example}
 
 Given $T \in \SYT(\lambda)$, the
