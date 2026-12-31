@@ -1,7 +1,7 @@
 \metatitle{Lattice path cyclic sieving}
 \metadescription{A list of instances of the cyclic sieving phenomenon on path objects}
 
-See the \hyperref[cyclicSieving]{cyclic sieving phenomenon} 
+See the \hyperref[cspDefinition]{cyclic sieving phenomenon}
 page for the definition and related theorems.
 
 
@@ -20,14 +20,16 @@ The triple
   \qbinom{2n}{n}_q-q^{s+1}\qbinom{2n}{n-s-1}_q\right)
 \]
 exhibits cyclic sieving. See \cite[Sec.~3.1]{AlexanderssonLinussonPotkaUhlin2021}
-for the enumeration and \hyperref[cspBoundedDepthProof]{the proof by rotation}
-for an explicit action. At $s=1$ there is also an action by
+for the enumeration and \hyperref[boundedDepthAction]{the proof by rotation}
+for the generator $\sigma_s$ of the $\grpc_n$ action. It is defined by
+completing partially erased rotation cycles with short Dyck path cycles.
+At $s=1$ there is also an action by
 \hyperref[csp12twist]{twisting non-crossing $(1,2)$-configurations}.
 
 
 \subsection[cspAreaSequences]{Circular Dyck paths}
 
-In \cite{AlexanderssonLinussonPotka2019}, we consider the family $\CDP(n,w)$ of \hyperref[chromaticQuasisymmetricUnitIntervalGraph]{circular Dyck paths}
+We consider the family $\CDP(n,w)$ of \hyperref[chromaticQuasisymmetricUnitIntervalGraph]{circular Dyck paths}
 (area sequences of circular unit interval digraphs) with bounded width. 
 These are all vectors of integers $\avec=(a_1,\dotsc,a_n)$ which satisfy
 \begin{itemize}
@@ -49,13 +51,23 @@ q^{s^2\delta + s(j+1)}
 \end{align}
 where $\delta = w+2$.
 
-Let $\alpha$ act on circular Dyck paths via cyclic shift of the area sequence.
+Let the generator $\alpha$ of $\grpc_n$ act by moving the first entry
+of the area sequence to the end.
 We show that 
 \[
 \left\{ \left( \CDP(n,w), \langle \alpha \rangle, |\CDP(n,w)|_q \right) \right\}_{n=1}^{\infty}
 \]
-is an instance of a \hyperref[lyndonCSP]{Lyndon-like CSP family}.
+is an instance of a \hyperref[lyndonCSP]{Lyndon-like CSP family}
+\cite[Thm.~22 and Sec.~7]{AlexanderssonLinussonPotka2019}.
 
+\begin{example}
+For $n=w=2$, the area sequences are $(0,0)$, $(0,1)$, $(1,0)$ and
+$(1,1)$. The generator interchanges the two nonconstant sequences and
+fixes the two constant ones. In the sum above, the $s=0$ terms give
+$1+2q+2q^2$ and the only other contribution is $-q$ at $s=-1$, $j=2$.
+Thus $|\CDP(2,2)|_q=1+q+2q^2$. For the group of order $2$, this
+evaluates to $2$ at $q=-1$, as required.
+\end{example}
 
 \subsection[cspFansOfDyckPaths]{Fans of Dyck paths}
 

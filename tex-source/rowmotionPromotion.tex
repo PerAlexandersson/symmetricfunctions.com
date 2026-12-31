@@ -115,6 +115,10 @@ chains.  Element names appear inside the colored vertices.}
 \end{figure}
 For instance, the minimal elements outside $\{a\}$ are $b$ and $d$, and the
 ideal they generate is $\{a,b,d\}$.
+The same step uses the toggle order $f,e,d,c,b,a$, obtained by reversing
+the linear extension $abcdef$. The first two toggles leave the ideal
+fixed, $t_d$ adds $d$, $t_c$ leaves it fixed, $t_b$ adds $b$, and $t_a$
+leaves it fixed.
 \end{example*}
 
 \section[rowmotionPromotionConjugacy]{Promotion and rowmotion through toggles}
@@ -130,22 +134,28 @@ conjugate in the toggle group.  Consequently, they have the same orbit
 structure.
 \end{theorem}
 
-In the Ferrers and root-poset examples, boundary paths convert the
-column-by-column action into familiar promotion or rotation.  This gives, for
-example, an equivariant bijection between rowmotion on $J([a]\times[b])$ and
-rotation of binary words with $a$ ones and $b$ zeros.  Hence rowmotion has
+In the product of two chains, the boundary-word map converts toggle
+promotion to left rotation. Conjugacy supplies a bijection $H$ of order
+ideals such that
+\[
+ H(\operatorname{Row}(I))=\operatorname{Pro}_{\mathrm{tog}}(H(I)),
+\]
+where $\operatorname{Pro}_{\mathrm{tog}}$ is toggle promotion. Take the
+boundary word of $H(I)$ to obtain an equivariant bijection between rowmotion
+on $J([a]\times[b])$ and rotation of binary words with $a$ ones and $b$ zeros.
+Hence rowmotion has
 order $a+b$ on this product of chains, and
 \[
   \left(J([a]\times[b]),\langle\operatorname{Row}\rangle,
   \qbinom{a+b}{a}_q\right)
 \]
-exhibits the \hyperref[cyclicSieving]{cyclic sieving phenomenon}.
+exhibits the \hyperref[cspDefinition]{cyclic sieving phenomenon}.
 
 \begin{example*}[Boundary words of order ideals]
 Draw the elements of $[2]\times[3]$ as cells, with the element names of the
 promotion example.
 \begin{figure}
-\svgimg[width=0.7\textwidth]{./svg-images/rowmotion-promotion-boundary-word.svg}{Two order ideals of the two-by-three product of chains drawn as shaded cells, with their boundary paths, their binary words 01010 and 10100, and an arrow for toggling the columns from left to right.}
+\svgimg[width=0.7\textwidth]{./svg-images/rowmotion-promotion-boundary-word.svg}{Toggle promotion sends the shaded ideal a, b, d to the shaded ideal a, b, c, d, e. The boundary word changes from 01010 to 10100 by moving the initial 0 to the end.}
 \end{figure}
 
 In the figure, the order ideals are shaded.  The upper boundary of an order
@@ -153,10 +163,24 @@ ideal is a lattice path from the left corner to the right corner; record an
 up-right step by $1$ and a down-right step by $0$.  This is a bijection to
 binary words with two ones and three zeros.  Toggling the columns from left to
 right, the upper arrow in the figure, sends $\{a,b,d\}$, with word $01010$, to
-$\{a,b,c,d,e\}$, with word $10100$.  On words it moves the first letter, underlined, to the
-end, as the lower arrow indicates.  Rowmotion is conjugate to this action but
-does not itself rotate the word: it sends $\emptyset$, with word $00011$, to
-$\{a\}$, with word $00101$.
+$\{a,b,c,d,e\}$, with word $10100$. The column order is
+$c$, then $\{b,f\}$, then $\{a,e\}$, then $d$. In this example, only
+$t_c$ and $t_e$ change the ideal, each adding its cell. On words, the
+underlined first letter moves to the end.
+
+The two rotation orbits, listed in order, are
+\[
+ \begin{gathered}
+ (00011,00110,01100,11000,10001),\\
+ (00101,01010,10100,01001,10010).
+ \end{gathered}
+\]
+Each matches one of the two five-cycles of rowmotion after conjugation.
+For example, match $\emptyset$ to $00011$ and $\{a,b\}$ to $00101$,
+then match their iterates in the displayed order. This sends the rowmotion
+successor $\{a\}$ of $\emptyset$ to $00110$. The direct boundary word of
+$\{a\}$ is $00101$, so apply a conjugating bijection before taking boundary
+words. See the \hyperref[cspRowmotionFive]{fixed-point calculation}.
 \end{example*}
 
 Other rotation models connect rowmotion on positive root posets with

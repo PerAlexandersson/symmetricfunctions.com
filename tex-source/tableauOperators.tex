@@ -95,9 +95,12 @@ groups.
 A standard method converts a skew SSYT to a straight shape via a series of
 slides, called
 \defin{jeu de taquin}\label{jeuDeTaquinOperation}.
-The slides are defined as follows under the conditions
-that $a \lt b$ and $a \leq b$, respectively.
-The boxes $b$ and $c$ may or may not be present.
+Draw the tableau in English notation and mark a removable box of the
+inner shape with a hole. At each step, compare the entries immediately
+to the right of and below the hole. Move the smaller one into the hole
+and move the hole to its former box. In a tie, move the entry from below,
+as in the second diagram. If there is only one neighbor in these two
+directions, use it. If there is none, remove the hole at the outer corner.
 
 \begin{figure}
 \begin{ytableau}
@@ -116,8 +119,14 @@ stops when a non-skew shape has been reached.
 It turns out that the result is independent of the order of the slides,
 and we denote the result by $\jdt(T)$.
 
-\begin{example*}[Example of the sliding procedure]
-The following is a sequence of slides applied to a skew tableau.
+\begin{example*}[Rectifying a skew tableau]
+Read the diagrams from left to right. In the first two moves the hole
+in the top row exchanges with a $1$ on its right. The hole exits at
+the end of that row. The next slide starts at the left of the second
+row and moves the $2$ into the hole. The two neighbors of the new hole
+are both $3$, so the $3$ below it moves up. The last slide starts in
+the top-left box, moves two $1$s to the left, and ends by moving the
+$3$ from the second row up.
 
 \begin{figure}
 \begin{ytableau}
@@ -196,9 +205,10 @@ tableau below to the second.
 \end{figure}
 \end{example*}
 
-For a skew SSYT $T$, $\ins(\rw(T)) = \jdt(T)$.  In other words,
-performing jeu-de-taquin gives the same result as row insertion of the
-reading word of $T$.
+For a skew SSYT $T$, $\ins(\rw(T)) = \jdt(T)$, where the
+\hyperref[readingWord]{reading word} $\rw(T)$ reads rows from left to right,
+starting at the bottom in English notation. The same reading order is
+used to apply \hyperref[crystalSsyt]{crystal operators to tableaux}.
 
 Recall the notion of \hyperref[tableauDescentSet]{descent} for skew SYT.
 \name{William F. Doran IV} proves that jeu-de-taquin preserves the \hyperref[descentSet]{descent

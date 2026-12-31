@@ -29,8 +29,10 @@ We define two operators
 as follows.
 Given a word $w$, consider the subword $w_i$ consisting only of the letters
 $i$ and $i+1$.
-Replace each instance of $i$ with a right bracket and each $i+1$ with a left bracket.
-Remove all pairs of matching brackets and consider the remaining unmatched brackets,
+Read from left to right, using a closing bracket for $i$ and an opening
+bracket for $i+1$. Match each closing bracket with the nearest still
+unmatched opening bracket to its left. Remove all matched pairs.
+Consider the remaining unmatched brackets,
 which now consist of $a$ right brackets and $b$ left brackets.
 These brackets correspond to a subword $w'$ of the form $i^a (i+1)^b$ in $w$.
 
@@ -113,9 +115,24 @@ are in bijection with \hyperref[semistandardYoungTableau]{semistandard Young
 tableaux} of shape $\lambda$.
 In fact, the set of reading words of tableaux of shape $\lambda$ is 
 closed under $\cryse_i$ and $\crysf_i$.
-This can be proved by realizing that an $i+1$ on 
-top of an $i$ in the tableau will always become paired brackets.
+We use the \hyperref[readingWord]{row reading word}, from left to right
+in each row and from bottom to top in English notation. In particular,
+if $i+1$ is immediately below $i$, it is read before $i$ and can
+cancel against an $i$ in the higher row.
 
+\begin{example}
+\label{crystalTableauLowering}
+Take the left tableau below, also used in the
+\hyperref[schurTableau31]{Schur example}. Its reading word is $2113$.
+To apply $\crysf_1$, retain $211$, pair the first $2$ with the first
+$1$, and change the unmatched $1$ to $2$. The new reading word $2123$
+places the changed entry in the second box of the top row.
+\begin{figure}
+\ytableaushort{113,2}\ytableaushort{123,2}
+\end{figure}
+For $\cryse_1$ on the right tableau, the retained subword is $212$.
+The same initial pair cancels, leaving the last $2$ to change back to $1$.
+\end{example}
 
 In conclusion, if a set of combinatorial objects is closed under the crystal operators,
 the sum over the weights of these objects is \hyperref[schurPositiveDefinition]{Schur-positive}.

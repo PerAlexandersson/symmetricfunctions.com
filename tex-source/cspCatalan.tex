@@ -2,7 +2,7 @@
 \metadescription{A list of instances of the cyclic sieving phenomenon on
 Catalan and Narayana-type objects}
 
-See the \hyperref[cyclicSieving]{cyclic sieving phenomenon}
+See the \hyperref[cspDefinition]{cyclic sieving phenomenon}
 page for the definition and related theorems.
 
 The \defin{$q$-Catalan numbers}\label{qCatalanNumberCSP} used here are
@@ -73,7 +73,8 @@ exhibits the cyclic sieving phenomenon.
 Let $X_n$ be the set of
 \defin{non-crossing matchings}\label{nonCrossingMatchingCSP} on $2n$ vertices.
 It is well-known that $|X_n| = \catalan(n)$.
-We let the generator of $\grpc_n$ act on $X_n$ by a $2\pi/n$ rotation.
+Number the vertices around the circle. We let the generator of $\grpc_n$
+act on $X_n$ by a $2\pi/n$ rotation, advancing each vertex by two positions.
 Then
 \[
 \left( X_{n}, \grpc_n,  \frac{1}{[n+1]_q}\qbinom{2n}{n}_q \right)
@@ -82,8 +83,8 @@ exhibits the CSP.
 This is a special case of \hyperref[promotion]{promotion}, $\partial$, on
 \hyperref[cspRectangularSYT]{rectangular SYT}, in the case of tableaux of shape
 $(n,n)$.
-In fact, one can refine the above CSP, and let $\grpc_{2n}$ act on $X_n$ by a
-$\pi/n$ rotation.
+The same polynomial also works for the group $\grpc_{2n}$ whose generator
+advances each vertex by one position, a $\pi/n$ rotation.
 Then
 \[
 \left( X_{n}, \grpc_{2n},  \frac{1}{[n+1]_q}\qbinom{2n}{n}_q \right)
@@ -106,14 +107,21 @@ type-by-type verification for finite irreducible Coxeter groups.
 
 
 \begin{example*}[Non-crossing matchings]
-For $n=3$, there are five non-crossing matchings:
+For $n=3$, the generator $g$ of $\grpc_6$ rotates a hexagon by $60^\circ$.
+The five non-crossing matchings are shown below, with the vertices
+numbered clockwise from $1$ at the top.
 \begin{figure}
-    \svgimg[width=0.10\textwidth]{./svg-images/nonCrossingMatching000.svg}{Non-crossing matching 1.}
-    \svgimg[width=0.10\textwidth]{./svg-images/nonCrossingMatching010.svg}{Non-crossing matching 2.}
-    \svgimg[width=0.10\textwidth]{./svg-images/nonCrossingMatching100.svg}{Non-crossing matching 3.}
-    \svgimg[width=0.10\textwidth]{./svg-images/nonCrossingMatching110.svg}{Non-crossing matching 4.}
-    \svgimg[width=0.10\textwidth]{./svg-images/nonCrossingMatching210.svg}{Non-crossing matching 5.}
+    \svgimg[width=0.10\textwidth]{./svg-images/nonCrossingMatching000.svg}{Matching with edges 1--2, 3--4 and 5--6.}
+    \svgimg[width=0.10\textwidth]{./svg-images/nonCrossingMatching010.svg}{Matching with edges 1--2, 3--6 and 4--5.}
+    \svgimg[width=0.10\textwidth]{./svg-images/nonCrossingMatching100.svg}{Matching with edges 1--4, 2--3 and 5--6.}
+    \svgimg[width=0.10\textwidth]{./svg-images/nonCrossingMatching110.svg}{Matching with edges 1--6, 2--3 and 4--5.}
+    \svgimg[width=0.10\textwidth]{./svg-images/nonCrossingMatching210.svg}{Matching with edges 1--6, 2--5 and 3--4.}
 \end{figure}
+The rotation $g^2$ fixes the first and fourth matchings, each made of
+three sides of the hexagon. It cycles the other three, which each
+have one diameter. Put $\zeta=\exp(2\pi i/3)$. Since
+$\catalan(3,q)=1+q^2+q^3+q^4+q^6$, we get
+$\catalan(3,\zeta)=3+\zeta+\zeta^2=2$.
 
 These are in bijection with North-East lattice paths from $(0,0)$ to $(n,n)$
 which are never below the main diagonal.
@@ -130,7 +138,10 @@ parenthesis, and an East step is a right parenthesis.
 The lattice paths are now in bijection with $2\times n$
 \hyperref[prelimTableaux]{standard Young tableaux}.
 The bijection is given by making the number $k$ appear in the first row of the
-SYT if step $k$ in the path is a North-step.
+SYT if step $k$ in the path is a North-step. For example, the second
+matching has smaller endpoints $1,3,4$. These are the positions of
+the north steps in the second path and the top-row entries in the
+second tableau.
 
 \begin{figure}
 \begin{ytableau}

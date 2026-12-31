@@ -147,6 +147,31 @@ We refer to $P = \ins(W)$ as the insertion tableau
 and $Q=\rec(W)$ as the \defin{recording tableau}\label{recordingTableau}.
 
 \begin{example}
+\label{rskInsertionRecording211}
+For the word $211$, use its positions $1,2,3$ as the top row of the
+biword. The first, third and fifth tableaux below are the insertion
+tableaux after each step. The tableau immediately to the right of each
+one records when its boxes were added.
+\begin{figure}
+\ytableaushort{2}\ytableaushort{1}
+\ytableaushort{1,2}\ytableaushort{1,2}
+\ytableaushort{11,2}\ytableaushort{13,2}
+\end{figure}
+At step $2$, the $1$ bumps the $2$ down to a new box, so we put $2$ in
+that box of $Q$. At step $3$, the new $1$ appends to the first row
+because row insertion bumps only a strictly larger entry.
+
+To reverse the insertion, use the largest remaining label of $Q$ to
+find the last box added. Removing the box marked $3$ ejects a $1$ from
+the first row. The box marked $2$ then gives a $2$ from the second row.
+In the row above, replace the rightmost entry strictly less than $2$
+with this $2$ and eject the displaced $1$. Removing the last box
+ejects a $2$, so we recover $211$ by reading the ejected letters in
+reverse order. See \hyperref[rskDual]{dual RSK} for what happens to the
+last insertion when equality triggers a bump.
+\end{example}
+
+\begin{example}
 The word
 \begin{equation*}
 W=
@@ -214,6 +239,15 @@ Equivalently,
 \rev(w) \rskArrow P \iff w \rskDualArrow P^t,
 \]
 see \cite[Prop.~2.3.14]{Butler1994}.
+
+For the \hyperref[rskInsertionRecording211]{word $211$}, the first two
+steps agree with ordinary insertion. At step $3$, the incoming $1$
+bumps the equal $1$ in the first row. That $1$ bumps the $2$ in the
+second row, and the $2$ makes a new third row. Thus the recording label
+$3$ is in the third row, and the final pair $(P,Q)$ is
+\begin{figure}
+\ytableaushort{1,1,2}\ytableaushort{1,2,3}
+\end{figure}
 
 \begin{example}
 Dual-inserting the entries $w=34112312$ from left to right
