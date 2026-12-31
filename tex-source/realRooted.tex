@@ -46,30 +46,50 @@ The following pages cover more specialized topics:
 
 \section[polynomialUnimodality]{Unimodality, log-concavity and real roots}
 
-Let $P = a_0 + a_1t+\dotsb + a_n t^n$ be a polynomial.
-It is called \defin{unimodal}\label{unimodalPolynomial} if there is some $j$
-such that
-\[
-a_0 \leq a_1 \leq \dotsb \leq a_j \geq a_{j+1}
-\geq a_{j+2} \geq \dotsb \geq a_n.
-\]
+Let $P(t)=\sum_{k=0}^d a_kt^k$ have degree $d$ and nonnegative
+coefficients. The coefficients have no internal zeros if the indices
+$k$ with $a_k>0$ form an interval. We assume this throughout the
+following comparison.
 
-Suppose now all coefficients are positive. We say that \(P\) is
-\defin{log-concave}\label{logConcavePolynomial} if
+We call $P$ \defin{unimodal}\label{unimodalPolynomial} if, for some $j$,
 \[
-  a_{j-1}a_{j+1} \leq a_j^2
+ a_0\leq\dotsb\leq a_j\geq\dotsb\geq a_d.
 \]
-for all relevant $j$. This property implies unimodality.
+It is \defin{log-concave}\label{logConcavePolynomial} if
+$a_k^2\geq a_{k-1}a_{k+1}$ for $1\leq k<d$.
+The ratios $a_k/a_{k-1}$ of consecutive positive coefficients then
+decrease weakly. Once such a ratio drops below $1$, the coefficients
+cannot increase again. Thus log-concavity implies unimodality.
 
-We get an even stronger property if the
-\defin{Newton inequalities}\label{newtonInequalities} are satisfied:
+For an integer $N\geq d$, we call $P$
+\defin{ultra-log-concave of order $N$}\label{ultraLogConcavity}
+if the sequence $a_k/\binom Nk$ is log-concave. Equivalently,
 \[
-  \frac{a_{j-1}}{ \binom{n}{j-1} } \frac{a_{j+1}}{ \binom{n}{j+1} } \leq \frac{a_{j}^2}{ \binom{n}{j}^2 }.
+ a_k^2\geq
+ \frac{(k+1)(N-k+1)}{k(N-k)}a_{k-1}a_{k+1}
 \]
+for $1\leq k<d$. The factor exceeds $1$ and decreases as $N$ increases.
+The strongest choice is $N=d$, the actual degree.
 
-Finally, if $P$ has only real roots, it is called
-\defin{real-rooted}\label{realRootedPolynomial}.
-Every real-rooted polynomial satisfies the Newton inequalities, see e.g. \cite{Branden2015}.
+A polynomial is \defin{real-rooted}\label{realRootedPolynomial}
+if all its zeros are real. For a real-rooted polynomial of degree $d$
+with nonnegative coefficients, the
+\defin{Newton inequalities}\label{newtonInequalities} give
+ultra-log-concavity of order $d$ \cite{Branden2015}.
+
+\begin{example}
+None of these implications reverses in general.
+\begin{itemize}
+\item The sequence $(1,2,5)$ is increasing, but $2^2<1\cdot5$.
+\item The coefficients of $1+t+t^2$ are log-concave. Dividing by
+$\binom 2k$ gives $(1,1/2,1)$, which fails log-concavity.
+\item For $P(t)=2+6t+6t^2+t^3$, dividing by $\binom 3k$ gives
+$(2,2,2,1)$, which is log-concave. Yet $P(t)=2(1+t)^3-t^3$
+has only one real zero. Indeed, a real zero must satisfy
+$\sqrt[3]{2}(1+t)=t$.
+\end{itemize}
+See also the \hyperref[lorentzianBinaryExample]{homogenization of this cubic}.
+\end{example}
 
 \begin{example*}[Strict unimodality without log-concavity]
 \label{partialPetrialUnimodality}
@@ -697,7 +717,9 @@ This result extends to labeled posets, see \cite{Branden2004operators}.
 Write $W_P(t)=\sum_{k=0}^d w_k t^k$, where $d=\deg W_P$ and $w_k$
 counts linear extensions with $k$ descents. If $W_P$ has only real zeros,
 the \hyperref[newtonInequalities]{Newton inequalities} imply that
-the sequence $w_k/\binom{d}{k}$ is log-concave.
+the sequence $w_k/\binom{d}{k}$ is log-concave. Here the order of
+\hyperref[ultraLogConcavity]{ultra-log-concavity} is $d$, which can
+be smaller than the number of elements of $P$.
 The following example from unpublished work of \name{Per Alexandersson}
 with AI assistance shows that this stronger form of log-concavity can fail.
 

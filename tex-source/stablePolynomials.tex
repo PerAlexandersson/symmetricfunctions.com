@@ -31,6 +31,19 @@ A nonzero univariate polynomial with real coefficients
 is stable if and only if all its roots are real.
 \end{definition}
 
+\begin{example}
+The polynomial $p(z,w)=z+w$ is real stable since
+$\operatorname{Im}(z+w)>0$ when $z,w\in\mathcal H$.
+The polynomial $z-w$ vanishes at $(i,i)$.
+Restricting to the diagonal can also lose information.
+For instance, $z-2w$ vanishes at $(2i,i)$, although its diagonal
+specialization $-t$ is real-rooted.
+\end{example}
+
+For a homogeneous real stable polynomial with nonnegative
+coefficients, see the implication to
+\hyperref[lorentzianPolynomial]{Lorentzian polynomials}.
+
 The Lee--Yang circle theorem is a foundational circular-domain analogue.
 For a finite ferromagnetic Ising model in a uniform external field, every zero
 of the partition function, viewed as a polynomial in the fugacity, lies on the
@@ -235,21 +248,28 @@ since $f$ and $f'$ are not proportional.
 
 \subsection[stabilityOperators]{Operators preserving stability}
 
-\begin{theorem}[Stability preserving operators]
-The following operations on polynomials preserve stability.
-Let $p,q \in \setR[z_1,\dotsc,z_n]$ be stable polynomials.
-Then the following are stable or identically zero.
+Let $p,q\in\setR[z_1,\ldots,z_n]$ be real stable and let $1\leq j\leq n$.
+The following operations preserve real stability.
 \begin{itemize}
-\item $p\cdot q$ (Product)
-\item $\partial_{z_j} p$ (Differentiation)
-\item $z_j \partial_{z_j} p$ (Degree-preserving differentiation)
-\item $p(z_1,\dotsc,z_{j-1},r,z_{j+1},\dotsc,z_n)$ (Real specialization)
-\item $p(z_1,\dotsc,z_{j-1},z_1,z_{j+1},\dotsc,z_n)$ (Projection)
-\item $z_j^d p(z_1,\dotsc,z_{j-1},-1/z_{j},z_{j+1},\dotsc,z_n)$ (Inversion)
+\item Multiply $p$ by $q$, or identify two variables of $p$.
+\item Replace $z_j$ by $-1/z_j$ and multiply by $z_j^d$,
+where $d=\deg_{z_j}p$.
 \end{itemize}
-Here, $d$ is the degree of $z_j$ in $p$.
-\end{theorem}
+Indeed, identifying variables keeps all arguments in $\mathcal H$,
+and $-1/z_j$ belongs to $\mathcal H$ whenever $z_j$ does.
 
+Differentiation and real specialization can also give zero
+\cite{BorceaBrandenLiggett2008}.
+\begin{theorem}
+For $r\in\setR$, each of the polynomials
+\[
+ \partial_{z_j}p,\qquad z_j\partial_{z_j}p,\qquad p|_{z_j=r}
+\]
+is real stable or identically zero.
+\end{theorem}
+For instance, setting $w=0$ in $zw$ gives zero.
+Specialization at a point in the lower half-plane can destroy
+stability. Setting $w=-i$ in $z+w$ gives $z-i$, which vanishes at $i$.
 
 \subsection[borceaBrandenSymbols]{Borcea--Brändén symbols}
 

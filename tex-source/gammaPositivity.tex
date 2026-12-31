@@ -32,39 +32,55 @@ has degree \(3\), and its gamma expansion is
 Thus \(\gamma_{A_4}(x)=1+8x\), so \(A_4(x)\) is gamma-positive.
 \end{example}
 
-Gamma-positivity immediately implies \hyperref[unimodalPolynomial]{unimodality}:
-writing $p(x) = \sum_k a_k x^k$ with $a_k = a_{n-k}$ and expanding the
-binomial coefficients, each $\gamma_i$ contributes a unimodal symmetric
-summand, so $p(x)$ is unimodal.
+Each $x^i(1+x)^{n-2i}$ has symmetric, unimodal coefficients with
+center $n/2$. A nonnegative combination is therefore
+\hyperref[unimodalPolynomial]{unimodal}. The converse fails even in
+degree two.
+
+\subsection[gammaRootCriterion]{Zeros of the gamma-polynomial}
+
+\begin{example}
+The polynomial
+\[
+ p(x)=1+x+x^2=(1+x)^2-x
+\]
+is unimodal and has two nonreal zeros. Its gamma-polynomial
+$\gamma_p(y)=1-y$ has a real zero at $1$. To recover the zeros of
+$p$ we must solve $x/(1+x)^2=1$, which has no real solution.
+\end{example}
+
+For any palindromic $p$ of degree $n$, we have
+\[
+ p(x)=(1+x)^n\gamma_p\!\left(\frac{x}{(1+x)^2}\right).
+\]
+A zero $y$ of $\gamma_p$ gives the equation
+\[
+ yx^2+(2y-1)x+y=0.
+\]
+Here $y\neq0$ since $\gamma_p(0)=p(0)\neq0$.
+A nonreal $y$ cannot come from a real $x$. For real $y$ the
+discriminant is $1-4y$, so both solutions are real precisely when
+$y\leq1/4$. The remaining $n-2\deg\gamma_p$ zeros of $p$ are at $-1$.
+
+Thus $p$ is \hyperref[realRootedPolynomial]{real-rooted} if and only
+if every zero of $\gamma_p$ lies in $(-\infty,1/4]$.
+This is the corrected form of Observation~4.2 obtained from the
+argument in \name{T. Kyle Petersen}'s book
+\cite[Sec.~4.6]{Petersen2015EulerianNumbers}.
+See also \cite[Lemma~4.1]{Branden2004Poset} and
+\cite[Remark~3.1.1]{Gal2005}.
+
+If $p$ has nonnegative coefficients, then $p(x)>0$ for $x>0$.
+A zero $0<y\leq1/4$ would give a positive root of $p$.
+Thus in this case $p$ is real-rooted if and only if $\gamma_p$ has
+only real nonpositive zeros. If $p$ is gamma-positive, it suffices to
+check that $\gamma_p$ is real-rooted. For instance, $(1+x)^4+x^2$
+is gamma-positive but has no real zeros, in agreement with
+$\gamma_p(y)=1+y^2$.
+
+\subsection[gammaCoefficientProperties]{Gamma-positivity and coefficient inequalities}
 
 \begin{itemize}
-
-\item The argument in Section~4.6 of \name{T. Kyle Petersen}'s book
-\cite[Section~4.6]{Petersen2015EulerianNumbers} gives the following corrected
-form of Observation~4.2:
-\[
-  p(x) \text{ is real-rooted}
-  \quad\Longleftrightarrow\quad
-  \text{every zero of }\gamma_p(x)\text{ belongs to }(-\infty,1/4].
-\]
-Here $p(x)$ is any palindromic polynomial with center of symmetry $n/2$;
-non-negative coefficients are not required.  The criterion follows from
-\[
-  p(x)=(1+x)^n\gamma_p\!\left(\frac{x}{(1+x)^2}\right),
-\]
-since $x\mapsto x/(1+x)^2$ has real inverse branches precisely on
-$(-\infty,1/4]$; any remaining zeros of $p(x)$ occur at $x=-1$.
-For $p(x)$ with non-negative coefficients, this says that $p(x)$ is
-\hyperref[realRootedPolynomial]{real-rooted} if and only if $\gamma_p(x)$ has only real non-positive zeros.
-In particular, if $p(x)$ is gamma-positive, then $p(x)$ is real-rooted if
-and only if $\gamma_p(x)$ is real-rooted.  The bound $1/4$ is essential: the
-polynomial
-\[
-  p(x)=1+x+x^2=(1+x)^2-x
-\]
-has $\gamma_p(x)=1-x$, whose zero is $1\gt 1/4$, and $p(x)$ is not real-rooted.
-See also \cite[Lemma~4.1]{Branden2004Poset} and
-\cite[Remark~3.1.1]{Gal2005} for earlier related forms of the criterion.
 
 \item \name{Świętosław Gal} conjectured \cite{Gal2005} that the
 $h$-polynomial of any flag simplicial sphere is gamma-positive.

@@ -7,43 +7,55 @@
 
 \name{Petter Brändén} and \name{June Huh} introduced the notion of
 \defin{Lorentzian polynomials} \cite{BrandenHuh2020}.
-All \hyperref[stablePolynomial]{stable polynomials} are Lorentzian, but the converse is not true for polynomials
-of degree three or more.
-For an introduction to the topic, see \href{https://www2.math.upenn.edu/~jhaglund/IPAC/2022.html}{these lectures by Brändén}.
+Every homogeneous \hyperref[stablePolynomial]{real stable polynomial}
+with nonnegative coefficients is Lorentzian
+\cite[Prop.~2.2]{BrandenHuh2020}. The converse already fails for a
+\hyperref[lorentzianBinaryExample]{cubic in two variables}.
+For an introduction, see \href{https://www2.math.upenn.edu/~jhaglund/IPAC/2022.html}{these lectures by Brändén}.
 
+\begin{definition}
+Let $h\in\setR[x_1,\ldots,x_n]$ be homogeneous of degree $d$.
+We call $h$ \defin{strictly Lorentzian} if all its degree-$d$
+coefficients are positive and, for $d\geq2$, every quadratic
+derivative
+\[
+ \partial_{i_1}\cdots\partial_{i_{d-2}}h
+\]
+has a Hessian with one positive and $n-1$ negative eigenvalues.
+Indices may repeat. For $d=2$ we take the Hessian of $h$ itself.
+The Hessian of a quadratic form $Q$ is the constant symmetric
+matrix $(\partial_i\partial_j Q)_{i,j=1}^n$.
 
-\begin{definition}[Lorentzian polynomial]
-
-A homogeneous polynomial $h(x_1,\dotsc,x_n)$ of degree $d$ is \defin{strictly Lorentzian} if
-\begin{itemize}
- \item All coefficients of $h$ are positive, and
- \item The signature of (the degree $2$ polynomial)
- \[
-   \frac{\partial}{\partial x_{i_1}}\frac{\partial}{\partial x_{i_2}} \dotsm \frac{\partial}{\partial x_{i_e}} h(x_1,\dotsc,x_n)
- \]
- is $(+,-,-,\dotsc,-)$ for any $i_1,\dotsc,i_e \in [n]$ where $e = d-2$.
-
- To compute the signature of a homogeneous polynomial $P(x_1,\dotsc,x_n)$ of degree 2,
- consider the symmetric matrix
- \[
-  \left(  \frac{\partial}{\partial x_{i}}\frac{\partial}{\partial x_{j}} P \right)_{ij} \in \setR^{n \times n}.
- \]
- If it has only one positive eigenvalue, while the remaining are negative, then it has signature $(+,-,-,\dotsc,-)$.
-
-\end{itemize}
-
-A polynomial is called \defin{Lorentzian} if it is the limit of strictly Lorentzian polynomials.
-There are two other equivalent conditions listed in \cite{HuhMatherneMezarosDizier2022}.
-
-An equivalent definition for Lorentzian is:
-
-\begin{itemize}
- \item All coefficients are non-negative.
- \item The support of the polynomial forms an \hyperref[MConvexity]{M-convex set}.
- \item All quadratic forms (as above) has at most one positive eigenvalue.
-\end{itemize}
-
+A \defin{Lorentzian} polynomial is a coefficientwise limit of
+strictly Lorentzian polynomials of the same degree in the same variables.
 \end{definition}
+
+Equivalently, a nonzero homogeneous polynomial is Lorentzian if and only
+if its coefficients are nonnegative, its support is
+\hyperref[MConvexity]{$M$-convex} and, for $d\geq2$, the Hessian of
+each quadratic derivative has at most one positive eigenvalue
+\cite[Thm.~2.25]{BrandenHuh2020}. See also
+\cite{HuhMatherneMezarosDizier2022}.
+
+\begin{example}
+\label{lorentzianBinaryExample}
+Homogenize $P(t)=\sum_{k=0}^d a_kt^k$ to degree $d$ by setting
+\[
+ H(x,y)=\sum_{k=0}^d a_k x^k y^{d-k}.
+\]
+For nonnegative coefficients with no internal zeros, $H$ is Lorentzian
+precisely when $P$ is \hyperref[ultraLogConcavity]{ultra-log-concave
+of order $d$} \cite[Ex.~2.26]{BrandenHuh2020}.
+For instance,
+\[
+ H(x,y)=2(x+y)^3-x^3
+\]
+has normalized coefficients $(2,2,2,1)$ in increasing powers of $x$.
+Thus $H$ is Lorentzian. If it were real stable, the
+\hyperref[stabilityOperators]{real specialization} $H(t,1)$ would be
+real-rooted. This is the cubic with only one real zero in the
+\hyperref[polynomialUnimodality]{comparison of coefficient inequalities}.
+\end{example}
 
 The \hyperref[basisGeneratingPolynomial]{basis-generating polynomial} of a
 \hyperref[matroid]{matroid} is Lorentzian.  More generally, integral
@@ -52,16 +64,28 @@ polynomials.  For the support condition, saturated \hyperref[newtonPolytope]{New
 discrete convexity background, see
 \hyperref[newtonPolytopes]{Newton polytopes and $M$-convexity}.
 
-Determining if polynomials are Lorentzian can be done efficiently, see \cite{Chin2024x}.
-This is in contrast with checking for \hyperref[stablePolynomial]{real stability} which is coNP-complete, see \cite{Chin2024x}.
+For homogeneous polynomials of fixed degree with rational coefficients,
+\name{Tracy Chin} gives a polynomial-time test for the Lorentzian
+property. Deciding \hyperref[stablePolynomial]{real stability} is
+coNP-hard already for homogeneous cubics
+\cite[Thm.~3.8 and Prop.~4.2]{Chin2024x}.
 
+\subsection[lorentzianOperations]{Products and substitutions}
 
-The following operations preserve the Lorentzian property:
-\begin{itemize}
-\item Taking the \hyperref[multiAffinePolynomial]{multi-affine} part of a Lorentzian polynomial.
-\item Products of Lorentzian polynomials are Lorentzian.
-\item Specializing variables in a multiaffine Lorentzian polynomial.
-\end{itemize}
+Products of Lorentzian polynomials are Lorentzian.
+Taking the \hyperref[multiAffinePolynomial]{multi-affine} part also
+preserves the Lorentzian property
+\cite[Cor.~2.32 and Cor.~3.5]{BrandenHuh2020}.
+
+If $h$ is Lorentzian and $A$ is a matrix with nonnegative real entries,
+then $h(A\xvec)$ is Lorentzian \cite[Thm.~2.10]{BrandenHuh2020}.
+In particular, we can identify variables or set some of them to zero.
+To specialize a variable to a positive constant $c$ while retaining
+homogeneity, first replace it by $cz$ with a new variable $z$.
+Setting $z=1$ then gives a dehomogenization, as in the
+\hyperref[lorentzianBinaryExample]{cubic example}.
+
+\subsection[lorentzianRatios]{Bounds on coefficient ratios}
 
 \name{Aayush Bathija}, \name{Prince Rohatgi}, and \name{Daniel Soskin}
 classify the multiplicative coefficient ratios that remain uniformly bounded
@@ -88,6 +112,8 @@ triangular ratios in degree three
 \cite[Thms.~4.6 and 6.3]{ChenGanEtAl2026x}.
 
 
+
+\subsection[lorentzianSchur]{Schur polynomials and related families}
 
 In \cite{HuhMatherneMezarosDizier2022}, several generalizations of \hyperref[schurS]{Schur polynomials}
 are either proved or conjectured to be Lorentzian.

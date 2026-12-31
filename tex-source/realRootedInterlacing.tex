@@ -10,28 +10,17 @@ matrix, weighted renewal recurrence, four-term recurrence}
 
 \section[interlacingPolynomials]{Interlacing and interleaving roots}
 
-Interlacing is one of the most flexible ways to certify
-\hyperref[polynomialRootIntro]{real-rootedness}.  Four viewpoints recur:
-\begin{itemize}
-\item root-level interlacing, Sturm sequences, and derivative recurrences;
-\item matrix criteria using Bézout matrices, Hurwitz matrices,
-  \hyperref[fullyInterlacingLace]{Lace matrices}, and
-  \hyperref[interlacingFourTermRecurrences]{bidiagonal factorizations};
-\item compatible polynomials, common interlacings, and
-  \hyperref[interlacingDelayRecurrences]{weighted delay recurrences};
-\item operators and decompositions that preserve real-rootedness.
-\end{itemize}
-Coefficient-level total-positivity tools are collected on the
-\hyperref[polyaFrequency]{Pólya frequency page}, while the multivariate
-operator viewpoint is covered on the
-\hyperref[stablePolynomial]{stable-polynomial page}.
-
-We first fix the interlacing convention used throughout, following
-\cite{Wagner1992}; see also \cite{Branden2015}.
+We compare the zeros of two
+\hyperref[realRootedPolynomial]{real-rooted polynomials} in increasing
+order, repeating each zero according to its multiplicity.
+The degrees determine which polynomial supplies the first zero.
+For equal degrees the order of the two polynomials matters.
+We follow \cite{Wagner1992,Branden2015}.
 
 \begin{definition}[Interleaving polynomials]
 Let $f$ and $g$ be polynomials with positive leading coefficients and
-with real roots $\{f_{i}\}$ and $\{g_{i}\}$, respectively.
+with only real zeros, listed as $f_1\leq f_2\leq\cdots$
+and $g_1\leq g_2\leq\cdots$, respectively.
 We say that $f$ \defin{interlaces}\label{interlacesPolynomial} $g$
 if $\deg(f)+1=\deg(g)=d$ and
 \[
@@ -46,10 +35,39 @@ f_1 \leq g_1 \leq f_2 \leq \dotsm \leq f_{d}\leq g_{d}.
 We say that $f$ \defin{interleaves}\label{interleavesPolynomial} $g$
 if either $f$ interlaces $g$ or
 $f$ alternates left of $g$. We write this as $f \interl g$.
+For positive constants the lists are empty. In particular a positive
+constant interleaves a linear polynomial with positive leading
+coefficient. No two nonzero polynomials whose degrees differ by more
+than one interleave.
+
 By convention, $0 \interl 0$, $0 \interl h$ and $h \interl 0$ whenever
 $h$ is a polynomial with a positive leading coefficient.
+This convention alone gives no information about the zeros of $h$.
 \end{definition}
 
+
+\begin{example}
+Let $f=(t+2)(t+1)$ and $g=(t+1)^2$. We have $f\interl g$ since
+\[
+ -2\leq -1\leq -1\leq -1.
+\]
+The reverse order would require $-1\leq-2$. The common zero also
+shows why this interleaving is weak. Strict interleaving requires
+strict inequalities throughout.
+
+For unequal degrees, $t+1$ interlaces $t(t+2)$ since
+$-2<-1<0$. Here the polynomial of higher degree supplies both
+extreme zeros.
+\end{example}
+
+For families of polynomials, see
+\hyperref[interlacingSequences]{interlacing sequences},
+\hyperref[realMatrixRecursion]{matrix criteria},
+\hyperref[fullyInterlacingLace]{Lace matrices},
+\hyperref[interlacingFourTermRecurrences]{bidiagonal factorizations}
+and \hyperref[interlacingDelayRecurrences]{weighted delay recurrences}.
+Related criteria use \hyperref[polyaFrequency]{total positivity}
+and \hyperref[stablePolynomial]{multivariate stability}.
 
 \begin{lemma}[Folklore]
 Let $f, g$ be monic polynomials with $\deg(f) = \deg(g)+1$ and all roots
@@ -58,7 +76,7 @@ $g \interl f- tg \interl f$.
 \end{lemma}
 
 
-Wagner's lemma is one of the basic closure tools for interlacing induction.
+The next lemma lets us add polynomials that interleave a common polynomial.
 \begin{lemma}[Wagner's lemma]
 \label{wagnerLemma}
 Let $f, g, h \in \setR[t]$ be real-rooted polynomials with
@@ -75,8 +93,9 @@ Then
 that $f \interl \lambda f + \mu g \interl g$ for all $\lambda, \mu \geq 0$.
 
 
-As an example, if $f$ is real-rooted, then $f' \interl f$.
-Hence, recursions involving the derivative play well with interlacing roots.
+If $f$ is real-rooted with positive leading coefficient, then
+$f'\interl f$ by Rolle's theorem. A zero of multiplicity $m$ in $f$
+has multiplicity $m-1$ in $f'$.
 The differential recurrence for
 \hyperref[eulerianZeros]{Eulerian polynomials} is a classical example: it
 produces a strict Sturm sequence.  The
