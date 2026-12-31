@@ -16,14 +16,16 @@ The conjecture was proved by \name{Patrick Brosnan} and \name{Timothy Chow}
 \cite{BrosnanChow2018}, and independently by \name{Mathieu Guay-Paquet}
 \cite{GuayPaquet2016x}.
 
-For background on the \hyperref[chromaticSymmetricFunction]{chromatic symmetric function},
-see \hyperref[chromaticQuasisymmetricHessenberg]{the connection with Hessenberg varieties}.
-Here we start with a Hessenberg sequence and describe the dot action
-on equivariant cohomology using the GKM model of \name{Mark Goresky},
-\name{Robert Kottwitz}, and \name{Robert MacPherson}.
-We then pass to ordinary cohomology and compute the
-\hyperref[frobeniusCharacteristic]{Frobenius characteristic} of the resulting
-graded representation.
+In the GKM model of \name{Mark Goresky}, \name{Robert Kottwitz},
+and \name{Robert MacPherson}, an equivariant class assigns a
+polynomial to each permutation. The dot action permutes both the
+assignments and the variables. We follow the
+\hyperref[dotActionPermutationExample]{path on three vertices}
+from this action to the \hyperref[frobeniusCharacteristic]{Frobenius
+characteristic} of ordinary cohomology. For the coloring side see
+the \hyperref[chromaticQuasisymmetricHessenberg]{Hessenberg interpretation}
+of the graded refinement of the
+\hyperref[chromaticSymmetricFunction]{chromatic symmetric function}.
 
 
 \subsection[dotActionHessenbergSequence]{Hessenberg sequences and varieties}
@@ -35,17 +37,9 @@ $m=(m_1,\dotsc,m_n)$ such that
 i\leq m_i\leq n
 \qquad\text{for all } i.
 \]
-Equivalently, it is a \defin{Hessenberg function}\label{hessenbergFunction}
-$m:[n]\to[n]$ with
-$m(i)\geq i$.  This is the same data that appears in the area-sequence
-description of \hyperref[chromaticQuasisymmetricUnitIntervalGraph]{unit interval graphs},
-although the indexing convention depends on whether one starts from the
-Hessenberg function or from the Dyck-diagram picture.  In the diagram convention
-used on the \hyperref[chromaticQuasisymmetricFunction]{chromatic quasisymmetric function} page, the Hessenberg sequence
-records the number of non-square boxes in each row of the extended
-$n\times n$ diagram; for instance the area sequence
-$(0,1,2,1,1)$ corresponds to $m=(2,3,5,5,5)$.  We write $\avec$ for the
-corresponding area sequence and $\Gamma_\avec$ for the associated graph.
+Equivalently, a \defin{Hessenberg function}\label{hessenbergFunction}
+is a weakly increasing map $m:[n]\to[n]$ with $m(i)\geq i$.
+We use $m_i=m(i)$.
 
 Let $F(n)$ be the set of all flags
 \[
@@ -65,20 +59,37 @@ For background on this construction, see the thesis of \name{Nicholas Teff}
 \cite{Teff2013} and \name{Julianna Tymoczko}'s introduction to equivariant
 cohomology and homology \cite{Tymoczko2005}.
 
-The same sequence also determines a natural \hyperref[unitIntervalGraph]{unit interval graph}
-$\Gamma_\avec$ on vertex set $[n]$.  In the standard Hessenberg-function
-convention, we place an edge $\{i,j\}$, with $i \lt j$, whenever
+The corresponding \hyperref[unitIntervalGraph]{unit interval graph}
+$\Gamma_\avec$ on $[n]$ has an edge $\{i,j\}$ for $i<j\leq m_i$.
+Orient each such edge from $i$ to $j$. To pass to the
+\hyperref[chromaticQuasisymmetricUnitIntervalGraph]{area sequence}
+on the \hyperref[chromaticQuasisymmetricFunction]{chromatic
+quasisymmetric function} page, count the edges entering each vertex,
 \[
-j\leq m_i.
+ a_j=\#\{i<j:j\leq m_i\}.
 \]
-For this graph, the Shareshian--Wachs chromatic quasisymmetric function is
+Thus $m_i-i$ counts the outgoing edges at $i$, and $a_i$ counts
+the incoming edges. For instance, $m=(2,3,5,5,5)$ gives
+$\avec=(0,1,1,1,2)$. Reading the vertices in reverse order and
+orienting again from smaller to larger gives $(0,1,2,1,1)$.
+
+For a proper coloring $\kappa$, let $\asc(\kappa)$ count edges
+$i\to j$ on which $\kappa(i)<\kappa(j)$. The Shareshian--Wachs
+chromatic quasisymmetric function is
 \[
 \chrom_{\Gamma_\avec}(\xvec;q)
  =
 \sum_{\substack{\kappa:[n]\to\setP\\ \kappa \text{ proper}}}
-x_{\kappa(1)}\dotsm x_{\kappa(n)}q^{\asc(\kappa)},
+ x_{\kappa(1)}\dotsm x_{\kappa(n)}q^{\asc(\kappa)}.
 \]
-where the orientation is the increasing orientation $i\to j$ for $i \lt j$.
+
+\begin{example}[From a Hessenberg sequence to a path]
+For $m=(2,3,3)$, the only nontrivial condition on the flag is
+$DF_1\subseteq F_2$. The edges are $1\to2$ and $2\to3$, so the
+area sequence is $(0,1,1)$. The coloring $(1,2,1)$ has one ascent
+and contributes $q x_1^2x_2$ to the
+\hyperref[chromaticPath011]{chromatic quasisymmetric function of the path}.
+\end{example}
 
 The original Shareshian--Wachs conjecture \cite[Conj.~5.3]{ShareshianWachs2012}
 predicts that the cohomology of $H(m)$ carries a graded $\symS_n$-action whose
@@ -96,63 +107,51 @@ Let $T=(\setC^\ast)^n$ be the diagonal torus.  We write
 \[
 H_T^\ast(\mathrm{pt})=\setC[t_1,\dotsc,t_n].
 \]
-The $T$-fixed points of $H(m)$ are naturally indexed by
-permutations $w\in\symS_n$.
-The moment graph records the zero- and one-dimensional $T$-orbits in $H(m)$.
-Its vertices are these permutations. We denote the graph by $MG(\avec)$ on
-\hyperref[chromaticQuasisymmetricMomentGraph]{the chromatic quasisymmetric
-function page}.
-In the right-multiplication convention used below, the edges are
+At a $T$-fixed flag every subspace is a coordinate subspace.
+The permutation $w$ labels the flag with
 \[
-w\longleftrightarrow w s_{ij}
-\qquad
-\text{for }\{i,j\}\in E(\Gamma_\avec).
+ F_i=\operatorname{span}(e_{w(1)},\dotsc,e_{w(i)}).
 \]
+The moment graph has these $n!$ flags as vertices. Its edges
+record the one-dimensional $T$-orbits. For each $\{i,j\}$ in
+$\Gamma_\avec$ there is an edge
+\[
+ w\longleftrightarrow ws_{ij}
+\]
+at every vertex $w$, where $s_{ij}$ is the transposition $(i,j)$
+\cite[Sec.~8]{GuayPaquet2016x}. Right multiplication exchanges
+\emph{positions} $i,j$ in $w$. For the connection to colorings
+see \hyperref[chromaticQuasisymmetricMomentGraph]{the Hessenberg
+variety interpretation}.
 
 The \defin{GKM description}\label{gkmDescription} realizes the equivariant
 cohomology as a ring of tuples
 \[
-p=(p_w)_{w\in\symS_n},
-\qquad
-p_w\in \setC[t_1,\dotsc,t_n],
+ p=(p_w)_{w\in\symS_n},\qquad p_w\in\setC[t_1,\dotsc,t_n].
 \]
-satisfying one divisibility condition for each edge of the moment graph.
-For every edge $\{i,j\}$ of $\Gamma_\avec$ and every $w\in\symS_n$, we require
+For each moment-graph edge we impose
 \[
-p_w-p_{w s_{ij}}
-\quad\text{is divisible by}\quad
-t_{w(i)}-t_{w(j)}.
+ (t_{w(i)}-t_{w(j)})\mid (p_w-p_{ws_{ij}}).
 \]
-Here $s_{ij}$ is the transposition swapping $i$ and $j$.
-Thus
-\[
-H_T^\ast(H(m))
-=
-\left\{
-(p_w)_{w\in\symS_n}
-:
-p_w-p_{w s_{ij}}\in \langle t_{w(i)}-t_{w(j)} \rangle
-\text{ for all } w \text{ and } \{i,j\}\in E(\Gamma_\avec)
-\right\}.
-\]
+The indices of the linear factor are the \emph{values} in the swapped
+positions. Equivalently, the two polynomials agree after setting
+$t_{w(i)}=t_{w(j)}$.
 
-The ordinary cohomology is obtained by setting the equivariant parameters to
-zero:
+To obtain ordinary cohomology we quotient the ring of GKM tuples,
 \[
-H^\ast(H(m))
-\cong
-H_T^\ast(H(m))
-\otimes_{\setC[t_1,\dotsc,t_n]}\setC,
+ H^\ast(H(m))\cong
+ H_T^\ast(H(m))/(t_1,\dotsc,t_n).
 \]
-where $t_1,\dotsc,t_n$ act as zero on $\setC$.
-Equivalently, we quotient by the ideal generated by the positive-degree
-polynomial variables.
+Each $t_i$ here denotes the constant tuple with entry $t_i$ at
+every vertex. This distinction matters. Substituting zero into
+each entry separately would erase every positive-degree tuple,
+including classes that survive in the quotient.
 
 
 \subsection[dotActionDefinition]{Definition of the dot action}
 
-The group $\symS_n$ acts on $\setC[t_1,\dotsc,t_n]$ by permuting the indices:
-\(\sigma(t_i)\coloneqq t_{\sigma(i)}\).
+The group $\symS_n$ acts on $\setC[t_1,\dotsc,t_n]$ by
+\(\sigma(t_i)=t_{\sigma(i)}\).
 Tymoczko's \defin{dot action on a GKM tuple}
 \label{dotActionOnGKMTuple} is
 \[
@@ -160,19 +159,47 @@ Tymoczko's \defin{dot action on a GKM tuple}
 \coloneqq
 \sigma\left(p_{\sigma^{-1}w}\right).
 \]
-The subscript $\sigma^{-1}w$ moves the fixed-point label, and the outer
-$\sigma$ permutes the polynomial variables.  The GKM divisibility relations are
-preserved, so this gives an action on equivariant cohomology.  Since the ideal
-$(t_1,\dotsc,t_n)$ is $\symS_n$-stable, the action descends to ordinary
-cohomology.
+First look up the entry at $\sigma^{-1}w$ by multiplying on the
+\hyperref[coxeterMultiplicationExample]{left}. Then permute its
+variables by $\sigma$. The endpoints $\sigma^{-1}w$ and
+$\sigma^{-1}ws_{ij}$ still differ by the same right swap. Applying
+$\sigma$ sends their label $t_{\sigma^{-1}w(i)}-t_{\sigma^{-1}w(j)}$
+to $t_{w(i)}-t_{w(j)}$, preserving the GKM condition. Since the
+constant tuples $t_i$ are permuted among themselves, the action
+descends to ordinary cohomology. Polynomial degree $d$ corresponds
+to cohomological degree $2d$.
 
-The grading convention used in the chromatic formula is that polynomial degree
-$d$ corresponds to cohomological degree $2d$.
+\begin{example}[Permuting vertices and variables]
+\label{dotActionPermutationExample}
+Take $m=(2,3,3)$. The moment graph is a six-cycle, with alternating
+right swaps $s_1$ and $s_2$. At $w=231$, the neighbors are $321$
+and $213$, and their edge labels at $w$ are $t_2-t_3$ and $t_3-t_1$.
+
+For $a\in\{1,2,3\}$, define the degree-one tuple
+\[
+ p^{(a)}_v=
+ \begin{cases}
+ t_a-t_{v(2)}&v(1)=a,\\
+ 0&v(1)\ne a.
+ \end{cases}
+\]
+Across an $s_1$-edge at most one entry is nonzero and it is a
+multiple of the edge label. Across an $s_2$-edge the difference is
+zero or $t_{v(3)}-t_{v(2)}$. Thus each tuple is a GKM class.
+
+Now take $\sigma=s_1$. The lookup vertex is $s_1w=132$, so
+\[
+ (s_1\cdot p^{(1)})_{231}
+ =s_1(t_1-t_3)=t_2-t_3.
+\]
+In general $\sigma\cdot p^{(a)}=p^{(\sigma(a))}$.
+Thus the three tuples carry the permutation representation.
+\end{example}
 
 
 \subsection[dotActionFrobeniusPipeline]{From the action to a symmetric function}
 
-We now describe the steps needed to do computations with Tymoczko's dot action.
+We compute the ordinary character one graded piece at a time.
 \begin{enumerate}
 \item
 Fix a Hessenberg sequence $m$, form the corresponding area sequence $\avec$,
@@ -191,14 +218,14 @@ since each of the $n!$ tuple entries carries an independent copy of
 \(\setC[t_1,\dotsc,t_n]_d\).
 
 \item
-Translate each GKM divisibility relation into linear equations in the
-coefficients of the homogeneous polynomials;
-the edges of $\Gamma_\avec$ determine which equations occur.
+For each edge substitute $t_{w(i)}=t_{w(j)}$ in the two entries
+and equate coefficients. This gives linear equations.
 The solution space $M_d$ is the degree $d$ part of the equivariant GKM module.
 
 
 \item
-To pass to ordinary cohomology in degree $d$, quotient $M_d$ by
+Set $M_{-1}=0$. To pass to ordinary cohomology in degree $d$,
+quotient $M_d$ by
 \[
 R_d=\sum_{i=1}^n t_i M_{d-1}.
 \]
@@ -206,25 +233,16 @@ Equivalently, $R_d$ is the degree $d$ part of
 $(t_1,\dotsc,t_n)H_T^\ast(H(m))$.
 
 \item
-For each partition $\mu\vdash n$, choose a representative $\sigma_\mu$ of the
-corresponding conjugacy class and compute the trace
+For each partition $\mu\vdash n$, choose one permutation
+$\sigma_\mu$ of cycle type $\mu$. Compute its matrix in a basis
+of the quotient and take the trace
 \[
-\chi_d(\mu)
-=
-\mathrm{tr}\left(
-\sigma_\mu:
-H^{2d}(H(m))\to H^{2d}(H(m))
-\right).
+ \chi_d(\mu)=\operatorname{tr}(\sigma_\mu\mid M_d/R_d).
 \]
-Since characters are class functions, the trace only needs to be computed on
-one representative of each conjugacy class.
-In practice, choose a basis for the quotient $M_d/R_d$, compute the matrix of
-$\sigma_\mu$ on this quotient, and take its trace.  The trace is independent
-of the chosen quotient basis.
 
 \item
-These trace values determine the
-\hyperref[computingSnCharacters]{Frobenius characteristic}:
+These traces determine the
+\hyperref[computingSnCharacters]{Frobenius characteristic} in degree $d$,
 \[
 \frobChar_d
 =
@@ -236,11 +254,35 @@ The full graded Frobenius characteristic is
 \]
 \end{enumerate}
 
+\begin{example}[The degree-one quotient for the path]
+\label{dotActionPathQuotient}
+For the \hyperref[dotActionPermutationExample]{six-cycle above},
+a linear tuple is determined by one starting linear form and six
+edge differences, each a scalar multiple of its edge label.
+The differences must sum to zero. This imposes two independent
+conditions since the labels span the plane generated by
+$t_1-t_2,t_2-t_3$. Thus $\dim M_1=3+6-2=7$.
+
+The graph is connected, so $M_0$ consists of constant assignments.
+We quotient by the three-dimensional space of constant linear
+tuples to get $\dim H^2(H(m))=4$. A basis consists of the classes
+of $p^{(1)},p^{(2)},p^{(3)}$ and $u_v=t_{v(1)}$.
+Indeed, taking differences across $s_2$-edges detects each
+$p^{(a)}$ separately, while $u$ is constant across these edges
+and varies across $s_1$-edges.
+
+The dot action fixes $u$ and permutes the three $p^{(a)}$.
+Hence we have two trivial summands and the
+\hyperref[spechtStandardExample]{standard representation}, giving
+\[
+ \frobChar_1=2\schurS_{(3)}+\schurS_{(2,1)}.
+\]
+\end{example}
 
 \subsection[dotActionShareshianWachsTheorem]{The Shareshian--Wachs theorem}
 
-The main theorem connecting the above representation to symmetric functions is
-the following.
+The chromatic formula recovers all the graded pieces at once
+\cite{BrosnanChow2018,GuayPaquet2016x}.
 
 \begin{theorem}[Brosnan--Chow, Guay-Paquet]
 Let $m$ be a Hessenberg sequence, and let $\Gamma_\avec$ be the corresponding
@@ -259,6 +301,14 @@ quasisymmetric function} with the
 \hyperref[standardInvolution]{$\omega$ involution} applied.  Consequently,
 the theorem implies \hyperref[schurPositivity]{Schur positivity} of
 $\omega\chrom_{\Gamma_\avec}(\xvec;q)$.
+
+For the \hyperref[chromaticPath011]{three-vertex path}, applying
+$\omega$ transposes the Schur indices and gives
+\[
+ (1+2q+q^2)\schurS_{(3)}+q\schurS_{(2,1)}.
+\]
+The coefficient of $q$ agrees with the
+\hyperref[dotActionPathQuotient]{direct quotient calculation}.
 
 \name{Mathieu Guay-Paquet} gives a representation-level explanation of the
 modular relation using \hyperref[dividedDifferenceOperators]{divided difference operators} on the GKM model
@@ -280,9 +330,10 @@ symmetric function of a unit interval graph using a smooth \hyperref[projectiveV
 $X_\Gamma$ and a map to the affine Grassmannian
 \cite{Kato2024x}.  The decomposition theorem and geometric Satake identify
 graded multiplicity spaces whose Schur-character sum is the chromatic
-symmetric function \cite[Thm.~A]{Kato2024x}.  Kato also formulates a
-geometric \hyperref[stanleyStembridgeConjecture]{Stanley--Stembridge conjecture} which would imply the
-Shareshian--Wachs conjecture for these varieties.
+symmetric function \cite[Thm.~A]{Kato2024x}. Kato also formulates
+a geometric \hyperref[stanleyStembridgeConjecture]{Stanley--Stembridge
+conjecture} which would imply elementary positivity in each degree
+for the associated chromatic quasisymmetric functions.
 
 \name{Kyle Salois} studies the regular semisimple Hessenberg varieties with
 $h=(h(1),n,\dotsc,n)$ and the transpose family
@@ -299,10 +350,10 @@ geometric explanation of the corresponding elementary-positivity statement.
 viewpoint to types $B$ and $C$ \cite{Lesnevich2025x}.  The vertices are the
 signed permutations $\symB_n$, and an \hyperref[orderIdeal]{order ideal} $H$ in the positive roots
 determines the signed transpositions and edge relations.  The resulting spline
-module $\mathcal M_H$ carries a dot action and has two natural quotients: a
-left quotient giving the ordinary-cohomology representation for regular
-semisimple Hessenberg varieties in types $B$ and $C$, and a right quotient
-related to the corresponding isospectral-matrix manifolds and unicellular LLT
+module $\mathcal M_H$ carries a dot action and has two natural quotients.
+The left quotient gives the ordinary-cohomology representation for regular
+semisimple Hessenberg varieties in types $B$ and $C$. The right quotient
+is related to the corresponding isospectral-matrix manifolds and unicellular LLT
 polynomials.  Lesnevich computes the degree-one pieces of both dot-action
 representations for all such $H$ directly from the combinatorics of these signed
 transpositions.

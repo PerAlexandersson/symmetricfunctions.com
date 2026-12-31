@@ -25,30 +25,29 @@ positivity properties.}
   StableLimit & kohnertQuasi | AssafSearles2019 | proof=Def. 3.10 \\
 \end{polydata}
 
-\defin{Kohnert polynomials}\label{kohnertPolynomialDefinition} were introduced
-by \name{Sami Assaf} and \name{Dominic Searles} in
-\cite{AssafSearles2019}.
-This is a large family of polynomials, which contains several
-of the classical families as special cases, in particular
-the family of \hyperref[schubert]{Schubert polynomials}
-and \hyperref[key]{key polynomials}.
+We start with a diagram and move one cell at a time down its column.
+The row counts of the resulting diagrams give the monomials of the
+\defin{Kohnert polynomials}\label{kohnertPolynomialDefinition}
+introduced by \name{Sami Assaf} and \name{Dominic Searles}
+in \cite{AssafSearles2019}. Starting from a key diagram gives a
+\hyperref[key]{key polynomial}, and starting from a Rothe diagram
+gives a \hyperref[schubert]{Schubert polynomial}.
 
 All Kohnert polynomials are \hyperref[slideM]{monomial slide positive}
-\cite[Thm.~3.7]{AssafSearles2019}.  Kohnert polynomials of
-\hyperref[southwestDiagram]{southwest} diagrams were later proved to be
-key-positive in \cite{Assaf2021}.  In general, Kohnert polynomials are not
-key-positive; for instance, some \hyperref[lockPolynomialDefinition]{lock polynomials} are not \cite{AssafSearles2019}.
-
-See \cite{ArmonAssafBowlingEhrhard2023} for a representation-theoretical
-interpretation of Kohnert polynomials through flagged Schur modules.
+\cite[Thm.~3.7]{AssafSearles2019}. The shape matters for key positivity.
+It holds for every \hyperref[southwestDiagram]{southwest diagram}
+\cite{Assaf2021} and fails for some
+\hyperref[lockPolynomialDefinition]{lock polynomials}
+\cite{AssafSearles2019}. See \cite{ArmonAssafBowlingEhrhard2023}
+for the connection with flagged Schur modules.
 
 
 \subsection[kohnertDefinition]{Definition}
 
-We use French coordinates for diagrams: rows are indexed from bottom to top,
-starting with row \(1\). A \defin{diagram}\label{diagramDefinition} is a
-finite set of cells in \(\setN \times \setN\). Its
-\defin{weight}\label{diagramWeight} is the
+We use French coordinates \((c,r)\), numbering columns from left to right
+and rows from bottom to top, both starting at \(1\).
+A \defin{diagram}\label{diagramDefinition} is a finite set of such cells.
+Its \defin{weight}\label{diagramWeight} is the
 \hyperref[weakCompositionDefinition]{weak composition}
 \[
  \operatorname{wt}(D)_i
@@ -59,8 +58,10 @@ finite set of cells in \(\setN \times \setN\). Its
 \begin{definition}[Kohnert move]
 A \defin{Kohnert move}\label{kohnertMove} selects the rightmost cell in a row
 and moves it downward in its column to the first empty position below it,
-jumping over occupied cells if necessary.  Let \(\mathrm{KD}(D)\) be the set
-of diagrams obtained from \(D\) by a sequence of Kohnert moves.
+jumping over occupied cells if necessary. If there is no empty position
+below it, this row admits no move. Let \(\mathrm{KD}(D)\) be the set
+of diagrams obtained from \(D\) by any sequence of Kohnert moves,
+including the empty sequence.
 \end{definition}
 
 \begin{definition}
@@ -73,6 +74,50 @@ The \defin{Kohnert polynomial}\label{kohnertPolynomial} of a diagram \(D\) is
 \]
 \end{definition}
 
+We count each diagram once, even if several sequences produce it.
+Different diagrams of the same weight contribute to the same monomial.
+
+For a \hyperref[weakCompositionDefinition]{weak composition}
+\(a=(a_1,\dotsc,a_n)\), the \defin{key diagram}\label{keyDiagram}
+\(D(a)\) is the left-justified diagram with \(a_i\) cells in row \(i\).
+
+% Related Rust:
+% sym-poly/multipoly/examples/kohnert_site_example.rs
+\begin{example}[A first Kohnert computation]
+\label{kohnertFirstExample}
+Let \(a=(0,2)\).  The key diagram \(D(a)\) has two cells in row \(2\).
+Only the right-hand cell can move first. Once it moves,
+we can move the other cell down as well. This gives three diagrams.
+\[
+\begin{array}{c|cc}
+  2 & \bullet & \bullet \\
+  1 &         &         \\ \hline
+    & 1 & 2
+\end{array}
+\quad
+\begin{array}{c|cc}
+  2 & \bullet &         \\
+  1 &         & \bullet \\ \hline
+    & 1 & 2
+\end{array}
+\quad
+\begin{array}{c|cc}
+  2 &         &         \\
+  1 & \bullet & \bullet \\ \hline
+    & 1 & 2
+\end{array}.
+\]
+Their weights are \((0,2)\), \((1,1)\), and \((2,0)\), respectively.
+Therefore
+\begin{align*}
+ \kohnert_{D(0,2)}(x_1,x_2)
+ &= x_2^2+x_1x_2+x_1^2\\
+ &= \key_{(0,2)}(x_1,x_2).
+\end{align*}
+The \hyperref[zeroHeckeSchurLike]{0-Hecke operator} \(\pi_1\) gives the
+same polynomial when applied to \(x_1^2\).
+\end{example}
+
 In our French coordinate convention, a diagram \(D\) is
 \defin{southwest}\label{southwestDiagram} if, whenever \(D\) contains cells
 \((c_1,r_2)\) and \((c_2,r_1)\) with \(c_1\lt c_2\) and \(r_1\lt r_2\), it
@@ -80,10 +125,16 @@ also contains \((c_1,r_1)\).  This is the coordinate-reflected version of the
 \emph{northwest} diagrams used in
 \cite{ArmonAssafBowlingEhrhard2023}.
 
-For a \hyperref[weakCompositionDefinition]{weak composition}
-\(a=(a_1,\dotsc,a_n)\), the \defin{key diagram}\label{keyDiagram}
-\(D(a)\) is the left-justified diagram with \(a_i\) cells in row \(i\).
-For a permutation \(w\), let \(D(w)\) denote its \hyperref[rotheDiagram]{Rothe diagram}.
+For a permutation \(w\), we draw its \hyperref[rotheDiagram]{Rothe diagram}
+\(D(w)\) with one cell in row \(i\) and column \(w(j)\) for each inversion.
+In our \((c,r)\) coordinates this gives
+\[
+ D(w)=\{(w(j),i): i\lt j,\ w(i)\gt w(j)\}.
+\]
+Thus row \(i\) records inversions starting at position \(i\).
+This transposes the matrix picture on the
+\hyperref[permutationMatrix]{permutations page}, where position
+\(i\) specifies a column.
 
 \begin{theorem}[Kohnert, Winkel, Assaf--Searles {\cite[Thms.~2.6 and 2.10]{AssafSearles2019}}]
 For every weak composition \(a\),
@@ -95,14 +146,34 @@ For every permutation \(w\),
  \kohnert_{D(w)}(\xvec)=\schubert_w(\xvec).
 \]
 \end{theorem}
-That is, we can produce both \hyperref[key]{key polynomials} and
-\hyperref[schubert]{Schubert polynomials} via Kohnert diagrams.
-\name{Sami Assaf} gives an explicit bijection between Kohnert diagrams for
-\hyperref[rotheDiagramDefinition]{Rothe diagrams} and Billey--Jockusch--Stanley compatible sequences
-\cite{Assaf2022}.  This gives a bijective proof of Kohnert's rule for
-Schubert polynomials.
+\name{Sami Assaf} gives a bijective proof of Kohnert's rule for
+Schubert polynomials by matching Kohnert diagrams for
+\hyperref[rotheDiagramDefinition]{Rothe diagrams} with
+\hyperref[schubertReducedwordFormula]{Billey--Jockusch--Stanley compatible sequences}
+\cite{Assaf2022}.
 
-\begin{theorem}[Assaf; Armon--Assaf--Bowling--Ehrhard]
+\begin{example}[A jump and two paths to the same diagram]
+\label{kohnertRotheExample}
+For \hyperref[coxeterMultiplicationExample]{\(w=231\)}, both inversions
+end at the entry \(1\). The two cells occupy rows \(1,2\) of column \(1\).
+Neither cell can move, so \(\schubert_{231}=x_1x_2\).
+
+Now prepend a fixed point, giving \(1\times w=1342\).
+The cells occupy rows \(2,3\) of column \(2\). We can move the lower
+cell first and then the upper one, giving the row sets
+\[
+ \{2,3\}\longrightarrow\{1,3\}\longrightarrow\{1,2\}.
+\]
+The upper cell can also jump directly over the lower one to row \(1\).
+This gives the same final diagram, so we obtain
+\[
+ \schubert_{1342}=x_2x_3+x_1x_3+x_1x_2.
+\]
+Prepending more fixed points gives the
+\hyperref[stanleySymLimitDefinition]{stable limit} \(\stanleySym_{231}\).
+\end{example}
+
+\begin{theorem}[Assaf and Armon--Assaf--Bowling--Ehrhard]
 If \(D\) is southwest, then \(\kohnert_D(\xvec)\) is
 \hyperref[key]{key-positive}.  Moreover, in the northwest convention of
 \cite{ArmonAssafBowlingEhrhard2023}, the characters of flagged Schur modules
@@ -111,45 +182,9 @@ are computed by Kohnert's rule exactly for northwest indexing diagrams.
 Thus Kohnert's rule covers the module characters whose special cases include
 \hyperref[schurFlagged]{flagged skew Schur polynomials},
 \hyperref[key]{Demazure characters},
-and \hyperref[schubert]{Schubert polynomials}.  For arbitrary skew box
-arrangements, the southwest/northwest closure condition is the useful test:
-without it, the simple Kohnert-crystal and divided-difference recurrences need
-not survive unchanged.
-
-% Related Rust:
-% sym-poly/multipoly/examples/kohnert_site_example.rs
-\begin{example*}[A first Kohnert computation]
-Let \(a=(0,2)\).  The key diagram \(D(a)\) has two cells in row \(2\).
-There are three Kohnert diagrams:
-\[
-\begin{array}{c|cc}
-  2 & \bullet & \bullet \\
-  1 &         &         \\ \hline
-    & 1 & 2
-\end{array}
-\qquad
-\begin{array}{c|cc}
-  2 & \bullet &         \\
-  1 &         & \bullet \\ \hline
-    & 1 & 2
-\end{array}
-\qquad
-\begin{array}{c|cc}
-  2 &         &         \\
-  1 & \bullet & \bullet \\ \hline
-    & 1 & 2
-\end{array}.
-\]
-Their weights are \((0,2)\), \((1,1)\), and \((2,0)\), respectively.
-Therefore
-\[
- \kohnert_{D(0,2)}(x_1,x_2)
- = x_2^2+x_1x_2+x_1^2
- = \key_{(0,2)}(x_1,x_2).
-\]
-This is the smallest example where a Kohnert move produces more than the
-initial monomial.
-\end{example*}
+and \hyperref[schubert]{Schubert polynomials}. The closure condition
+explains why the same crystal and divided-difference recurrences
+need not extend to arbitrary diagrams.
 
 \subsection[kohnertQuasi]{Kohnert quasisymmetric functions}
 
@@ -168,9 +203,11 @@ initial monomial.
 \end{polydata}
 
 The \defin{Kohnert quasisymmetric function}
-\label{kohnertQuasisymmetricFunction} of a diagram \(D\) is the stable limit
+\label{kohnertQuasisymmetricFunction} is obtained by inserting empty rows
+below \(D\). We mark the stable limit with a superscript to distinguish
+it from the polynomial of the original diagram.
 \[
- \kohnert_D(\xvec)
+ \kohnert_D^{\mathrm{st}}(\xvec)
  \coloneqq
  \lim_{m\to\infty} \kohnert_{0^m\times D}(\xvec),
 \]
@@ -186,31 +223,33 @@ For lock diagrams, the stable limits are the
 % sym-poly/qsym/examples/kohnert_key_stable_degree4.rs
 \begin{example*}[A stable key limit]
 Let \(D=D(1,1,2)\) be the left-justified key diagram with one cell in each of
-the first two rows and two cells in the third row.  The stable Kohnert
-quasisymmetric function is the stable limit of the corresponding key
-polynomials, so in this case
+the first two rows and two cells in the third row. We obtain the shape
+\((2,1,1)\) by sorting the row lengths into decreasing order.
+The stable limit of the corresponding keys is therefore
 \[
- \kohnert_D(\xvec)
+ \kohnert_D^{\mathrm{st}}(\xvec)
  =
  \schurS_{211}(\xvec).
 \]
 In the fundamental quasisymmetric basis this is
 \[
- \kohnert_D(\xvec)
+ \kohnert_D^{\mathrm{st}}(\xvec)
  =
  \gessel_{112}+\gessel_{121}+\gessel_{211},
 \]
 and in the monomial quasisymmetric basis it is
 \[
- \kohnert_D(\xvec)
+ \kohnert_D^{\mathrm{st}}(\xvec)
  =
  3\qmonom_{1111}
  +\qmonom_{112}
  +\qmonom_{121}
  +\qmonom_{211}.
 \]
-This gives a small concrete bridge between Kohnert diagrams, key polynomials,
-and the \hyperref[schurFunction]{Schur functions} obtained after stabilization.
+Each of the three fundamental functions contributes one
+\(\qmonom_{1111}\), since \((1,1,1,1)\) refines its index.
+This accounts for the coefficient \(3\) in the expansion of the
+\hyperref[schurFunction]{Schur function}.
 \end{example*}
 
 
@@ -219,9 +258,9 @@ and the \hyperref[schurFunction]{Schur functions} obtained after stabilization.
 
 \defin{Kohnert tableaux} were introduced by
 \name{Sami Assaf} and \name{Dominic Searles}
-in \cite{AssafSearles2018}.  They are a labeled version of Kohnert diagrams
-for key diagrams.  The labels record which row of the initial key diagram a
-cell came from.
+in \cite{AssafSearles2018}. The labels recover the row lengths of the
+initial key diagram. The conditions below determine the labels from
+the final diagram alone.
 
 \begin{definition}[Kohnert tableau {\cite[Def.~2.3]{AssafSearles2018}}]
 Let \(a=(a_1,\dotsc,a_n)\) be a weak composition.  A
@@ -252,6 +291,11 @@ There is a weight-preserving bijection between Kohnert diagrams in
 \]
 \end{theorem}
 
+For instance, take \(a=(0,1,1)\). We can move the top cell directly
+from row \(3\) to row \(1\), jumping over row \(2\). In the resulting
+tableau, the entry \(2\) lies below \(3\) by condition (iv), since the
+second column is empty. Tracking a label on the jumping cell would
+give the wrong order.
 
 \begin{definition}[Quasi-Yamanouchi Kohnert tableau {\cite[Def.~2.10]{AssafSearles2018}}]
 A Kohnert tableau is \defin{quasi-Yamanouchi}
@@ -271,6 +315,11 @@ For every weak composition \(a\),
 \]
 \end{theorem}
 
+In our \hyperref[kohnertFirstExample]{first example}, both labels are
+\(2\). Only the initial diagram is quasi-Yamanouchi. In the middle
+diagram the cell of row \(2\) lies strictly to the left of the cell
+of row \(1\), and in the last diagram row \(2\) is empty. Thus
+\(\key_{(0,2)}=\slideF_{(0,2)}\).
 
 \subsection[kohnertQuasiKey]{Quasi-key polynomials}
 
@@ -295,10 +344,15 @@ For every weak composition \(a\),
 quasisymmetric setting to the full polynomial ring.
 
 \begin{definition}[Quasi-key polynomial {\cite[Def.~3.2]{AssafSearles2018}}]
-A \defin{quasi-Kohnert tableau}\label{quasiKohnertTableau} is a Kohnert
-tableau satisfying two additional conditions from
-\cite[Def.~3.1]{AssafSearles2018}.  Let
-\(\mathrm{qKT}(a)\) be the set of quasi-Kohnert tableaux of content \(a\).
+A \defin{quasi-Kohnert tableau}\label{quasiKohnertTableau} of content
+\(a\) is a Kohnert tableau satisfying two further conditions
+\cite[Def.~3.1]{AssafSearles2018}.
+\begin{enumerate}[(i)]
+ \item The first column strictly increases from bottom to top.
+ \item Suppose \(i\lt j\) occur in consecutive columns with \(i\)
+ to the left of \(j\) and weakly above it. Then \(a_i\geq a_j\).
+\end{enumerate}
+Let \(\mathrm{qKT}(a)\) be the set of these tableaux.
 The \defin{quasi-key polynomial}\label{quasiKeyPolynomial} indexed by \(a\) is
 \[
  Q_a(\xvec)
@@ -308,9 +362,17 @@ The \defin{quasi-key polynomial}\label{quasiKeyPolynomial} indexed by \(a\) is
 \]
 \end{definition}
 
+To describe the expansion of a key, we swap entries \(b_i\lt b_j\)
+with \(i\lt j\), starting with \(b=a\). Consider all results of any
+number of such swaps, including \(a\). Group them by
+\(\operatorname{flat}(b)\), the sequence left after deleting zeros.
+For \(\mathrm{Qlswap}(a)\) we retain the \(b\) for which every prefix
+sum is at most the corresponding prefix sum of every member of its group.
+
+
 \begin{theorem}[Assaf--Searles {\cite[Thms.~3.3, 3.4, and 3.7]{AssafSearles2018}}]
 The quasi-key polynomials \(Q_a\) form a \(\setZ\)-basis of the polynomial
-ring. 
+ring.
 They have a positive fundamental slide expansion
 \[
  Q_a(\xvec)
@@ -319,7 +381,7 @@ They have a positive fundamental slide expansion
  \slideF_{\operatorname{wt}(T)}(\xvec),
 \]
 where the sum is over quasi-Yamanouchi quasi-Kohnert tableaux.
-Moreover, each key polynomial expands positively in the quasi-key basis:
+Moreover, each key polynomial has the positive expansion
 \[
  \key_a(\xvec)
  =
@@ -327,6 +389,10 @@ Moreover, each key polynomial expands positively in the quasi-key basis:
  Q_b(\xvec).
 \]
 \end{theorem}
+
+For \(a=(1,2)\) the only possible swap gives \((2,1)\).
+These two compositions have distinct flattenings, so both contribute
+and \(\key_{(1,2)}=Q_{(1,2)}+Q_{(2,1)}\).
 
 \begin{theorem}[Assaf--Searles {\cite[Thms.~4.15 and 4.16]{AssafSearles2018}}]
 If the nonzero entries of \(a\) occur in an interval ending in position

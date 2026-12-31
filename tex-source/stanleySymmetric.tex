@@ -23,9 +23,11 @@ nilCoxeter algebra}
   PositiveIn & schurS | MorseSchilling2015 \\
 \end{polydata}
 
-The Stanley symmetric functions were introduced by \name{Richard Stanley}
-\cite{Stanley1984}.  They are used for studying the number of
-\hyperref[reducedWord]{reduced words} of permutations.
+\name{Richard Stanley} introduced these symmetric functions to count
+\hyperref[reducedWord]{reduced words} of permutations \cite{Stanley1984}.
+Each reduced word contributes one copy of the squarefree monomial
+$x_1\cdots x_\ell$, where $\ell$ is the length of the permutation.
+The other monomials record where the letters of the word increase.
 \name{Paul Edelman} and \name{Curtis Greene} later proved
 \hyperref[schurPositivity]{Schur positivity} by giving a tableau model for
 the Schur expansion \cite{EdelmanGreene1987}.
@@ -35,24 +37,44 @@ several analogues in other types \cite{Marberg2020}.
 
 \subsection[stanleySymReducedWordDefinition]{Reduced word definition}
 
-Let $\omega \in \symS_n$, and let $Red(\omega)$ be the set of \hyperref[reducedWordDefinition]{reduced words}
-of $\omega$.
-Given a reduced word $a$, let $I(a)$ be the set of integer sequences
-$1 \leq i_1 \leq i_2 \leq \dotsb \leq i_{\ell(\omega)}$
-such that $a_j \lt a_{j+1}$ implies $i_j \lt i_{j+1}$.
-Then the \defin{Stanley symmetric functions}\label{stanleySymmetricFunction}
-$\stanleySym_\omega(\xvec)$ are defined as
-\begin{equation*}
- \stanleySym_\omega(\xvec) \coloneqq \sum_{a \in Red(\omega)} \sum_{i \in I(a)} x_{i_1}\dotsm x_{i_{\ell(\omega)}}.
-\end{equation*}
+For $\omega\in\symS_n$ of length $\ell$, let $\mathrm{Red}(\omega)$ be
+its set of \hyperref[reducedWordDefinition]{reduced words}.
+We read $a=a_1\cdots a_\ell$ as the product
+$\omega=s_{a_1}\cdots s_{a_\ell}$. Let $I(a)$ consist of sequences of
+positive integers $i_1\leq\cdots\leq i_\ell$ satisfying
+\[
+ a_j\lt a_{j+1}\quad\Longrightarrow\quad i_j\lt i_{j+1}.
+\]
+The \defin{Stanley symmetric functions}\label{stanleySymmetricFunction}
+are given by
+\[
+ \stanleySym_\omega(\xvec)=
+ \sum_{a\in\mathrm{Red}(\omega)}\sum_{i\in I(a)}
+ x_{i_1}\cdots x_{i_\ell}.
+\]
+We follow \cite[Def.~2.8]{BilleyPawlowski2014}.
+Stanley's original $G_\omega$ equals $\stanleySym_{\omega^{-1}}$
+in this convention.
 
-From this definition, it is fairly easy to obtain the expansion in the
-\hyperref[gessel]{Gessel fundamental basis}.
-\begin{equation*}
- \stanleySym_\omega(\xvec) = \sum_{a \in Red(\omega)} \gessel_{\ell(\omega),\mathrm{Asc}(a)},
-\end{equation*}
-where $\mathrm{Asc}(a) = \{ j : a_j \lt a_{j+1}\}$ is the set of ascents of
-the reduced word $a$.
+\begin{example}[A permutation and its inverse]
+\label{stanleyWordExample}
+Take \hyperref[coxeterMultiplicationExample]{$231=s_1s_2$}.
+Its only reduced word is $12$, so the indices must increase strictly.
+The inverse $312=s_2s_1$ has word $21$, which allows equal indices.
+Thus
+\begin{align*}
+ \stanleySym_{231}&=\sum_{i\lt j}x_i x_j=\elementaryE_2=\schurS_{11},\\
+ \stanleySym_{312}&=\sum_{i\leq j}x_i x_j=\completeH_2=\schurS_2.
+\end{align*}
+Both functions contain $x_1x_2$ once. Only the second contains $x_1^2$.
+\end{example}
+
+The inner sum is a \hyperref[gessel]{Gessel fundamental function}.
+Writing $\mathrm{Asc}(a)=\{j:a_j\lt a_{j+1}\}$, we get
+\[
+ \stanleySym_\omega =
+ \sum_{a\in\mathrm{Red}(\omega)} \gessel_{\ell,\mathrm{Asc}(a)}.
+\]
 Using the \hyperref[gesselSlinkyRule]{slinky rule}, this formula provides a
 way to compute the Schur expansion of these symmetric functions.
 \name{Sami Assaf} and \name{Dominic Searles} relate
@@ -70,73 +92,95 @@ of a permutation $\omega \in \symS_n$ is an expression of the form
 $\omega = v_1 \dotsm v_r$ where each $v_i$ is a decreasing permutation
 (possibly the identity) and $\ell(\omega) = \ell(v_1)+\dotsb+\ell(v_r)$.
 
-\name{Richard Stanley} proved the following formula \cite{Stanley1984}:
-\begin{equation*}
- \stanleySym_\omega(x) = \sum_{\omega = v_1 \dotsm v_r } x_1^{\ell(v_1)} \dotsm x_r^{\ell(v_r)},
-\end{equation*}
-where the sum is over all $r \geq 1$ and all decreasing factorizations of
-$\omega$ with $r$ factors.
+Fix the number $r$ of variables. Stanley's formula
+\cite{Stanley1984} takes the form
+\[
+ \stanleySym_\omega(x_1,\dotsc,x_r)
+ =\sum_{\omega=v_1\cdots v_r} x_1^{\ell(v_1)}\cdots x_r^{\ell(v_r)},
+\]
+where each factorization has exactly $r$ factors.
+Indeed, collect the letters of a reduced word assigned the same index
+$j$. These letters form a decreasing block, since an ascent forces an
+index change and adjacent letters in a reduced word are distinct.
+The block gives $v_j$, with $v_j=e$ for an unused index.
+Conversely, reading the decreasing words of the factors in order
+recovers the word and its indices.
 
-
+For $231$ in two variables, the only factorization is $s_1\cdot s_2$.
+For $312$ we can also put both letters in a single factor, giving
+$(s_2s_1)\cdot e$ and $e\cdot(s_2s_1)$.
 
 \subsection[stanleySymLimitDefinition]{Stable limit definition}
 
-The Stanley symmetric functions can also be defined via the stable
-limit of the \hyperref[schubert]{Schubert polynomials}.
-Given a permutation $\omega \in \symS_n$, we let
-\begin{equation*}
-1^k \times \omega \coloneqq 1,2,3,\dotsc,k,\omega_1+k,\omega_2+k,\dotsc,\omega_n+k.
-\end{equation*}
+The permutation $1^k\times\omega$ fixes the first $k$ positions
+and sends $k+i$ to $k+\omega(i)$ for $1\leq i\leq n$.
+The stable limit of the \hyperref[schubert]{Schubert polynomials} is
+\[
+ \stanleySym_\omega(x)=\lim_{k\to\infty}\schubert_{1^k\times\omega}(x).
+\]
+In the \hyperref[schubertReducedwordFormula]{compatible sequence formula}
+\cite{BilleyJockuschStanley1993}, each letter $a_j$ becomes $a_j+k$.
+The extra bounds $i_j\leq a_j+k$ then hold for every sequence in
+$I(a)$ using a fixed finite set of indices, once $k$ is large enough.
+This proves coefficientwise stabilization.
 
-We have
-\begin{equation*}
- \stanleySym_\omega(x) = \lim_{k\to \infty}  \schubert_{1^k \times \omega}(x).
-\end{equation*}
+For instance, the shifted word for $231$ has letters $1+k,2+k$.
+We sum $x_ix_j$ over $1\leq i\lt j\leq k+2$.
+For $k=1$ the \hyperref[kohnertRotheExample]{three Kohnert diagrams}
+give exactly these terms.
 
 This limit is refined by the
-\hyperref[backStableSchubertPolynomial]{back stable Schubert polynomial}; its
+\hyperref[backStableSchubertPolynomial]{back stable Schubert polynomial}. Its
 standard-monomial orbit sums recover the elementary coefficients of
 $\stanleySym_\omega$.
 
-The function $\stanleySym_\omega(x)$ is homogeneous of degree equal to the
-number of inversions of $\omega$.
-
-
-
 \subsection[stanleySymFrobenius]{Frobenius image of Specht modules}
 
-There is a generalization of \hyperref[spechtModules]{Specht modules},
-indexed by diagrams $D$ and denoted $S^D$; see
-\cite{BilleyPawlowski2014}.  The \hyperref[frobeniusImage]{Frobenius image} of $S^D$ is denoted
-$\schurS_D$.  For Ferrers diagrams $D$, this recovers the irreducible
-Specht modules.  Given a permutation $\omega$, $D(\omega)$
-is the associated \hyperref[rotheDiagram]{Rothe diagram}:
-\begin{equation*}
-D(\omega) \coloneqq \{ (i, \omega_j) : 1\leq i \lt j \leq n, \omega_i > \omega_j \}
-\end{equation*}
-For a general diagram $D$ and a filling $T$ of $D$, let
+The same function is a \hyperref[frobeniusImage]{Frobenius image}
+of a diagram \hyperref[spechtModules]{Specht module}.
+We transpose the matrix picture of the \hyperref[rotheDiagram]{Rothe diagram},
+placing the cell of an inversion $i\lt j$ in row $i$ and column $\omega(j)$.
+Thus, in row-column order,
 \[
-y_T = \sum_{\substack{\sigma \in R(D) \\ \tau \in C(D)}} \sign(\tau) \tau \sigma \qquad \in \setC[\symS_n]
+ D(\omega)=\{(i,\omega(j)):i\lt j,\ \omega(i)\gt\omega(j)\}.
 \]
-where $R(D)$ is the set of permutations in $\symS_n$ permuting entries within
-rows of $D$, and $C(D)$ is similar but for columns.
-The \defin{Specht module}\label{spechtModuleDefinition} of $D$ is then
-$\setC[\symS_n]y_T$, and we let $\schurS_D$ be its Frobenius image.
+This choice of rows agrees with the
+\hyperref[kohnertRotheExample]{Kohnert calculation}.
+For $231$ the two cells form a column. For $312$ they form a row.
 
-Then $\stanleySym_{\omega}(x) = \schurS_{D(\omega)}(x)$, which implies that
-$\stanleySym_{\omega}$ is \hyperref[schurPositivity]{Schur-positive}.
+For any diagram $D$ with $d$ cells, fill its cells bijectively
+with $1,\dotsc,d$. Let $R(T),C(T)\subseteq\symS_d$ permute the
+entries of the filling $T$ within rows and within columns, respectively.
+Form the element
+\[
+ y_T=\sum_{\substack{\sigma\in R(T)\\ \tau\in C(T)}}
+ \sign(\tau)\tau\sigma\in\setC[\symS_d].
+\]
+The \defin{Specht module}\label{spechtModuleDefinition}
+$S^D=\setC[\symS_d]y_T$ has Frobenius image $\schurS_D$.
+For a Ferrers diagram this gives the usual irreducible Specht module.
+For $D=D(\omega)$, the number $d$ equals the inversion count
+$\ell(\omega)$, and
+\[
+ \stanleySym_\omega=\schurS_{D(\omega)}
+\]
+by \cite[Thm.~2.9]{BilleyPawlowski2014}. In particular,
+$\stanleySym_\omega$ is homogeneous of degree $\ell(\omega)$ and
+\hyperref[schurPositivity]{Schur-positive}.
 
 \begin{problem}[See \cite{LiuThesis}]
 Find a combinatorial description of the
 decomposition of $\schurS_D$ into Schur polynomials.
 \end{problem}
 
-
-Liu's conjecture \cite{LiuThesis} states that the coefficients of the
-Schur expansion of $\schurS_D$ are the same as certain coefficients appearing
-when studying cohomology classes of
-\hyperref[schubertVarietiesAndMatroids]{Schubert varieties} defined by $D$.
-
+Liu \cite{LiuThesis} conjectured that the Schur coefficients of
+$\schurS_D$ agree with the coefficients of the cohomology class of
+the diagram variety $X_D$ in the basis of classes of
+\hyperref[schubertVarietiesAndMatroids]{Schubert varieties}.
+\name{Brendan Pawlowski} disproved this for the diagram of four
+diagonal cells in a $4\times4$ square. For permutation diagrams he
+proved that the proposed coefficients are upper bounds
+\cite[Sec.~2 and Thm.~4.5]{Pawlowski2014Diagram}.
 
 \name{Persi Diaconis} and \name{Jason Fulman} study Foulkes characters,
 Eulerian idempotents, and related transition matrices \cite{DiaconisFulman2012}.
@@ -144,14 +188,17 @@ Eulerian idempotents, and related transition matrices \cite{DiaconisFulman2012}.
 
 \subsection[stanleySymSchurExpansion]{Schur expansion}
 
-Let $EG(\omega)$ be the set of semistandard tableaux whose column reading word
-(reading columns left to right, bottom to top) is a reduced word for $\omega$.
-Then
+Let $EG(\omega)$ be the set of increasing tableaux whose column reading
+word is a reduced word for $\omega$. We read columns from left to right,
+each from bottom to top. Writing $sh(T)^t$ for the transpose of the
+shape of $T$, we have
 \begin{equation*}
  \stanleySym_\omega = \sum_{T \in EG(\omega)} \schurS_{sh(T)^t}.
 \end{equation*}
-This is proved using the Edelman--Greene correspondence, see
-\cite{EdelmanGreene1987}.
+This follows from the Edelman--Greene correspondence
+\cite{EdelmanGreene1987}. For the word $12$, the tableau is a single
+row containing $1,2$. Transposing gives the column shape $(1,1)$
+in \hyperref[stanleyWordExample]{$\stanleySym_{231}$}.
 
 The tableaux in $EG(\omega)$ arise from \defin{Edelman--Greene
 insertion}\label{edelmanGreeneInsertion}.
@@ -216,8 +263,8 @@ is multiplicity-free. A follow-up reports $12$ minimal obstructions of
 size $12$ in total, giving $254{,}946{,}798$ multiplicity-free permutations
 in $\symS_{12}$ \cite{McBee2026StanleyPatternsHexagon}.
 
-There is also a crystal structure; see \cite{MorseSchilling2015} for a proof
-of \hyperref[schurPositivity]{Schur positivity}.
+Morse and Schilling give a crystal proof of
+\hyperref[schurPositivity]{Schur positivity} \cite{MorseSchilling2015}.
 
 
 \section[stanleySymBC]{Type B/C Stanley symmetric functions}
@@ -241,41 +288,43 @@ of \hyperref[schurPositivity]{Schur positivity}.
 and $C$ Stanley symmetric functions together with type $B$ and $C$ analogues
 of Schubert polynomials \cite{FominKirillov1996}.
 
-Let $W_C$ be the type $B_n/C_n$ Coxeter group, consisting of signed permutations.
-The group $W_C$ is generated by $s_0,\dotsc,s_{n-1}$ subject to
-\[
-s_i s_j =s_j s_i \text{ if } |i-j|>1, \quad
-s_i s_{i+1} s_i = s_{i+1} s_i s_{i+1} \text{ if } i>1, \text{ and }
-s_0 s_{1} s_0 s_1 =  s_1 s_0 s_{1} s_0.
-\]
-We have the notion of \hyperref[reducedWordDefinition]{reduced words} of generators.
-A reduced word $w_1,w_2,\dotsc,w_k$ is unimodal if
-$w_1 \lt w_2 \lt \dotsb \lt w_j \gt \dotsb \gt w_k$ for some $j$.
-A \defin{unimodal factorization}\label{unimodalFactorization}
-of a reduced word $w$ is a factorization
-\[
-\omega = (w_1,\dotsc w_{\ell_1})(w_{\ell_1+1},\dotsc w_{\ell_2}) \dotsm (w_{\ell_{m-1}+1},\dotsc w_{\ell_m})
-\]
-where each factor is unimodal.  Factors can be empty.  Let $UF(\omega)$ be
-the set of unimodal factorizations of $\omega$.
-Given such a factorization $F$, let $w(F)$
-be the vector of the number of elements in each factor, and let $nz(F)$ be
-the number of nonzero factors.
+Let $W_C$ be the type $B_n/C_n$ Coxeter group of
+\hyperref[permutationsTypeB]{signed permutations}.
+The generators $s_0,\dotsc,s_{n-1}$ are involutions.
+Nonadjacent generators commute, and the remaining braid relations are
+\begin{align*}
+ s_i s_{i+1} s_i &= s_{i+1} s_i s_{i+1} \qquad (1\leq i\leq n-2),\\
+ s_0 s_1 s_0 s_1 &= s_1 s_0 s_1 s_0 \qquad (n\geq2).
+\end{align*}
 
-Given $\omega \in  W_C$, the
+Here we cut \hyperref[reducedWordDefinition]{reduced words} into blocks
+that first decrease and then increase. A nonempty block is unimodal if
+\[
+ a_1\gt\cdots\gt a_j\lt\cdots\lt a_m
+\]
+for some $1\leq j\leq m$. Either side may consist of just the minimum.
+A \defin{unimodal factorization}\label{unimodalFactorization} of
+$\omega\in W_C$ cuts a reduced word for $\omega$ into such blocks,
+allowing empty blocks. For $r$ variables, let $UF_r(\omega)$ be the
+set of factorizations with $r$ blocks. Write $w(F)$ for the vector
+of block lengths and $nz(F)$ for the number of nonempty blocks.
+
+Following \cite[Sec.~2.1]{HawkesParamonovSchilling2017}, the
 \defin{type $C$ Stanley symmetric function}\label{typeCStanleySymmetricFunction}
-is defined as
+in $X=(x_1,\ldots,x_r)$ is
 \[
-\stanleySym^C_\omega(\xvec) = \sum_{F \in UF(\omega)} 2^{nz(F)}\xvec^{w(F)}.
+ \stanleySym^C_\omega(X)=\sum_{F\in UF_r(\omega)}2^{nz(F)}X^{w(F)}.
 \]
-and the
-\defin{type $B$ Stanley symmetric function}\label{typeBStanleySymmetricFunction}
-is defined as
+If $z(\omega)$ counts occurrences of the letter $0$ in a reduced word,
+the \defin{type $B$ Stanley symmetric function}\label{typeBStanleySymmetricFunction}
+is
 \[
-\stanleySym^B_\omega(\xvec) = 2^{-zero(\omega)} \stanleySym^C_\omega(\xvec)
+ \stanleySym^B_\omega(X)=2^{-z(\omega)}\stanleySym^C_\omega(X).
 \]
-where $zero(\omega)$ counts the number of zeros in a reduced word for $\omega$.
-
+The braid relations preserve $z(\omega)$.
+For example, the word $0$ has one nonempty block, which can occupy
+any of the $r$ positions. Thus $\stanleySym^C_{s_0}=2\powerSum_1$
+and $\stanleySym^B_{s_0}=\powerSum_1$.
 
 \subsection[stanleySymBCSchurExpansion]{Schur expansion}
 
@@ -285,9 +334,9 @@ combinatorial interpretation of the coefficients, is given in
 \cite{HawkesParamonovSchilling2017}.
 
 
-\name{Thomas Lam} shows that the type $B$ Stanley symmetric functions are
-\hyperref[schurP]{Schur $P$-function positive} \cite{Lam1996},
-which is a stronger statement.
+\name{T. K. Lam} proves the stronger result that type $B$ Stanley
+symmetric functions are \hyperref[schurP]{Schur $P$-function positive}
+\cite{Lam1996}.
 
 
 \section[stanleySymDouble]{Double Stanley symmetric functions}
@@ -332,17 +381,33 @@ version of the Edelman--Greene insertion algorithm.
   Contains & schurCylindric | Lam2006 \\
   Contains & stanleySym | Lam2006 | scope=finite permutations \\
   PositiveIn & schurS | MorseSchilling2015 | scope=rectangular Schur coefficients; note=partial result \\
-  PositiveIn & schurAffine | Lam2006 | status=conjecture \\
+  PositiveIn & schurAffine | Lam2006,Lam2006Schubert | status=theorem; proof=Cor. 8.5 \\
 \end{polydata}
 
 
 
 The \defin{affine Stanley symmetric functions}\label{affineStanleySymmetricFunction}
 were introduced by \name{Thomas Lam} in \cite{Lam2006}.
-The family $\stanleySymAffine_\omega(\xvec)$ is indexed by affine permutations
-$\omega \in \asymS_n$.
-Whenever $\omega \in \symS_n$, they agree with the classical
-Stanley symmetric function $\stanleySym_\omega(\xvec)$.
+For $\omega\in\asymS_n$, we use
+\hyperref[stanleyDecreasingFactorizationDefinition]{decreasing factorizations}
+with indices read modulo $n$. A cyclically decreasing word uses
+distinct letters from a proper subset of $\{0,\dotsc,n-1\}$.
+Whenever $j$ and $j+1$ both occur, $j+1$ must precede $j$.
+Thus for $n=3$ the two-letter possibilities are $10$, $21$ and $02$.
+
+We sum over factorizations $\omega=v_1\cdots v_r$ in which lengths
+add and each $v_i$ has a cyclically decreasing reduced word.
+Each factorization of group elements counts once, even if commuting
+letters can be ordered in several ways. With identity factors allowed,
+\[
+ \stanleySymAffine_\omega(x_1,\dotsc,x_r)=
+ \sum_{\omega=v_1\cdots v_r} x_1^{\ell(v_1)}\cdots x_r^{\ell(v_r)}
+\]
+by \cite[arXiv version, Prop.~10]{Lam2006}.
+For finite permutations the letter $0$ never occurs.
+Each factor can then be written in decreasing order, so
+$\stanleySymAffine_\omega=\stanleySym_\omega$.
+
 \name{Steven Pon} extends affine Stanley symmetric functions to the other
 classical affine types \cite{Pon2012}.
 
@@ -361,29 +426,62 @@ classical affine types \cite{Pon2012}.
   Contains & stanleySymAffine | Lam2006 | scope=$v=e$ \\
 \end{polydata}
 
-There is a skew version of affine Stanley symmetric functions, where
+When $w$ has a reduced word ending in a reduced word for $v$,
+we can remove this suffix. The resulting
+\defin{skew affine Stanley symmetric functions}\label{skewAffineStanleySymmetricFunction}
+satisfy
 \[
-\stanleySymAffine_{w/v}(\xvec) = \stanleySymAffine_{wv^{-1}}(\xvec).
+ \stanleySymAffine_{w/v}=\stanleySymAffine_{wv^{-1}}
+ \quad\text{if }\ell(w)=\ell(wv^{-1})+\ell(v).
 \]
-Thus the \defin{skew affine Stanley symmetric functions}\label{skewAffineStanleySymmetricFunction}
-contain the ordinary affine
-Stanley symmetric functions as the special case $v=e$.
+Otherwise the coefficient in the nilCoxeter action is zero.
+Taking $v=e$ recovers the ordinary affine Stanley symmetric functions
+\cite[arXiv version, Prop.~11]{Lam2006}.
 
 The family of affine Stanley symmetric functions contains the \hyperref[schurCylindric]{cylindrical Schur functions}.
 
 
 \subsection[stanleySymAffineCoproduct]{Coproduct}
 
-\name{Thomas Lam} proves that
+Splitting the list of factors between two alphabets $X,Y$
+gives the coproduct formula of \name{Thomas Lam}
+\cite[arXiv version, Thm.~12]{Lam2006},
 \[
-\stanleySymAffine_w(x_1,y_1,x_2,y_2,\dotsc) = \sum_{uv=w} \stanleySymAffine_u(\xvec)\stanleySymAffine_v(\yvec).
+ \stanleySymAffine_w(X+Y)=
+ \sum_{\substack{uv=w\\ \ell(u)+\ell(v)=\ell(w)}}
+ \stanleySymAffine_v(X)\stanleySymAffine_u(Y).
 \]
+Here $X+Y$ denotes the union of the alphabets. Since the functions
+are symmetric, we may place the $Y$-variables first.
 
 \subsection[stanleySymAffineSchurExpansion]{Schur expansion}
 
-Affine Stanley symmetric functions are not
-\hyperref[schurPositivity]{Schur-positive} in general.
-However, \name{Jennifer Morse} and \name{Anne Schilling} prove that the
+\begin{example}[A negative ordinary Schur coefficient]
+\label{affineStanleyWordExample}
+Take $n=3$ and $w=s_2s_1s_0$. Since $s_2s_1=312$, the
+\hyperref[coxeterAffine]{window rule} gives
+\[
+ [3,1,2]s_0=[-1,1,6].
+\]
+The window is increasing, so $w$ is affine Grassmannian.
+The reduced word $210$ admits no braid move and hence is unique.
+The whole word uses all three residues, so it cannot
+form one cyclically decreasing block. The cuts into nonempty blocks are
+\[
+ (2)(10),\qquad (21)(0),\qquad (2)(1)(0).
+\]
+Allowing empty blocks gives
+\begin{align*}
+ \stanleySymAffine_w
+ &=\monomial_{21}+\monomial_{111}\\
+ &=\schurS_{21}-\schurS_{111},
+\end{align*}
+since $\schurS_{21}=\monomial_{21}+2\monomial_{111}$.
+Thus \hyperref[schurPositivity]{Schur positivity} can fail even
+for an \hyperref[affineSchurCoreExample]{affine Schur function}.
+\end{example}
+
+\name{Jennifer Morse} and \name{Anne Schilling} prove that the
 coefficient of $\schurS_\mu$ in an affine Stanley symmetric function is a
 nonnegative \hyperref[littlewoodRichardsonModels]{affine
 Littlewood--Richardson coefficient} whenever
@@ -393,19 +491,21 @@ cases \cite[Prop.~5.9 and Thm.~5.10]{MorseSchilling2015}.
 
 \subsection[stanleySymAffineSchurAffineExpansion]{Affine Schur expansion}
 
+Passing to the affine Schur basis restores positivity.
+\name{Thomas Lam} conjectured this in
+\cite[arXiv version, Conj.~38]{Lam2006} and subsequently proved it.
 
-\begin{conjecture}[See \cite{Lam2006}]
-For $w\in \asymS_n$, the expansion
-in the \hyperref[schurAffine]{affine Schur functions}
+\begin{theorem}[Lam {\cite[arXiv version, Cor.~8.5]{Lam2006Schubert}}]
+For $w\in\asymS_n$, the expansion in
+\hyperref[schurAffine]{affine Schur functions}
 \[
-\stanleySymAffine_w(\xvec) = \sum_{\lambda} a_{w\lambda} \stanleySymAffine_\lambda(\xvec)
+ \stanleySymAffine_w = \sum_{\lambda} a_{w\lambda}\stanleySymAffine_\lambda
 \]
-is nonnegative.
-\end{conjecture}
+has nonnegative integer coefficients.
+\end{theorem}
 
-This result would be analogous to the Schur
-expansion of \hyperref[stanleySymSchurExpansion]{Stanley symmetric functions}.
-
+This is the affine analogue of the
+\hyperref[stanleySymSchurExpansion]{Schur expansion for finite permutations}.
 
 
 \section[schurAffine]{Affine Schur functions}
@@ -427,37 +527,43 @@ expansion of \hyperref[stanleySymSchurExpansion]{Stanley symmetric functions}.
 
 
 The \defin{affine Schur functions}\label{affineSchurFunction}
-are obtained as a special case of the
-\hyperref[stanleySymAffine]{affine Stanley symmetric functions}.
+are the \hyperref[stanleySymAffine]{affine Stanley symmetric functions}
+indexed by affine Grassmannian permutations. We take the minimal
+representatives of the cosets $\omega\symS_n$, so
+$\omega(1)\lt\cdots\lt\omega(n)$.
 
-Let $\omega$ be an affine Grassmann permutation, corresponding to
-$\lambda = \lambda(\omega)$, and define
-$\stanleySymAffine_\lambda(\xvec) \coloneqq \stanleySymAffine_\omega(\xvec)$.
-These are dual to the \hyperref[kSchur]{$k$-Schur functions}, see \cite{MorseSchilling2015,LapointeMorse2008},
-and are thus sometimes referred to as
+Set $k=n-1$. These representatives correspond to $k$-bounded
+partitions $\lambda$, meaning $\lambda_1\leq k$. If $\omega=w_\lambda$
+is the representative, we write
+\[
+ \stanleySymAffine_\lambda(\xvec)=\stanleySymAffine_{w_\lambda}(\xvec).
+\]
+These functions are dual to the
+\hyperref[kSchur]{$k$-Schur functions} at $t=1$
+\cite{MorseSchilling2015,LapointeMorse2008}, hence the name
 \defin{dual $k$-Schur functions}\label{dualKSchurFunction}.
+
 \name{Chris Berg}, \name{Franco Saliola}, and \name{Luis Serrano} study
 Pieri operators on the affine nilCoxeter algebra and use them to prove
 Lam--Lapointe--Morse--Shimozono conjectures about strong \hyperref[schurFunction]{Schur functions}
 \cite{BergSaliolaSerrano2013}.  In particular, the strong Schur functions
-are symmetric and lie in $\spaceSym^{(k)}$; see
-\cite[Thms.~5.2 and 5.4]{BergSaliolaSerrano2013}.  For the purposes of this
-page we therefore treat them as part of the same affine Schur and
-$k$-Schur picture, rather than as a separate family node.
+are symmetric and lie in $\spaceSym^{(k)}$ by
+\cite[Thms.~5.2 and 5.4]{BergSaliolaSerrano2013}.
 \name{Takeshi Ikeda}, \name{Shinsuke Iwao}, and \name{Mark Shimozono}
 introduce dual affine Schur $P$-functions in their study of the equivariant
 homology of the symplectic affine Grassmannian \cite{IkedaIwaoShimozono2025x}.
-These functions play the type $C$ analogue of the dual affine Schur functions
-in the affine Grassmannian Schur-basis story.
+These functions give a type $C$ analogue of the dual affine Schur
+functions.
 
 \subsection[schurAffinePieriOperators]{Pieri operators}
 
 We recall one useful operator model.  Set $k=n-1$ and let $\mathcal{A}_k$
 be the affine \hyperref[nilCoxeterAlgebra]{nilCoxeter algebra} with
 generators $u_0,u_1,\dotsc,u_k$.
-For a proper subset $D\subset \{0,1,\dotsc,k\}$, let $u_D$ denote the
-nilCoxeter element corresponding to the cyclically decreasing word with
-letter set $D$, and define
+For a proper subset $D\subsetneq\{0,1,\dotsc,k\}$, let $u_D$ be the
+product along a \hyperref[stanleySymAffine]{cyclically decreasing word}
+with letter set $D$. Commuting generators give the same product.
+We define
 \[
 h_r \coloneqq
   \sum_{\substack{D\subsetneq \{0,1,\dotsc,k\}\\ |D|=r}} u_D.
@@ -486,11 +592,10 @@ $\schurS_J$ \cite[Thm.~4.9]{BergSaliolaSerrano2013}.
 \begin{example}
 For $k=2$, the affine nilCoxeter algebra has generators $u_0,u_1,u_2$,
 with indices read modulo $3$.  The first two affine homogeneous elements are
-\[
-h_1=u_0+u_1+u_2,
-\qquad
-h_2=u_1u_0+u_2u_1+u_0u_2.
-\]
+\begin{align*}
+ h_1&=u_0+u_1+u_2,\\
+ h_2&=u_1u_0+u_2u_1+u_0u_2.
+\end{align*}
 Thus left multiplication by $h_r$ gives
 \[
 U_1(u_0)=h_1u_0=u_2u_0+u_1u_0
@@ -503,15 +608,15 @@ using $u_i^2=0$.  This is the small computation in
 \cite[Ex.~3.1]{BergSaliolaSerrano2013}.
 \end{example}
 
-Let $Par^n$ denote the set of partitions with $\lambda_1 \leq n-1$.
-\[
-\{ \stanleySymAffine_{\lambda}(\xvec) : \lambda \in Par^n \}
-\]
-form a basis for the space $\spaceSym^{(n)}$ where
-\[
-\spaceSym^{(n)} \coloneqq\{ \monomial_{\lambda}(\xvec) : \lambda \in Par^n \}, \qquad
-\spaceSym_{(n)} \coloneqq\{ \completeH_{\lambda}(\xvec) : \lambda \in Par^n \}.
-\]
+Let $Par^n$ denote the partitions with $\lambda_1\leq n-1$.
+In Lam's notation \cite{Lam2006} the two spaces paired by the
+Hall inner product are
+\begin{align*}
+ \spaceSym^{(n)}&=\operatorname{span}\{\monomial_\lambda:\lambda\in Par^n\},\\
+ \spaceSym_{(n)}&=\operatorname{span}\{\completeH_\lambda:\lambda\in Par^n\}.
+\end{align*}
+The affine Schur functions indexed by $Par^n$ form a basis of
+$\spaceSym^{(n)}$. The dual $k$-Schur basis lies in $\spaceSym_{(n)}$.
 
 
 \section[schurAffineSkew]{Skew affine Schur functions}
@@ -529,46 +634,76 @@ form a basis for the space $\spaceSym^{(n)}$ where
   Contains & schurAffine | Lam2006 | scope=empty inner shape \\
   Contains & schurCylindric | Lam2006 \\
   PositiveIn & schurAffine | LapointeMorse2008 \\
-  PositiveIn & schurS | Lam2006 \\
+  PositiveIn & schurS | Lam2006 | scope=empty inner shape and outer shape inside an r by (n-r) rectangle; proof=Prop. 28 \\
 \end{polydata}
 
 
-Following Lam's definition \cite[Sec.~5]{Lam2006}, let $h_r(u)$ be the
-affine homogeneous operator acting on the set of $n$-cores by the
-nilCoxeter action.  For two $n$-cores $\mu\subseteq \lambda$, the skew
-affine Schur function is
-\[
-\stanleySymAffine_{\lambda/\mu}(\xvec)
-  = \sum_{a=(a_1,\dotsc,a_t)}
-      \bigl\langle h_{a_t}(u)\dotsm h_{a_1}(u)\cdot\mu,\lambda\bigr\rangle
-      x_1^{a_1}\dotsm x_t^{a_t},
-\]
-where the sum is over \hyperref[weakCompositionDefinition]{weak compositions}
-with finite support, written
-without trailing zero parts, and with $0\leq a_i<n$.
-Here the inner product is the standard one on the free vector space spanned
-by $n$-cores, so the coefficient counts the ways to obtain $\lambda$ from
-$\mu$ by applying the indicated affine Pieri operators.
+Here we index by \hyperref[partitionCores]{$n$-cores}.
+The generator $u_i$ adds all addable corners of residue $i$,
+where a cell in row $r$ and column $c$ has residue $c-r$ modulo $n$.
+If there is no such corner, the result is zero.
 
-Let $\mu \subseteq \lambda$ be two $n$-cores such that some
-$w \in \asymS_n$ satisfies $u_w \cdot \mu = \lambda$.  This means that
-$\lambda$ can be obtained from $\mu$ under the $\asymS_n$-action given by
-$u_w$.  Lam gives a formula of the form
-\[
-\stanleySymAffine_{\lambda/\mu}(\xvec) = \sum_{T} \xvec^{w(T)}
-\]
-where the sum is over certain $k$-tableaux of shape $\lambda/\mu$
-\cite{Lam2006}.  He also shows that whenever
-$\lambda \subseteq ((n-m)^m)$ for some $1\leq m\leq n-1$, then
-$\stanleySymAffine_{\lambda}(\xvec) = \schurS_\lambda(\xvec)$.
+Following \cite[arXiv version, Def.~26]{Lam2006}, choose $n$-cores
+$\mu\subseteq\lambda$ such that $u_w\cdot\mu=\lambda$ for some
+$w\in\asymS_n$. Containment alone does not ensure this. Lam gives
+the example of the $3$-cores $(2,1,1)\subseteq(5,3,1)$ for which
+no such $w$ exists.
 
-The family of skew affine Schur functions contains the
-\hyperref[schurCylindric]{cylindrical Schur functions}.
+Use the \hyperref[schurAffinePieriOperators]{Pieri operators}
+$h_i(u)$ above. The skew affine Schur function is
+\begin{align*}
+ \stanleySymAffine_{\lambda/\mu}(\xvec)&=\sum_a c_a\,\xvec^a,\\
+ c_a&=\bigl\langle h_{a_t}(u)\cdots h_{a_1}(u)\cdot\mu,\lambda\bigr\rangle.
+\end{align*}
+We sum over finitely supported
+\hyperref[weakCompositionDefinition]{weak compositions}
+$a=(a_1,\dotsc,a_t)$ with $0\leq a_i\lt n$, omitting trailing zeros.
+The cores are orthonormal, so $c_a$ counts ways of reaching $\lambda$
+from $\mu$ by these operators, starting with $h_{a_1}(u)$.
+Equivalently,
+\[
+ \stanleySymAffine_{\lambda/\mu}(\xvec)=\sum_T\xvec^{w(T)}
+\]
+where $T$ ranges over $k$-tableaux of shape $\lambda/\mu$
+\cite[arXiv version, Prop.~27]{Lam2006}.
 
 \begin{remark}
-Note that some skew affine Schur functions are not obtained as
-(skew) affine Stanley symmetric functions.
+For an admissible pair of cores the element $w$ with
+$u_w\cdot\mu=\lambda$ is unique. Hence
+$\stanleySymAffine_{\lambda/\mu}=\stanleySymAffine_w$ by
+\cite[arXiv version, discussion after Def.~26]{Lam2006}.
+Thus every skew affine Schur function in this convention is an
+affine Stanley symmetric function. The family contains the
+\hyperref[schurCylindric]{cylindrical Schur functions}.
 \end{remark}
+
+For $\mu=\varnothing$ we recover the affine Schur functions.
+If $\lambda\subseteq ((n-r)^r)$ for some $1\leq r\lt n$, then
+\[
+ \stanleySymAffine_{\lambda/\varnothing}
+ =\stanleySymAffine_\lambda=\schurS_\lambda
+\]
+by \cite[arXiv version, Prop.~28]{Lam2006}.
+
+\begin{example}[From a core to a bounded partition]
+\label{affineSchurCoreExample}
+For $n=3$, apply the generators of
+\hyperref[affineStanleyWordExample]{$w=s_2s_1s_0$} from right to left.
+\[
+ \varnothing\xrightarrow{u_0}(1)\xrightarrow{u_1}(2)
+ \xrightarrow{u_2}(3,1).
+\]
+The last step adds two cells, of contents $2$ and $-1$.
+To pass from this core to its bounded partition, count the cells
+with hook length less than $3$ in each row. The first row has hook
+lengths $4,2,1$, and the second has one cell of hook length $1$.
+Hence
+\[
+ \stanleySymAffine_{(3,1)/\varnothing}
+ =\stanleySymAffine_{(2,1)}=\schurS_{21}-\schurS_{111}.
+\]
+The degree counts the three steps, even though the core has four cells.
+\end{example}
 
 
 \subsection[schurSkewAffineInschurAffine]{Expansion in affine Schur functions}
@@ -602,13 +737,33 @@ introduced the involution Stanley symmetric functions as the stable limit of
 the \hyperref[schubertInvolution]{involution Schubert polynomials}
 \cite{HamakerMarbergPawlowski2017}.
 
-The \defin{involution Stanley symmetric functions}\label{involutionStanleySymmetricFunction}
-are, by definition,
-a positive linear combination of the usual Stanley symmetric functions,
+For an involution $y$, let $\mathcal{A}(y)$ consist of the permutations
+$w$ of minimum length satisfying $w^{-1}\circ w=y$. Here $\circ$ is
+the Demazure product given by the
+\hyperref[zeroHeckeMultiplication]{0-Hecke multiplication rule}
+$T_uT_v=T_{u\circ v}$. We call the elements of $\mathcal{A}(y)$
+the atoms of $y$. The \defin{involution Stanley symmetric functions}
+\label{involutionStanleySymmetricFunction} are the sums
+\[
+ \stanleySymInvolution_y=\sum_{w\in\mathcal{A}(y)}\stanleySym_w
+\]
 and are therefore \hyperref[schurPositivity]{Schur-positive}.
 
+\begin{example}[The involution $321$]
+The two permutations of length two, $231$ and $312$, are the atoms.
+For $w=231$ the product $T_{w^{-1}}T_w=T_2T_1^2T_2$ reduces to
+$T_2T_1T_2=T_{321}$. Interchanging $1$ and $2$ in the word gives the
+other product, and no shorter word works. Our
+\hyperref[stanleyWordExample]{two earlier calculations} give
+\[
+ \stanleySymInvolution_{321}=\stanleySym_{231}+\stanleySym_{312}
+ =\schurS_{11}+\schurS_2.
+\]
+\end{example}
+
 \begin{theorem}[See \cite[Cor.~4.37]{HamakerMarbergPawlowski2017}]
-The involution Stanley symmetric functions are \hyperref[schurP]{$P$-Schur-positive}.
+The involution Stanley symmetric functions are
+\hyperref[schurP]{Schur $P$-positive}.
 \end{theorem}
 
 
@@ -621,18 +776,24 @@ The involution Stanley symmetric functions are \hyperref[schurP]{$P$-Schur-posit
   Rating   & 1 \\
   Bib      & MarbergZhang2018 \\
   Year     & 2018 \\
-  Symbol   & $\stanleySymAffineInvolution_{y}(\xvec)$ \\
+  Symbol   & $\stanleySymInvolution_{y}(\xvec)$ \\
   Category & Schubert \\
 \end{polydata}
 
-The \defin{affine involution Stanley symmetric functions}\label{affineInvolutionStanleySymmetricFunction}
-unify the involution Stanley symmetric functions and the affine Stanley
-symmetric functions.  They were introduced by \name{Eric Marberg} and
-\name{Yan Zhang} in 2018 \cite{MarbergZhang2018}.  It is expected that these
-are related to the geometry of affine analogues of certain symmetric varieties.
+\name{Eric Marberg} and \name{Yifeng Zhang} introduced the
+\defin{affine involution Stanley symmetric functions}\label{affineInvolutionStanleySymmetricFunction}
+in \cite[Def.~3.1]{MarbergZhang2018}. For an involution $y$ in
+$\asymS_n$, take minimum-length solutions of $w^{-1}\circ w=y$ in
+the affine group. Sum the affine Stanley functions of these atoms,
+\[
+ \stanleySymInvolution_y=\sum_{w\in\mathcal{A}(y)}\stanleySymAffine_w.
+\]
+For $y\in\symS_n$ this agrees with the finite definition.
+The connection with affine analogues of symmetric varieties is
+conjectural.
 
 
-\section[stanleySymAffineFPF]{Affine fixed-point free Stanley symmetric functions}
+\section[stanleySymAffineFPF]{Affine fixed-point-free Stanley symmetric functions}
 
 \begin{polydata}{stanleySymAffineFPF}
   Name   & Affine fixed-point free Stanley symmetric functions \\
@@ -641,13 +802,32 @@ are related to the geometry of affine analogues of certain symmetric varieties.
   Rating   & 1 \\
   Bib      & Zhang2019 \\
   Year     & 2019 \\
-  Symbol   & $\stanleySymAffineFPF_{y}(\xvec)$ \\
+  Symbol   & $\stanleySymInvolution^{\mathrm{FPF}}_{y}(\xvec)$ \\
   Category & Schubert \\
 \end{polydata}
 
-\name{Eric Marberg} and \name{Yan Zhang} also introduced the
-\defin{fixed-point free Stanley symmetric functions}\label{fixedPointFreeStanleySymmetricFunction},
-which are indexed by fixed-point-free permutations
-\cite{MarbergZhang2018}.
-An affine extension is introduced by \name{Yan Zhang} \cite{Zhang2019}.
-These are indexed by self-inverse permutations without fixed points.
+In the finite case the
+\defin{fixed-point free Stanley symmetric functions}\label{fixedPointFreeStanleySymmetricFunction}
+studied by \name{Zachary Hamaker}, \name{Eric Marberg} and
+\name{Brendan Pawlowski} are indexed by involutions
+without fixed points. \name{Eric Marberg} and \name{Yifeng Zhang}
+distinguish this family from the preceding one in
+\cite[Introduction, footnote~2]{MarbergZhang2018}.
+
+For even $n$, \name{Yifeng Zhang} defines the affine extension in
+\cite[Def.~3.4]{Zhang2019}. There are two conjugacy classes of
+fixed-point-free involutions in $\asymS_n$, with representatives
+\[
+ \Theta_+=s_1s_3\cdots s_{n-1},\qquad
+ \Theta_-=s_2s_4\cdots s_n
+\]
+where $s_n=s_0$. Choose $\Theta$ in the class of $y$.
+The fixed-point-free atoms of $y$ are the minimum-length solutions of
+$w^{-1}\Theta w=y$ using ordinary group multiplication.
+Writing $\mathcal A^{\mathrm{FPF}}(y)$ for the set of these atoms,
+we obtain the affine fixed-point-free involution Stanley symmetric
+function
+\[
+ \stanleySymInvolution^{\mathrm{FPF}}_y
+ =\sum_{w\in\mathcal A^{\mathrm{FPF}}(y)}\stanleySymAffine_w.
+\]
