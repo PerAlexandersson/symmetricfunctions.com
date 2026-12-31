@@ -22,81 +22,87 @@ Definitions and formulas, the Murnaghan--Nakayama rule and Hamel--Goulden formul
   PositiveIn & rsqSchur | MasonRemmel2013 \\
 \end{polydata}
 
-\defin{Schur functions}\label{schurFunction} were first studied by
-\name{Augustin-Louis Cauchy} in \cite{Cauchy1815},
-where he defined the Schur functions as a ratio of alternants and proved that these are symmetric.
-Later, \name{Carl Jacobi} \cite{Jacobi1841} gave the definition of Schur
-polynomials via \hyperref[schurWeylformula]{Cauchy's bialternant formula}
-and proved the \hyperref[schurJacobiTrudi]{Jacobi--Trudi identity}.
-The main application of Schur polynomials
-in \hyperref[frobeniusCharacteristic]{representation theory}
-of the symmetric group and $\GL_n$ came much later when \name{Issai Schur} studied
-them in his thesis, \cite{Schur1901}.
-A common problem arising in algebraic combinatorics is to show that
-some symmetric function is \hyperref[schurPositiveDefinition]{Schur-positive}.
-There are \hyperref[schurPositivity]{several different techniques} for this.
+\defin{Schur functions}\label{schurFunction} form a basis of the ring of
+\hyperref[symmetricFunctions]{symmetric functions}. For each
+\hyperref[partitionDefinition]{partition} $\lambda$ of $d$, the Schur
+function $\schurS_\lambda$ is homogeneous of degree $d$. In $n$ variables
+we obtain the Schur polynomial $\schurS_\lambda(x_1,\ldots,x_n)$.
+
+We compute $\schurS_{31}$ in three variables using
+\hyperref[schurCombinatorialFormula]{tableaux},
+\hyperref[schurWeylformula]{alternants} and the
+\hyperref[schurJacobiTrudi]{Jacobi--Trudi identity}.
+For proofs of the equivalence of these formulas, see
+\name{Harry Tamvakis} \cite{Tamvakis2012}.
+
+\name{Issai Schur} studied these polynomials in the
+\hyperref[frobeniusCharacteristic]{representation theory} of the
+symmetric group and $\GL_n$ \cite{Schur1901}. A common question is
+whether a given symmetric function is
+\hyperref[schurPositiveDefinition]{Schur-positive}. See the
+\hyperref[schurPositivity]{methods for proving Schur positivity},
+the \hyperref[schurLittlewoodRichardson]{Littlewood--Richardson rule}
+for products and the expansion of \hyperref[schurSkew]{skew Schur functions}.
 
 
+\subsection[schurCombinatorialFormula]{Tableau formula}
 
-The reader is assumed to be familiar
-with \hyperref[symmetricFunctions]{the most basic families} of symmetric functions.
+Fill the \hyperref[youngDiagram]{Young diagram} of $\lambda$ with entries
+from $[n]$, weakly increasing along rows and strictly increasing down
+columns. Each such \hyperref[semistandardYoungTableau]{semistandard Young
+tableau} $T$ has weight $(a_1,\ldots,a_n)$, where $a_i$ counts its
+entries equal to $i$. We write $\xvec^T=x_1^{a_1}\cdots x_n^{a_n}$.
+The tableau formula is
+\[
+ \schurS_\lambda(x_1,\ldots,x_n)=\sum_T \xvec^T.
+\]
+If $\lambda$ has more than $n$ rows, the first column cannot be filled,
+so the polynomial vanishes.
 
-A good overview and proofs of the common formulas involving Schur polynomials
-can be found in \name{Harry Tamvakis}' \emph{The theory of Schur polynomials
-revisited} \cite{Tamvakis2012}.
-\name{Naihuan Jing} and \name{Natasha Rozhkovskaya} give generating functions
-for \hyperref[shiftedSymmetricFunctionDefinition]{shifted symmetric functions} \cite{JingRozhkovskaya2019}.
-
-
-For the complexity of symbolically computing Schur polynomials, see
-\cite{ChauguleKumarLimayeMohapatraSheSrinivasan2023}.
-
-
-\subsection[schurWeylformula]{Weyl formula}
-
-Jacobi's definition of Schur polynomials is via
-\defin{Cauchy's bialternant formula}\label{cauchyBialternantFormula},
-also called \defin{Weyl's formula}\label{weylFormula}:
-\begin{equation*}
- \schurS_\lambda(x_1,\dotsc,x_n) =  \prod_{1\leq i \lt j \leq n} (x_i-x_j)^{-1}
-\begin{vmatrix}
-x_1^{\lambda_1+n-1} & x_2^{\lambda_1+n-1} & \dotsc & x_n^{\lambda_1+n-1} \\
-x_1^{\lambda_2+n-2} & x_2^{\lambda_2+n-2} & \dotsc & x_n^{\lambda_2+n-2} \\
-\vdots & \vdots & \ddots & \vdots \\
-x_1^{\lambda_n} & x_2^{\lambda_n} & \dotsc & x_n^{\lambda_n}
-\end{vmatrix}
-\end{equation*}
-
-Equivalently,
-\begin{equation*}
-\schurS_\lambda(x_1,\dotsc,x_n) = \sum_{\sigma \in \symS_n} \sigma\left(\frac{\xvec^\lambda}{\prod_{i \lt j} 1-x_j/x_i }  \right)
-\end{equation*}
-where $\sigma$ acts by permuting the indices of the variables.
-
-
-\subsection[schurCombinatorialFormula]{Combinatorial formula}
-
-The Schur polynomials may be defined combinatorially as a sum over
-\hyperref[prelimTableaux]{semistandard Young tableaux},
-see \cite{Macdonald1995,StanleyEC2}:
-\begin{equation*}
- \schurS_\lambda(\xvec) = \sum_{T \in \SSYT(\lambda)} x^{T} = \sum_{\mu \vdash n} K_{\lambda\mu}\monomial_\mu(\xvec)
-\end{equation*}
-The \hyperref[semistandardYoungTableau]{semistandard Young tableaux} of shape $\lambda$ are
-in bijection with \hyperref[LGVssyt]{non-intersecting lattice paths},
-and \hyperref[gtpatternsAsSSYT]{Gelfand--Tsetlin patterns}.
-The \hyperref[kostkaCoefficients]{Kostka coefficients}, $K_{\lambda\mu}$,
-are defined as the number of semistandard Young tableaux with weight $\mu$.
+Grouping the terms by weight gives the expansion in
+\hyperref[monomial]{monomial symmetric functions}
+\cite{Macdonald1995,StanleyEC2},
+\[
+ \schurS_\lambda=\sum_{\mu\vdash d} K_{\lambda\mu}\monomial_\mu.
+\]
+The \hyperref[kostkaCoefficients]{Kostka coefficient} $K_{\lambda\mu}$
+counts tableaux of shape $\lambda$ with $\mu_i$ entries equal to $i$.
 
 \begin{example}
+\label{schurTableau31}
+For shape $(3,1)$, fix the entries $1,1,2,3$. The entry in the second
+row can be either $2$ or $3$. Once we choose it, the first row is forced.
+\begin{figure}
+\begin{ytableau}
+1 & 1 & 3 \\
+2
+\end{ytableau}
+\begin{ytableau}
+1 & 1 & 2 \\
+3
+\end{ytableau}
+\end{figure}
+Thus the coefficient of $x_1^2x_2x_3$ is $2$. With entries $1,1,1,2$
+or $1,1,2,2$ there is just one filling, and four equal entries are
+impossible. In three variables this gives
+\[
+ \schurS_{31}=\monomial_{31}+\monomial_{22}+2\monomial_{211}.
+\]
+See also the \hyperref[qmonom]{quasisymmetric expansions} of
+$\schurS_{31}$ obtained from the three standard tableaux of this shape.
+\end{example}
 
-The Schur polynomial $\schurS_{32}(x_1,x_2,x_3)$ is given by
+\begin{example}
+For shape $(3,2)$ in three variables we obtain
 \begin{align*}
-& x_1^3x_2^2  + x_1^3x_3^2 +  x_1^3x_2x_3 + x_1^2x_2^3 + x_1^2x_3^3 +\\
-& 2x_1^2x_2x_3^2 + 2x_1^2x_2^2x_3 +  x_1x_2x_3^3 + 2x_1x_2^2x_3^2 + x_1x_2^3x_3 + \\
-& x_2^2x_3^3 + x_2^3x_3^2
+ \schurS_{32}
+ &= x_1^3x_2^2+x_1^3x_3^2+x_1^3x_2x_3 \\
+ &\quad +x_1^2x_2^3+x_1^2x_3^3 \\
+ &\quad +2x_1^2x_2x_3^2+2x_1^2x_2^2x_3 \\
+ &\quad +x_1x_2x_3^3+2x_1x_2^2x_3^2 \\
+ &\quad +x_1x_2^3x_3+x_2^2x_3^3+x_2^3x_3^2.
 \end{align*}
-The first few monomials arise from the semistandard Young tableaux below.
+The first six monomials come from the following seven tableaux.
 
 \begin{figure}
 \begin{ytableau}
@@ -129,40 +135,129 @@ The first few monomials arise from the semistandard Young tableaux below.
 \end{ytableau}
 \end{figure}
 
+The last two tableaux have the same weight $(2,1,2)$.
+Together they contribute $2x_1^2x_2x_3^2$.
 \end{example}
 
+Semistandard tableaux are also in bijection with
+\hyperref[LGVssyt]{non-intersecting lattice paths} and
+\hyperref[gtpatternsAsSSYT]{Gelfand--Tsetlin patterns}.
 
-\hyperref[gtpatternsTokuyama]{Tokuyama} provides an interpolation between
-the \hyperref[schurWeylformula]{Weyl character formula},
-and the \hyperref[schurCombinatorialFormula]{SSYT definition of Schur functions},
-by using \hyperref[gtPattern]{Gelfand--Tsetlin patterns}.
 
+\subsection[schurWeylformula]{Weyl formula}
+
+\name{Augustin-Louis Cauchy} studied Schur functions as ratios of
+alternants \cite{Cauchy1815}. For $\length(\lambda)\leq n$, append
+zeros to $\lambda$ to obtain $n$ parts.
+\defin{Cauchy's bialternant formula}\label{cauchyBialternantFormula},
+also called \defin{Weyl's formula}\label{weylFormula}, is
+\[
+ \schurS_\lambda(x_1,\ldots,x_n)
+ =\frac{\det(x_j^{\lambda_i+n-i})_{i,j=1}^n}
+        {\det(x_j^{n-i})_{i,j=1}^n}.
+\]
+The denominator is the Vandermonde product
+$\Delta=\prod_{i<j}(x_i-x_j)$. Each factor divides the numerator since
+setting $x_i=x_j$ makes two columns equal. Interchanging two variables
+changes the sign of both determinants, so the quotient is symmetric.
+
+For $\lambda=(3,1)$ and $n=3$, the numerator has exponents $5,2,0$.
+Expanding the determinant and dividing by the Vandermonde gives
+\[
+ \frac{1}{\Delta}\begin{vmatrix}
+ x_1^5 & x_2^5 & x_3^5 \\
+ x_1^2 & x_2^2 & x_3^2 \\
+ 1 & 1 & 1
+ \end{vmatrix}
+ =\monomial_{31}+\monomial_{22}+2\monomial_{211},
+\]
+as in the \hyperref[schurTableau31]{tableau calculation}.
+
+Equivalently, expanding the numerator over permutations gives
+\[
+ \schurS_\lambda(\xvec)
+ =\sum_{\sigma\in\symS_n}\sigma\left(
+ \frac{\xvec^\lambda}{\prod_{i<j}(1-x_j/x_i)}\right),
+\]
+where $\sigma$ permutes the variables.
+\hyperref[gtpatternsTokuyama]{Tokuyama's formula} interpolates between
+the Weyl and tableau formulas using
+\hyperref[gtPattern]{Gelfand--Tsetlin patterns}.
+
+
+\subsection[schurJacobiTrudi]{Jacobi--Trudi identity}
+
+\name{Carl Jacobi} expressed the ratio of alternants as a determinant of
+\hyperref[completeH]{complete homogeneous symmetric functions}
+\cite{Jacobi1841}. For $r\geq\length(\lambda)$ we have
+\[
+ \schurS_\lambda=\det(\completeH_{\lambda_i-i+j})_{i,j=1}^r,
+\]
+where $\completeH_0=1$ and $\completeH_k=0$ for $k<0$.
+
+For $\lambda=(3,1)$ we get
+\[
+ \schurS_{31}=
+ \begin{vmatrix}\completeH_3&\completeH_4\\1&\completeH_1\end{vmatrix}
+ =\completeH_3\completeH_1-\completeH_4.
+\]
+In $\completeH_3\completeH_1$ the coefficient of a degree-four monomial
+is the number of distinct variables dividing it. Indeed, any one of
+these variables can come from $\completeH_1$, and the remaining monomial
+occurs once in $\completeH_3$. Subtracting $\completeH_4$ reduces each
+coefficient by one. In three variables the result is again
+$\monomial_{31}+\monomial_{22}+2\monomial_{211}$.
+
+Applying the \hyperref[standardInvolution]{$\omega$-involution} gives
+the dual Jacobi--Trudi identity, also called the
+\defin{Nägelsbach--Kostka identity}\label{nagelsbachKostkaIdentity},
+\[
+ \schurS_{\lambda'}=\det(\elementaryE_{\lambda_i-i+j})_{i,j=1}^r.
+\]
+Here $\elementaryE_0=1$ and $\elementaryE_k=0$ for $k<0$.
+For the self-conjugate partition $(2,1)$, both determinants give the
+same Schur function,
+\begin{align*}
+\schurS_{21}&=
+\begin{vmatrix}
+\completeH_2 & \completeH_3\\
+\completeH_0 & \completeH_1
+\end{vmatrix}
+=\completeH_2\completeH_1-\completeH_3,\\
+\schurS_{21}&=
+\begin{vmatrix}
+\elementaryE_2 & \elementaryE_3\\
+\elementaryE_0 & \elementaryE_1
+\end{vmatrix}
+=\elementaryE_2\elementaryE_1-\elementaryE_3.
+\end{align*}
 
 \subsection[schurSpecializations]{Specializations}
 
-The specialization formula is
-\[
-\schurS_{\lambda}(1^m) = \prod_{1\leq i \lt j \leq m} \frac{\lambda_i-\lambda_j + j-i}{j-i} =
-\prod_{\square \in \lambda} \frac{m + c(\square)}{h(\square)}
-\]
-where $h(\square)$ is the \hyperref[partitionCores]{hook length} of the box,
-and $c(\square)$ is the \hyperref[partitionCores]{content}.
-The first identity is a consequence of the Weyl formula, while the second is
-the hook-content formula \cite{Stanley1971}.
+Setting all $m$ variables equal to $1$ counts tableaux with entries
+in $[m]$. For $\length(\lambda)\leq m$ we have
+\begin{align*}
+\schurS_\lambda(1^m)
+ &= \prod_{1\leq i<j\leq m} \frac{\lambda_i-\lambda_j+j-i}{j-i} \\
+ &= \prod_{\square \in \lambda} \frac{m+c(\square)}{h(\square)},
+\end{align*}
+where $h(\square)$ is the \hyperref[hookLength]{hook length} of the box
+and $c(\square)$ is its \hyperref[contentOfBox]{content}.
+The first equality follows from the \hyperref[schurWeylformula]{Weyl formula}.
+The second product gives the hook-content formula \cite{Stanley1971}.
 
-There is also the $q$-analogue
+For the principal specialization $X_m=(1,q,\ldots,q^{m-1})$, we have
 \[
-\schurS_{\lambda}(1,q,q^2,\dotsc,q^{m-1}) =
-q^{n(\lambda)}\prod_{\square \in \lambda} \frac{1-q^{m + c(\square)}}{1-q^{h(\square)}}
+\schurS_\lambda(X_m) =
+q^{n(\lambda)}\prod_{\square \in \lambda} \frac{1-q^{m+c(\square)}}{1-q^{h(\square)}},
 \]
-where $n(\lambda) = \sum_{i}(i-1)\lambda_i$.
-In particular,
-\[
-\schurS_{1^n}(1,q,q^2,\dotsc,q^{m-1}) = q^{n(n-1)/2}\qbinom{m}{n}_q
-\quad \text{and} \quad
-\schurS_{(n)}(1,q,q^2,\dotsc,q^{m-1}) = \qbinom{m+n-1}{n}_q.
-\]
-For history and proof, see \cite{Krattenthaler1999}.
+where $n(\lambda)=\sum_i(i-1)\lambda_i$.
+For a single column and a single row this gives
+\begin{align*}
+\schurS_{1^n}(X_m) &= q^{n(n-1)/2}\qbinom{m}{n}_q,\\
+\schurS_{(n)}(X_m) &= \qbinom{m+n-1}{n}_q.
+\end{align*}
+For the history and a proof, see \cite{Krattenthaler1999}.
 
 \name{Masaki Hidaka} and \name{Minoru Itoh} study Schur polynomials evaluated
 at all primitive $n$th roots of unity \cite{HidakaItoh2024x}.  They prove that
@@ -246,36 +341,8 @@ first \hyperref[schurJacobiTrudi]{Jacobi--Trudi identity}.
 This usage of raising operators can be made precise; see \cite{Garsia1992}.
 
 
-\subsection[schurJacobiTrudi]{Jacobi--Trudi identity}
+\subsection[schurJacobiTrudiFurther]{Further results on Jacobi--Trudi determinants}
 
-The Jacobi--Trudi identity expresses the Schur polynomial
-as a determinant of \hyperref[completeH]{complete homogeneous symmetric functions}:
-\begin{equation*}
- \schurS_\lambda(\xvec) = \det[ \completeH_{\lambda_i + j - i}(\xvec) ]_{1\leq i,j \leq n}
-\end{equation*}
-Applying the \hyperref[standardInvolution]{$\omega$-involution} gives the dual Jacobi--Trudi identity,
-also known as the \defin{Nägelsbach--Kostka identity}
-\label{nagelsbachKostkaIdentity}:
-\begin{equation*}
- \schurS_{\lambda'}(\xvec) = \det[ \elementaryE_{\lambda_i + j - i}(\xvec) ]_{1\leq i,j \leq n}
-\end{equation*}
-For example,
-\[
-\schurS_{21}=
-\begin{vmatrix}
-\completeH_2 & \completeH_3\\
-\completeH_0 & \completeH_1
-\end{vmatrix}
-=\completeH_2\completeH_1-\completeH_3,
-\qquad
-\schurS_{21}=
-\begin{vmatrix}
-\elementaryE_2 & \elementaryE_3\\
-\elementaryE_0 & \elementaryE_1
-\end{vmatrix}
-=\elementaryE_2\elementaryE_1-\elementaryE_3,
-\]
-where the second determinant uses $\lambda=(2,1)=\lambda'$.
 \name{Jonah Blasiak}, \name[Omesh Dhar Dwivedi]{Omesh Dhar Dwivedi}, and
 \name{Darij Grinberg} study Jacobi--Trudi determinants over finite fields
 \cite{BlasiakDwivediGrinberg2023}.  They compute vanishing probabilities for
@@ -1135,6 +1202,12 @@ See \cite{Macdonald1995} for the following identity:
 
 
 \section[schurSVarious]{Various topics}
+
+For the complexity of symbolically computing Schur polynomials, see
+\cite{ChauguleKumarLimayeMohapatraSheSrinivasan2023}.
+\name{Naihuan Jing} and \name{Natasha Rozhkovskaya} give generating
+functions for \hyperref[shiftedSymmetricFunctionDefinition]{shifted symmetric
+functions} \cite{JingRozhkovskaya2019}.
 
 \subsection[derivedSchur]{Derived Schur polynomials}
 

@@ -27,78 +27,408 @@ wreath Macdonald polynomial, multiline queue}
   TransformsTo & macdonaldJ | Macdonald1987 | map=integral-form rescaling \\
 \end{polydata}
 
-
-Macdonald polynomials, $\{\macdonaldP_\lambda(\xvec;q,t) \}_{\lambda}$,
-were introduced by \name{Ian Macdonald} in \cite{Macdonald1987}.  They are a
-two-parameter extension of the \hyperref[schurFunction]{Schur functions} and unify the
-\hyperref[jackP]{Jack polynomials} and
-\hyperref[hallLittlewoodP]{Hall--Littlewood polynomials}.
-For column partitions one has
-$\macdonaldP_{(1^r)}(\xvec;q,t)=\elementaryE_r(\xvec)$.
-
+\name{Ian Macdonald} introduced $\macdonaldP_\lambda(\xvec;q,t)$ as a
+two-parameter generalization of the \hyperref[schurFunction]{Schur functions}
+\cite{Macdonald1987}. In the monic normalization $\macdonaldP_\lambda$,
+the coefficient of $\monomial_\lambda$ is $1$. In the
+\hyperref[macdonaldJ]{integral form $\macdonaldJ_\lambda$}, it is a
+product with one factor for each box of $\lambda$.
 The master's thesis by \name{Robin Langer} \cite{Langer2009} gives an overview.
-\name{Laura Colmenarejo} and \name{Arun Ram} suggest the term
-\defin{bosonic Macdonald polynomials}\label{bosonicMacdonaldPolynomial},
-while the
-\hyperref[macdonaldE]{nonsymmetric Macdonald polynomials}
-are called
-\defin{electronic Macdonald polynomials}\label{electronicMacdonaldPolynomial},
-see \cite{ColmenarejoRam2022x}.
-\name{Laura Colmenarejo}, \name{Charles F. Dunkl}, and
-\name{Jean-Gabriel Luque} compare vector-valued and highest-weight Jack and
-Macdonald polynomials \cite{ColmenarejoDunklLuque2019x}.  Their results
-study when projections from vector-valued Jack or Macdonald polynomials
-commute with the relevant symmetric-group, Hecke-algebra, and Cherednik
-operator actions.
 
-\name{Alice Guionnet} and \name{Jiaoyang Huang} study large-variable
-asymptotics of skew Macdonald and Jack polynomials
-\cite{GuionnetHuang2026}.  Their results characterize logarithmic limits by
-variational problems, using a large-deviation principle for
-$\theta$-analogues of non-intersecting Bernoulli random walks.  At
-$\theta=1$ this recovers the lozenge-tiling variational picture of
-\name{Henry Cohn}, \name{Richard Kenyon}, and \name{James Propp}.
+\subsection[macdonaldPUniqueDefinition]{Inner product and monic normalization}
 
-The \hyperref[koornwinderPolynomial]{Koornwinder polynomials} are the universal
-classical-type Macdonald family.  Their symmetric, nonsymmetric, and relative
-versions, together with rhombic-staircase and compressed set-valued tableau
-formulas, are discussed on their own page
-\cite{CorteelMandelshtamWilliams2024,ColmenarejoGagnonRam2026x}.
-\name{Grigori Olshanski} relates Macdonald polynomials to an extended
-Gelfand--Tsetlin graph \cite{Olshanski2021}.  This puts Macdonald-positive
-kernels and coherent systems into the branching-graph framework.
-\name{Vadim Gorin} proves the corresponding law of large numbers for every
-normalized Macdonald-nonnegative specialization when $0\leq q,t<1$
-\cite[Thm.~1.1]{Gorin2026x}.  If $(\alpha_i)$ and $(\beta_j)$ are the
-parameters of the specialization and $\lambda$ is sampled from its coherent
-measure on partitions of $n$, then
+We work over $\setQ(q,t)$. We define the
+\defin{Macdonald inner product}\label{macdonaldInnerProduct}
+on the \hyperref[powerSum]{power sums} by
 \[
-  \frac{\lambda_i}{n}\longrightarrow\alpha_i,
-  \qquad
-  \frac{\lambda'_j}{n}\longrightarrow\beta_j
+  \langle \powerSum_\lambda,\powerSum_\mu \rangle_{q,t}
+  = \delta_{\lambda\mu} z_\lambda
+  \prod_{i=1}^{\length(\lambda)}
+  \frac{1-q^{\lambda_i}}{1-t^{\lambda_i}},
 \]
-almost surely for every $i,j$.  More strongly, the row and column frequencies
-converge uniformly with exponentially small deviation probability.  This
-gives the probabilistic interpretation of the parameters that was previously
-known in the Schur, Jack, and Hall--Littlewood specializations.
-\name{Jaeseong Oh} studies cyclic sieving phenomena built from Macdonald
-polynomials \cite{Oh2022}.
-\name{Shinji Koshida} studies observables of periodic Macdonald processes
-using free field theory \cite{Koshida2021}.
-\name{Rekha Biswal}, \name{Vyjayanthi Chari}, \name{Peri Shereen}, and
-\name{Jeffrey Wand} define symmetric polynomials $G_{\nu,\lambda}(\xvec;q)$
-whose $\lambda=0$ specialization is a specialized Macdonald polynomial and
-whose $\nu=0$ specialization is the graded character of a level-two
-Demazure module for affine $\mathfrak{sl}_{n+1}$
-\cite{BiswalChariShereenWand2019x}.  They prove
-\hyperref[schurPositiveDefinition]{Schur positivity} under
-natural hypotheses and express the family through Macdonald polynomials.
-\name{Jimmy He} constructs a characteristic map for the symmetric space of
-symplectic forms over a finite field \cite{He2020}.  Under this map the
-spherical functions are sent to Macdonald polynomials with parameters
-$(q,q^2)$, and the construction gives
-\hyperref[schurPositiveDefinition]{Schur-positivity} results for skew Macdonald
-polynomials at these parameters.
+where \hyperref[prelimPartitionStatistics]{$z_\lambda$} equals
+$\prod_{j\geq 1}j^{m_j}m_j!$ if $m_j$ parts of $\lambda$ equal $j$.
+At $q=t$ we recover the \hyperref[hallInnerProduct]{Hall inner product}.
+
+The \defin{Macdonald polynomials}\label{macdonaldPolynomialDefinition}
+$\macdonaldP_\lambda=\macdonaldP_\lambda(\xvec;q,t)$ form the unique
+orthogonal basis with the following triangular expansion in the
+\hyperref[monomial]{monomial basis} \cite[Thm.~2.3]{Macdonald1987}.
+\[
+  \macdonaldP_\lambda =
+  \monomial_\lambda + \sum_{\mu \prec \lambda}
+  \eta_{\lambda\mu}(q,t)\monomial_\mu.
+\]
+Here $\mu \prec \lambda$ means that $\mu$ is strictly below $\lambda$ in
+\hyperref[dominanceOrder]{dominance order}. Orthogonality means that
+$\langle \macdonaldP_\lambda,\macdonaldP_\mu \rangle_{q,t}=0$
+whenever $\lambda\ne\mu$. Since $(1^r)$ is the least partition of $r$,
+we have $\macdonaldP_{(1^r)}=\monomial_{(1^r)}=\elementaryE_r$.
+
+\begin{example}[Degree three]
+\label{macdonaldPDegreeThree}
+We abbreviate $(2,1)$ to $21$ and $(1,1,1)$ to $111$.
+Since $111\prec 21\prec 3$, we have
+$\macdonaldP_{21}=\monomial_{21}+C(q,t)\monomial_{111}$.
+Orthogonality to $\macdonaldP_{111}=\monomial_{111}$ gives
+\[
+  C(q,t) =
+  -\frac{\langle \monomial_{21},\monomial_{111}\rangle_{q,t}}
+        {\langle \monomial_{111},\monomial_{111}\rangle_{q,t}}.
+\]
+To evaluate the quotient, we use
+\begin{align*}
+  \monomial_{21} &= \powerSum_2\powerSum_1-\powerSum_3,\\
+  6\monomial_{111} &= \powerSum_1^3-3\powerSum_2\powerSum_1+2\powerSum_3.
+\end{align*}
+The power sums are orthogonal, so with $u_j=(1-q^j)/(1-t^j)$ we obtain
+\begin{align*}
+ C(q,t)&=\frac{6(u_1u_2+u_3)}{u_1^3+3u_1u_2+2u_3}\\
+       &=\frac{(1-t)(2+q+t+2qt)}{1-qt^2}.
+\end{align*}
+The three expansions are
+\begin{align*}
+  \macdonaldP_{111} &= \monomial_{111},\\
+  \macdonaldP_{21} &= \monomial_{21}+C(q,t)\monomial_{111},\\
+  \macdonaldP_3 &= \monomial_3
+    +\frac{(1+q+q^2)(1-t)}{1-q^2t}\monomial_{21}\\
+  &\quad +\frac{(1+q)(1+q+q^2)(1-t)^2}
+     {(1-qt)(1-q^2t)}\monomial_{111}.
+\end{align*}
+The monomial $x_1x_2x_3$ occurs once in $\monomial_{111}$ and never in
+$\monomial_{21}$. Its coefficient in $\macdonaldP_{21}$ is therefore
+$C(q,t)$. We can also recover it by adding the weights of
+\hyperref[macdonaldPQueueExample]{six multiline queues}.
+\end{example}
+
+For general shapes the \hyperref[macdonaldPTableauFormula]{tableau formula}
+lets us compute monomial coefficients without orthogonalizing the basis.
+
+\subsection[macdonaldPQueues]{Multiline queues}
+
+In the multiline queue formula, each ball in column $j$ contributes $x_j$. The powers of $q$ and $t$
+come from the way we pair balls in consecutive rows.
+
+Let $\lambda$ be a partition with at most $n$ parts. We draw $n$ columns
+on a cylinder, so that column $1$ follows column $n$.
+Number the rows from the bottom. In row $r$, with $1\leq r\leq \lambda_1$, we place $\lambda'_r$ balls
+in distinct columns, where $\lambda'$ is the conjugate partition.
+A placement together with the following pairings forms a
+\hyperref[multilineQueueMacdonald]{multiline queue} $Q$. We work from
+the top row down. Each ball is free until chosen as a partner.
+
+\begin{itemize}
+\item In row $r$, give each unlabelled ball the label $r$.
+If $r=1$, we are done.
+\item Take the labels $i$ in decreasing order. For each label, first
+pair every ball of label $i$ with the ball immediately below it if that
+ball is still free. These vertical pairs have weight $1$.
+\item For the remaining balls of label $i$, proceed from right to left.
+Choose any free ball in row $r-1$ as partner. In both steps, each
+partner takes the label $i$.
+\end{itemize}
+
+For a nonvertical pair, let $f$ be the number of free balls in row $r-1$
+just before the choice. Moving to the right from the upper ball, we pass
+$s$ free balls before reaching the chosen partner. Put $a=i-r+1$.
+The pair contributes
+\[
+  \frac{(1-t)t^s}{1-q^a t^f}
+  \begin{cases}
+    q^a & \text{if we wrap around},\\
+    1   & \text{otherwise}.
+  \end{cases}
+\]
+Multiply these factors and the column weights to obtain $\operatorname{wt}(Q)$.
+Summing over all placements and pairings gives
+\[
+  \macdonaldP_\lambda(x_1,\dotsc,x_n;q,t)
+    = \sum_Q \operatorname{wt}(Q),
+\]
+by \name{Sylvie Corteel}, \name{Olya Mandelshtam} and \name{Lauren Williams}
+\cite[Defs.~1.5, 1.7 and~1.9, Thm.~1.11]{CorteelMandelshtamWilliams2018x}.
+
+\begin{example}[The coefficient of $x_1x_2x_3$ in $\macdonaldP_{(2,1)}$]
+\label{macdonaldPQueueExample}
+We place one ball in the top row and two in the bottom row.
+To obtain $x_1x_2x_3$ we need one ball in each column. We choose
+the column of the top ball and then one of the two lower balls as
+its partner. Both get the label $2$. The remaining ball gets the label $1$.
+Here $i=r=2$, so $a=1$, and both lower balls are free, so $f=2$.
+Each of the six weights thus contains the factor
+\[
+  x_1x_2x_3\,\frac{1-t}{1-qt^2}.
+\]
+The diagrams show the remaining factors.
+
+\begin{figure}
+\svgimg{svg-images/macdonald-queues-21.svg}{Six two-row queues, grouped by
+the column of the top ball. Choosing the first available ball gives factors
+1, 1, q. Choosing the second gives t, qt, qt. Dashed arrows wrap around.}
+\end{figure}
+
+In the upper three diagrams we take the first available ball.
+In the lower three we skip one ball, giving a factor $t$.
+Each dashed arrow crosses the seam and contributes $q$.
+For instance, in the lower middle diagram we start in column $2$,
+skip the ball in column $3$ and wrap around to column $1$.
+The resulting factor is $qt$. The upper row contributes $1+1+q$,
+and the lower row contributes $t+qt+qt$. Restoring the common factor,
+we obtain the coefficient of $x_1x_2x_3$,
+\[
+ \frac{1-t}{1-qt^2}(2+q+t+2qt).
+\]
+This is $C(q,t)$ from the \hyperref[macdonaldPDegreeThree]{monomial expansion}.
+At $t=0$ only the upper three diagrams remain, as in the
+\hyperref[ferrariMartinPairingAlgorithm]{Ferrari--Martin pairing}.
+\end{example}
+
+\subsection[macdonaldPProperties]{Specializations}
+
+We specialize both $\macdonaldP_\lambda$ and the coefficient $C(q,t)$
+of $x_1x_2x_3$ in $\macdonaldP_{(2,1)}$ \cite[Sec.~2]{Macdonald1987}.
+
+At $q=t$ we obtain the \hyperref[schurS]{Schur functions}
+$\macdonaldP_\lambda(\xvec;t,t)=\schurS_\lambda(\xvec)$. In degree three,
+\[
+ C(t,t)=\frac{2(1-t)(1+t+t^2)}{1-t^3}=2.
+\]
+This counts the \hyperref[standardYoungTableau]{standard Young tableaux}
+of shape $(2,1)$.
+
+At $q=0$ we obtain the \hyperref[hallLittlewoodP]{Hall--Littlewood $P$ polynomials}
+$\macdonaldP_\lambda(\xvec;0,t)=\hallLittlewoodP_\lambda(\xvec;t)$.
+In the \hyperref[macdonaldPQueueExample]{six diagrams}, only the three
+arrows that do not wrap around contribute. Their factors are $1,1,t$, so
+\[
+ C(0,t)=(1-t)(2+t)=2-t-t^2.
+\]
+
+For $a>0$, set $q=t^a$ and let $t\to1$. Each factor
+$(1-t^{aj})/(1-t^j)$ in the inner product tends to $a$.
+This gives the \hyperref[jackP]{Jack $P$ polynomials}
+\[
+ \lim_{t\to1}\macdonaldP_\lambda(\xvec;t^a,t)=\jackP_\lambda(\xvec;a).
+\]
+In $C(t^a,t)$, the six weights after removing the common factor all
+tend to $1$. Since $(1-t^{a+2})/(1-t)\to a+2$, we get
+\[
+ \lim_{t\to1} C(t^a,t)=\frac{6}{a+2}.
+\]
+For the \hyperref[macdonaldJ]{integral form}, we also divide by
+$(1-t)^{|\lambda|}$ before taking the limit.
+
+\subsection[macdonaldPTableauFormula]{Tableau formula}
+
+The classical tableau formula \cite{Macdonald1987,Macdonald1995} assigns a
+weight to each horizontal strip of a
+\hyperref[prelimTableaux]{semistandard Young tableau}.
+For a strip $\lambda/\mu$ (at most one box in each column), let
+$R_{\lambda/\mu}$ be the union of the rows of $\lambda$ meeting the strip
+and $C_{\lambda/\mu}$ the union of the columns meeting it.
+For $s=(i,j)\in\mu$, the arm length $\arm_\mu(s)=\mu_i-j$ counts
+boxes to its right, and the leg length $\leg_\mu(s)=\mu'_j-i$ counts
+boxes below it. We set
+\[
+\psi_{\lambda/\mu}(q,t) \coloneqq
+\prod_{\substack{ s \in R_{\lambda/\mu} \setminus C_{\lambda/\mu} }}
+\frac{b_{\mu}(s;q,t)}{b_{\lambda}(s;q,t)}
+\]
+where
+\[
+b_{\mu}(s;q,t) \coloneqq
+\begin{cases}
+\frac{ 1-q^{\arm_\mu(s)}t^{1+\leg_\mu(s)}  }{ 1-q^{1+\arm_\mu(s)}t^{\leg_\mu(s)} }
+&\text{if $s\in \mu$} \\
+1 &\text{otherwise}.
+\end{cases}
+\]
+
+\begin{example*}[Computation of $\psi_{\lambda/\mu}(q,t)$]
+Let $\lambda=(8,5,5,1)$ and $\mu=(6,5,2)$.
+It suffices to take the product over the boxes that lie both in $\mu$ and in
+$R_{\lambda/\mu} \setminus C_{\lambda/\mu}$.
+The three such boxes are $(1,2)$, $(1,6)$, and $(3,2)$, marked in the figure.
+\begin{figure}
+\begin{ytableau}
+*(lightblue) & \ast & *(lightblue) & *(lightblue) & *(lightblue) & \ast & *(gray) & *(gray)\\
+*(lightblue) & *(lightblue) & *(lightblue) & *(lightblue) & *(lightblue) \\
+*(lightblue) & \ast &  *(gray) & *(gray)& *(gray) \\
+*(gray)
+\end{ytableau}
+\end{figure}
+We then have
+\[
+b_{\mu}((1,2);q,t) = \frac{1-q^{4}t^{1+2}}{1-q^{1+4}t^{2}} \qquad
+b_{\lambda}((1,2);q,t) = \frac{1-q^{6}t^{1+2}}{1-q^{1+6}t^{2}}.
+\]
+\[
+b_{\mu}((1,6);q,t) = \frac{1-q^{0}t^{1+0}}{1-q^{1+0}t^{0}} \qquad
+b_{\lambda}((1,6);q,t) = \frac{1-q^{2}t^{1+0}}{1-q^{1+2}t^{0}}.
+\]
+\[
+b_{\mu}((3,2);q,t) = \frac{1-q^{0}t^{1+0}}{1-q^{1+0}t^{0}} \qquad
+b_{\lambda}((3,2);q,t) = \frac{1-q^{3}t^{1+0}}{1-q^{1+3}t^{0}}.
+\]
+In total, $\psi_{\lambda/\mu}(q,t)$ is given by
+\[
+\frac{(1-q^{4}t^{3})}{(1-q^{5}t^{2})}
+\frac{(1-q^{7}t^{2})}{(1-q^{6}t^{3})}
+\frac{(1-t)}{(1-q)}
+\frac{(1-q^{3})}{(1-q^{2}t)}
+\frac{(1-t)}{(1-q)}
+\frac{(1-q^{4})}{(1-q^{3}t)}.
+\]
+\end{example*}
+
+For $\mu,\nu\vdash n$ and $T\in\SSYT(\mu,\nu)$, let $\lambda^j$ be the
+shape formed by the entries at most $j$ in $T$. The entries equal to
+$j$ form a horizontal strip $\lambda^j/\lambda^{j-1}$. Putting
+\[
+  \psi_T(q,t) \coloneqq
+  \prod_{j=1}^n \psi_{\lambda^j/\lambda^{j-1}}(q,t),
+\]
+we have
+\[
+\macdonaldP_{\mu}(\xvec;q,t)
+=
+\sum_{\nu \vdash n} \monomial_\nu(\xvec)
+\sum_{T \in \SSYT(\mu,\nu)}  \psi_{T}(q,t).
+\]
+At $q=t$, every factor $b_\mu(s;q,t)$ is $1$. Thus every tableau has
+weight $1$, giving the Schur polynomial $\schurS_\mu(\xvec)$.
+
+\name{Olya Mandelshtam} gives a more compact tableau formula for the symmetric
+Macdonald polynomials $\macdonaldP_\lambda(\xvec;q,t)$ using coquinv-sorted
+non-attacking tableaux and probabilistic operators
+\cite{Mandelshtam2024x}.  The formula has fewer terms than the classical
+tableau formula. A bijection relates its tableaux to
+\hyperref[macdonaldPQueues]{multiline queues}. In the Jack limit we recover
+the Knop--Sahi formula for Jack polynomials.
+
+\name{Emma Yu Jin} and \name{Xiaowei Lin} use superization formulas for
+\hyperref[modifiedMacdonaldPolynomial]{modified Macdonald polynomials} to derive two formulas for
+$\macdonaldP_\lambda(\xvec;q,t)$ \cite[Thms.~1.3--1.4]{JinLin2026x}.
+The first formula sums over non-attacking tableaux of the transposed
+diagram with increasing top row. The second compresses this sum by using
+sorted non-attacking tableaux and a product of $t$-multinomial coefficients.
+When $\lambda$ has repeated parts, this second formula has the fewest
+summands among those compared in the paper. It also gives an explicit
+expression in $q$ and $t$ for each monomial coefficient
+$[\monomial_\mu]\macdonaldP_\lambda$.
+
+\subsection[macdonaldPEigenvectors]{Eigenvector characterization}
+
+In $n$ variables, the \defin{Macdonald difference operator}\label{macdonaldDifferenceOperator}
+is
+\[
+D
+=
+\sum_{i=1}^n
+\prod_{j \neq i} \left( \frac{tx_i-x_j}{x_i-x_j} \right) T_{q,x_i}
+\]
+where $T_{q,x_i}$ replaces $x_i$ by $qx_i$. For $\length(\lambda)\leq n$,
+the eigenvalue equation
+\[
+ D\macdonaldP_\lambda =
+ \left(\sum_{i=1}^n q^{\lambda_i}t^{n-i}\right)\macdonaldP_\lambda
+\]
+together with $[\monomial_\lambda]\macdonaldP_\lambda=1$ characterizes
+$\macdonaldP_\lambda$ \cite[Sec.~2]{Macdonald1987}. Here we pad $\lambda$
+with zeros to length $n$.
+For a determinantal construction, see \cite{LapointeLascouxMorse1998}.
+
+\subsection[macdonaldPFromE]{From nonsymmetric Macdonald $E$ polynomials}
+
+\name{Laura Colmenarejo} and \name{Arun Ram} call the symmetric
+$\macdonaldP_\lambda$ \defin{bosonic Macdonald polynomials}\label{bosonicMacdonaldPolynomial}
+and the \hyperref[macdonaldE]{nonsymmetric $\macdonaldE_\gamma$}
+\defin{electronic Macdonald polynomials}\label{electronicMacdonaldPolynomial}
+\cite{ColmenarejoRam2022x}.
+
+Let $\gamma$ run over the distinct rearrangements of $\lambda$ padded to
+length $n$, and let $\lambda^\circ$ be the weakly increasing rearrangement.
+In the column diagrams of \name{Jim Haglund},
+\name{Mark Haiman} and \name{Nicholas Loehr}, the parts give column
+heights. Their expansion \cite[Prop.~5.3.1]{HaglundHaimanLoehr2008} is
+\begin{equation*}
+\macdonaldP_\lambda(\xvec;q,t)
+=
+\prod_{u \in \lambda^\circ} \left(1- q^{1+\leg(u)}t^{\arm(u)}\right)
+\sum_{\gamma \sim \lambda}
+\frac{ \macdonaldE_{\gamma}(x_1,\dotsc,x_n;q^{-1},t^{-1})}{
+\prod_{v \in \gamma} \left(1- q^{1+\leg(v)}t^{\arm(v)}\right)
+}.
+\end{equation*}
+
+Using \hyperref[macdonaldEperm]{permuted-basement Macdonald polynomials},
+we can write the same expansion as
+\begin{equation*}
+\macdonaldP_\lambda(\xvec;q,t)
+=
+\prod_{u \in \lambda^\circ} \left(1- q^{1+\leg(u)}t^{\arm(u)}\right)
+\sum_{\gamma \sim \lambda}
+\frac{ \macdonaldE^{id}_{\gamma}(x_1,\dotsc,x_n;q,t)}{
+\prod_{v \in \gamma} \left(1- q^{1+\leg(v)}t^{\arm(v)}\right)
+},
+\end{equation*}
+since we have the relation
+$\macdonaldE^{id}_{\gamma}(x_1,\dotsc,x_n;q,t)
+= \macdonaldE_{\gamma}(x_n,\dotsc,x_1;q^{-1},t^{-1})$.
+
+In the conventions of \cite[Eq.~(2.1)]{ColmenarejoRam2022x}, symmetrization gives
+\begin{equation*}
+\macdonaldP_\lambda(\xvec;q,t) = \frac{1}{W_\lambda(t)}
+\sum_{w \in \symS_n} w \left( \macdonaldE_{\lambda}(\xvec;q,t)
+\prod_{i \lt j} \frac{x_i - t x_j}{x_i - x_j}
+\right),
+\end{equation*}
+where $W_\lambda(t)$ is a normalization constant, so that
+$[x^{\lambda}] \macdonaldP_\lambda =1$.
+Compare this with the formula for
+\hyperref[hallLittlewoodP]{Hall--Littlewood polynomials}, obtained as
+$q\to 0$.
+
+An analogous formula holds for any fixed basement
+\cite[Thm.~29]{Alexandersson2015gbMacdonald}.
+
+\subsection[macdonaldPMultiplicityOne]{Macdonald products and multiplicity one}
+
+We define the
+\defin{Macdonald Littlewood--Richardson coefficients}\label{macdonaldLittlewoodRichardsonCoefficient}
+by
+\[
+  \macdonaldP_\lambda\macdonaldP_\mu
+  = \sum_\nu f_{\lambda,\mu}^{\nu}(q,t)\macdonaldP_\nu.
+\]
+At $q=t$ we have $f_{\lambda,\mu}^{\nu}(t,t)=c_{\lambda,\mu}^{\nu}$,
+the ordinary \hyperref[littlewoodRichardsonCoefficient]{Littlewood--Richardson coefficient}.
+
+When $c_{\lambda,\mu}^{\nu}=1$,
+\name{Nikita Safonkin} announces a product formula for
+$f_{\lambda,\mu}^{\nu}(q,t)$ \cite[Thm.~5]{Safonkin2026Macdonald}.
+The formula expresses this coefficient as a quotient of products of
+factors $1-q^i t^j$ with $i,j\geq0$ and $i+j>0$, as predicted by the
+Macdonald analogue of \name{Richard Stanley}'s conjecture.
+
+For two rectangles $\lambda$ and $\mu$, Safonkin proves the full expansion
+of $\macdonaldP_\lambda\macdonaldP_\mu$
+\cite[Thm.~2]{Safonkin2026Rectangles}. The partitions $\nu$ that occur are
+exactly those in $\schurS_\lambda\schurS_\mu$, and each nonzero
+coefficient has the product form above. As an application, he evaluates
+an integral of Macdonald polynomials, proving a conjecture of
+\name{Eric M. Rains} \cite[Cor.~4]{Safonkin2026Rectangles}.
+Safonkin credits discussions with ChatGPT for the formula and its proof.
+
+\name{Konstantin Matveev} and \name{Yuchen Wei} prove a factorization
+formula under the hypothesis that the \hyperref[kostkaCoefficient]{Kostka number}
+$K_{\mu,\nu-\lambda}$ equals $1$ \cite{MatveevWei2023x}.
+
+\name{Ryan Mickler} constructs a Macdonald Lax operator with an orthogonal
+eigenbasis indexed by partitions and addable corners, and derives a box-sum
+identity for Macdonald Littlewood--Richardson coefficients
+\cite{Mickler2026Lax}. A two-parameter strengthening, proved using Warnaar's
+product formula, gives weighted linear relations among these coefficients.
 
 \subsection[macdonaldPqq2]{The $(q,q^2)$ finite-field specialization}
 
@@ -115,9 +445,10 @@ polynomials at these parameters.
   PositiveIn & schurS | He2020 | scope=skew coefficients after evaluation at odd prime powers \\
 \end{polydata}
 
-The specialization $t=q^2$ is distinguished by He's characteristic map for
-the symmetric space of symplectic forms over a finite field.  If $q$ is an odd
-prime power, the Schur coefficient
+\name{Jimmy He} constructs a characteristic map for the symmetric space of
+symplectic forms over a finite field \cite{He2020}.  Under this map the
+spherical functions are sent to Macdonald polynomials with parameters
+$(q,q^2)$. If $q$ is an odd prime power, the Schur coefficient
 \[
   \left\langle
     \macdonaldP_{\lambda/\mu}(\xvec;q,q^2),\schurS_\nu
@@ -143,97 +474,38 @@ and hence
 \]
 which is positive for positive real $q$, in particular for odd prime powers.
 
-\subsection[macdonaldPCreationCharacters]{Creation formula and Macdonald characters}
+\subsection[macdonaldPAsymptotics]{Macdonald processes and asymptotics}
 
-\name{Houcine Ben Dali} and \name{Michele D'Adderio} introduce an operator
-$\Gamma$ whose positive modes successively create the integral-form Macdonald
-polynomial $\macdonaldJ_\lambda$ from $1$
-\cite[Thms.~1.1--1.2]{DaliDAdderio2024x}.  The formula exposes the dependence
-on $\lambda$ through the alphabet $(q^{\lambda_1},q^{\lambda_2},\dotsc)$ and
-connects the Bergeron--Garsia--Haiman--Tesler operator viewpoint with
-\hyperref[macdonaldPi]{shifted Macdonald polynomials}.
-
-The same construction defines
-\defin{two-parameter Macdonald characters}\label{macdonaldCharacter}.
-They are \hyperref[shiftedSymmetricFunctionDefinition]{shifted symmetric functions} and form a basis of the shifted symmetric
-functions \cite[Thm.~1.5 and Cor.~4.4]{DaliDAdderio2024x}; they are also
-characterized by their degree, vanishing on sufficiently small \hyperref[youngDiagram]{Young diagrams},
-and top homogeneous component \cite[Thm.~4.5]{DaliDAdderio2024x}.
-After the reparametrization $q=1+\gamma\alpha$ and $t=1+\gamma$, their
-$\gamma\to0$ limit recovers \hyperref[jackCharacters]{Jack characters}
-\cite[Prop.~5.4]{DaliDAdderio2024x}.
-
-The associated positivity statements are conjectural.  In particular, the
-paper proposes two-parameter extensions of the Goulden--Jackson
-Matchings--Jack conjecture and $b$-conjecture
-\cite[Conjs.~7--8]{DaliDAdderio2024x}; setting $\gamma=0$ returns their Jack
-counterparts.
-
-
-\subsection[macdonaldPUniqueDefinition]{Inner product characterization}
-
-Let $\langle \cdot , \cdot \rangle_{q,t}$ denote the
-\defin{Macdonald inner product}\label{macdonaldInnerProduct} on symmetric
-functions such that
+\name{Grigori Olshanski} relates Macdonald polynomials to an extended
+Gelfand--Tsetlin graph \cite{Olshanski2021}.  This puts Macdonald-positive
+kernels and coherent systems into the branching-graph framework.
+\name{Vadim Gorin} proves the corresponding law of large numbers for every
+normalized Macdonald-nonnegative specialization when $0\leq q,t<1$
+\cite[Thm.~1.1]{Gorin2026x}.  If $(\alpha_i)$ and $(\beta_j)$ are the
+parameters of the specialization and $\lambda$ is sampled from its coherent
+measure on partitions of $n$, then
 \[
-\langle \powerSum_\lambda , \powerSum_\mu \rangle_{q,t}
-=
-z_\lambda \delta_{\lambda\mu}
-\prod_{i=1}^{\length(\lambda)}
-\frac{1-q^{\lambda_i}}{1-t^{\lambda_i}} .
+  \frac{\lambda_i}{n}\longrightarrow\alpha_i,
+  \qquad
+  \frac{\lambda'_j}{n}\longrightarrow\beta_j
 \]
-Note that at $q=t=0$, we recover the standard Hall inner product.
+almost surely for every $i,j$.  More strongly, the row and column frequencies
+converge uniformly with exponentially small deviation probability.  This
+gives the probabilistic interpretation of the parameters that was previously
+known in the Schur, Jack, and Hall--Littlewood specializations.
 
-The \defin{Macdonald polynomials}\label{macdonaldPolynomialDefinition}
-$\macdonaldP_\lambda(\xvec;q,t)$ are
-defined as the unique family of polynomials
-such that
-\begin{equation*}
-\macdonaldP_\lambda(\xvec;q,t) =
-\monomial_\lambda(\xvec) + \sum_{\mu \prec \lambda}
-\eta_{\lambda\mu} \monomial_\mu(\xvec)
-\end{equation*}
-and $\langle \macdonaldP_\lambda, \macdonaldP_\mu \rangle_{q,t}=0$
-whenever $\lambda \neq \mu$.
-Here, $\prec$ denotes the \hyperref[dominanceOrder]{dominance order on partitions}.
+\name{Shinji Koshida} studies observables of periodic Macdonald processes
+using free field theory \cite{Koshida2021}.
 
-\begin{example*}[Macdonald polynomials for $\lambda \vdash 3$]
-For degree $3$, the monomial expansions are
-\begin{align*}
-\macdonaldP_{111}(\xvec;q,t) &= \monomial_{111} \\
-\macdonaldP_{21}(\xvec;q,t) &=
-\monomial_{21}
-+  \frac{(t-1) (2 q t+q+t+2)}{q t^2-1} \monomial_{111} \\
-\macdonaldP_{3}(\xvec;q,t) &=
-\monomial_{3}
-+ \frac{\left(q^2+q+1\right)(t-1)}{q^2 t-1} \monomial_{21} \\
-&\phantom{=}
-+ \frac{(q+1) \left(q^2+q+1\right) (t-1)^2}
-{(q t-1)\left(q^2 t-1\right)} \monomial_{111}
-\end{align*}
-\end{example*}
+\name{Alice Guionnet} and \name{Jiaoyang Huang} study large-variable
+asymptotics of skew Macdonald and Jack polynomials
+\cite{GuionnetHuang2026}.  Their results characterize logarithmic limits by
+variational problems, using a large-deviation principle for
+$\theta$-analogues of non-intersecting Bernoulli random walks.  At
+$\theta=1$ this recovers the lozenge-tiling variational picture of
+\name{Henry Cohn}, \name{Richard Kenyon}, and \name{James Propp}.
 
-This characterization is not efficient for actual computation.  The
-\hyperref[macdonaldPTableauFormula]{tableau formula} below is usually more practical.
-
-\subsection[macdonaldPEigenvectors]{Eigenvector characterization}
-
-The Macdonald polynomials can also be characterized as eigenvectors
-to a certain \defin{Macdonald difference operator}\label{macdonaldDifferenceOperator}
-$D$, see \cite{Macdonald1987}.
-The operator $D$ is given as
-\[
-D
-=
-\sum_{i=1}^n
-\prod_{j \neq i} \left( \frac{tx_i-x_j}{x_i-x_j} \right) T_{q,x_i}
-\]
-where
-$T_{q,x_i} f(x_1,\dotsc,x_n)
-= f(x_1,\dotsc,x_{i-1},qx_i,x_{i+1},\dotsc,x_n)$.
-
-Macdonald polynomials can also be produced via determinants;
-see \cite{LapointeLascouxMorse1998}.
+\subsection[macdonaldPPartialSymmetry]{Partial symmetry}
 
 \name{Philip Schlösser} studies
 \defin{intermediate Macdonald polynomials}\label{intermediateMacdonaldPolynomial},
@@ -308,233 +580,26 @@ Macdonald polynomials by combining antisymmetrization and $t$-symmetrization.
 They prove an evaluation symmetry extending the usual Macdonald symmetry, and
 derive Pieri rules for multiplication by elementary symmetric functions.
 
+\subsection[macdonaldPRepresentations]{Representations and other root systems}
 
+\name{Laura Colmenarejo}, \name{Charles F. Dunkl}, and
+\name{Jean-Gabriel Luque} compare vector-valued and highest-weight Jack and
+Macdonald polynomials \cite{ColmenarejoDunklLuque2019x}.  Their results
+study when projections from vector-valued Jack or Macdonald polynomials
+commute with the relevant symmetric-group, Hecke-algebra, and Cherednik
+operator actions.
 
-\subsection[macdonaldPTableauFormula]{Tableau formula}
+\name{Rekha Biswal}, \name{Vyjayanthi Chari}, \name{Peri Shereen}, and
+\name{Jeffrey Wand} define symmetric polynomials $G_{\nu,\lambda}(\xvec;q)$
+whose $\lambda=0$ specialization is a specialized Macdonald polynomial and
+whose $\nu=0$ specialization is the graded character of a level-two
+Demazure module for affine $\mathfrak{sl}_{n+1}$
+\cite{BiswalChariShereenWand2019x}.  They prove
+\hyperref[schurPositiveDefinition]{Schur positivity} under
+natural hypotheses and express the family through Macdonald polynomials.
 
-The classical tableau formula expresses Macdonald polynomials as a sum over
-tableaux; see \cite{Macdonald1987} and \cite{Macdonald1995}.
-We first need to introduce some notation.
-Given $\lambda/\mu$, let $R_{\lambda/\mu}$ and $C_{\lambda/\mu}$ be the set of
-rows and columns, respectively, containing some box of $\lambda/\mu$.
-
-When $\lambda/\mu$ is a \emph{horizontal strip} (no two boxes in the same column),
-we define $\psi_{\lambda/\mu}(q,t)$ as the following product.
-Set
-\[
-\psi_{\lambda/\mu}(q,t) \coloneqq
-\prod_{\substack{ s \in R_{\lambda/\mu} \setminus C_{\lambda/\mu} }}
-\frac{b_{\mu}(s;q,t)}{b_{\lambda}(s;q,t)}
-\]
-where
-\[
-b_{\mu}(s;q,t) \coloneqq
-\begin{cases}
-\frac{ 1-q^{\arm_\mu(s)}t^{1+\leg_\mu(s)}  }{ 1-q^{1+\arm_\mu(s)}t^{\leg_\mu(s)} }
-&\text{if $s\in \mu$} \\
-1 &\text{otherwise}.
-\end{cases}
-\]
-
-\begin{example*}[Computation of $\psi_{\lambda/\mu}(q,t)$]
-Let $\lambda=(8,5,5,1)$ and $\mu=(6,5,2)$.
-It suffices to take the product over the boxes that lie both in $\mu$ and in
-$R_{\lambda/\mu} \setminus C_{\lambda/\mu}$.
-The three such boxes are $(1,2)$, $(1,6)$, and $(3,2)$, marked in the figure.
-\begin{figure}
-\begin{ytableau}
-*(lightblue) & \ast & *(lightblue) & *(lightblue) & *(lightblue) & \ast & *(gray) & *(gray)\\
-*(lightblue) & *(lightblue) & *(lightblue) & *(lightblue) & *(lightblue) \\
-*(lightblue) & \ast &  *(gray) & *(gray)& *(gray) \\
-*(gray)
-\end{ytableau}
-\end{figure}
-We then have
-\[
-b_{\mu}((1,2);q,t) = \frac{1-q^{4}t^{1+2}}{1-q^{1+4}t^{2}} \qquad
-b_{\lambda}((1,2);q,t) = \frac{1-q^{6}t^{1+2}}{1-q^{1+6}t^{2}}.
-\]
-\[
-b_{\mu}((1,6);q,t) = \frac{1-q^{0}t^{1+0}}{1-q^{1+0}t^{0}} \qquad
-b_{\lambda}((1,6);q,t) = \frac{1-q^{2}t^{1+0}}{1-q^{1+2}t^{0}}.
-\]
-\[
-b_{\mu}((3,2);q,t) = \frac{1-q^{0}t^{1+0}}{1-q^{1+0}t^{0}} \qquad
-b_{\lambda}((3,2);q,t) = \frac{1-q^{3}t^{1+0}}{1-q^{1+3}t^{0}}.
-\]
-In total, $\psi_{\lambda/\mu}(q,t)$ is given by
-\[
-\frac{(1-q^{4}t^{3})}{(1-q^{5}t^{2})}
-\frac{(1-q^{7}t^{2})}{(1-q^{6}t^{3})}
-\frac{(1-t)}{(1-q)}
-\frac{(1-q^{3})}{(1-q^{2}t)}
-\frac{(1-t)}{(1-q)}
-\frac{(1-q^{4})}{(1-q^{3}t)}.
-\]
-\end{example*}
-
-Now, if $T$ is a \hyperref[prelimTableaux]{semistandard Young tableau},
-we let
-\[
-\psi_{T}(q,t)
-\coloneqq
-\prod_{j=1}^n \psi_{\lambda^{j}/\lambda^{j-1}}(q,t)
-\]
-where $\lambda^{j}/\lambda^{j-1}$ is the horizontal strip determined
-by the entries with value $j$ in $T$.
-
-The tableau formula is
-\[
-\macdonaldP_{\mu}(\xvec;q,t)
-=
-\sum_{\nu \vdash n} \monomial_\nu(\xvec)
-\sum_{T \in \SSYT(\mu,\nu)}  \psi_{T}(q,t).
-\]
-
-Note that if $q=t$, this formula gives the Schur polynomial
-$\schurS_\mu(\xvec)$.
-
-\name{Olya Mandelshtam} gives a more compact tableau formula for the symmetric
-Macdonald polynomials $\macdonaldP_\lambda(\xvec;q,t)$ using coquinv-sorted
-non-attacking tableaux and probabilistic operators
-\cite{Mandelshtam2024x}.  The formula has fewer terms than the classical
-tableau formula. A bijection relates its tableaux to
-\hyperref[macdonaldPQueues]{multiline queues}. In the limit we recover
-the Knop--Sahi formula for Jack polynomials.
-
-\name{Emma Yu Jin} and \name{Xiaowei Lin} use superization formulas for
-\hyperref[modifiedMacdonaldPolynomial]{modified Macdonald polynomials} to derive two formulas for
-$\macdonaldP_\lambda(\xvec;q,t)$ \cite[Thms.~1.3--1.4]{JinLin2026x}.
-The first formula sums over non-attacking tableaux of the transposed
-diagram with increasing top row. The second compresses this sum by using
-sorted non-attacking tableaux and a product of $t$-multinomial coefficients.
-When $\lambda$ has repeated parts, this second formula has the fewest
-summands among those compared in the paper. It also gives an explicit
-expression in $q$ and $t$ for each monomial coefficient
-$[\monomial_\mu]\macdonaldP_\lambda$.
-
-
-\subsection[macdonaldPQueues]{Multiline queues}
-
-In the multiline queue formula, each ball in column $j$ contributes $x_j$. The powers of $q$ and $t$
-come from the way we pair balls in consecutive rows.
-
-Let $\lambda$ be a partition with at most $n$ parts. We draw $n$ columns
-on a cylinder, so that column $1$ follows column $n$.
-Number the rows from the bottom. In row $r$, with $1\leq r\leq \lambda_1$, we place $\lambda'_r$ balls
-in distinct columns, where $\lambda'$ is the conjugate partition.
-A placement together with the following pairings forms a
-\hyperref[multilineQueueMacdonald]{multiline queue} $Q$. We work from
-the top row down. Each ball is free until chosen as a partner.
-
-\begin{itemize}
-\item In row $r$, give each unlabelled ball the label $r$.
-If $r=1$, we are done.
-\item Take the labels $i$ in decreasing order. For each label, first
-pair every ball of label $i$ with the ball immediately below it if that
-ball is still free. These vertical pairs have weight $1$.
-\item For the remaining balls of label $i$, proceed from right to left.
-Choose any free ball in row $r-1$ as partner. In both steps, each
-partner takes the label $i$.
-\end{itemize}
-
-For a nonvertical pair, let $f$ be the number of free balls in row $r-1$
-just before the choice. Moving to the right from the upper ball, we pass
-$s$ free balls before reaching the chosen partner. Put $a=i-r+1$.
-The pair contributes
-\[
-  \frac{(1-t)t^s}{1-q^a t^f}
-  \begin{cases}
-    q^a & \text{if we wrap around},\\
-    1   & \text{otherwise}.
-  \end{cases}
-\]
-Multiply these factors and the column weights to obtain $\operatorname{wt}(Q)$.
-Summing over all placements and pairings gives
-\[
-  \macdonaldP_\lambda(x_1,\dotsc,x_n;q,t)
-    = \sum_Q \operatorname{wt}(Q),
-\]
-by \name{Sylvie Corteel}, \name{Olya Mandelshtam} and \name{Lauren Williams}
-\cite[Defs.~1.5, 1.7 and~1.9, Thm.~1.11]{CorteelMandelshtamWilliams2018x}.
-
-\begin{example}[The coefficient of $x_1x_2x_3$ in $\macdonaldP_{(2,1)}$]
-\label{macdonaldPQueueExample}
-We place one ball in the top row and two in the bottom row.
-To obtain $x_1x_2x_3$ we need one ball in each column. We choose
-the column of the top ball and then one of the two lower balls as
-its partner. Both get the label $2$. The remaining ball gets the label $1$.
-Here $i=r=2$, so $a=1$, and both lower balls are free, so $f=2$.
-Below each queue we give its weight after removing the common factor $x_1x_2x_3(1-t)/(1-qt^2)$.
-
-\begin{figure}
-\svgimg{svg-images/macdonald-queues-21.svg}{Six two-row queues, grouped by
-the column of the top ball. Choosing the first available ball gives factors
-1, 1, q. Choosing the second gives t, qt, qt. Dashed arrows wrap around.}
-\end{figure}
-
-In the upper three diagrams we take the first available ball.
-In the lower three we skip one ball, giving a factor $t$.
-Each dashed arrow crosses the seam and contributes $q$.
-For instance, in the lower middle diagram we start in column $2$,
-skip the ball in column $3$ and wrap around to column $1$.
-Adding the six contributions gives the coefficient
-\[
-  \frac{1-t}{1-qt^2}\bigl(2+q+t+2qt\bigr).
-\]
-At $q=t$ we get $2$, the number of \hyperref[standardYoungTableau]{standard
-Young tableaux} of shape $(2,1)$. At $t=0$ only the upper three diagrams
-remain, as in the \hyperref[ferrariMartinPairingAlgorithm]{Ferrari--Martin pairing}.
-\end{example}
-
-
-\subsection[macdonaldPFromE]{From nonsymmetric Macdonald $E$ polynomials}
-
-
-\name{Jim Haglund}, \name{Mark Haiman}, and \name{Nicholas Loehr} obtain the
-following expansion \cite[Prop.~5.3.1]{HaglundHaimanLoehr2008}:
-\begin{equation*}
-\macdonaldP_\lambda(\xvec;q,t)
-=
-\prod_{u \in \lambda} \left(1- q^{1+\leg(u)}t^{\arm(u)}\right)
-\sum_{\gamma \sim \lambda}
-\frac{ \macdonaldE_{\gamma}(x_1,\dotsc,x_n;q^{-1},t^{-1})}{
-\prod_{v \in \gamma} \left(1- q^{1+\leg(v)}t^{\arm(v)}\right)
-}.
-\end{equation*}
-The polynomial $\macdonaldE_{\gamma}(\xvec;q,t)$
-is a \hyperref[macdonaldE]{nonsymmetric Macdonald polynomial}.
-
-The same formula can also be expressed using
-\hyperref[macdonaldEperm]{permuted-basement Macdonald polynomials}:
-\begin{equation*}
-\macdonaldP_\lambda(\xvec;q,t)
-=
-\prod_{u \in \lambda} \left(1- q^{1+\leg(u)}t^{\arm(u)}\right)
-\sum_{\gamma \sim \lambda}
-\frac{ \macdonaldE^{id}_{\gamma}(x_1,\dotsc,x_n;q,t)}{
-\prod_{v \in \gamma} \left(1- q^{1+\leg(v)}t^{\arm(v)}\right)
-},
-\end{equation*}
-since we have the relation
-$\macdonaldE^{id}_{\gamma}(x_1,\dotsc,x_n;q,t)
-= \macdonaldE_{\gamma}(x_n,\dotsc,x_1;q^{-1},t^{-1})$.
-
-A related expression from \cite{ColmenarejoRam2022x} is
-\begin{equation*}
-\macdonaldP_\lambda(\xvec;q,t) = \frac{1}{W_\lambda(t)}
-\sum_{w \in \symS_n} w \left( \macdonaldE_{\gamma}(\xvec;q,t)
-\prod_{i \lt j} \frac{x_i - t x_j}{x_i - x_j}
-\right),
-\end{equation*}
-where $W_\lambda(t)$ is a normalization constant, so that
-$[x^{\lambda}] \macdonaldP_\lambda =1$.
-Compare this with the formula for
-\hyperref[hallLittlewoodP]{Hall--Littlewood polynomials}, obtained as
-$q\to 0$.
-
-In fact, an analogue of this formula exists for any fixed basement,
-see \cite[Thm.~29]{Alexandersson2015gbMacdonald}.
+\name{Jaeseong Oh} studies cyclic sieving phenomena built from Macdonald
+polynomials \cite{Oh2022}.
 
 \name{Cristian Lenart}, \name{Satoshi Naito}, \name{Fumihiko Nomoto}, and
 \name{Daisuke Sagaki} give a path model for symmetric and nonsymmetric
@@ -543,36 +608,13 @@ The model uses pseudo-quantum Lakshmibai--Seshadri paths and gives a
 counterpart of the Ram--Yip formula with less data than alcove walks.  The
 paths also carry a connected pseudo-crystal structure.
 
-\subsection[macdonaldPProperties]{Specializations}
-
-The Macdonald polynomials specialize to other families of symmetric functions:
-\begin{align*}
-\schurS_\lambda(\xvec) &= \macdonaldP_\lambda(\xvec;q,q), \\
-\hallLittlewoodP_\lambda(\xvec;t) &= \macdonaldP_\lambda(\xvec;0,t), \\
-\jackP_\lambda(\xvec;a) &= \lim_{t \to 1} \macdonaldP_\lambda(\xvec;t^a,t).
-\end{align*}
-
-
-\subsection[macdonaldPMultiplicityOne]{Products with Littlewood--Richardson coefficient one}
-
-Write $f_{\lambda,\mu}^{\nu}(q,t)$ for the coefficient of $\macdonaldP_\nu$
-in $\macdonaldP_\lambda\macdonaldP_\mu$. At $q=t$ this is the
-\hyperref[littlewoodRichardsonCoefficient]{Littlewood--Richardson coefficient}
-$c_{\lambda,\mu}^{\nu}$. When $c_{\lambda,\mu}^{\nu}=1$,
-\name{Nikita Safonkin} announces a product formula for
-$f_{\lambda,\mu}^{\nu}(q,t)$ \cite[Thm.~5]{Safonkin2026Macdonald}.
-The formula expresses this coefficient as a quotient of products of
-factors $1-q^i t^j$ with $i,j\geq0$ and $i+j>0$, as predicted by the
-Macdonald analogue of Stanley's conjecture.
-
-For two rectangles $\lambda$ and $\mu$, Safonkin gives the full
-expansion of $\macdonaldP_\lambda\macdonaldP_\mu$
-\cite{Safonkin2026Rectangles}. The partitions $\nu$ that occur are
-exactly those in $\schurS_\lambda\schurS_\mu$, and each nonzero
-coefficient has the product form above. As an application, he evaluates
-an integral of Macdonald polynomials, proving a conjecture of
-\name{Eric M. Rains}. Safonkin credits discussions with ChatGPT for
-the formula and its proof.
+The \hyperref[koornwinderPolynomial]{Koornwinder polynomials} are the universal
+classical-type Macdonald family.  Their symmetric, nonsymmetric, and relative
+versions, together with rhombic-staircase and compressed set-valued tableau
+formulas, are discussed on their own page
+\cite{CorteelMandelshtamWilliams2024,ColmenarejoGagnonRam2026x}.
+\name{Michel Lassalle} formulates conjectures for Macdonald polynomials of
+types $B$, $C$, and $D$ \cite{Lassalle2005x}.
 
 \section[macdonaldJ]{Macdonald J polynomials}
 
@@ -590,41 +632,49 @@ the formula and its proof.
   PositiveIn & macdonaldJQuasi | CorteelMandelshtamMasonWilliams2022 \\
 \end{polydata}
 
-
-By rescaling, the
-\defin{integral form Macdonald polynomials}\label{integralFormMacdonaldPolynomial}
-are defined via
-\begin{equation*}
-\macdonaldJ_\lambda(\xvec;q,t)
-=
-\left(
-  \prod_{\square \in \lambda} 1-q^{\arm(\square)}t^{1+\leg(\square)}
-\right)
-\macdonaldP_\lambda(\xvec;q,t).
-\end{equation*}
-
-Similarly, the integral-form Jack polynomials are obtained as a limit:
+To obtain the
+\defin{integral form Macdonald polynomials}\label{integralFormMacdonaldPolynomial},
+we rescale the \hyperref[macdonaldPUniqueDefinition]{monic polynomials}
+by a product over boxes \cite[Eq.~6.3]{Macdonald1987}.
+\begin{align*}
+ c_\lambda(q,t)&=\prod_{s\in\lambda}
+   \bigl(1-q^{\arm(s)}t^{1+\leg(s)}\bigr),\\
+ \macdonaldJ_\lambda(\xvec;q,t)&=
+ c_\lambda(q,t)\macdonaldP_\lambda(\xvec;q,t).
+\end{align*}
+Thus $[\monomial_\lambda]\macdonaldJ_\lambda=c_\lambda(q,t)$.
+For $(2,1)$ the factor $(1-t)^2(1-qt^2)$ cancels the denominator
+of the \hyperref[macdonaldPDegreeThree]{coefficient $C(q,t)$}, giving
 \[
-\jackJ_\lambda(\xvec;a)
-=
-\lim_{t \to 1}
-\frac{\macdonaldJ_\lambda(\xvec;t^a,t)}{(1-t)^{|\lambda|}}
+ [x_1x_2x_3]\macdonaldJ_{(2,1)}
+  =(1-t)^3(2+q+t+2qt).
 \]
 
-The \hyperref[macdonaldH]{modified Macdonald polynomials}
-(also known as transformed Macdonald polynomials) are obtained by letting
-\begin{equation*}
-\macdonaldH_\lambda(\xvec;q,t) \coloneqq
-t^{n(\lambda)}H_\lambda(\xvec;q,1/t),
-\qquad
-H_\lambda(\xvec;q,t) = \macdonaldJ_\lambda[\xvec/(1-t);q,t],
-\end{equation*}
-and we use \hyperref[plethysm]{plethystic notation} in the last expression.
+In the \hyperref[macdonaldPProperties]{Jack limit}, each factor of
+$c_\lambda(t^a,t)$ has the form $1-t^b$, where
+$b=a\arm(s)+1+\leg(s)$. Since $(1-t^b)/(1-t)\to b$, dividing by
+one copy of $1-t$ per box gives the
+\hyperref[jackJ]{integral-form Jack polynomial}
+\[
+ \jackJ_\lambda(\xvec;a)
+ =\lim_{t\to1}
+ \frac{\macdonaldJ_\lambda(\xvec;t^a,t)}{(1-t)^{|\lambda|}}.
+\]
+For $(2,1)$ the coefficient of $x_1x_2x_3$ becomes $6$, since
+$\jackJ_{(2,1)}=(a+2)\jackP_{(2,1)}$.
 
+In \hyperref[plethysm]{plethystic notation}, the transformed and
+\hyperref[macdonaldH]{modified Macdonald polynomials} are given by
+\begin{align*}
+ H_\lambda(\xvec;q,t)
+   &= \macdonaldJ_\lambda[\xvec/(1-t);q,t],\\
+ \macdonaldH_\lambda(\xvec;q,t)
+   &= t^{n(\lambda)}H_\lambda(\xvec;q,1/t).
+\end{align*}
 
 \subsection[macdonaldJqtKostka]{$qt$-Kostka polynomials}
 
-Macdonald \cite[p.~354]{Macdonald1987} introduces the
+\name{Ian Macdonald} \cite[Eq.~6.9]{Macdonald1987} defines the
 \defin{$qt$-Kostka polynomials}\label{qtKostkaPolynomial}
 $K_{\lambda\mu}(q,t)$
 via the relation
@@ -640,77 +690,94 @@ where
 \sum_{\rho} \frac{\chi_\rho^\lambda}{z_\rho} \powerSum_\rho(x)
 \prod_{i=1}^{\length(\rho)} (1-t^{\rho_i}).
 \]
-Macdonald conjectured that the $K_{\lambda\mu}(q,t)$ are polynomials in
-$\setN[q,t]$ \cite{Macdonald1987}.
-\name{Mark Haiman} later confirmed this \cite{Haiman2001}, as the property
-follows from \hyperref[macdonaldHSchurPositivity]{the Schur positivity of the
-modified Macdonald polynomials},
-and the corresponding modified $qt$-Kostka polynomials.
+Macdonald conjectured that $K_{\lambda\mu}(q,t)\in\setN[q,t]$
+\cite{Macdonald1987}. This follows from \name{Mark Haiman}'s proof
+of \hyperref[macdonaldHSchurPositivity]{Schur positivity for modified
+Macdonald polynomials} \cite{Haiman2001}, since the
+\hyperref[modifiedMacdonaldKostkaPolynomial]{modified $qt$-Kostka polynomials}
+are $t^{n(\mu)}K_{\lambda\mu}(q,1/t)$.
 
 \begin{example}
-For $n=2$, one has $\macdonaldJ_{(2)}=\schurS_{2}[\xvec(1-t)]+q\,\schurS_{11}[\xvec(1-t)]$
-and $\macdonaldJ_{(11)}=t\,\schurS_{2}[\xvec(1-t)]+\schurS_{11}[\xvec(1-t)]$, so
-\[
-K_{(2),(2)}=1,\qquad K_{(11),(2)}=q,\qquad
-K_{(2),(11)}=t,\qquad K_{(11),(11)}=1.
-\]
+In degree two we have
+\begin{align*}
+ \macdonaldJ_{(2)}&=\schurS_{2}[\xvec(1-t)]+q\,\schurS_{11}[\xvec(1-t)],\\
+ \macdonaldJ_{(11)}&=t\,\schurS_{2}[\xvec(1-t)]+\schurS_{11}[\xvec(1-t)].
+\end{align*}
+Thus
+\begin{align*}
+ K_{(2),(2)}&=1,& K_{(11),(2)}&=q,\\
+ K_{(2),(11)}&=t,& K_{(11),(11)}&=1.
+\end{align*}
 At $q=0$ these are the \hyperref[kostkaFoulkes]{Kostka--Foulkes polynomials}
 $K_{\lambda\mu}(t)$, and at $q=t=1$ they reduce to $f^\lambda=1$.
 \end{example}
 
-It is still an open problem to find a combinatorial interpretation of
-$K_{\lambda\mu}(q,t)$.
+For the problem of interpreting $K_{\lambda\mu}(q,t)$ combinatorially,
+see the \hyperref[macdonaldHSchurPositivity]{proposed tableau formulas}
+for the modified coefficients.
 
-\name{Konstantin Matveev} and \name{Yuchen Wei} prove a factorization formula
-for certain
-\defin{Macdonald Littlewood--Richardson coefficients}\label{macdonaldLittlewoodRichardsonCoefficient}
-$c^\nu_{\lambda\mu}(q,t)$ \cite{MatveevWei2023x}.  Their result applies when
-the corresponding Kostka number $K_{\mu,\nu-\lambda}$ is equal to $1$, giving a
-Macdonald analogue of a special case of a factorization conjecture of
-\name{Richard Stanley}.
+\subsection[macdonaldPCreationCharacters]{Creation formula and Macdonald characters}
 
-\name{Ryan Mickler} constructs a Macdonald Lax operator with an orthogonal
-eigenbasis indexed by partitions and addable corners, and derives a box-sum
-identity for Macdonald Littlewood--Richardson coefficients
-\cite{Mickler2026Lax}. A two-parameter strengthening, proved using Warnaar's
-product formula, gives weighted linear relations among these coefficients.
+\name{Houcine Ben Dali} and \name{Michele D'Adderio} introduce an operator
+$\Gamma$ whose positive modes successively create the integral-form Macdonald
+polynomial $\macdonaldJ_\lambda$ from $1$
+\cite[Thms.~1.1--1.2]{DaliDAdderio2024x}.  The formula exposes the dependence
+on $\lambda$ through the alphabet $(q^{\lambda_1},q^{\lambda_2},\dotsc)$ and
+connects the Bergeron--Garsia--Haiman--Tesler operator viewpoint with
+\hyperref[macdonaldPi]{shifted Macdonald polynomials}.
 
+The same construction defines
+\defin{two-parameter Macdonald characters}\label{macdonaldCharacter}.
+They form a basis of the
+\hyperref[shiftedSymmetricFunctionDefinition]{shifted symmetric functions}
+\cite[Thm.~1.5 and Cor.~4.4]{DaliDAdderio2024x}. Their degree, vanishing
+on sufficiently small \hyperref[youngDiagram]{Young diagrams},
+and top homogeneous component characterize them \cite[Thm.~4.5]{DaliDAdderio2024x}.
+After the reparametrization $q=1+\gamma\alpha$ and $t=1+\gamma$, their
+$\gamma\to0$ limit recovers \hyperref[jackCharacters]{Jack characters}
+\cite[Prop.~5.4]{DaliDAdderio2024x}.
 
+The associated positivity statements are conjectural.  In particular, the
+paper proposes two-parameter extensions of the Goulden--Jackson
+Matchings--Jack conjecture and $b$-conjecture
+\cite[Conjs.~7--8]{DaliDAdderio2024x}. Setting $\gamma=0$ returns their Jack
+counterparts.
 
 \subsection[macdonaldJHaglundsConjecture]{Haglund's conjecture}
 
-\name{Jim Haglund} formulates
-\defin{Haglund's Macdonald conjecture}\label{haglundMacdonaldConjecture},
-in \cite{Haglund2010}:
+\name{Jim Haglund} conjectures that for each integer $k\geq0$,
+the normalized integral form is \hyperref[schurPositiveDefinition]{Schur-positive}
+\cite{Haglund2010}. In terms of the \hyperref[hallInnerProduct]{Hall inner product},
+\defin{Haglund's Macdonald conjecture}\label{haglundMacdonaldConjecture}
+states that
 \[
 \left\langle
   \frac{\macdonaldJ_\lambda(\xvec;q,q^k)}{(1-q)^{|\lambda|}},
   \schurS_\mu(\xvec)
 \right\rangle
-\in \setN[q]
+\in \setN[q].
 \]
-for any $k \in 0,1,2,\dotsc$.
 \name{Jim Haglund}, \name{Mark Haiman}, and \name{Nicholas Loehr} prove that
 the expression
 $\frac{\macdonaldJ_\lambda(\xvec;q,q^k)}{(1-q)^{|\lambda|}}$
 has coefficients in $\setN[q]$ when expanded in the $\monomial_\mu$-basis
 \cite{HaglundHaimanLoehr2005}.
-Haglund's conjecture states that the expression is actually
-\hyperref[schurPositiveDefinition]{Schur-positive}.
-
-\name{Arun Ram} suggests that Haglund's conjecture can be made stronger:
-a positivity statement should hold when $\macdonaldJ_\lambda(\xvec;q,q^k)$
-is expanded in the $\macdonaldJ_\lambda(\xvec;q,q^{k-1})$-basis.  Note that
-$\macdonaldJ_\lambda(\xvec;q,q)=\schurS_\lambda$.
-
-Haglund's conjecture has been proved in some special cases; see
+For special cases of Schur positivity, see
 \cite{Yoo2012,Yoo2015,Bhattacharya2022x}.
 
-
-
-\name{Michel Lassalle} formulates conjectures for Macdonald polynomials of
-types $B$, $C$, and $D$ \cite{Lassalle2005x}.
-
+For $k=1$ the factor for a box $s$ involves its
+\hyperref[hookLength]{hook length} $h(s)=1+\arm(s)+\leg(s)$. Since
+$\macdonaldP_\lambda(\xvec;q,q)=\schurS_\lambda(\xvec)$, we get
+\[
+ \frac{\macdonaldJ_\lambda(\xvec;q,q)}{(1-q)^{|\lambda|}}
+ = \schurS_\lambda(\xvec)
+ \prod_{s\in\lambda}\frac{1-q^{h(s)}}{1-q}.
+\]
+\name{Arun Ram} suggested a stronger positivity conjecture for the
+expansion of $\macdonaldJ_\lambda(\xvec;q,q^k)$ in the basis
+$\{\macdonaldJ_\mu(\xvec;q,q^{k-1})\}_\mu$ for $k\geq2$.
+Haglund notes that passing from this suggestion to Schur positivity
+requires an adjustment for the normalization \cite{Haglund2010}.
 
 \subsection[macdonaldJElementaryPositivity]{Elementary positivity at negative powers}
 
