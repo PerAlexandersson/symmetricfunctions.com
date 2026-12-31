@@ -15,44 +15,66 @@
   Category & Schur \\
 \end{polydata}
 
-The interpolation Macdonald polynomials (in type $A$) are a family of non-homogeneous polynomials
-which generalize the \hyperref[schurShifted]{shifted Schur polynomials}.
-They are also known under the name \defin{shifted Macdonald polynomials}
-or \emph{inhomogeneous Macdonald polynomials}.
+The type $A$ \defin{interpolation Macdonald polynomials} are also
+called \emph{shifted Macdonald polynomials} or \emph{inhomogeneous
+Macdonald polynomials}. Their values at partitions determine them.
 
-This definition is taken from \cite{Okounkov1998}.
-Let $\lambda \vdash n$. The \defin{interpolation Macdonald polynomial}
-$\macdonaldP^*_\lambda(\xvec;q,t)$ is the unique (up to scalar)
-polynomial of degree $n$ that is
-symmetric in $x_1t^{n-1},x_2 t^{n-2},\dotsc,x_n$, and satisfies
+Fix $n$ variables and a partition $\lambda$ with at most $n$ parts.
+Write $q^\mu=(q^{\mu_1},\ldots,q^{\mu_n})$, padding $\mu$ with zeros.
+We use the normalization of \cite{Okounkov1998shifted}. The polynomial
+$\macdonaldP^*_\lambda(\xvec;q,t)$ is symmetric in
+$x_1,x_2t^{-1},\ldots,x_nt^{1-n}$ and has degree $|\lambda|$.
+Its highest homogeneous component is
 \[
-\macdonaldP^*_\lambda(q^{\mu_1},q^{\mu_2},\dotsc,q^{\mu_n};q,t) = 0
-\text{ whenever } \lambda \not\subset \mu.
+ \macdonaldP_\lambda(x_1,x_2t^{-1},\ldots,x_nt^{1-n};q,t).
+\]
+The remaining terms are uniquely determined by the vanishing conditions
+\[
+ \macdonaldP^*_\lambda(q^\mu;q,t)=0
+ \quad\text{if }\lambda\not\subseteq\mu.
 \]
 
-The shifted Schur functions obtained as the limit
+For the \hyperref[jackShifted]{shifted Jack polynomials} we use the
+Jack parameter $a$ and set $t=q^{1/a}$, so that Okounkov's parameter
+$\theta$ is $1/a$ \cite[Sec.~7]{Okounkov1998shifted}. Then
 \[
-\schurS^*_\lambda(\xvec) = \lim_{q \to 1} \frac{\macdonaldP^*_\lambda(q^{x_1},\dotsc,q^{x_n} ;q,q)}{ (q-1)^n }.
+ \jackShifted_\lambda(\xvec;a)=\lim_{q\to1}
+ \frac{\macdonaldP^*_\lambda(q^{x_1},\ldots,q^{x_n};q,q^{1/a})}
+ {(q-1)^{|\lambda|}}.
 \]
-Moreover, the \hyperref[jackShifted]{shifted Jack polynomials} are obtained as the limit
-\[
-\jackShifted_\mu(\xvec;a) = \lim_{q \to 1}
-\frac{\macdonaldP^*_\lambda(q^{x_1},\dotsc,q^{x_n} ;q,q^a)}{ (q-1)^n }.
-\]
+At $a=1$ the same limit gives the
+\hyperref[schurShifted]{shifted Schur polynomial} $\schurShifted_\lambda(\xvec)$.
 
+\begin{example}
+In one variable, the shape $(r)$ gives a monic polynomial with zeros
+$1,q,\ldots,q^{r-1}$. Thus
+\[
+ \macdonaldP^*_{(r)}(x;q,t)=\prod_{j=0}^{r-1}(x-q^j).
+\]
+Replacing $x$ by $q^x$ and dividing each factor by $q-1$ gives the
+falling factorial $x(x-1)\cdots(x-r+1)$ in the limit.
+\end{example}
 
 \subsection[macdonaldPiRSSYTFormula]{RSSYT formula}
 
-In \cite{Okounkov1998shifted} \name{Andrei Okounkov} proves the following combinatorial formula for
-the interpolation Macdonald polynomials:
+In the tableau formula of \name{Andrei Okounkov}
+\cite{Okounkov1998shifted}, we sum over
+\hyperref[reverseSemistandardYoungTableau]{reverse semistandard Young tableaux}
+$T$ of shape $\mu$ with entries in $[n]$. The weight $\psi_T(q,t)$
+is the same as in the \hyperref[macdonaldPTableauFormula]{ordinary
+Macdonald $P$ formula}. For the box $s=(i,j)$, let
+$\arm'(s)=j-1$ and $\leg'(s)=i-1$. Its contribution for entry $k$ is
 \[
-\macdonaldP^*_\mu(\xvec;q,t) =
-\sum_T \psi_{T}(q,t)  \prod_{\square \in \mu} t^{1-T(\square)} \left( \xvec_{T(\square)} - q^{\arm'(\square)} t^{-\leg'(\square)
-} \right)
+ b_s(k)=t^{1-k}\left(x_k-q^{\arm'(s)}t^{-\leg'(s)}\right).
 \]
-Here, the sum is over all reverse-tableaux of shape $\mu$,
-and $\psi_{T}(q,t)$ is the \hyperref[macdonaldPTableauFormula]{same weight} which appears in the formula for
-the classical Macdonald $P$ polynomials $\macdonaldP(\xvec;q,t)$.
+Thus
+\[
+ \macdonaldP^*_\mu(\xvec;q,t)=
+ \sum_T \psi_T(q,t)\prod_{s\in\mu} b_s(T(s)).
+\]
+For the highest homogeneous component we take $t^{1-k}x_k$
+from each factor. This accounts for the shifted variables in the
+ordinary Macdonald polynomial above.
 
 \name{Houcine Ben Dali} and \name{Lauren Williams} give a combinatorial
 formula for interpolation Macdonald polynomials in terms of signed \hyperref[multilineQueueMacdonald]{multiline
@@ -63,9 +85,7 @@ multiline-queue formula for ordinary Macdonald polynomials of
 
 \section[macdonaldPiBC]{Type BC interpolation Macdonald polynomials}
 
-In \cite{Okounkov1998}, a type BC family is introduced.
-These are polynomials in the variables $x_1^{\pm},\dotsc,x_n^{\pm}$,
-with coefficients in $\setQ(q,t,s)$.
-Moreover, as $s\to \infty$, the polynomials $\macdonaldP^*_\lambda(\xvec;q,t)$ are
-recovered.
-
+\name{Andrei Okounkov} introduces the type $BC$ family in
+\cite{Okounkov1998}. These are Laurent polynomials in $x_1,\ldots,x_n$
+with coefficients in $\setQ(q,t,s)$. As $s\to\infty$ we recover the
+type $A$ polynomials $\macdonaldP^*_\lambda(\xvec;q,t)$.

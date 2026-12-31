@@ -20,37 +20,57 @@ The zonal symmetric functions were introduced independently by
 \name{Loo-Keng Hua} \cite{Hua1963} and \name{Alan T. James}.
 For an introduction, see \cite[Ch.~VII]{Macdonald1995}.
 
-The zonal symmetric functions $\zonal_\lambda(\xvec)$
-associated with the Gelfand pair $(\symS_{2n},H_n)$
-are given by the specialization $\alpha=2$
-in the \hyperref[jackJ]{Jack symmetric functions}.
-That is, $\zonal_\lambda(\xvec) = \jackJ_\lambda(\xvec;2)$.
-\name{Lin Jiu} and \name{Christoph Koutschan} give algorithms and
-implementation details for calculating zonal polynomials
-\cite{JiuKoutschan2020}.
+For $\lambda\vdash n$, we use the
+\hyperref[jackJ]{integral form of the Jack polynomial} at $\alpha=2$,
+\[
+ \zonal_\lambda(\xvec)=\jackJ_\lambda(\xvec;2).
+\]
+For algorithms and implementation details, see the work of
+\name{Lin Jiu} and \name{Christoph Koutschan} \cite{JiuKoutschan2020}.
 
-Here, $H_n$ is the hyperoctahedral group of degree $n$,
-given by the centralizer of the \hyperref[simpleTranspositionDefinition]{simple transpositions} $(12),(34),\dotsc,(2n-1,2n)$.
-Its order is $|H_n| = 2^n n!$.
-
+These functions correspond to the Gelfand pair $(\symS_{2n},H_n)$.
+To describe the hyperoctahedral group $H_n$, fix the matching
+\[
+ S=\{\{1,2\},\{3,4\},\ldots,\{2n-1,2n\}\}.
+\]
+We identify a matching with the permutation that exchanges the two
+elements of each pair. Thus $S$ is the product of the
+\hyperref[simpleTranspositionDefinition]{simple transpositions}
+$(1\,2),(3\,4),\ldots,(2n-1\,\,2n)$.
+The group $H_n$ is the centralizer of this product in $\symS_{2n}$.
+Its elements permute the $n$ pairs and may exchange the two elements
+of each pair independently, so $|H_n|=2^n n!$.
 
 \subsection[zonalPowerSumExpansion]{Power sum expansion}
 
-In \cite{FeraySniady2011}, the authors present a formula for $\zonal_\lambda(\xvec)$
-as a signed sum over $T$-admissible pair-partitions.
-\[
-\zonal_\lambda(\xvec) = \sum_{(S_1,S_2) \text{ T-admissible}} (-1)^{L(S_1,S_2)} \powerSum_{L(S_1,S_2)}(\xvec).
-\]
-Here, $T$ is the standard Young tableau of shape $2\lambda$,
-with $1,2,\dotsc,2\lambda_1$ in the first row, and so on.
-The expression $L(S_1,S_2)$ is the sizes of the components of certain bipartite graphs,
-where every vertex has degree $2$, there are $2n$ edges labeled $1,\dotsc,2n$
-and $\{i,j\} \in S_c$ if and only if edges $i$ and $j$ share a vertex
-with color $c \in \{1,2\}$.
+Given two perfect matchings $A,B$ of $[2n]$, draw their edges in two
+colors, keeping both copies of each common edge. The components are
+alternating cycles of even length. If the cycle lengths are
+$2\mu_1\geq 2\mu_2\geq\cdots$, we write $L(A,B)=\mu$.
+In particular, each common edge contributes a part of size one.
 
-Pair-partitions can be interpreted as a disjoint product of transpositions,
-and thus as elements in $\symS_{2n}$.
-Let $S = \{\{1,2\},\{3,4\},\dotsc,\{2n-1,2n\}\}$.
-Let $T$ be a standard Young tableau.
-The pair $(S_1,S_2)$ is $T$-admissible if $S \circ S_1$
-preserves the rows of $T$, and $S_2$ preserves the columns.
+Fill the diagram of $2\lambda=(2\lambda_1,2\lambda_2,\ldots)$ with
+$1,\ldots,2n$ in order along the rows to obtain a tableau $T$.
+A pair of matchings $(S_1,S_2)$ is \emph{$T$-admissible} if
+$S\circ S_1$ preserves each column of $T$ and $S_2$ preserves each row.
+Summing over these pairs, \name{Valentin Féray} and
+\name{Piotr Śniady} \cite[Thm.~1.2]{FeraySniady2011} obtain
+\[
+ \zonal_\lambda(\xvec)=
+ \sum_{(S_1,S_2)}
+ (-1)^{n-\ell(L(S,S_1))}\powerSum_{L(S_1,S_2)}.
+\]
+Thus we compare $S_1$ with $S$ for the sign and with $S_2$ for the
+power sum.
+
+\begin{example}
+For $\lambda=(2)$, each column has one box, so $S_1=S$.
+All three matchings $S_2$ preserve the single row. One gives two
+cycles of length two and the others give a cycle of length four.
+Hence $\zonal_{(2)}=\powerSum_1^2+2\powerSum_2$.
+
+For $\lambda=(1,1)$, each row has two boxes, so $S_2=S$.
+Now $S_1$ is either $S$ or $(1\,4)(2\,3)$. In the second case the
+two matchings form a single cycle and the sign is negative. Thus
+$\zonal_{(1,1)}=\powerSum_1^2-\powerSum_2$.
+\end{example}

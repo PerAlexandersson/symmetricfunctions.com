@@ -21,144 +21,166 @@ semistandard tableaux,Littlewood--Richardson coefficients}
   SpecializesTo & schurShifted | Sahi1994 \\
 \end{polydata}
 
-The shifted Jack polynomials generalize the \hyperref[jackP]{Jack polynomials},
-as well as the \hyperref[schurShifted]{shifted Schur polynomials}.
-The shifted Jack polynomials constitute a basis for the ring of
-\defin{shifted symmetric functions}\label{shiftedSymmetricFunctionDefinition}
-$\Lambda^{a}$.
-This is the ring of polynomials symmetric in variables $x_i - i/a$.
-Note that these functions are not homogeneous.
+Fix $a>0$. We call a polynomial in $x_1,\ldots,x_n$
+\defin{shifted symmetric}\label{shiftedSymmetricFunctionDefinition}
+if it is symmetric in the variables $x_i-i/a$.
+The shifted Jack polynomials $\jackShifted_\mu(\xvec;a)$, indexed by
+partitions with at most $n$ parts, form a basis of this ring $\Lambda^a$.
+Their highest homogeneous components are the
+\hyperref[jackP]{Jack $P$ polynomials}. At $a=1$ we recover the
+\hyperref[schurShifted]{shifted Schur polynomials}.
 
-They are given as a limit of \hyperref[macdonaldPi]{interpolation Macdonald P polynomials}.
+We can also obtain $\jackShifted_\mu$ from the
+\hyperref[macdonaldPi]{interpolation Macdonald polynomials} by taking
+$t=q^{1/a}$ and letting $q\to1$ after rescaling.
 
 \subsection[jackShiftedDef]{Definition}
 
-Define two $a$-deformations of the hook products, $H_\lambda$ and $H'_\lambda$, as
-\[
-H_\lambda = \prod_{s \in \lambda} (a \cdot \arm_\lambda(s) + \leg_\lambda(s) + 1),
-\quad
-H'_\lambda = \prod_{s \in \lambda} (a \cdot \arm_\lambda(s) + \leg_\lambda(s) + a).
-\]
+We use the two \hyperref[lowerHookLength]{Jack hook products}
+\begin{align*}
+ H_\lambda &= \prod_{s\in\lambda}(a\arm_\lambda(s)+\leg_\lambda(s)+1),\\
+ H'_\lambda &= \prod_{s\in\lambda}(a\arm_\lambda(s)+\leg_\lambda(s)+a).
+\end{align*}
 These are denoted $c_\lambda(a)$ and $c'_\lambda(a)$ in
 \cite[Ch.~VI, Eq.~(10.21)]{Macdonald1995}.
 
 
-The polynomials $\jackShifted_\mu$ lie in $\Lambda^{a}(x_1,\dotsc,x_n)$, and it
-was shown by \name{Friedrich Knop} and \name{Siddhartha Sahi}
-\cite{KnopSahi1996} that $\jackShifted_\mu$
-is the unique polynomial in $\Lambda^{a}$ of degree at most $|\mu|$ such that
-\begin{equation*}
-\jackShifted_\mu(\lambda) = 
-\begin{cases}
-a^{-|\mu|} H'_\mu,   &\lambda = \mu \\
-0, \quad &|\mu| \geq |\lambda|, \; \mu \neq \lambda.
-\end{cases}
-\end{equation*}
-(Note that the inequality is in the wrong direction in
-\cite[p.~70]{OkounkovOlshanski1997}.)
+Let $\mu$ have at most $n$ parts. By the interpolation theorem of
+\name{Friedrich Knop} and \name{Siddhartha Sahi} \cite{KnopSahi1996},
+$\jackShifted_\mu$ is the unique polynomial in $\Lambda^a$ of degree
+at most $|\mu|$ satisfying the following conditions. For every
+partition $\lambda$ with $|\lambda|\leq|\mu|$ and at most $n$ parts,
+we require
+\[
+ \jackShifted_\mu(\lambda;a)=
+ \begin{cases}
+ a^{-|\mu|}H'_\mu & \lambda=\mu,\\
+ 0 & \lambda\ne\mu.
+ \end{cases}
+\]
+We pad $\lambda$ with zeros when evaluating the polynomial.
+The inequality on sizes is reversed in
+\cite[p.~70]{OkounkovOlshanski1997}.
+
+\begin{example}
+In two variables we have
+$\jackShifted_{(1,1)}(x_1,x_2;a)=(x_1+1/a)x_2$.
+Writing $y_i=x_i-i/a$ gives $(y_1+2/a)(y_2+2/a)$, which is symmetric
+in $y_1,y_2$. The polynomial vanishes at $(0,0),(1,0),(2,0)$ and has
+value $1+1/a$ at $(1,1)$, as required.
+\end{example}
 
 We also define the shifted version of $\jackJ_\mu(\xvec;a)$ as
 \[
-\jackShiftedJ_\mu(\xvec,a)
-\coloneqq H_\mu \jackShifted_\mu(\xvec,a).
+\jackShiftedJ_\mu(\xvec;a)
+\coloneqq H_\mu \jackShifted_\mu(\xvec;a).
 \]
 
 
 
-\begin{example*}[Expression for $\jackShifted_{(2,1)}(\xvec,a)$]
-The polynomials get rather complicated.
+\begin{example*}[Expression for $\jackShifted_{(2,1)}(\xvec;a)$]
+In three variables we can separate the
+\hyperref[jackDegreeThree]{ordinary Jack polynomial} from the terms of
+degree at most two. We obtain
 \[
-(a^2 x_1 x_2^2+a^2 x_1 x_3^2+a^2 x_2 x_3^2+a^2 x_1^2
-   x_2-2 a^2 x_1 x_2+a^2 x_1^2 x_3+a^2 x_2^2 x_3-2
-   a^2 x_1 x_3-2 a^2 x_2 x_3+2 a x_1 x_2^2+a x_2^2+2
-   a x_1 x_3^2+2 a x_2 x_3^2+2 a x_3^2+2 a x_1^2
-   x_2-3 a x_1 x_2-2 a x_2+2 a x_1^2 x_3+2 a x_2^2
-   x_3-5 a x_1 x_3+6 a x_1 x_2 x_3-7 a x_2 x_3-4 a
-   x_3+2 x_2^2+4 x_3^2+2 x_1 x_2-4 x_2+4 x_1 x_3+6
-   x_2 x_3-14 x_3)/(a(a+2))
+ \jackShifted_{21}=\jackP_{21}
+ +\frac{a^2 A+a B+C}{a(a+2)},
 \]
-
+where
+\begin{align*}
+ A={}&-2\elementaryE_2,\\
+ B={}&x_2^2+2x_3^2-2x_2-4x_3\\
+     &-3x_1x_2-5x_1x_3-7x_2x_3,\\
+ C={}&2x_2^2+4x_3^2-4x_2-14x_3\\
+     &+2x_1x_2+4x_1x_3+6x_2x_3.
+\end{align*}
+At $a=1$ and $x_3=0$ this gives
+$x_2(x_1+1)(x_1+x_2-2)$, as in the
+\hyperref[shiftedSchurTwoOne]{shifted Schur example}.
 \end{example*}
 
 \subsection[jackShiftedRSSYTDef]{RSSYT formula}
 
-Just as the Jack polynomials can be \hyperref[jackTableauFormula]{defined}
-as a sum over \hyperref[reverseSemistandardYoungTableau]{reverse semistandard
-Young tableaux}, there is an analogous formula for the shifted Jack
-polynomials; see \cite{OkounkovOlshanski1997}.
-\begin{equation*}
-\jackShifted_\mu(\xvec;a)
-= \sum_{T \in \mathrm{RSSYT}(\mu)}
-\psi_T(a) \prod_{s \in \mu} (x_{T(s)} - \arm'(s) + \leg'(s)/a),
-\end{equation*}
-where $\arm'(s) = j-1$ and $\leg'(s) = i-1$ for the box $s=(i,j)$.
-Comparing this with the \hyperref[jackTableauFormula]{similar-looking formula}
-for the \hyperref[jackP]{Jack P polynomials}, we see that the top degree
-component of $\jackShifted_\mu(\xvec;a)$ is given by the ordinary Jack
-function $\jackP_\mu(\xvec;a)$.
-
-See also the corresponding formula for 
-the \hyperref[macdonaldPiRSSYTFormula]{interpolation Macdonald P polynomials}.
-
+For each \hyperref[reverseSemistandardYoungTableau]{reverse semistandard
+Young tableau} $T$ of shape $\mu$, we use the weight $\psi_T(a)$ from
+the \hyperref[jackTableauFormula]{Jack tableau formula}.
+Writing $s=(i,j)$, put $b_a(s)=\arm'(s)-\leg'(s)/a$,
+where $\arm'(s) = j-1$ and $\leg'(s) = i-1$.
+The tableau formula \cite{OkounkovOlshanski1997} is
+\[
+ \jackShifted_\mu=\sum_T\psi_T(a)
+ \prod_{s\in\mu}(x_{T(s)}-b_a(s)).
+\]
+Taking the term $x_{T(s)}$ from each factor recovers the ordinary
+Jack polynomial $\jackP_\mu(\xvec;a)$ in degree $|\mu|$.
+The shifts $-\arm'(s)+\leg'(s)/a$ come from the corresponding
+\hyperref[macdonaldPiRSSYTFormula]{interpolation Macdonald factors}.
 
 \section[jackShiftedLittlewoodRichardson]{Littlewood--Richardson coefficients}
 
-Define the Littlewood--Richardson type structure constants, $c^{\lambda}_{\mu\nu}$,
-which are rational functions in $a$, by the relation
+We define the structure constants $c^\lambda_{\mu\nu}(a)$ by
 \[
-\jackShifted_\mu \jackShifted_\nu = \sum_\lambda c^{\lambda}_{\mu\nu}(a) \jackShifted_\lambda.
+ \jackShifted_\mu \jackShifted_\nu
+ =\sum_\lambda c^\lambda_{\mu\nu}(a)\jackShifted_\lambda.
 \]
-If $|\lambda|=|\mu|+|\nu|$, then
-$c^{\lambda}_{\mu\nu}(a) =
-\langle \jackP_\mu \jackP_\nu, \jackP_\lambda \rangle_a$,
-the \hyperref[jackLittlewoodRichardsonConjecture]{ordinary Jack structure constants}.
-For $a = 1$, $c^{\lambda}_{\mu\nu}(1)$ coincides with the usual
+When $|\lambda|=|\mu|+|\nu|$, comparing highest homogeneous
+components gives the coefficient of $\jackP_\lambda$ in
+$\jackP_\mu\jackP_\nu$. By \hyperref[jackJ]{orthogonality},
+\[
+ c^\lambda_{\mu\nu}(a)=
+ \frac{\langle\jackP_\mu\jackP_\nu,\jackP_\lambda\rangle_a}
+ {\langle\jackP_\lambda,\jackP_\lambda\rangle_a}.
+\]
+In this degree, setting $a=1$ gives the ordinary
 \hyperref[littlewoodRichardsonCoefficient]{Littlewood--Richardson coefficient}.
+Terms of lower degree can also occur. For instance, in one variable,
+$x^2=x(x-1)+x$ gives $c^{(1)}_{(1),(1)}(a)=1$.
 
-From the vanishing result by \name{Friedrich Knop} and \name{Siddhartha Sahi}
-\cite{KnopSahi1996} and a simple contradiction argument, see
-\cite[p.~4434]{MolevSagan1999} for the case $\alpha=1$, it follows that
-$c^{\lambda}_{\mu\nu}(a)$ is identically zero unless
-$\lambda \supseteq \mu$ and $\lambda \supseteq \nu$.
-
-
+The vanishing conditions \cite{KnopSahi1996} imply that
+$c^\lambda_{\mu\nu}(a)=0$ unless $\mu,\nu\subseteq\lambda$.
+For the argument at $a=1$, see \cite[p.~4434]{MolevSagan1999}.
 
 \subsection[jackShiftedLittlewoodRichardsonConjecture]{Generalization of Stanley's conjecture}
 
-The following section contains information from \cite{AlexanderssonFeray2019}.
-
-Let
+Following \cite{AlexanderssonFeray2019}, set
 \[
-g^{\lambda}_{\mu \nu}(a)
-\coloneqq H'_\lambda H_\mu H_\nu c^{\lambda}_{\mu\nu}(a).
+ g^\lambda_{\mu\nu}(a)
+ \coloneqq H'_\lambda H_\mu H_\nu c^\lambda_{\mu\nu}(a).
 \]
 
 \begin{conjecture}[Alexandersson, Féray (2014)]
-The expression $a^{|\lambda|-|\mu|-|\nu|-2} g^{\lambda}_{\mu\nu}(a)$ is a polynomial in $\setN[a]$.
+For $|\lambda|\leq|\mu|+|\nu|$, the Laurent polynomial
+$g^\lambda_{\mu\nu}(a)$ has nonnegative integer coefficients
+\cite[Conj.~1]{AlexanderssonFeray2019}.
 \end{conjecture}
-Note that whenever $|\lambda|=|\mu|+|\nu|$, this conjecture
-implies \hyperref[jackLittlewoodRichardsonConjecture]{Stanley's conjecture}
-\cite{Stanley1989} regarding structure constants for Jack polynomials.
 
+When $|\lambda|=|\mu|+|\nu|$, we have
+$g^\lambda_{\mu\nu}(a)=
+\langle\jackJ_\mu\jackJ_\nu,\jackJ_\lambda\rangle_a$.
+In this case the conjecture specializes to
+\hyperref[jackLittlewoodRichardsonConjecture]{Stanley's conjecture}
+\cite{Stanley1989}.
 
 \begin{proposition}[P. Alexandersson, V. Féray (2019)]
-The expression $a^{|\mu|+|\nu|-|\lambda|-2} g^{\lambda}_{\mu\nu}$ is a polynomial in $a$.
+The expression $a^{|\mu|+|\nu|-|\lambda|-2}g^\lambda_{\mu\nu}(a)$
+is a polynomial in $a$ with rational coefficients
+\cite[Prop.~2]{AlexanderssonFeray2019}.
 \end{proposition}
 
 \subsection[jackShiftedLittlewoodRichardsonFormula]{Recursion for the $c^{\lambda}_{\mu\nu}(a)$}
 
-One can prove that $c^{\lambda}_{\mu\lambda}(a) = \jackShifted_\mu(\lambda,a)$.
-
-
-Define $\psi'_T(\alpha)$, which is similar to $\psi_T(\alpha)$ and calculated as
-\begin{equation*}
-\psi'_T(\alpha) \coloneqq \prod_{i=1}^n \psi'_{\rho^i/\rho^{i-1}}(\alpha)
-\end{equation*}
-where $\psi'_{\lambda/\mu}(\alpha) \coloneqq \psi_{\lambda'/\mu'}(1/\alpha)$.
-
-The following proposition can be proved by applying the same technique as in \cite{MolevSagan1999}.
-\begin{proposition}[See \cite{Sahi2011}]
-Let $\mu, \nu \subseteq \lambda$. Then
+For $\nu=\lambda$ the initial value is
+$c^\lambda_{\mu\lambda}(a)=\jackShifted_\mu(\lambda;a)$.
+For the recursion we use the weights
+$\psi'_{\lambda/\mu}(a)=\psi_{\lambda'/\mu'}(1/a)$.
+For a tableau $T$ with successive shapes $\rho^0,\ldots,\rho^n$,
+the corresponding weight is
+\[
+ \psi'_T(a)=\prod_{i=1}^n\psi'_{\rho^i/\rho^{i-1}}(a).
+\]
+The recursion uses the method of \cite{MolevSagan1999}.
+\begin{proposition}[See \cite{Sahi2011,AlexanderssonFeray2019}]
+Let $\mu,\nu\subseteq\lambda$ with $\nu\ne\lambda$. Then
 \begin{equation*}
 c^{\lambda}_{\mu\nu} = 
 \frac{1}{|\lambda|-|\nu|}\left( 
@@ -169,8 +191,7 @@ c^{\lambda}_{\mu\nu} =
 where the first sum is taken over all possible ways to add one box to the diagram $\nu$,
 and the second sum is over all ways to remove one box from $\lambda$.
 \end{proposition}
-This together with the identity $c^{\lambda}_{\mu \lambda} = \jackShifted_\mu(\lambda)$
-gives a recursive method to compute the $c^{\lambda}_{\mu\nu}$.
+Each step reduces $|\lambda|-|\nu|$ by one.
 
 \subsection[jackShiftedLittlewoodRichardsonData]{Data for structure constants}
 

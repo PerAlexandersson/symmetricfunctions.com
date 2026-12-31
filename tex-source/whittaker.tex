@@ -44,7 +44,7 @@ record its basic identities \cite{RahmanMubeenNisarChoi2017x}.
 
 \begin{polydata}{qWhittaker}
   Name     & q-Whittaker functions \\
-  Space    & All \\
+  Space    & Sym \\
   Basis    & True \\
   Rating   & 2 \\
   Bib      & Opdam1995\\
@@ -59,39 +59,47 @@ record its basic identities \cite{RahmanMubeenNisarChoi2017x}.
 The $q$-Whittaker functions $\qWhittaker_\lambda(\xvec;q)$ are eigenfunctions
 of the quantum Toda lattice.
 
-For a recent survey on this topic, see \cite{Bergeron2024}.
-The \defin{$q$-Whittaker function $\qWhittaker_\lambda(\xvec;q)$}
-\label{qWhittakerFunctionDefinition}
-can be defined in any of the following equivalent ways:
-\begin{itemize}
-\item
-the \hyperref[macdonaldH]{modified Macdonald polynomial}
-$[t^{\partitionN(\lambda)}] \macdonaldH_\lambda(\xvec;q,t)$,
-\item
-the \hyperref[macdonaldP]{Macdonald $P$ polynomial} $\macdonaldP_\lambda(\xvec;q,0)$
-\item
-the \hyperref[hallLittlewoodT]{transformed Hall--Littlewood polynomial}
-$\omega \hallLittlewoodT_{\lambda'}(\xvec;q)$,
-\item
-the \hyperref[macdonaldE]{non-symmetric Macdonald polynomial} $\macdonaldE_\lambda(\xvec;q,0)$.
-\end{itemize}
+We use the monic normalization of the
+\defin{$q$-Whittaker function}\label{qWhittakerFunctionDefinition}.
+For a partition $\mu$, setting $t=0$ in the
+\hyperref[macdonaldP]{Macdonald $P$ polynomial} or in the
+\hyperref[macdonaldEspec]{non-symmetric Macdonald polynomial} gives
+\[
+ \qWhittaker_\mu(\xvec;q)
+ =\macdonaldP_\mu(\xvec;q,0)
+ =\macdonaldE_\mu(\xvec;q,0).
+\]
+Equivalently, we can extract a coefficient of the
+\hyperref[macdonaldH]{modified Macdonald polynomial} or apply the Schur
+involution $\omega$ to a \hyperref[hallLittlewoodT]{transformed
+Hall--Littlewood polynomial} \cite{Bergeron2024},
+\[
+ \qWhittaker_\mu(\xvec;q)
+ =[t^{\partitionN(\mu)}]\macdonaldH_\mu(\xvec;q,t)
+ =\omega\hallLittlewoodT_{\mu'}(\xvec;q).
+\]
+Since $\omega\schurS_\lambda=\schurS_{\lambda'}$, the last formula
+gives the Schur expansion in terms of
+\hyperref[kostkaFoulkes]{Kostka--Foulkes polynomials},
+\[
+ \qWhittaker_\mu(\xvec;q)
+ =\sum_{\lambda\vdash |\mu|}K_{\lambda'\mu'}(q)\schurS_\lambda(\xvec).
+\]
+For proofs using RSK and crystals, see
+\cite{Assaf2018Kostka,AssafGonzalez2018}.
 
 \begin{example}
-For the one-box partition, the Kostka--Foulkes expansion gives
+In degree one, $\qWhittaker_{(1)}=\schurS_{(1)}$.
+For $\mu=(2)$ we start with
+$\hallLittlewoodT_{(1,1)}=\schurS_{(1,1)}+q\schurS_{(2)}$.
+Applying $\omega$ gives
 \[
- \qWhittaker_{(1)}(\xvec;q)=\schurS_{(1)}.
+ \qWhittaker_{(2)}=\schurS_{(2)}+q\schurS_{(1,1)}.
 \]
+At $q=0$ we obtain $\schurS_{(2)}$. At $q=1$ we obtain
+$\elementaryE_1^2$, as in the
+\hyperref[nonSymmetricElementaryPolynomial]{elementary specialization}.
 \end{example}
-
-We have
-\[
-  \qWhittaker_\mu(\xvec;q) = \sum_{\lambda} K_{\lambda'\mu'}(q) \schurS_\lambda,
-\]
-where the coefficients are given by the
-\hyperref[kostkaFoulkes]{Kostka--Foulkes polynomials}.
-Proofs of this can be found in \cite{Assaf2018Kostka,AssafGonzalez2018},
-where RSK and a crystal structure are given.
-
 
 See \cite{Uhlin2019,AlexanderssonUhlin2020} and
 \hyperref[cspMacdonaldE]{the cyclic sieving page}
