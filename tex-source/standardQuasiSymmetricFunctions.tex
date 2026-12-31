@@ -34,10 +34,14 @@ S_\alpha
 \alpha_1+\alpha_2+\dotsb+\alpha_{\ell-1}\}.
 \]
 The bijection $\alpha \mapsto S_\alpha$ maps compositions of $n$ to subsets of
-$[n-1]$.
-The partial order $\alpha \leq \beta$ denotes
-\defin{refinement}\label{compositionRefinementOrder}.  That is, $\beta$ can be
-obtained from $\alpha$ by adding consecutive parts of $\alpha$.
+$[n-1]$. To recover the parts, insert cuts after the positions in the
+subset and read off the block lengths. For example, the cut after
+position $2$ among four positions gives the composition $(2,2)$.
+
+In the \defin{refinement}\label{compositionRefinementOrder} order,
+$\alpha \leq \beta$ means that $\alpha$ refines $\beta$. We obtain $\alpha$
+by splitting parts of $\beta$, or equivalently by adding cuts to $S_\beta$.
+Thus $\alpha \leq \beta$ if and only if $S_\beta\subseteq S_\alpha$.
 When $\alpha \leq \beta$, we illustrate this relationship with bars between
 parts of $\alpha$, such that parts between bars add to parts of $\beta$.
 
@@ -227,7 +231,8 @@ The monomial quasisymmetric functions refine the \hyperref[monomial]{monomial sy
 \]
 where we sum over all compositions $\alpha$ that are a permutation of $\lambda$.
 
-\begin{example*}[A Schur function in two quasisymmetric bases]
+\begin{example}[A Schur function in two quasisymmetric bases]
+\label{qmonomSchur31}
 We expand the \hyperref[schurS]{Schur function} $\schurS_{31}$ in the
 \hyperref[gessel]{fundamental} and the monomial quasisymmetric bases.  The
 three standard Young tableaux of shape $(3,1)$ are shown below.  An entry $i$
@@ -249,14 +254,18 @@ is shaded if $i\in\DES(T)$, that is, if $i+1$ lies in a lower row than $i$.
 \end{ytableau}
 \end{figure}
 Their \hyperref[tableauDescentSet]{descent sets} are $\{1\}$, $\{2\}$ and
-$\{3\}$, which correspond to the compositions $13$, $22$ and $31$.  By the
+$\{3\}$. Cutting at those positions gives $(1,3)$, $(2,2)$ and $(3,1)$,
+respectively. By the
 \hyperref[skewSchurGesselExpansion]{fundamental expansion of Schur
 functions},
 \[
   \schurS_{31}=\gessel_{13}+\gessel_{22}+\gessel_{31}.
 \]
 Each $\gessel_\alpha$ is the sum of $\qmonom_\beta$ over the compositions
-$\beta$ that refine $\alpha$:
+$\beta$ that refine $\alpha$. For the middle tableau the cut after
+position $2$ is required, and either of the other two cuts can be added.
+This gives the four terms in $\gessel_{22}$ by the
+\hyperref[gesselDefinitionSubsets]{subset definition}.
 \begin{align*}
   \gessel_{13}&=\qmonom_{13}+\qmonom_{121}+\qmonom_{112}+\qmonom_{1111},\\
   \gessel_{22}&=\qmonom_{22}+\qmonom_{211}+\qmonom_{112}+\qmonom_{1111},\\
@@ -266,13 +275,16 @@ Adding these, and grouping the compositions by the partition they rearrange
 to as in the formula above,
 \begin{align*}
   \schurS_{31}
-  &=\qmonom_{31}+\qmonom_{13}+\qmonom_{22}
-   +2(\qmonom_{211}+\qmonom_{121}+\qmonom_{112})+3\qmonom_{1111}\\
+  &=\qmonom_{31}+\qmonom_{13}+\qmonom_{22}\\
+  &\quad +2(\qmonom_{211}+\qmonom_{121}+\qmonom_{112})+3\qmonom_{1111}\\
   &=\monomial_{31}+\monomial_{22}+2\monomial_{211}+3\monomial_{1111}.
 \end{align*}
 The coefficients $1,1,2,3$ are the Kostka numbers $K_{31,\mu}$, the numbers of
 semistandard Young tableaux of shape $(3,1)$ and content $\mu$.
-\end{example*}
+In particular, $x_1^2x_2x_3$ occurs in $\qmonom_{211}$, which appears in
+$\gessel_{22}$ and $\gessel_{31}$. We get the same coefficient $2$ by
+\hyperref[schurTableau31]{counting the semistandard tableaux of this weight}.
+\end{example}
 
 
 \name{Oliver Pechenik} and \name{Matthew Satriano} introduce double monomial

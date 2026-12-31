@@ -31,16 +31,12 @@ a basis for the space of \hyperref[quasiSymmetricFunctions]{quasisymmetric funct
 \subsection[gesselDefinitionCompositions]{Definition (compositions)}
 
 For $\alpha \vDash n$, we define
-\begin{equation*}
- \gessel_\alpha(\xvec) = \sum_{\beta \leq \alpha} M_\beta(\xvec) =
- \sum_{\beta \leq \alpha}
- \sum_{i_1 \lt \dotsb \lt i_{\length(\beta)}}
- x_{i_1}^{\beta_1} \dotsm x_{i_{\length(\beta)}}^{\beta_{\length(\beta)}}
-\end{equation*}
-where $\leq$ is the \hyperref[compositionRefinementOrder]{refinement partial
-order}.
-There is a second way to index the Gessel quasisymmetric functions, by using
-subsets.
+\[
+ \gessel_\alpha(\xvec) = \sum_{\beta \leq \alpha} \qmonom_\beta(\xvec),
+\]
+where $\qmonom_\beta$ is a \hyperref[qmonom]{monomial quasisymmetric function}.
+In the \hyperref[compositionRefinementOrder]{refinement order},
+$\beta\leq\alpha$ means that we obtain $\beta$ by splitting parts of $\alpha$.
 
 \subsection[gesselDefinitionSubsets]{Definition (subsets)}
 
@@ -53,19 +49,28 @@ Then we define $\gessel_{n,S}(\xvec)$ as
  x_{b_1} \dotsm x_{b_n}
 \end{equation*}
 
-To translate between the two definitions, note that
-$\gessel_\alpha(\xvec) = \gessel_{n,S_\alpha}(\xvec)$, where, for
-$\ell=\length(\alpha)$,
-$S_\alpha = \{\alpha_1, \alpha_1+\alpha_2,\dotsc,
-\alpha_1+\dotsb + \alpha_{\ell-1}\}$.
-Conversely, $\gessel_{n,S}(\xvec) = \gessel_{comp(S)}$, where
-$comp(S) = (s_1,s_2-s_1,s_3-s_2,\dotsc,s_{\ell} - s_{\ell-1},n-s_{\ell})$.
+The composition associated with $S$ records the lengths of the blocks
+between cuts at the positions in $S$. Conversely, the cuts of a composition
+$\alpha=(\alpha_1,\dotsc,\alpha_\ell)$ lie at the partial sums
+$S_\alpha=\{\alpha_1,\alpha_1+\alpha_2,\dotsc,\alpha_1+\dotsb+\alpha_{\ell-1}\}$.
 
-In terms of the \hyperref[qmonom]{monomial quasisymmetric functions},
-we have
-$\gessel_{\alpha}(\xvec)
-= \sum_{\beta \preceq \alpha} \qmonom_\beta(\xvec)$, where $\preceq$ denotes
-\hyperref[compositionRefinementOrder]{composition refinement}.
+To see why $\gessel_\alpha=\gessel_{n,S_\alpha}$, group the weakly increasing
+sequences by the lengths $\beta$ of their consecutive runs of equal entries.
+The positions of strict increases are $S_\beta$, so the allowed sequences
+have $S_\alpha\subseteq S_\beta$. These are exactly the refinements of
+$\alpha$, and the contribution from each $\beta$ is $\qmonom_\beta$.
+
+\begin{example}
+The middle \hyperref[qmonomSchur31]{standard tableau of shape $(3,1)$}
+has descent set $\{2\}$. In $\gessel_{4,\{2\}}$ we require $b_2\lt b_3$.
+The two remaining positions may also have strict increases, independently.
+The four possibilities give
+\begin{align*}
+ \gessel_{4,\{2\}} &= \gessel_{(2,2)}\\
+ &= \qmonom_{(2,2)}+\qmonom_{(1,1,2)}\\
+ &\quad +\qmonom_{(2,1,1)}+\qmonom_{(1,1,1,1)}.
+\end{align*}
+\end{example}
 
 \section[gesselProperties]{Properties}
 
@@ -100,17 +105,29 @@ We then have
 
 \subsection[gesselSpecializations]{Specializations}
 
-For $\length(S)\lt m$, we have
-\begin{equation*}
- \gessel_{n,S}(1^m) = \binom{n+m-\length(S)-1}{n}
-\end{equation*}
-and for $\length(S)\lt m$,
-\begin{equation*}
- \gessel_{n,S}(1,q,q^2,\dotsc,q^m) =
- q^{m \length(S)+m-|S|-1}\qbinom{n+m-1-\length(S)}{m}_q
-\end{equation*}
-where $|S|$ denotes the sum of the elements of $S$, and the final factor is a
-\hyperref[qBinomialCoefficient]{$q$-binomial coefficient}.
+Let $d=|S|$ and use $m$ variables, setting all other variables to zero.
+If $m\leq d$ and $n\geq1$, the specialization vanishes because a sequence
+with $d$ strict increases needs at least $d+1$ distinct entries.
+For $m>d$,
+\[
+ \gessel_{n,S}(1^m)=\binom{m+n-1-d}{n}.
+\]
+Assigning the weights $1,q,\dotsc,q^{m-1}$ gives
+\[
+ \gessel_{n,S}(1,q,\dotsc,q^{m-1})
+ =q^{\sum_{i\in S}(n-i)}\qbinom{m+n-1-d}{n}_q.
+\]
+Indeed, for each required strict increase at position $i$, subtract $1$
+from entries $b_{i+1},\dotsc,b_n$. The resulting sequences are weakly
+increasing in $[m-d]$. Their weights give the
+\hyperref[qBinomialCoefficient]{$q$-binomial coefficient},
+and the removed increments contribute $q^{n-i}$ for each $i\in S$.
+
+For $S=\DES(w)$, the exponent is the comajor index of $w$, as in the
+\hyperref[pPartitionInGessel]{order-preserving $P$-partition expansion}.
+Reversing the finite alphabet to $(q^{m-1},\dotsc,q,1)$ replaces $S$ by
+$\{n-i:i\in S\}$ via $b_j\mapsto m+1-b_{n+1-j}$.
+The exponent then becomes the major index $\sum_{i\in S}i$.
 
 
 \subsection[gesselLengthSpecialization]{Fundamental-length specialization}

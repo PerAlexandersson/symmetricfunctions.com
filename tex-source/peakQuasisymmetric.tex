@@ -20,20 +20,35 @@
 
 The \emph{peak quasisymmetric functions} were introduced by \name{John Stembridge} in 1997 \cite{Stembridge1997}.
 They constitute a basis for a graded subring of the quasisymmetric functions.
+They arise by counting \hyperref[enrichedPPartitions]{enriched $P$-partitions}.
 
-Given a composition $\alpha$,
-\hyperref[gesselDefinitionSubsets]{recall how to create a corresponding subset} $S_\alpha$.
-The following definitions are from \cite{Li2018}.
-A set $\Lambda \subset [2,n-1]$ is a \defin{peak set} if $j \in \Lambda \implies j-1 \notin \Lambda$.
-Given a composition $\alpha$, we let
+An \defin{interior peak} of a permutation word $w=w_1\dotsm w_n$ occurs at
+a position $j$ with $2\leq j\leq n-1$ and $w_{j-1}\lt w_j\gt w_{j+1}$.
+Thus $\Peak(w)$ records the starts of descent runs at interior positions.
+This convention excludes both endpoints, even if the word starts with
+a descent.
+
+\begin{example}
+For the word $\mathtt{3421}$ from the
+\hyperref[pPartitionInGessel]{$P$-partition expansion}, the comparisons are
+$3\lt 4\gt 2\gt 1$. Its descent set is $\{2,3\}$, and its peak set is
+$\{2\}$. Position $3$ continues the same descent run. The peak set
+records where that run starts and loses its length.
+\end{example}
+
+In terms of the \hyperref[gesselDefinitionSubsets]{cut set} $S_\alpha$
+of a composition $\alpha\vDash n$, we write its peak subset as
 \[
- P(\alpha) \coloneqq \{ j \in S_\alpha \cap [2,n-1]  | j-1 \notin S_\alpha \}.
+ P(\alpha) \coloneqq
+ \{j\in S_\alpha: 2\leq j\leq n-1,\ j-1\notin S_\alpha\}.
 \]
-be its \defin{peak subset}. We let $\mathcal{P}_n$ be the set of all peak subsets of $[n]$.
+A \defin{peak set} on $[n]$ is a subset of the interior positions with no
+consecutive elements. We write $\mathcal{P}_n$ for the collection of these sets.
 A composition $\beta=(\beta_1,\dotsc,\beta_k)$ is a
 \defin{peak composition} if all parts except possibly $\beta_k$ are greater
 than $1$.  Under the descent-set bijection between compositions of $n$ and
-subsets of $[n-1]$, peak compositions correspond exactly to peak sets.
+subsets of $[n-1]$, peak compositions correspond exactly to peak sets
+\cite{Li2018}.
 The cardinalities of $\mathcal{P}_n$ for $n=1,2,3,\dotsc$ are 
 $ 1,1,2,3,5,8,13, \dotsc $
 i.e., the Fibonacci numbers. The following Mathematica
@@ -48,7 +63,9 @@ $\peakQSym_\Lambda(x)$, $\Lambda\in \mathcal{P}_n $ is defined as
   \peakQSym_{\Lambda}(\xvec) = 2^{|\Lambda|+1} \sum_{\substack{ \alpha \vDash n \\ \Lambda \subseteq S_{\alpha} \triangle (S_{\alpha}+1) }}
   \gessel_{\alpha}(\xvec).
 \]
-Here, $\triangle$ denotes symmetric difference.
+Here, $S_\alpha+1=\{i+1:i\in S_\alpha\}$ and $\triangle$ denotes symmetric
+difference. In particular, at each peak position $j$, the cut set of a
+contributing fundamental function contains exactly one of $j-1$ and $j$.
 The definition of $\peakQSym_\Lambda(\xvec)$ is also given in \cite[Prop. 3.5]{Stembridge1997}.
 
 % Related Rust:
@@ -128,8 +145,29 @@ R_4(\{123\})
 
 \subsection[enrichedPPartitions]{Enriched P-partitions}
 
-\name{John Stembridge} introduced the notion of \defin{enriched $P$-partitions},
-analogous to the classical theory of \hyperref[pPartition]{P-partitions} \cite{Stembridge1997}.
-The idea is to replace the role of descents with peaks.
-Given a \hyperref[linearExtension]{linear extension} $w$ of some poset $P$,
-$i$ is a \defin{peak} of $w$ if $w_{i-1} \lt w_i \gt w_{i+1}$.
+\name{John Stembridge} introduced \defin{enriched $P$-partitions}
+\cite{Stembridge1997}. We use the order-preserving convention for a
+labeled poset $(P,w)$, as for \hyperref[pPartition]{ordinary $P$-partitions}.
+An enriched $P$-partition takes values in the signed alphabet
+\[
+ -1\prec 1\prec -2\prec 2\prec -3\prec 3\prec\dotsb.
+\]
+If $x\lt_P y$, the assigned values are weakly increasing in this alphabet.
+Equal positive values are allowed when $w(x)\lt w(y)$, and equal negative
+values when $w(x)\gt w(y)$. The weight of an assignment $f$ is
+$\prod_{y\in P}x_{|f(y)|}$.
+
+Sorting by assigned value, with ties ordered by increasing label for a
+positive value and decreasing label for a negative value, gives a
+\hyperref[linearExtension]{linear extension}. For an individual extension
+word $\pi$, summing the weights of its assignments gives
+$\peakQSym_{\Peak(\pi)}$ by \cite[Prop.~3.5]{Stembridge1997}. The
+enriched generating function for $(P,w)$ is therefore the sum of these peak
+functions over its extension words. The ordinary generating function instead
+sums the fundamental functions indexed by their descent sets.
+
+For the word $\mathtt{3421}$, the weight $x_1^2x_2^2$ uses absolute values
+$1,1,2,2$. The first two signed values can be $(-1,1)$ or $(1,1)$
+because the labels increase. The last two can be $(-2,-2)$ or $(-2,2)$
+because the labels decrease. These four assignments give coefficient $4$
+in $\peakQSym_{\{2\}}$.
