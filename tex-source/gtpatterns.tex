@@ -67,16 +67,26 @@ By convention, $x_{0j}=0$ if these entries are not specified.
 
 \subsection[gtpatternsAsSSYT]{Bijection with semistandard Young tableaux}
 
-The conditions ensure every row in the pattern defines an integer partition.
-Furthermore, any two adjacent rows define a \hyperref[skewShapeDefinition]{skew shape}.
-These properties put triangular GT-patterns in bijection with
-\hyperref[prelimTableaux]{semistandard Young tableaux} and parallelogram
-GT-patterns with \hyperref[skewShapes]{skew Young tableaux}.
+Start with a \hyperref[prelimTableaux]{semistandard Young tableau}
+of shape $\lambda/\mu$ with entries in $[n]$. For $0\leq i\leq n$,
+adjoin all boxes with entries at most $i$ to the inner shape $\mu$.
+Record the row lengths of this partition as row $i$ of the pattern.
+Thus $x_{ij}$ is $\mu_j$ plus the number of entries at most $i$ in
+tableau row $j$. The bottom row is $\mu$ and the top row is $\lambda$.
 
-The skew shape defined by row $j$ and $j+1$ in a GT-pattern $G$
-describes which boxes in a tableau $T$ contain $j$.
-In particular, if $T$ has shape $\lambda/\mu$ then the first row in $G$ is $\mu$
-and the last row is $\lambda$.
+The boxes added at step $i$ form a
+\hyperref[skewShapeDefinition]{skew shape} with at most one box in
+each column, since tableau columns increase strictly. Equivalently,
+\[
+ x_{ij}\geq x_{i-1,j}\geq x_{i,j+1}.
+\]
+The first inequality says the shape grows. The second says that row
+$j+1$ cannot extend past the old end of row $j$. To recover the tableau,
+fill the boxes added at step $i$ with $i$.
+
+For a straight shape we omit row zero and the zeros beyond position $i$
+in row $i$, leaving a triangle. For
+\hyperref[skewShapes]{skew Young tableaux} we keep the parallelogram.
 
 
 \begin{example}
@@ -103,8 +113,15 @@ is in bijection with the semistandard Young tableau below.
 \end{ytableau}
 \end{figure}
 
-Notice that the fourth row in the GT-pattern is $3321$ and
-the shape of all entries at most four in the tableau is also $3321$.
+The entries at most three give row $3$ of the pattern, $(3,3,1)$.
+Adding the two fours gives the highlighted row $4$, $(3,3,2,1)$.
+Reading the rows alternately gives the interlacing inequalities
+\[
+ 3\geq3\geq3\geq3\geq2\geq1\geq1.
+\]
+Conversely, the two rows tell us to put a four in column $2$ of
+tableau row $3$ and column $1$ of row $4$. The successive row sums
+are $0,3,5,7,9,11,13$, so the weight is $(3,2,2,2,2,2)$.
 \end{example}
 
 \begin{example}
@@ -127,9 +144,10 @@ is in bijection with the GT-pattern
  &  &  &  & 2 &   & 1 &   & 1 &   & 0\\
 \end{matrix}
 \]
-Observe that in any GT-pattern, $x_{i+1,j} - x_{i,j}$ counts the
-number of boxes containing $i$ in row $j$ of the corresponding tableau.
-Thus, the weight of a GT-pattern is the same as the weight of the corresponding tableau.
+Here $\mu=(2,1,1,0)$ and $\lambda=(4,3,2,1)$.
+The difference $x_{ij}-x_{i-1,j}$ counts the entries equal to $i$
+in tableau row $j$. Summing over $j$ gives $w_i$, so the pattern
+and the tableau both have weight $(2,2,1,1)$.
 \end{example}
 
 There is a \hyperref[crystalGraphs]{crystal graph structure} on \hyperref[semistandardYoungTableau]{semistandard
@@ -433,17 +451,23 @@ deform the Weyl character formula for $SO(2n+1,\setC)$.
 
 \section[gtpolytopes]{Gelfand--Tsetlin polytopes}
 
-By specifying the top row in a triangular GT-pattern as $\lambda$
-and imposing the inequalities above, we obtain a convex polytope.
-This is a \defin{Gelfand--Tsetlin polytope}\label{gtPolytope},
-$\gtp_{\lambda} \subset \setR^{n(n+1)/2}$.
-By construction, the integer lattice points in $\gtp_{\lambda}$
-are in bijection with $\SSYT(\lambda)$.
-The analogous statement holds for parallelogram GT-patterns where the bottom
-row $\mu$ is also a fixed integer partition.
-These polytopes are denoted $\gtp_{\lambda\mu} \subset \setR^{nm}$.
-Below, we use $d$ to denote the dimension ($n(n+1)/2$ or $mn$) of the
-ambient space.
+Fix the alphabet $[n]$ and a top row $\lambda$. Allowing real entries
+in the triangular array subject to the interlacing inequalities gives the
+\defin{Gelfand--Tsetlin polytope}\label{gtPolytope} $\gtp_\lambda$.
+For a parallelogram with $m$ entries per row we also fix the bottom row
+$\mu$ and write $\gtp_{\lambda\mu}$ or $\gtp_{\lambda/\mu}$.
+
+We use the integer lattice $\setZ^N$ in the array coordinates, where
+$N=n(n+1)/2$ for the triangle and $N=(n+1)m$ for the parallelogram.
+The dimension is that of the affine span. For instance, fixing the top
+row leaves at most $\binom{n}{2}$ free entries in the triangle, and
+two equal neighbors in that row force the entry between them.
+
+By the \hyperref[gtpatternsAsSSYT]{tableau bijection}, lattice points
+in $\gtp_\lambda$ correspond to $\SSYT(\lambda)$ with entries in $[n]$,
+and those in $\gtp_{\lambda/\mu}$ to skew tableaux on the same alphabet.
+In both counts we allow all contents. Fixing the content gives a
+\hyperref[gtKostka]{weight-restricted polytope}.
 
 
 \subsection[gtpolytopesMarkedPoset]{Unimodular triangulation and marked posets}
@@ -475,9 +499,9 @@ be GT-polytopes, embedded in the same ambient space
 by padding the partitions with zeros if needed.
 Then
 \[
-\setZ^d \cap \left( \gtp_{\lambda^1} + \dotsb + \gtp_{\lambda^k} \right)
+\setZ^N \cap \left( \gtp_{\lambda^1} + \dotsb + \gtp_{\lambda^k} \right)
 =
-\left( \setZ^d \cap \gtp_{\lambda^1} \right) + \dotsb + \left(\setZ^d \cap \gtp_{\lambda^k} \right).
+\left( \setZ^N \cap \gtp_{\lambda^1} \right) + \dotsb + \left(\setZ^N \cap \gtp_{\lambda^k} \right).
 \]
 By letting all $\lambda^i$ be equal, we recover the usual IDP.
 \end{theorem}
@@ -553,12 +577,16 @@ flow polytopes related to caracol graphs \cite{JangKim2020}.
 
 \subsection[gtEhrhart]{Ehrhart polynomials}
 
-For a partition of length $m$,
+For an alphabet $[m]$, pad $\lambda$ to length $m$ with zeros. In
+$N=m(m+1)/2$ array coordinates the count is
 \[
- \left| \setZ^d \cap \gtp_{\lambda} \right| = \schurS_{\lambda}(1^m)  =
- \prod_{1 \leq i \lt j \leq m } \frac{\lambda_i - \lambda_j + j-i}{j-i},
+\begin{aligned}
+ \left|\setZ^N\cap\gtp_\lambda\right|&=\schurS_\lambda(1^m)\\
+ &=\prod_{1\leq i\lt j\leq m}
+ \frac{\lambda_i-\lambda_j+j-i}{j-i},
+\end{aligned}
 \]
-where the last identity is due to \name{Richard Stanley}'s
+by \name{Richard Stanley}'s
 \hyperref[schurSpecializations]{hook-content formula}.
 Furthermore, the \hyperref[ehrhart]{Ehrhart polynomial} of $\gtp_{\lambda}$ is
 given by
@@ -569,7 +597,8 @@ Ehr(\gtp_{\lambda};k) = \prod_{1 \leq i \lt j \leq m } \frac{k(\lambda_i - \lamb
 
 \begin{theorem}[Jochemko--Menon {\cite[Thm.~3.5]{JochemkoMenon2026x}}]
 \label{skewGTEhrhartPositivity}
-The Ehrhart polynomial of $\gtp_{\lambda/\mu}$ has nonnegative coefficients.
+For tableaux with entries in $[m]$, the Ehrhart polynomial of the
+nonempty polytope $\gtp_{\lambda/\mu}$ has nonnegative coefficients.
 Equivalently, the function
 \[
 f(k) = \schurS_{k\lambda/k\mu}(1^m)
@@ -685,8 +714,10 @@ There are analogues of GT-polytopes for type $B$ and $C$; see
 
 Let $\gtp_{\lambda,w}\subseteq \gtp_{\lambda}$ be the
 \defin{weight-restricted Gelfand--Tsetlin polytope}\label{weightRestrictedGTPolytope}
-defined as $\gtp_{\lambda}$ but with the additional constraint that the
-difference of the row sums of rows $j+1$ and $j$ is exactly $w_j$.
+obtained by fixing the content $w$. For each $i=1,\ldots,n$ we impose
+\[
+ \sum_j x_{ij}-\sum_j x_{i-1,j}=w_i.
+\]
 
 By construction, lattice points in $\gtp_{\lambda,w}$ are in bijection with
 $\SSYT(\lambda,w)$.
@@ -698,16 +729,21 @@ The \hyperref[gtSpecialCases]{special cases below} include \hyperref[hypersimple
 cubes, \hyperref[transportationPolytope]{transportation polytopes}, and several families of \hyperref[orderPolytopeDefinition]{order polytopes}.
 
 
-\begin{theorem}[See \cite[p.~179]{Kirillov2001}]
-If $\lambda$ has $r$ parts and $\mu$ has $s$ parts, then the dimension of the
-polytope $\gtp_{\lambda,\mu}$ (assuming nonempty) is given by
+\begin{theorem}[McAllister {\cite[Thm.~1.1]{Mcallister2008}}]
+Let $\lambda,\mu$ be partitions of the same size, padded to length $s$.
+Suppose $\sum_{i=1}^j\lambda_i>\sum_{i=1}^j\mu_i$ for each $1\leq j<s$.
+If $m_a$ is the multiplicity of $a$ in $\lambda$, including zeros, then
 \[
- \dim \gtp_{\lambda,\mu}
- =
- (r-1)(s-1)-\binom{r}{2}
- - \sum_{i=1}^{r} \binom{\lambda'_i-\lambda'_{i+1}}{2}.
+ \dim\gtp_{\lambda,\mu}
+ =\binom{s-1}{2}-\sum_{a\geq0}\binom{m_a}{2}.
 \]
 \end{theorem}
+
+See also \cite[p.~179]{Kirillov2001}. For a nonempty polytope, if the
+two partial sums agree at some $j<s$, we split both partitions there
+and add the dimensions for the resulting blocks. This follows from
+the factorization of the stretched Kostka polynomial in
+\cite{Mcallister2008}.
 
 
 \subsection[gtKostkaVertices]{Non-integrality and vertices}
@@ -750,16 +786,21 @@ both skew shapes and flags.
 
 \subsection[gtKostkaEhrhart]{Ehrhart polynomials and period collapse}
 
-Since the $\gtp_{\lambda/\mu,w}$ are not lattice \hyperref[polytope]{polytopes},
-one does not expect the \hyperref[ehrhart]{Ehrhart function} to be a polynomial.
-However, these polytopes exhibit a \defin{period collapse}\label{periodCollapse}
-\cite{HaaseMcAllister2007}
-and they do have a polynomial \hyperref[ehrhart]{Ehrhart function}.
-See \cite{Rassart2004} for a proof of this statement.
+Dilating a nonempty weight-restricted polytope $P=\gtp_{\lambda/\mu,w}$
+scales the shape and the content together. Its
+\hyperref[ehrhart]{Ehrhart function} counts tableaux,
+\[
+ E_P(k)=K_{k\lambda/k\mu,kw}.
+\]
+These rational \hyperref[polytope]{polytopes} can have
+\hyperref[gtKostkaVertices]{nonintegral vertices}, yet the
+\hyperref[ehrhart]{Ehrhart function} is polynomial
+\cite{Rassart2004}. This is an instance of
+\defin{period collapse}\label{periodCollapse} \cite{HaaseMcAllister2007}.
 
-
-The conjecture that all coefficients of this Ehrhart polynomial are
-nonnegative appears in \cite[p.~170]{Kirillov2001} and later in
+The \hyperref[skewGTEhrhartPositivity]{positivity theorem for all contents}
+does not extend to fixed content. The conjecture of nonnegative
+coefficients appears in \cite[p.~170]{Kirillov2001} and later in
 \cite{KingTolluToumazet2004}.
 
 \begin{example}[A negative linear coefficient]
@@ -784,7 +825,13 @@ uses exact integer arithmetic to obtain
 \]
 \end{example}
 
-See also \cite{Alexandersson2015KSaturation} for related open conjectures.
+A lattice polytope can also have a negative linear coefficient.
+It remains open whether every nonzero stretched Kostka polynomial
+\hyperref[kostkaLatticeRealization]{has a lattice polytope realization}.
+For general \hyperref[hiveStretching]{Littlewood--Richardson stretching}
+a \hyperref[lrNegativeHStar]{negative series numerator coefficient}
+can rule this out. See also \cite{Alexandersson2015KSaturation}
+for related open conjectures.
 
 
 One can also consider a fixed face of the Gelfand--Tsetlin polytope intersected
@@ -819,7 +866,7 @@ In this case, integer points in the relative interior are strict GT-patterns
 By \hyperref[ehrhartMacdonaldReciprocity]{Ehrhart--Macdonald reciprocity},
 the number of interior lattice points in the $t$-th dilate satisfies
 \[
-\left| t \cdot \gtp^{\circ} \cap \setZ^d \right| = (-1)^d \cdot Ehr(\gtp; -t),
+\left|t\gtp^\circ\cap\setZ^N\right|=(-1)^d Ehr(\gtp;-t),
 \]
 where $d = \dim \gtp$.
 This provides a method for computing the Ehrhart polynomial by

@@ -6,42 +6,59 @@ Ehrhart--Macdonald reciprocity,order polytope}
 
 \section[ehrhart]{Ehrhart theory}
 
-\defin{Ehrhart theory}\label{ehrhartTheory} studies the lattice points in
-dilates of rational and \hyperref[latticePolytope]{lattice polytopes}.  For a lattice polytope \(P\), the
-basic counting function is
+\defin{Ehrhart theory}\label{ehrhartTheory} studies lattice points in
+dilates of rational polytopes. We work in $\setR^m$ with lattice
+$\setZ^m$ and write $d=\dim P$ for the affine dimension.
+For a nonempty \hyperref[latticePolytope]{lattice polytope} $P$,
+the count
 \[
-  E_P(n)=|nP\cap \setZ^d|.
+ E_P(n)=|nP\cap\setZ^m|,\qquad n\geq0,
 \]
-This is the \hyperref[ehrhartPolynomialDefinition]{Ehrhart polynomial} of
-\(P\).  Its generating function is the
-\hyperref[ehrhartSeries]{Ehrhart series}, usually written in the form
+is a polynomial of degree $d$ in the integer $n$, the
+\hyperref[ehrhartPolynomialDefinition]{Ehrhart polynomial}.
+Its generating function is the \hyperref[ehrhartSeries]{Ehrhart series}
 \[
-  \sum_{n\geq 0} E_P(n)t^n
-  =
-  \frac{h^*_P(t)}{(1-t)^{d+1}},
+ \sum_{n\geq0} E_P(n)t^n=\frac{h^*_P(t)}{(1-t)^{d+1}}.
 \]
-where \(h^*_P(t)\) is the
-\hyperref[hStarPolynomial]{\(h^*\)-polynomial}.  See
+We call the numerator the \hyperref[hStarPolynomial]{$h^*$-polynomial}.
+For rational vertices the count can be a
+\hyperref[ehrhartQuasiPolynomial]{quasi-polynomial}. See
 \cite{Stanley1993,Beck2007} and the \hyperref[ehrhartPolytopes]{polytope}
-page for the standard definitions and basic theorems.
+page for the corresponding denominator.
 
 \begin{example}
-For the unit interval \(P=[0,1]\),
+\label{ehrhartCube}
+In the dilated cube $n[0,1]^d$ we can choose each coordinate
+independently from $\{0,\dotsc,n\}$. Thus $E_P(n)=(n+1)^d$.
+For the unit interval and square we obtain
 \[
-  E_P(n)=n+1,\qquad
-  \sum_{n\geq 0}(n+1)t^n=\frac{1}{(1-t)^2}.
+\begin{aligned}
+ \sum_{n\geq0}(n+1)t^n&=\frac{1}{(1-t)^2},\\
+ \sum_{n\geq0}(n+1)^2t^n&=\frac{1+t}{(1-t)^3}.
+\end{aligned}
 \]
-Thus \(h^*_P(t)=1\).  For the unit square \([0,1]^2\),
+The square has $h^*$-vector $(1,1,0)$. Its
+\hyperref[polytopeFaceHPolynomial]{face $h$-vector} $(1,2,1)$
+comes from the faces of its boundary.
+
+For the three-dimensional cube,
+$E_P(n)=1+3n+3n^2+n^3$. To find the numerator we multiply its
+series by $(1-t)^4$. Since the first four counts are $1,8,27,64$,
+we get
 \[
-  E_P(n)=(n+1)^2,\qquad
-  \sum_{n\geq 0}(n+1)^2t^n=\frac{1+t}{(1-t)^3},
+ \begin{aligned}
+ h^*_1&=8-4=4,\\
+ h^*_2&=27-4\cdot8+6=1,\\
+ h^*_3&=64-4\cdot27+6\cdot8-4=0.
+ \end{aligned}
 \]
-so \(h^*_P(t)=1+t\).
+Thus the linear coefficient of $E_P(n)$ is $3$, the count at $n=1$
+is $8$, and the linear coefficient of the numerator is $4$.
 \end{example}
 
 \begin{example}
-For the \(d\)-dimensional cube \([0,1]^d\), the \(h^*\)-polynomial is the
-\hyperref[eulerianPolynomial]{Eulerian polynomial}:
+In general the numerator for $[0,1]^d$ is the
+\hyperref[eulerianPolynomial]{Eulerian polynomial}. The first four are
 \[
 \begin{array}{c|l}
 d & h^*_{[0,1]^d}(t)\\
@@ -127,17 +144,15 @@ Standard lattice joins preserve real-rootedness, whereas free sums need not
 
 \subsection[ehrhartReciprocityHub]{Reciprocity and duality}
 
-\hyperref[ehrhartMacdonaldReciprocity]{Ehrhart--Macdonald reciprocity} relates
-lattice points in \(nP\) to lattice points in the interior of \(nP\), by
-evaluating the Ehrhart polynomial at negative integers.  For a
-\(d\)-dimensional lattice polytope,
+Let $P\subseteq\setR^m$ be a $d$-dimensional lattice polytope
+with relative interior $P^\circ$. By
+\hyperref[ehrhartMacdonaldReciprocity]{Ehrhart--Macdonald reciprocity},
+for each integer $n>0$ we have
 \[
-  E_P(-n)=(-1)^d |nP^\circ\cap \setZ^d|.
+ E_P(-n)=(-1)^d|nP^\circ\cap\setZ^m|.
 \]
-In terms of the Ehrhart series, palindromicity of the
-\hyperref[hStarVector]{\(h^*\)-vector} is tied to the
-\hyperref[gorenstein]{Gorenstein} condition.  This is one reason Ehrhart
-theory often behaves like a discrete shadow of Poincaré duality.
+The \hyperref[hStarVector]{$h^*$-vector} with trailing zeros removed
+is palindromic precisely when $P$ is \hyperref[gorenstein]{Gorenstein}.
 
 \subsection[hStarInequalities]{Inequalities for \(h^*\)-vectors}
 
@@ -145,18 +160,21 @@ The \hyperref[hStarVector]{\(h^*\)-vector}
 \[
   h^*(P)=(h^*_0,h^*_1,\dotsc,h^*_d)
 \]
-of a \(d\)-dimensional lattice polytope is not an arbitrary nonnegative
-integer vector.  The first restrictions are the basic ones:
+of a lattice polytope $P\subseteq\setR^m$ of dimension $d\geq1$
+satisfies
 \[
-  h^*_0=1,\qquad
-  h^*_1=|P\cap \setZ^d|-d-1,\qquad
-  \sum_{i=0}^{d} h_i^*=\operatorname{Vol}(P),
+ \begin{aligned}
+  h^*_0&=1,\\
+  h^*_1&=|P\cap\setZ^m|-d-1,\\
+  \sum_{i=0}^{d} h_i^*&=\operatorname{Vol}(P),
+ \end{aligned}
 \]
-where \(\operatorname{Vol}(P)\) is the normalized volume.  If \(s\) is the
-degree of \(h^*_P(t)\), then \(h^*_s\) counts lattice points in a suitable
-interior dilation of \(P\), and in particular
+where $\operatorname{Vol}(P)$ is the
+\hyperref[ehrhartPolytopes]{normalized volume}. If $s=\deg h^*_P$,
+then $h^*_s$ counts lattice points in $(d+1-s)P^\circ$ by
+\hyperref[ehrhartMacdonaldReciprocity]{reciprocity}. In particular
 \[
-  h^*_d=|P^\circ\cap \setZ^d|.
+  h^*_d=|P^\circ\cap\setZ^m|.
 \]
 This gives the elementary inequality
 \[
@@ -441,8 +459,9 @@ relevant ideals and filters of the GT poset are shifted skew shapes, whose
 Ehrhart positivity is not known in general \cite[Sec.~1]{JochemkoMenon2026x}.
 
 \begin{theorem}[Jochemko--Menon {\cite[Thm.~3.5]{JochemkoMenon2026x}}]
-The Ehrhart polynomial of the skew Gelfand--Tsetlin polytope
-\(\gtp_{\lambda/\mu}\) has nonnegative coefficients.  Equivalently,
+Fix the alphabet $[m]$. The Ehrhart polynomial of a nonempty skew
+Gelfand--Tsetlin polytope \(\gtp_{\lambda/\mu}\) has nonnegative
+coefficients. Equivalently,
 \[
   k\mapsto \schurS_{k\lambda/k\mu}(1^m)
 \]
@@ -472,9 +491,9 @@ for cases where positivity holds.
 
 \begin{theorem}[Ferudun {\cite[Thms.~2--3]{Ferudun2026x}}]
 If \(\lambda,\mu,\nu\) have length at most five, then every coefficient of
-\(t\mapsto c^{t\nu}_{t\lambda,t\mu}\) is nonnegative.  Equivalently, the
-Ehrhart polynomial of the associated \hyperref[hivePolytope]{hive polytope} is coefficientwise
-nonnegative.
+\(t\mapsto c^{t\nu}_{t\lambda,t\mu}\) is nonnegative. When the associated
+\hyperref[hivePolytope]{hive polytope} is nonempty, this is its Ehrhart
+polynomial.
 \end{theorem}
 
 \name{Per Alexandersson} and \name{Ezgi Kantarcı Oğuz} conjectured that the
@@ -483,10 +502,28 @@ $k\mapsto K_{k\lambda/k\mu,k\nu}(\avec,\bvec)$ have nonnegative
 coefficients \cite{AlexanderssonOguz2023x}. See the
 \hyperref[flaggedSchurKostkaConjecture]{flagged conjecture} for a smaller
 counterexample with upper flags.
-\name{Per Alexandersson} and \name{Elie Alhajjar} conjecture that
-$k\mapsto\key_{k\lambda,\sigma}(1^n)$ has nonnegative coefficients, also in
-partial-sum variables \cite{AlexanderssonAlhajjar2018}; see the
-\hyperref[keyEhrhartConjecture]{key-polynomial conjecture}.
+
+A negative coefficient in the counting polynomial still allows a
+\hyperref[kostkaLatticeRealization]{lattice polytope realization}.
+Whether every nonzero stretched Kostka polynomial admits one remains open.
+For general Littlewood--Richardson coefficients, a
+\hyperref[lrNegativeHStar]{negative coefficient of the series numerator}
+rules out such a realization.
+
+For \hyperref[keyEhrhart]{key polynomials} we sum over all contents.
+Write $a_i=\lambda_i-\lambda_{i+1}$ for the gaps between consecutive
+parts of $\lambda$ and take $\lambda_n=0$. Set
+$F_w(a)=\key_{\lambda,w}(1^n)$ for $w\in\symS_n$.
+\name{Per Alexandersson} and \name{Elie Alhajjar}
+\hyperref[keyEhrhartConjecture]{conjecture} that $F_w(ka)$ has
+nonnegative coefficients in $k$ and, more generally, that $F_w(a)$ has
+nonnegative coefficients in the gaps
+\cite{AlexanderssonAlhajjar2018,AlexanderssonAlhajjar2018x}.
+The result for flagged Schur polynomials proves the first assertion for
+keys of that form \cite[Sec.~3.2]{JochemkoMenon2026x}. A proposed
+\hyperref[keyBruhatGapConjecture]{Bruhat order refinement} asks for
+nonnegative coefficients of $F_w(a)-F_v(a)$ whenever $v\leq w$ in
+strong Bruhat order.
 
 \subsection[ehrhartQuestions]{Typical questions}
 

@@ -8,7 +8,30 @@ paths, and width-two posets.}
 
 The family of \defin{lattice path matroids}\label{latticePathMatroidDefinition}
 was introduced by \name{Joseph Bonin}, \name[A. de Mier]{Anna de Mier}, and
-\name{Marc Noy} \cite{BoninMierNoy2003}.  This family is closed under all
+\name{Marc Noy} \cite{BoninMierNoy2003}.
+Fix two paths from $(0,0)$ to $(n-r,r)$ using north and east steps,
+one weakly above the other. We number the steps of a path from $1$
+to $n$. The bases of the matroid on $[n]$ are the sets of positions
+of the north steps in paths between the boundaries, including the
+boundaries themselves.
+
+\begin{example}
+With upper path $NNE$ and lower path $ENN$ the three choices are
+\[
+ \begin{array}{c|c|c}
+ \text{path}&\text{basis}&\text{indicator vector}\\ \hline
+ NNE&12&(1,1,0)\\
+ NEN&13&(1,0,1)\\
+ ENN&23&(0,1,1)
+ \end{array}
+\]
+Thus we get the \hyperref[matroidUniform]{uniform matroid} $U_{2,3}$.
+Its bases have size two, and the three vectors are the vertices of the
+\hyperref[matroidUniformTriangle]{base triangle}. The same bases
+arise from \hyperref[positroidExamples]{positive maximal minors}.
+\end{example}
+
+This family is closed under all
 \hyperref[matroidMinors]{matroid minors} (deletions and contractions) and also
 under \hyperref[matroidDuality]{matroid duality}.
 All lattice path matroids are \hyperref[transversalMatroids]{transversal matroids}.
@@ -30,6 +53,9 @@ bases.
 
 
 \begin{example}
+The two boundaries enclose a skew shape. Recording the positions of
+the east steps instead gives the complements of the bases, hence the
+bases of the \hyperref[matroidDuality]{dual matroid}.
 \begin{figure}
  \svgimg[width=0.2\textwidth]{./svg-images/latticepath-matroid.svg}{A skew Ferrers shape and labeling of the East steps.}
 \end{figure}
@@ -48,19 +74,26 @@ $312$-avoiding permutations, see
 
 
 \begin{example}[Lattice path matroid from a Dyck path]
-Consider the interval family
+Let $a_i$ and $b_i$ be the positions of the $i$th north step
+in the upper and lower boundaries, respectively. If the north steps
+of a path are at $d_1\lt\cdots\lt d_r$, then the path stays between
+the boundaries precisely when $a_i\leq d_i\leq b_i$ for every $i$.
+For instance, take the following intervals $A_i=[a_i,b_i]$.
 \[
-A_1 = \{1,2,3,4,5,6,7\},\qquad
-A_2 = \{3,4,5,6,7,8,9\},\qquad
-A_3 = \{5,6,7,8,9,10\},\qquad
-A_4 = \{6,7,8,9,10,11\},\qquad
-A_5 = \{10,11,12\}.
+\begin{aligned}
+ A_1 &= \{1,2,3,4,5,6,7\},\\
+ A_2 &= \{3,4,5,6,7,8,9\},\\
+ A_3 &= \{5,6,7,8,9,10\},\\
+ A_4 &= \{6,7,8,9,10,11\},\\
+ A_5 &= \{10,11,12\}.
+\end{aligned}
 \]
 The corresponding skew shape is the \hyperref[youngDiagram]{Young diagram} $\lambda/\mu$ with
 \(
 \lambda = (7,7,7,7,6),\qquad \mu = (5,2,2,1).
 \)
-Numbering the skew boxes by the elements of $A_5,\dotsc,A_1$ gives
+Each row with $q$ boxes has $q+1$ possible positions for a north step.
+The intervals $A_5,\dotsc,A_1$ label these choices from top to bottom.
 \begin{figure}
 \svgimg[width=0.2\textwidth]{./svg-images/latticepath-matroid2.svg}{The skew Ferrers shape and labeling of the North steps.}
 \end{figure}
@@ -118,10 +151,13 @@ $d_i$.  Here, $k$ is the number of peaks.
 In this model, the rank of the lattice path matroid is the number of peaks of
 the Dyck path, and the dimension of its base polytope is the number of nonzero
 entries in the area sequence.
-Area sequences of the form $[0,1,2,\dotsc,k,k,\dotsc,k]$ correspond to
-\hyperref[uniformMatroid]{uniform matroids}.
-A combinatorial formula for the $h^*$-vector is provided in \cite{Kim2020};
-see also \cite{Li2012}.
+For $1\leq k\lt n$, area sequences of length $n$ of the form
+$[0,1,2,\dotsc,k,k,\dotsc,k]$ correspond to
+\hyperref[uniformMatroid]{uniform matroids}. Their base polytopes
+are \hyperref[hypersimplexDefinition]{hypersimplices}, of dimension
+$n-1$ in the coordinate-sum hyperplane with its integer lattice.
+For a combinatorial formula for the $h^*$-vector of a hypersimplex,
+see \cite{Kim2020} and \cite{Li2012}.
 
 
 %If the Dyck path contains $N^2 E N^2 E^2 N E^2$ as a subsequence, then we have Q6.
@@ -329,8 +365,11 @@ matroid base polytope is
   \{ \mathbf{e}_{R(\rho)\cup C(\rho)} :
      \rho\in \mathrm{NN}_{\lambda/\mu} \}.
 \]
-The base polytopes of lattice path matroids have an alcoved description and
-snake decompositions, see \cite{BenedettiKnauerValencia2023x}.
+For a board with $r$ rows and $c$ columns we use the lattice
+$\setZ^{r+c}$. The dimension is $r+c$ minus the number of connected
+components of the matroid. The base polytopes of lattice path matroids
+have an alcoved description and snake decompositions
+\cite{BenedettiKnauerValencia2023x}.
 
 The rook polytope also has a description in row-column coordinates. Besides
 the inequalities $0\leq x_i,y_j\leq 1$ and the rank equation
@@ -357,8 +396,16 @@ takes the same value on them. This implies, in particular, that the Tutte
 polynomials agree and that the \hyperref[ehrhart]{Ehrhart polynomials} of the
 two matroid base polytopes agree, even when the matroids are not isomorphic.
 
-The base polytopes of lattice path matroids have positive Ehrhart coefficients,
-see \cite{FerroniMoralesPanova2026x}.
+\name{Luis Ferroni}, \name{Alejandro H. Morales}, and \name{Greta Panova}
+prove that for every lattice path matroid on $[n]$ the polynomial
+\[
+ E_{P_M}(k)=|kP_M\cap\setZ^n|
+\]
+has positive coefficients in powers of $k$ \cite{FerroniMoralesPanova2026x}.
+The equality above transfers this result to the corresponding rook
+matroid. For example, the \hyperref[matroidUniformTriangle]{triangle}
+for $U_{2,3}$ has $E_{P_M}(k)=1+3k/2+k^2/2$, while its
+\hyperref[hStarPolynomial]{$h^*$-polynomial} is $1$.
 
 \name{Douglas M. Chen}, \name{Mario Sanchez}, \name{John Veliz}, and
 \name{Zhiyan Ying} introduce lattice path delta-matroids, a delta-matroid

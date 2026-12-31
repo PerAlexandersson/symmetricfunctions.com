@@ -12,6 +12,8 @@ reflexive polytope, Gorenstein polytope}
 \section[polytope]{Polytopes}
 
 
+We work in $\setR^m$ with lattice $\setZ^m$ and write $d=\dim P$
+for the dimension of the affine span of $P$.
 A polytope is called a \defin{lattice polytope}\label{latticePolytope}
 or \defin{integral polytope}\label{integralPolytope}
 if all its vertices have integer coordinates.
@@ -42,9 +44,22 @@ is defined by
 \[
   h(P;t)=\sum_{i=0}^{d} f_i t^i(1-t)^{d-i}.
 \]
-Its coefficient vector is the \defin{face $h$-vector} of $P$.  We include the
-word ``face'' here to distinguish this polynomial from the
-\hyperref[hStarPolynomial]{$h^*$-polynomial} below.
+Its coefficient vector is the \defin{face $h$-vector} of $P$.
+
+\begin{example}
+For the unit square, the empty face, four vertices and four edges give
+$(f_0,f_1,f_2)=(1,4,4)$. Thus
+\[
+ \begin{aligned}
+ h(P;t)&=(1-t)^2+4t(1-t)+4t^2\\
+ &=1+2t+t^2.
+ \end{aligned}
+\]
+The face $h$-vector is $(1,2,1)$. Counting lattice points in the
+\hyperref[ehrhartCube]{dilates of the square} gives the
+\hyperref[hStarPolynomial]{$h^*$-polynomial} $1+t$, with coefficient
+vector $(1,1,0)$.
+\end{example}
 
 \begin{theorem}[Guo--Kang, \cite[Thm.~1.1]{GuoKang2026x}]
 Let
@@ -116,32 +131,44 @@ strict-descent enumerators for weakly $123$-avoiding
 
 \section[ehrhartPolytopes]{The Ehrhart polynomial and $h^*$-vector}
 
-Let $P$ be a lattice polytope.  The number of lattice points in the dilation
-$n\cdot P$ is a polynomial in $n$.
-The \defin{Ehrhart polynomial of $P$}\label{ehrhartPolynomialDefinition}
-is the polynomial
-$E_P(n) \coloneqq |n P \cap \setZ^d|$.
-The \defin{Ehrhart series}\label{ehrhartSeries} is
+Let $P\subseteq\setR^m$ be a nonempty lattice polytope of dimension $d$.
+For integers $n\geq 0$, the number of lattice points in $nP$ is a
+polynomial of degree $d$, the
+\defin{Ehrhart polynomial of $P$}\label{ehrhartPolynomialDefinition}
 \[
-\sum_{n \geq 0} |nP \cap \setZ^d| t^n = \frac{H_P(t)}{(1-t)^{d+1}}
+ E_P(n)=|nP\cap\setZ^m|.
 \]
-where $H_P(t) = h^*_0 + h^*_1 t + \dotsb + h^*_d t^d$ is the
+Its generating function is the \defin{Ehrhart series}\label{ehrhartSeries}
+\[
+ \sum_{n\geq0} E_P(n)t^n=\frac{h^*_P(t)}{(1-t)^{d+1}}.
+\]
+The numerator $h^*_P(t)=\sum_{j=0}^d h^*_j t^j$ is the
 \defin{$h^*$-polynomial}\label{hStarPolynomial} of $P$.
-The vector $(h^*_0 , h^*_1, \dotsc,  h^*_d )$ is the
-\defin{$h^*$-vector}\label{hStarVector}; all its entries are nonnegative
-integers, see \cite{Stanley1993} and \cite{Beck2007}.
+Its coefficients form the \defin{$h^*$-vector}\label{hStarVector}
+$(h^*_0,\dotsc,h^*_d)$ of nonnegative integers
+\cite{Stanley1993,Beck2007}.
 For inequalities that every \(h^*\)-vector must satisfy, see
 \hyperref[hStarInequalities]{the \(h^*\)-inequalities subsection} on the
 \hyperref[ehrhartTheory]{Ehrhart theory} page.
 
-For a $d$-dimensional polytope, we have the following relation between
-entries in the \hyperref[hStarVector]{$h^*$-vector} and the
-\hyperref[ehrhartPolynomialDefinition]{Ehrhart polynomial}:
+Taking the coefficient of $t^n$ expresses the
+\hyperref[ehrhartPolynomialDefinition]{Ehrhart polynomial} in the binomial
+basis with coefficients given by the \hyperref[hStarVector]{$h^*$-vector},
 \[
- E_P(t) = \sum_{j=0}^d \binom{t+d-j}{d} h^*_j.
+ E_P(n)=\sum_{j=0}^d h^*_j \binom{n+d-j}{d}.
 \]
-There is a similar relation to express $H_P(t)$ in terms of the
-Ehrhart polynomial coefficients involving the \hyperref[eulerianPolynomial]{Eulerian polynomials}.
+We measure volume in the affine span of $P$, giving a fundamental
+parallelepiped of $\operatorname{span}(P-P)\cap\setZ^m$ volume one.
+This volume is the leading coefficient of $E_P(n)$. Multiplying it
+by $d!$ gives the normalized volume $h^*_P(1)$.
+
+\begin{example}
+For $P=[0,1]^3$, each coordinate of a lattice point in $nP$ has
+$n+1$ choices. We get $E_P(n)=(n+1)^3$ and
+$h^*_P(t)=1+4t+t^2$, so the normalized volume is $6$.
+See the \hyperref[ehrhartCube]{cube calculation} for the conversion
+from counts to \hyperref[eulerianPolynomial]{Eulerian polynomials}.
+\end{example}
 
 \name{Victor Reiner} and \name{Brendon Rhoades} introduce a $q$-deformation
 of the Ehrhart series using harmonic spaces and Macaulay inverse systems for
@@ -152,14 +179,14 @@ this $q$-Ehrhart series is rational and construct a bigraded algebra whose
 
 For a \emph{rational} polytope $P$ with denominator $q$
 (the smallest positive integer such that $qP$ is a lattice polytope),
-the lattice-point counting function $E_P(t) = |tP \cap \setZ^d|$ is a
+the lattice-point counting function $E_P(n)=|nP\cap\setZ^m|$ is a
 \defin{quasi-polynomial}\label{ehrhartQuasiPolynomial} of degree $d$
 and period dividing $q$.
 The \hyperref[ehrhartSeries]{Ehrhart series} then satisfies
 \[
- \sum_{n \geq 0} E_P(n) z^n = \frac{h^*(P;z)}{(1-z^q)^{d+1}},
+ \sum_{n\geq0} E_P(n)t^n=\frac{h^*(P;t)}{(1-t^q)^{d+1}},
 \]
-where $h^*(P;z)$ is a polynomial of degree at most $q(d+1)-1$
+where $h^*(P;t)$ is a polynomial of degree at most $q(d+1)-1$
 with nonnegative integer coefficients, see \cite{Beck2007} and
 \cite{Stanley1993}.
 
@@ -190,10 +217,16 @@ denominator $k$ \cite[Thm.~1.7]{DeLoeraMcAllister2004}, while every such
 polytope has a polynomial Ehrhart function \cite[Prop.~2.6]{DeLoeraMcAllister2004}.
 As they note, this gives the first infinite family of non-integral polytopes
 with polynomial Ehrhart function.
-However, not every such polynomial arises as the
+Whether every nonzero stretched Kostka polynomial admits a
+\hyperref[kostkaLatticeRealization]{lattice polytope realization}
+remains open. For general rational polytopes with period collapse,
+the counting polynomial need not arise as the
 \hyperref[ehrhartPolynomialDefinition]{Ehrhart polynomial} of a lattice
-polytope.
-For example, \cite{HaaseMcAllister2007} construct a rational polygon $Q$
+polytope. One obstruction is a
+\hyperref[lrNegativeHStar]{negative series numerator coefficient}
+for a \hyperref[hiveStretching]{hive polytope}.
+Another obstruction occurs in dimension two. In
+\cite{HaaseMcAllister2007} the authors construct a rational polygon $Q$
 whose Ehrhart function is a polynomial with linear coefficient $1$,
 but no integral polygon has this property.
 
@@ -318,22 +351,22 @@ by the projection. Applications include families of
 
 \subsection[ehrhartMacdonaldReciprocity]{Ehrhart--Macdonald reciprocity}
 
-Let $P$ be a $d$-dimensional rational polytope with Ehrhart polynomial
-$E_P(t)$.
-The \defin{Ehrhart--Macdonald reciprocity} states that
+For a rational polytope $P\subseteq\setR^m$ of dimension $d$, let
+$P^\circ$ denote its relative interior.
+By \defin{Ehrhart--Macdonald reciprocity}, for each integer $n>0$
+the Ehrhart quasi-polynomial satisfies
 \[
-	E_P(-t) = (-1)^d E_{P^\circ}(t)
+ E_P(-n)=(-1)^d |nP^\circ\cap\setZ^m|.
 \]
-where $E_{P^\circ}(t) = |t P^\circ \cap \setZ^d|$ counts the lattice points
-in the \emph{interior} of $tP$.
-In terms of the Ehrhart series, this is equivalent to the relation
-$H_P(t) = t^{d+1} H_P(1/t)$, meaning the
-\hyperref[hStarVector]{$h^*$-vector} is palindromic if and
-only if the polytope is \hyperref[gorenstein]{Gorenstein}.
-The reciprocity can be seen as a discrete analogue of Poincaré duality.
-This was first proved by \name{Ian G. Macdonald} \cite{Macdonald1971} for
-lattice polytopes; see \cite{Beck2007} for an alternative proof in the
-rational case.
+See \name{Ian G. Macdonald} \cite{Macdonald1971} and \cite{Beck2007}.
+For a lattice polytope this gives the interior series
+\[
+ \sum_{n\geq1}|nP^\circ\cap\setZ^m|t^n
+ =\frac{t^{d+1}h^*_P(1/t)}{(1-t)^{d+1}}.
+\]
+If $s=\deg h^*_P$, then $h^*_P(t)=t^s h^*_P(1/t)$ holds precisely
+when $P$ is \hyperref[gorenstein]{Gorenstein}. In testing this symmetry
+we omit trailing zeros of the \hyperref[hStarVector]{$h^*$-vector}.
 
 
 

@@ -23,23 +23,24 @@ An arbitrary relabeling of a positroid need not preserve the positroid
 property.
 
 Let $A$ be a real $k\times n$ matrix of rank $k$, with columns labeled by
-$[n]$.  For $I\in \binom{[n]}{k}$, let $\Delta_I(A)$ be the maximal minor using
-the columns indexed by $I$.  The row span of $A$ is a point in the Grassmannian
+$[n]$. For $I\in\binom{[n]}{k}$, let $\Delta_I(A)$ be the maximal minor
+using the columns indexed by $I$ in increasing order.
+The row span of $A$ is a point in the Grassmannian
 $\mathrm{Gr}(k,n)$, and it is \defin{totally nonnegative} if $A$ can be chosen
 so that
 \[
   \Delta_I(A) \geq 0
   \qquad \text{for all } I\in \binom{[n]}{k}.
 \]
-The nonzero \hyperref[pluckerCoordinate]{Plücker coordinates} then define
-a matroid:
+We require this sign condition only for maximal minors. The nonzero
+\hyperref[pluckerCoordinate]{Plücker coordinates} specify the bases
 \[
   \mathcal{B}(A)
   =
   \{ I\in \binom{[n]}{k} : \Delta_I(A) > 0 \}.
 \]
-A rank $k$ matroid on $[n]$ is a \defin{positroid} if it is of the form
-$([n],\mathcal{B}(A))$ for such a totally nonnegative matrix $A$.
+A rank-$k$ matroid on $[n]$ is a \defin{positroid} if it is of the form
+$([n],\mathcal{B}(A))$ for some such matrix $A$.
 
 Equivalently, positroids index the cells in the totally nonnegative
 Grassmannian:
@@ -143,8 +144,17 @@ families built from lattice paths and planar placements.
 \section[positroidExamples]{Examples of positroids}
 
 \begin{example}[Uniform matroids]
-Every \hyperref[matroidUniform]{uniform matroid} $U_{k,n}$ is a positroid.
-Choose real numbers
+Take the \hyperref[matroidUniform]{uniform matroid} $U_{2,3}$.
+For the matrix
+\[
+ A=\begin{bmatrix}1&1&1\\0&1&2\end{bmatrix}
+\]
+the minors $\Delta_{12},\Delta_{13},\Delta_{23}$ are $1,2,1$.
+Thus $12,13,23$ are precisely the bases. Taking the first two
+elements of each cyclic order gives the
+\hyperref[positroidGrassmannNecklace]{Grassmann necklace} $(12,23,13)$.
+
+More generally, every $U_{k,n}$ is a positroid. Choose real numbers
 $t_1\lt t_2\lt \dotsb \lt t_n$ and let
 \[
   A =
@@ -223,8 +233,9 @@ positroid \cite{ArdilaRinconWilliams2014}.
 
 \subsection[positroidPolytopes]{Positroid polytopes}
 
-Let $M$ be a rank $k$ positroid on $[n]$.  Its
-\hyperref[matroidBasePolytope]{matroid base polytope} is
+Let $M$ be a rank-$k$ positroid on $[n]$, with $c$ connected components.
+Using the integer lattice $\setZ^n$, we obtain the $(n-c)$-dimensional
+\hyperref[matroidBasePolytope]{matroid base polytope}
 \[
   P_M = \operatorname{conv}\{\mathbf{e}_B : B\in \mathcal{B}(M)\}
   \subseteq \setR^n.
@@ -245,6 +256,14 @@ for cyclic intervals $[i,j]\subseteq [n]$.  Conversely, a matroid on $[n]$ is
 a positroid if and only if its base polytope admits such a cyclic-interval
 description \cite{ArdilaRinconWilliams2014}.
 
+\begin{example}
+For $U_{2,3}$ each singleton has rank one and each pair has rank two.
+The singleton inequalities give $x_i\leq1$, so the pair inequalities
+are redundant. With $x_i\geq0$ and $x_1+x_2+x_3=2$ we recover the
+\hyperref[matroidUniformTriangle]{triangle} with
+$E_{P_M}(t)=(t+1)(t+2)/2$.
+\end{example}
+
 Thus \defin{positroid polytopes}\label{positroidPolytopeDefinition} form a
 distinguished subclass of matroid base polytopes with far fewer defining rank
 inequalities than a general matroid base polytope.  Moreover, every face of a
@@ -252,20 +271,27 @@ positroid polytope is again a positroid polytope, and the face poset embeds
 naturally into a poset of weighted noncrossing partitions
 \cite{ArdilaRinconWilliams2014}.
 
-\name{Feihu Liu} and \name{Zihao Zhang} prove that every paving positroid has
-a base polytope whose \hyperref[ehrhartPolynomialDefinition]{Ehrhart
-polynomial} has strictly positive coefficients \cite{LiuZhang2026x}.  This
-adds paving positroids to the known rank-two, lattice-path, and
-series-parallel cases of the conjecture that every positroid is Ehrhart
-positive.
+Ehrhart positivity here concerns the ordinary coefficients of
+$E_{P_M}(t)=|tP_M\cap\setZ^n|$. For example, the triangle has
+linear coefficient $3/2$ and constant \hyperref[hStarPolynomial]{$h^*$-polynomial}
+$1$.
+
+\name{Feihu Liu} and \name{Zihao Zhang} prove that the
+\hyperref[ehrhartPolynomialDefinition]{Ehrhart polynomial} has strictly
+positive coefficients when the positroid is
+\hyperref[pavingMatroid]{paving} \cite{LiuZhang2026x}. Other cases
+include rank-two, \hyperref[rookLatticePathPolytopes]{lattice path}
+and series-parallel positroids.
 
 Hexagon preprints by \name{Luis Ferroni} and \name{Ruian Zeng} report
 strict Ehrhart positivity for all integral polypositroids, including
-positroid base polytopes \cite{Ferroni2026PolypositroidHexagon,Zeng2026PolypositroidHexagon}.
-Ferroni also reports coefficientwise monotonicity under inclusion for a
-common cyclic order. Zeng reports that for a positroid with $k$ nonsingleton
-connected components, the exact power of $t+1$ dividing the Ehrhart
-polynomial is $k$, and the quotient has strictly positive coefficients.
+all positroid base polytopes
+\cite{Ferroni2026PolypositroidHexagon,Zeng2026PolypositroidHexagon}.
+Ferroni also reports coefficientwise monotonicity under inclusion
+for integral polypositroids with a common cyclic order.
+For a positroid with $b$ connected components of size at least two,
+Zeng reports that $(t+1)^b$ is the exact power dividing $E_{P_M}(t)$
+and that the quotient has strictly positive coefficients.
 
 The closure of a positroid cell in the ordinary Grassmannian is called a
 \defin{positroid variety}\label{positroidVarietyDefinition}.  These varieties

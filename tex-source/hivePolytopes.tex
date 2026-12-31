@@ -11,46 +11,60 @@ stretched Littlewood--Richardson coefficient}
 \defin{Berenstein--Zelevinsky patterns}\label{bzPatternDefinition} are
 polyhedral models for
 \hyperref[schurLittlewoodRichardson]{Littlewood--Richardson coefficients}.
-They replace tableaux by lattice points in a polytope whose boundary data is
-given by three partitions.  The main references are
-\cite{BerensteinZelevinsky1988,BerensteinZelevinsky1992,KnutsonTau1999}.
+We fix three partitions and count integer arrays with prescribed
+boundary differences \cite{BerensteinZelevinsky1988,BerensteinZelevinsky1992,KnutsonTau1999}.
 
-For fixed partitions \(\lambda,\mu,\nu\), the corresponding
-\defin{hive polytope}\label{hivePolytope} is cut out by linear inequalities
-on a triangular array.  The boundary differences encode
-\(\lambda,\mu,\nu\), and each elementary rhombus imposes a concavity
-inequality.
+Pad $\lambda,\mu,\nu$ to length $n$ and assume
+$|\lambda|+|\mu|=|\nu|$. Draw a triangular grid of side length $n$
+with one vertex at the top. Label that vertex $0$. Read the successive
+differences of the labels along the three edges as follows.
+\begin{itemize}
+\item From the top down the left edge, add the parts of $\lambda$.
+\item Along the bottom from left to right, add the parts of $\mu$.
+\item From the top down the right edge, add the parts of $\nu$.
+\end{itemize}
+The size condition ensures that both routes to the bottom right corner
+give the same label.
 
 \svgimg[width=0.42\textwidth]{svg-images/hive-rhombus-inequalities.svg}{
 The three colored rhombi indicate the three local orientations of hive
 inequalities.}
 
-That is, every elementary rhombus in the triangular array, in each of the
-three orientations shown, must satisfy the same local rule: if \(a,d\) are one
-opposite pair and \(b,c\) are the other, then
+In each of the three orientations, let $a,d$ be the labels at the
+obtuse angles of an elementary rhombus and $b,c$ those at the acute
+angles. We impose the inequality
 \[
-  a+d \geq b+c.
+ a+d\geq b+c.
 \]
-
-With the usual boundary convention,
+The real labelings satisfying all these inequalities with the given
+boundary form the \defin{hive polytope}\label{hivePolytope} $H$.
+There are $N=(n-1)(n-2)/2$ interior labels, so we use the lattice
+$\setZ^N$ and the dimension of a nonempty $H$ is at most $N$.
+Its integer points count the coefficient of $\schurS_\nu$ in
+$\schurS_\lambda\schurS_\mu$,
 \[
-  c^\nu_{\lambda,\mu}
-  =
-  |\{\text{integer hives with boundary }(\lambda,\mu,\nu)\}|.
+ |H\cap\setZ^N|=c^\nu_{\lambda,\mu}.
 \]
-Equivalently, one may use
-\hyperref[bzPatterns]{Berenstein--Zelevinsky patterns}; these are different
-coordinates for the same Littlewood--Richardson cone.
+\hyperref[bzPatterns]{Berenstein--Zelevinsky patterns} give another
+coordinate system for the same Littlewood--Richardson cone.
 
 \begin{example}
-The product
+Take $\lambda=(2,0)$ and $\mu=(1,0)$. Before fixing $\nu$ we have
 \[
-  \schurS_{(2)}\schurS_{(1)}
-  =
-  \schurS_{(3)}+\schurS_{(2,1)}
+ \begin{matrix}
+ &&0\\
+ &2&&x\\
+ 2&&3&&3
+ \end{matrix}
+ \qquad \nu=(x,3-x).
 \]
-says that the two relevant hive polytopes each contain one integer point, and
-all other boundary triples for this product contain none.
+The three rhombi give $2+x\geq0+3$, $2+3\geq2+x$ and
+$x+3\geq2+3$. Thus $2\leq x\leq3$. The integer choices $2$ and $3$
+give $\nu=(2,1)$ and $\nu=(3,0)$, respectively. Once we fix either
+boundary, no interior labels remain. Each polytope is a point, giving
+\[
+ \schurS_{(2)}\schurS_{(1)}=\schurS_{(3)}+\schurS_{(2,1)}.
+\]
 \end{example}
 
 \subsection[skewHives]{Skew hives}
@@ -90,18 +104,22 @@ already detects integral feasibility.
 
 \subsection[hiveStretching]{Stretching and Ehrhart theory}
 
-The stretching function
+Multiplying each boundary difference by $k$ replaces $H$ by $kH$.
+For a nonempty hive polytope the
+\hyperref[ehrhart]{Ehrhart counting function} is therefore
 \[
-  k\mapsto c^{k\nu}_{k\lambda,k\mu}
+ E_H(k)=|kH\cap\setZ^N|=c^{k\nu}_{k\lambda,k\mu}.
 \]
-is naturally an Ehrhart-type lattice-point count.  The polynomiality of this
-function is nontrivial and was proved by \name{Harm Derksen} and
+Although $H$ can have nonintegral vertices, this count is polynomial
+in $k$. This was proved by \name{Harm Derksen} and
 \name{Jerzy Weyman} \cite{DerksenWeyman2002}, and by
-\name{Etienne Rassart} \cite{Rassart2004}.  The polynomial is called a
+\name{Etienne Rassart} \cite{Rassart2004}. For an empty hive polytope
+we take the zero polynomial, which agrees with the count for $k\geq1$.
+We call the result a
 \defin{stretched Littlewood--Richardson polynomial}
 \label{stretchedLRPolynomial}.
 
-\begin{conjecture}[King--Tollu--Toumazet, \cite{KingTolluToumazet2004}]
+\begin{conjecture}[King--Tollu--Toumazet, disproved, \cite{KingTolluToumazet2004}]
 \label{kingTolluToumazetConjecture}
 The stretched Littlewood--Richardson polynomial
 \[
@@ -124,16 +142,23 @@ The \hyperref[lrStretched]{specialization to stretched Kostka coefficients}
 gives another \hyperref[kostkaNegativeLinear]{counterexample}
 \cite{Slonim2026KostkaHexagon}.
 
-The corresponding statement for the
-\hyperref[hStarPolynomial]{$h^*$-polynomial} is false; see
-\hyperref[lrNegativeHStar]{this example} on the Littlewood--Richardson page,
-and \hyperref[lrNegativeHStarSmallest]{the smallest such example}.
+A separate obstruction comes from the series numerator. For
+$d=\dim H$ consider
+\[
+ (1-t)^{d+1}\sum_{k\geq0}E_H(k)t^k.
+\]
+In a \hyperref[lrNegativeHStar]{degree-ten example} the count has
+positive coefficients, yet this numerator is $1-t+t^2$.
+Since every lattice polytope has a nonnegative
+\hyperref[hStarPolynomial]{$h^*$-polynomial}, no lattice polytope can
+give these counts. See also the
+\hyperref[lrNegativeHStarSmallest]{smallest such example}.
 
-This is one of the motivating examples for the
-\hyperref[ehrhartConjecturalPositivity]{Ehrhart positivity conjectures} on
-the Ehrhart page.  The same circle of ideas also contains stretched \hyperref[kostkaCoefficient]{Kostka
-coefficients}, flagged skew Schur coefficients, and
-\hyperref[keyEhrhart]{Ehrhart polynomials for key polynomials}.
+The \hyperref[kostkaLatticeRealization]{lattice realization question}
+remains open for nonzero stretched \hyperref[kostkaCoefficient]{Kostka
+coefficients}. For the related questions about flagged skew Schur
+coefficients and \hyperref[keyEhrhart]{Ehrhart polynomials for key polynomials},
+see the \hyperref[ehrhartConjecturalPositivity]{Ehrhart positivity conjectures}.
 
 \subsection[hiveRelatedModels]{Related models}
 
