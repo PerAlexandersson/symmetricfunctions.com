@@ -7,27 +7,22 @@
 
 
 \begin{definition}
-Let $(a_1, a_2, \dotsc, a_n)$ be a sequence of positive integers.
-We think of these as $n$ cars, where $a_i$ is the preferred parking spot
-for car $i$.
-The parking spots are labeled $1, 2, \dotsc, n$ and the $n$ cars attempt
-to park according to the following rules:
-\begin{itemize}
-  \item Car \( i \) attempts to park in spot \( a_i \).
-  \item If that spot is taken, it proceeds to the next available empty
-        spot to the right.
-\end{itemize}
-If all cars can park successfully, then the sequence
-\( (a_1, \dotsc, a_n) \) is a
-\defin{parking function}\label{parkingFunctionDefinition}.
+Number the parking spots $1,\ldots,n$ from left to right.
+Car $i$ prefers spot $a_i$, where $a_i$ is a positive integer.
+The cars arrive in the order $1,\ldots,n$. Each car takes the first
+vacant spot at or to the right of its preferred spot. If there is
+no such spot, it fails to park.
+We call the list $(a_1,\ldots,a_n)$ a
+\defin{parking function}\label{parkingFunctionDefinition}
+if every car parks.
 \end{definition}
 
-There are $(n+1)^{n-1}$ parking functions in total; see
+There are $(n+1)^{n-1}$ parking functions of length $n$, as shown by
 \name{Ronald Pyke} \cite{Pyke1959} and \name{Alan Konheim}
 and \name{Benjamin Weiss} \cite{KonheimWeiss1966}.
-\name[Henry O. Pollak]{H. O. Pollak} gave a neat proof for this formula
-by adding an extra $(n+1)$th spot; see \name{John Riordan}
-\cite{Riordan1969}.
+\name[Henry O. Pollak]{H. O. Pollak} proved the formula by adding
+one spot and arranging the $n+1$ spots in a circle. See
+\name{John Riordan} \cite{Riordan1969}.
 \name{Nancy Wallace} studies Schurifications of parking-function formulas
 through bijections with Young tableaux \cite{Wallace2020x}.
 
@@ -41,25 +36,19 @@ b_i \leq i \quad \text{for all } i = 1, \dotsc, n.
 \]
 \end{theorem}
 \begin{proof*}
-\textbf{First direction:}
-If $(a_1, \dotsc, a_n)$ is a parking function, then $b_i \leq i$ for all $i$.
+If all cars park, the cars occupying spots $1,\dotsc,k$ must have
+preferred spots in that range, since they only move to the right.
+Thus at least $k$ preferences are at most $k$, giving $b_k\leq k$.
 
-For any $k$, there must be at least $k$ cars preferring spots among $1,2,\dotsc,k$.
-This immediately gives that $b_k \leq k$ for all $k$.
-
-\textbf{Conversely:} If $b_i \leq i$ for all $i = 1,2,\dotsc,n$,
-then $(a_1, \dotsc, a_n)$ is a parking function.
-
-Suppose this statement is not correct. We can then (by minimal counterexample)
-assume the first $n-1$ cars manage to park, but the last car fails to park.
-Then there must be some (smallest) $j$ such that spots $\{j,j+1,\dotsc,n\}$
-are occupied after the first $n-1$ cars, and $a_n \geq j$.
-
-Since the spot $j-1$ is empty, we know that there are $(n-j+1)+1$
-cars that want to park at spot at least $j$.
-
-But then, only (the remaining) $j-2$ cars want to park at spots $\{1,2,\dotsc,j-1\}$.
-This implies that $b_{j-1} > j-1$, violating our assumption.
+Conversely, suppose $b_i\leq i$ for all $i$ and consider the first
+car that fails to park. Its preferred spot is at most $n$, so it
+finds a full tail of spots. Let $j$ be the start of the maximal
+occupied tail. At least one spot is empty, so $j-1$ exists and is
+empty. Each car in spots $j,\dotsc,n$ must have preferred a spot at
+least $j$, because otherwise it would have parked at or before
+the still-empty spot $j-1$. Including the failed car gives at least
+$n-j+2$ preferences at least $j$. At most $j-2$ preferences are then
+at most $j-1$, contrary to $b_{j-1}\leq j-1$.
 \end{proof*}
 
 
@@ -110,11 +99,35 @@ A \defin{labeled Dyck path}\label{labeledDyckPathDefinition} is a
 North steps are labeled with $1,2,\dotsc,n$, and labels within each column
 are arranged in strictly decreasing order from top to bottom.
 
-Given a parking function $(a_1, \dotsc, a_n)$, place label $i$ in column $a_i$.
-Within each column, arrange labels in decreasing order, then connect them with
-east steps to form a Dyck path.
-Conversely, reading which column each label appears in recovers the parking
-function; see \cite{Yan2015} and \cite{qtCatalanBook} for details.
+Number the columns $1,\dotsc,n$ from left to right, so column $j$ has
+its north steps at $x=j-1$. Put car $i$ in its preferred column $a_i$.
+Starting at $(0,0)$, take one north step per car in a column, labelling
+the steps in increasing order from bottom to top, then take one east
+step to the next column. After $k$ east steps the height is the number
+of preferences at most $k$. The sorted-preference criterion says this
+height is at least $k$, exactly the Dyck condition. Conversely, record
+the column of each label to recover its preference
+\cite{Yan2015,qtCatalanBook}.
+
+\begin{example}
+\label{parkingLengthTwo}
+There are three parking functions of length $2$. The vertical run in
+$\mathtt{nnee}$ forces labels $1,2$ from bottom to top. On
+$\mathtt{nene}$ either order is possible. The three assignments are
+\[
+\begin{array}{c|c|c}
+\text{preferences} & \text{path} & \text{labels}\\ \hline
+(1,1) & \mathtt{nnee} & 1,2\\
+(1,2) & \mathtt{nene} & 1,2\\
+(2,1) & \mathtt{nene} & 2,1
+\end{array}
+\]
+For $(1,1)$, car $2$ ultimately parks in spot $2$, while its label
+on the path is in column $1$. The path records the preferences.
+The \hyperref[shuffleLengthTwo]{size-two shuffle calculation} uses
+all three labellings, and the \hyperref[qtCatalanLengthTwo]{Catalan
+calculation} uses the two underlying paths.
+\end{example}
 
 \begin{example*}[One parking function in both pictures]
 Let $(a_1,\dotsc,a_5)=(2,5,1,1,3)$.  Cars $1$, $2$ and $3$ park in their
@@ -151,7 +164,10 @@ dinv is $4$, and this parking function contributes $q^4t^3$ to the sum
 $\sum_{w\in PF(5)}q^{\dinv(w)}t^{\area(w)}$, the
 \hyperref[diagonalCoinvariantHilbertFrobenius]{bigraded Hilbert series} of
 the diagonal coinvariants given by the Shuffle theorem.
-Its \hyperref[preferenceFunctionReadingWord]{reading word} is $51423$.
+Its \hyperref[preferenceFunctionReadingWord]{reading word} is $51423$,
+with inverse descent set $\{3,4\}$. In the
+\hyperref[dhShuffleTheorem]{fundamental form of the Shuffle theorem}
+its contribution is $q^4t^3\gessel_{5,\{3,4\}}$.
 \end{example*}
 
 
@@ -168,21 +184,24 @@ the labels immediately to their right.
 The preference function is a parking function exactly when this path is a
 \hyperref[qtCatalan]{Dyck path}.
 
-The \defin{reading word}\label{preferenceFunctionReadingWord} of a
-preference function is obtained by reading the cars diagonal by diagonal,
-from northeast to southwest, and within each diagonal from top to bottom.
-Equivalently, one first reads the highest diagonals \(y=x+r\), and in each
-diagonal reads from right to left.
+Number rows \(i=1,\dotsc,n\) from bottom to top and write \(u_i\) for the
+horizontal coordinate of the north step in row \(i\). Its signed
+diagonal is \(r_i=i-1-u_i\). The \defin{reading word}
+\label{preferenceFunctionReadingWord} reads the labels in decreasing
+order of \(r_i\), breaking ties by reading from top to bottom,
+equivalently from right to left along the diagonal. An inverse descent
+is a label \(j\) for which \(j+1\) appears before \(j\).
 
-The \defin{dinv statistic}\label{preferenceFunctionDinvStatistic} is the sum
-of three contributions:
+Let \(c_i\) be the label in row \(i\). The
+\defin{dinv statistic}\label{preferenceFunctionDinvStatistic} has
+three contributions \cite{Sergel2017,HaglundRemmelWilson2018}.
 \begin{itemize}
-  \item a \defin{primary inversion}: two cars on the same diagonal, where the
-        left car has smaller label;
-  \item a \defin{secondary inversion}: two cars on adjacent diagonals, where
-        the car farther from the main diagonal lies in a lower row and has
-        the larger label;
-  \item the number of cars strictly below the main diagonal \(y=x\).
+  \item A \defin{primary inversion} is a pair of rows \(i<j\) with
+        \(r_i=r_j\) and \(c_i<c_j\).
+  \item A \defin{secondary inversion} is a pair of rows \(i<j\) with
+        \(r_i=r_j+1\) and \(c_i>c_j\). The offset is signed, including
+        below the main diagonal.
+  \item Each car with \(r_i<0\) contributes one more inversion.
 \end{itemize}
 For paths that stay above the diagonal, the last term vanishes and this agrees
 with the usual parking-function dinv statistic used in the Shuffle theorem.
@@ -217,18 +236,19 @@ is the permutation obtained by ordering smaller labels before larger labels,
 and breaking ties by their order in the reading word.
 A \defin{word parking function}\label{wordParkingFunctionDefinition}
 is a word preference function whose supporting path is a Dyck path.
-This word version is useful because it converts sums in
-\hyperref[gessel]{Gessel fundamental quasisymmetric functions} into monomial
-symmetric-function expansions.
+The \hyperref[dhShuffleTheorem]{Shuffle theorem} sums monomials over
+these word labellings. Grouping by standardization gives the equivalent
+expansion in \hyperref[gessel]{Gessel fundamental quasisymmetric
+functions}.
 
 
 \section[parkingFunctionsLabeledTrees]{Bijection with rooted labeled trees}
 
 A \defin{rooted labeled tree}\label{rootedLabeledTreeDefinition} is a tree
 whose vertices are labeled and in which one vertex is distinguished as the root.
-Since both parking functions and rooted labeled trees on $n+1$ vertices
-(with root labeled $0$) are counted by $(n+1)^{n-1}$,
-there exist natural bijections between them.
+Parking functions and rooted labeled trees on $n+1$ vertices with root
+$0$ are both counted by $(n+1)^{n-1}$. The following constructions give
+explicit bijections.
 
 One such bijection goes via the labeled Dyck path:
 the root $0$ connects to all cars in the first column,

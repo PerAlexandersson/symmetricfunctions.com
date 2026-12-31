@@ -71,9 +71,11 @@ harmonics}\label{diagonalHarmonicsSpace}
 \right\}.
 \]
 The diagonal action makes both \(\mathrm{DR}_n\) and \(\mathcal{DH}_n\) into
-bigraded \hyperref[SnRepresentationTheory]{$\symS_n$-modules}.  Under the
-usual apolar pairing, the two modules have the same bigraded Frobenius
-characteristic.
+bigraded \hyperref[SnRepresentationTheory]{$\symS_n$-modules}. We use
+\(q\) for the total degree in \(X\) and \(t\) for the total degree in
+\(Y\). The variables \(\xvec\) of the Frobenius characteristic belong
+to a separate alphabet recording the representation. Under the apolar
+pairing, the two modules have the same bigraded Frobenius characteristic.
 
 \name{Mark Haiman} proved that
 \[
@@ -87,7 +89,8 @@ settling conjectures of Garsia and Haiman
 for \(\nabla\elementaryE_n\), where \(\nabla\) is the
 \hyperref[nablaOperator]{Macdonald eigenoperator defined below}.
 
-\begin{example*}[The case \(n=2\)]
+\begin{example}
+\label{diagonalCoinvariantLengthTwo}
 For \(n=2\), the harmonic space has basis
 \[
  1,\qquad x_2-x_1,\qquad y_2-y_1.
@@ -99,8 +102,10 @@ bidegrees \((1,0)\) and \((0,1)\).  Thus
   \mathrm{Frob}_{q,t}(\mathcal{DH}_2)
   = \schurS_2 + (q+t)\schurS_{11},
 \]
-which agrees with \(\nabla\elementaryE_2\).
-\end{example*}
+which agrees with \(\nabla\elementaryE_2\). The
+\hyperref[shuffleLengthTwo]{size-two Shuffle theorem calculation}
+recovers these three terms from the three parking functions.
+\end{example}
 
 
 \subsection[dhManyAlphabets]{More than two alphabets}
@@ -260,7 +265,9 @@ For \(1\leq k\leq n\), the two Delta operators above are related by
 
 Let \(\mathcal{F}_{\mathcal{DH}_n}(q,t)\) be the bigraded
 \hyperref[frobeniusCharacteristic]{Frobenius characteristic} of
-\(\mathcal{DH}_n\).  By Haiman's theorem,
+\(\mathcal{DH}_n\). In each bidegree \((i,j)\), the coefficient of
+\(q^it^j\schurS_\lambda\) is the multiplicity of the irreducible
+representation indexed by \(\lambda\). By Haiman's theorem,
 \[
  \mathcal{F}_{\mathcal{DH}_n}(q,t)=\nabla \elementaryE_n.
 \]
@@ -274,13 +281,20 @@ The dimension can be refined by degree.  The bigraded \hyperref[hilbertSeries]{H
  \coloneqq
  \left\langle \mathcal{F}_{\mathcal{DH}_n}(q,t), \completeH_{1^n} \right\rangle.
 \]
+The regular representation has characteristic \(\completeH_{1^n}\)
+and contains each irreducible with multiplicity equal to its dimension.
+The scalar product therefore counts dimensions by bidegree.
 The Shuffle theorem gives the parking-function formula
 \[
 \mathrm{Hilb}_{\mathcal{DH}_n}(q,t)
 = \sum_{w \in PF(n)} q^{\dinv(w)} t^{\area(w)}.
 \]
-It is an open problem to give a combinatorial argument why this sum is
-symmetric in $q$ and $t$.
+Swapping \(X\) and \(Y\) proves symmetry in \(q,t\) at the level of the
+ring. On the combinatorial side, \name{Graham Hawkes} reports a
+labelled-path involution that exchanges area and dinv and preserves the
+inverse descent set \cite{Hawkes2026SignedArchivesHexagon}. The
+\hyperref[qtCatalan]{unlabelled Catalan symmetry} uses the corresponding
+statistics on Dyck paths.
 
 How can we read off the \hyperref[schurPositiveDefinition]{Schur coefficients}
 of $\nabla \elementaryE_n$ from the \hyperref[dhShuffleTheorem]{shuffle theorem}?
@@ -402,6 +416,10 @@ The coefficients of $[n]_q!$ count permutations by inversions and form the
 These formulas are part of the specialization picture around Haiman's
 $n!$ theorem \cite{Haiman1994,Haiman2002}; the latter formula was originally
 conjectured by \name{Richard Stanley}.
+For \(n=2\), the Hilbert series is \(1+q+t\). Setting \(t=0\) retains
+only bidegrees with \(Y\)-degree zero and gives \(1+q\). At \(t=q^{-1}\)
+the powers record the difference of the two degrees, so multiplying by
+\(q\) gives \(1+q+q^2\). At \(q=t=1\) the dimension is \(3\).
 
 Also, by summing over spanning trees of $\{0,1,\dotsc,n\}$,
 and weighting them by inversions, we have
@@ -416,7 +434,15 @@ sign representation:
 \sum_{ P \in \DP(n) } q^{\dinv(P)} t^{\area(P)} =
 \sum_{ P \in \DP(n) } q^{\area(P)} t^{\bounce(P)}.
 \]
-These identities were proved in \cite[Thm.~I.2]{GarsiaHaglund2000}.
+Garsia and Haglund identify the sign multiplicity with the area--bounce
+sum \cite[Thm.~I.2]{GarsiaHaglund2000}. The
+\hyperref[qtCatalan]{zeta map} relates the two path sums.
+In the fundamental expansion of a Schur function, the only standard
+tableau with every descent is the single column. Thus the sign
+coefficient in the Shuffle theorem keeps the labelling with decreasing
+reading word on each path. This labelling is unique and increases up
+columns, since higher cells in a column are read earlier. Every
+potential dinv pair then contributes, giving the unlabelled dinv.
 The symmetry $\catalan_n(q,t)=\catalan_n(t,q)$ follows from Haiman's work.
 \name{Graham Hawkes} \cite{Hawkes2026x} gives a bijective proof by
 interchanging area and dinv with an involution on Dyck paths.
@@ -458,19 +484,59 @@ It was later refined to what is known as the
 Both these conjectures have now been settled.
 
 
+Use \(PF(n)\) for paths labelled bijectively by \([n]\), and \(WPF(n)\)
+for \hyperref[wordParkingFunctionDefinition]{word parking functions},
+which allow repeated positive labels in different columns.
+
 \begin{theorem}[Carlsson--Mellit \cite{CarlssonMellit2017}]
-We have the identity
-\[
-\nabla \elementaryE_n =
-\sum_{\pi \in WPF(n)}
-  t^{\area(\pi)}q^{\dinv(\pi)}
-  \gessel_{n,\mathrm{ides}(\pi)}(\xvec),
-\]
-where the sum is taken over word parking functions.  The statistic
-\(\mathrm{ides}(\pi)\) records the inverse \hyperref[descentSet]{descent set} of the \hyperref[parkingFunctionDefinition]{parking
-function} reading word.  The functions \(\gessel_{n,S}\) are the
-\hyperref[gessel]{Gessel fundamental quasisymmetric functions}.
+The two labelling conventions give the expansions
+\begin{align*}
+ \nabla\elementaryE_n
+ &=\sum_{\pi\in PF(n)}t^{\area(\pi)}q^{\dinv(\pi)}
+ \gessel_{n,\mathrm{ides}(\pi)}\\
+ &=\sum_{w\in WPF(n)}t^{\area(w)}q^{\dinv(w)}\xvec_w.
+\end{align*}
 \end{theorem}
+
+In the first sum, \(\mathrm{ides}(\pi)\) records which \(i+1\) appear
+before \(i\) in the \hyperref[preferenceFunctionReadingWord]{reading
+word}. The \hyperref[gessel]{fundamental function} \(\gessel_{n,S}\)
+sums monomials over sequences \(b_1\leq\dotsb\leq b_n\) with
+\(b_i<b_{i+1}\) for \(i\in S\). In the second sum each labelling gives
+only its monomial \(\xvec_w\). Grouping those labellings by
+\hyperref[standardizedReadingWordPreferenceFunction]{standardization}
+gives the first sum. Equal labels are ranked in reading order. On
+the same diagonal, the upper row comes first, so equal labels remain
+a non-inversion under the primary test. For a secondary pair the
+lower row comes first, and equal labels also remain a non-inversion.
+The column and dinv conventions here use
+increasing labels from bottom to top, the opposite ordering of the
+labels used by Carlsson and Mellit.
+
+\begin{example}
+\label{shuffleLengthTwo}
+Use the three \hyperref[parkingLengthTwo]{size-two labellings}.
+On \(\mathtt{nnee}\) the single full cell gives area \(1\), and the
+only pair of rows gives no inversion. On \(\mathtt{nene}\) both
+labels are on the same diagonal. They form a primary inversion exactly
+when the lower label is \(1\). We list each preference sequence $\pi$
+and its reading word.
+\[
+\begin{array}{c|c|c|c}
+\pi & (\area,\dinv) & \text{word} & \mathrm{ides}\\ \hline
+(1,1)& (1,0) & 21 & \{1\}\\
+(1,2)& (0,1) & 21 & \{1\}\\
+(2,1)& (0,0) & 12 & \emptyset
+\end{array}
+\]
+Since \(\gessel_{2,\emptyset}=\schurS_2\) and
+\(\gessel_{2,\{1\}}=\schurS_{11}\), the sum gives
+\(\schurS_2+(q+t)\schurS_{11}\).
+The \hyperref[diagonalCoinvariantLengthTwo]{harmonic basis}
+gives the same Frobenius characteristic. Taking the sign coefficient
+selects one labelling on each path and gives the
+\hyperref[qtCatalanLengthTwo]{Catalan number \(q+t\)}.
+\end{example}
 
 Applying the zeta map, as defined in \cite[p.~82]{qtCatalanBook},
 the right-hand side can be expressed using
@@ -491,15 +557,20 @@ C_a f[X] \coloneqq
 [z^a] (-1/q)^{a-1} f[X-(1-q^{-1})/z]
 \sum_{m\geq 0} z^m \completeH_m[X].
 \]
-We then have the identity
+For a composition $\alpha$ of $n$, put
+$C_\alpha=C_{\alpha_1}\dotsm C_{\alpha_\ell}$. Let $PF_\alpha$
+consist of the parking functions whose paths meet the diagonal at
+the partial sums of $\alpha$ and nowhere else after the origin.
+Then
 \[
-\nabla (C_{\alpha_1} C_{\alpha_2}\dotsm C_{\alpha_\ell} 1)
-=
-\sum_{\substack{\pi \in WPF(n) \\ \mathrm{touch}(\pi)=\alpha }}
-  t^{\area(\pi)}q^{\dinv(\pi)}
-  \gessel_{n,\mathrm{ides}(\pi)}(\xvec),
+ \nabla(C_\alpha 1)=
+ \sum_{\pi\in PF_\alpha}
+ t^{\area(\pi)}q^{\dinv(\pi)}\gessel_{n,\mathrm{ides}(\pi)}.
 \]
-where \(\alpha\) specifies the touch composition.
+Thus $\alpha$ records the gaps between consecutive points of contact,
+measured in north steps. We call it the touch composition. For
+example, \(\mathtt{nnee}\) has touch composition \((2)\), and
+\(\mathtt{nene}\) has touch composition \((1,1)\).
 \end{theorem}
 
 For more background and references on the Shuffle theorem, see the survey by

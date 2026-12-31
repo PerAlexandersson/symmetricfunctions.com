@@ -8,19 +8,21 @@ Delta conjecture, nabla operator, parking functions}
 
 \section[rationalShuffle]{Rational Shuffle theorem}
 
-A bigraded deformation of the $q,t$-Catalan numbers is introduced in \cite{GorskyMazin2013}.
-The rational shuffle conjecture is then stated in \cite[Eq.~(51)]{GorskyNegut2015}
-and independently in \cite{Hikita2014} and \cite{Armstrong2012}.
+The rational shuffle theorem assigns a symmetric function to
+labelled paths in a rectangle. For a rectangle of width $n+1$ and
+height $n$, we recover the \hyperref[dhShuffleTheorem]{Shuffle theorem}
+from $Q_{n+1,n}((-1)^n)=\nabla\elementaryE_n$.
 
-The \defin{extended rational shuffle conjecture}
-\label{extendedRationalShuffleConjecture} is first stated in
-\cite{BergeronGarsiaLevenXin2015}.
-They introduce certain operators $Q_{m,n}$, generalizing operators
-$\widetilde{P}_{m,n}$ by Gorsky and Mazin (which required that $m,n$ be coprime),
-and conjecture a combinatorial formula for the operators when applied to $(-1)^n$.
-
-Note that $Q_{n+1,n} (-1)^n = \nabla \elementaryE_n$,
-so we have the shuffle theorem as a special case.
+For the rational $q,t$-Catalan numbers, see \cite{GorskyMazin2013}.
+The rational shuffle conjecture appears in
+\cite[Eq.~(51)]{GorskyNegut2015} and independently in
+\cite{Hikita2014,Armstrong2012}. The
+\defin{extended rational shuffle conjecture}\label{extendedRationalShuffleConjecture}
+of \cite{BergeronGarsiaLevenXin2015} allows a common divisor of the
+two side lengths. The authors define operators $Q_{m,n}$ extending
+the coprime case $\widetilde{P}_{m,n}$ and give a combinatorial formula
+for their action on a signed constant. We give the
+\hyperref[rationalShuffleTheorem]{theorem} below.
 
 In a Hexagon preprint, \name{Graham Hawkes} reports an involution on labeled
 lattice paths weakly below any line with positive intercepts. It exchanges
@@ -46,28 +48,62 @@ area and dinv and preserves the inverse descent set
 
 \subsection[hikitaPolynomialDefinition]{Definition and extensions}
 
-Using notation similar to that of \cite[Eq.~(11.97)]{Haglund2015},
-and \cite{QiuRemmel2018x}, we set, for coprime $m,n$,
+For positive coprime $m,n$, use north-east paths from $(0,0)$ to $(m,n)$
+weakly above the segment joining these points. An $(m,n)$-parking function
+labels the $n$ north steps by $[n]$, increasing upwards in a column.
+Area counts full cells between the path and the segment. Read labels by
+decreasing rank $my-nx$, where $(x,y)$ is the start of the north step,
+and take the inverse descent set $\mathrm{ides}(P)$ of this word.
+We use $q$ for rational dinv and $t$ for area, as in
+\cite[Eqs.~(16)--(17)]{QiuRemmel2018x}. See also
+\cite[Eq.~(11.97)]{Haglund2015}.
 \[
-H_{(m,n)}(\xvec;q,t) \coloneqq
-\sum_{(m,n) \text{ parking functions } P} q^{\area(P)} t^{\dinv(P)} \gessel_{n,\DES(P)}(\xvec).
+H_{(m,n)} \coloneqq
+\sum_{P} q^{\dinv(P)}t^{\area(P)}
+\gessel_{n,\mathrm{ides}(P)}(\xvec).
 \]
+Here dinv includes a path-dependent correction to the number of pairs
+of labels $i<j$ whose ranks satisfy
+$\operatorname{rank}(i)<\operatorname{rank}(j)<\operatorname{rank}(i)+m$.
+The correction is the dinv of the underlying path minus the maximum
+number of such pairs over its labellings
+\cite[Sec.~2]{BergeronGarsiaLevenXin2015}.
 The functions $H_{(m,n)}(\xvec;q,t)$ are also known as
 \defin{Hikita polynomials}\label{hikitaPolynomial} (for coprime $m,n$),
 after the introduction in \cite{Hikita2014}.
 \name{François Bergeron}, \name{Adriano Garsia}, \name{Emily Leven}, and
-\name{Guoce Xin} then introduce the
+\name{Guoce Xin} develop the compositional extension from which the
 \defin{extended Hikita polynomials}\label{extendedHikitaPolynomial},
+as defined in \cite{QiuRemmel2018x}, arise for $k\geq1$.
+Their formula is
 \[
-H_{(km,kn)}(\xvec;q,t) \coloneqq
-\sum_{(km,kn) \text{ parking functions } P} [ret(P)]_{1/t}
-q^{\area(P)} t^{\dinv(P)} \gessel_{n,\DES(P)}(\xvec),
+H_{(km,kn)}=\sum_P[\operatorname{ret}(P)]_{1/t}\,w(P),
 \]
-where \defin{$ret(P)$}\label{retStatistic} is the smallest integer $j \gt 0$ such
-that the supporting path of $P$ goes through $(jm,jn)$.
-They show \cite[Eq.~(6.3)]{BergeronGarsiaLevenXin2015} that
-$H_{(m,n)}$ is a positive linear combination of vertical-strip
-\hyperref[lltDefinitionTuples]{LLT polynomials}.
+where $P$ ranges over $(km,kn)$-parking functions. We use the
+noncoprime rank convention of \cite{QiuRemmel2018x} and put
+\[
+ w(P)=q^{\dinv(P)}t^{\area(P)}\gessel_{kn,\mathrm{ides}(P)}(\xvec).
+\]
+The return
+\defin{$\operatorname{ret}(P)$}\label{retStatistic} is the smallest
+$j>0$ such that the path goes through $(jm,jn)$.
+Grouping by the supporting path gives vertical-strip
+\hyperref[lltDefinitionTuples]{LLT polynomials}, as in
+\cite[Eq.~(6.3)]{BergeronGarsiaLevenXin2015}.
+
+\begin{example}
+\label{hikitaLengthTwo}
+At $(m,n)=(3,2)$, appending an east step to each
+\hyperref[parkingLengthTwo]{size-two Dyck path} gives the two rational
+paths. The ordinary Shuffle theorem is the case $(m,n)=(n+1,n)$,
+so $H_{(3,2)}=\schurS_2+(q+t)\schurS_{11}$. In the extended case
+$(km,kn)=(2,2)$ with $(m,n)=(1,1)$, the paths themselves are square.
+The path $\mathtt{nene}$ has return $1$ and keeps its two terms in the
+\hyperref[shuffleLengthTwo]{square-Dyck calculation}. The path
+$\mathtt{nnee}$ has return $2$, so its $t\schurS_{11}$ contribution
+becomes $(1+t^{-1})t\schurS_{11}$. Thus
+$H_{(2,2)}=\schurS_2+(1+q+t)\schurS_{11}$.
+\end{example}
 \name{Ryan Kaliszewski} and \name{Debdut Karmakar} study a close relationship
 between Hikita polynomials and
 \hyperref[catalanSymmetric]{Catalan symmetric functions}
@@ -107,15 +143,17 @@ D_k F[X] \coloneqq [z^k] F\left[ X + \frac{(1-q)(1-t)}{z} \right] \sum_{j \geq 0
 (-z)^j \elementaryE_j[X].
 \]
 
-The sign of $Q_{m,n}$ depends on the normalization.
+Here $Q_{1,n}=D_n$, so
+$Q_{1,n}((-1)^n)=\elementaryE_n$. This fixes the sign convention
+for the identities below.
 
 With our convention, \name{Eugene Gorsky} and \name{Andrei Neguț}
 prove the first identity below for coprime $m,n$ \cite{GorskyNegut2015}.
 \name{Dun Qiu} and \name{Jeffrey Remmel} prove the second \cite{QiuRemmel2018x}.
-\[
- \nabla Q_{m,n} \nabla^{-1} = Q_{m+n,n} \qquad
- \nabla Q_{kn,n} \nabla^{-1} = Q_{(k+1)n,n}.
-\]
+\begin{align*}
+ \nabla Q_{m,n} \nabla^{-1} &= Q_{m+n,n},\\
+ \nabla Q_{kn,n} \nabla^{-1} &= Q_{(k+1)n,n}.
+\end{align*}
 
 \name{Viviane Pons} gives an explicit description of the zeta map on
 \hyperref[qtCatalan]{Dyck paths} in terms of area sequences
@@ -128,9 +166,9 @@ $(\dinv,\area)$ to $(\area,\bounce)$.
 
 \name{Anton Mellit} proved the following theorem \cite{Mellit2016x}.
 \begin{theorem}[The (extended) rational shuffle theorem]
-For coprime $m,n$ and $k \geq 0$, we have
+For positive coprime $m,n$ and $k \geq 1$, we have
 \[
- H_{(km,kn)}(\xvec;q,t) =  Q_{km,kn} (-1)^n.
+ H_{(km,kn)}(\xvec;q,t) = Q_{km,kn}\bigl((-1)^{kn}\bigr).
 \]
 \end{theorem}
 In fact, he proves the compositional refinement
@@ -146,15 +184,20 @@ is the Frobenius character of the action in the homology of a
 with a specified filtration \cite{Hikita2014}.
 
 
-The \hyperref[prelimQanalogsCatalan]{rational Catalan numbers}
-are defined as $\catalan_{a/b} = \frac{1}{a+b}\binom{a+b}{a,b}$ for coprime $a,b$.
-For coprime $m,n$,
+For coprime $m,n$, the \hyperref[hallInnerProduct]{Hall scalar product}
+$\langle H_{(m,n)},\elementaryE_n\rangle$ keeps the labelling with
+decreasing reading word on each path. Its specialization at $q=t=1$
+counts the paths and gives the
+\hyperref[rationalQCatalanNumber]{rational Catalan number}
 \[
- \langle H_{(m,n)}(\xvec;q,t), \elementaryE_n \rangle_* = \catalan_{m/n}.
+ \left.\langle H_{(m,n)},\elementaryE_n\rangle\right|_{q=t=1}
+ =\frac{1}{m+n}\binom{m+n}{m}.
 \]
-Here $\langle \cdot, \cdot \rangle_*$ is a deformation of the
-\hyperref[hallInnerProduct]{Hall inner product}, see
-\cite[Eq.~(4.6) and Eq.~(6.29)]{BergeronGarsiaLevenXin2015}.
+For instance, on the \hyperref[hikitaLengthTwo]{two paths to $(3,2)$}
+the sign coefficient is $q+t$, giving $2$ at $q=t=1$.
+The deformed scalar product $\langle\cdot,\cdot\rangle_*$ in
+\cite[Eqs.~(4.6) and (6.29)]{BergeronGarsiaLevenXin2015} gives a
+different pairing.
 
 There is also an expression for $H_{(m,n)}(\xvec;q,t)$ using
 \defin{Tesler matrices}\label{teslerMatrix}.
@@ -198,8 +241,9 @@ statistics.
 
 The square path conjecture was formulated by \name{Nicholas Loehr} and
 \name{Gregory Warrington} \cite{LoehrWarrington2007}.
-It provides a combinatorial expression for $\nabla \powerSum_n$
-as a sum over preference functions.
+It replaces the elementary function in the
+\hyperref[dhShuffleTheorem]{Shuffle theorem} by the signed power sum
+$(-1)^{n-1}\powerSum_n$. The paths can now go below the main diagonal.
 
 \subsection[squarePathPreferenceFunctions]{Preference functions and statistics}
 
@@ -210,13 +254,10 @@ that $|f^{-1}([k])| \geq k$ for all $k \in [n]$.
 With the parking language, we think of $f(i)$ as the
 \defin{preference}\label{parkingPreference} of car $i$.
 Associate a lattice path to a preference function as follows.
-In an $n\times n$-square, write the numbers $f^{-1}(i)$ in column $i$,
-starting from \(i=1\).
-The numbers in each column are increasing upwards, and the $j$th number written
-is placed in row $j$.
-Then there is a unique lattice path from $(0,0)$ to $(n,n)$ using North and East
-steps, such that the numbers are written immediately to the right of the North
-steps.
+Use the \hyperref[parkingFunctionsLabeledDyck]{same column construction}
+as for a Dyck path, allowing the resulting path to cross the diagonal.
+For each column $i=1,\dotsc,n$ in order, place the labels of $f^{-1}(i)$
+in increasing order during its north run and then take one east step.
 See \hyperref[preferenceFunctions]{preference functions and square paths}
 for a more detailed definition of the reading word and dinv statistic.
 
@@ -237,11 +278,12 @@ and the diagram
 \end{example*}
 
 
-The \defin{area}\label{preferenceFunctionArea} of a preference function is the
-number of full cells above the
-lowest diagonal which contains a car. Thus, if the path is a
-\hyperref[qtCatalan]{Dyck path} (and the preference function is a \hyperref[parkingFunctionDefinition]{parking function}),
-the area coincides with the classical notion of area.
+The \defin{area}\label{preferenceFunctionArea} of a preference function
+is $\sum_i(r_i-r_{\min})$, where $r_i$ is the signed diagonal of the
+$i$th car from bottom to top and $r_{\min}=\min_i r_i$.
+This measures the full cells between the path and its lowest occupied
+diagonal. For a \hyperref[qtCatalan]{Dyck path}, $r_{\min}=0$ and this
+is ordinary area.
 The \defin{dinv}\label{preferenceFunctionDinv} statistic is similar to the
 inv-statistic for \hyperref[LLT]{LLT polynomials},
 but one must add the number of cars strictly below the $x=y$ diagonal.
@@ -250,12 +292,26 @@ but one must add the number of cars strictly below the $x=y$ diagonal.
 
 \name{Emily Sergel} gave a proof of the square path conjecture \cite{Sergel2017}.
 \begin{theorem}[Sergel (2017)]
-We have the expansion in the \hyperref[gessel]{fundamental quasisymmetric functions}
+For a preference function $w$ of size $n$, let $D(w)$ be the inverse
+descent set of its reading word. In the
+\hyperref[gessel]{fundamental basis} we have
 \[
-(-1)^{n-1} \nabla \powerSum_n = \sum_{w \in Pref(n)} t^{\area(w)} q^{\dinv(w)} \gessel_{\mathrm{IDES}(w)}(\xvec),
+ (-1)^{n-1} \nabla \powerSum_n =
+ \sum_w t^{\area(w)}q^{\dinv(w)}\gessel_{n,D(w)},
 \]
-where the sum is taken over all preference functions of size $n$.
+where the sum runs over all $n^n$ preference functions of size $n$.
 \end{theorem}
+
+\begin{example}
+\label{squarePathLengthTwo}
+Besides the three \hyperref[parkingLengthTwo]{size-two parking functions},
+the square-path sum has the preference function $(2,2)$. Its path
+is $\mathtt{enne}$ with signed diagonals $-1,0$ and reading word $21$.
+The area is $(0+1)=1$ after shifting the reference diagonal down by one.
+There is one car below the main diagonal and no pair inversion,
+giving dinv $1$. Thus the extra term is $qt\schurS_{11}$, and the
+square-path formula gives $\schurS_2+(q+t+qt)\schurS_{11}$.
+\end{example}
 
 \subsection[squarePathSpecializations]{Narayana coefficients and specializations}
 
@@ -381,10 +437,13 @@ n & (-1)^{n-1} \nabla \powerSum_n \\
 \end{array}
 \end{example*}
 
-\name{Emily Sergel}'s proof uses \defin{schedules}\label{schedule} to enumerate preference
-functions with a fixed diagonal word.  If $\tau$ has run lengths
-$\rho_k,\dotsc,\rho_0$ and $w^{(l)}(c)$ denotes the $l$-schedule number of a
-car $c$, then \cite[Thm.~2.1]{Sergel2017} gives the product formula
+\name{Emily Sergel}'s proof uses \defin{schedules}\label{schedule} to
+enumerate preference functions with a fixed diagonal word. This word
+reads the diagonals from highest to lowest, sorting the labels
+increasingly within each diagonal. Its increasing runs have lengths
+$\rho_k,\dotsc,\rho_0$. Here $l$ counts the nonempty diagonals below
+the main diagonal, and $w^{(l)}(c)$ is the $l$-schedule number of
+car $c$. The product formula \cite[Thm.~2.1]{Sergel2017} is
 \[
 \sum_{\substack{\operatorname{diagword}(Pr)=\tau\\ l(Pr)=l}}
   t^{\area(Pr)}q^{\dinv(Pr)}
@@ -411,34 +470,77 @@ The Delta conjecture generalizes the Shuffle theorem, and was stated by
 \cite{HaglundRemmelWilson2018}.  It has two versions, the
 \defin{rise version}\label{riseDeltaConjecture} and the
 \defin{valley version}\label{valleyDeltaConjecture}.  The rise version is now
-a theorem: it follows
+a theorem. It follows
 from the compositional Delta theorem of \name{Michele D'Adderio} and
 \name{Anton Mellit} \cite{DAdderioMellit2022}, and also from the extended Delta
 theorem of \name{Jonah Blasiak}, \name{Mark Haiman}, \name{Jennifer Morse},
 \name{Anna Pun}, and \name{George H. Seelinger}
 \cite{BlasiakHaimanMorsePunSeelinger2023}.
 
+Take $0\leq k<n$. For a
+\hyperref[wordParkingFunctionDefinition]{word parking function} $w$,
+let $a_i(w)$ be the area in row $i$, numbered from bottom to top.
+The set $\operatorname{Rise}(w)$ consists of rows $i>1$ whose north
+step immediately follows another north step. Choosing a marked rise
+contributes one power of $z$ and removes that row's area from the
+exponent of $t$. Extracting $[z^{n-k-1}]$ selects exactly $n-k-1$
+marks. Write the unmarked weight and the rise factors as
+\begin{align*}
+ W(w)&=t^{\area(w)}q^{\dinv(w)}\xvec_w,\\
+ R_w(z)&=\prod_{i\in\operatorname{Rise}(w)}
+ \left(1+\frac{z}{t^{a_i(w)}}\right).
+\end{align*}
+
 \begin{theorem}[Rise Delta theorem]
 \[
-\Delta'_{\elementaryE_k} \elementaryE_n
-= [z^{n-k-1}]
-\sum_{w \in WPF(n)}
-  t^{\area(w)}q^{\dinv(w)} \xvec_w
-\prod_{i \in Rise(w)} \left(1 + z/t^{a_i(w)}\right)
+ \Delta'_{\elementaryE_k}\elementaryE_n=[z^{n-k-1}]
+ \sum_{w\in WPF(n)}W(w)R_w(z).
 \]
 \end{theorem}
 
-The valley version remains open in general. Even the symmetry of the
-combinatorial side is open. \name{James Haglund} and \name{Emily Sergel}
-use schedule formulas to prove several special cases \cite{HaglundSergel2020}.
+The valley version marks \emph{contractible valleys}. These are rows
+$i>1$ whose north step follows an east step that can be removed while
+keeping the labels increasing up columns. In terms of the area and
+label sequences, either $a_i<a_{i-1}$, or $a_i=a_{i-1}$ and the label
+in row $i$ exceeds the label in row $i-1$. Write $d_i(w)$ for the
+number of primary and secondary inversions whose lower row is $i$.
+Marking row $i$ removes those inversions and subtracts one more from
+dinv. The product for the set $\operatorname{Val}(w)$ of contractible
+valleys is therefore
+\[
+ V_w(z)=\prod_{i\in\operatorname{Val}(w)}
+ \left(1+\frac{z}{q^{d_i(w)+1}}\right).
+\]
+\name{James Haglund} and
+\name{Emily Sergel} use schedule formulas to prove several special
+cases \cite{HaglundSergel2020}. In a Hexagon preprint, \name{Graham Hawkes}
+reports a bijection between the rise- and valley-decorated models
+\cite{Hawkes2026SignedArchivesHexagon}.
 \begin{conjecture}[Valley Delta conjecture, J. Haglund, J. Remmel, A. Wilson]
 \[
-\Delta'_{\elementaryE_k} \elementaryE_n =
-[z^{n-k-1}]
-\sum_{w \in WPF(n)} t^{\area(w)}q^{\dinv(w)} \xvec_w
-\prod_{i \in Val(w)} \left(1 + z/t^{d_i(w)+1}\right)
+\Delta'_{\elementaryE_k}\elementaryE_n=[z^{n-k-1}]
+ \sum_{w\in WPF(n)}W(w)V_w(z).
 \]
 \end{conjecture}
+
+When $k=n-1$, there are no marks. The alphabet $B(\mu)-1$ has
+$n-1$ letters, and multiplying them gives the same eigenvalue as
+multiplying all letters of $B(\mu)$, since the omitted letter is $1$.
+Thus $\Delta'_{\elementaryE_{n-1}}\elementaryE_n=\nabla\elementaryE_n$,
+and both formulas reduce to the \hyperref[dhShuffleTheorem]{Shuffle theorem}.
+
+\begin{example}
+\label{deltaLengthTwo}
+For $n=2$ and $k=0$, mark one rise or valley. The only possible rise
+is row $2$ on the path $\mathtt{nnee}$, the area-one path in the
+\hyperref[shuffleLengthTwo]{size-two calculation}. Its factor $z/t$
+cancels the $t$ in its weight. The valley model uses row $2$ on
+$\mathtt{nene}$ with the lower label smaller than the upper one.
+The path has dinv $1$, and $d_2=0$, so $z/q$ cancels the $q$.
+In both cases the labels are strictly increasing from bottom to top,
+giving $\sum_{i<j}x_ix_j=\elementaryE_2$ as required by
+$\Delta'_{\elementaryE_0}\elementaryE_2=\elementaryE_2$.
+\end{example}
 
 The proof in \cite{DAdderioMellit2022} establishes a more general,
 compositional version of the rise Delta theorem.
@@ -508,28 +610,29 @@ which gives a combinatorial formula for
 \[
 \Delta'_{\elementaryE_k} \Delta_{\completeH_r} \elementaryE_n, \quad k \lt n.
 \]
+Here $WPF(n,r)$ uses paths of size $n+r$ with $n$ positive
+labels and $r$ labels equal to $0$, none in the first column.
+The column inequalities and the statistics use the zero labels,
+but the monomial $\xvec_w$ uses only positive labels. Thus the
+degree in $\xvec$ remains $n$. We use the same weight $W(w)$
+and the products $R_w(z)$ and $V_w(z)$ from the
+\hyperref[dhDelta]{rise and valley formulas}.
 
 \begin{theorem}[Extended Delta theorem]
-\[
-\Delta'_{\elementaryE_k} \Delta_{\completeH_r} \elementaryE_n
-= [z^{n-k-1}]
-\sum_{w \in WPF(n,r)}
-  t^{\area(w)}q^{\dinv(w)} \xvec_w
-\prod_{i \in Rise(w)} \left(1 + z/t^{a_i(w)}\right)
-\]
+\begin{align*}
+ &\Delta'_{\elementaryE_k}\Delta_{\completeH_r}\elementaryE_n\\
+ &\quad=[z^{n-k-1}]\sum_{w\in WPF(n,r)} W(w)R_w(z).
+\end{align*}
 \end{theorem}
 This was proved in \cite{BlasiakHaimanMorsePunSeelinger2023}.
 
 \name{Dun Qiu} and \name{Andrew Wilson} \cite{QiuWilson2020} formulated the
 valley version of the extended Delta conjecture.
 \begin{conjecture}[Valley extended Delta conjecture, Qiu--Wilson \cite{QiuWilson2020}]
-\[
-\Delta'_{\elementaryE_k} \Delta_{\completeH_r} \elementaryE_n
-=
-[z^{n-k-1}]
-\sum_{w \in WPF(n,r)} t^{\area(w)}q^{\dinv(w)} \xvec_w
-\prod_{i \in Val(w)} \left(1 + z/t^{d_i(w)+1}\right)
-\]
+\begin{align*}
+ &\Delta'_{\elementaryE_k}\Delta_{\completeH_r}\elementaryE_n\\
+ &\quad=[z^{n-k-1}]\sum_{w\in WPF(n,r)} W(w)V_w(z).
+\end{align*}
 \end{conjecture}
 The valley version has been proved true for $q=0$ or $t=0$
 \cite{QiuWilson2020}.
@@ -682,7 +785,7 @@ If $\mu\trianglerighteq\nu$ in
 \]
 \end{theorem}
 
-The dominance proof reduces to covers and uses a single-LLT identity; see the
+The dominance proof reduces to covers and uses a single-LLT identity. See the
 \hyperref[lltNablaHallLittlewoodCovers]{LLT-polynomial formulation}.
 \name{Menghao Qu} previously proved the two-column cases and their extension
 to positive powers of $\nabla$ \cite{Qu2026xHallLittlewood}.

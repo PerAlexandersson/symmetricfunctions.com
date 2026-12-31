@@ -20,21 +20,46 @@
 \end{polydata}
 
 
-A \hyperref[parkingFunctionDefinition]{parking function} of size $n$ is a list of positive integers
-$(a_1,a_2,\dotsc,a_n)$ with the property that if arranged in increasing order,
-then the $i$-th entry does not exceed $i$.
-We therefore have a natural action of $\symS_n$ on the set of size $n$ parking functions.
-See \cite{Yan2015} for a background on parking functions.
+The symmetric group $\symS_n$ acts on
+\hyperref[parkingFunctionDefinition]{parking functions}
+$(a_1,\ldots,a_n)$ by permuting the car labels. This action preserves
+the sorted preferences $b_1\leq\cdots\leq b_n$, hence the inequalities
+$b_i\leq i$ that characterize parking functions \cite{Yan2015}.
 
-Parking function symmetric functions first appeared in the study of \hyperref[diagonalHarmonics]{diagonal invariants}, see \cite{Haiman1994}.
-The \defin{Parking function symmetric function} $\parking_n(\xvec)$ is defined as the \hyperref[frobeniusCharacteristic]{Frobenius characteristic} of the above group action.
-This means (see \cite[Ex. 7.48 (f)]{StanleyEC2}) that
+The \defin{parking function symmetric function} $\parking_n(\xvec)$
+is the \hyperref[frobeniusCharacteristic]{Frobenius characteristic}
+of this permutation representation. It arose in the study of
+\hyperref[diagonalHarmonics]{diagonal invariants} \cite{Haiman1994}.
+
+An orbit is determined by the sorted list of preferences. If the
+nonempty columns of its \hyperref[parkingFunctionsLabeledDyck]{Dyck path}
+have heights $b_1,\dotsc,b_\ell$, the stabilizer permutes the cars within
+each column. The characteristic of this orbit is
+$\completeH_{b_1}\cdots\completeH_{b_\ell}$.
+The three expansions in \cite[Ex.~7.48(f)]{StanleyEC2} are
 \begin{align*}
 \parking_n(\xvec) &= \sum_{\lambda \vdash n} (n+1)^{\ell(\lambda)-1} \frac{\powerSum_\lambda}{z_\lambda} \\
 &=\sum_{\lambda \vdash n} \frac{1}{n+1} \schurS_\lambda(1^{n+1}) \schurS_\lambda \\
 &=\sum_{\lambda \vdash n} \frac{n(n-1)\dotsm (n-\ell(\lambda)+2)}{m_1(\lambda)!\dotsm m_n(\lambda)!} \completeH_\lambda.
 \end{align*}
 For the generalization to $(r,k)$-parking functions, see \cite{StanleyWang2018}.
+
+\begin{example}
+\label{parkingFrobeniusLengthTwo}
+The \hyperref[parkingLengthTwo]{vertical-run path of size two} gives the
+singleton orbit $\{(1,1)\}$. The alternating-step path gives the
+orbit $\{(1,2),(2,1)\}$, which the transposition interchanges. Their
+permutation representations give
+\[
+ \parking_2=\completeH_2+\completeH_{11}
+ =2\schurS_2+\schurS_{11}.
+\]
+At $q=t=1$, the \hyperref[diagonalCoinvariantLengthTwo]{diagonal harmonics}
+have characteristic $\schurS_2+2\schurS_{11}$. Haiman's
+ungraded identification includes the sign twist, which exchanges these
+two Schur functions \cite{Haiman2002}. In general,
+$\left.\nabla\elementaryE_n\right|_{q=t=1}=\omega\parking_n$.
+\end{example}
 
 The parking function symmetric functions also occur as the path case of the
 \hyperref[mobiusSymmetricFunction]{Möbius symmetric function of a graph}.
