@@ -119,6 +119,12 @@ if not contains(html, [[\(i\lt{}j\) and \(j\gt{}i.\)]]) then
   fail("raw math angle brackets were not normalized to \\lt{} and \\gt{}")
 end
 
+for _, term in ipairs({ "[n]_q", "[x^n]F", "[x^3]x^3", "[u]u", "[v]v" }) do
+  if not contains(html, term) then
+    fail("lost a bracketed expression in display math: " .. term)
+  end
+end
+
 if not contains(html, "a &amp;&lt; b") then
   fail("raw angle bracket in an unlisted display-math environment was not escaped")
 end

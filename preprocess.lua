@@ -419,6 +419,13 @@ input = annotate_first_braced_arg(input, source_filename, "topiccard", false)
 -- STEP 1B: Normalize raw angle brackets in math
 -- ============================================================================
 
+local COMMENT_MASK = "@@PREPROCESS_COMMENT_%d+@@"
+
+-- These displays have no optional argument. Pandoc's LaTeX reader nevertheless
+-- consumes a leading [x^n] or [n] as one. Leave genuine options (e.g. aligned[t])
+-- and the row spacing in \\[2pt] alone.
+local display_envs = { align = true, equation = true, gather = true, multline = true }
+
 local math_envs = {
   ["align"] = true,
   ["align*"] = true,
@@ -566,6 +573,10 @@ local function rewrite_angle_brackets_in_math(text)
         local body, close_pos, close_len = rewrite_angle_math_body(text, begin_close + 1, function(s, pos)
           return starts_with(s, pos, end_delim) and #end_delim or nil
         end)
+        local base = env:gsub("%*$", "")
+        if display_envs[base] and body:gsub(COMMENT_MASK, ""):match("^%s*%[") then
+          table.insert(out, "{}")
+        end
         table.insert(out, body)
         if close_len > 0 then
           table.insert(out, end_delim)
@@ -586,8 +597,6 @@ input = rewrite_angle_brackets_in_math(input)
 -- ============================================================================
 -- STEP 2: Line-based Normalization (Block-level Macros)
 -- ============================================================================
-
-local COMMENT_MASK = "@@PREPROCESS_COMMENT_%d+@@"
 
 --- A line's content with masked comments removed.
 local function without_comments(line)
