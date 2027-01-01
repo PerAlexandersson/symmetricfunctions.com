@@ -29,7 +29,7 @@ for the two-alphabet hook functions.
   Symbol   & $\schurHook_\lambda(\xvec/\yvec)$ \\
   Category & Schur \\
   Keywords & jacobi-trudi,weyl,tableaux,character,plethysm,skew \\
-  Contains & schurSkew | YangRemmel1998 | scope=y alphabet empty \\
+  Contains & schurSkew | YangRemmel1998 | scope=skew extension with empty second alphabet \\
   SpecializesTo & bigSchur | Shigechi2017x | map=y=x \\
 \end{polydata}
 
@@ -489,18 +489,27 @@ for the second term.
   Year     & 2023 \\
   Symbol   & $S_{\lambda/\mu}^{\alpha/\beta}(\xvec)$ \\
   Category & Schur \\
-  Generalizes & hookSchur | Iwao2023 \\
-  Generalizes & schurFlagged | Iwao2023 \\
+  Generalizes & hookSchur | Iwao2023 | scope=use the same pair in every row and negate each letter of the second alphabet \\
+  Generalizes & schurFlagged | Iwao2023 | scope=prefix of the first alphabet in each row and empty second alphabet \\
 \end{polydata}
 
 \name{Shinsuke Iwao} gives a free-fermionic presentation of
 \defin{multi-Schur functions}\label{multiSchurFunction} \cite{Iwao2023}.
-The determinant can use a separate alphabet at each row or column.
-Taking suitable alphabets recovers supersymmetric Schur functions,
-\hyperref[flaggedSchurPolynomialDefinition]{flagged Schur functions},
-and \hyperref[grothendieckRefinedDualStable]{refined dual Grothendieck
-functions}. Iwao gives a method for expanding multi-Schur functions in
-refined dual Grothendieck polynomials.
+In $S_{\lambda/\mu}^{\alpha/\beta}(\xvec)$ the lists $\alpha,\beta$
+specify the two alphabets in each row of the Jacobi--Trudi determinant.
+To recover our \hyperref[hookSchurFunction]{hook Schur function}, take
+$\xvec$ and $(-y_1,\dotsc,-y_n)$ in every row. Indeed, the second
+alphabet contributes factors $1-y_j z$ in Iwao's convention and
+$1+y_j z$ in ours \cite[Eqs.~(17) and (20)]{Iwao2023}.
+For one letter in each alphabet, the one-box entry changes from
+$x-y$ to $x+y$.
+
+For a straight shape, using $x_1,\dotsc,x_{b_i}$ in row $i$ and
+leaving the second alphabet
+empty gives the \hyperref[flaggedSchurPolynomialDefinition]{flagged
+Schur polynomial} with flag $b$. Another choice gives
+\hyperref[grothendieckRefinedDualStable]{refined dual Grothendieck
+functions}. Iwao also expands multi-Schur functions in that family.
 
 \name{Slava Naprienko} introduces free fermionic Schur functions
 $\schurS_{\lambda/\mu;\avec,\bvec}(\xvec/\yvec)$
@@ -515,18 +524,30 @@ determinantal formulas, and flagged formulas.
 \begin{polydata}{littlewoodSchur}
   Name     & Littlewood--Schur functions \\
   Space    & SuperSym \\
-  Basis    & False \\
+  Basis    & True \\
   Rating   & 1 \\
   Bib      & Riedtmann2018x \\
   Year     & 2018 \\
-  Symbol   & $\schurS_{\lambda/\mu}(\xvec/\yvec)$ \\
+  Symbol   & $\mathrm{LS}_\lambda(\xvec;\yvec)$ \\
   Category & Schur \\
-  Generalizes & hookSchur | Riedtmann2018x \\
+  SpecializesTo & schurS | Riedtmann2018x | map=empty second alphabet; proof=Def. 2.2 \\
 \end{polydata}
 
 \name{Helen Riedtmann} uses the name Littlewood--Schur functions for the
 \hyperref[hookSchurFunction]{hook Schur functions} in two alphabets
-\cite{Riedtmann2018x}. She proves overlap identities by Laplace expansion
+\cite[Def.~2.2]{Riedtmann2018x}. Her notation is
+\begin{align*}
+ \mathrm{LS}_\lambda(\xvec;\yvec)
+ &=\sum_{\mu,\nu}c^\lambda_{\mu\nu}
+   \schurS_\mu(\xvec)\schurS_{\nu'}(\yvec)\\
+ &=\schurHook_\lambda(\xvec/\yvec).
+\end{align*}
+Here $c^\lambda_{\mu\nu}$ is a
+\hyperref[littlewoodRichardsonCoefficient]{Littlewood--Richardson coefficient}.
+With $\yvec$ empty we recover $\schurS_\lambda(\xvec)$. For alphabets
+of sizes $m,n$, the same partitions with $\lambda_{m+1}\leq n$ index
+the \hyperref[superSymmetricFunctions]{supersymmetric basis} under
+either name. Riedtmann proves overlap identities by Laplace expansion
 of the Moens--Van der Jeugt determinant.
 
 \subsection[schurHookGeneralizations]{Quasisymmetric hook Schur functions}
@@ -585,6 +606,7 @@ was presented in \cite{Moens2007} and later proved in \cite{BinhDungHai2018}.
   Rating   & 1 \\
   Bib      & Shigechi2017x \\
   Year     & 2017 \\
+  Symbol   & $\bigSchur_\lambda(\xvec)$ \\
   Category & Schur \\
   Keywords & jacobi-trudi, tableau \\
   PositiveIn & monomial | Shigechi2017x \\
@@ -729,6 +751,7 @@ series expand in super Schur functions with universal coefficients.
   Symbol   & $\schurS_\lambda(\xvec/\yvec|a)$ \\
   Category & Schur \\
   Keywords & jacobi-trudi,tableaux,skew \\
+  SpecializesTo & hookSchur | Molev1996 | map=all factorial parameters zero \\
 \end{polydata}
 
 
@@ -737,7 +760,11 @@ version of supersymmetric Schur functions. Each tableau entry has a
 factorial weight depending on its value and the content of its box.
 Setting all the factorial parameters to zero gives the
 \hyperref[hookSchurTableauDef]{ordinary hook Schur polynomial}.
-They can be described via tableaux and Jacobi--Trudi identities.
+For fixed parameters $a$ the top homogeneous component in the
+two alphabets is $\schurHook_\lambda(\xvec/\yvec)$. Thus the factorial
+polynomials indexed by $\lambda_{m+1}\leq n$ form a basis of the
+supersymmetric polynomials in $m$ and $n$ variables, by triangularity
+in total degree \cite[proof of Thm.~4.5]{Molev1996}.
 Molev also proves a characterization theorem and a Sergeev--Pragacz type formula,
 and introduces the \defin{shifted supersymmetric Schur polynomials}
 \label{shiftedSupersymmetricSchurPolynomial}.

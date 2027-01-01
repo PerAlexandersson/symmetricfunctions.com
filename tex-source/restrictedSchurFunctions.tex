@@ -9,10 +9,12 @@ characters and matrix traces, with a two-matrix example.}
 \begin{polydata}{restrictedSchur}
   Name   & Restricted Schur polynomials \\
   Space  & Other \\
-  Basis  & ? \\
+  Basis  & True \\
   Rating & 1 \\
-  Bib    & KochSmolicSmolic2007i \\
+  Bib    & KochSmolicSmolic2007i,Collins2008Restricted,KochDesseinGiataganasMathwin2011 \\
   Year   & 2007 \\
+  Symbol & $\chi_{R,(r,s)jk}(Z,Y)$ \\
+  Category & Schur \\
 \end{polydata}
 
 
@@ -31,31 +33,75 @@ work of de Mello Koch with \name{David Bekker} and \name{Michael Stephanou}
 
 \subsection[restrictedSchurCharacters]{Restricted characters and trace formula}
 
-Use two square matrices $Z,Y$ of the same size, with $n$ copies of
+Use two complex $N\times N$ matrices $Z,Y$, with $n$ copies of
 $Z$ and $m$ copies of $Y$. Let $R\vdash n+m$ index a
 \hyperref[spechtModules]{Specht module} of $\symS_{n+m}$.
 Restrict this module to $\symS_n\times\symS_m$, the subgroup
 permuting copies of each matrix separately. The labels
 $r\vdash n$ and $s\vdash m$ select an irreducible type in this
-restriction. When that type occurs once, let $P_{r,s}$ be its
-projection in $R$. Write $\chi_{R,(r,s)}(\sigma)$ for the
+restriction. We use a real orthogonal model of the Specht module and
+decompose its restriction orthogonally. Identify the copies of each
+type isometrically with a common model.
+
+When the type $(r,s)$ occurs once, let $P_{r,s}$ be the orthogonal
+projection onto its summand. Write $\chi_{R,(r,s)}(\sigma)$ for the
 restricted character and $T_\sigma$ for the matrix trace,
 \begin{align*}
  \chi_{R,(r,s)}(\sigma)&=\operatorname{Tr}(P_{r,s}\rho_R(\sigma)),\\
  T_\sigma&=\operatorname{Tr}\!\bigl(\sigma(Z^{\otimes n}\otimes
  Y^{\otimes m})\bigr).
 \end{align*}
-In the normalization of \cite[Eq.~(2.1)]{KochDesseinGiataganasMathwin2011},
-the polynomial is
+Here $\rho_R$ acts on the Specht module. In the second trace, $\sigma$
+moves the tensor factor in position $i$ to position $\sigma(i)$.
+Each cycle contributes the trace of a product of matrices.
+With the prefactor from \cite[Eq.~(2.1)]{KochDesseinGiataganasMathwin2011},
+we set
 \[
  \chi_{R,(r,s)}(Z,Y)=\frac{1}{n!\,m!}\sum_{\sigma\in\symS_{n+m}}
  \chi_{R,(r,s)}(\sigma)\,T_\sigma.
 \]
-Here $\rho_R$ acts on the Specht module, and the other trace contracts
-matrix indices according to $\sigma$. Each cycle contributes the trace
-of a product of the matrices at its positions. In the presence of
-multiplicity, one indexes the full family by pairs of copies of
-$(r,s)$ and uses the corresponding intertwiners.
+We place the $Z$ slots first. To change from the block order in the
+cited formula, we interchange the two blocks in both the tensor product
+and the subgroup action.
+
+The multiplicity of $(r,s)$ is the
+\hyperref[littlewoodRichardsonCoefficient]{Littlewood--Richardson
+coefficient} $c^R_{rs}$.
+In $\chi_{R,(r,s)jk}(Z,Y)$ we replace $P_{r,s}$ by the intertwiner
+from copy $k$ to copy $j$, extended by zero on the other summands.
+The two indices range independently from $1$ to $c^R_{rs}$.
+
+\begin{proposition}[Basis for two matrices]
+\label{restrictedSchurBasis}
+Take all $R\vdash n+m$ with $\ell(R)\leq N$ and all $r\vdash n$,
+$s\vdash m$, with the copy indices above. The corresponding
+restricted Schur polynomials form a basis over $\setC$ for the
+polynomials of bidegree $(n,m)$ in $Z,Y$ invariant under
+simultaneous conjugation by $\mathrm{GL}_N(\setC)$.
+For the count at finite $N$, see \cite[Sec.~3]{Collins2008Restricted}.
+\end{proposition}
+
+\begin{proof*}
+Polarize separately in $Z$ and $Y$. By the trace pairing, a multilinear
+invariant corresponds to an endomorphism of
+$(\setC^N)^{\otimes(n+m)}$ commuting with $\mathrm{GL}_N(\setC)$.
+Symmetry within the two blocks of slots means that this endomorphism
+also commutes with $\symS_n\times\symS_m$.
+
+By Schur--Weyl duality the first commutant is the direct sum of the
+endomorphism algebras of the Specht modules indexed by $R$ with
+$\ell(R)\leq N$. In each summand the subgroup commutant has one
+matrix algebra of size $c^R_{rs}$ for each type $(r,s)$ that occurs.
+Our intertwiners are its matrix units.
+
+Choose real orthonormal bases adapted to the subgroup. By orthogonality
+of matrix coefficients, summing the permutations against a restricted
+character as above gives the transposed matrix unit in the $R$ summand,
+up to a nonzero scalar, and zero in every other summand. Transposition
+exchanges $j$ and $k$, so we obtain all matrix units. Evaluating the
+polarized forms on $n$ copies of $Z$ and $m$ copies of $Y$ gives the
+claimed basis.
+\end{proof*}
 
 \begin{example}
 \label{restrictedSchurTwoMatrices}
