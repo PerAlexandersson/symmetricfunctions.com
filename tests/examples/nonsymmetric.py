@@ -1,7 +1,7 @@
 """Read the displayed polynomials in the indicated variable order."""
 
 import re
-from .rendered import Page, match
+from .rendered import Page, match, polynomial
 
 CRATES = {"sym-poly-multipoly": "sym-poly/multipoly",
           "sym-poly-core": "sym-poly/core", "combinatoric-core": "combinatoric-core"}
@@ -91,6 +91,18 @@ def skyline(html):
         "terms": key, "slides": [terms(f, variables) for f in slides]}}
 
 
+def set_faces(html):
+    text = display(html, "lascouxFaceCount", "lascouxPipes")
+    first, second, overlap = match(
+        r"F_\{b=1\}=([^,]+),F_\{c=a\}=([^,]+),F_\{\\cap\}=([^.]+)\.", text)
+    idx, total = match(r"\\lascoux\^\{\(\\beta\)\}_\{(\d+)\}\(1,1,1\)=([^.]+)\.", text)
+    rows = []
+    for formula in [first, second, overlap, total]:
+        coeffs = polynomial(formula, r"\beta")
+        rows.append(coeffs + [0] * (3 - len(coeffs)))
+    return {"id": "setfaces", "input": list(map(int, idx)), "values": {"rows": rows}}
+
+
 def extras(html):
     idx, a, b, c = match(r"\\lascoux\^\{\(\\beta\)\}_\{(\d+)\}\(1,1,1\)="
                          r"(\d+)\+(\d+)\\beta\+(\d*)\\beta\^2\.\\\]",
@@ -99,7 +111,7 @@ def extras(html):
             "values": {"counts": [int(a), int(b), int(c or 1)]}}
 
 
-def extract(schubert, variations, assaf, keys, lascoux, permuted, proof):
+def extract(schubert, variations, assaf, keys, lascoux, permuted, proof, set_proof):
     ordinary = display(schubert, "schubertCauchyFormula")
     quantum = display(variations, "schubertQuantumDoubleCauchyIdentity")
     for text, formula in [
@@ -121,7 +133,7 @@ def extract(schubert, variations, assaf, keys, lascoux, permuted, proof):
                 r"\(x_1\^2x_2\)=([^.]+)\.\\\]", display(lascoux, "lascoux12"))[0]
     return [
         cauchy(ordinary, False), cauchy(quantum, True), basements(permuted),
-        faces(proof), skyline(keys), extras(lascoux),
+        faces(proof), set_faces(set_proof), skyline(keys), extras(lascoux),
         {"id": "lock", "input": [0, 2, 3], "values": {
             "terms": terms(expansion, ["x_1", "x_2", "x_3"]), "slide122": 0}},
         {"id": "key", "input": [1, 2], "values": {

@@ -114,6 +114,8 @@ For both basements of $(1,0)$ and $(2,1)$, Rust enumerates fillings and
 Mathematica computes the same rational functions by operators.
 For the key of index $(1,0,2)$ we check the two Kogan faces and their
 intersection, both skyline descriptions and the fundamental slide expansion.
+For the same two faces, we count set-valued tableaux by extra entries and
+compare the full weight sum with the Lascoux operator formula.
 For $(0,2,1)$ we count the Lascoux fillings by the number of extra entries.
 Use `--suite chromatic` to compare proper and unrestricted colorings of
 a path, the effect of relabeling, four Schur expansions of unicellular

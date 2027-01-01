@@ -471,6 +471,8 @@ class NonsymmetricExamples(unittest.TestCase):
             (1, r"\schubert_{\omega \omega_0}(\yvec)", r"\schubert^q_{\omega \omega_0}(\yvec)"),
             (1, r"(x_1x_2+q_1)(y_1+y_2)", r"(x_1x_2+q_1)(y_1+y_1)"),
             (2, r"x_1^2x_2^2x_3+x_1^2x_2^3", r"x_1^2x_2^2x_3+x_1^3x_2^2"),
+            (7, r"5+6\beta+2\beta^2", r"5+7\beta+2\beta^2"),
+            (7, r"F_{\cap}&amp;=2+\beta", r"F_{\cap}&amp;=2+2\beta"),
             (6, "3+4-2=5", "3+4-1=6"),
             (3, r"\sigma=(3,1,2)", r"\sigma=(2,1,3)"),
             (3, r"\slideF_{201}", r"\slideF_{210}"),

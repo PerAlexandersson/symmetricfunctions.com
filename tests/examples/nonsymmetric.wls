@@ -64,7 +64,18 @@ both = Intersection[left,right];
 either = Union[left,right];
 check[Sort[Table[Count[Flatten[tab],j],{tab,either},{j,3}]] === weights];
 extras = CoefficientList[LascouxPolynomial[{0,2,1},x,beta] /. x[_] -> 1,beta];
+(* A set-valued filling chooses independent nonempty subsets in the boxes.
+   Test all ordinary choices against the previously computed tableaux. *)
+fills = Tuples[Rest[Subsets[Range[3]]],3];
+choices[f_] := ({{#[[1]],#[[2]]},{#[[3]]}}& /@ Tuples[f]);
+onFace[ts_] := Select[fills, SubsetQ[ts,choices[#]]&];
+families = onFace /@ {left,right,both,either};
+check[Union[families[[1]],families[[2]]] === families[[4]]];
+weight[f_] := beta^(Length[Flatten[f]]-3) Times @@ (x /@ Flatten[f]);
+check[Expand[Total[weight /@ Last[families]] - LascouxPolynomial[alpha,x,beta]] === 0];
+counts = Table[Count[Length[Flatten[#]]& /@ family,3+j],{family,families},{j,0,2}];
 cases = {
+  <|"id" -> "setfaces", "input" -> alpha, "values" -> <|"rows" -> counts|>|>,
   <|"id" -> "extras", "input" -> {0,2,1}, "values" -> <|"counts" -> extras|>|>,
   <|"id" -> "faces", "input" -> {2,1,0}, "values" -> <|
     "counts" -> Length /@ {left,right,both,either}|>|>,

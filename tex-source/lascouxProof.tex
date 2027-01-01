@@ -3,9 +3,11 @@
 
 \section[lascouxProof]{Lascoux polynomials from Kogan faces and square root crystals}
 
-Which set-valued tableaux contribute to a
-\hyperref[lascouxDefinition]{Lascoux polynomial}? We show that the
-choices of entries must all lie on \hyperref[lascouxFaces]{one Kogan face}.
+For a set-valued tableau, choose one entry in each box. Suppose
+every choice gives a pattern in the same union of Kogan faces.
+Could different choices require different faces? We show that
+\hyperref[lascouxFaces]{one face works for all of them}. This gives
+a formula for \hyperref[lascouxDefinition]{Lascoux polynomials}.
 
 At $\beta=1$ we also prove the positivity conjecture in
 \cite[Conj.~4.12]{MarbergTongYu2025x}. We start with a union of
@@ -34,17 +36,16 @@ in $\GT(\lambda)$ for $\sigma\in\symS_n$.
 \begin{theorem}
 If $G(T)\in U_\sigma$ for every $T\in S$, then a single reduced face
 of type $w_0\sigma$ contains all the $G(T)$.
-Consequently
+Write $|S|$ for the number of letters and $x^S$ for the product of
+$x_a$ over all occurrences of $a$ in $S$. Then
 \[
   \lascoux^{(\beta)}_{\sigma\lambda}(x)
-    =\sum_S \beta^{|S|-|\lambda|}
-       \prod_{b\in\lambda}\prod_{a\in S(b)}x_a,
+    =\sum_S \beta^{|S|-|\lambda|}x^S,
 \]
-where we sum once over each $S$ admitting such a face and $|S|$
-counts all the letters.
+where each $S$ admitting such a face contributes once.
 \end{theorem}
 
-\begin{proof}
+\begin{proof*}[Why a common face exists]
 Put a dot at $(j,n+1-a)$ if any box in row $j$ allows $a$.
 If no reduced \hyperref[pipeDream]{pipe dream} for $w_0\sigma$ avoids
 these dots, the \hyperref[koganRowTest]{antidiagonal test}
@@ -60,23 +61,64 @@ By the \hyperref[koganKeyCriterion]{right-key criterion}, this maximum
 is bounded by $\mathrm{key}(\sigma\lambda)$ exactly when every
 $G(T)$ lies in $U_\sigma$. The formula follows from
 \cite[Thm.~3.16]{Yu2023}.
-\end{proof}
+\end{proof*}
 
 As in the \hyperref[koganDotsExample]{two-row example}, take
-$\lambda=(2,1,0)$ and $\sigma=312$. In the
-\hyperref[keyDefinitionGT]{three-row pattern}, fix $g_{1,1}=1$ and
-write $a=g_{2,1}$ and $b=g_{2,2}$. Since $w_0\sigma=s_2$, the two
-faces cut out the left and top edges of this square.
+$\lambda=(2,1,0)$ and $\sigma=312$. Slice the
+\hyperref[koganUnion]{two faces of type $s_2$} by the plane $c=1$.
+In this slice the free coordinates $a=g_{2,1}$ and $b=g_{2,2}$ range
+over $[1,2]\times[0,1]$. The face $c=a$ meets the square along its
+left edge, and $b=1$ gives the top edge.
 
 \begin{figure}
 \svgimg[width=0.82]{svg-images/koganSquare.svg}{Four tableaux at the corners of a square of patterns. The left edge a equals 1 and the top edge b equals 1 meet at the upper left tableau. The lower right tableau is excluded.}
 \end{figure}
 
-The upper left tableau belongs to both faces and contributes once.
-If the lower left and upper right tableaux are both choices of one
-set-valued tableau, then the lower right tableau is also a choice:
-we take the $2$ in row one and the $3$ in row two. That pair violates
-the \hyperref[koganRowTest]{row bound} $d(2,2)\le1$.
+The upper left tableau lies on both edges and contributes once.
+Suppose one set-valued tableau admits both the lower left and the
+upper right choices. Then we can also choose the $2$ in the top row
+and the $3$ in the second row. This gives the lower right tableau,
+which violates the \hyperref[koganRowTest]{row bound} $d(2,2)\le1$.
+
+\begin{example*}[Counting the set-valued tableaux on both faces]
+\label{lascouxFaceCount}
+% Related Rust: sym-poly/multipoly/src/grothendieck_polynomial.rs,
+% lascoux_polynomial_by_operators. See tests/examples/nonsymmetric.rs.
+We now use the full faces, allowing $c$ to vary. Name the three boxes
+as in the diagram.
+\begin{figure}
+\begin{ytableau}
+ A & B \\
+ C
+\end{ytableau}
+\end{figure}
+For every choice to satisfy $b=1$, we need $C=\{2\}$. This forces
+$A=\{1\}$, and $B$ can be any nonempty subset of $\{1,2,3\}$.
+For every choice to satisfy $c=a$, the top row must avoid $2$.
+Again $A=\{1\}$, since the box below rules out $3$.
+Now $B$ can be any nonempty subset of $\{1,3\}$ and $C$ any
+nonempty subset of $\{2,3\}$.
+
+Give each extra entry weight $\beta$. A box with two available letters
+contributes $2+\beta$, since it can hold either singleton or the pair.
+On the face $c=a$ the choices for $B$ and $C$ are independent, so
+we square this factor. With three available letters a box contributes
+$3+3\beta+\beta^2$. Thus the two faces and their intersection contribute
+\[
+\begin{aligned}
+ F_{b=1}&=3+3\beta+\beta^2,\\
+ F_{c=a}&=4+4\beta+\beta^2,\\
+ F_{\cap}&=2+\beta.
+\end{aligned}
+\]
+Subtracting the overlap once gives
+\[
+ \lascoux^{(\beta)}_{102}(1,1,1)=5+6\beta+2\beta^2.
+\]
+At $\beta=0$ we recover the \hyperref[koganUnion]{five ordinary tableaux}.
+At $\beta=1$ we count thirteen set-valued tableaux. Compare the
+\hyperref[lascouxSkyline021]{eleven fillings for the index $021$}.
+\end{example*}
 
 For a related geometric formula, \name{Ekaterina Presnova} and
 \name{Evgeny Smirnov} sum over cells in a union of dual Kogan faces
@@ -116,11 +158,12 @@ $\bar\rho$ of \cite[Def.~4.6]{MarbergTongYu2025x}, permute the right
 exits into decreasing order and relabel $1,\dotsc,n$ in decreasing
 order of appearance.
 For $w\in\symS_n$, the set $\mathcal C_w$ of
-\cite[Def.~4.9]{MarbergTongYu2025x} consists of the $D\in\mathcal C$ with
+\cite[Def.~4.9]{MarbergTongYu2025x} consists of the $D\in\mathcal C$ for which
 \[
- \rho=u\bar\rho(1^m\times v),\qquad u,v\in\symS_n,\quad v\le w
+ \rho=u\bar\rho(1^m\times v)
 \]
-in \hyperref[bruhatOrder]{Bruhat order}. Here $u$ relabels the small
+for some $u,v\in\symS_n$ with $v\le w$ in
+\hyperref[bruhatOrder]{Bruhat order}. Here $u$ relabels the small
 labels and $v$ acts on the right exit positions.
 
 \subsection[lascouxFixedP]{One Lascoux polynomial per insertion tableau}
@@ -213,10 +256,9 @@ By the reverse tableau formula \cite[Thm.~1.1]{ShimozonoYu2021},
 it remains to show that
 \[
  D\in\mathcal C_w
- \quad\Longleftrightarrow\quad L\le\mathrm{key}(\gamma)
- \quad\text{entrywise}.
+ \iff L\le\mathrm{key}(\gamma).
 \]
-Here column $c$ of the reverse key on the right is
+We compare the keys entrywise. Column $c$ of the reverse key on the right is
 $\{j:\gamma_j\ge c\}$ in decreasing order.
 We first \hyperref[lascouxExitCounts]{count right exits using the two keys},
 then \hyperref[lascouxBruhatTest]{translate the Bruhat bound} into
@@ -230,9 +272,10 @@ The \hyperref[lascouxPipeExample]{two highlighted pipes} give
 $d(2,0)=2$ and $d(2,1)=1$.
 
 \begin{lemma}
-For the keys of the full diagram we have
+For column $c$ of the two keys of the full diagram, let
+$u_c=|R_c\cap[t]|$ and $v_c=|L_c\cap[p]|$. Then
 \[
- d(t,p)=\max_{c\ge1}\bigl(|R_c\cap[t]|-|L_c\cap[p]|\bigr).
+ d(t,p)=\max_{c\ge1}(u_c-v_c).
 \]
 We allow empty columns and take $[0]=\varnothing$.
 \end{lemma}
@@ -258,11 +301,9 @@ the left and one from below. It sends $B$ to the right, so the
 green indicator of the lower input at the corner is $u=1+A-B$.
 
 At a bump we get $B+u=A+1$ exits. At a crossing both inputs must
-be green for the right output to be green, so the count is
-\[
- B+\min(u,C-A)=\max(B,C).
-\]
-Indeed, if $B=A$ we get $C$, and if $B=A+1$ we get $B$.
+be green for the right output to be green. This adds $\min(u,C-A)$
+to $B$. The total is $\max(B,C)$, since we get $C$ when $B=A$ and
+$B$ when $B=A+1$.
 These are exactly the recurrences for the longest sequence of bumps.
 Without the corner we must omit its row or its column. With a corner
 bump we can prepend it to a longest sequence in the shaded rectangle,
@@ -284,7 +325,7 @@ the sequences of bumps above. Since each $R_c$ is contained in $R_1$, the
 claimed maximum is now $|R_1\cap[t]|=d(t,p)$.
 
 Why does the maximum stay fixed when we resume insertion?
-Write $u_c=|R_c\cap[t]|$ and $v_c=|L_c\cap[p]|$.
+Consider the two column counts $u_c$ and $v_c$ in the lemma.
 By \cite[Lemmas~4.14--4.15 and 4.18--4.19]{ShimozonoYu2021}, a step
 without a new box changes neither key. A new box in column $c$ adds
 one letter to each key in that column alone. The new right letter is
@@ -309,9 +350,9 @@ $v^{-1}(1),\dotsc,v^{-1}(d)$ must be the rows in which the large
 labels exit to the right, in decreasing order of label. These rows
 suffice, since $u$ permutes the small labels freely. Completing $v^{-1}$ increasingly
 gives the Bruhat-minimal choice. By the \hyperref[bruhatOrder]{Bruhat} rank criterion
-\cite[Thm.~2.1.5]{Bjorner2005}, $v\le w$ is possible precisely when
+\cite[Thm.~2.1.5]{Bjorner2005}, $v\le w$ is possible precisely when every pair $p,t$ satisfies
 \[
- b_t-d(t,p)\ge B_w(p,b_t)\qquad\text{for all }p,t.
+ b_t-d(t,p)\ge B_w(p,b_t).
 \]
 Indeed, the left side counts how many of the first $b_t$ prescribed
 rows are at most $p$, and $b_t$ takes every value from $0$ to $d$.
@@ -319,21 +360,23 @@ After $d$, the increasing completion adds one at each step until
 the count reaches $p$.
 
 By the \hyperref[lascouxExitCounts]{exit formula}, for each column
-$U=\overline R_c$ the condition becomes
+$U=\overline R_c$ we must have
 \[
- |L_c\cap[p]|\ge
- \max_k\bigl(|U\cap[k]|-k+B_w(p,k)\bigr).
+\begin{gathered}
+ |L_c\cap[p]|\ge\max_{0\le k\le n} H(k),\\
+ H(k)=|U\cap[k]|-k+B_w(p,k).
+\end{gathered}
 \]
-We take $0\le k\le n$. For $k=b_t$ we have $|U\cap[k]|=|R_c\cap[t]|$, and $k\gt d$
-cannot increase the maximum.
+Indeed, for $k=b_t$ we have $|U\cap[k]|=|R_c\cap[t]|$, and values
+$k\gt d$ cannot increase the maximum.
 
 This maximum counts the entries at most $p$ in column $c$ of
 $\mathrm{key}(\gamma)$. For $w=\id$ it is attained at $k=p$,
 since $B_{\id}(p,k)=\min(p,k)$. On replacing $w$ by $ws_i$ with
 $w(i)\lt w(i+1)$, only the cut $p=i$ can change.
-At fixed $k$ put $H_p=B_w(p,k)$. Since $w(i+1)$ is the larger letter,
+At fixed $k$ put $B_p=B_w(p,k)$. Since $w(i+1)$ is the larger letter,
 \[
- B_{ws_i}(i,k)=\max\{H_{i-1},H_{i+1}-1\}.
+ B_{ws_i}(i,k)=\max\{B_{i-1},B_{i+1}-1\}.
 \]
 Adding $|U\cap[k]|-k$ and maximizing over $k$ gives the same rule
 for our expression.

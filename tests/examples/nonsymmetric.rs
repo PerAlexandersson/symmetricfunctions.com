@@ -123,6 +123,48 @@ fn faces() -> Value {
     json!({"id":"faces","input":[2,1,0],"values":{"counts":counts}})
 }
 
+// Enumerate nonempty subsets for the three boxes of shape (2,1).
+// Check the full weight sum before specializing all x variables to one.
+fn set_valued_faces() -> Value {
+    let alpha = [1, 0, 2];
+    let beta = UnivariatePolynomial::<i64>::monomial(1, 1);
+    let mut sum = MultiPoly::zero(3);
+    let mut counts = [[0; 3]; 4];
+    let subsets: Vec<Vec<u32>> = (1..8)
+        .map(|mask| (1..=3).filter(|i| mask & (1 << (i - 1)) != 0).collect())
+        .collect();
+    for a in &subsets {
+        for b in &subsets {
+            for c in &subsets {
+                let max_a = *a.last().unwrap();
+                if max_a > b[0] || max_a >= c[0] {
+                    continue;
+                }
+                let triangle = !c.contains(&3);
+                let square = !a.contains(&2) && !b.contains(&2);
+                if !(triangle || square) {
+                    continue;
+                }
+                let extra = a.len() + b.len() + c.len() - 3;
+                let mut exps = vec![0; 3];
+                for &i in a.iter().chain(b).chain(c) {
+                    exps[i as usize - 1] += 1;
+                }
+                sum.add_term(exps, &UnivariatePolynomial::monomial(extra, 1));
+                for (row, yes) in
+                    counts
+                        .iter_mut()
+                        .zip([triangle, square, triangle && square, true])
+                {
+                    row[extra] += u32::from(yes);
+                }
+            }
+        }
+    }
+    assert_eq!(sum, lascoux_polynomial_by_operators(&alpha, &beta));
+    json!({"id":"setfaces","input":alpha,"values":{"rows":counts}})
+}
+
 fn skyline() -> Value {
     let alpha = [1, 0, 2];
     let key = support(key_polynomial(&alpha));
@@ -181,7 +223,7 @@ fn main() {
     println!(
         "{}",
         json!([
-            cauchy(false), cauchy(true), basements(), faces(), skyline(),
+            cauchy(false), cauchy(true), basements(), faces(), set_valued_faces(), skyline(),
             {"id":"extras","input":[0,2,1],"values":{"counts":counts}},
             {"id":"lock", "input":a, "values":{"terms":support(lock_polynomial(&a)),
                 "slide122":slide.coefficient(&[1,2,2])}},
