@@ -20,6 +20,9 @@ live page.  This checker reproduces what the browser does and fails instead:
   embedded graph data and typesets after the page has loaded (family names,
   symbols, spaces, categories, years and relation attribute values).
 
+The optional --polydata argument also checks family symbols independently.
+Families without relations can be absent from the explorer.
+
 Pages that do not load auto-render (for instance goto.htm) are skipped,
 because the browser does not typeset them either.
 
@@ -221,6 +224,26 @@ def relation_graph_runs(collector: TextRunCollector, www: str, page: str) -> lis
     return runs
 
 
+def family_symbols(path: str) -> list[dict]:
+    """Use a fresh macro context for each symbol, even for families without edges."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            families = json.load(f)
+    except (OSError, ValueError) as e:
+        raise SetupError(f"cannot read family records {path}: {e}") from e
+    if not isinstance(families, dict):
+        raise SetupError(f"{path}: expected an object keyed by family ID")
+    checks = []
+    for key, entry in sorted(families.items()):
+        if not isinstance(entry, dict) or not isinstance(entry.get("Symbol", ""), str):
+            raise SetupError(f"{path}: malformed family or symbol for {key}")
+        if entry.get("Symbol"):
+            loc = f"family {key} Symbol ({path})"
+            run = {"text": entry["Symbol"], "line": None, "loc": loc}
+            checks.append({"page": f"{entry.get('page', key)}.htm", "runs": [run]})
+    return checks
+
+
 def source_hint(src_dir: str, page: str, formula: str, message: str) -> str | None:
     """Best-effort tex-source location for a formula.
 
@@ -294,6 +317,7 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--katex-dir", default=os.environ.get("KATEX_DIR"),
                     help="npm prefix (or package dir) holding the pinned katex package")
+    ap.add_argument("--polydata", help="site-polydata.json containing the family records")
     ap.add_argument("--www", default=os.environ.get("WWW_DIR", "www"))
     ap.add_argument("--src", default=os.environ.get("SRC_DIR", "tex-source"))
     ap.add_argument("--template", default=os.environ.get("TEMPLATE", "template.htm"))
@@ -325,18 +349,21 @@ def main(argv: list[str]) -> int:
             if not pages:
                 raise SetupError(f"no .htm files under {args.www}")
         payload, skipped = collect_pages(args.www, pages, version)
+        symbols = family_symbols(args.polydata) if args.polydata else []
     except SetupError as e:
         error(f"lint-katex: {e}")
         return 2
 
     proc = subprocess.run(
         [args.node, BACKEND, katex_pkg, tex_init, version],
-        input=json.dumps({"pages": payload}), capture_output=True, text=True)
+        input=json.dumps({"pages": payload + symbols}), capture_output=True, text=True)
     if proc.returncode != 0:
         sys.stderr.write(proc.stderr)
         error(f"lint-katex: KaTeX backend failed with status {proc.returncode}")
         return 2
     report = json.loads(proc.stdout)
+    report["page_count"] = len(payload)
+    report["family_symbol_count"] = len(symbols)
     report["skipped_pages"] = skipped
     if args.json:
         print(json.dumps(report, indent=1))
@@ -359,9 +386,12 @@ def main(argv: list[str]) -> int:
             msg += f"\n        source: {hint}"
         error(msg)
 
+    scope = f"on {report['page_count']} pages"
+    if symbols:
+        scope += f" and in {len(symbols)} family symbols"
     counts = ", ".join(f"{k} {v}" for k, v in sorted(report["delimiter_counts"].items()))
     info(f"lint-katex: KaTeX {report['katex_version']}: {report['formula_count']} formulas "
-         f"on {report['page_count']} pages ({counts}); {report['macro_count']} macros in "
+         f"{scope} ({counts}); {report['macro_count']} macros in "
          f"{report['macro_cases']} test invocations; skipped (no auto-render): "
          f"{', '.join(skipped) or 'none'}")
     nerr = len(report["macro_errors"]) + len(report["formula_errors"])

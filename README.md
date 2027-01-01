@@ -51,8 +51,10 @@ make check        # run unit regressions and audit generated HTML and math
 `make lint-katex` mirrors the browser renderer: the KaTeX release pinned in
 `template.htm`, the macros of `tex-init.js`, auto-render's delimiters and
 skipped tags (`code`, `pre`, `script`, ...), plus the relation-graph node
-labels. It also invokes every macro with dummy arguments. Errors give the
-page and line, the formula, KaTeX's message and, when found, the source line.
+labels. It also checks each symbol in `site-polydata.json`, including those
+of families with no relations, and invokes every macro with dummy arguments.
+Errors give the page and line, the formula, the KaTeX message and the source
+line when available.
 KaTeX is installed by `npm` into `~/.cache/symmetricfunctions/katex-<version>`
 (override with `KATEX_DIR=`; it must be outside the repository).
 

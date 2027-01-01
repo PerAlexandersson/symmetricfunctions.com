@@ -153,6 +153,27 @@ class LintKatexTests(unittest.TestCase):
                       result.stderr)
         self.assertIn("7 formula error(s), 0 macro error(s)", result.stderr)
 
+    def test_family_symbols_without_graph_nodes(self):
+        article = self.write("standalone.htm", page("<p>Plain text.</p>"))
+        records = {
+            "isolated": {"page": "standalone", "Symbol": r"$\LLTnc_G(A;q)$"},
+            "valid": {"page": "standalone", "Symbol": r"\(\LLT_G(A;q)\)"},
+            "optional": {"page": "standalone"},
+        }
+        data = self.write("families.json", json.dumps(records))
+        result, report = self.lint("--polydata", data, article)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertEqual(report["page_count"], 1)
+        self.assertEqual(report["family_symbol_count"], 2)
+        self.assertEqual(report["formula_count"], 2)
+        error, = report["formula_errors"]
+        self.assertIn("family isolated Symbol", error["loc"])
+        self.assertIn("Undefined control sequence", error["message"])
+        self.write("families.json", '{"isolated":{"Symbol":3}}')
+        result, _ = self.lint("--polydata", data, article)
+        self.assertEqual(result.returncode, 2, result.stderr)
+        self.assertIn("isolated", result.stderr)
+
     def test_relation_graph_labels_are_checked(self):
         rel = self.write("polynomial-relations.htm", RELATIONS)
         result, report = self.lint(rel)

@@ -269,10 +269,10 @@ lint-html: $(HTML_FILES) $(SITEMAP_XML) $(GOTO_HTML) $(RELATION_GRAPH_HTML) copy
 # the relation-graph node labels, must parse with the pinned KaTeX and the
 # site macros (the browser uses throwOnError: false and would show red text).
 .PHONY: lint-katex
-lint-katex: $(HTML_FILES) $(GOTO_HTML) $(RELATION_GRAPH_HTML) $(RELATION_GRAPH_JSON) copy-assets $(KATEX_PKG) tests/lint_katex.py tests/katex_check.mjs
+lint-katex: $(HTML_FILES) $(GOTO_HTML) $(RELATION_GRAPH_HTML) $(RELATION_GRAPH_JSON) $(POLYDATA_JSON) copy-assets $(KATEX_PKG) tests/lint_katex.py tests/katex_check.mjs
 	$(LOG) "Checking KaTeX formulas ..."
 	@python3 tests/lint_katex.py --katex-dir "$(KATEX_DIR)" --www "$(WWW_DIR)" \
-	  --src "$(SRC_DIR)" --template "$(TEMPLATE)" --node "$(NODE)"
+	  --src "$(SRC_DIR)" --template "$(TEMPLATE)" --node "$(NODE)" --polydata "$(POLYDATA_JSON)"
 
 .PHONY: check-examples
 check-examples: $(HTML_FILES)
