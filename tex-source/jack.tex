@@ -21,14 +21,14 @@ also denoted $\alpha$ in some of the formulas below.
   Space    & Sym \\
   Basis    & True \\
   Rating   & 5 \\
-  Bib      & Jack1970 \\
+  Bib      & Jack1970,Stanley1989 \\
   Year     & 1970 \\
-  Symbol   & $\jackP_\lambda(\xvec)$ \\
+  Symbol   & $\jackP_\lambda(\xvec;a)$ \\
   Category & Schur \\
   Keywords & inner-product \\
-  SpecializesTo & monomial | Jack1970 | map=alpha=infinity \\
-  SpecializesTo & schurS | Jack1970 | map=alpha=1 \\
-  SpecializesTo & zonal | Jack1970 | map=multiply by $H_\lambda(2)$ at $a=2$ \\
+  SpecializesTo & monomial | Stanley1989 | map=$a\to\infty$ \\
+  SpecializesTo & schurS | Stanley1989 | map=$a=1$ \\
+  SpecializesTo & zonal | Jack1970,Stanley1989 | map=multiply by $H_\lambda(2)$ at $a=2$ \\
   TransformsTo & jackJ | Stanley1989 | map=multiply by $H_\lambda(a)$ \\
 \end{polydata}
 
@@ -182,15 +182,15 @@ see \cite[Eq.~(2.6)]{Macdonald1992}.  There is also a generalization of the
   Space    & Sym \\
   Basis    & True \\
   Rating   & 5 \\
-  Bib      & Jack1970 \\
+  Bib      & Jack1970,Stanley1989 \\
   Year     & 1970 \\
-  Symbol   & $\jackJ_\lambda(\xvec)$ \\
+  Symbol   & $\jackJ_\lambda(\xvec;a)$ \\
   Category & Schur \\
   Keywords & fillings, cauchy-identity \\
-  SpecializesTo & elementaryE | Jack1970 | map=divide by $H_\lambda(0)$ at $a=0$ and conjugate the index \\
-  SpecializesTo & schurS | Jack1970 | map=divide by $H_\lambda(1)$ at $a=1$ \\
-  SpecializesTo & zonal | Jack1970 | map=alpha=2 \\
-  SpecializesTo & monomial | Jack1970 | map=divide by $H_\lambda(a)$ before taking $a\to\infty$ \\
+  SpecializesTo & elementaryE | Stanley1989 | map=divide by $H_\lambda(0)$ at $a=0$ and conjugate the index \\
+  SpecializesTo & schurS | Stanley1989 | map=divide by $H_\lambda(1)$ at $a=1$ \\
+  SpecializesTo & zonal | Jack1970,Stanley1989 | map=$a=2$ \\
+  SpecializesTo & monomial | Stanley1989 | map=divide by $H_\lambda(a)$ before taking $a\to\infty$ \\
   PositiveIn & augmentedMonomial | KnopSahi1997 | semiring=NN[a] \\
 \end{polydata}
 
@@ -518,60 +518,84 @@ Jack-positivity inequalities for the corresponding symmetric functions.
 \subsection[jackPieri]{Pieri rule}
 
 
-\name{Richard Stanley} provides a Pieri rule for Jack polynomials.
-\begin{theorem}[See \cite[Thm.~6.1]{Stanley1989}]
-Let $\mu \subseteq \lambda$ and let $\lambda/\mu$ be a horizontal $r$-strip.
+The horizontal rule gives a scalar product for the integral form
+$\jackJ_\lambda$. The vertical rule gives an expansion coefficient
+for the monic form $\jackP_\lambda$. We use the
+\hyperref[upperHookLength]{upper hooks} $h'$ and
+\hyperref[lowerHookLength]{lower hooks} $h$ in both rules.
+
+\begin{theorem}[Stanley, {\cite[Thm.~6.1]{Stanley1989}}]
+Let $\lambda/\mu$ be a horizontal $r$-strip and let $C$ be the set
+of columns it meets. For a box $s$ in column $j$, put
+\[
+\begin{aligned}
+ A_{\lambda\mu}(s)&=
+ \begin{cases}
+  h'_\mu(s)& j\in C,\\
+  h_\mu(s)&j\notin C,
+ \end{cases}\\
+ B_{\lambda\mu}(s)&=
+ \begin{cases}
+  h_\lambda(s)&j\in C,\\
+  h'_\lambda(s)&j\notin C.
+ \end{cases}
+\end{aligned}
+\]
 Then
-\begin{equation*}
-\langle \jackJ_{(r)}\jackJ_{(\mu)},  \jackJ_\lambda \rangle
-=
-\left( \prod_{\square \in \mu} A_{\lambda \mu}(\square) \right)
-\left( \prod_{\square \in (r)} h_{(r)}(\square) \right)
-\left( \prod_{\square \in \lambda} B_{\lambda \mu}(\square) \right)
-\end{equation*}
-where
-\begin{align}
-A_{\lambda \mu}(\square)
-&=
-\begin{cases}
-h'_\mu(\square) &\text{if $\lambda/\mu$ does not intersect the column of
-  $\square$,} \\
-h_\mu(\square) &\text{otherwise,}
-\end{cases} \\
-B_{\lambda \mu}(\square)
-&=
-\begin{cases}
-h_\lambda(\square) &\text{if $\lambda/\mu$ does not intersect the column of
-  $\square$,} \\
-h'_\lambda(\square) &\text{otherwise.}
-\end{cases}
-\end{align}
+\[
+\begin{aligned}
+ &\langle \jackJ_{(r)}\jackJ_\mu,\jackJ_\lambda\rangle_a\\
+ &\qquad=H'_{(r)}\prod_{s\in\mu}A_{\lambda\mu}(s)
+               \prod_{s\in\lambda}B_{\lambda\mu}(s),
+\end{aligned}
+\]
+where $H'_{(r)}=r!a^r$.
 \end{theorem}
-The middle product is the lower hook product $H_{(r)}$.
-The upper hook product of the same row is $H'_{(r)}=r!a^r$.
 
 \name{Genki Shibukawa} gives raising-type Pieri formulas for Jack
 polynomials and applies them to interpolation Jack polynomials
 \cite{Shibukawa2020}.
 
-A dual Pieri rule, for computing
-$\langle \jackJ_{(1^r)}\jackJ_{(\mu)},  \jackJ_\lambda \rangle$, is given
-in \cite[Thm.~6.1]{KnopSahi1996}.  It is given for the Jack $P$ functions
-and is stated as follows.
-Let $X(\lambda/\mu)$ be the set of boxes $(i,j)$ in $\mu$ such that
-$\mu_i=\lambda_i$
-and $\mu'_j \lt \lambda'_j$. Then
+For the dual rule, multiply by $\jackP_{(1^r)}=\elementaryE_r$.
+For each vertical $r$-strip $\lambda/\mu$, let $X(\lambda/\mu)$
+consist of the boxes of $\mu$ whose column meets the strip and whose
+row does not. Thus $(i,j)\in X(\lambda/\mu)$ if $\mu_i=\lambda_i$
+and $\mu'_j<\lambda'_j$. By \cite[Thm.~6.3]{KnopSahi1996},
 \[
-\langle \jackP_{(1^r)}\jackP_{(\mu)},  \jackP_\lambda \rangle
-=
-\prod_{\square \in X(\lambda/\mu)}
-\frac{ h'_\lambda(\square) h_\mu(\square)}{h_\lambda(\square) h'_\mu(\square)}.
+\begin{aligned}
+ \elementaryE_r\jackP_\mu
+ &=\sum_\lambda \psi'_{\lambda/\mu}(a)\jackP_\lambda,\\
+ \psi'_{\lambda/\mu}(a)
+ &=\prod_{s\in X(\lambda/\mu)}
+   \frac{h_\lambda(s)h'_\mu(s)}{h'_\lambda(s)h_\mu(s)},
+\end{aligned}
 \]
-For the \hyperref[littlewoodRichardsonCoefficient]{Littlewood--Richardson coefficients},
-conjugating all three shapes interchanges upper and lower hooks
-\cite[Sec.~2.3]{Naqvi2016}.
+where the sum runs over these vertical strips. To obtain the scalar
+product with $\jackP_\lambda$, we multiply the coefficient by the
+\hyperref[jackJHookProducts]{squared norm} $H'_\lambda/H_\lambda$.
 
+\begin{example}[Adding one box]
+\label{jackPieriOneBox}
+Take $\mu=(1)$ and $r=1$. For $\lambda=(2)$ the strip meets column
+two. The factor from $\mu$ is $1$, and the two factors from $\lambda$
+are $2a$ and $1$. Thus
+\[
+ \langle\jackJ_{(1)}^2,\jackJ_{(2)}\rangle_a=2a^2.
+\]
+In the vertical rule the strip for $(2)$ gives an empty product.
+For $(1,1)$ the only box in $X$ is $(1,1)$, so
+\[
+ \elementaryE_1\jackP_{(1)}
+ =\jackP_{(2)}+\frac{2a}{a+1}\jackP_{(1,1)}.
+\]
+At $a=1$ both coefficients are $1$, as in the
+\hyperref[schurPieriRule]{Schur Pieri rule}.
+\end{example}
 
+When conjugating all three shapes, we also replace $a$ by $1/a$
+\cite[Sec.~2.3]{Naqvi2016}. Indeed, transposition exchanges arms
+and legs, so $h'_\lambda(s;a)=a h_{\lambda'}(s';1/a)$ for the
+transposed box $s'$.
 
 \subsection[jackChromaticPowerSumExpansion]{Power-sum expansions}
 
@@ -613,9 +637,19 @@ are polynomials in $a$ with nonnegative integer coefficients.
 \end{conjecture}
 Polynomiality of $g^\lambda_{\mu\nu}(a)$ has been proved
 \cite{KnopSahi1997}, so only the nonnegativity result remains open.
-The case when the indexing partitions have at most three parts is proved in
-\cite{Naqvi2016},
-and another case involving rectangular shapes is considered in \cite{CaiJing2013}.
+
+Suppose that $\lambda,\mu,\nu$ each have at most three parts and
+the ordinary \hyperref[littlewoodRichardsonCoefficient]{Littlewood--Richardson
+coefficient} $c^\lambda_{\mu\nu}$ is $1$. In this case
+\name{Yusra Naqvi} proves Stanley's stronger prediction that
+$g^\lambda_{\mu\nu}(a)$ factors into upper and lower hooks
+\cite[Conj.~2.2 and Thm.~2.4]{Naqvi2016}. The restriction on
+$c^\lambda_{\mu\nu}$ matters. For example, the skew shape
+$(3,2,1)/(2,1)$ has one box in each row and column. The
+\hyperref[lrYamanouchi]{Littlewood--Richardson words} of weight $(2,1)$ are $112$ and $121$,
+so the coefficient is $2$.
+
+For rectangular shapes, see \cite{CaiJing2013}.
 \name{Tommy Wuxing Cai} and \name{Naihuan Jing} also give an iterative
 realization of general Jack functions from rectangular Jack functions, using
 Jack vertex operators, and show that products of these vertex operators form a

@@ -12,13 +12,13 @@ semistandard tableaux,Littlewood--Richardson coefficients}
   Space    & ShiftedSym \\
   Basis    & True \\
   Rating   & 3 \\
-  Bib      & Sahi1994 \\
+  Bib      & Sahi1994,OkounkovOlshanski1997 \\
   Year     & 1994 \\
-  Symbol   & $\jackShifted_\lambda(\xvec)$ \\
+  Symbol   & $\jackShifted_\lambda(\xvec;a)$ \\
   Category & Schur \\
   Keywords & inner-product \\
-  SpecializesTo & jackP | OkounkovOlshanski1997 | map=top-degree component \\
-  SpecializesTo & schurShifted | Sahi1994 \\
+  TransformsTo & jackP | OkounkovOlshanski1997 | map=highest homogeneous component \\
+  SpecializesTo & schurShifted | OkounkovOlshanski1997 | map=$a=1$ \\
 \end{polydata}
 
 Fix $a>0$. We call a polynomial in $x_1,\dotsc,x_n$
@@ -30,7 +30,7 @@ parts. Each polynomial has degree at most $|\mu|$ and vanishes at every
 partition of size at most $|\mu|$ other than $\mu$.
 We use the normalization whose highest homogeneous component is the
 \hyperref[jackP]{monic Jack polynomial} of shape $\mu$. At $a=1$ we recover the
-\hyperref[schurShifted]{shifted Schur polynomials}.
+\hyperref[schurShifted]{shifted Schur polynomials} \cite{OkounkovOlshanski1997}.
 
 \subsection[jackShiftedDef]{Vanishing conditions and hook normalization}
 
@@ -150,7 +150,7 @@ Following \cite{AlexanderssonFeray2019}, set
  \coloneqq H'_\lambda H_\mu H_\nu c^\lambda_{\mu\nu}(a).
 \]
 
-\begin{conjecture}[Alexandersson, Féray (2014)]
+\begin{conjecture}[Alexandersson, Féray]
 For $|\lambda|\leq|\mu|+|\nu|$, the Laurent polynomial
 $g^\lambda_{\mu\nu}(a)$ has nonnegative integer coefficients
 \cite[Conj.~1]{AlexanderssonFeray2019}.
@@ -164,10 +164,17 @@ In this case the conjecture specializes to
 \cite{Stanley1989}.
 
 \begin{proposition}[P. Alexandersson, V. Féray (2019)]
-The expression $a^{|\mu|+|\nu|-|\lambda|-2}g^\lambda_{\mu\nu}(a)$
+Suppose $\mu$ and $\nu$ are nonempty. Then
+$a^{|\mu|+|\nu|-|\lambda|-2}g^\lambda_{\mu\nu}(a)$
 is a polynomial in $a$ with rational coefficients
 \cite[Prop.~2]{AlexanderssonFeray2019}.
 \end{proposition}
+
+The empty partition gives the multiplicative identity. Hence
+$g^\lambda_{\varnothing,\nu}(a)=\delta_{\lambda\nu} H_\nu H'_\nu$.
+For instance, $g^{(1)}_{\varnothing,(1)}(a)=a$. The exponent in the
+proposition would give $a^{-2}a=1/a$ in this case
+\cite[p.~4]{Mickler2026Congruences}.
 
 \subsection[jackShiftedLittlewoodRichardsonFormula]{Recursion for the structure constants}
 
@@ -201,7 +208,7 @@ Each step reduces $|\lambda|-|\nu|$ by one.
 
 The \filelink{files/jackStructureConstants6.m}{Mathematica data file
 (1.4 MB)} contains values of $g^\lambda_{\mu\nu}(a)$ for
-$|\mu|,|\nu|\leq 6$. The function in the file is
+$1\leq|\mu|,|\nu|\leq 6$. The function in the file is
 \texttt{JackJStructureConstant}. It takes a single list of three
 partitions in the order $\mu,\nu,\lambda$ and uses the symbol $a$
 for the Jack parameter.
