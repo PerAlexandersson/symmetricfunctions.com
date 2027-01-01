@@ -106,17 +106,21 @@ $\nu$, the inner partition by $\lambda$ and the content by $\mu$.
 
 \subsection[lrYamanouchi]{The Yamanouchi word test}
 
-Lothaire gives the following characterization of Littlewood--Richardson
-coefficients \cite[Cor.~5.4.8]{Lothaire2002}:
-$c^{\lambda}_{\mu\nu}$ is the number of
-\hyperref[prelimTableaux]{semistandard Young tableaux} $T$ with shape $\nu$
-and content $\lambda-\mu$ such that
-$\rw(t) \cdot \ell^{\mu_\ell} \dotsm 2^{\mu_2}1^{\mu_1}$ is a Yamanouchi word.
-Here \hyperref[yamanouchiWord]{Yamanouchi word} means that every prefix has
-partition content.
+We use the \hyperref[yamanouchiWord]{prefix convention} for
+Yamanouchi words. Let $\ell$ be the number of parts of $\mu$.
+In this convention, Lothaire's test \cite[Cor.~5.4.8]{Lothaire2002}
+counts the \hyperref[semistandardYoungTableau]{semistandard tableaux}
+$T$ of shape $\nu$ and content $\lambda-\mu$ for which
+\[
+  1^{\mu_1}2^{\mu_2}\dotsm\ell^{\mu_\ell}\,\rev(\rw(T))
+\]
+is Yamanouchi. The count equals $c^\lambda_{\mu\nu}$.
+The initial letters give content $\mu$. We then read $T$ from the
+top row down, from right to left within each row. At each step the
+current content must still be a partition.
 
-Using \cite[Rem.~14 and Cor.~21]{KaliszewskiMorse2019}, one can show that
-this is equivalent to the following model.
+Equivalently, we can use the \hyperref[lrMolevSagan]{column test below}
+\cite[Rem.~14 and Cor.~21]{KaliszewskiMorse2019}.
 
 
 \subsection[lrMolevSagan]{The Fomin--Greene and Molev--Sagan fitting rule}
@@ -124,16 +128,17 @@ this is equivalent to the following model.
 \name{Sergey Fomin}, \name{Curtis Greene}, \name{Alexander Molev}, and
 \name{Bruce Sagan} describe the following model
 \cite{FominGreene1993,MolevSagan1999}.
-$c^{\lambda}_{\mu\nu}$ is the number of
-\hyperref[prelimTableaux]{semistandard Young tableaux} $T$ with shape $\mu$
-and with the property that the column index reading word of $T$
-\defin{fits}\label{lrFitsSkewShape} the skew shape $\lambda/\mu$.
-That is, we take the column reading word of $T$, reading columns right to left.
-This gives a word $w$. For each entry $w_i$, we put an entry $i$ in row $w_i$,
-so that the resulting filling $F=F(T)$ is of shape $\lambda/\mu$.
-If this filling is a skew SYT, then we say that $T$ fits $\lambda/\mu$.
+The coefficient $c^{\lambda}_{\mu\nu}$ counts
+\hyperref[semistandardYoungTableau]{semistandard Young tableaux} $T$
+of shape $\nu$ that \defin{fit}\label{lrFitsSkewShape} $\lambda/\mu$
+\cite[Sec.~1]{MolevSagan1999}.
 
-Note that the conditions force that $T$ has content $\lambda-\mu$.
+Read the columns of $T$ from right to left, each from top to bottom,
+to obtain a word $w$. Starting with $\mu$, add a box numbered $i$
+at the end of row $w_i$ for each successive letter. The tableau fits
+if each step gives a Young diagram and the last shape is $\lambda$.
+The new boxes then form a standard tableau $F(T)$ of shape $\lambda/\mu$.
+In particular, $T$ has content $\lambda-\mu$.
 
 Observe that this model is generalized to Littlewood--Richardson coefficients for
 \hyperref[schurShifted]{shifted Schur functions}.
@@ -147,12 +152,9 @@ Lam--Postnikov--Pylyavskyy Schur log-concavity conjecture.
 
 
 \begin{example*}[Fomin--Greene model]
-Let us show that $c^{542}_{321,32}=2$ using the Fomin--Greene model.
-We are counting SSYT with shape $\mu=321$,
-which fit $542/32$.
-
-There are two such SSYT, together with the corresponding SYT obtained from
-the column reading word:
+To compute $c^{542}_{32,321}$, take $\nu=(3,2,1)$ and
+$\lambda/\mu=(5,4,2)/(3,2)$. Exactly two tableaux fit. We show
+each $T$ beside its standard tableau $F(T)$.
 \begin{figure}
 \begin{ytableau}
 1 & 1 & 2\\

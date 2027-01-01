@@ -1,40 +1,53 @@
 \metatitle{Other combinatorial families}
-\metadescription{Set-valued tableaux, Catalan numbers, and so on}
+\metadescription{Catalan generalizations, set partitions, skew standard
+tableaux, parking functions, and set-valued tableaux.}
 
 
 \section[combinatorialObjects]{Other combinatorial objects}
 
+The \hyperref[fussCatalanObjects]{Catalan formulas} below give several
+extensions of the ordinary Catalan count. The section on
+\hyperref[setPartitions]{set partitions} describes an interpolation
+with tableau counts. We also collect formulas for
+\hyperref[skewSYT]{skew standard tableaux} and give the filling rule for
+\hyperref[setValuedTableaux]{set-valued tableaux}.
 
 
 \section[fussCatalanObjects]{Generalizations of Catalan numbers}
+
+\subsection[combinatorialFussCatalan]{Fuß--Catalan numbers}
 
 The \defin{$k$-Catalan numbers} or \defin{Fuß--Catalan numbers} are defined as
 \[
   \catalan^k(n) \coloneqq \frac{1}{kn+1}\binom{kn+1}{n}.
 \]
-There are many interpretations of these,
-see, for example, \cite{StanleyCatalan}.
+For combinatorial interpretations, see \cite{StanleyCatalan} and the
+\hyperref[lagrangeFussCatalan]{ordered tree calculation}.
 
-
+\subsection[combinatorialSCatalan]{$s$-binomial coefficients and $s$-Catalan numbers}
 
 The \defin{s-binomial coefficients} are defined via
 \[
   (1+x+x^2+\dotsb+x^s)^n = \sum_{j=0}^{sn} \binom{n}{j}_s x^j.
 \]
-The \defin{s-Catalan numbers} are then defined as
+For positive integers $s$ and $n$, the \defin{$s$-Catalan number}
+is the difference between the central coefficient and its neighbor,
 \[
-\catalan^s(n) \coloneqq \binom{2n}{sn}_s  - \binom{2n}{sn}_{s+1}.
+\catalan^s(n) \coloneqq \binom{2n}{sn}_s-\binom{2n}{sn+1}_s.
 \]
-There is a relationship between s-Catalan numbers
-and \hyperref[littlewoodRichardsonModels]{Littlewood--Richardson coefficients},
-see \cite{Linz2021x}.
-In fact, let $\delta = (n,n-1,\dotsc,2,1)$.
-Then
+At $s=1$ this gives the ordinary Catalan number.
+
+Write $\delta_j=(j,j-1,\dotsc,1)$. \name{William Linz} identifies
+this difference with a \hyperref[littlewoodRichardsonModels]{Littlewood--Richardson
+coefficient} \cite[Thm.~2]{Linz2021x},
 \[
-c^{2 \delta_{2n}}_{2 \delta_{2n-1} , (sn,sn)} = \binom{2n}{sn}_s  - \binom{2n}{sn}_{s+1}.
+  \catalan^s(n)=c^{s\delta_{2n}}_{s\delta_{2n-1},(sn,sn)}.
 \]
-Note that the left-hand side is a polynomial in $s$, due to
-a result by E.~Rassart \cite{Rassart2004}.
+All three partitions are scaled by $s$. For fixed $n$, polynomiality
+in $s$ therefore follows from the stretching theorem of
+\name{Etienne Rassart} \cite{Rassart2004}.
+
+\subsection[combinatorialCatalanExtensions]{Triangular partitions and quiver subcategories}
 
 \name{François Bergeron} and \name{Mikhail Mazin} introduce triangular
 partitions, whose cells lie below a line segment from $(r,0)$ to $(0,s)$
