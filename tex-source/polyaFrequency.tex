@@ -285,9 +285,10 @@ is also TNN, and
 \]
 \end{theorem}
 
-The fixed factorization is essential: the jump-weight polynomial is the same
-at every height, hence has the same non-positive zeros throughout the path
-model.  The \hyperref[jacobiStirlingSpecializations]{first-kind
+Here the jump-weight polynomial is the same at every height.
+For two jump lengths we can also let the weights vary with height,
+as in \hyperref[brentiPathRecurrence]{Brenti's recurrence} below.
+The \hyperref[jacobiStirlingSpecializations]{first-kind
 Jacobi--Stirling triangle} is a bidiagonal specialization of the related
 height-dependent path construction in \cite[Sec.~7.6]{CuiZhu2023x}.
 
@@ -466,19 +467,18 @@ the same recurrence for \(n\geq2\),
 These polynomials occur as \(h^*\)-polynomials of regular snake posets.
 \end{example*}
 
-The Delannoy network illustrates a useful distinction. To study the path
-matrix we translate paths horizontally. To study the Toeplitz matrix
-of a single row we translate them vertically. Here is a sufficient
-condition for both applications of the
-\hyperref[brentiTnnPathMatrix]{path-matrix criterion} of Brenti
-\cite{Brenti1995}.
+The Delannoy network has two translation symmetries. To see which
+one we need, put the row index \(n\) on the horizontal axis and the
+column index \(j\) on the vertical axis. We can study both the path
+matrix and the Toeplitz matrix of a row by translating paths vertically.
 
-\begin{theorem}[Translation-invariant planar paths]\label{thm:brenti}
+\begin{theorem}[Vertically invariant planar paths]\label{thm:brenti}
 Fix a finite set of nonzero steps with non-negative integer coordinates.
 At each lattice point in the first quadrant, including the axes, draw
 each step as a directed line segment. Suppose that the segments meet
-only at common endpoints and that each step has a non-negative weight
-independent of its starting point.
+only at common endpoints. Give each step a non-negative weight that may
+depend on the step vector and its starting horizontal coordinate, but
+is independent of its starting height.
 
 Let \(M_{n,j}\) be the total weight of paths from \((0,0)\) to \((n,j)\).
 Then \(M\) is totally non-negative and every row is a Pólya frequency
@@ -487,30 +487,77 @@ sequence. If a row has finite support and is nonzero, its polynomial
 \end{theorem}
 
 \begin{proof*}[Two choices of starting points]
-For a minor of \(M\), let \(N\) be the largest row index.
-Horizontal translation identifies \(M_{n,j}\) with the path sum
-from \((N-n,0)\) to \((N,j)\). As \(n\) increases the sources run
-from right to left along the bottom edge, while the sinks run upwards
-along the right edge. Any inversion in the matching forces two paths
-to meet. The \hyperref[lgvLemma]{LGV lemma} gives a non-negative minor.
+For a minor of \(M\), let \(J\) be the largest column index.
+Translate each path to \((n,j)\) upwards by \(J-j\). The path sum
+from \((0,J-j)\) to \((n,J)\) is then \(M_{n,j}\). This gives the
+transpose of the selected submatrix. As \(j\) increases the sources
+run down the left edge, and as \(n\) increases the sinks run to the
+right along the top edge. Any inversion in the matching forces two
+paths to meet. The \hyperref[lgvLemma]{LGV lemma} gives a non-negative
+minor. If the first source and sink coincide, any two paths
+using this corner meet there. We allow a path of length zero.
 
 Now fix \(n\). The path sum from \((0,i)\) to \((n,j)\) is
 \(M_{n,j-i}\) by vertical translation, with value zero for \(j<i\).
 This gives the transpose of the Toeplitz matrix of row \(n\).
 Both sets of endpoints run upwards, so the same argument applies.
+For \(n=0\) all paths lie on the vertical axis and an inverted
+pair must overlap.
 The claim about zeros follows from the
 \hyperref[aissenSchoenbergWhitney]{Aissen--Schoenberg--Whitney theorem}.
 \end{proof*}
 
+\begin{example*}[Brenti's recurrence]
+\label{brentiPathRecurrence}
+We use the formulation of Brenti's result \cite{Brenti1995} in
+\cite[Eq.~(1.5) and Cor.~7.2]{CuiZhu2023x}. For an integer \(t\geq1\),
+take steps \((1,0)\), \((t,1)\) and \((t+1,1)\) with respective weights
+\(x_n,z_n,y_n\) when the step ends at horizontal coordinate \(n\).
+The three possible last steps give
+\[
+  \begin{aligned}
+    M_{n,j}&=x_n M_{n-1,j}\\
+           &\quad+z_n M_{n-t,j-1}\\
+           &\quad+y_n M_{n-t-1,j-1}
+  \end{aligned}
+\]
+for \(n+j>0\), with \(M_{0,0}=1\) and zero entries at negative indices.
+
+Cui and Zhu draw the endpoint as \((j,n)\). Their height \(n\) is
+our horizontal coordinate, so the weights permit both translations
+in the proof. The network is planar since the two rising steps
+differ in horizontal length by one. Within a strip of height one,
+their horizontal order therefore cannot reverse. The path argument
+also works with indeterminates. Each minor is a sum of products of
+weights of disjoint paths and has non-negative coefficients.
+\end{example*}
+
 \begin{example*}[Why the height matters]
+\label{pfPathWeights}
+Suppose instead that the weights are invariant under horizontal
+translation. For a minor of \(M\), take \(N\) to be the largest row
+index. We can still realize \(M_{n,j}\) as the path sum from
+\((N-n,0)\) to \((N,j)\). The sources run from right to left along the
+bottom edge and the sinks run upwards along the right edge, so \(M\)
+is totally non-negative by the same path argument.
+
+The Toeplitz matrix of a row can now have a negative minor.
 Give each east step weight \(1\). Give a northeast step weight \(5\)
-if it starts at height \(1\), and weight \(1\) otherwise. Horizontal
-translation still preserves weights. The four paths of two steps give
-the row \((1,2,5,0,\dotsc)\). Its Toeplitz matrix has the minor
+if it starts at height \(1\), and weight \(1\) otherwise. The four
+paths of two steps give the row \((1,2,5,0,\dotsc)\). Its Toeplitz
+matrix has the minor
 \[
   \begin{vmatrix}2&1\\5&2\end{vmatrix}=-1,
 \]
 so the row fails even to be log-concave.
+
+Now give a northeast step weight \(5\) if its starting horizontal
+coordinate is \(1\), and give all other steps weight \(1\).
+The two paths with a single rise now have weights \(1\) and \(5\).
+We obtain the row \((1,6,5)\) with polynomial
+\[
+  1+6t+5t^2=(1+t)(1+5t).
+\]
 \end{example*}
 
 \subsection[pfSchurJacobiTrudi]{Schur functions and Toeplitz minors}
