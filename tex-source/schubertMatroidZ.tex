@@ -173,13 +173,14 @@ so their total weight is $W_B(E(P))$.
 
 \begin{theorem}[Alexandersson, 2026]\label{schubertMatroidZRookMotzkin}
 The gamma coefficient $\gamma_k$ is the total weight of the pairs $(P,R)$
-in which $P$ has $k$ up-steps. Summing over all Motzkin paths of length
-$n$ gives
+in which $P$ has $k$ up-steps. For each Motzkin path $P$ of length $n$,
+write $w(P)=W_B(E(P))$ for the weight of its allowed rook placements.
+Then
 \[
-  \Gamma_{M_\lambda}(y)=\sum_{P} y^{k(P)}\,W_B(E(P)),
+  \Gamma_{M_\lambda}(y)=\sum_P y^{k(P)}w(P),
 \]
 \[
-  Z_{M_\lambda}(t)=\sum_{P} t^{k(P)}(1+t)^{n-2k(P)}\,W_B(E(P)).
+  Z_{M_\lambda}(t)=\sum_P t^{k(P)}(1+t)^{n-2k(P)}w(P).
 \]
 \end{theorem}
 
@@ -323,11 +324,17 @@ There are four rook placements: the empty one, $\{(1,2)\}$, $\{(2,1)\}$ and
 $\{(1,2),(2,1)\}$.  The four Motzkin paths of length three are $HHH$, $UDH$,
 $HUD$ and $UHD$, with $E(P)=\emptyset$, $\{1\}$, $\{2\}$ and $\{1,2\}$.  Hence
 \[
-  \Gamma(y)=1+y\bigl((1+x_2)+(1+x_1)+(1+x_1)(1+x_2)\bigr),
+  \begin{aligned}
+    \Gamma(y)={}&1+y(1+x_2)+y(1+x_1)\\
+    &+y(1+x_1)(1+x_2),
+  \end{aligned}
 \]
 which is $1+8y$ at unit weights, and
 \[
-  Z(t)=(1+t)^3+8t(1+t)=1+11t+11t^2+t^3.
+  \begin{aligned}
+    Z(t)&=(1+t)^3+8t(1+t)\\
+    &=1+11t+11t^2+t^3.
+  \end{aligned}
 \]
 For the straight shape $(3,3,2)$ the extra box $(1,1)$ adds one rook placement for
 $UDH$ and one for $UHD$, and gives $\gamma_1=10$ and
@@ -412,11 +419,11 @@ gives the power of $t$, and its size decides whether a rook may be placed.
 
 \begin{proposition}[Alexandersson, 2026]\label{schubertMatroidZWordFormula}
 Let $\mathcal{A}_n$ be the set of words $a_1\dotsm a_n$ of nonnegative
-integers with $a_i\leq a_{i-1}+1$ for all $i$, where $a_0=0$.  Then
+integers with $a_i\leq a_{i-1}+1$ for all $i$, where $a_0=0$.
+Let $o(a)$ count the odd letters of $a$, and put
+$E_2(a)=\{j\in[n-1]:a_{j+1}\geq2\}$. Then
 \[
-  Z_{M_\lambda}(t)=\sum_{a\in\mathcal{A}_n}
-  t^{\#\{i\,:\,a_i\text{ odd}\}}\,
-  W_B\bigl(\{j\in[n-1]:a_{j+1}\geq2\}\bigr).
+  Z_{M_\lambda}(t)=\sum_{a\in\mathcal{A}_n}t^{o(a)}W_B(E_2(a)).
 \]
 \end{proposition}
 
@@ -479,11 +486,10 @@ choice of bits leaves the allowed rows unchanged.
 \begin{corollary}[Alexandersson, 2026]
 Let $\mathcal{B}_n$ be the set of words $b_1\dotsm b_n$ of nonnegative integers
 with $b_1=0$, in which every rise $b_i>b_{i-1}$ has $b_i=b_{i-1}+1$ and no two
-rises are consecutive.  Then
+rises are consecutive. Let $r(b)$ count the rises of $b$, and put
+$E_1(b)=\{j\in[n-1]:b_{j+1}\geq1\}$. Then
 \[
-  \Gamma_{M_\lambda}(y)=\sum_{b\in\mathcal{B}_n}
-  y^{\#\text{rises of } b}\,
-  W_B\bigl(\{j\in[n-1]:b_{j+1}>0\}\bigr).
+  \Gamma_{M_\lambda}(y)=\sum_{b\in\mathcal{B}_n}y^{r(b)}W_B(E_1(b)).
 \]
 \end{corollary}
 
@@ -539,18 +545,25 @@ $111$ & $\bar{H}\bar{H}\bar{H}$ & $4321$ & $3$ & $\emptyset$ & $1$ \\
 Several rows give the same contribution $t^{\des(\pi)}W_B(E(\pi))$; adding
 them up gives
 \[
-  Z_{M_\lambda}(t)=1+13t+13t^2+t^3=(1+t)(1+12t+t^2).
+  \begin{aligned}
+    Z_{M_\lambda}(t)&=1+13t+13t^2+t^3\\
+    &=(1+t)(1+12t+t^2).
+  \end{aligned}
 \]
 \end{example*}
 
-Summing over signs gives a second formula.  Order signed integers as usual
-and count descents between adjacent entries; then
+Summing over signs gives a second formula. Order signed integers as usual
+and count descents between adjacent entries. For each permutation $\pi$ put
 \[
-  Z_{M_\lambda}(t)=2^{-(n+1)}\sum_{\pi\in\symS_{n+1}(132)} W_B(E(\pi))
-  \sum_{\epsilon\in\{\pm1\}^{n+1}} t^{\des(\epsilon\pi)}.
+  D_\pi(t)=\sum_{\epsilon\in\{\pm1\}^{n+1}}t^{\des(\epsilon\pi)}.
 \]
-A word with $p$ interior peaks contributes $2^{2p+1}t^p(1+t)^{n-2p}$ to the inner
-sum, so equivalently
+Then
+\[
+  Z_{M_\lambda}(t)=2^{-(n+1)}
+  \sum_{\pi\in\symS_{n+1}(132)}W_B(E(\pi))D_\pi(t).
+\]
+If $\pi$ has $p$ interior peaks, then
+$D_\pi(t)=2^{2p+1}t^p(1+t)^{n-2p}$. Equivalently,
 \[
   \Gamma_{M_\lambda}(y)=2^{-n}\sum_{\pi\in\symS_{n+1}(132)}W_B(E(\pi))\,
   (4y)^{\operatorname{pk}(\pi)},

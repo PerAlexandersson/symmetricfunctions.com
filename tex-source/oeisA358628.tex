@@ -31,10 +31,10 @@ Consequently, the generating function of column $j$ is
 Equivalently,
 \[
 \begin{aligned}
-A(i,j)
-&=\sum_{m=0}^j(-1)^m\binom jm
+ &A(i,j)\\
+ &\quad=\sum_{m=0}^j(-1)^m\binom jm
   \binom{i-m+2j}{2j}^2\\
-&=\sum_{k=0}^{2j}\binom{2j}{k}^2
+ &\quad=\sum_{k=0}^{2j}\binom{2j}{k}^2
   \binom{i+3j-k}{3j}.
 \end{aligned}
 \]
@@ -50,28 +50,27 @@ The two bounds $|X|,|Y|\leq i$ contribute the partial-sum factor
 $1/((1-x)(1-y))$.  Extracting $[x^iy^i]$ gives the first formula.
 
 Expanding $(1-xy)^j$ and taking the diagonal gives
-\[
-\sum_{i\geq0}A(i,j)t^i
-=(1-t)^j\sum_{n\geq0}\binom{n+2j}{2j}^2t^n
-=(1-t)^j\,{}_2F_1(2j+1,2j+1;1;t).
-\]
+\begin{align*}
+ &\sum_{i\geq0}A(i,j)t^i\\
+ &\quad=(1-t)^j\sum_{n\geq0}\binom{n+2j}{2j}^2t^n\\
+ &\quad=(1-t)^j\,{}_2F_1(2j+1,2j+1;1;t).
+\end{align*}
 Euler's hypergeometric transformation changes the last expression to
-\[
-(1-t)^{-3j-1}\,{}_2F_1(-2j,-2j;1;t)
-=\frac{\sum_{k=0}^{2j}\binom{2j}{k}^2t^k}
-{(1-t)^{3j+1}}.
-\]
+\begin{align*}
+ &(1-t)^{-3j-1}\,{}_2F_1(-2j,-2j;1;t)\\
+ &\quad=\frac{\sum_{k=0}^{2j}\binom{2j}{k}^2t^k}{(1-t)^{3j+1}}.
+\end{align*}
 Coefficient extraction from the two displayed forms gives the alternating
 and subtraction-free formulas for $A(i,j)$.
 \end{proof}
 
-The subtraction-free formula has an Ehrhart interpretation.  Let
+The subtraction-free formula has an Ehrhart interpretation. Let
+$\mathcal P_j$ consist of the points $(x,y,s)\in\setR_{\geq0}^{3j}$
+satisfying
 \[
-\mathcal P_j\coloneqq
-\left\{(x,y,s)\in\setR_{\geq0}^{3j}:
-\sum_kx_k\leq1,\quad \sum_ky_k\leq1,\quad
-s_k\leq x_k+y_k\text{ for all }k\right\}.
+ \sum_k x_k\leq1,\qquad \sum_k y_k\leq1,
 \]
+and $s_k\leq x_k+y_k$ for every $k$.
 For fixed lattice points $X,Y$ in the two simplices, there are
 $\prod_k(1+X_k+Y_k)$ choices of integers
 $0\leq s_k\leq X_k+Y_k$.  Hence
@@ -97,10 +96,11 @@ N_m(t)=(1-t)^mP_m\!\left(\frac{1+t}{1-t}\right),
 \]
 where $P_m$ is the $m$th Legendre polynomial.  Their zeros are therefore
 negative and simple.  Transporting the Legendre recurrence also gives
-\[
-(m+1)N_{m+1}(t)
-=(2m+1)(1+t)N_m(t)-m(1-t)^2N_{m-1}(t).
-\]
+\begin{align*}
+ (m+1)N_{m+1}(t)
+ &=(2m+1)(1+t)N_m(t)\\
+ &\quad{}-m(1-t)^2N_{m-1}(t).
+\end{align*}
 Thus each column $h^*$-polynomial is
 \hyperref[realRootedPolynomial]{real-rooted}, and its coefficients are
 \hyperref[logConcavePolynomial]{log-concave} and unimodal.
@@ -141,9 +141,10 @@ Finally, $N_{2j}(t)$ is palindromic of degree $2j$. The numerator of
 the interior lattice-point series from Ehrhart reciprocity is therefore
 $t^{3j+1}N_{2j}(1/t)=t^{j+1}N_{2j}(t)$, with the same denominator.
 Thus the codegree is $j+1$. Comparing coefficients gives
-\[
-A(-i-j-1,j)=(-1)^{3j}A(i,j)=(-1)^jA(i,j).
-\]
+\begin{align*}
+ A(-i-j-1,j)&=(-1)^{3j}A(i,j)\\
+ &=(-1)^jA(i,j).
+\end{align*}
 Since
 $\binom{-i-1}{j}^2=\binom{i+j}{j}^2$, division gives the reciprocity relation
 for $p_j$.
@@ -152,14 +153,12 @@ for $p_j$.
 The same calculation evaluates the bivariate generating function in the OEIS
 entry.  Set
 \[
-\mathbf F(x,y)\coloneqq\sum_{i,j\geq0}A(i,j)x^iy^j,
-\qquad
-\xi=\frac{1+x}{1-x},\qquad w=\frac{y}{1-x}.
+\mathbf F(x,y)\coloneqq\sum_{i,j\geq0}A(i,j)x^iy^j.
 \]
+Write $\xi=(1+x)/(1-x)$ and $w=y/(1-x)$.
 Taking the even part of the Legendre generating function yields
-\[
-\mathbf F(x,y)=\frac{1}{2(1-x)}\left(
-\frac{1}{\sqrt{1-2\xi\sqrt w+w}}
-+\frac{1}{\sqrt{1+2\xi\sqrt w+w}}
-\right).
-\]
+\begin{align*}
+ 2(1-x)\mathbf F(x,y)
+ &=\frac{1}{\sqrt{1-2\xi\sqrt w+w}}\\
+ &\quad{}+\frac{1}{\sqrt{1+2\xi\sqrt w+w}}.
+\end{align*}

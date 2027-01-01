@@ -41,9 +41,10 @@ The \hyperref[eulerianPolynomial]{Eulerian polynomials} are
 \]
 with coefficients the Eulerian numbers \oeis{A008292}. Starting at
 $A_1(t)=1$, they satisfy
-\[
-  A_n(t)=(1+(n-1)t)A_{n-1}(t)+t(1-t)A'_{n-1}(t).
-\]
+\begin{align*}
+  A_n(t)&=(1+(n-1)t)A_{n-1}(t)\\
+        &\quad+t(1-t)A'_{n-1}(t).
+\end{align*}
 To deduce $A_j(t)\interl A_{j+1}(t)$ for every $j$, we need to track
 signs at the old roots. The coefficient $n-1$ prevents a direct
 application of \hyperref[interlacingPolynomials]{Wagner's lemma}.
@@ -51,9 +52,10 @@ application of \hyperref[interlacingPolynomials]{Wagner's lemma}.
 This result goes back to \name{Frobenius} \cite{Frobenius1910}.
 
 Write $B_n(x)=xA_n(x)$ for the moment. The recurrence becomes
-\[
-  B_n(x)=x(1-x)B'_{n-1}(x)+nxB_{n-1}(x).
-\]
+\begin{align*}
+  B_n(x)&=x(1-x)B'_{n-1}(x)\\
+        &\quad+nxB_{n-1}(x).
+\end{align*}
 Since $B'_{n-1}\interl B_{n-1}$, the signs of $B'_{n-1}$ alternate
 at successive simple zeros of $B_{n-1}$. At any such zero $r\leq0$,
 \[
@@ -90,12 +92,11 @@ permutation by its descent number and major index gives
 \]
 These are the \defin{multi-Eulerian polynomials}\label{multiEulerianPolynomial}.
 MacMahon's identity \cite{MacMahon1960} gives
-\[
- \frac{A_M(x;q)}{\prod_{j=0}^N (1-x q^j)}
- =
- \sum_{m \geq 0}
+\begin{align*}
+ &\frac{A_M(x;q)}{\prod_{j=0}^N (1-x q^j)}\\
+ &\qquad=\sum_{m \geq 0}
  \left(\prod_{j=1}^n \qbinom{\mu_j+m}{m}_q \right) x^m.
-\]
+\end{align*}
 The polynomials \(A_M(x;1)\) are then real-rooted, see
 \cite[Section~2]{Simion1984}.  Ma and Pan \cite[Thm.~1.11]{MaPan2023}
 give a proof of this using interlacing polynomials.
@@ -119,23 +120,17 @@ family \cite[Thms.~1.4--1.5]{Yan2026ColoredMultiset}.
 \end{example*}
 
 \begin{example*}[Multiset Eulerian--Narayana polynomials]
-Let
-\[
-M=\{1^{p_1},\dotsc,m^{p_m}\},
-\qquad p_i\geq1,
-\qquad N=|M|.
-\]
+Let $M=\{1^{p_1},\dotsc,m^{p_m}\}$ have positive multiplicities $p_i$
+and size $N=|M|$.
 A \defin{weakly increasing tree} on $M$ is a plane tree on
 $M\uplus\{0\}$, rooted at $0$, whose labels increase weakly along every
 root-to-leaf path and from left to right among siblings.  If $\mathcal{T}_M$
 is the set of these trees, define the multiset Eulerian--Narayana polynomial
 by
-\[
-A_M(t)\coloneqq
-\sum_{T\in\mathcal{T}_M}t^{\operatorname{leaf}(T)},
-\qquad
-P_M(t)\coloneqq A_M(t)/t.
-\]
+\begin{align*}
+ A_M(t)&\coloneqq\sum_{T\in\mathcal{T}_M}t^{\operatorname{leaf}(T)},\\
+ P_M(t)&\coloneqq A_M(t)/t.
+\end{align*}
 If $M=\{1^N\}$, then $A_M(t)$ is the peak-counting
 \hyperref[classicalNarayanaPolynomialsRealRooted]{Narayana polynomial}.
 If $M=\{1,\dotsc,N\}$, then $P_M(t)$ is the ordinary
@@ -263,11 +258,12 @@ For $a\in\mathrm{PF}_n$, let $\phi(a)$ list the positions $j$ with
 $a_j=1$ in increasing order, then those with $a_j=2$, and so on; this is
 the label reading of the \hyperref[labeledDyckPathDefinition]{labeled Dyck path}.  Let $\Pi$ be one of the pattern
 pairs $\{132,213\}$, $\{132,312\}$, $\{213,231\}$ or $\{231,312\}$.  Then
-\[
- \sum_{\substack{a\in\mathrm{PF}_n\\ \phi(a)\text{ avoids }\Pi}}
+\begin{align*}
+ &\sum_{\substack{a\in\mathrm{PF}_n\\ \phi(a)\text{ avoids }\Pi}}
  t^{\asc(\phi(a))}
- =\sum_{k=0}^{n-1}\frac{1}{k+1}\binom{n-1}{k}\binom{n+k+1}{k}t^k,
-\]
+ \\
+ &=\sum_{k=0}^{n-1}\frac{1}{k+1}\binom{n-1}{k}\binom{n+k+1}{k}t^k,
+\end{align*}
 the face numbers of the \hyperref[associahedronDefinition]{associahedron}
 (\oeis{A033282}).  These polynomials and their reversals, which count
 descents, have simple negative zeros, and consecutive rows strictly
@@ -290,10 +286,10 @@ also introduces a two-parameter Eulerian analogue with palindromicity.
 For the $r=1$ specialization, Alexandersson settles the real-rootedness
 question.  If $\ell\geq1$, set $E^{(\ell)}_{1,0}=1$, with entries outside the
 row equal to zero, and define
-\[
- E^{(\ell)}_{n,k}=(k+1)^\ell E^{(\ell)}_{n-1,k}
- +(n-k)^\ell E^{(\ell)}_{n-1,k-1}.
-\]
+\begin{align*}
+ E^{(\ell)}_{n,k}&=(k+1)^\ell E^{(\ell)}_{n-1,k}\\
+ &\quad+(n-k)^\ell E^{(\ell)}_{n-1,k-1}.
+\end{align*}
 Then $E_n^{(\ell)}(t)=\sum_kE^{(\ell)}_{n,k}t^k$ has only nonpositive real
 zeros and interlaces $E_{n+1}^{(\ell)}(t)$.  Its
 \hyperref[gammaPolynomial]{gamma polynomial} is also real-rooted with
@@ -311,10 +307,10 @@ binary trees.
 \begin{example*}[Cyclic and even-top descents]
 For northeast paths from $(0,0)$ to $(n,n)$, let $\operatorname{cdes}(w)$
 count cyclic occurrences of a north step followed by an east step.  Then
-\[
- C_n(t)=\sum_wt^{\operatorname{cdes}(w)}
- =2\sum_{k=1}^n\binom nk\binom{n-1}{k-1}t^k.
-\]
+\begin{align*}
+ C_n(t)&=\sum_wt^{\operatorname{cdes}(w)}\\
+ &=2\sum_{k=1}^n\binom nk\binom{n-1}{k-1}t^k.
+\end{align*}
 Its coefficients are \oeis{A335340}; $C_n(t)$ has a simple zero at $0$
 and $n-1$ simple negative zeros.
 
@@ -391,15 +387,16 @@ A short proof is given in \cite{AthanasiadisEvangelinou2023x}.
 \begin{example*}[Type $B$ Eulerian polynomials]\label{ex:typeBEulerianSturm}
 
 Now consider \hyperref[permutationsTypeB]{permutations of type $B$}.
-For \(\pi\in B_n\), set \(\pi(0)\coloneqq 0\), and let \(\des(\pi)\) be the cardinality of
-\[
- \{ i \in \{0,1,2,\dotsc,n-1\} : \pi(i) \gt \pi(i+1) \}.
-\]
+For \(\pi\in B_n\), set \(\pi(0)\coloneqq 0\). Let \(\des(\pi)\) count
+the indices $0\leq i<n$ with $\pi(i)\gt\pi(i+1)$.
 The \defin{type $B$ Eulerian polynomials}\label{typeBEulerianPolynomial}
 \(P_n(t)=\sum_{\sigma \in B_n} t^{\des(\sigma)}\), with coefficient triangle
 \oeis{A060187}, satisfy the recurrence
 \begin{equation}
- P_n(t) = ((2n-1)t+1) P_{n-1}(t) + 2t(1-t) P'_{n-1}(t),
+ \begin{aligned}
+ P_n(t)&=((2n-1)t+1) P_{n-1}(t)\\
+ &\quad+2t(1-t) P'_{n-1}(t),
+ \end{aligned}
 \end{equation}
 from which the interlacing property follows, see \cite{Chow2022}.
 Chow in fact shows that the corresponding operator preserves
@@ -499,24 +496,17 @@ page} for the argument and for a strict version by \name{Khaled Abdelli}.
 \begin{example*}[Ascents and descents in inversion sequences]
 Fix positive integers $\svec=(s_1,\dotsc,s_n)$. The
 \defin{inversion sequences}\label{inversionSequence} associated with
-$\svec$ form the set
-\[
-  \mathcal{I}_n^\svec=\{\evec\in\setZ^n:0\leq e_i<s_i
-     \text{ for all }i\in[n]\}.
-\]
+$\svec$ form the set $\mathcal{I}_n^\svec$ of integer vectors
+$\evec=(e_1,\dotsc,e_n)$ with $0\leq e_i<s_i$ for every $i\in[n]$.
 We put $e_0=e_{n+1}=0$ and $s_0=s_{n+1}=1$.
 
 An index $0 \leq i \leq n$ is an
 \defin{ascent}\label{inversionSequenceAscent},
 \defin{collision}\label{inversionSequenceCollision}, or
 \defin{descent}\label{inversionSequenceDescent}
-of an inversion sequence $\evec$ if
-\[
- \frac{e_i}{s_i} \lt \frac{e_{i+1}}{s_{i+1}}, \qquad
- \frac{e_i}{s_i} = \frac{e_{i+1}}{s_{i+1}}, \qquad
- \frac{e_i}{s_i} \gt \frac{e_{i+1}}{s_{i+1}},
-\]
-respectively. Moreover, let $\mathcal{D}_n^\svec \subset \mathcal{I}_n^\svec$
+of an inversion sequence $\evec$ according as $e_i/s_i$ is less than,
+equal to, or greater than $e_{i+1}/s_{i+1}$.
+Let $\mathcal{D}_n^\svec \subset \mathcal{I}_n^\svec$
 be the set of inversion sequences without collisions.
 
 The \defin{\(\svec\)-Eulerian polynomials}\label{sEulerianPolynomial}
@@ -662,14 +652,15 @@ Put $s=1-t$ and
   \Delta=1-4z+6sz^2-4s^2z^3+s^2z^4.
 \]
 The two generating functions are
-\[
-  \sum_{n\geq0}B_n(t;132)z^n
-  =\frac{1-2sz+s(1-2t)z^2-\sqrt{\Delta}}{2tz(1-sz)}
-\]
+\begin{align*}
+  &\sum_{n\geq0}B_n(t;132)z^n\\
+  &\qquad=\frac{1-2sz+s(1-2t)z^2-\sqrt{\Delta}}{2tz(1-sz)}
+\end{align*}
 and
-\[
-  \sum_{n\geq0}B_n(t;321)z^n=\frac{2}{1-2sz^2+\sqrt{1-4z+4sz^2}}.
-\]
+\begin{align*}
+  &\sum_{n\geq0}B_n(t;321)z^n\\
+  &\qquad=\frac{2}{1-2sz^2+\sqrt{1-4z+4sz^2}}.
+\end{align*}
 Both families satisfy linear recurrences in $n$ of minimal order five, so no
 three-term recurrence is available.
 
@@ -701,12 +692,18 @@ $\sigma_{i-1}<\sigma_i>\sigma_{i+1}$. The
 have coefficients \oeis{A008303}.
 Real-rootedness was proved in \cite{WarrenSeneta1996}, by using the recursion
 \begin{equation}
- P_n(x) = (2+x(n-2)) P_{n-1}(x) + 2x(1-x) P'_{n-1}(x).
+ \begin{aligned}
+ P_n(x)&=(2+x(n-2)) P_{n-1}(x)\\
+ &\quad+2x(1-x) P'_{n-1}(x).
+ \end{aligned}
 \end{equation}
 
 After setting \(Q_n=xP_n\), the recursion becomes
 \begin{equation}
- Q_n(x) = n x\cdot  Q_{n-1}(x) + 2(1-x)x Q'_{n-1}(x).
+ \begin{aligned}
+ Q_n(x)&=nx Q_{n-1}(x)\\
+ &\quad+2(1-x)x Q'_{n-1}(x).
+ \end{aligned}
 \end{equation}
 
 The operator \(T_n:f \mapsto nx f + 2(1-x)x f'\) does not by itself
@@ -783,9 +780,10 @@ with coefficients \oeis{A059427}:
   P_n(x) = x \cdot \sum_{\sigma \in \symS_n} x^{\text{peaks}(\sigma)+\text{valleys}(\sigma)}.
 \]
 The polynomials satisfy the recursion
-\[
-P_n = x(nx-2x+2)P_{n-1} + x(1-x^2) P'_{n-1}.
-\]
+\begin{align*}
+ P_n&=x(nx-2x+2)P_{n-1}\\
+    &\quad+x(1-x^2) P'_{n-1}.
+\end{align*}
 Ma and Wang's general theorem gives the
 interlacing relation $P_n \interl P_{n+1}$ here as well
 \cite{MaWang2008}.  However, note that $x=-1$ is a root with multiplicity
@@ -795,11 +793,9 @@ references---real-rootedness was observed earlier.
 
 \begin{example*}[Up-down runs and Stirling permutation codes]
 Let $T(n,k)$ count permutations in $\symS_n$ with $k$ up-down runs after a
-leading zero is adjoined; these numbers form \oeis{A186370}.  If
-\[
- U_n(x)=\sum_kT(n,k)x^k, \qquad f_n(x)=\frac{2U_n(x)}x,
-\]
-then the \hyperref[permutationsStirling]{Stirling-permutation-code}
+leading zero is adjoined. These numbers form \oeis{A186370}. Put
+$U_n(x)=\sum_kT(n,k)x^k$ and $f_n(x)=2U_n(x)/x$. The
+\hyperref[permutationsStirling]{Stirling-permutation-code}
 expansion separates the odd and even run counts as
 \[
  f_n(x)=2\xi_n(x^2)+x\zeta_n(x^2),
@@ -807,11 +803,11 @@ expansion separates the odd and even run counts as
 where
 $\xi_n(t)=\sum_kT(n,2k+1)t^k$ and
 $\zeta_n(t)=2\sum_kT(n,2k+2)t^k$.
-The polynomials satisfy
-\[
- f_{n+1}(x)=(1+x+(n-1)x^2)f_n(x)+x(1-x^2)f'_n(x),
- \qquad f_1(x)=2.
-\]
+Starting from $f_1(x)=2$, the polynomials satisfy
+\begin{align*}
+ f_{n+1}(x)&=(1+x+(n-1)x^2)f_n(x)\\
+ &\quad+x(1-x^2)f'_n(x).
+\end{align*}
 Every zero of $f_n$ lies in $[-1,0)$, and $f_n$ weakly interlaces
 $f_{n+1}$.  More precisely, $-1$ has multiplicity $\lfloor n/2\rfloor$
 and the remaining $\lfloor(n-1)/2\rfloor$ zeros are simple and lie in
@@ -855,9 +851,13 @@ Define the polynomials
   P_n(t)=\sum_{\sigma\in \mathrm{RS}_n} t^{\des(\sigma)},
 \]
 where the sum is over all \hyperref[namedPermutations]{simsun permutations}.
-\name{Chak-On Chow} and \name{Wai Chee Shiu} prove that
+\name{Chak-On Chow} and \name{Wai Chee Shiu} prove the recurrence
+with initial condition $P_0(t)=1$,
 \begin{equation}
- P_n(t) = ((n-1)t + 1) P_{n-1}(t) + t(1-2t) P'_{n-1}(t), \qquad P_0(t)=1.
+ \begin{aligned}
+ P_n(t)&=((n-1)t+1) P_{n-1}(t)\\
+ &\quad+t(1-2t) P'_{n-1}(t).
+ \end{aligned}
 \end{equation}
 From this recursion, it follows that the \(P_n(t)\) are real-rooted and
 interlacing; see \cite[Thm.~2.1 (iii)]{ChowShiu2011}.  The coefficients

@@ -22,10 +22,10 @@ $\mathbf{P}=(P_0,P_1,\dotsc)$ and use the ordinary generating function
 A linear \defin{differential--difference equation} of order $r$ in the index
 and derivative order at most $m$ has the form
 \[
- D(n,x)P_{n+r}(x)
- =\sum_{j=0}^{r-1}\sum_{s=0}^{m}A_{j,s}(n,x)P_{n+j}^{(s)}(x).
+  D(n,x)P_{n+r}
+  =\sum_{j=0}^{r-1}\sum_{s=0}^{m}A_{j,s}(n,x)P_{n+j}^{(s)}.
 \]
-Here $D\ne0$, and the superscript denotes differentiation in $x$.
+Here $D\ne0$, $P_j=P_j(x)$ and the superscript denotes differentiation in $x$.
 For $m=0$ we have an ordinary linear recurrence. We can solve for
 $P_{n+r}$ only at indices $n$ where $D(n,x)$ is nonzero as a polynomial
 in $x$. The shortest possible recurrence depends on whether we bound
@@ -54,14 +54,16 @@ Without derivatives we have an order-three recurrence,
 \[
   \begin{aligned}
     P_{n+3}={}&(2x+2)P_{n+2}\\
-    &-(x^2+3x+1)P_{n+1}+x(x+1)P_n.
+    &-(x^2+3x+1)P_{n+1}\\
+    &+x(x+1)P_n.
   \end{aligned}
 \]
 A first derivative reduces the order to two,
 \[
   \begin{aligned}
     2nP_{n+2}={}&3n(x+1)P_{n+1}\\
-    &-n(3x+1)P_n-x(x-1)(x+1)P_n'.
+    &-n(3x+1)P_n\\
+    &-x(x-1)(x+1)P_n'.
   \end{aligned}
 \]
 With two derivatives we need only $P_n$,
@@ -105,11 +107,8 @@ $(nS\mathbf{P})_n=nP_{n+1}$. We call $(L\mathbf{P})_n$ the residual at $n$.
 \begin{theorem}[Identities from initial terms]
 \label{recurrenceFiniteVerification}
 Put $h=1+\max(u+s)$ over the allowed monomials. Then
-\[
- L\mathbf{P}=\mathbf{0}
- \quad\Longleftrightarrow\quad
- (L\mathbf{P})_n=0\text{ for }0\leq n<hk.
-\]
+$L\mathbf{P}=\mathbf{0}$ if and only if $(L\mathbf{P})_n=0$
+for every $0\leq n<hk$.
 Consequently, all recurrence operators in the prescribed space form the
 kernel of a finite matrix over $\setQ$.
 \end{theorem}
@@ -193,13 +192,11 @@ this system.
 
 \section[recurrenceGeneratingFunctions]{First derivatives and generating functions}
 
-For a proposed identity
+Fix $d_0,d_1\in\setQ$ and $A_0,A_1,B\in\setQ[x]$. Consider the identity
 \[
- (d_0+d_1n)P_{n+1}
- =(A_0(x)+nA_1(x))P_n+B(x)P_n',
+  (d_0+d_1n)P_{n+1}=(A_0+nA_1)P_n+BP_n'.
 \]
-with $d_0,d_1\in\setQ$ and $A_0,A_1,B\in\setQ[x]$, we multiply by
-$t^{n+1}$ and sum over $n\geq0$. Put
+We multiply by $t^{n+1}$ and sum over $n\geq0$. Put
 \[
  V=t(d_1-tA_1)\partial_t-tB\partial_x,
 \]
@@ -218,9 +215,8 @@ equation using its reduced numerator and denominator.
 
 \begin{proposition}[Denominator and numerator criterion]
 Suppose $F=N/Q\ne0$ with $N,Q\in\setQ[x,t]$ coprime. The proposed
-first-derivative identity holds if and only if
+first-derivative identity holds if and only if $Q\mid V(Q)$ and
 \[
- Q\mid V(Q),\qquad
  V(N)+\left(C-\frac{V(Q)}{Q}\right)N=HQ.
 \]
 \end{proposition}
@@ -228,7 +224,7 @@ first-derivative identity holds if and only if
 \begin{proof*}
 After multiplying the generating-function equation by $Q^2$, it becomes
 \[
- Q\,V(N)-N\,V(Q)+CNQ-HQ^2=0.
+  QV(N)-NV(Q)+CNQ=HQ^2.
 \]
 Reduction modulo $Q$ and coprimality give $Q\mid V(Q)$.
 Division by $Q$ gives the second condition, and the steps are reversible.
@@ -324,10 +320,12 @@ the shift $S$ commutes with $\partial_x$. For $f\in\setQ(n,x)$ we have
 \]
 The operators annihilating the sequence eventually form its
 \defin{annihilating ideal}. Expressing $\mathsf S^d\mathbf{a}$ and $\nabla\mathbf{a}$ in
-the shift basis gives two generators:
+the shift basis gives the two generators
 \[
- S^d-\sum_{j=0}^{d-1}r_j(n,x)S^j,\qquad
- \partial_x-\sum_{j=0}^{d-1}b_j(n,x)S^j.
+  \begin{aligned}
+    &S^d-\sum_{j=0}^{d-1}r_j(n,x)S^j,\\
+    &\partial_x-\sum_{j=0}^{d-1}b_j(n,x)S^j.
+  \end{aligned}
 \]
 To see this, reduce derivatives using the second relation and then shifts
 using the first. The remaining operator is a linear combination of

@@ -18,10 +18,10 @@ $\mathcal D_n=\mathcal P_{n,0}$.
 Let $\maj(w)$ be the sum of the positions $i$ such that $w_iw_{i+1}=10$,
 starting at $i=1$. By \cite[Thm.~7]{Krattenthaler1989}, in the form
 given in \cite[Prop.~3.2]{AlexanderssonLinussonPotkaUhlin2021},
-\[
-  \defin{Y_{n,s}(q)}\coloneqq\sum_{w\in\mathcal P_{n,s}}q^{\maj(w)}
-  =\qbinom{2n}{n}_q-q^{s+1}\qbinom{2n}{n-s-1}_q,
-\]
+\begin{align*}
+  \defin{Y_{n,s}(q)}&\coloneqq\sum_{w\in\mathcal P_{n,s}}q^{\maj(w)}\\
+  &=\qbinom{2n}{n}_q-q^{s+1}\qbinom{2n}{n-s-1}_q,
+\end{align*}
 where a \hyperref[qBinomialCoefficient]{$q$-binomial coefficient}
 with negative lower index is zero.
 
@@ -292,12 +292,13 @@ For $y=\mathtt{00111011}$ the peaks start at positions $2$ and $6$.
 Read the four remaining letters starting just after the first pair.
 \[
 \begin{array}{c|c|l}
-  \text{active letters}&\text{word}&\text{role}\\ \hline
+  \text{active}&\text{word}&\text{role}\\ \hline
   \mathtt{1110}&\mathtt{00111011}&y\\
-  \mathtt{1111}&\mathtt{10111011}&\text{short orbit in }W_6\\
+  \mathtt{1111}&\mathtt{10111011}&W_6\\
   \mathtt{1010}&\mathtt{00110011}&z
 \end{array}
 \]
+The middle word lies in a short orbit in $W_6$.
 The depth of $z$ is zero. Its blocks are $\{1,2\}$ and $\{3,4\}$,
 giving the two-cycle in the \hyperref[boundedDepthAction]{first example}.
 \end{example}
@@ -375,9 +376,10 @@ the definition of $Y_{n,s}$.
 
 Finally let $c_d(g)$ denote the number of $d$-cycles of a permutation
 $g$. Since $|\operatorname{Fix}(g^t)|=\sum_{d\mid t}d\,c_d(g)$, every
-generator $g$ giving the required cyclic sieving satisfies
+generator $g$ giving the required cyclic sieving satisfies, for each
+proper divisor $d$ of $n$,
 \[
-  c_d(g)=c_d(\tau)-c_d(R|_{W_{n+r}})\qquad (d\mid n,\ d<n).
+  c_d(g)=c_d(\tau)-c_d(R|_{W_{n+r}}).
 \]
 Each Dyck cycle that fails to survive intact costs at least one changed
 successor. Our action changes exactly one per short orbit in $W_{n+r}$,
@@ -394,13 +396,12 @@ condition says precisely that the bottom row never gets more than
 $s$ entries ahead of the top row. Thus we obtain $\mathcal P_{n,s}$,
 and tableau descents correspond to peaks $01$.
 
-Transport $\sigma_s$ by this bijection. The resulting triple
+Transport $\sigma_s$ by this bijection. The resulting action of
+$\grpc_n$ on $\SYT((n+s,n)/(s))$ exhibits cyclic sieving with polynomial
 \[
-  \left(\SYT((n+s,n)/(s)),\grpc_n,
-      \qbinom{2n}{n}_q-\qbinom{2n}{n-s-1}_q\right)
+  \qbinom{2n}{n}_q-\qbinom{2n}{n-s-1}_q.
 \]
-also exhibits cyclic sieving. Indeed, the displayed polynomial is
-the generating function for the tableau major index
+This is the generating function for the tableau major index
 \cite[Props.~3.1 and 3.2]{AlexanderssonLinussonPotkaUhlin2021}.
 The same $q$-Lucas calculation shows that omitting $q^{s+1}$ leaves
 every evaluation at an $n$th root of unity unchanged.

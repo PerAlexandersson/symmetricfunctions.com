@@ -15,12 +15,14 @@ to get a tattoo of any of these --- but if you get one, send me a picture!
 For $n\geq4$, the \hyperref[prelimQanalogsCatalan]{$q$-Catalan number}
 admits the following \hyperref[cspCatalanTriangulations]{refinement by
 the number of ears in a triangulation}.
-\begin{equation*}
-\catalan(n-2;q) = 
-\sum_{k=2}^{\lfloor n/2\rfloor}
-q^{k(k-2)} \frac{[n]_q}{[k]_q} \qbinom{n-4}{2k-4}_q\catalan(k-2;q)
-\left( \sum_{j=0}^{n-2k} q^{j(n-2)}\qbinom{n-2k}{j}_q\right).
-\end{equation*}
+\begin{align*}
+ &\catalan(n-2;q)\\
+ &=\sum_{k=2}^{\lfloor n/2\rfloor}
+ q^{k(k-2)}\frac{[n]_q}{[k]_q}
+ \qbinom{n-4}{2k-4}_q\catalan(k-2;q)\\
+ &\qquad\qquad{}\cdot\sum_{j=0}^{n-2k}
+ q^{j(n-2)}\qbinom{n-2k}{j}_q.
+\end{align*}
 
 \section[myEquationsLltE]{Unicellular LLT $e$-expansion}
 
@@ -39,12 +41,12 @@ we have the expansion
 \section[myEquationsBSD]{Border-strip decompositions of a rectangle}
 
 Let $a(n)$ be the number of ways to tile a $2n \times n$ rectangle with 
-border-strips of size $n$. Then with $a(0)=1$, we have 
-\[
- a(n) = 
- \frac{1}{2} \sum_{i=1}^n \frac{ i(n - i + 1)}{ (n + 2)} \binom{n - 1}{i - 1} 
-\binom{n + 3}{i + 1} a(i - 1) a(n - i).
-\]
+border-strips of size $n$. With $a(0)=1$, we have
+\begin{align*}
+ a(n)&=\frac{1}{2(n+2)}\sum_{i=1}^n
+ i(n-i+1)\binom{n-1}{i-1}\\
+ &\qquad{}\cdot\binom{n+3}{i+1}a(i-1)a(n-i).
+\end{align*}
 This is proved in \cite{AlexanderssonJordan2018}. See also \oeis{A115047}.
 
 
@@ -52,19 +54,16 @@ This is proved in \cite{AlexanderssonJordan2018}. See also \oeis{A115047}.
 
 In \cite{AlexanderssonLinussonPotka2019}, we
 find the major-index generating function for \hyperref[chromaticQuasisymmetricUnitIntervalGraph]{circular Dyck diagrams}
-of size $n$ and width at most $w$.
-\begin{equation*}
-|\CDP(n,w)|_q =
-\sum_{s \in \setZ}
-\sum_{j=1}^w
-q^{s^2\delta + s(j+1)}
-\left(
-\qbinom{2n-1}{n-1-\delta s}_q
--
-\qbinom{2n-1}{n+j+\delta s}_q
-\right),
-\end{equation*}
-where $\delta = w+2$.
+of size $n$ and width at most $w$. Set $\delta=w+2$ and let
+\[
+ B_{s,j}=\qbinom{2n-1}{n-1-\delta s}_q
+ -\qbinom{2n-1}{n+j+\delta s}_q.
+\]
+The generating function is
+\[
+ |\CDP(n,w)|_q
+ =\sum_{s\in\setZ}\sum_{j=1}^{w}q^{s^2\delta+s(j+1)}B_{s,j}.
+\]
 
 See also \oeis{A194460}.
 

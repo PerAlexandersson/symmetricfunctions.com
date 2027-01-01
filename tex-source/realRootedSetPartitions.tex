@@ -18,8 +18,10 @@ lead to different polynomials. We then turn to descents in
 The \defin{Touchard polynomials}\label{touchardPolynomialDefinition}
 count partitions of $[n]$ by number of blocks. For $n\geq1$ we have
 \[
-T_n(x) \coloneqq \sum_{P \in SP(n)} x^{\mathrm{blocks}(P)}
-= \sum_{k=1}^n S(n,k) x^k,
+  \begin{aligned}
+    T_n(x)&\coloneqq\sum_{P\in SP(n)}x^{\mathrm{blocks}(P)}\\
+    &=\sum_{k=1}^n S(n,k)x^k,
+  \end{aligned}
 \]
 where $SP(n)$ is the set of partitions of $[n]$ and $S(n,k)$ is a
 Stirling number of the second kind \oeis{A008277}. We put $T_0(x)=1$.
@@ -153,7 +155,7 @@ uses the corresponding polynomial recurrence.
 and extends the count to colored set partitions \cite{Wang2014}.
 The resulting polynomials satisfy the recurrence
 \[
-  T_n(x) = (x+c) \cdot  T_{n-1}(x) + mx\cdot T'_{n-1}(x),
+  T_n(x)=(x+c)T_{n-1}(x)+mxT'_{n-1}(x),
 \]
 where $m$ and $c$ are positive integers.
 
@@ -164,7 +166,7 @@ merging-free ones with $k$ blocks and
 $M_n(t)=\sum_k b_{n,k}t^k$, then
 for $n\geq2$ we have
 \[
- M_n(t)=2tM'_{n-1}(t)+2(n-2)tM_{n-2}(t),
+  M_n=2tM'_{n-1}+2(n-2)tM_{n-2},
 \]
 with $M_0(t)=1$ and $M_1(t)=t$.
 The polynomials $M_n(t)$ are real-rooted and consecutive members interlace
@@ -204,7 +206,7 @@ The \defin{Stirling permutation descent polynomials}
 \label{stirlingPermutationDescentPolynomial}
 $P_n(t)=\sum_{\pi\in Q_n}t^{\des(\pi)}$ satisfy $P_1(t)=t$ and, for $n\geq2$,
 \begin{equation}
- P_n(t) = (2n-1)tP_{n-1}(t) + t(1-t) P'_{n-1}(t),
+  P_n=(2n-1)tP_{n-1}+t(1-t)P'_{n-1},
 \end{equation}
 see \cite[Eq.~13]{Carlitz1965} and \cite[Thm.~2.1]{GesselStanley1978}.
 Indeed, we insert the adjacent pair $nn$ into one of $2n-1$ gaps.
@@ -230,7 +232,7 @@ see \cite{Readdy2005}. The polynomials $P_n(t)/t$ are the
 \hyperref[hStarPolynomial]{$h^*$-polynomials} of the
 \hyperref[orderPolytope]{order polytope} defined by the inequalities
 \[
- y_1 \leq y_2 \leq \dotsb \leq y_n,\qquad 0 \leq y_j \leq x_j \leq 1
+  y_1\leq y_2\leq\dotsb\leq y_n,\quad 0\leq y_j\leq x_j\leq1
 \]
 for $j=1,\dotsc,n$. Its Ehrhart polynomial need not have positive
 coefficients. For $n=20$
@@ -254,17 +256,19 @@ show that a multivariate generalization is stable.
 \label{deyInterlacingCriterion}
 Let $(F_n(x))_{n\geq 0}$ be a sequence of polynomials satisfying
 \[
-  F_n(x)=\bigl(\alpha_1(n)x+\alpha_2\bigr)F_{n-1}(x)
-  +\alpha_3x(1-x)F'_{n-1}(x),
+  \begin{aligned}
+    F_n(x)={}&\bigl(\alpha_1(n)x+\alpha_2\bigr)F_{n-1}(x)\\
+    &+\alpha_3x(1-x)F'_{n-1}(x),
+  \end{aligned}
 \]
 where $\alpha_2,\alpha_3\in\setN\cup\{0\}$. Suppose that each
 $F_n(x)$ is real-rooted with distinct nonpositive zeros, and that
 some integer $k$ satisfies, for all $n\geq k$,
 \[
-  2\alpha_1(n)-n\alpha_3>0,
-  \qquad
-  n\alpha_1(n)\alpha_3+3n\alpha_2\alpha_3
-  -4\alpha_1(n)\alpha_2>0.
+  \begin{aligned}
+    2\alpha_1(n)&>n\alpha_3,\\
+    n\alpha_3\bigl(\alpha_1(n)+3\alpha_2\bigr)&>4\alpha_1(n)\alpha_2.
+  \end{aligned}
 \]
 Then $F_{n-1}(x)\interl F_n(x)$ for all $n\geq k$.
 \end{theorem*}
@@ -321,11 +325,9 @@ for the remaining values of $i$.
 
 \begin{theorem*}[\cite[Thms.~3 and 5]{MaWang2026x}]
 Write $A_{k,i}(t)=\sum_{j=0}^{d}a_jt^j$, where $k\geq2$ and
-$d=2k-i-1$.  Then
+$d=2k-i-1$. Then $a_j<a_{d-j}$ for $0\leq j<d/2$, and
 \[
- a_j<a_{d-j}\quad(0\leq j<d/2),
- \qquad
- a_0<a_1<\dotsb<a_{\lfloor d/2\rfloor}.
+  a_0<a_1<\dotsb<a_{\lfloor d/2\rfloor}.
 \]
 The same inequalities hold for every $A_{k,S}(t)$, with
 $d=2k-|S|-1$.

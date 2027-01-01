@@ -32,12 +32,10 @@ is considered by \name{Nima Amini} in \cite{Amini2019x}.
 \begin{example*}[Laplacian matching polynomial]
 Let $d_G(v)$ denote the degree of $v$ and $V(M)$ the set of vertices
 covered by a matching $M$. The
-\defin{Laplacian matching polynomial}\label{laplacianMatchingPolynomial} is
+\defin{Laplacian matching polynomial}\label{laplacianMatchingPolynomial}
+$\operatorname{LM}(G,x)$ is the sum
 \[
- \operatorname{LM}(G,x) \coloneqq
- \sum_{M}
- (-1)^{|M|}
- \prod_{v\in V(G)\setminus V(M)} (x-d_G(v)).
+  \sum_M(-1)^{|M|}\prod_{v\in V(G)\setminus V(M)}(x-d_G(v)).
 \]
 It has only real nonnegative zeros \cite{WanWangMohammadian2022}.
 To relate it to ordinary matchings, subdivide every edge of $G$ once.
@@ -87,9 +85,10 @@ is real-rooted by the Heilmann--Lieb theorem.
 
 The \hyperref[touchardPolynomial]{Touchard polynomials} may be defined via
 \[
-T_n(x) \coloneqq
-\sum_{P \in SP(n)} x^{\mathrm{blocks}(P)}
-= \sum_{k=1}^n S(n,k) x^k,
+  \begin{aligned}
+    T_n(x)&\coloneqq\sum_{P\in SP(n)}x^{\mathrm{blocks}(P)}\\
+    &=\sum_{k=1}^n S(n,k)x^k,
+  \end{aligned}
 \]
 where the Stirling numbers of the second kind $S(n,k)$ form \oeis{A008277}.
 To interpret this count using matchings, let $G_n$ be the bipartite graph
@@ -200,10 +199,10 @@ of a Ferrers board, so it is real-rooted in $t$ for each $q>0$
 Let $G$ be a graph on $n\geq1$ vertices.  Its
 \defin{chromatic $w$-polynomial} is
 \[
- w_G(t)
- \coloneqq
- (1-t)^{n+1}\sum_{m\geq0}\chi_G(m)t^m
- =\Psi_t\bigl(\chrom_G(\xvec)\bigr),
+  \begin{aligned}
+    w_G(t)&\coloneqq(1-t)^{n+1}\sum_{m\geq0}\chi_G(m)t^m\\
+    &=\Psi_t\bigl(\chrom_G(\xvec)\bigr),
+  \end{aligned}
 \]
 where the last equality follows from the
 \hyperref[gesselLengthSpecialization]{fundamental-length specialization}.
@@ -247,12 +246,8 @@ $g=(a+bt)f$, and the claim follows directly.
 
 \begin{theorem}[Brenti, \cite[Thms.~4.11 and~4.15]{Brenti1992}]
 If $G$ is a nonempty chordal graph, then both
-\[
- \Psi_t\bigl(\chrom_G(\xvec)\bigr)=w_G(t)
- \qquad\text{and}\qquad
- \Psi_t\bigl(\omega\chrom_G(\xvec)\bigr)
-\]
-have only real nonpositive zeros.
+$w_G(t)=\Psi_t\bigl(\chrom_G(\xvec)\bigr)$ and
+$\Psi_t\bigl(\omega\chrom_G(\xvec)\bigr)$ have only real nonpositive zeros.
 \end{theorem}
 
 \begin{proof}
@@ -266,8 +261,10 @@ and the new graph $H'$ satisfies
 \]
 Write $W(t)=w_H(t)$.  Differentiating its defining generating series gives
 \[
- w_{H'}(t)
- =t(1-t)W'(t)+\bigl((k+1+d)t-d\bigr)W(t).
+  \begin{aligned}
+    w_{H'}(t)={}&t(1-t)W'(t)\\
+    &+\bigl((k+1+d)t-d\bigr)W(t).
+  \end{aligned}
 \]
 
 Since $\chi_H(m)=0$ for $0\leq m<r$ and $\chi_H(r)>0$, the zero of $W$ at
@@ -275,20 +272,13 @@ $0$ has multiplicity exactly $r$.  The
 \hyperref[chromaticQuasisymmetricGesselExpansion]{fundamental-positive
 expansion} shows that $W$ has nonnegative coefficients and degree at most
 $k$.  Write $W=t^rf$.  By induction, $f$ has only real zeros; it also has
-nonnegative coefficients and $\deg f\leq k-r$.  The recurrence becomes
+nonnegative coefficients and $\deg f\leq k-r$. Set
+$a=r-d$ and $b=k+1+d-r$. The recurrence gives $w_{H'}(t)=t^rg(t)$ with
 \[
- w_{H'}(t)
- =t^r\left[
- t(1-t)f'(t)
- +\bigl(r-d+(k+1+d-r)t\bigr)f(t)
- \right].
+  g(t)=t(1-t)f'(t)+(a+bt)f(t).
 \]
-Here $r-d\geq0$, while
-\[
- k+1+d-r>\deg f.
-\]
-The lemma therefore completes the induction.  Nonnegativity of the
-coefficients forces all real zeros to be nonpositive.
+Since $a\geq0$ and $b>\deg f$, the lemma completes the induction.
+Nonnegativity of the coefficients forces all real zeros to be nonpositive.
 
 Finally, the omega-reversal identity on the
 \hyperref[gesselLengthSpecialization]{fundamental-length specialization}
@@ -346,8 +336,10 @@ For $v\in V(G)$ let $\operatorname{nbh}(v)$ be the closed neighborhood of
 $v$, consisting of $v$ and its neighbors. Separating independent sets
 according to whether they omit or contain $v$ gives
 \[
- I(G,x)=I(G\setminus\{v\},x)
- +xI(G\setminus\operatorname{nbh}(v),x).
+  \begin{aligned}
+    I(G,x)={}&I(G\setminus\{v\},x)\\
+    &+xI(G\setminus\operatorname{nbh}(v),x).
+  \end{aligned}
 \]
 Both induced subgraphs inherit the claw-free property.
 Chudnovsky and Seymour use \hyperref[compatiblePolynomials]{compatible
@@ -464,13 +456,13 @@ minimal at both of its endpoints.  Let $N_G(t)$ count local edge orders by
 the number of jointly minimal edges; for example $N_{K_{1,3}}(t)=6t$.
 
 \begin{theorem}[Alexandersson--Leite, \cite[Thms.~3.8 and~3.16]{AlexanderssonLeite2026x}]
-For every graph $G$,
+For any graph $G$, assign each edge $uv\in E(G)$ the weight
+$w_{uv}=1/(d_G(u)d_G(v))$. Then
 \[
- \frac{N_G(1+t)}{\prod_{v}d_G(v)!}
- =\mu_G\Bigl(t;\Bigl\{\frac{1}{d_G(u)d_G(v)}\Bigr\}_{uv\in E(G)}\Bigr),
+  \frac{N_G(1+t)}{\prod_v d_G(v)!}=\mu_G(t;w),
 \]
-a weighted \hyperref[matchingPolynomial]{matching polynomial}, so $N_G(t)$ is
-real-rooted.  Moreover, $S^a_{L(G)}(t)\leq N_G(t)$ coefficientwise, with
+a weighted \hyperref[matchingPolynomial]{matching polynomial}, so $N_G(t)$
+is real-rooted. Moreover, $S^a_{L(G)}(t)\leq N_G(t)$ coefficientwise, with
 equality if and only if $G$ is a forest.  Hence $S^a_{L(T)}(t)$ is real-rooted
 for every forest $T$.
 \end{theorem}
@@ -491,7 +483,7 @@ neither chordal nor claw-free. Write $S_n(t)=S^a_{\mathrm{Lad}_n}(t)$.
 \label{ladderSinkPolynomials}
 We have $S_1=2t$, $S_2=12t+2t^2$, and for $n\geq3$,
 \[
- S_n(t)=(t+6)S_{n-1}(t)+9(t-1)S_{n-2}(t).
+  S_n=(t+6)S_{n-1}+9(t-1)S_{n-2}.
 \]
 For every $n\geq1$, $S_n(t)$ has a simple zero at the origin and all other
 zeros are simple and negative.  For $n\geq2$, after removing the zero at the

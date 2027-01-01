@@ -22,10 +22,8 @@ the empty rows and occupied columns of a
 \svgimg[width=0.46]{svg-images/positroidRayleighBoard.svg}{Rows 1 to 3 use columns 9 to 12, row 4 uses all columns, and rows 5 and 6 use columns 7 to 9. The marked row and column are 4 and 9.}
 \end{figure}
 
-Let $i$ and $j$ be the indicators of $4\in B$ and $9\in B$, respectively. Put
-\[
- Q=\{5,6,7,8\},\qquad S=\{1,2,3,10,11,12\}.
-\]
+Let $i$ and $j$ be the indicators of $4\in B$ and $9\in B$, respectively.
+Put $Q=\{5,6,7,8\}$ and $S=\{1,2,3,10,11,12\}$.
 A six-element set $B$ is a basis if and only if
 \[
  |B\cap Q|+i\le 3,\qquad |B\cap S|+i\le 4.
@@ -38,10 +36,10 @@ bounds suffice since column $9$ meets every row.
 Let $N_{ij}$ count the bases with indicators $i,j$. If $h=|B\cap Q|$,
 then $|B\cap S|=6-i-j-h$. The two basis bounds give
 $2-j\le h\le 3-i$, so
-\[
- N_{ij}=\sum_{h=2-j}^{3-i}\binom4h\binom6{6-i-j-h},
- \qquad (N_{ij})_{i,j=0}^1=\begin{pmatrix}170&240\\120&170\end{pmatrix}.
-\]
+\begin{align*}
+ N_{ij}&=\sum_{h=2-j}^{3-i}\binom4h\binom6{6-i-j-h},\\
+ (N_{ij})_{i,j=0}^1&=\begin{pmatrix}170&240\\120&170\end{pmatrix}.
+\end{align*}
 Conditioning on $4\in B$ raises $\Pr(9\in B)$ from $410/700$ to $170/290$.
 In particular,
 \[
@@ -52,16 +50,17 @@ with marked elements $3,10$.
 
 \subsection[positroidRayleighComparison]{Rayleigh inequalities and stability}
 
-For distinct elements $p,r$, write the
-\hyperref[basisGeneratingPolynomial]{basis-generating polynomial} as
+For distinct elements $p,r$, the
+\hyperref[basisGeneratingPolynomial]{basis-generating polynomial}
+$F(\mathbf x)=\sum_B\mathbf x^B$ has the form
 \[
- F(\mathbf x)=\sum_B\mathbf x^B=F_{00}+x_pF_{10}+x_rF_{01}+x_px_rF_{11},
+ F=F_{00}+x_pF_{10}+x_rF_{01}+x_px_rF_{11},
 \]
 where the $F_{ij}$ are independent of $x_p,x_r$. The Rayleigh difference is
-\[
- \Delta_{pr}F=(\partial_pF)(\partial_rF)-F\partial_p\partial_rF
- =F_{10}F_{01}-F_{00}F_{11}.
-\]
+\begin{align*}
+ \Delta_{pr}F&=(\partial_pF)(\partial_rF)-F\partial_p\partial_rF\\
+ &=F_{10}F_{01}-F_{00}F_{11}.
+\end{align*}
 For positive weights, $\Delta_{pr}F\ge0$ exactly when the two indicators
 have nonpositive covariance under $\Pr(B)=\mathbf x^B/F(\mathbf x)$.
 
@@ -93,9 +92,10 @@ basis by its Plücker coordinate.
 Every \hyperref[latticePathMatroidDefinition]{lattice path matroid} is
 Rayleigh \cite[Sec.~3.5]{Xu2015}. For $\mathcal P_{666333}$,
 \name{Per Alexandersson} and \name{Aryaman Jal}
-\cite[Thm.~4.3]{AlexanderssonJal2024x} obtain
+\cite[Thm.~4.3]{AlexanderssonJal2024x} set the first six arguments of
+$F$ equal to $t$ and the last six equal to $1$, obtaining
 \[
- F(t,t,t,t,t,t,1,1,1,1,1,1)=t^3(t^3+36t^2+225t+400).
+ t^3(t^3+36t^2+225t+400).
 \]
 At $t=1$ we get $662$ bases. The cubic has discriminant $-602100$,
 so this matroid fails the strongly Rayleigh property.
@@ -122,9 +122,11 @@ We exchange the counts on $J$ in a pair $(B,C)$ contributing to
 $A_{ij}A_{k\ell}$, preserving the counts on $I$ and the multiset union.
 Number the elements starting with $J$ and ending with $I$. At the cut after
 $t$ elements put $D(t)=|B\cap[t]|-|C\cap[t]|$. Then
-\[
- D(0)=D(n)=0,\qquad D(|J|)=j-\ell<0,\qquad D(n-|I|)=k-i>0.
-\]
+\begin{align*}
+ D(0)&=D(n)=0,\\
+ D(|J|)&=j-\ell<0,\\
+ D(n-|I|)&=k-i>0.
+\end{align*}
 
 For each cyclic interval $K=(u,v]$, let $m(K)=|B\cap K|+|C\cap K|$.
 Since $D(v)-D(u)=|B\cap K|-|C\cap K|$, the rank bounds for both bases
@@ -165,9 +167,10 @@ Let $Q$ consist of the bottom $a$ rows and leftmost $a$ columns,
 and $S$ of the top $b$ rows and rightmost $b$ columns.
 As in the \hyperref[positroidRayleighBoard]{first example}, the bases
 are the $k$-subsets $B$ satisfying
-\[
- |B\cap(Q\cup\{p\})|\le a+1,\qquad |B\cap(S\cup\{p\})|\le b+1.
-\]
+\begin{align*}
+ |B\cap(Q\cup\{p\})|&\le a+1,\\
+ |B\cap(S\cup\{p\})|&\le b+1.
+\end{align*}
 
 \begin{theorem}
 The rook matroid is Rayleigh if and only if
@@ -184,8 +187,11 @@ Write $E_i=e_i(\mathbf x_Q)$ and $G_j=e_j(\mathbf x_S)$ for the
 and $y=x_r$, grouping bases by the two intersection sizes gives
 \[
  F=\begin{pmatrix}E_{a-1}&E_a&E_{a+1}\end{pmatrix}
- \underbrace{\begin{pmatrix}0&xy&y\\xy&x+y&1\\y&1&0\end{pmatrix}}_{H}
- \begin{pmatrix}G_{b-1}\\G_b\\G_{b+1}\end{pmatrix}.
+ H\begin{pmatrix}G_{b-1}\\G_b\\G_{b+1}\end{pmatrix},
+\]
+where
+\[
+ H=\begin{pmatrix}0&xy&y\\xy&x+y&1\\y&1&0\end{pmatrix}.
 \]
 Thus at positive weights
 \[
@@ -208,17 +214,17 @@ degree range. Put
                    E'_{a-2}&E'_{a-1}&E'_a\end{pmatrix}
 \]
 and define $R$ analogously for $S,v,b$. Since $E_i=E'_i+x_uE'_{i-1}$,
-\[
- F=\begin{pmatrix}1&x_u\end{pmatrix}LHR^{\mathsf T}
- \begin{pmatrix}1\\x_v\end{pmatrix},\qquad
- \Delta_{uv}F=-\det(LHR^{\mathsf T}).
-\]
+\begin{align*}
+ F&=\begin{pmatrix}1&x_u\end{pmatrix}LHR^{\mathsf T}
+ \begin{pmatrix}1\\x_v\end{pmatrix},\\
+ \Delta_{uv}F&=-\det(LHR^{\mathsf T}).
+\end{align*}
 The two-by-two minors of $L$ and $R$ have nonnegative coefficients by
-the \hyperref[schurJacobiTrudi]{dual Jacobi--Trudi identity},
-\[
- E'_iE'_{j-1}-E'_{i-1}E'_j
- =s_{(2^i,1^{j-i-1})}(\mathbf x_{Q\setminus\{u\}}),\qquad 0\le i<j.
-\]
+the \hyperref[schurJacobiTrudi]{dual Jacobi--Trudi identity}. For $0\le i<j$,
+\begin{align*}
+ &E'_iE'_{j-1}-E'_{i-1}E'_j\\
+ &\qquad=s_{(2^i,1^{j-i-1})}(\mathbf x_{Q\setminus\{u\}}).
+\end{align*}
 Those of $H$ have nonpositive coefficients. The result follows by
 Cauchy--Binet.
 \end{proof}
@@ -227,11 +233,9 @@ Cauchy--Binet.
 For $(a,b)=(2,3)$ we recover the board with $700$ bases, and
 $4/9+9/16=145/144$. For $(a,b)=(2,1)$ we get $\mathcal R_{4433/2}$
 from \cite[Example~3.27]{AlexanderssonJal2024x}. It is Rayleigh since
-$4/9+1/4<1$, yet $\Delta_{2,7}F$ has a negative coefficient,
-\[
- \Delta_{2,7}F(\mathbf1)=44,\qquad
- [x_1x_3x_4x_5x_6x_8]\Delta_{2,7}F=6\cdot2-4\cdot2-6=-2.
-\]
+$4/9+1/4<1$. We have $\Delta_{2,7}F(\mathbf1)=44$, while the
+coefficient of $x_1x_3x_4x_5x_6x_8$ in $\Delta_{2,7}F$ is
+$6\cdot2-4\cdot2-6=-2$.
 \end{example}
 
 \subsection[positroidRayleighOdds]{The family of Divoux and Wang}
@@ -260,10 +264,10 @@ Only $\{p,r\}$ attains this maximum, and it does so at unit weights.
 \begin{proof}
 Every pair except $\{p,r\}$ has odds ratio at most one by the preceding
 theorem. For the marked pair put
-\[
- u_\pm=E_{m\pm1}/E_m,\quad v_\pm=G_{m\pm1}/G_m,\quad
- u=\sqrt{u_-u_+},\quad v=\sqrt{v_-v_+}.
-\]
+\begin{align*}
+ u_\pm&=E_{m\pm1}/E_m,& u&=\sqrt{u_-u_+},\\
+ v_\pm&=G_{m\pm1}/G_m,& v&=\sqrt{v_-v_+}.
+\end{align*}
 Its odds ratio is
 \[
  1+\frac{u^2+v^2-1}{1+u_-v_++u_+v_-}.

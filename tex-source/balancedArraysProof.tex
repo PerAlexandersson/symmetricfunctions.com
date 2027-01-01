@@ -18,13 +18,14 @@ multiplicity, and $P_n\interl P_{n+1}$.
 
 This settles the \hyperref[conjBalancedArrays]{balanced arrays conjecture}
 for uniform matroids. We use \hyperref[interleavesPolynomial]{interleaving}
-in its weak sense. For polynomials with positive leading coefficients
-and real nonpositive zeros, $f\interl g$ means that
+in its weak sense. For a polynomial $f$ with positive leading
+coefficient and real nonpositive zeros, let $N_f(x)$ count its zeros
+in $(x,0]$, with multiplicity. For two such polynomials $f,g$,
+we write $f\interl g$ if
 \[
-  N_f(x)\leq N_g(x)\leq N_f(x)+1,
-  \qquad N_f(x)=\#\{\text{zeros of }f\text{ in }(x,0]\},
+  N_f(x)\leq N_g(x)\leq N_f(x)+1
 \]
-for $x<0$ off the zeros. We count multiplicities. By
+for $x<0$ off their zeros. By
 \hyperref[wagnerLemma]{Wagner's lemma}, positive sums preserve either
 side of this comparison when the other side is fixed.
 
@@ -40,12 +41,9 @@ arrays having column sum $k-a_i$ in each column $i$.
 Write $F_a[v]$ when one distinguished row has weights $v$.
 
 We prove three claims together by induction on the number of cells.
-Every nonzero $F_a$ is real-rooted, and for nonzero endpoints,
-\[
-  F_a\interl F_{a+e_i},\qquad
-  F_a[v]\interl F_a[w]\quad\text{if } w(j)/v(j)
-  \text{ is nondecreasing}.
-\]
+Every nonzero $F_a$ is real-rooted. For nonzero endpoints we have
+$F_a\interl F_{a+e_i}$. We also have $F_a[v]\interl F_a[w]$ if
+$w(j)/v(j)$ is nondecreasing and both endpoints are nonzero.
 Interleaving passes to nonzero coefficientwise limits in bounded degree
 by continuity of roots, allowing roots to escape to infinity.
 Thus, on smaller boards, we may fix a row sum $j$ using weights
@@ -65,11 +63,11 @@ $\{L,L+1\}$, which gives the comparison directly.
 
 Delete the distinguished row, with cells in columns $K$ of weights
 $c_i$, and call the remaining family $B$. Grouping by the row sum gives
-\[
- F_a[v]=\sum_j v(j)H_j,\qquad
- H_j=\sum_{\substack{T\subseteq K\\|T|=j}}
+\begin{align*}
+ F_a[v]&=\sum_j v(j)H_j,\\
+ H_j&=\sum_{\substack{T\subseteq K\\|T|=j}}
        \left(\prod_{i\in T}c_i\right) B_{a+\mathbf{1}_T}.
-\]
+\end{align*}
 An empty row contributes a scalar, so we may choose a nonempty row.
 If $B_a=0$, restoring it raises the upper endpoint by at most one,
 so only $q^L$ can occur. Otherwise $B_a$ interleaves every nonzero

@@ -8,9 +8,11 @@ have only simple negative zeros which interlace.}
 This page is part of the \hyperref[oeisProofs]{OEIS proof collection}.
 
 For $n\geq3$, the row polynomials of \oeis{A321966} satisfy
-\[
- P_n(y)=(y+3n-2)P_{n-1}(y)-(n-1)(3n-4)P_{n-2}(y)+(n-1)(n-2)^2P_{n-3}(y)
-\]
+\begin{align*}
+ P_n(y)&=(y+3n-2)P_{n-1}(y)\\
+ &\quad{}-(n-1)(3n-4)P_{n-2}(y)\\
+ &\quad{}+(n-1)(n-2)^2P_{n-3}(y)
+\end{align*}
 with $P_0=1$, $P_1=1+y$ and $P_2=2+5y+y^2$. The entry conjectures that
 $P_n$ has only simple negative zeros. We give a matching interpretation and
 prove the conjecture.
@@ -21,13 +23,14 @@ $m_j(G_n)$ be its number of \hyperref[matchingPolynomial]{matchings} with $j$
 edges.
 
 \begin{theorem}
-For $n\geq0$,
+For $n\geq0$, we have
 \[
- P_n(y)=\sum_{j=0}^{n} m_{n-j}(G_n)\,y^{j},
- \qquad
+ P_n(y)=\sum_{j=0}^n m_{n-j}(G_n)y^j.
+\]
+With $L=z/(1-z)$, the exponential generating function is
+\[
  \sum_{n\geq0}P_n(y)\frac{z^n}{n!}
- =\frac{1}{1-z}\exp\!\Big(y\big(L+\tfrac{L^2}{2}\big)\Big),
- \quad L=\frac{z}{1-z}.
+ =\frac{1}{1-z}\exp\!\Big(y\big(L+\tfrac{L^2}{2}\big)\Big).
 \]
 \end{theorem}
 

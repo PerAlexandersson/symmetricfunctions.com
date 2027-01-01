@@ -65,12 +65,11 @@ For the empty shape, the single empty tableau is fixed and its
 major-index polynomial is $1$. Write $m=|\lambda/\mu|>0$ and
 $\zeta_j=\exp(2\pi i/j)$.
 For $d\mid n$, put $k=n/d$, and let $\lambda^{(d)}/\mu^{(d)}$ be the
-disconnected skew shape with components
+disconnected skew shape with one component for each $1\leq r\leq k$,
 \[
   d(\lambda_r,\lambda_{r+k},\dotsc)
   \big/
-  d(\mu_r,\mu_{r+k},\dotsc),
-  \qquad1\leq r\leq k.
+  d(\mu_r,\mu_{r+k},\dotsc).
 \]
 Place the nonempty components from northeast to southwest with no shared
 rows or columns. The residue classes partition the original rows, and
@@ -95,17 +94,14 @@ The two identities above now give, for $e=\gcd(d,a)$,
 \begin{aligned}
   F_{\lambda^{(d)}/\mu^{(d)}}(\zeta_d^a)
   &=\left\langle\varphi_k(\schurS_{n\lambda/n\mu}),\powerSum_{d/e}^{me}\right\rangle\\
-  &=\left\langle\schurS_{n\lambda/n\mu},\powerSum_{n/e}^{me}\right\rangle
-   =F_{n\lambda/n\mu}(\zeta_n^e).
+  &=\left\langle\schurS_{n\lambda/n\mu},\powerSum_{n/e}^{me}\right\rangle\\
+  &=F_{n\lambda/n\mu}(\zeta_n^e).
 \end{aligned}
 \]
 Here $\gcd(d,0)=d$.
 
-Define the nonnegative integer
-\[
-  \defin{a_d}\coloneqq
-  \#\{T\in\SYT(\lambda^{(d)}/\mu^{(d)}):\maj(T)\equiv1\pmod d\}.
-\]
+Let \defin{$a_d$} count the tableaux in $\SYT(\lambda^{(d)}/\mu^{(d)})$
+whose major index is congruent to $1$ modulo $d$.
 The root-of-unity filter gives
 \[
 \begin{aligned}
@@ -127,13 +123,13 @@ The case $e=n$ shows that
 $|\SYT(n\lambda/n\mu)|=\sum_{d\mid n}d\,a_d$.
 Choose a permutation $\rho$ of $\SYT(n\lambda/n\mu)$ with exactly $a_d$ cycles of
 length $d$, for each $d\mid n$. Its order divides $n$. The $r$th power
-fixes every tableau in a $d$-cycle exactly when $d\mid r$, giving
-\[
+fixes every tableau in a $d$-cycle exactly when $d\mid r$. The count is
+\begin{align*}
   \sum_{d\mid\gcd(n,r)}d\,a_d
-  =F_{n\lambda/n\mu}(\zeta_n^{\gcd(n,r)})
-  =F_{n\lambda/n\mu}(\zeta_n^r)
-\]
-fixed points, proving cyclic sieving.
+   &=F_{n\lambda/n\mu}(\zeta_n^{\gcd(n,r)})\\
+   &=F_{n\lambda/n\mu}(\zeta_n^r),
+\end{align*}
+which proves cyclic sieving.
 \end{proof}
 
 
@@ -158,18 +154,16 @@ Thus applying $\varphi_k$ to Jacobi--Trudi allows the same permutation of
 rows and columns to group entries by residue modulo $k$.
 
 For $r\in\{0,\dotsc,k-1\}$, let $i_1<\dotsb<i_t$ be its common index set.
-Define
-\[
-  u_s=\frac{A_{i_s}-r}{k}-(t-s),\qquad
-  v_s=\frac{B_{i_s}-r}{k}-(t-s)
-  \qquad(1\leq s\leq t).
-\]
+For $1\leq s\leq t$, define
+\begin{align*}
+  u_s&=\frac{A_{i_s}-r}{k}-(t-s),\\
+  v_s&=\frac{B_{i_s}-r}{k}-(t-s).
+\end{align*}
 Then $u,v$ are partitions with nonnegative parts and $v\subseteq u$.
-The corresponding block entry is
+The corresponding block entry, for $1\leq s,b\leq t$, is
 \[
   \completeH_{(A_{i_s}-B_{i_b})/k}
-  =\completeH_{u_s-v_b-s+b}
-  \qquad(1\leq s,b\leq t),
+  =\completeH_{u_s-v_b-s+b},
 \]
 so its determinant is $\schurS_{u/v}$.
 Consequently, $\varphi_k(\schurS_{\alpha/\beta})$ is the \hyperref[schurFunction]{Schur function}
@@ -186,31 +180,31 @@ For a nonempty stretched shape $n\lambda/n\mu$, retain the notation of
 the proof of the theorem.
 The proof determines the number of orbits of every size in any realizing
 action. In particular, $\lambda^{(n)}/\mu^{(n)}=n\lambda/n\mu$, so the number of
-full $n$-element orbits is
-\[
-  \#\{T\in\SYT(n\lambda/n\mu):\maj(T)\equiv1\pmod n\}.
-\]
+full $n$-element orbits counts the tableaux of shape $n\lambda/n\mu$
+whose major index is congruent to $1$ modulo $n$.
 
 There is also a representation-theoretic interpretation of $a_d$.
 If $g_d\in S_{md}$ has cycle type $d^m$, then $a_d$ is the multiplicity
 of the eigenvalue $\zeta_d$ on the skew Specht module of shape
 $\lambda^{(d)}/\mu^{(d)}$.
 Indeed, its eigenspace projection has trace
-\[
-  \frac1d\sum_{a=0}^{d-1}\zeta_d^{-a}
+\begin{align*}
+  &\frac1d\sum_{a=0}^{d-1}\zeta_d^{-a}
   \operatorname{tr}(g_d^a)
-  =\frac1d\sum_{a=0}^{d-1}\zeta_d^{-a}F_{\lambda^{(d)}/\mu^{(d)}}(\zeta_d^a)
-  =a_d.
-\]
+  \\
+  &\qquad=\frac1d\sum_{a=0}^{d-1}\zeta_d^{-a}
+   F_{\lambda^{(d)}/\mu^{(d)}}(\zeta_d^a)
+   =a_d.
+\end{align*}
 
 For a straight shape, the major-index polynomial is
 \[
   F_{n\lambda}(q)
   =q^{n b(\lambda)}
     \frac{[n|\lambda|]_q!}{\prod_{u\in n\lambda}[h(u)]_q},
-  \qquad b(\lambda)=\sum_i(i-1)\lambda_i,
 \]
-where $h(u)$ is the \hyperref[hookLength]{hook length} of $u$.
+where $b(\lambda)=\sum_i(i-1)\lambda_i$ and $h(u)$ is the
+\hyperref[hookLength]{hook length} of $u$.
 The power of $q$ is $1$ at every $n$th root of unity, so the unshifted
 $q$-hook formula used on the
 \hyperref[cspStretchedSYT]{tableaux cyclic sieving page} gives the same CSP.

@@ -43,18 +43,19 @@ rows by the recurrence \cite[Eq.~(2)]{Sulanke2002} and
 \cite[Eq.~(3.3)]{LiuWang2007}
 \[
   \begin{aligned}
-    (n+1)P_n(t)={}&(2n-1)(1+t)P_{n-1}(t)\\
-    &-(n-2)(1-t)^2 P_{n-2}(t).
+    (n+1)P_n={}&(2n-1)(1+t)P_{n-1}\\
+    &-(n-2)(1-t)^2 P_{n-2}.
   \end{aligned}
 \]
 Real-rootedness and interlacing were first proved in \cite{Branden2006}.
 A differential recurrence appears in \cite[Eq.~(31)]{Agapito2014}.
-Suppressing the argument $t$, we have
+Again suppressing the argument $t$, we have
 \[
   \begin{aligned}
-    (n+1)(n+2)P_{n+1}={}&t(1-t)^2 P''_n\\
-    &+2t(1+2n)(1-t)P'_n\\
-    &+t(1+2n)(2+2n)P_n.
+    &(n+1)(n+2)P_{n+1}\\
+    &\quad=t(1-t)^2 P''_n\\
+    &\qquad+2t(1+2n)(1-t)P'_n\\
+    &\qquad+t(1+2n)(2+2n)P_n.
   \end{aligned}
 \]
 Another approach is given in \cite{KostovFinkelshteinShapiro2009}.
@@ -92,11 +93,13 @@ or, in the Wolfram Language,
 See \cite[Sec.~12]{BarryHennessy2011}.
 
 
-Yet another recurrence is
+We can use the first theorem in \cite{Dung2022x} to prove another recurrence,
 \[
-(1 + n)P_n=(3nt + n - t - 1) P_{n-1} - 2 t(t-1) P'_{n-1}
+  \begin{aligned}
+    (n+1)P_n={}&(3nt+n-t-1)P_{n-1}\\
+    &-2t(t-1)P'_{n-1}.
+  \end{aligned}
 \]
-which can be proved using the first theorem in \cite{Dung2022x}.
 
 \name{Shi-Mei Ma}, \name{Jean Yeh}, and \name{Yeong-Nan Yeh} give a
 context-free grammar for the Narayana polynomials \cite{MaYehYeh2023x}.
@@ -151,10 +154,11 @@ In terms of the type $B$ polynomials above, with $B_0=1$, we have
 For example, $H^t_{0,2}(1,1)=t$, $H^t_{0,2}(2,1)=t+t^2$ and
 $H^t_{0,2}(2,2)=t+\tfrac52t^2+t^3$.
 Let $L_m$ be the Legendre polynomial of degree $m$ and put
-$x=(1+t)/(1-t)$. Substituting $B_m(t)=(1-t)^mL_m(x)$ gives
+$x=(1+t)/(1-t)$. Substituting $B_m(t)=(1-t)^mL_m(x)$ and
+writing $L_m$ for $L_m(x)$ gives
 \[
   \frac{2sH}{(1-t)^s}
-  =L_{\mu_1}(x)L_{\mu_2}(x)-L_{\mu_1-1}(x)L_{\mu_2-1}(x).
+  =L_{\mu_1}L_{\mu_2}-L_{\mu_1-1}L_{\mu_2-1}.
 \]
 
 \name{Khaled Abdelli} proved that $H$ has a simple zero at $t=0$ and
@@ -167,7 +171,7 @@ is increased, so both parts of the conjecture hold for $(g,n)=(0,2)$.
 The map $t\mapsto x$ sends $(-\infty,0)$ increasingly onto $(-1,1)$.  Let
 \[
   U_{\mu_1,\mu_2}(x)\coloneqq
-  \frac{L_{\mu_1-1}(x)L_{\mu_2-1}(x)-L_{\mu_1}(x)L_{\mu_2}(x)}{1-x^2},
+  \frac{L_{\mu_1-1}L_{\mu_2-1}-L_{\mu_1}L_{\mu_2}}{1-x^2},
 \]
 a polynomial of degree $\mu_1+\mu_2-2$.  The Christoffel--Darboux formula and Turán's inequality
 $L_{m+1}(x)^2>L_m(x)L_{m+2}(x)$ on $(-1,1)$ show that
@@ -185,13 +189,13 @@ these numbers; the argument from the closed form onwards is
 \subsubsection[generalizedNarayanaPolynomialsRealRooted]{Generalized Narayana polynomials}
 
 \begin{example*}[Generalized Narayana polynomials]
-A two-parameter family of Narayana-type polynomials
+For nonnegative $m,n$, write $P_{n,m}(t)=\sum_{k=0}^n c_kt^k$, where
 \[
-P_{n,m}(t) = \sum_{k=0}^n
-\left(\binom{n}{k}\binom{m}{k}
--\binom{n}{k+1}\binom{m}{k-1} \right)t^k
+  c_k=\binom{n}{k}\binom{m}{k}
+  -\binom{n}{k+1}\binom{m}{k-1}.
 \]
-is real-rooted for all nonnegative $m,n$.  If $n\geq m+2$, it has exactly
+This two-parameter family of Narayana-type polynomials is real-rooted.
+If $n\geq m+2$, $P_{n,m}(t)$ has exactly
 one positive and $m$ negative zeros, and the negative zeros of $P_{n,m}$
 and $P_{n+1,m+1}$ interlace \cite[Thm.~3.4]{ChenYangZhang2018}.
 The specialization $n=m+1$ is the Narayana triangle \oeis{A001263}.
@@ -202,20 +206,22 @@ Bounds and monotonicity for the unique positive zero are given in
 
 \begin{example*}[Boolean--Narayana numbers]
 
-A family similar to the \hyperref[narayanaNumberCSP]{Narayana numbers}, named the
-\defin{Boolean--Narayana numbers}\label{booleanNarayanaNumberDefinition}, is
-introduced by \name{Miklós Bóna} in \cite{Bona2026x}.
-The corresponding polynomials are proved to be real-rooted.  The
-numbers are
+\name{Miklós Bóna} introduced a variant of the
+\hyperref[narayanaNumberCSP]{Narayana numbers} called the
+\defin{Boolean--Narayana numbers}\label{booleanNarayanaNumberDefinition}
+and proved real-rootedness of the corresponding polynomials
+\cite{Bona2026x}. The number $\operatorname{BoNa}(n,k)$ is the product
+of $\frac1n\binom{n}{k-1}$ and the sum
 \[
- BoNa(n,k) =
- \frac{1}{n}\binom{n}{k-1}
- \sum_{j=0}^{k-1}2^j\binom{k-1}{j}\binom{n-k+1}{j+1}.
+  \sum_{j=0}^{k-1}2^j\binom{k-1}{j}\binom{n-k+1}{j+1}.
 \]
-If we define $P_n(x) \coloneqq \sum_{k} BoNa(n,k)x^k$, then these satisfy the
-recursion
+Writing $P_n(x)=\sum_k\operatorname{BoNa}(n,k)x^k$, we have
 \[
- (n+1) P_n(x) = (2n-1)(1+x) P_{n-1}(x) - (n-2)(1-6x+x^2) P_{n-2}(x).
+  \begin{aligned}
+    &(n+1)P_n\\
+    &\quad=(2n-1)(1+x)P_{n-1}\\
+    &\qquad-(n-2)(1-6x+x^2)P_{n-2}.
+  \end{aligned}
 \]
 The first polynomials are $P_1=x$, $P_2=x+x^2$, $P_3=x+4x^2+x^3$,
 $P_4=x+9x^2+9x^3+x^4$ and $P_5=x+16x^2+38x^3+16x^4+x^5$, and the values
@@ -236,14 +242,14 @@ occurrences of $NNE$, and put
 \]
 Thus $W_{n,k}(1)=[t^k]P_n(t)$ for the classical Narayana polynomial.
 For $1\leq k<n$, \cite{BonaDimitrovLabelleLiPappeVindasMelendezZhuang2025}
-gives the real-rooted polynomial
+gives the following coefficients of the real-rooted polynomial $W_{n,k}$.
+For $1\leq m\leq\min(k,n-k)$,
 \[
-W_{n,k}(t)=
-\frac{1}{k} \binom{n}{k-1}
-\sum_{m=1}^{\min(k,n-k)}
-  \binom{n-k-1}{m-1}\binom{k}{m} t^m
+  w_{n,k,m}=\frac1k\binom{n}{k-1}
+  \binom{n-k-1}{m-1}\binom{k}{m}.
 \]
-and $W_{n,n}(t)=1$. For $k>n$ we have $W_{n,k}(t)=0$.
+All other coefficients vanish in this range of $k$.
+We have $W_{n,n}(t)=1$ and $W_{n,k}(t)=0$ for $k>n$.
 Summing over $k$ gives the distribution of $NNE$
 on Dyck paths, the triangle \oeis{A091156}.
 
@@ -330,21 +336,22 @@ containing a common vertex.  Over all unit interval graphs, peaks give the
 subclasses \cite{AlexanderssonLeite2026Peaks}.
 \begin{itemize}
 \item A graph is \defin{Abelian} if $[n]$ splits into two consecutive
- cliques; there are $2^{n-1}$ such graphs.  The peak-nesting and peak
- polynomials are
+ cliques. There are $2^{n-1}$ such graphs. The peak-nesting polynomial is
  \[
-  \sum_{i\geq1}\binom{n}{2i-1}t^i
-  \qquad\text{and}\qquad
-  \sum_{i\geq0}\binom{n}{2i}t^{i+1},
+   \sum_{i\geq1}\binom{n}{2i-1}t^i,
  \]
- and both families are real-rooted generalized
+ and the peak polynomial is
+ \[
+   \sum_{i\geq0}\binom{n}{2i}t^{i+1}.
+ \]
+ Both families are real-rooted generalized
  \hyperref[sturmSequence]{Sturm sequences}
  \cite[Thms.~4.3 and~4.9, Cors.~4.5 and~4.10]{AlexanderssonLeite2026Peaks}.
 \item A graph is \defin{$2$-nested} if its peak-nesting is at most two;
  these are the unit interval graphs that are \hyperref[lineGraph]{line graphs} of triangle-free
- multigraphs.  The peak polynomial
+ multigraphs. Put $u_\pm=1+t\pm\sqrt t$. The peak polynomial
  \[
-  \frac{t}{2}\Bigl((1+t+\sqrt t)^{n-1}+(1+t-\sqrt t)^{n-1}\Bigr)
+   \frac{t}{2}\bigl(u_+^{n-1}+u_-^{n-1}\bigr)
  \]
  forms a \hyperref[sturmSequenceDefinition]{Sturm sequence}, and the peak-nesting polynomials and connected
  versions are real-rooted \hyperref[generalizedSturmSequence]{generalized Sturm sequences}
@@ -372,13 +379,19 @@ $w_{i-1}\lt w_i\gt w_{i+1}$, and $\operatorname{pk}(w)$ is the number of peaks.
 
 \begin{theorem}[ProgramComputer, 2026, {\cite[Thm.~1]{ProgramComputer2026CatalanPeaks}}]
 \label{conjCatalanWordPeaks}
-The peak polynomials of Catalan words of length $n$,
+The peak polynomial of Catalan words of length $n$ has the expansion
 \[
-  C_n(t)\coloneqq\sum_{w}t^{\operatorname{pk}(w)}
-  =\sum_{i\geq0}\frac{1}{n-i}\binom{n-i}{i}\binom{2n-3i}{n-2i-1}(t-1)^i,
+  \begin{aligned}
+    C_n(t)&\coloneqq\sum_w t^{\operatorname{pk}(w)}\\
+    &=\sum_{0\leq2i<n}c_i(t-1)^i,
+  \end{aligned}
 \]
-have only simple negative zeros, and $C_n(t)$ and $C_{n+1}(t)$ strictly
-interlace for every $n$.
+where
+\[
+  c_i=\frac{1}{n-i}\binom{n-i}{i}\binom{2n-3i}{n-2i-1}.
+\]
+It has only simple negative zeros, and $C_n(t)$ and $C_{n+1}(t)$
+strictly interlace for every $n$.
 \end{theorem}
 
 Real-rootedness and consecutive interlacing were conjectured by
@@ -438,8 +451,8 @@ by number of edges, including the empty matching. See
 Starting with $M_1(x)=1$ and $M_2(x)=x+1$, we have
 \[
   \begin{aligned}
-    (n+2)M_n(x)={}&(2n+1)M_{n-1}(x)\\
-    &-(n-1)(1-4x)M_{n-2}(x).
+    (n+2)M_n={}&(2n+1)M_{n-1}\\
+    &-(n-1)(1-4x)M_{n-2}.
   \end{aligned}
 \]
 The methods of \cite[Sec.~3]{Wagner1992} give an inductive proof that

@@ -54,8 +54,10 @@ We take $G(k,0)=1$ and $G(k,m)=0$ for $m<0$.
 In particular, $G(2,m)=\elementaryE_m$, while $G(k,m)=\completeH_m$
 for $k>m$. Summing over all degrees gives the formal series
 \[
- G(k)\coloneqq\sum_{m\geq0}G(k,m)
- =\prod_{i\geq1}(1+x_i+\dotsb+x_i^{k-1}).
+\begin{aligned}
+ G(k)&\coloneqq\sum_{m\geq0}G(k,m)\\
+ &=\prod_{i\geq1}(1+x_i+\dotsb+x_i^{k-1}).
+\end{aligned}
 \]
 
 In \cite{Numata2007}, the \defin{weighted complete homogeneous symmetric polynomials}
@@ -69,16 +71,15 @@ Taking $a(t)=1+t+\dotsb+t^{k-1}$ gives $G(k,m)$ in $n$ variables.
 
 \subsection[petrieRecursion]{Recurrence relations and identities}
 
-For this section, see \cite{BazeniarAhmiaBelbachir2018}.
-Define $E^{(s)}_k(\xvec)$ and $H^{(s)}_k(\xvec)$ via
+Following \cite{BazeniarAhmiaBelbachir2018}, we take $s\geq1$ and
+define two families by their generating functions,
 \[
-  \sum_{k=0}^\infty H^{(s)}_k(x_1,\dotsc,x_n) t^k =
-  \prod_{i=1}^n \left(  1-x_i t + \dotsb + (-x_i t)^s  \right)^{-1},
-\]
-and
-\[
-  \sum_{k=0}^\infty E^{(s)}_k(x_1,\dotsc,x_n) t^k =
-  \prod_{i=1}^n \left(  1 + x_i t + \dotsb + (x_i t)^s  \right).
+\begin{aligned}
+ \sum_{k\geq0}H^{(s)}_k(\xvec_n)t^k
+ &=\prod_{i=1}^n\left(\sum_{j=0}^s(-x_it)^j\right)^{-1},\\
+ \sum_{k\geq0}E^{(s)}_k(\xvec_n)t^k
+ &=\prod_{i=1}^n\sum_{j=0}^s(x_it)^j.
+\end{aligned}
 \]
 Thus $E^{(s)}_k=G(s+1,k)$, so $s=1$ gives the ordinary elementary
 symmetric functions. To obtain the recurrences, separate the last factor
@@ -120,16 +121,17 @@ Grouping the paths by $j_n$ gives the first recurrence above.
 
 \subsection[petriePrincipal]{Principal specialization}
 
-At $x_i=q^{i-1}$, the product formula gives \cite[Cor.~4.1]{AhmiaMerca2020x}
+To specialize at $x_i=q^{i-1}$, write each geometric sum in the
+product for $E^{(s-1)}_k$ as $(1-(x_it)^s)/(1-x_it)$.
+Taking the coefficient of $t^k$ gives \cite[Cor.~4.1]{AhmiaMerca2020x}
 \[
-E^{(s-1)}_k(1,q,q^2,\dotsc,q^{n-1})
-=
-\sum_{j=0}^{\lfloor k/s \rfloor}
-(-1)^j q^{s \binom{j}{2}}
-\qbinom{n}{j}_{q^s}
-\qbinom{n+k-sj-1}{k-sj}_q.
+\begin{aligned}
+ &E^{(s-1)}_k(1,q,q^2,\dotsc,q^{n-1})\\
+ &\quad=\sum_{j=0}^{\lfloor k/s\rfloor}
+ (-1)^j q^{s\binom{j}{2}}\qbinom{n}{j}_{q^s}\\
+ &\qquad\qquad{}\times\qbinom{n+k-sj-1}{k-sj}_q.
+\end{aligned}
 \]
-
 
 \subsection[petrieInSchur]{Schur expansion}
 
@@ -166,7 +168,8 @@ Changing to the Schur basis gives
 \[
 \begin{aligned}
  G(4,8)={}&\schurS_{332}+\schurS_{2222}-\schurS_{3221}\\
- &+\schurS_{311111}-\schurS_{2111111}+\schurS_{11111111}.
+ &+\schurS_{311111}-\schurS_{2111111}\\
+ &+\schurS_{11111111}.
 \end{aligned}
 \]
 \end{example*}
