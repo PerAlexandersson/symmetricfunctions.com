@@ -274,8 +274,14 @@ lint-katex: $(HTML_FILES) $(GOTO_HTML) $(RELATION_GRAPH_HTML) $(RELATION_GRAPH_J
 	@python3 tests/lint_katex.py --katex-dir "$(KATEX_DIR)" --www "$(WWW_DIR)" \
 	  --src "$(SRC_DIR)" --template "$(TEMPLATE)" --node "$(NODE)"
 
+.PHONY: check-examples
+check-examples: $(HTML_FILES)
+	$(LOG) "Checking the printed examples against reviewed values ..."
+	@python3 -B tests/check_examples.py --www "$(WWW_DIR)"
+	@WWW_DIR="$(WWW_DIR)" python3 -B tests/test_examples.py
+
 .PHONY: check
-check: unittest lint-html lint-katex
+check: unittest lint-html lint-katex check-examples
 
 # === CLEAN ===
 .PHONY: clean

@@ -1,0 +1,118 @@
+"""Mutation tests for the rendered examples and independent result streams."""
+
+from copy import deepcopy
+import os
+from pathlib import Path
+import subprocess
+import sys
+import unittest
+
+from check_examples import EXAMPLES, compare, indexed, parse, run
+from examples import dyck, schur
+
+
+class PrintedExamples(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.fixture = parse((EXAMPLES / "dyck.json").read_text())
+        cls.page = (Path(os.environ["WWW_DIR"]) / cls.fixture["page"]).read_text()
+        cls.rows = cls.fixture["cases"]
+
+    def changed(self, before, after):
+        self.assertIn(before, self.page)
+        return dyck.extract(self.page.replace(before, after, 1))
+
+    def compare_rows(self, actual):
+        compare({"reviewed": self.rows, "printed": actual}, self.fixture)
+
+    def test_coefficient(self):
+        rows = self.changed("Z_D(t)=1+4t+t^2", "Z_D(t)=1+6t+t^2")
+        with self.assertRaisesRegex(ValueError, r"dyckPathZFive.*01223.*Z\[1\]"):
+            self.compare_rows(rows)
+
+    def test_line_break(self):
+        self.compare_rows(self.changed("Z_D(t)=1+4t+t^2", "Z_D(t)=1+\n 4t+t^2"))
+
+    def test_lost_anchor(self):
+        with self.assertRaisesRegex(ValueError, "missing #dyckPathZFive"):
+            self.changed('id="dyckPathZFive"', 'id="lost"')
+
+    def test_flats(self):
+        with self.assertRaisesRegex(ValueError, "flats"):
+            self.compare_rows(self.changed(r"\{1\},\{2\},\{3\}", r"\{1\},\{2\},\{5\}"))
+
+    def test_duplicate_table_row(self):
+        with self.assertRaisesRegex(ValueError, "duplicate or malformed"):
+            self.changed("$0000$", "$0001$")
+
+    def test_changed_case(self):
+        for field, value in [("id", "99999"), ("input", [0, 1, 2, 3, 2])]:
+            with self.subTest(field=field):
+                rows = deepcopy(self.rows)
+                rows[-1][field] = value
+                with self.assertRaises(ValueError):
+                    self.compare_rows(rows)
+
+    def test_missing_case_or_coefficient(self):
+        with self.assertRaisesRegex(ValueError, "missing case"):
+            self.compare_rows(self.rows[:-1])
+        rows = deepcopy(self.rows)
+        del rows[-1]["values"]["R"]
+        with self.assertRaisesRegex(ValueError, "R missing"):
+            self.compare_rows(rows)
+
+    def test_bad_output(self):
+        for text in ("", "[{", '{"id":0,"id":1}'):
+            with self.assertRaises(ValueError):
+                parse(text)
+        for rows in ([], self.rows * 2):
+            with self.assertRaises(ValueError):
+                indexed(rows)
+
+    def test_unsuccessful_kernel(self):
+        command = [sys.executable, "-c", "print('[1,2,3]'); raise SystemExit(4)"]
+        with self.assertRaises(subprocess.CalledProcessError):
+            run(command, EXAMPLES)
+
+    def test_unmatched_engines(self):
+        wrong = deepcopy(self.rows)
+        wrong[-1]["values"]["Z"][1] = 3
+        with self.assertRaises(ValueError) as caught:
+            compare({"printed": self.rows, "Rust": self.rows, "Mathematica": wrong}, self.fixture)
+        for pair in ("printed vs Mathematica", "Rust vs Mathematica"):
+            self.assertIn(pair, str(caught.exception))
+
+
+class SchurExample(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        site = Path(os.environ["WWW_DIR"])
+        cls.fixture = parse((EXAMPLES / "schur.json").read_text())
+        cls.page = (site / cls.fixture["page"]).read_text()
+        cls.other = (site / cls.fixture["related"][0]).read_text()
+
+    def test_conjugate_one_index(self):
+        wrong = self.other.replace(r"\elementaryE_{322},\schurS_{3211}",
+                                   r"\elementaryE_{322},\schurS_{421}", 1)
+        self.assertNotEqual(wrong, self.other)
+        with self.assertRaises(ValueError):
+            schur.extract(self.page, wrong)
+
+    def test_wrong_tableau(self):
+        prefix, section = self.page.split('id="schur421"', 1)
+        wrong = section.replace("$1 $", "$2 $", 1)
+        self.assertNotEqual(wrong, section)
+        rows = schur.extract(prefix + 'id="schur421"' + wrong, self.other)
+        with self.assertRaisesRegex(ValueError, "tableaux"):
+            compare({"printed": rows, "reviewed": self.fixture["cases"]}, self.fixture)
+
+    def test_wrong_determinant(self):
+        prefix, section = self.page.split('id="schur421Determinants"', 1)
+        wrong = section.replace(r"\elementaryE_6", r"\elementaryE_5", 1)
+        self.assertNotEqual(wrong, section)
+        with self.assertRaisesRegex(ValueError, "different indices"):
+            schur.extract(prefix + 'id="schur421Determinants"' + wrong, self.other)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -178,6 +178,37 @@ in [`POSETS.md`](POSETS.md).
   KaTeX defines some symbols as argument-taking macros that cannot be
   unbraced super- or subscripts.
 
+## Computed examples
+
+Start with the exact displayed formula or table cell and give the example
+a stable anchor. Follow the [runner instructions](../README.md#checking-printed-examples)
+to compare the two calculations. Keep the mathematical explanation on the
+page. Include a short source comment pointing to the relevant library routine
+where that helps someone reproduce the result.
+
+The version 1 fixture in [dyck.json](../tests/examples/dyck.json) records
+the page, default anchor, any case-specific anchors, normalization, variable
+order and source revisions. Each case has a unique string `id`, its ordered
+`input` and named `values`. Use integer arrays for partitions, pairs of
+coprime integers with positive denominator for rational numbers, and
+ascending coefficient arrays for univariate polynomials. Include low and
+internal zeros. An absent value never stands for zero.
+
+- Read the values from the rendered article, including expandable examples.
+  Reject duplicate rows and verify column labels before interpreting cells.
+- For a new suite, register the reader in `tests/check_examples.py`. Add
+  a Rust driver and an independent Wolfram Language driver with the same
+  case identifiers. Keep the computations small and use exact arithmetic.
+- Run both drivers, review the output against the definition and add the
+  approved fixture. Add a test in `tests/test_examples.py` which changes a
+  printed value and checks that the comparison fails for the right reason.
+
+For the Dyck tables we use one-based graph labels and inclusive clique
+intervals. Subtract one from both endpoints for the Rust lattice path
+matroid. Read the cliques in reverse order for the rows of the skew shape,
+retaining zero lengths. At area sequence 0000 the shape is empty. The
+empty tableau and empty rook placement each contribute the constant 1.
+
 ## Code conventions
 
 - Naming: kebab-case for HTML/CSS; snake_case for Lua variables.

@@ -56,6 +56,42 @@ page and line, the formula, KaTeX's message and, when found, the source line.
 KaTeX is installed by `npm` into `~/.cache/symmetricfunctions/katex-<version>`
 (override with `KATEX_DIR=`; it must be outside the repository).
 
+## Checking printed examples
+
+`make check-examples` reads the built HTML and compares the values with
+reviewed fixtures in `tests/examples/`. It also runs mutation tests. The
+ordinary `make check` includes this offline step. It needs Python 3 and
+the usual website tools. It does not start a Wolfram kernel or build Rust.
+
+For an independent check, give the runner a built site, local checkouts of
+the Rust combinatorics workspace and Mathematica packages, and an external
+scratch directory. The kernel must have a working license and Cargo needs
+the dependencies in its offline cache. Set `CARGO_TARGET_DIR` to an external
+cache if required by the workspace.
+
+```bash
+python3 -B tests/check_examples.py --www "$WWW_DIR" --regenerate \
+  --rust "$RUST_WORKSPACE" --packages "$MATHEMATICA_PACKAGES" \
+  --scratch "$SCRATCH" --suite dyck
+```
+
+Use `--suite schur` for the tableaux of shape $(4,2,1)$, or omit `--suite`
+to check all examples.
+
+The optional `--cargo`, `--rustc` and `--kernel` arguments select executables.
+The default kernel command is `math`. The two drivers run in sequence in a
+new scratch directory. The runner compares every pair of outputs, including
+the printed and reviewed values, and saves the engine results and versions
+for inspection. A missing tool, partial output or nonzero exit fails the
+run. No command updates the accepted answers.
+
+When results disagree, start with the reported case, page link and field.
+Read the formula and its indexing conventions. For example, on a rank-two
+matroid we can count the rank-one flats by hand to check the coefficient
+of the linear term in the Z-polynomial. Reduce the input and decide which
+of the page, extractor, fixture or libraries needs a correction. See the
+[fixture conventions](docs/CONVENTIONS.md#computed-examples) for adding cases.
+
 ## Local configuration
 
 Machine-specific settings are kept out of the repository, in
