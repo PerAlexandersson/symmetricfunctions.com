@@ -1029,8 +1029,9 @@ Ehrhard gives a nonnegative expansion of these polynomials in
 \hyperref[key]{key polynomials} using a flagged version of the
 \hyperref[rsk]{RSK correspondence}.  Since keys are atom-positive, the complete
 flagged homogeneous polynomials are also \hyperref[atom]{Demazure
-atom}-positive.  Conversely, key polynomials have a signed expansion in the
-complete flagged homogeneous basis.
+atom}-positive.  Conversely, the \hyperref[atomInverse]{special snake tabloid rule}
+gives the signed expansion of key polynomials in the complete flagged
+homogeneous basis \cite[Thm.~7.6]{Ehrhard2023x}.
 
 
 \section[atom]{Demazure atoms}
@@ -1053,8 +1054,9 @@ The Demazure atoms (originally called \defin{standard bases}\label{standardBasis
 may be defined in a manner similar to \hyperref[keyDefinitionOperators]{key polynomials} using operators.
 They were introduced by \name{Alain Lascoux} and \name{Marcel-Paul Schützenberger} in \cite{Lascoux1990Keys}.
 Mason's semistandard augmented filling model gives a positive monomial
-expansion \cite{Mason2009}.
-They also expand positively in the
+expansion \cite{Mason2009}.  For the inverse transition matrix, see
+\hyperref[atomInverse]{Monomials into Demazure atoms}.
+Demazure atoms also expand positively in the
 \hyperref[fundamentalParticle]{fundamental particle basis}
 \cite{Searles2019PolynomialBases,HicksNiese2024x}.
 The sourced skew analogue recorded here is the
@@ -1071,8 +1073,8 @@ structure on the closed states, see
 \hyperref[latticeModelDemazure]{colored five-vertex models}.
 Using the notation for \hyperref[dividedDifferenceOperators]{divided difference operators}, let $\theta_i \coloneqq \pi_i -1$.
 These satisfy the \hyperref[braidRelation]{braid relations} and we have $\theta_i \theta_j = \theta_j \theta_i$
-whenever $|i-j| \geq 2$.  However, $\theta_i^2 = 0$,
-so we must now pay extra attention to choices of permutations.
+whenever $|i-j| \geq 2$.  Since $\pi_i^2=\pi_i$, we have
+$\theta_i^2=-\theta_i$.
 
 Let $\lambda$ be a partition with at most $n$ parts, and let $\sigma \in \symS_n$
 be a minimal coset representative in $\symS_n / Stab_n(\lambda)$.
@@ -1211,6 +1213,79 @@ are key-positive.
 \end{example}
 
 
+\subsection[atomInverse]{Monomials into Demazure atoms}
+
+The \hyperref[kostkaInverseModel]{special rim hook rule for the inverse Kostka matrix}
+has a nonsymmetric analogue.  For weak compositions $\alpha$ of length $n$, write
+\[
+ x^\alpha = \sum_{\beta} c_{\alpha,\beta}\,\atom_\beta(\xvec).
+\]
+The rule of \name{Henry Ehrhard} \cite[Sec.~7]{Ehrhard2023x} computes
+$c_{\alpha,\beta}$ by removing strips from a \hyperref[keyDiagram]{key diagram}.
+The order of the strip lengths matters.
+
+\begin{definition}
+Draw $D(b)$ with $b_i$ left-justified cells in row $i$, counting from the bottom.
+A nonempty set $S$ of cells is a \defin{special snake}\label{specialSnake}
+if it contains the lowest cell in the first column and satisfies the following conditions.
+\begin{itemize}
+ \item Removing $S$ leaves a key diagram $D(a)$.  For $i<j$, if $b_i\leq b_j$,
+ then $a_i\leq a_j$.
+ \item $S$ is connected if we join cells in the same column and cells in
+ adjacent columns whose left cell is weakly above the right cell.
+ \item If $S$ contains two horizontally adjacent cells, it contains no cell
+ strictly below the right one in its column.
+\end{itemize}
+
+To form a \defin{special snake tabloid}\label{specialSnakeTabloid} of shape $b$,
+start with $D(b)$.  At step $i=1,\dotsc,n$, remove a special snake $S_i$
+from the remaining diagram if row $i$ is nonempty.  Otherwise set $S_i=\varnothing$.
+The weight of $T=(S_1,\dotsc,S_n)$ is $(|S_1|,\dotsc,|S_n|)$.
+Each nonempty snake meeting $r$ rows contributes a factor $(-1)^{r-1}$
+to the sign $\sign(T)$.
+\end{definition}
+
+\begin{theorem}[From \cite[Thm.~7.6]{Ehrhard2023x}]
+Let $w_0$ reverse the $n$ entries of a weak composition.  Then
+\[
+ c_{\alpha,\beta}=\sum_T \sign(T),
+\]
+where $T$ ranges over special snake tabloids of shape $w_0\beta$
+and weight $w_0\alpha$.
+\end{theorem}
+
+\begin{proof}
+Expand the product in the \hyperref[atomCauchyKernel]{Cauchy identity}
+one $x_i$ at a time.  In terms of the
+\hyperref[completeFlaggedHomogeneous]{complete flagged homogeneous polynomials}
+$h_a$, we obtain
+\[
+ \sum_{\alpha} x^\alpha h_{w_0\alpha}(\yvec)
+ =\sum_{\beta}\atom_\beta(\xvec)\key_{w_0\beta}(\yvec).
+\]
+Comparing coefficients of $\atom_\beta(\xvec)$ gives
+$\key_{w_0\beta}=\sum_\alpha c_{\alpha,\beta}h_{w_0\alpha}$.
+Ehrhard's formula for this expansion gives the stated sum.
+\end{proof}
+
+\begin{example}
+For $x_3^3$ the weight is $(3,0,0)$, so the first snake must cover
+the whole diagram.  This happens for the six diagrams with three cells
+and a nonempty bottom row.  We get
+\begin{align*}
+ x_3^3 &= \atom_{003}-\atom_{012}-\atom_{021}\\
+       &\quad -\atom_{102}-\atom_{201}+\atom_{111}.
+\end{align*}
+For instance, $D(1,0,2)$ has two nonempty rows separated by an empty row.
+The two cells in the first column connect the rows, so this snake
+contributes $-1$ to the coefficient of $\atom_{201}$.
+\end{example}
+
+If $\beta$ is a partition, the snakes in $D(w_0\beta)$ are
+\hyperref[rimHook]{rim hooks}.  For each fixed $\alpha$ there is at most
+one such tabloid \cite[Prop.~7.4 and Thm.~7.8]{Ehrhard2023x}.
+Different rearrangements of $\alpha$ can give
+\hyperref[inverseKostkaCancellation]{opposite signs}.
 
 
 \section[keysAndAtomsTypeBCD]{Demazure keys and Demazure atoms in type $B$, $C$ and $D$}

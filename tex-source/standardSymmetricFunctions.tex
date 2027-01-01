@@ -746,10 +746,9 @@ counting certain \defin{brick tabloids}\label{brickTabloid}, see
 
 \subsection[kostkaInverseModel]{Model for inverse Kostka coefficients}
 
-The coefficient $K_{\lambda,\mu}$ is a \hyperref[kostkaCoefficients]{Kostka coefficient}.
-Moreover, the entries in the \defin{inverse Kostka matrix}\label{inverseKostkaMatrix},
-$(K_{\lambda,\mu})^{-1}$,
-have a combinatorial formula, see \cite{EgeciogluRemmel1990}.
+Let $K=(K_{\lambda,\mu})$ be the matrix of \hyperref[kostkaCoefficients]{Kostka coefficients}.
+The entries of the \defin{inverse Kostka matrix}\label{inverseKostkaMatrix}
+$K^{-1}$ have a combinatorial formula \cite{EgeciogluRemmel1990}.
 A \defin{special rim hook tabloid}\label{specialRimHookTabloid}
 of type $\lambda$ and shape $\mu$
 is a filling of $\mu$ with \hyperref[rimHook]{rim hooks} whose lengths are given by $\lambda$,
@@ -762,10 +761,24 @@ The height of a rim hook tableau is defined as for a border strip tableau.
 
 \begin{theorem}[Eğecioğlu, Remmel (1990)]
 \[
-  (K_{\lambda,\mu})^{-1} = \sum_{T \in \mathrm{SRHT}(\lambda,\mu) } (-1)^{\ht(T)}
+  (K^{-1})_{\lambda,\mu} = \sum_{T \in \mathrm{SRHT}(\lambda,\mu) } (-1)^{\ht(T)}
 \]
 where $\mathrm{SRHT}(\lambda,\mu)$ is the set of special rim hook tabloids of type $\lambda$ and shape $\mu$.
 \end{theorem}
+
+The \hyperref[atomInverse]{expansion of monomials into Demazure atoms}
+refines this formula by keeping track of the order of the rim hook lengths
+\cite[Sec.~7]{Ehrhard2023x}.  Write $c_{\alpha,\beta}$ for the coefficient
+of $\atom_\beta$ in $x^\alpha$.  Padding $\lambda$ and $\mu$ with zeros to
+length $n$, we have
+\[
+ (K^{-1})_{\lambda,\mu}
+ = \sum_{\sort(\alpha)=\lambda} c_{\alpha,\mu}.
+\]
+Indeed, $\monomial_\lambda$ is the sum of $x^\alpha$ over the distinct
+rearrangements of $\lambda$, and $\schurS_\mu$ is the sum of
+$\atom_\beta$ over the distinct rearrangements of $\mu$.
+Compare coefficients of $\atom_\mu$ in the Schur expansion of $\monomial_\lambda$.
 
 \name{Aditya Khanna} and \name{Nicholas Loehr} give a general framework for
 such inversion results when the combinatorial objects are built by adding one
@@ -782,10 +795,11 @@ Here is an example of a special rim hook tableau of type $(8,6,6,4,3,1)$ and sha
 \svgimg[width=0.25\textwidth]{svg-images/srht-generic.svg}{
 A special rim hook tableau of type $(8,6,6,4,3,1)$ and shape $(7,7,5,3,2,2,2)$.}
 \end{figure}
-This tableau is the only contribution to the coefficient $(K_{866431,7753222})^{-1}$ with sign $(-1)^{3}= -1$.
-This appears in the expansion
+This is the only tabloid of this type and shape.  The hooks of lengths
+$3$, $4$, $8$ and one of the two hooks of length $6$ each have one vertical
+step.  Thus $(K^{-1})_{866431,7753222}=(-1)^4=1$, giving
 \[
-\schurS_{7753222} = \dotsb + (-1)\completeH_{866431} + \dotsb.
+\schurS_{7753222} = \dotsb + \completeH_{866431} + \dotsb.
 \]
 \end{example*}
 
@@ -860,17 +874,29 @@ from the Schur basis to the elementary basis:
 \end{example*}
 
 
-This expansion is not cancellation-free in general.  For example,
+\begin{example}[Cancellation in the inverse Kostka matrix]
+\label{inverseKostkaCancellation}
+Why is $\completeH_{321}$ missing from the expansion below?
+\begin{align*}
+ \schurS_{2211}
+ &= \completeH_{42} - \completeH_{51} - \completeH_{222}\\
+ &\quad + \completeH_{411} + \completeH_{2211} - \completeH_{3111}.
+\end{align*}
+The two special rim hook tabloids of type $(3,2,1)$ and shape $(2,2,1,1)$
+have opposite signs.  We label each cell by the step at which its rim hook
+is removed in the \hyperref[atomInverse]{special snake tabloid rule}.
+\begin{figure}
+\ytableaushort{43,33,1,1}\ytableaushort{44,22,2,1}
+\end{figure}
+The removal lengths, including empty steps, are $(2,0,3,1)$ on the left
+and $(1,3,0,2)$ on the right.  Reversing these sequences gives the two
+monomial exponents.  Two rim hooks on the left meet two rows each,
+whereas only one on the right does.  Hence
 \[
-\schurS_{2211}
-=
-\completeH_{42} - \completeH_{51} - \completeH_{222}
-+ \completeH_{411} + \completeH_{2211} - \completeH_{3111}.
+ c_{1302,2211}=1,\qquad c_{2031,2211}=-1,
 \]
-There are two special rim hook tabloids of type $(3,2,1)$ and shape
-$(2,2,1,1)$, but these have different signs.
-Hence, the coefficient of $\completeH_{321}$ in the expansion of
-$\schurS_{2211}$ is zero.
+and $(K^{-1})_{321,2211}=1-1=0$.
+\end{example}
 
 
 
