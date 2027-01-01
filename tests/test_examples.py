@@ -8,7 +8,7 @@ import sys
 import unittest
 
 from check_examples import EXAMPLES, compare, indexed, parse, run
-from examples import deformations, dyck, posets, rows, schur, statistics, tableaux
+from examples import coefficients, deformations, dyck, posets, rows, schur, statistics, tableaux
 
 
 class PrintedExamples(unittest.TestCase):
@@ -249,6 +249,32 @@ class StatisticExamples(unittest.TestCase):
                 self.assertNotEqual(wrong, self.graphs)
                 with self.assertRaises(ValueError):
                     actual = statistics.extract(self.words, wrong)
+                    compare({"printed": actual, "reviewed": self.fixture["cases"]}, self.fixture)
+
+
+class CoefficientExamples(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        site = Path(os.environ["WWW_DIR"])
+        cls.fixture = parse((EXAMPLES / "coefficients.json").read_text())
+        cls.pages = [(site / name).read_text() for name in
+                     [cls.fixture["page"], *cls.fixture["related"], *coefficients.ASSETS]]
+
+    def test_change(self):
+        for index, old, new in [
+            (0, "547a^2", "546a^2"),
+            (1, r"H&#39;_{(r)}=r!a^r", r"H_{(r)}=r!a^r"),
+            (1, r"h&#39;_\mu(s)&amp; j\in C", r"h_\mu(s)&amp;j\in C"),
+            (2, "278187", "278186"),
+            (3, "42,23,12,9,6", "42,23,12,8,7"),
+            (4, "45 + 276*a + 547*a^2", "45 + 276*a + 546*a^2"),
+        ]:
+            with self.subTest(page=index, term=old):
+                pages = self.pages.copy()
+                self.assertIn(old, pages[index])
+                pages[index] = pages[index].replace(old, new)
+                with self.assertRaises(ValueError):
+                    actual = coefficients.extract(*pages)
                     compare({"printed": actual, "reviewed": self.fixture["cases"]}, self.fixture)
 
 

@@ -9,14 +9,14 @@ import subprocess
 import sys
 import tempfile
 
-from examples import deformations, dyck, posets, rows, schur, statistics, tableaux
+from examples import coefficients, deformations, dyck, posets, rows, schur, statistics, tableaux
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "tests" / "examples"
 SUITES = {
     "dyck": dyck, "schur": schur, "tableaux": tableaux,
     "deformations": deformations, "posets": posets, "rows": rows,
-    "statistics": statistics,
+    "statistics": statistics, "coefficients": coefficients,
 }
 
 
@@ -157,7 +157,9 @@ def check(name, args):
         file, fragment = location(fixture, anchor).split("#", 1)
         if file not in pages or pages[file].count(f'id="{fragment}"') != 1:
             raise ValueError(f"{file} missing or repeated #{fragment}")
-    sources = {"reviewed": fixture["cases"], "printed": SUITES[name].extract(*pages.values())}
+    assets = [(args.www / file).read_text() for file in getattr(SUITES[name], "ASSETS", [])]
+    printed = SUITES[name].extract(*pages.values(), *assets)
+    sources = {"reviewed": fixture["cases"], "printed": printed}
     if args.regenerate:
         sources.update(regenerate(name, args))
     compare(sources, fixture)

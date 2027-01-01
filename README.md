@@ -82,6 +82,8 @@ Use `--suite posets` for the graded counterexample and the failure of
 ultra-log-concavity in the actual degree. Use `--suite rows` for the recurrence in
 Research stories and the Stirling permutation table. Use `--suite statistics`
 for big descents, long cycles, matchings and acyclic orientations.
+Use `--suite coefficients` for the Jack Pieri rules, the shifted Jack
+download, the base-14 simplex and the missing plethysm monomial.
 Omit `--suite` to check all examples.
 
 The optional `--cargo`, `--rustc` and `--kernel` arguments select executables.

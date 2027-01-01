@@ -269,6 +269,17 @@ letters at each step. The graph tests count matchings by edges and sinks
 in acyclic orientations of ladders by vertices. A ladder with $n$ rungs
 has $2n$ vertices.
 
+The coefficient examples distinguish finite tests from symbolic identities.
+For Jack polynomials, Rust checks the sixteen values $a=1,\ldots,16$.
+It projects onto the two orthogonal components in degree two and uses
+triangular interpolation for the shifted product. Mathematica checks
+the Pieri example by scalar products and the shifted formula by recursion
+with symbolic $a$. The reader compares the named entry of the downloaded
+data file as text. It never evaluates the download. The simplex check
+counts all $14^5$ heights. The plethysm check counts the two endpoints
+and their midpoint on the exposed face, in increasing order of the
+first part. The computation checks monomial coefficients only.
+
 ## Code conventions
 
 - Naming: kebab-case for HTML/CSS; snake_case for Lua variables.
