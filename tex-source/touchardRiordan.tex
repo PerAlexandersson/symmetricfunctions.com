@@ -4,12 +4,15 @@
 Pfaffians,rook placements,Macdonald polynomials}
 
 
-\section[unitIntervalAO]{A weighted Dyck path enumeration}
+\section[unitIntervalAO]{Touchard--Riordan polynomials and Dyck path weights}
 
-Draw a perfect matching as chords of a circle and count the pairs
-of chords that cross. We can group the matchings by their
+The \hyperref[touchardRiordanPolynomialDefinition]{Touchard--Riordan
+polynomials} count crossings of chords in a perfect matching. We can
+group the matchings by their
 \hyperref[aoMaps]{Dyck paths}. Within each group the generating
-polynomial for crossings factors into $q$-integers.
+polynomial for crossings factors into $q$-integers. The same factors
+appear in \hyperref[aoOnUnitIntervalGraphs]{acyclic orientations} and
+\hyperref[aoRooks]{rook placements}.
 
 For a \hyperref[qtCatalan]{Dyck path} of semilength $n$, let $a_i$
 be its height just before the $i$th up-step. These heights form its
@@ -101,65 +104,6 @@ the columns by their openers gives an array
 \]
 where $o_1<\dotsb<o_n$ and $o_i<c_i$. Thus $(o_i,c_i)$ is an
 edge of $M$.
-
-\name{Renan Gross} and \name{Anđela Šarković} study a related Markov chain
-on chord diagrams where the chords match the sides of a $2n$-gon, rather than
-the vertices \cite{GrossSarkovic2026x}.  Gluing paired sides gives an
-orientable surface, and the chain swaps endpoints of two chords only when the
-genus is preserved.  For fixed genus, the chain is irreducible except for the
-maximal-genus Bolza diagram, and its mixing time is polynomial in $n$.
-
-\subsection[fixedOpeningMatchingPositivity]{Fixed opening sets and chromatic positivity}
-
-The \defin{opening set}\label{matchingOpeningSet} of a matching $M$ is the set $\operatorname{Open}(M)$ of
-its openers. We regard an edge $(a,b)$ as the interval $[a,b]$.
-The resulting \hyperref[intervalOrder]{interval order} $P_M$ satisfies
-\[
-(a,b)<_{P_M}(c,d)\quad\Longleftrightarrow\quad b<c.
-\]
-For an opening set $O$ that occurs for some matching, set
-\[
-S_O(\xvec)
-\coloneqq
-\sum_{\substack{M\in\setPM(n)\\\operatorname{Open}(M)=O}}
-\chrom_{\operatorname{Inc}(P_M)}(\xvec),
-\]
-where $\operatorname{Inc}(P_M)$ is the incomparability graph of $P_M$.
-Write $H_O(\xvec)=\omega S_O(\xvec)$.
-
-\begin{theorem}[Chae, \cite[Thms.~4.7 and 6.1]{Chae2026Opening}]
-For every such opening set $O$, the function $S_O$ is
-\hyperref[elementaryE]{elementary-positive}, and $H_O$ is
-complete-homogeneous-positive.  The Schur coefficients of $H_O$ count
-standard tableaux of staggered \hyperref[skewShapeDefinition]{skew shapes} whose distinguished left cells
-contain the entries of $O$.
-\end{theorem}
-
-The proof transfers each complete-homogeneous coefficient to an elementary
-coefficient of the \hyperref[chromaticSymmetricFunction]{chromatic symmetric function} of a clique blow-up of a
-path.  This auxiliary graph is a
-\hyperref[unitIntervalGraph]{unit interval graph}, so its required
-elementary positivity follows from Hikita's theorem.  The same paper gives
-power-sum formulas in terms of \hyperref[permUpDown]{alternating permutations} and record
-partitions.
-
-
-\subsection[pfaffian]{The Pfaffian}
-
-For a $2n\times 2n$ skew-symmetric matrix $A$, the
-\defin{Pfaffian}\label{pfaffianDefinition} is
-\[
- \pfaff(A)=\sum_{M\in\setPM(n)}(-1)^{cr(M)}
- \prod_{(i,j)\in M}a_{ij},
-\]
-where we take $i<j$ in every factor. For example, the
-\hyperref[touchardFour]{three matchings on four vertices} give
-\[
- \pfaff(A)=a_{12}a_{34}-a_{13}a_{24}+a_{14}a_{23}.
-\]
-Only the crossing pair has a minus sign. In general
-$\pfaff(A)^2=\det(A)$. See \cite{Stembridge1990} for
-combinatorial applications.
 
 \subsection[aoMaps]{Projection to Dyck paths}
 
@@ -264,6 +208,59 @@ Another $q$-analogue of the above identity is due to \name{Adriano Garsia}
 and \name{Jeffrey Remmel} \cite{GarsiaRemmel1986}.
 
 
+\subsection[fixedOpeningMatchingPositivity]{Fixed opening sets and chromatic positivity}
+
+The \defin{opening set}\label{matchingOpeningSet} of a matching $M$ is the set $\operatorname{Open}(M)$ of
+its openers. We regard an edge $(a,b)$ as the interval $[a,b]$.
+The resulting \hyperref[intervalOrder]{interval order} $P_M$ satisfies
+\[
+(a,b)<_{P_M}(c,d)\quad\Longleftrightarrow\quad b<c.
+\]
+For an opening set $O$ that occurs for some matching, set
+\[
+S_O(\xvec)
+\coloneqq
+\sum_{\substack{M\in\setPM(n)\\\operatorname{Open}(M)=O}}
+\chrom_{\operatorname{Inc}(P_M)}(\xvec),
+\]
+where $\operatorname{Inc}(P_M)$ is the incomparability graph of $P_M$.
+Write $H_O(\xvec)=\omega S_O(\xvec)$.
+
+\begin{theorem}[Chae, \cite[Thms.~4.7 and 6.1]{Chae2026Opening}]
+For every such opening set $O$, the function $S_O$ is
+\hyperref[elementaryE]{elementary-positive}, and $H_O$ is
+complete-homogeneous-positive.  The Schur coefficients of $H_O$ count
+standard tableaux of staggered \hyperref[skewShapeDefinition]{skew shapes} whose distinguished left cells
+contain the entries of $O$.
+\end{theorem}
+
+The proof transfers each complete-homogeneous coefficient to an elementary
+coefficient of the \hyperref[chromaticSymmetricFunction]{chromatic symmetric function} of a clique blow-up of a
+path.  This auxiliary graph is a
+\hyperref[unitIntervalGraph]{unit interval graph}, so its required
+elementary positivity follows from Hikita's theorem.  The same paper gives
+power-sum formulas in terms of \hyperref[permUpDown]{alternating permutations} and record
+partitions.
+
+
+\subsection[pfaffian]{The Pfaffian}
+
+For a $2n\times 2n$ skew-symmetric matrix $A$, the
+\defin{Pfaffian}\label{pfaffianDefinition} is
+\[
+ \pfaff(A)=\sum_{M\in\setPM(n)}(-1)^{cr(M)}
+ \prod_{(i,j)\in M}a_{ij},
+\]
+where we take $i<j$ in every factor. For example, the
+\hyperref[touchardFour]{three matchings on four vertices} give
+\[
+ \pfaff(A)=a_{12}a_{34}-a_{13}a_{24}+a_{14}a_{23}.
+\]
+Only the crossing pair has a minus sign. In general
+$\pfaff(A)^2=\det(A)$. See \cite{Stembridge1990} for
+combinatorial applications.
+
+
 \subsection[ferrersDistinctValues]{Distinct crossing counts and permutation descents}
 
 Fix the opener positions of a matching, with area sequence $\avec$.
@@ -365,7 +362,15 @@ closed-form expressions for \name{Ilaria Damiani}'s recursively defined PBW
 basis for the positive part of $U_q(\widehat{\mathfrak{sl}}_2)$
 \cite{Terwilliger2019}.
 
-\section[aoOther]{Other references}
+\section[aoOther]{Related enumerations and chord diagrams}
+
+
+\name{Renan Gross} and \name{Anđela Šarković} study a related Markov chain
+on chord diagrams where the chords match the sides of a $2n$-gon, rather than
+the vertices \cite{GrossSarkovic2026x}.  Gluing paired sides gives an
+orientable surface, and the chain swaps endpoints of two chords only when the
+genus is preserved.  For fixed genus, the chain is irreducible except for the
+maximal-genus Bolza diagram, and its mixing time is polynomial in $n$.
 
 See \cite{CiglerZeng2011} for a connection with Hermite polynomials and $q$-Fibonacci numbers.
 
