@@ -119,9 +119,11 @@ Given $w=(w_1,\dotsc,w_n) \in W(n,k)$, let
 \[
 \phi(w) \coloneqq (w_n+1,w_1,w_2,\dotsc,w_{n-1}),
 \]
-where the addition is taken modulo $k$.
-Note that $\phi^{\circ n}(w) = w+1$, and hence $\phi$ generates a cyclic
-group of order $nk$.
+where addition cycles through $1,\dotsc,k$.
+After $n$ shifts, every letter has increased by one modulo $k$.
+For $k\geq2$ the order is $nk$. Indeed, a constant word becomes
+constant again only after a whole number of laps, and it takes $k$
+laps to recover the original letter. For $k=1$ the unique word is fixed.
 \end{definition}
 
 \begin{conjecture}[Alexandersson, 2022]
@@ -287,9 +289,11 @@ They introduce \defin{permutoric promotion}\label{permutoricPromotion}, which
 is an operator determined by a permutation $\pi$ in $\symS_n$.
 The role of $\pi$ is to decide in which order to perform certain local toggles.
 
-Permutoric promotion, $\mathrm{TPro}_{\pi}$,
-acts on labelings with order $d(n-d)$ where $d$ is the number of descents of $\pi^{-1}$.
-They show that
+For $n\geq2$ let $d$ count the \emph{cyclic} descents of $\pi^{-1}$.
+We compare $\pi^{-1}(i)$ with $\pi^{-1}(i+1)$ for every $i\in[n]$,
+taking $n+1$ to mean $1$. Thus $1\leq d<n$.
+Permutoric promotion $\mathrm{TPro}_{\pi}$ acts on labelings with order
+$d(n-d)$, and \cite[Thm.~1.3]{DefantMadhukaraThomas2023x} shows that
 \[
  \left(
  \text{Labelings of $P_n$},
