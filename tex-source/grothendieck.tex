@@ -325,7 +325,7 @@ There is an expression for Grothendieck polynomials using
   Category & Schubert \\
   Contains & grothendieckGrassmann | FominKirillov1994grothendieck | scope=Grassmannian permutations \\
   KTheoreticAnalogueOf & stanleySym | FominKirillov1994grothendieck | parameter=beta \\
-  PositiveIn & grothendieckGrassmann | BuchKreschShimozonoTamvakisYong2007 | proof=Hecke insertion; semiring=NN \\
+  PositiveIn & grothendieckGrassmann | BuchKreschShimozonoTamvakisYong2007 | proof=Hecke insertion; scope=beta=1; semiring=NN \\
   SignedIn & schurS | Lascoux2001 \\
 \end{polydata}
 
@@ -378,9 +378,9 @@ conjecture for the Hecke--Grothendieck specialization.
   Symbol   & $\grothendieckStable_\lambda(\xvec)$ \\
   Category & Schubert \\
   Keywords & jacobi-trudi, weyl, operators, cauchy-identity \\
-  SpecializesTo & schurS | FominKirillov1994grothendieck | map=highest degree term \\
+  SpecializesTo & schurS | FominKirillov1994grothendieck | map=beta=0; note=lowest homogeneous component \\
   KTheoreticAnalogueOf & schurS | FominKirillov1994grothendieck | parameter=beta \\
-  PositiveIn & lascouxAtom | Monical2017 | proof=Thm. 1.2; semiring=NN[beta] \\
+  PositiveIn & lascouxAtom | Monical2017,BuciumasScrimshawWeber2020 | proof=Monical Thm. 1.2 and Buciumas--Scrimshaw--Weber Thm. 4.4; semiring=NN[beta] \\
 \end{polydata}
 
 
@@ -414,7 +414,8 @@ In the $\beta$-normalization, the tableau formula of \name{Anders Buch}
 Each entry beyond the first in a box contributes a factor $\beta$.
 At $\beta=-1$ we obtain the signed function $\grothendieckStable_\lambda$.
 At $\beta=1$ all tableaux contribute with positive sign.
-At $\beta=0$ only ordinary tableaux remain, giving $\schurS_\lambda$.
+At $\beta=0$ only ordinary tableaux remain, giving the lowest homogeneous
+component $\schurS_\lambda$.
 
 \begin{example*}[Set-valued tableaux of shape $21$]
 \label{grothendieckTableaux21}
@@ -739,15 +740,17 @@ combinatorial interpretation.
   Year     & 2024 \\
   Symbol   & $G_{\lambda/\mu}(X_\Phi;t)$ \\
   Category & Schubert \\
-  SignedIn & key | Kundu2024x | sign_rule=K-theoretic signs \\
+  SignedIn & key | Kundu2024x | sign_rule=parity of total row excess; proof=Cor. 2 \\
 \end{polydata}
 
 \name{Siddheswar Kundu} \cite{Kundu2024x} studies a flagged refined skew
 stable Grothendieck polynomial $G_{\lambda/\mu}(X_\Phi;t)$. Using a Demazure
 crystal structure on flagged semistandard set-valued tableaux, he obtains an
-expansion of this polynomial in key polynomials. The coefficients carry the
-usual K-theoretic signs, and at $t=0$ the formula recovers the
-Reiner--Shimozono key expansion of flagged skew Schur functions.
+expansion of this polynomial in key polynomials.
+The coefficient of $\tvec^e$ has sign $(-1)^{|e|}$, where $e$ records
+the number of extra entries in each row \cite[Cor.~2]{Kundu2024x}.
+At $\tvec=0$ the formula recovers the Reiner--Shimozono key expansion
+of flagged skew Schur functions.
 
 \subsection[grothendieckHybridWeights]{Hybrid weights for set-valued reverse plane partitions}
 
@@ -821,7 +824,10 @@ fermionic description of flagged skew Grothendieck polynomials
 \name{Anders S. Buch}, \name{Andrew Kresch}, \name{Mark Shimozono},
 \name{Harry Tamvakis}, and \name{Alexander Yong} describe the expansion of
 stable Grothendieck polynomials into Grassmann Grothendieck polynomials
-\cite{BuchKreschShimozonoTamvakisYong2007}.
+\cite[Thm.~1]{BuchKreschShimozonoTamvakisYong2007}. In the $\beta=1$
+normalization the expansion coefficients count increasing tableaux.
+At $\beta=-1$ the coefficient of $\grothendieckStable_\lambda$ carries
+the sign $(-1)^{|\lambda|-\length(w)}$.
 \name{Tomoo Matsumura} expresses flagged Grothendieck polynomials, defined by
 flagged set-valued tableaux, by a Jacobi--Trudi type determinant
 \cite{Matsumura2018}.  The same paper introduces flagged skew Grothendieck
@@ -865,7 +871,7 @@ and the \hyperref[lascouxExitCounts]{exit-count formula}.
   Year     & 1994 \\
   Symbol   & $\grothendieck_{\omega}(x|b)$ \\
   Category & Schubert \\
-  SpecializesTo & grothendieck | FominKirillov1994grothendieck | map=single variables \\
+  SpecializesTo & grothendieck | FominKirillov1994grothendieck | map=b=0 \\
 \end{polydata}
 
 
@@ -943,7 +949,7 @@ graphs \cite{Yeliussizov2019SkewGrothendieck}.
   Category & Schubert \\
   Keywords & jacobi-trudi, weyl, cauchy-identity, tableau, operator \\
   SpecializesTo & schurS | Yeliussizov2017 | map=(a,b)=(0,0) \\
-  SpecializesTo & grothendieckStable | Yeliussizov2017 | map=(a,b)=(0,-1) \\
+  SpecializesTo & grothendieckGrassmann | Yeliussizov2017 | map=(a,b)=(0,-1); scope=classical beta=-1 normalization \\
 \end{polydata}
 
 \name{Damir Yeliussizov} introduces a two-parameter deformation of the stable Grothendieck polynomials,
@@ -990,6 +996,10 @@ They have the same structure constants $c^{\nu}_{\lambda\mu}$ as the usual stabl
 \]
 \end{enumerate}
 
+For fixed $a,b$, the partition-indexed canonical stable functions form a
+topological basis of the degree completion of the ring of symmetric
+functions. The lowest homogeneous component is $\schurS_\lambda$,
+so the change of basis is unitriangular in degree \cite[Sec.~3]{Yeliussizov2017}.
 There is also a skew version, a Weyl-type alternant formula, tableau descriptions,
 and operator descriptions.
 
@@ -1113,12 +1123,14 @@ type rule for canonical stable Grothendieck functions \cite{Kundu2025x}.
   Rating   & 1 \\
   Bib      & LenartMaeno2006 \\
   Year     & 2006 \\
+  Symbol   & $\grothendieck^q_w(\xvec;\yvec)$ \\
   Category & Schubert \\
 \end{polydata}
 
 
 In \cite{LenartMaeno2006}, the authors introduce the
-\defin{quantum double Grothendieck polynomials}\label{quantumDoubleGrothendieckPolynomial}.
+\defin{quantum double Grothendieck polynomials}\label{quantumDoubleGrothendieckPolynomial}
+$\grothendieck^q_w(\xvec;\yvec)$ for $w\in\symS_n$.
 
 \name{Satoshi Naito} and \name{Daisuke Sagaki} prove a Pieri-type
 multiplication formula for quantum Grothendieck polynomials
@@ -1141,8 +1153,7 @@ of the full flag manifold.
   Symbol   & $\grothendieckStable_{\lambda,f}(\xvec|b)$ \\
   Category & Schubert \\
   Generalizes & grothendieckGrassmann | MatsumuraSugimoto2019 \\
-  SpecializesTo & grothendieckDouble | MatsumuraSugimoto2019 | map=forget flags \\
-  SpecializesTo & schurFactorial | MatsumuraSugimoto2019 | map=beta=0 \\
+  SpecializesTo & schurFactorial | MatsumuraSugimoto2019,BiedenharnLouck1989 | map=beta=0 and b_j=1-j; scope=constant flag n \\
 \end{polydata}
 
 
@@ -1160,17 +1171,26 @@ and flag $f$.  This means that the sets in row $i$ may only contain elements
 from $\{1,\dotsc,f_i\}$.
 Furthermore,
 \[
-[x|b]^T \coloneqq \prod_{e\in T} x_{val(e)} \oplus b_{val(e)-r(e)+c(e)}.
+[x|b]^T \coloneqq \prod_{e\in T}
+ \bigl(x_{\operatorname{val}(e)} \oplus b_{\operatorname{val}(e)-r(e)+c(e)}\bigr).
 \]
 For an entry $e$, $\operatorname{val}(e)$ is its value and $r(e),c(e)$
 are its row and column. The operation is $a\oplus b\coloneqq a+b+\beta ab$.
 The row bound and content shift in the second alphabet follow
 \cite[Sec.~2]{MatsumuraSugimoto2019}.
 
-In \cite{MatsumuraSugimoto2019}, the authors give a Jacobi--Trudi type identity
-for flagged factorial Grothendieck polynomials, and
-show that these are equal to \hyperref[grothendieckDouble]{double Grothendieck polynomials}
-for vexillary ($2143$-avoiding) permutations.
+\name{Tomoo Matsumura} and \name{Shogo Sugimoto} give a Jacobi--Trudi identity
+for flagged factorial Grothendieck polynomials \cite{MatsumuraSugimoto2019}.
+For a vexillary ($2143$-avoiding) permutation $w$, their theorem identifies
+the \hyperref[grothendieckDouble]{double Grothendieck polynomial} of $w$ with
+the flagged factorial polynomial of the associated partition $\lambda(w)$
+and flag $f(w)$ \cite[Thm.~4.2]{MatsumuraSugimoto2019}.
+At $\beta=0$ each box has one entry and keeps its row bound.
+Take the constant flag $f=(n,\dotsc,n)$ and set $b_j=1-j$.
+An entry $k$ in box $(i,j)$ now contributes $x_k-k+i-j+1$.
+For fixed $k$ and $i$ these factors give the falling factorial in the
+\hyperref[factorialSchurFunctionDefinition]{factorial Schur polynomial}
+of \cite{BiedenharnLouck1989}.
 \name{Peter L. Guo} and \name{Sophie C. C. Sun} prove Gustafson--Milne and
 Fehér--Némethi--Rimányi type identities for factorial Grothendieck
 polynomials \cite{GuoSun2018x}.  Specializing to \hyperref[schurFunction]{Schur functions} gives a
@@ -1412,13 +1432,13 @@ for the straight-shape functions and derive a Jacobi--Trudi formula
 
 
 \begin{polydata}{grothendieckRefinedDualStable}
-  Name   & Generalized and refined dual stable Grothendieck polynomials \\
+  Name     & Refined dual stable Grothendieck polynomials \\
   Space    & Sym \\
   Basis    & True \\
   Rating   & 1 \\
   Bib      & GalashinGrinbergLiu2016 \\
   Year     & 2016 \\
-  Symbol   & $\grothendieckRefinedDualStable_\lambda(\xvec)$ \\
+  Symbol   & $\grothendieckRefinedDualStable_\lambda(\xvec;\tvec)$ \\
   Category & Schur \\
   Keywords & schur-positive
 \end{polydata}
@@ -1434,6 +1454,11 @@ The authors define them as
 where $ev(T)_i$ is the number of columns containing $i$, and $b(T)_j$ is the
 number of boxes in row $j$ whose entry is equal to the entry in the box
 immediately below it.
+The functions are symmetric in $\xvec$ with coefficients in the row
+parameters \cite[Thm.~5]{GalashinGrinbergLiu2016}. The terms of highest
+$\xvec$-degree come from tableaux with no vertical equalities and sum to
+$\schurS_\lambda(\xvec)$, so the straight functions form a basis over
+$\setZ[t_1,t_2,\dotsc]$.
 
 \subsection[grothendieckDualDescentWeights]{The generalized dual family and its descent weights}
 

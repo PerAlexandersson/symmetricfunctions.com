@@ -22,8 +22,8 @@ The stable-limit ring and its single-alphabet basis have a separate page on
   Space    & All \\
   Basis    & True \\
   Rating   & 2 \\
-  Bib      & FominKirillov1996 \\
-  Year     & 1996 \\
+  Bib      & BilleyHaiman1995,FominKirillov1996 \\
+  Year     & 1995 \\
   Symbol   & $\schubert^B_\omega(\xvec)$ \\
   Category & Schubert \\
   Keywords & divided-difference \\
@@ -37,6 +37,10 @@ combinatorial analogues of Schubert polynomials in type $B$ and
 
 Divided difference formulas for Schubert polynomials in types $B$, $C$ and $D$ were
 introduced by \name{Sara Billey} and \name{Mark Haiman} \cite{BilleyHaiman1995}.
+For each type separately, the polynomials indexed by the corresponding
+infinite Weyl group form a basis over $\setQ$ of the polynomial ring in
+the ordinary variables and the odd power sums in a second alphabet
+\cite[Thm.~1]{BilleyHaiman1995}.
 See also \name{Sara Billey}'s PhD thesis on Schubert polynomials for classical groups \cite{Billey1994Thesis}.
 
 Type $B$, $C$ and $D$ double Schubert polynomials are defined in \cite{IkedaMihalceaNaruse2011}.
@@ -60,15 +64,18 @@ complementing the divided-difference definitions in types $B$, $C$, and $D$.
   Rating   & 1 \\
   Bib      & LenartSottile2003 \\
   Year     & 2003 \\
+  Symbol   & $\schubert_{w/u}(\xvec)$ \\
   Category & Schubert \\
-  Contains & schubert | LenartSottile2003 | scope=trivial skewing permutation \\
+  Contains & schubert | LenartSottile2003 | scope=outer permutation w_0 \\
   PositiveIn & schubert | LenartSottile2003 \\
 \end{polydata}
 
 \name{Cristian Lenart} and \name{Frank Sottile} define skew Schubert
-polynomials in \cite{LenartSottile2003}. They prove that these polynomials
-expand positively in the ordinary Schubert basis and give a formula for
-the monomial expansion.
+polynomials $\schubert_{w/u}(\xvec)$ in \cite{LenartSottile2003}.
+When the outer permutation is the longest element $w_0$, the skew
+polynomial $\schubert_{w_0/u}$ is the ordinary polynomial $\schubert_u$.
+They prove that skew Schubert polynomials expand positively in the ordinary
+Schubert basis and give a formula for the monomial expansion.
 \name{Harry Tamvakis} gives tableau formulas for skew Schubert polynomials
 \cite{Tamvakis2023}, including formulas in classical types.
 
@@ -112,6 +119,13 @@ interpretation of the insertion algorithms of \name{Daoji Huang} and
   Keywords & back-stable,double,schubert \\
 \end{polydata}
 
+The back stable double Schubert polynomials
+$\overleftarrow{\schubert}_\omega(\xvec;\avec)$ are indexed by finitely
+supported permutations of $\setZ$. They form a basis over $\setQ[\avec]$
+of the back stable double ring
+$\Lambda(\xvec\Vert\avec)\otimes_{\setQ[\avec]}\setQ[\xvec,\avec]$,
+where $\Lambda(\xvec\Vert\avec)$ is the algebra of double symmetric functions
+\cite[Thm.~4.7]{LamLeeShimozono2018x}.
 The single-alphabet basis, its ambient ring, and stable specializations are
 described under \hyperref[backStableSchubert]{back stable Schubert polynomials}.
 
@@ -138,6 +152,10 @@ Setting $\yvec=0$ leaves $x_1(x_1+x_2+x_3)$, the
 \hyperref[schubertOperators2143]{ordinary Schubert polynomial}.
 
 
+The top component in the $\xvec$-variables is the ordinary Schubert
+polynomial. By triangularity, the double polynomials indexed by
+$\symS_\infty$ form a basis of $\setZ[\xvec,\yvec]$ over $\setZ[\yvec]$.
+
 The double Schubert polynomials generalize the double Schur polynomials, and
 the \hyperref[schurFactorial]{factorial Schur polynomials} are obtained from
 the Grassmannian double Schur subfamily by specializing the coefficient
@@ -146,22 +164,27 @@ alphabet \cite{ChenLiLouck2002}.
 \begin{polydata}{schubertEnriched}
   Name     & Enriched Schubert polynomials \\
   Space    & All \\
-  Basis    & False \\
+  Basis    & True \\
   Rating   & 1 \\
   Bib      & AndersonFulton2021x \\
   Year     & 2021 \\
+  Symbol   & $\schubert^{\mathrm{en}}_w(c,x,\eta)$ \\
   Category & Schubert \\
   Keywords & enriched,double,back-stable,type-C,schubert \\
   SpecializesTo & schubertDouble | AndersonFulton2021x | map=$c_i=0$ and Anderson--Fulton $\eta_j=-y_j$ \\
   SpecializesTo & schubertBackStableDouble | AndersonFulton2021x | scope=$c$-variables specialized to power series \\
-  SpecializesTo & schubertBCD | AndersonFulton2021x | scope=$c$-variables specialized to Schur $Q$-polynomials, type $C$ double case \\
+  SpecializesTo & schubertBCD | AndersonFulton2021x | scope=type $C$ double case for permutations fixing all nonpositive indices \\
 \end{polydata}
 
 \name{David Anderson} and \name{William Fulton} construct enriched type $A$
-Schubert polynomials with coefficients in a polynomial ring
-\cite{AndersonFulton2021x}.  Specializations recover double Schubert
-polynomials, back-stable double Schubert polynomials, and type $C$ double
-Schubert polynomials.  \name{David Anderson} also studies Schubert
+Schubert polynomials $\schubert^{\mathrm{en}}_w(c,x,\eta)$ indexed by finitely
+supported permutations of $\setZ$ \cite{AndersonFulton2021x}.
+They give a basis of $\setZ[c,x,\eta]$ over $\setZ[\eta]$
+\cite[Prop.~5.1]{AndersonFulton2021x}. Specializations recover double Schubert
+polynomials and back stable double Schubert polynomials. The type $C$ double
+specialization applies when $w$ fixes all nonpositive indices
+\cite[Thm.~12.1]{AndersonFulton2021x}.
+\name{David Anderson} also studies Schubert
 polynomials through infinite-dimensional \hyperref[flagVarietyDefinition]{flag varieties} and degeneracy loci
 \cite{Anderson2025}, including positivity in equivariant coproduct and
 back-stable/enriched Schubert expansions.
@@ -241,10 +264,10 @@ formula to the longest permutation.
 \begin{polydata}{schubertAffine}
   Name     & Affine Schubert polynomials \\
   Space    & All \\
-  Basis    & No \\
+  Basis    & True \\
   Rating   & 1 \\
-  Bib      & Lam2006Schubert \\
-  Year     & 2006 \\
+  Bib      & Lam2006Schubert,Lee2015 \\
+  Year     & 2015 \\
   Symbol   & $\widetilde{\schubert}_w$ \\
   Category & Schubert \\
   Keywords & affine, schubert \\
@@ -254,10 +277,11 @@ formula to the longest permutation.
 \end{polydata}
 
 
-\name{Thomas Lam} introduced affine Schubert polynomials
-\cite{Lam2006Schubert}. They are indexed by affine permutations.
-\name{Seung Jin Lee} gives a definition in terms of divided difference
-operators \cite{Lee2015}.
+\name{Thomas Lam} identifies affine Schur functions with Schubert classes
+of the affine Grassmannian \cite{Lam2006Schubert}. For the full affine
+flag variety, \name{Seung Jin Lee} defines affine Schubert polynomials
+indexed by affine permutations using divided difference operators
+\cite{Lee2015}.
 
 Fix $n$ and set
 \[
@@ -295,7 +319,9 @@ homogeneous element of $R_n$ satisfying
   \qquad
   \widetilde{\schubert}_{\mathrm{id}}=1
 \]
-for all $i\in\setZ/n\setZ$ \cite[Thm.~1.2]{Lee2015}.  The projection
+for all $i\in\setZ/n\setZ$. For fixed $n$, these polynomials form a
+basis of $R_n$ corresponding to the Schubert basis of the affine flag
+variety \cite[Thm.~1.2]{Lee2015}. The projection
 $x_i\mapsto 0$ gives the \hyperref[affineStanleySymmetricFunction]{affine Stanley symmetric function}, while the projection
 $p_j\mapsto 0$ gives the ordinary Schubert polynomial for finite permutations
 \cite[Thm.~1.3]{Lee2015}.
@@ -404,7 +430,10 @@ and gives explicit formulas for noncrossing clans.
 
 The quantum Schubert polynomials $\schubert^q_\omega(\xvec)$
 are deformations of the Schubert polynomials by a vector $q=(q_1,\dotsc,q_{n-1})$.
-These were introduced in \cite{FominGelfandPostnikov1997}.
+For $\omega\in\symS_n$, they represent the Schubert classes in the
+small quantum cohomology of the complete flag variety. These classes
+form a basis over $\setZ[q_1,\dotsc,q_{n-1}]$
+\cite{FominGelfandPostnikov1997}.
 
 Recall the \hyperref[schubertAsSumOfElementary]{formula}
 that expresses the Schubert polynomials as sums of products of
@@ -521,17 +550,22 @@ with a detailed analysis of the quantum Bruhat order.
 \end{polydata}
 
 
-The double quantum Schubert polynomials were introduced by
-\name{Anatoly Kirillov} and \name{Toshiaki Maeno}
-\cite{KirillovMaeno2000}.
+\name{Anatol Kirillov} and \name{Toshiaki Maeno} introduce quantum
+double Schubert polynomials as representatives of the Schubert basis
+in equivariant quantum cohomology \cite{KirillovMaeno2000}.
+We use their sign convention for the second alphabet. For $n=2$,
+$\schubert^q_{21}(\xvec;\yvec)=x_1+y_1$, whereas our
+\hyperref[schubertDouble]{ordinary double Schubert polynomial} is
+$x_1-y_1$. Thus to recover the ordinary double polynomials we set
+$q_i=0$ and replace $\yvec$ by $-\yvec$.
 
 
 \subsection[schubertQuantumDoubleCauchyIdentity]{Cauchy identity}
 
-Kirillov and Maeno give the following Cauchy identity for quantum
-double Schubert polynomials \cite{KirillovMaeno2000}.
+In the Cauchy identity of Kirillov and Maeno, only the first factor
+in each summand is quantum \cite{KirillovMaeno2000}.
 \[
-\sum_{\omega \in \symS_n} \schubert^q_\omega(\xvec) \schubert^q_{\omega \omega_0}(\yvec)
+\sum_{\omega \in \symS_n} \schubert^q_\omega(\xvec) \schubert_{\omega \omega_0}(\yvec)
 = \schubert^q_{\omega_0}(\xvec;\yvec)
 \]
 
@@ -549,20 +583,32 @@ double Schubert polynomials \cite{KirillovMaeno2000}.
   Symbol   & $\schubert_w(c;d)$ \\
   Category & Schubert \\
   Keywords & schubert \\
-  SpecializesTo & schubert | Fulton1999 \\
+  SpecializesTo & schubert | Fulton1999 | map=set the second Chern alphabet to zero and specialize the first to elementary symmetric polynomials \\
 \end{polydata}
 
 
-The universal Schubert polynomials were introduced by \name{William Fulton}
-\cite{Fulton1999} and
-generalize the (double) quantum Schubert polynomials.
-
-
-The double universal Schubert polynomials are defined via
+\name{William Fulton} introduces universal Schubert polynomials
+\cite{Fulton1999}. For $w\in\symS_{n+1}$, the single polynomials
+$\schubert_w(c)$ form a basis of the free $\setZ$-module spanned by
+\[
+ c_{i_1}(1)\dotsm c_{i_n}(n),
+ \qquad 0\leq i_j\leq j,\qquad c_0(j)=1
+\]
+\cite[Lemma~2.1 and Prop.~2.2]{Fulton1999}.
+With a second set of variables $d_i(j)$, we define
 \begin{equation*}
- \schubert_w(c;d) = \sum_{u,v} (-1)^{\length(v)}\schubert_u(c) \schubert_v(d)
+ \schubert_w(c;d) =
+ \sum_{\substack{v^{-1}u=w\\\length(u)+\length(v)=\length(w)}}
+ (-1)^{\length(v)}\schubert_u(c)\schubert_v(d).
 \end{equation*}
-as for \hyperref[schubertDoubleGiambelliFormula]{double Schubert polynomials}.
+This follows the convention for
+\hyperref[schubertDoubleGiambelliFormula]{double Schubert polynomials}
+\cite[Eq.~(10)]{Fulton1999}.
+Setting the positive-degree $d_i(j)$ to zero and taking $c_i(j)$ to be the
+$i$th elementary symmetric polynomial in $x_1,\dotsc,x_j$ gives the ordinary
+Schubert polynomial. The term $v=\mathrm{id}$ is $\schubert_w(c)$.
+Every other term has $\length(u)\lt\length(w)$, so the double polynomials
+give a basis of the same module after extending scalars to $\setZ[d]$.
 
 
 \section[schubertTwisted]{Twisted Schubert polynomials}
@@ -570,7 +616,7 @@ as for \hyperref[schubertDoubleGiambelliFormula]{double Schubert polynomials}.
 \begin{polydata}{schubertTwisted}
   Name     & Twisted Schubert polynomials \\
   Space    & All \\
-  Basis    & Yes \\
+  Basis    & False \\
   Rating   & 1 \\
   Bib      & Liu2019 \\
   Year     & 2019 \\
@@ -580,8 +626,13 @@ as for \hyperref[schubertDoubleGiambelliFormula]{double Schubert polynomials}.
 \end{polydata}
 
 The \defin{twisted Schubert polynomials}\label{twistedSchubertPolynomial}
-are defined via $\tilde{\schubert}_{\omega_0}=x_1^{n-1} x_2^{n-2}\dotsm x_{n-1}$,
-and the recursion $\tilde{\schubert}_{\omega s_i}= (s_i + \partial_i)\tilde{\schubert}_{\omega}$.
+for $\omega\in\symS_n$ start from the longest-element polynomial
+$\tilde{\schubert}_{\omega_0}=x_1^{n-1} x_2^{n-2}\dotsm x_{n-1}$
+and use the recursion
+$\tilde{\schubert}_{\omega s_i}=(s_i+\partial_i)\tilde{\schubert}_{\omega}$
+when $\omega(i)\gt\omega(i+1)$.
+The lowest homogeneous component is the ordinary Schubert polynomial
+$\schubert_\omega$ \cite[Sec.~4.3]{Liu2019}.
 
 It was proved in \cite{Liu2019} that these are positive in the monomial basis.
 This appears to be an early reference that explicitly defines these polynomials.
