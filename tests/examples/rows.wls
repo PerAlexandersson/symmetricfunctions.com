@@ -24,5 +24,12 @@ fromRows = HarmonicNumber[40] + Sum[
 If[linear =!= fromRows, Exit[1]];
 cases = Join[stories,words,{<|"id" -> "comb20","input" -> {20},
   "values" -> <|"linear" -> {Numerator[linear],Denominator[linear]}|>|>}];
+(* Transfer one step from each possible height. Rows index starting heights. *)
+step[weight_] := IdentityMatrix[3] + DiagonalMatrix[weight, 1];
+height = First[MatrixPower[step[{1, 5}], 2]];
+column = First[step[{1, 1}].step[{5, 5}]];
+minor = Det[ToeplitzMatrix[height[[{2, 3}]], height[[{2, 1}]]]];
+AppendTo[cases, <|"id" -> "paths", "input" -> {2, 1, 5},
+  "values" -> <|"height" -> height, "column" -> column, "minor" -> minor|>|>];
 If[Export["wolfram.json", <|"version" -> $Version, "cases" -> cases|>, "RawJSON"] === $Failed, Exit[1]];
 Exit[0];

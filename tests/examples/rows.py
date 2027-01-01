@@ -14,7 +14,7 @@ def require(text, *tokens):
             raise ValueError(f"expected a single {token!r} in the row example")
 
 
-def extract(story, stirling):
+def extract(story, stirling, paths):
     page = Page(story, "array")
     recurrence = page.after("researchStoryLinrec")
     require(recurrence, r"p_n(q)=p_{n-1}(q)+3qp_{n-2}(q)-2qp_{n-3}(q)",
@@ -41,4 +41,15 @@ def extract(story, stirling):
     require(text, r"P_0(t)=1", r"B_1=1/2", r"[m]L_n(m)=n+\sum_{j=1}^n\frac{B_j}{j}")
     n, a, b = match(r"For\\\(n=(\d+)\\\)thelinearcoefficientis\\\((-?\d+)/(\d+)\.", text)
     cases.append({"id": "comb20", "input": [int(n)], "values": {"linear": [int(a), int(b)]}})
+    block = Page(paths).after("pfPathWeights", "pfSchurJacobiTrudi")
+    require(block, r"weight\(5\)ifitstartsatheight\(1,\)",
+            r"weight\(5\)ifitsstartinghorizontalcoordinateis\(1,\)",
+            r"\begin{vmatrix}2&1\\5&2\end{vmatrix}",
+            r"1+6t+5t^2=(1+t)(1+5t)")
+    height = match(r"therow\\\(\((\d+),(\d+),(\d+),0,\\dotsc\)", block)
+    column = match(r"therow\\\(\((\d+),(\d+),(\d+)\)\\\)", block)
+    minor, = match(r"\\end\{vmatrix\}=(-?\d+)", block)
+    cases.append({"id": "paths", "input": [2, 1, 5],
+                  "values": {"height": list(map(int, height)),
+                             "column": list(map(int, column)), "minor": int(minor)}})
     return cases

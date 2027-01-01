@@ -88,7 +88,9 @@ ultra-log-concavity in the actual degree, as well as products for disjoint
 unions and ordinal sums. Use `--suite ssyt` for principal specializations,
 descent polynomials and a skew Ehrhart numerator. Use `--suite rows` for
 the recurrence in Research stories, the Stirling permutation table and the
-linear Ehrhart coefficient of the comb at $n=20$. Use `--suite statistics`
+linear Ehrhart coefficient of the comb at $n=20$. This suite also checks
+how the row of a two-step path changes when a weight depends on the
+starting column of a rise instead of its height. Use `--suite statistics`
 for big descents, long cycles, matchings and acyclic orientations.
 Use `--suite coefficients` for the Jack Pieri rules, the shifted Jack
 download, the base-14 simplex and the missing plethysm monomial.

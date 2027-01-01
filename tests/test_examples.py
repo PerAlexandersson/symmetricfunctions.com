@@ -252,22 +252,35 @@ class TriangleExamples(unittest.TestCase):
         cls.story = (site / cls.fixture["page"]).read_text()
         cls.stirling = (site / cls.fixture["related"][0]).read_text()
 
+        cls.paths = (site / cls.fixture["related"][1]).read_text()
+
+    def test_path_weight_coordinate(self):
+        for old, new, field in [("1,2,5,0", "1,3,5,0", "height"),
+                               ("1,6,5", "1,7,5", "column"),
+                               (r"\end{vmatrix}=-1", r"\end{vmatrix}=1", "minor")]:
+            with self.subTest(field=field):
+                wrong = self.paths.replace(old, new)
+                self.assertNotEqual(wrong, self.paths)
+                actual = rows.extract(self.story, self.stirling, wrong)
+                with self.assertRaisesRegex(ValueError, "paths.*" + field):
+                    compare({"printed": actual, "reviewed": self.fixture["cases"]}, self.fixture)
+
     def test_story_polynomial(self):
         wrong = self.story.replace("351 q^5", "352 q^5", 1)
         self.assertNotEqual(wrong, self.story)
         with self.assertRaisesRegex(ValueError, "disagree"):
-            rows.extract(wrong, self.stirling)
+            rows.extract(wrong, self.stirling, self.paths)
 
     def test_stirling_coefficient(self):
         wrong = self.stirling.replace("4400", "4401", 1)
         self.assertNotEqual(wrong, self.stirling)
-        actual = rows.extract(self.story, wrong)
+        actual = rows.extract(self.story, wrong, self.paths)
         with self.assertRaisesRegex(ValueError, "stirling6.*coefficients"):
             compare({"printed": actual, "reviewed": self.fixture["cases"]}, self.fixture)
 
     def test_comb_coefficient(self):
         wrong = self.stirling.replace("-22354369153", "22354369153")
-        actual = rows.extract(self.story, wrong)
+        actual = rows.extract(self.story, wrong, self.paths)
         with self.assertRaisesRegex(ValueError, "comb20.*linear"):
             compare({"printed": actual, "reviewed": self.fixture["cases"]}, self.fixture)
 
@@ -275,7 +288,7 @@ class TriangleExamples(unittest.TestCase):
         wrong = self.stirling.replace("P_n(t)/t", "P_n(t)", 1)
         self.assertNotEqual(wrong, self.stirling)
         with self.assertRaisesRegex(ValueError, "expected a single"):
-            rows.extract(self.story, wrong)
+            rows.extract(self.story, wrong, self.paths)
 
 
 class StatisticExamples(unittest.TestCase):

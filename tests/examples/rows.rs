@@ -65,5 +65,28 @@ fn main() {
     }
     assert_eq!(comb_linear(1), [3, 2]);
     cases.push(json!({"id":"comb20","input":[20],"values":{"linear":comb_linear(20)}}));
+    // Each bit chooses a rising step. Its weight depends either on
+    // the number of earlier rises or on the number of earlier steps.
+    let mut height = [0; 3];
+    let mut column = [0; 3];
+    for mask in 0..4 {
+        let (mut h, mut a, mut b) = (0, 1, 1);
+        for x in 0..2 {
+            if mask & (1 << x) != 0 {
+                if h == 1 {
+                    a *= 5;
+                }
+                if x == 1 {
+                    b *= 5;
+                }
+                h += 1;
+            }
+        }
+        height[h] += a;
+        column[h] += b;
+    }
+    let minor = height[1] * height[1] - height[0] * height[2];
+    cases.push(json!({"id":"paths","input":[2,1,5],
+        "values":{"height":height,"column":column,"minor":minor}}));
     println!("{}", json!(cases));
 }
