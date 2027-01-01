@@ -4,10 +4,30 @@ about graph polynomials, recurrences and Schur positivity.}
 
 \section[personalMinorProblems]{Open Problems}
 
-Here are some open problems related to my research in algebraic combinatorics.
-The separate list of \hyperref[realrootedOpenProblems]{open problems on
-real-rootedness} includes several of my conjectures on real-rootedness
-and interlacing.
+These are questions from my research in algebraic combinatorics.
+I have kept solved cases next to the questions they help answer.
+
+\begin{itemize}
+\item Graphs and matroids. Which polynomials
+\hyperref[recognizingGraphPolynomials]{count matchings or independent sets}?
+What changes with \hyperref[signedIndependencePolynomials]{signed vertices}
+or \hyperref[openBalancedMatroidArrays]{balanced arrays}?
+\item Tableaux and permutations. Can we realize
+\hyperref[kostkaLatticeRealization]{stretched Kostka counts} by a lattice
+polytope, prove \hyperref[schurPositive]{Schur positivity for border strips},
+or read \hyperref[schubertCharge]{charge on pipe dreams}?
+\item Recurrences. Is the \hyperref[recurrenceRealRootedLocus]{parameter set}
+semialgebraic? Can we \hyperref[decidingRecurrenceRealRootedness]{decide
+real-rootedness} for every term?
+\item Enumeration. Compare \hyperref[qInequality]{products of $q$-binomials}
+or count \hyperref[intersections]{intersections of line segments}.
+\end{itemize}
+
+See also the \hyperref[realrootedOpenProblems]{open problems on
+real-rootedness} and the \hyperref[staircaseSchurRoots]{solution for
+staircase Schur polynomials}. To share a calculation or a proof, link
+to the question by its heading and follow the
+\hyperref[aiResearchSharing]{contribution guidelines}.
 
 
 \subsection[recognizingGraphPolynomials]{Which polynomials come from graphs?}
@@ -23,11 +43,19 @@ $\mu_G(t)$? How does the answer change if we require $G$ to be a
 $I(G,t)$ of unit interval graphs?
 \end{enumerate}
 
-We seek criteria in terms of the coefficients. In both cases a finite
-search suffices. If $m$ is the coefficient of $t$, a graph with matching
-polynomial $f$ has $m$ edges and hence at most $2m$ vertices after we
-discard isolated vertices. A graph with independence polynomial $f$
-has exactly $m$ vertices.
+We seek criteria on the coefficients that characterize all such
+polynomials. We can already decide whether a given $f$ occurs by finite
+search. Write $m=[t]f(t)$. A matching polynomial with this coefficient
+comes from a graph with $m$ edges. Discarding isolated vertices preserves
+the polynomial and leaves at most $2m$ vertices. For an independence
+polynomial the graph has exactly $m$ vertices. Thus we can enumerate
+the candidate graphs and compare their polynomials with $f$.
+
+The quadratic coefficient gives a first test. Out of the $\binom m2$
+pairs of edges, exactly $[t^2]f(t)$ are disjoint in a matching
+realization. In an independence realization the same coefficient counts
+nonadjacent vertex pairs, so the graph must have
+$\binom m2-[t^2]f(t)$ edges.
 
 In both cases $f$ must be real-rooted. This holds for matching polynomials
 in general and for independence polynomials of
@@ -35,7 +63,9 @@ in general and for independence polynomials of
 graphs \cite{HeilmannLieb1972,ChudnovskySeymour2007}.
 The polynomial $1+10t+20t^2+10t^3+t^4$ is the independence polynomial
 of a unit interval graph, but no simple graph has this matching polynomial.
-See \hyperref[narayanaMatchingProof]{Narayana polynomials and matchings}.
+The \hyperref[narayanaMatchingProof]{Narayana classification} on this
+site gives the matching obstruction for this polynomial and all
+subsequent members of the family.
 
 
 \subsection[signedIndependencePolynomials]{How many negative vertices do we need?}
@@ -100,27 +130,35 @@ The \hyperref[kostkaNegativeLinear]{negative linear coefficient} in
 
 \subsection[openBalancedMatroidArrays]{Balanced arrays on matroids}
 
-Let $M$ be a \hyperref[matroidDefinition]{matroid} on a nonempty finite set.
-Choose $n$ independent sets of $M$, in order and with repetitions allowed.
-Let $a_k$ count the choices in which every element occurs exactly $k$ times.
+Must every \hyperref[balancedMatroidArray]{balanced array polynomial}
+$P_{M,n}(q)$ have only real zeros? Let $M$ be a matroid on a nonempty
+finite set and $n\geq1$. Choose $n$ independent sets in order, allowing
+repetitions. The coefficient of $q^k$ counts the lists in which every
+element of $M$ occurs exactly $k$ times.
 
-Does $\sum_{k=0}^n a_k q^k$ always have only real zeros?
-For a \hyperref[graphicMatroid]{graphic matroid}, we are counting lists
-of forests in which every edge occurs equally often.
+For a \hyperref[graphicMatroid]{graphic matroid} the independent sets
+are forests. Start with two forests of $K_4$. If each edge occurs once,
+what can the first forest be? The
+\hyperref[matroidArraysQuestion]{worked example} counts the possibilities.
 
-The \hyperref[balancedArraysProof]{uniform matroid case} is settled.
-See \hyperref[balancedMatroidArrays]{balanced arrays on matroids}
-for examples, partial results and the stronger interleaving question.
+The \hyperref[balancedArraysProof]{uniform matroid proof} also gives
+interleaving for consecutive values of $n$. Both properties pass to
+\hyperref[matroidArraysDirectSum]{direct sums}. The
+\hyperref[matroidArraysQuadratic]{degree-two argument} proves
+real-rootedness. The general question remains open even for
+\hyperref[transversalMatroids]{transversal matroids}.
+See the \hyperref[matroidArraysProgress]{proposed extensions} for
+the cases treated in unpublished notes.
 
 
 \subsection[recurrenceRealRootedLocus]{Real-rootedness for every term of a recurrence}
 
 Fix an order $1\leq q\leq k$ and a degree bound $d\geq 0$.
 Choose initial polynomials $F_0,\dotsc,F_{q-1}$ and coefficients
-$a_1,\dotsc,a_q$ in $\setR[t]$, all of degree at most $d$. Set
+$a_1,\dotsc,a_q$ in $\setR[t]$, all of degree at most $d$.
+For $n\geq q$ set
 \[
-  F_n(t)=\sum_{j=1}^q a_j(t) F_{n-j}(t)
-  \qquad (n\geq q).
+  F_n(t)=\sum_{j=1}^q a_j(t) F_{n-j}(t).
 \]
 The bound $d$ applies only to the initial polynomials and the recurrence
 coefficients. For each order separately, we identify the input with
@@ -153,8 +191,9 @@ This infinite discrete set cannot be semialgebraic, since every
 semialgebraic subset of the real line is a finite union of intervals and points.
 \end{proof}
 
-What if the initial polynomials and recurrence coefficients all have
-degree at most one? For which orders is the resulting set semialgebraic?
+The example uses a quadratic initial polynomial. What if the initial
+polynomials and recurrence coefficients all have degree at most one?
+For which orders is the resulting set semialgebraic?
 
 \subsection[decidingRecurrenceRealRootedness]{Can we decide real-rootedness for all indices?}
 
@@ -166,6 +205,13 @@ For an input with a term that is neither zero nor real-rooted, testing
 successive nonzero terms by
 \hyperref[sturmRootCounting]{Sturm's theorem} will eventually reveal
 a nonreal zero. How can we recognize the cases where the answer is yes?
+
+The \hyperref[recurrencePositivityProblem]{Positivity Problem} gives
+a necessary test for any proposed algorithm. A
+\hyperref[recurrenceEffectiveBKW]{dominant pair} can give a finite
+test under additional hypotheses. For a
+\hyperref[nonlinearRecurrenceRealRootedness]{fixed nonlinear recurrence}
+we can prove undecidability.
 
 \subsubsection[recurrencePositivityProblem]{The Positivity Problem}
 
@@ -240,7 +286,7 @@ are all terms real-rooted? This holds even under the promise that
 every term is a monic quadratic with strictly positive integer coefficients.
 \end{proposition}
 
-\begin{proof}
+\begin{proof*}
 We use the comparison construction of \name{Marcel Moosbrugger}
 \cite[Thm.~1 and Cor.~2]{Moosbrugger2026x}. It gives a fixed polynomial
 map $G$ on nonnegative integer vectors and two fixed coordinates $x,y$.
@@ -249,7 +295,10 @@ it is undecidable whether $x\leq y$ at every step of its orbit.
 
 We first encode a comparison by a quadratic. Put
 \[
- Q(x,y)=(t+y+2)^2+2(x-y)-1.
+ \begin{aligned}
+ Q(x,y)={}&(t+y+2)^2\\
+           &+2(x-y)-1.
+ \end{aligned}
 \]
 Its constant term is $y^2+2y+2x+3$ and its discriminant is
 $4(2y-2x+1)$. Thus it is real-rooted precisely when $x\leq y$.
@@ -277,17 +326,17 @@ an integer polynomial $R_j$ in the $L$ entries of $A(v)$.
 To use a single recurrence at every index, we need to recognize the
 start of a block. In a concatenation of blocks put
 \[
- D_p=(F_{p+1}-F_p)(F_{p+2}-F_{p+3}).
+ D_p=(F_{p+1}\!-\!F_p)(F_{p+2}\!-\!F_{p+3}).
 \]
 At a block start $D_p=1$. Elsewhere $D_p=0$, since four consecutive
 entries can differ from $B$ in both the first pair and the last pair
 only at the two markers in positions $0$ and $3$.
 
 Use two copies of the initial block as input. For $n\geq 2L$ set
-$p_j=n-L-j$ and use the single recurrence
+$p_j=n-L-j$. Write $W_p=(F_p,\dotsc,F_{p+L-1})$ for the
+length-$L$ window starting at $p$. Use the single recurrence
 \[
- F_n=\sum_{j=0}^{L-1}D_{p_j}
- R_j(F_{p_j},\dotsc,F_{p_j+L-1}).
+ F_n=\sum_{j=0}^{L-1}D_{p_j}R_j(W_{p_j}).
 \]
 All indices on the right are among the previous $2L$ positions.
 If $n$ is in position $j$ of its block, then $p_j$ is the start of
@@ -295,7 +344,7 @@ the preceding block. Only the corresponding term survives, so the
 recurrence applies $R_j$ to that block. Induction gives the
 blocks for $v,v,G(v),G^2(v),\dotsc$. The comparison entries are all
 real-rooted exactly when the orbit satisfies every comparison.
-\end{proof}
+\end{proof*}
 
 
 \subsection[qInequality]{A $q$-generalization of an inequality}
@@ -310,7 +359,10 @@ This suggests the following $q$-analogue.
 \begin{conjecture}[Alexandersson, 2019]
 Suppose $a,b,j,k$ are nonnegative integers with $k\geq j$. Then
 \[
-q^{kab \binom{j}{2}} \qbinom{ka+kb}{ka}_q^j -  q^{jab \binom{k}{2}} \qbinom{ja+jb}{ja}_q^k
+\begin{aligned}
+ &q^{kab \binom{j}{2}} \qbinom{ka+kb}{ka}_q^j\\
+ &\quad -q^{jab \binom{k}{2}} \qbinom{ja+jb}{ja}_q^k
+\end{aligned}
 \]
 is a polynomial in $\setN[q]$.
 \end{conjecture}
@@ -321,33 +373,56 @@ includes my proof sketch for the case where $j$ divides $k$.
 
 \subsection[schurPositive]{A Schur-positive expansion?}
 
-Let $\BST(\lambda,\mu)$ be the set of border-strip tableaux of shape $\lambda$
-and strip-sizes $\mu$.
-Define
+Let $\lambda\vdash n$. Is the following symmetric function
+\hyperref[schurPositivity]{Schur-positive}?
 \[
-T_\lambda(\xvec) \coloneqq \sum_{\mu} |\BST(\lambda,\mu)| \powerSum_\mu(\xvec).
+T_\lambda(\xvec) \coloneqq
+ \sum_{\mu\vdash n} |\BST(\lambda,\mu)| \powerSum_\mu(\xvec).
 \]
-Show that $T_\lambda(\xvec)$ is \hyperref[schurPositivity]{Schur-positive}.
-Note the close resemblance with the usual power-sum expansion of Schur polynomials.
-
-\href{https://mathoverflow.net/questions/353150/schur-positive-expression-involving-border-strip-tableaux}{See this MO-post also}
+Here $\BST(\lambda,\mu)$ is the set of
+\hyperref[borderStripTableauxDefinition]{border-strip tableaux}
+of shape $\lambda$ and strip sizes $\mu$.
+Compare the \hyperref[murnaghanNakayamaRule]{Murnaghan--Nakayama rule}.
+We count every tableau with weight one and omit the denominator $z_\mu$.
+In my \href{https://mathoverflow.net/questions/353150/schur-positive-expression-involving-border-strip-tableaux}{2020 MathOverflow question}
+I reported checks through $n=8$.
 
 
 \subsection[schubertCharge]{Schubert charge}
 
-For a Grassmannian permutation, the Schubert polynomial is a Schur
-polynomial. How can we describe \hyperref[chargeStatistic]{charge or cocharge}
-on the corresponding \hyperref[pipeDream]{pipe dreams} using the
-tableau model? Does the statistic extend to pipe dreams for arbitrary
-permutations?
+Can we read \hyperref[chargeStatistic]{charge or cocharge} directly
+from the crosses of a reduced \hyperref[pipeDream]{pipe dream}?
+Start with a \hyperref[grassmannianPermutation]{Grassmannian permutation}
+$w$ with descent $k$. Its Schubert polynomial is
+$\schurS_{\lambda(w)}(x_1,\dotsc,x_k)$. A weight-preserving bijection
+with semistandard tableaux therefore lets us transfer a statistic to
+pipe dreams. We seek a rule in terms of the pipe dream itself.
+
+For a first test, take $k=3$ and $\lambda(w)=(4,2,1)$. List the reduced
+pipe dreams with $3,2,2$ crosses in the first three rows, respectively.
+Compare them with the \hyperref[schur421]{two tableaux of weight $(3,2,2)$}
+and compute \hyperref[computingKostkaFoulkes]{their charges}.
+Can we obtain the same distribution directly from the crossings?
+Does the rule extend to arbitrary permutations?
 
 
+\subsection[intersections]{Counting intersections of line segments}
 
-\subsection[intersections]{Combinatorial characterization of interval intersections}
+Choose two disjoint sets of $n$ points $A_1,\dotsc,A_n$ and
+$B_1,\dotsc,B_n$ in the plane. For each permutation $\pi$, join
+$A_i$ to $B_{\pi(i)}$ for every $i$. Let $c(\pi)$ count intersecting
+pairs of these segments. Which polynomials
+\[
+  \sum_{\pi\in\symS_n} q^{c(\pi)}
+\]
+can occur as we vary the points? How many distinct polynomials
+are there for a fixed $n$?
 
-See
-\href{https://mathoverflow.net/questions/251560/combinatorial-characterization-of-intersecting-intervals-in-the-plane}{this
-MathOverflow discussion}.
+Start with the $A_i$ in order on one line and the $B_i$ in the same
+direction on a parallel line. Two segments intersect precisely when
+their indices give an inversion. The polynomial is then $[n]_q!$.
+My \href{https://mathoverflow.net/questions/251560/combinatorial-characterization-of-intersecting-intervals-in-the-plane}{MathOverflow question}
+also asks what happens if we record which pairs intersect.
 
 
 \subsection[staircaseSchurRoots]{Roots of staircase Schur polynomials (solved)}
@@ -362,7 +437,7 @@ P_{n,k}(t) \coloneqq \schurS_{k \delta_n}(t,1^{n}).
 \]
 Then
 \[
-P_{n,k}(t) = (k+1)^{\binom{n}{2}} ([k+1]_t)^{n}.
+P_{n,k}(t) = (k+1)^{\binom{n}{2}} [k+1]_t^{n}.
 \]
 \end{proposition}
 \begin{proof}
@@ -372,5 +447,8 @@ By the Vandermonde determinant formula,
  &\quad=\prod_{1\leq i<j\leq n+1}
  \frac{x_i^{k+1}-x_j^{k+1}}{x_i-x_j}.
 \end{align*}
-This then implies the claim.
+Each quotient is a polynomial. At $x_1=t$ and
+$x_2=\dotsb=x_{n+1}=1$, the $n$ factors with $i=1$ each give
+$1+t+\dotsb+t^k=[k+1]_t$. Each of the remaining $\binom{n}{2}$
+factors gives $k+1$.
 \end{proof}
