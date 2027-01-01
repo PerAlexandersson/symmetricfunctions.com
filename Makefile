@@ -280,8 +280,12 @@ check-examples: $(HTML_FILES)
 	@python3 -B tests/check_examples.py --www "$(WWW_DIR)"
 	@WWW_DIR="$(WWW_DIR)" python3 -B tests/test_examples.py
 
+.PHONY: check-inventory
+check-inventory:
+	@python3 -B tests/test_review_inventory.py
+
 .PHONY: check
-check: unittest lint-html lint-katex check-examples
+check: unittest lint-html lint-katex check-examples check-inventory
 
 # === CLEAN ===
 .PHONY: clean

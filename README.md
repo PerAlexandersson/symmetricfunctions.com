@@ -81,10 +81,14 @@ Use `--suite schur` for the tableaux of shape $(4,2,1)$ and `--suite tableaux`
 for promotion, evacuation and RSK. The `--suite deformations` option compares
 the same shape in the Hall–Littlewood, Jack and two Macdonald articles.
 It also distinguishes the two Hall–Littlewood normalizations at $(2,1)$
-and the two Macdonald forms at $(1)$.
+and the monic and integral Macdonald forms at $(1)$. It compares the
+transformed and modified forms at $(2,1)$.
 Use `--suite posets` for the graded counterexample and the failure of
-ultra-log-concavity in the actual degree. Use `--suite rows` for the recurrence in
-Research stories and the Stirling permutation table. Use `--suite statistics`
+ultra-log-concavity in the actual degree, as well as products for disjoint
+unions and ordinal sums. Use `--suite ssyt` for principal specializations,
+descent polynomials and a skew Ehrhart numerator. Use `--suite rows` for
+the recurrence in Research stories, the Stirling permutation table and the
+linear Ehrhart coefficient of the comb at $n=20$. Use `--suite statistics`
 for big descents, long cycles, matchings and acyclic orientations.
 Use `--suite coefficients` for the Jack Pieri rules, the shifted Jack
 download, the base-14 simplex and the missing plethysm monomial.
@@ -107,6 +111,33 @@ matroid we can count the rank-one flats by hand to check the coefficient
 of the linear term in the Z-polynomial. Reduce the input and decide which
 of the page, extractor, fixture or libraries needs a correction. See the
 [fixture conventions](docs/CONVENTIONS.md#computed-examples) for adding cases.
+
+## Reviewing families and statements
+
+After `make all`, export tab-separated tables to an external directory.
+Use the same build directories for the export and the build.
+
+```bash
+python3 -B tests/review_inventory.py families --temp "$TEMP_DIR" > "$SCRATCH/families.tsv"
+for table in pages blocks prose; do
+  python3 -B tests/review_inventory.py "$table" --www "$WWW_DIR" > "$SCRATCH/$table.tsv"
+done
+```
+
+Import the columns as text to preserve TeX and dates. Sort the family
+table by page and family ID. Blank optional fields and explicit question
+marks have different meanings. See the [metadata conventions](docs/CONVENTIONS.md).
+
+The page counts include articles with no results. The `labelled` count
+covers the seven preceding types with at least one label in the block.
+The block table includes other environments such as examples, remarks
+and proofs. The prose table collects nonempty paragraphs and list items
+outside environments, grouping paragraphs in one list item together.
+Look in both tables for counterexamples. A link leads to the first label
+in a block or to the enclosing heading or page. Positions refer to the
+current build only. Record the source revision, fragment and the claim
+when reporting a check. A citation in a row means it occurs in the text.
+Checking the source and its hypotheses is a separate step.
 
 ## Local configuration
 
