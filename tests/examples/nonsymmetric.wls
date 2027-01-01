@@ -1,5 +1,6 @@
 PacletDirectoryLoad[Environment["SYMCAT_PACKAGES"]];
 Needs["NonsymmetricPolynomials`"];
+Needs["NewTableaux`"];
 check[test_] := If[!TrueQ[test], Exit[1]];
 terms[f_, vars_] := Sort[List @@@ CoefficientRules[Expand[f], vars]];
 support[f_, vars_] := Module[{rows = terms[f, vars]},
@@ -41,7 +42,35 @@ row[base_] := Module[{f = mac[{1,0},base]},
     check[Together[mac[{2,1},base] - x[1] x[2] f] === 0];
     label /@ (Coefficient[Expand[f], x[#]]& /@ {1,2})];
 rows = row /@ {{1,2},{2,1}};
+alpha = {1,0,2};
+fillings = KeyFillings[alpha];
+shape = SSAFShape[First[fillings]];
+base = SSAFBasement[First[fillings]];
+part = ReverseSort[alpha];
+labels = Ordering[-alpha];
+weights = support[KeyPolynomial[alpha,x],vars];
+check[Sort[SSAFWeight /@ fillings] === weights];
+check[Sort[SSAFWeight /@ SSAFillings[part,labels]] === weights];
+slides = support[FundamentalSlidePolynomial[#,x],vars]& /@ {alpha,{2,0,1}};
+check[Sort[Join @@ slides] === weights];
+(* Test the two missing-letter conditions directly on tableau rows. *)
+(* The integer argument takes partition weights only. Include all contents. *)
+contents = Select[Tuples[Range[0,3],3], Total[#] == 3 &];
+tabs = First /@ Flatten[SemiStandardYoungTableaux[{{2,1},{}},#]& /@ contents,1];
+check[Length[tabs] == 8];
+left = Select[tabs, FreeQ[Last[#],3]&];
+right = Select[tabs, FreeQ[First[#],2]&];
+both = Intersection[left,right];
+either = Union[left,right];
+check[Sort[Table[Count[Flatten[tab],j],{tab,either},{j,3}]] === weights];
+extras = CoefficientList[LascouxPolynomial[{0,2,1},x,beta] /. x[_] -> 1,beta];
 cases = {
+  <|"id" -> "extras", "input" -> {0,2,1}, "values" -> <|"counts" -> extras|>|>,
+  <|"id" -> "faces", "input" -> {2,1,0}, "values" -> <|
+    "counts" -> Length /@ {left,right,both,either}|>|>,
+  <|"id" -> "skyline", "input" -> alpha, "values" -> <|
+    "shape" -> shape, "basement" -> base, "partition" -> part, "labels" -> labels,
+    "terms" -> weights, "slides" -> slides|>|>,
   <|"id" -> "basements", "input" -> {{1,0},{2,1}}, "values" -> <|"rows" -> rows|>|>,
   cauchy[False], cauchy[True],
   <|"id" -> "lock", "input" -> a, "values" -> <|

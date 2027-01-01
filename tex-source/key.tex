@@ -305,12 +305,14 @@ $\sigma = s_{a_1} s_{a_2} \dotsm s_{a_\ell} \in \symS_n$.
 \end{definition}
 
 \begin{remark}
-The same permutation may arise as the type of several
-different reduced Kogan faces, since a permutation may have multiple reduced words.
+Even a single reduced word can occur in several positions.
+For example, the word $s_2s_1s_2$ contains two copies of $s_2$.
+The \hyperref[koganUnion]{two faces they define} share an edge.
 \end{remark}
 
 
-\begin{example*}[Worked example: $n = 3$, $\lambda=210$]
+\begin{example*}[The eight patterns for $\lambda=(2,1,0)$]
+\label{keyKoganThree}
 For $n = 3$, the GT-pattern has three left-interlacing positions, which we refer to as $L_1$, $L_2$, and $L_3$.
 Here $L_1$ is $a=2$, $L_2$ is $b=1$ and $L_3$ is $c=a$.
 Reading from the bottom up gives $L_3,L_1,L_2$, with labels $s_2,s_1,s_2$.
@@ -322,8 +324,8 @@ a GT-pattern for $n=3$, with transposition labels.}
 For $\lambda = 210$, the free variables satisfy $2 \geq a \geq 1$, $1 \geq b \geq 0$,
 $a \geq b$, $a \geq c \geq b$.
 
-The eight integer GT-patterns, their monomials,
-and the Kogan faces they belong to are:
+We list the integer patterns with their monomials and the equalities
+that hold at each point.
 
 \begin{center}
 \begin{tabular}{ccccll}
@@ -342,7 +344,8 @@ $2$ & $1$ & $2$ & $z_1^2 z_2$ & $L_1, L_2, L_3$ & all \\
 \end{tabular}
 \end{center}
 
-The reduced Kogan faces and their types:
+We now read off the type of each face. Choosing $L_2$ and $L_3$
+alone gives a word that is not reduced.
 \begin{center}
 \begin{tabular}{llll}
 \toprule
@@ -420,27 +423,27 @@ Continuing with $n = 3$, $\lambda = 210$:
   giving $z_1^2 z_3 + z_1^2 z_2$.
   So $\key_{\lambda, s_2} = z_1^2 z_2 + z_1^2 z_3$.
 
+\item For $\sigma=312$, the type $w_0\sigma=132=s_2$ gives the
+  \hyperref[koganUnion]{two faces} $L_2$ and $L_3$. They have three
+  and four lattice points, respectively, and share $(1,1,1)$ and
+  $(2,1,2)$. Their union gives the five terms of $\key_{102}$.
+
 \item $\sigma = w_0 = [3,2,1]$:
   $w_0 \sigma = \id$.
   The full GT-polytope (type $\id$, no equalities).
   All 8 patterns.
   $\key_{\lambda, w_0} = \schurS_{(2,1)}(z_1, z_2, z_3)$.
 \end{itemize}
-All four results match the operator definition
+These results match the operator definition
 $\key_{\lambda,\sigma} = \pi_\sigma(z_1^{\lambda_1} \dotsm z_n^{\lambda_n})$.
 \end{example*}
 
 \begin{remark}[Convention note]
-We use \emph{function composition}: the product $\pi\sigma$ means
-$(\pi\sigma)(i) = \pi(\sigma(i))$, so $\sigma$ acts first.
-This is the same convention as matrix multiplication.
-Some references use the opposite convention where $\pi$ acts first in $\pi\sigma$;
-this interchanges key polynomials for $\sigma$ and $\sigma^{-1}$
-(or equivalently, left and right keys in the tableaux model).
-Our convention matches the standard Demazure operator definition
-$\key_{\lambda,\sigma} = \pi_\sigma(z^\lambda)$
-when $\pi_\sigma = \pi_{i_1} \circ \dotsb \circ \pi_{i_\ell}$
-for a reduced word $\sigma = s_{i_1} \dotsm s_{i_\ell}$.
+We compose permutations from right to left. For a reduced word
+$\sigma=s_{i_1}\dotsm s_{i_\ell}$ we take
+$\pi_\sigma=\pi_{i_1}\circ\dotsb\circ\pi_{i_\ell}$.
+Reading the factors in the opposite order gives the operator
+for $\sigma^{-1}$.
 \end{remark}
 
 \name{Valentina Kiritchenko} constructs simple geometric mitosis operations on
@@ -453,12 +456,18 @@ mitosis in type $C$ on Kogan faces.
 \subsubsection[keyKempf]{Kempf permutations and flagged Schur polynomials}
 
 \begin{proposition}[Kogan {\cite{Kogan2000schubertgeometry}}]\label{prop:kempfCase}
-If $\sigma \in \symS_n$ avoids the \hyperref[permutationPattern]{permutation pattern} $132$,
-then there is a \emph{unique} reduced Kogan face of type $w_0 \sigma$.
-In this case $\GT(\lambda, \sigma)$ is a single polytope face,
-and the key polynomial is a \hyperref[schurFlagged]{flagged Schur polynomial}.
+Suppose $\lambda_1>\dotsb>\lambda_n$. If $w_0\sigma$ avoids the
+\hyperref[permutationPattern]{pattern} $132$, then there is a unique
+reduced Kogan face of type $w_0\sigma$. In this case
+$\GT(\lambda,\sigma)$ is a single face and the key polynomial is a
+\hyperref[schurFlagged]{flagged Schur polynomial}.
 \end{proposition}
 
+The avoidance condition concerns the type of the face
+\cite[Introduction]{KiritchenkoSmirnovTimorin2010}.
+Since $w_0$ complements each letter, this says that $\sigma$ avoids
+$312$. For the flagged Schur identity, see
+\cite[Cor.~10.1]{ProctorWillis2021}.
 
 \subsubsection[keyEhrhart]{Ehrhart polynomial}
 
@@ -509,7 +518,8 @@ If $v\leq w$ in the strong \hyperref[bruhatOrder]{Bruhat order}, then
 \end{conjecture}
 
 It suffices to check covers, since differences telescope along a
-saturated chain. Taking $v$ to be the identity recovers the first
+saturated chain. Right weak covers are a special case, in which
+the two positions exchanged are adjacent. Taking $v$ to be the identity recovers the first
 conjecture, as $F_{\mathrm{id}}=1$.
 
 \begin{example}
@@ -577,98 +587,88 @@ contains it also contains the tableau with rows $12$ and $3$, which does not.
 
 \subsection[keyDefinitionKeyFillings]{Skyline fillings}
 
-In \cite{HaglundHaimanLoehr2008}, the authors presented a combinatorial model for the
-\hyperref[macdonaldE]{nonsymmetric Macdonald polynomials}.
-Setting $q=t=0$ in the nonsymmetric Macdonald polynomial
-$\macdonaldE_{\alpha}(\xvec,q,t)$ recovers the key polynomial
-$\key_\alpha(\xvec)$.
-
-
-From the work of \name{Sarah Mason} \cite{Mason2009},
-we in fact get two combinatorial models for key polynomials
-as special cases of the \hyperref[macdonaldEperm]{permuted basement Macdonald polynomials}.
-In the definition below, we assume that the reader is familiar with
-the combinatorial model for the permuted basement Macdonald polynomials.
-
+We can recover a key polynomial from the filling formula for
+\hyperref[macdonaldE]{nonsymmetric Macdonald polynomials}
+\cite{HaglundHaimanLoehr2008} by setting $q=t=0$.
+The \hyperref[macdonaldEKeySpecializations]{order of the rows} matters.
+We read a skyline from top to bottom, so the shape for $\key_\alpha$
+with decreasing basement is $\rev(\alpha)$.
 
 \begin{definition}
 A \defin{semistandard augmented filling}\label{semistandardAugmentedFilling}
-of shape $\alpha = (\alpha_1,\dotsc,\alpha_n)$
-is a \hyperref[nonAttackingFilling]{non-attacking filling} of the diagram with shape $\alpha$,
-basement $\sigma = [n,n-1,\dotsc,2,1]$ such that all rows (including the basement)
-are weakly decreasing, and there are no \hyperref[coinversion]{coinversion} triples.
-Let $\mathrm{SSAF}(\alpha)$ be the set of semistandard augmented fillings
-of shape $\alpha$.
-
-The key polynomial $\key_\alpha(\xvec)$ is defined as
-\[
-\key_\alpha(\xvec) = \sum_{T \in \mathrm{SSAF}(\alpha)} \xvec^T.
-\]
-When $\alpha$ is a partition, we sum over fillings with
-weakly decreasing rows, and strictly decreasing columns.
-This sum is the Schur polynomial $\schurS_{\lambda}(x_1,\dotsc,x_n)$.
-
-Alternatively, by choosing a different basement,
-we can realize $\key_\alpha(\xvec)$ as a sum over \hyperref[augmentedFilling]{augmented fillings}
-with partition shape.
-Let $\mathrm{SSAF}_{\sigma}(\lambda)$ be the set of semistandard augmented fillings
-with basement $\sigma$ and shape $\lambda$.
-Then
-\[
-\key_\alpha(\xvec) = \sum_{T \in \mathrm{SSAF}_{\sigma}(\lambda)} \xvec^T,
-\quad
-\text{where} \quad
-\alpha = (\lambda_{\sigma^{-1}(n)}, \lambda_{\sigma^{-1}(n-1)},\dotsc,\lambda_{\sigma^{-1}(1)}).
-\]
+of shape $\gamma$ with basement $\sigma$ is a
+\hyperref[nonAttackingFilling]{non-attacking filling} in which each row
+decreases weakly from the basement to the right and there are no
+\hyperref[coinversion]{coinversion triples}.
+Row $i$ has $\gamma_i$ boxes to the right of its basement entry $\sigma(i)$.
+Write $\mathrm{SSAF}_\sigma(\gamma)$ for these fillings and omit the
+subscript when $\sigma=w_0$.
 \end{definition}
 
-A series of bijections proves the equivalence of the two above formulas;
-see \cite[Prop.~5.5]{AlexanderssonSawhney2019} (with $t=0$).
-This amounts to proving that interchanging two adjacent rows
-(including the basement) in an augmented diagram in such a way that a
-longer row is moved upwards,
-preserves the weighted sum of SSAFs with corresponding shape and basement.
+The basement does not contribute to the weight. With this convention
+\name{Sarah Mason}'s formula \cite{Mason2009} reads
+\[
+  \key_\alpha(\xvec)
+  =\sum_{T\in\mathrm{SSAF}(\rev(\alpha))}\xvec^T.
+\]
+For a partition $\lambda$, the two extreme orders give
+$\key_\lambda=\xvec^\lambda$ and
+$\key_{\rev(\lambda)}=\schurS_\lambda$.
+
+We may instead sort the rows of $\rev(\alpha)$ by decreasing
+length, keeping equal rows in order and carrying their basement entries
+along. Write $\lambda$ for the resulting partition and $\sigma$ for the
+new basement. Then $\alpha_i=\lambda_{\sigma^{-1}(i)}$ and
+\[
+  \key_\alpha(\xvec)
+  =\sum_{T\in\mathrm{SSAF}_\sigma(\lambda)}\xvec^T.
+\]
+Each time we move a longer row past a shorter one, a bijection preserves
+the weight sum \cite[Prop.~5.5]{AlexanderssonSawhney2019} at $t=0$.
+This gives the second formula in the
+\hyperref[macdonaldEperm]{permuted-basement model}.
 
 % Related Rust: rust/sym-poly/multipoly/examples/key_site_example.rs
-\begin{example*}[A small SSAF computation]
-Let $\alpha=(1,0,2)$.  In the English row convention used on the
-\hyperref[macdonaldEperm]{permuted-basement Macdonald} page, the key fillings
-are displayed with shape $(2,0,1)$ and basement $(3,2,1)$.
-The vertical bar separates the basement from the ordinary cells.  The five
-fillings are listed row by row, from top to bottom:
+\begin{example*}[Five fillings and two fundamental slides]
+\label{keySkyline102}
+Take $\alpha=(1,0,2)$. The shape is $\gamma=(2,0,1)$ and the basement
+is $w_0=(3,2,1)$. The middle row is empty and the bottom row must
+contain a single $1$. Thus it suffices to give the two entries of the
+top row. The possibilities and their weights are
 \[
-\begin{aligned}
-F_1&:\ (3\mid 2,1),\ (2\mid \emptyset,\emptyset),
-  (1\mid 1,\emptyset),\\
-F_2&:\ (3\mid 2,2),\ (2\mid \emptyset,\emptyset),
-  (1\mid 1,\emptyset),\\
-F_3&:\ (3\mid 3,1),\ (2\mid \emptyset,\emptyset),
-  (1\mid 1,\emptyset),\\
-F_4&:\ (3\mid 3,2),\ (2\mid \emptyset,\emptyset),
-  (1\mid 1,\emptyset),\\
-F_5&:\ (3\mid 3,3),\ (2\mid \emptyset,\emptyset),
-  (1\mid 1,\emptyset).
-\end{aligned}
-\]
-Their weights are
-\[
-\begin{array}{c|ccccc}
-F & F_1 & F_2 & F_3 & F_4 & F_5 \\ \hline
-\mathrm{wt}(F) &
-(2,1,0) & (1,2,0) & (2,0,1) & (1,1,1) & (1,0,2)
+\begin{array}{c|c}
+\text{Top row} & \mathrm{wt}(T)\\ \hline
+ 21 & (2,1,0)\\
+ 22 & (1,2,0)\\
+ 31 & (2,0,1)\\
+ 32 & (1,1,1)\\
+ 33 & (1,0,2)
 \end{array}
 \]
-It follows that
+Sorting the rows gives $\lambda=(2,1,0)$ and $\sigma=(3,1,2)$.
+Both sums give
 \[
-\key_{(1,0,2)}(x_1,x_2,x_3)
-= x_1^2x_2 + x_1x_2^2 + x_1^2x_3
-  + x_1x_2x_3 + x_1x_3^2.
+\begin{aligned}
+ \key_{102}&=x_1^2x_2+x_1^2x_3\\
+            &+x_1x_2^2+x_1x_2x_3+x_1x_3^2.
+\end{aligned}
 \]
-This agrees with the divided-difference definition of the same key polynomial.
+The three terms on the second line form the
+\hyperref[slideRefinementExample]{fundamental slide} of index $102$.
+In fact,
+\[
+\begin{aligned}
+ \slideF_{102}&=x_1x_2^2+x_1x_2x_3+x_1x_3^2,\\
+ \slideF_{201}&=x_1^2x_2+x_1^2x_3.
+\end{aligned}
+\]
+Thus $\key_{102}=\slideF_{102}+\slideF_{201}$, an instance of
+\cite[Thm.~2.13]{AssafSearles2018}.
 \end{example*}
 
 % Related Rust: rust/sym-poly/multipoly/examples/key_right_key_site_example.rs
 \begin{example*}[The same key from right keys]
+\label{keyRightKeys102}
 For $\alpha=(1,0,2)$, the key tableau $\mathrm{key}(\alpha)$ has rows
 $[1,3]/[3]$.  The semistandard tableaux of shape $(2,1)$ with entries at
 most $3$ have the following right-key weights, computed via Mason's
@@ -689,7 +689,10 @@ T & \mathrm{wt}(T) & \mathrm{wt}(K_+(T)) & K_+(T)\leq \mathrm{key}(\alpha) \\
 \]
 The five tableaux marked ``yes'' have weights
 $(2,1,0)$, $(2,0,1)$, $(1,2,0)$, $(1,1,1)$, and $(1,0,2)$,
-giving the same polynomial as the SSAF computation above.
+giving the same polynomial as the \hyperref[keySkyline102]{five skyline fillings}.
+The two tableaux of weight $(1,1,1)$ explain why the right key matters.
+Only $[1,3]/[2]$ lies on the \hyperref[koganUnion]{edge shared by the two faces}.
+The tableau $[1,2]/[3]$ lies on neither face.
 \end{example*}
 
 
@@ -902,8 +905,9 @@ Writing $d=\deg_m L_{\lambda,w}(m)$ defines the
 Lascoux proposes the tableauhedron as a structure for understanding this
 positive Hilbert numerator, while noting that its direct description in
 tableauhedron terms remains to be written
-\cite[pp.~24--26]{Lascoux2012Tableauhedron}.  The same dilation count has a
-separate \hyperref[keyEhrhart]{union-of-GT-faces model}.
+\cite[pp.~24--26]{Lascoux2012Tableauhedron}.  In the \hyperref[keyEhrhart]{notation for Kogan faces}
+the same count is $L_{\lambda,w}(m)=F_w(ma)$. See also the
+\hyperref[keyHStarRealRootedConjecture]{conjecture on the zeros of the numerator}.
 
 Despite its name, the tableauhedron in this source is not presented as an
 established convex polytope.  There is also an essential reduced-word caveat:
@@ -1142,14 +1146,20 @@ Similarly,
 \]
 As for key polynomials, some authors index atoms by the reversed composition.
 
-\begin{example*}[Key polynomials into atoms]
+\begin{example*}[Two and four atoms]
+Swapping the last two entries of $202$ gives $220$, the only other
+index below $202$. Hence $\key_{202}=\atom_{202}+\atom_{220}$.
+For $021$ we may first swap the $0$ with either the $2$ or the $1$.
+Both choices eventually lead to $210$, which occurs just once in
 \[
- \key_{202} = \atom_{202}+\atom_{220}
+\begin{aligned}
+ \key_{021}&=\atom_{021}+\atom_{120}\\
+ &\quad+\atom_{201}+\atom_{210}.
+\end{aligned}
 \]
-and
-\[
- \key_{103} = \atom_{103} + \atom_{130}+\atom_{301}+\atom_{310}
-\]
+The same four indices occur in the
+\hyperref[lascouxSkyline021]{set-valued skyline example}.
+Setting $\beta=0$ there leaves precisely the ordinary fillings.
 \end{example*}
 
 See \name{Anna Pun}'s PhD thesis for a good overview of Demazure atoms and

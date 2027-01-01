@@ -1,7 +1,7 @@
 \metatitle{Lascoux polynomials}
-\metadescription{An introduction to Lascoux polynomials, their definition via
-divided-difference operators, combinatorial models using set-valued tableaux
-and skyline fillings, and expansions into Grothendieck polynomials.}
+\metadescription{Lascoux polynomials and atoms via divided differences,
+set-valued tableaux and skyline fillings. Examples include the expansion
+of Grothendieck polynomials in the Lascoux basis.}
 \metakeywords{Lascoux polynomials,Lascoux atoms,divided-difference operators,
 set-valued tableaux,skyline fillings,Grothendieck polynomials}
 
@@ -30,19 +30,14 @@ At $\beta=0$ the two families give
   SpecializesTo & key | Lascoux2001 | map=beta=0 \\
 \end{polydata}
 
-The \defin{Lascoux polynomials}\label{lascouxPolynomialDefinition} are a
-family of non-symmetric, non-homogeneous polynomials, first introduced by
-\name{Alain Lascoux} in \cite{Lascoux2001}.
-The set $\{ \lascoux_\alpha(x_1,\dotsc,x_n) \}_\alpha$ where $\alpha$
-ranges over all \hyperref[weakCompositionDefinition]{weak compositions} of length $n$,
-is a basis for $\setC[x_1,\dotsc,x_n]$.
-
-The Lascoux polynomials are the $K$-theoretic analogue of the
-\hyperref[key]{key polynomials},
-and they generalize the \hyperref[grothendieckGrassmann]{Grothendieck polynomials}.
-Similarly, there are \hyperref[lascouxAtom]{Lascoux-atom polynomials}, which
-are $K$-theoretic analogues of the
-\hyperref[atom]{Demazure atom polynomials}.
+\name{Alain Lascoux} introduced the
+\defin{Lascoux polynomials}\label{lascouxPolynomialDefinition}
+in \cite{Lascoux2001}. They give a $K$-theoretic analogue of
+\hyperref[key]{key polynomials} and generalize the
+\hyperref[grothendieckGrassmann]{Grassmannian Grothendieck polynomials}.
+As $\alpha$ ranges over the \hyperref[weakCompositionDefinition]{weak compositions}
+of length $n$, the polynomials $\lascoux_\alpha(x_1,\dotsc,x_n)$
+form a basis of $\setC[x_1,\dotsc,x_n]$.
 
 For a different use of the name Lascoux polynomials, see
 \cite{BorziChenMotwaniVenturelloVodicka2021}.
@@ -100,13 +95,12 @@ and Lascoux atoms as sums over
 (terminology from \hyperref[macdonaldE]{non-symmetric Macdonald polynomials})
 \cite{Monical2017}.
 \name{Valentin Buciumas}, \name{Travis Scrimshaw} and \name{Katherine Weber}
-gave the first proven combinatorial interpretation of Lascoux polynomials and
-atoms, using colored five-vertex models.  From it they prove a formula for
-Lascoux polynomials as sums over certain
+used colored five-vertex models to prove two formulas.
+The first expresses a Lascoux polynomial as a sum over certain
 \defin{set-valued tableaux}\label{lascouxSetValuedTableau}, conjectured by
 \name{Oliver Pechenik} and \name{Travis Scrimshaw}
-\cite[Thm.~4.1]{BuciumasScrimshawWeber2020}, and Monical's skyline formula
-for Lascoux atoms \cite[Thm.~4.4]{BuciumasScrimshawWeber2020}.
+\cite[Thm.~4.1]{BuciumasScrimshawWeber2020}.
+The second is Monical's skyline formula for Lascoux atoms \cite[Thm.~4.4]{BuciumasScrimshawWeber2020}.
 
 Monical's skyline fillings are defined as follows \cite[Sec.~1.2]{Monical2017}.
 Let $\gamma$ be a \hyperref[weakCompositionDefinition]{weak composition} with $n$ parts.  Its skyline diagram has
@@ -130,7 +124,8 @@ the cell $(r',k+1)$ exists and $a$ is smaller than its anchor.
 \end{itemize}
 Monical defines a combinatorial Lascoux atom as the generating function
 $\sum_F \beta^{|F|-|\gamma|}\xvec^F$ over these fillings, where $|F|$ is the
-total number of entries and $\xvec^F$ records all entries
+number of entries outside the basement. The exponent of $x_i$ in
+$\xvec^F$ counts the occurrences of $i$ outside the basement
 \cite[Def.~1.1]{Monical2017}.  She conjectured that it equals the Lascoux atom
 $\lascouxAtom^{(\beta)}_\gamma$ \cite[Conj.~5.2]{Monical2017}.  Here
 $\lascouxAtom^{(\beta)}_\gamma$ is defined by the recursion above with
@@ -145,10 +140,12 @@ Together, these results give a set-valued skyline model for the Lascoux
 polynomials themselves.
 
 \begin{example*}[Set-valued skyline fillings for $\alpha = (0,2,1)$]
+\label{lascouxSkyline021}
 Here $w(\alpha) = 231$, and the weak compositions below $\alpha$ are
 $(2,1,0)$, $(2,0,1)$, $(1,2,0)$, and $(0,2,1)$.  Their semistandard set-valued
-skyline fillings are listed below: first the single filling for $(2,1,0)$, the
-two for $(2,0,1)$, and the two for $(1,2,0)$, and then the six for $(0,2,1)$.
+skyline fillings appear in four groups. We start with the single filling
+for $(2,1,0)$, followed by the
+two for $(2,0,1)$, the two for $(1,2,0)$ and the six for $(0,2,1)$.
 The basement is shaded, and a cell containing $\{2,1\}$ is written $2,1$.
 \begin{figure}
 \begin{ytableau}
@@ -209,20 +206,26 @@ The basement is shaded, and a cell containing $\{2,1\}$ is written $2,1$.
 *(lightgray) 3 & 3
 \end{ytableau}
 \end{figure}
-The corresponding Lascoux atoms are
+Write $A_\gamma=\lascouxAtom^{(\beta)}_\gamma$. Reading the four groups
+in order gives
 \[
-\begin{split}
-\lascouxAtom^{(\beta)}_{(2,1,0)} &= x_1^2x_2, \qquad
-\lascouxAtom^{(\beta)}_{(2,0,1)} = x_1^2x_3 + \beta x_1^2x_2x_3, \qquad
-\lascouxAtom^{(\beta)}_{(1,2,0)} = x_1x_2^2 + \beta x_1^2x_2^2, \\
-\lascouxAtom^{(\beta)}_{(0,2,1)} &= x_1x_2x_3 + x_2^2x_3
-  + \beta\left(2x_1x_2^2x_3 + x_1^2x_2x_3\right) + \beta^2x_1^2x_2^2x_3 .
-\end{split}
+\begin{aligned}
+ A_{210}&=x_1^2x_2,\\
+ A_{201}&=x_1^2x_3+\beta x_1^2x_2x_3,\\
+ A_{120}&=x_1x_2^2+\beta x_1^2x_2^2,\\
+ A_{021}&=x_1x_2x_3+x_2^2x_3\\
+ &\quad+\beta x_1x_2x_3(2x_2+x_1)\\
+ &\quad+\beta^2x_1^2x_2^2x_3.
+\end{aligned}
 \]
-These atoms agree with Monical's table of the rearrangements of $(2,1,0)$
-\cite[Fig.~1]{Monical2017}.  Their sum is the polynomial
-$\lascoux^{(\beta)}_{(0,2,1)}$ computed from $K$-Kohnert diagrams in the
-example below.  In particular, both models have eleven objects.
+These agree with Monical's table \cite[Fig.~1]{Monical2017}.
+Five fillings have only singleton cells, five have one extra entry,
+and one has two extra entries. Thus
+\[
+ \lascoux^{(\beta)}_{021}(1,1,1)=5+5\beta+\beta^2.
+\]
+At $\beta=0$ we recover the \hyperref[atomExpansion]{four Demazure
+atoms} of $\key_{021}$. At $\beta=1$ we count all eleven fillings.
 \end{example*}
 
 Another set-valued tableau formula is proved in
@@ -258,16 +261,23 @@ Let $\alpha=(0,2,1)$.
 Pan and Yu list the eleven $K$-Kohnert diagrams of $\alpha$ explicitly in
 \cite[Ex.~2.13]{PanYu2024}.  Translating their diagram weights gives
 \[
-\begin{split}
-\lascoux^{(\beta)}_{(0,2,1)}
-&=x_2^2x_3+x_1x_2x_3+x_1^2x_3+x_1x_2^2+x_1^2x_2\\
-&\phantom{=}
-  +\beta\left(2x_1x_2^2x_3+2x_1^2x_2x_3+x_1^2x_2^2\right)
-  +\beta^2x_1^2x_2^2x_3 .
-\end{split}
+\begin{aligned}
+\lascoux^{(\beta)}_{021}
+ &=\key_{021}+\beta x_1^2x_2^2\\
+ &\quad+2\beta x_1x_2x_3(x_1+x_2)\\
+ &\quad+\beta^2x_1^2x_2^2x_3.
+\end{aligned}
 \]
-The first line is the key-polynomial part, and the powers of $\beta$
-record how many ghost cells were left by the $K$-Kohnert moves.
+The exponent of $\beta$ counts the ghost cells left by the moves.
+The diagrams with no ghosts contribute
+\[
+\begin{aligned}
+ \key_{021}&=x_2^2x_3+x_1x_2x_3+x_1^2x_3\\
+ &\quad+x_1x_2^2+x_1^2x_2.
+\end{aligned}
+\]
+This gives the same polynomial as the
+\hyperref[lascouxSkyline021]{eleven skyline fillings}.
 For the \hyperref[keyDiagram]{key diagram} $D(\alpha)$, the snow-diagram algorithm places dark
 clouds at the (row, column) positions $(3,1)$ and $(2,2)$, and snowflakes at
 $(1,1)$ and $(1,2)$.
@@ -430,7 +440,12 @@ disprove this $K$-theoretic positivity conjecture
   SpecializesTo & atom | Lascoux2004 | map=beta=0 \\
 \end{polydata}
 
-For an index $\gamma$, the Lascoux atom
+Replacing the \hyperref[betaDividedDifferenceOperator]{operator}
+$\pi_i^{(\beta)}$ by $\pi_i^{(\beta)}-1$ in the Lascoux recursion
+gives the \defin{Lascoux atom} of index $\gamma$. At $\beta=0$ this
+operator becomes the one defining a \hyperref[atom]{Demazure atom}.
+
+The polynomial
 $\lascouxAtom^{(\beta)}_{\gamma}(\xvec)$ is the generating function of
 the \hyperref[setValuedSkylineFilling]{set-valued skyline fillings}
 above. The $i$th part of $\gamma$ gives the length of the row with
@@ -439,6 +454,6 @@ contributes a factor $\beta$.
 
 \subsection[lascouxAtomVertexModel]{A vertex model for Lascoux atoms}
 
-In \cite{BuciumasScrimshawWeber2020}, the authors construct a 5-vertex model 
-whose partition function is a Lascoux atom.
-This is the first combinatorial model for the Lascoux atoms.
+The colored five-vertex model of \cite{BuciumasScrimshawWeber2020}
+has a Lascoux atom as its partition function. It gives the skyline
+formula above \cite[Thm.~4.4]{BuciumasScrimshawWeber2020}.

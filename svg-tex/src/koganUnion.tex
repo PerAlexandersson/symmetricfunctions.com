@@ -1,0 +1,59 @@
+\documentclass[tikz,border=2mm]{standalone}
+\newcommand{\tikzsetnextfilename}[1]{}
+\definecolor{ink}{HTML}{183651}
+\definecolor{teal}{HTML}{006955}
+\definecolor{rust}{HTML}{A1381D}
+\definecolor{mint}{HTML}{DEF3E9}
+\definecolor{peach}{HTML}{FDE9DC}
+\tikzset{every picture/.style={line join=round,line cap=round,text=ink},
+ guide/.style={draw=ink!48,line width=.6pt},
+ selected/.style={line width=2.2pt},
+ entry/.style={circle,draw=ink,fill=white,inner sep=0pt,minimum size=5.8mm},
+ pt/.style={circle,fill=ink,inner sep=2.3pt}}
+\begin{document}
+\tikzsetnextfilename{koganBounds}
+\begin{tikzpicture}
+\foreach \x/\k in {0/1,4.4/2}{
+ \begin{scope}[xshift=\x cm]
+ \coordinate (P) at (0,0); \coordinate (Q) at (1.3,0);
+ \coordinate (R) at (2.6,0); \coordinate (A) at (.65,-1.06);
+ \coordinate (B) at (1.95,-1.06); \coordinate (C) at (1.3,-2.12);
+ \draw[guide] (P)--(A)--(Q)--(B)--(R) (A)--(C)--(B);
+ \ifnum\k=1
+   \draw[teal,selected] (Q)--(B) node[midway,right=2pt] {$s_2$};
+   \node[teal] at (1.3,-2.85) {$b=1$};
+ \else
+   \draw[rust,selected] (A)--(C) node[midway,left=2pt] {$s_2$};
+   \node[rust] at (1.3,-2.85) {$c=a$};
+ \fi
+ \foreach \p/\v in {P/2,Q/1,R/0,A/a,B/b,C/c}
+   \node[entry] at (\p) {$\v$};
+ \end{scope}}
+\end{tikzpicture}
+
+% Coordinates are the projection of (a-1,b-1,c-1) along three fixed vectors.
+\tikzsetnextfilename{koganUnion}
+\begin{tikzpicture}
+\coordinate (X) at (0,0);      % (1,1,1)
+\coordinate (Y) at (3.4,.48);  % (2,1,2)
+\coordinate (Z) at (2.1,-1.6); % (2,1,1)
+\coordinate (U) at (.94,1.98); % (1,0,1)
+\coordinate (V) at (4.34,2.46);% (2,0,2)
+\draw[rust,fill=peach,line width=1pt] (X)--(U)--(V)--(Y)--cycle;
+\draw[teal,fill=mint,line width=1pt] (X)--(Z)--(Y)--cycle;
+\draw[ink,selected] (X)--(Y);
+\node[rust] at (2.17,1.23) {$c=a$};
+\node[teal] at (1.88,-.41) {$b=1$};
+\foreach \p/\a/\b/\c/\lab/\dx/\dy in {
+ X/1/3/2/111/-1/0,Y/1/1/2/212/1/0,Z/1/2/2/211/1.31/0,
+ U/1/3/3/101/-1/0,V/1/1/3/202/1/0}{
+  \node[pt] at (\p) {};
+  \begin{scope}[shift={(\p)},shift={(\dx,\dy)}]
+  \draw[ink,fill=white,line width=.75pt] (-.52,-.30)--(0,-.30)--(0,.22)--(.52,.22)
+   --(.52,.74)--(-.52,.74)--cycle (-.52,.22)--(0,.22)--(0,.74);
+  \node at (-.26,.48) {$\a$}; \node at (.26,.48) {$\b$};
+  \node at (-.26,-.04) {$\c$};
+  \node[font=\small] at (0,-.59) {$\lab$};
+  \end{scope}}
+\end{tikzpicture}
+\end{document}

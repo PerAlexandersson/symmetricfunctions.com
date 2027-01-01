@@ -1,7 +1,7 @@
 //! Check all six summands in rank three, in variables x1,x2,y1,y2,q1.
 use combinatoric_core::{all_permutations_one_indexed_iter, compose_permutations};
 use serde_json::{json, Value};
-use sym_poly_core::UnivariatePolynomial;
+use sym_poly_core::{Ssaf, UnivariatePolynomial};
 use sym_poly_multipoly::{
     atom_polynomial, fundamental_slide_polynomial, key_polynomial, lascoux_polynomial_by_operators,
     lock_polynomial, schubert_polynomial, MultiPoly,
@@ -99,11 +99,75 @@ fn basements() -> Value {
     json!({"id":"basements","input":[[1,0],[2,1]],"values":{"rows":rows}})
 }
 
+// Compare the two faces and their intersection with the key operator.
+fn faces() -> Value {
+    let tabs = sym_poly_multipoly::flagged_skew_tableaux(&[2, 1], &[], &[3, 3]);
+    assert_eq!(tabs.len(), 8);
+    let mut counts = [0; 4];
+    let mut weights = Vec::new();
+    for t in tabs {
+        let rows = t.rows();
+        let a = rows[0].iter().filter(|&&x| x <= 2).count() as u32;
+        let b = u32::from(rows[1][0] <= 2);
+        let c = rows[0].iter().filter(|&&x| x == 1).count() as u32;
+        let inside = [b == 1, c == a, b == 1 && c == a, b == 1 || c == a];
+        for (total, yes) in counts.iter_mut().zip(inside) {
+            *total += i32::from(yes);
+        }
+        if inside[3] {
+            weights.push(vec![c, a + b - c, 3 - a - b]);
+        }
+    }
+    weights.sort();
+    assert_eq!(weights, support(key_polynomial(&[1, 0, 2])));
+    json!({"id":"faces","input":[2,1,0],"values":{"counts":counts}})
+}
+
+fn skyline() -> Value {
+    let alpha = [1, 0, 2];
+    let key = support(key_polynomial(&alpha));
+    let mut fillings = Ssaf::key_fillings(&alpha);
+    fillings.sort_by_key(Ssaf::weight_vector);
+    let shape = fillings[0].shape();
+    let basement = fillings[0].basement();
+    let mut order = [0, 1, 2];
+    order.sort_by_key(|&i| std::cmp::Reverse(shape[i]));
+    let partition = order.map(|i| shape[i]);
+    let labels = order.map(|i| basement[i]);
+    let sorted = Ssaf::generate(&partition, &labels);
+    let mut other: Vec<_> = sorted.iter().map(Ssaf::weight_vector).collect();
+    other.sort();
+    assert_eq!(key, other);
+    assert_eq!(
+        key,
+        fillings.iter().map(Ssaf::weight_vector).collect::<Vec<_>>()
+    );
+    let second = [2, 0, 1];
+    let slides = [&alpha, &second].map(|a| support(fundamental_slide_polynomial(a)));
+    let mut combined = slides.concat();
+    combined.sort();
+    assert_eq!(combined, key);
+    json!({"id":"skyline", "input":alpha, "values":{
+        "shape":shape, "basement":basement, "partition":partition, "labels":labels,
+        "terms":key, "slides":slides}})
+}
+
 fn main() {
     let a = [0, 2, 3];
     let b = [1, 2];
     let slide = fundamental_slide_polynomial::<i64>(&a);
     let beta = UnivariatePolynomial::<i64>::monomial(1, 1);
+    let mut counts = vec![];
+    for c in lascoux_polynomial_by_operators(&[0, 2, 1], &beta)
+        .terms()
+        .values()
+    {
+        let coefficients = c.coefficients();
+        counts.resize(counts.len().max(coefficients.len()), 0_i64);
+        for (total, coefficient) in counts.iter_mut().zip(coefficients) {
+            *total += coefficient;
+        }
+    }
     let lascoux = lascoux_polynomial_by_operators(&b, &beta);
     let mut terms = Vec::new();
     for (powers, c) in lascoux.terms() {
@@ -117,7 +181,8 @@ fn main() {
     println!(
         "{}",
         json!([
-            cauchy(false), cauchy(true), basements(),
+            cauchy(false), cauchy(true), basements(), faces(), skyline(),
+            {"id":"extras","input":[0,2,1],"values":{"counts":counts}},
             {"id":"lock", "input":a, "values":{"terms":support(lock_polynomial(&a)),
                 "slide122":slide.coefficient(&[1,2,2])}},
             {"id":"key", "input":b, "values":{"terms":support(key_polynomial(&b)),

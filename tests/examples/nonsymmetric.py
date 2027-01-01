@@ -23,9 +23,9 @@ def terms(text, variables):
     return sorted(rows)
 
 
-def display(html, anchor):
+def display(html, anchor, end=None):
     # These examples use aligned equations, not tabular data.
-    text = Page(html, None).after(anchor)
+    text = Page(html, None).after(anchor, end)
     return text.replace(r"\begin{aligned}", "").replace(r"\end{aligned}", "").replace(
         r"\\", "").replace("&", "").replace(r"\quad", "")
 
@@ -59,7 +59,47 @@ def basements(html):
             "values": {"rows": [["1", first], [second, "1"]]}}
 
 
-def extract(schubert, variations, assaf, keys, lascoux, permuted):
+def faces(html):
+    text = Page(html, None).after("koganUnion", "koganFormula")
+    top = match(r"\\lambda=\((\d),(\d),(\d)\)", text)
+    counts = match(r"\\\((\d+)\+(\d+)-(\d+)=(\d+)\\\)", text)
+    return {"id": "faces", "input": list(map(int, top)),
+            "values": {"counts": list(map(int, counts))}}
+
+
+def skyline(html):
+    text = display(html, "keySkyline102", "keyRightKeys102")
+
+    def triple(name):
+        return list(map(int, match(re.escape(name) + r"=\((\d),(\d),(\d)\)", text)))
+
+    index, expansion = match(r"\\key_\{(\d+)\}=([^.]+)\.\\\]", text)
+    if list(map(int, index)) != triple(r"\alpha"):
+        raise ValueError("inconsistent skyline index")
+    variables = ["x_1", "x_2", "x_3"]
+    key = terms(expansion, variables)
+    table = re.findall(r"(\d\d)\((\d),(\d),(\d)\)", text)
+    if sorted([int(a), int(b), int(c)] for _, a, b, c in table) != key:
+        raise ValueError("skyline weights disagree with the expansion")
+    for row, a, b, c in table:
+        if [(row + "1").count(i) for i in "123"] != list(map(int, (a, b, c))):
+            raise ValueError("wrong weight for top row " + row)
+    slides = match(r"\\slideF_\{102\}=([^,]+),\\slideF_\{201\}=([^.]+)\.\\\]", text)
+    return {"id": "skyline", "input": triple(r"\alpha"), "values": {
+        "shape": triple(r"\gamma"), "basement": triple("w_0"),
+        "partition": triple(r"\lambda"), "labels": triple(r"\sigma"),
+        "terms": key, "slides": [terms(f, variables) for f in slides]}}
+
+
+def extras(html):
+    idx, a, b, c = match(r"\\lascoux\^\{\(\\beta\)\}_\{(\d+)\}\(1,1,1\)="
+                         r"(\d+)\+(\d+)\\beta\+(\d*)\\beta\^2\.\\\]",
+                         display(html, "lascouxSkyline021"))
+    return {"id": "extras", "input": list(map(int, idx)),
+            "values": {"counts": [int(a), int(b), int(c or 1)]}}
+
+
+def extract(schubert, variations, assaf, keys, lascoux, permuted, proof):
     ordinary = display(schubert, "schubertCauchyFormula")
     quantum = display(variations, "schubertQuantumDoubleCauchyIdentity")
     for text, formula in [
@@ -81,6 +121,7 @@ def extract(schubert, variations, assaf, keys, lascoux, permuted):
                 r"\(x_1\^2x_2\)=([^.]+)\.\\\]", display(lascoux, "lascoux12"))[0]
     return [
         cauchy(ordinary, False), cauchy(quantum, True), basements(permuted),
+        faces(proof), skyline(keys), extras(lascoux),
         {"id": "lock", "input": [0, 2, 3], "values": {
             "terms": terms(expansion, ["x_1", "x_2", "x_3"]), "slide122": 0}},
         {"id": "key", "input": [1, 2], "values": {
