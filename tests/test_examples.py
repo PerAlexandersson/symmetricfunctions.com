@@ -167,6 +167,16 @@ class DeformationExamples(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, fragment):
                     compare({"printed": rows, "reviewed": self.fixture["cases"]}, self.fixture)
 
+    def test_smaller_normalizations(self):
+        for i, old, new in [(0, r"\hallLittlewoodT_{(2,1)}", r"\hallLittlewoodH_{(2,1)}"),
+                            (1, r"(1-t)G_{(1)}", r"G_{(1)}")]:
+            with self.subTest(page=i):
+                pages = self.pages.copy()
+                self.assertIn(old, pages[i])
+                pages[i] = pages[i].replace(old, new)
+                with self.assertRaises(ValueError):
+                    deformations.extract(*pages)
+
     def test_lost_coefficient_bracket(self):
         pages = self.pages.copy()
         pages[0] = pages[0].replace(r"[\monomial_{322}]\hallLittlewoodP", r"\hallLittlewoodP")

@@ -4,7 +4,7 @@ use std::collections::BTreeMap;
 use sym_poly_core::{Partition, Tableau, UnivariatePolynomial};
 use sym_poly_sym::{
     haglund_haiman_loehr_statistics, hall_littlewood_p_symmetric_function,
-    modified_qt_kostka_polynomial,
+    kostka_foulkes_polynomial, modified_qt_kostka_polynomial,
 };
 
 type Poly = UnivariatePolynomial<i64>;
@@ -128,6 +128,24 @@ fn main() {
         .iter()
         .map(|p| p.coefficient(0))
         .collect();
+    let small = Partition::new(vec![2, 1]);
+    let row = Partition::new(vec![3]);
+    let transformed = kostka_foulkes_polynomial::<i64>(&row, &small);
+    let at_q_zero = modified_qt_kostka_polynomial::<i64>(&row, &small);
+    let reversed = Poly::new(
+        at_q_zero
+            .coefficients()
+            .iter()
+            .map(|p| p.coefficient(0))
+            .collect(),
+    );
+    // At one box the monic coefficient is one. The sole arm and leg vanish.
+    let one = Partition::new(vec![1]);
+    let monic = hall_littlewood_p_symmetric_function::<i64>(&one)
+        .to_monomial_basis()
+        .coefficient(&one);
+    let integral_one =
+        monic.clone() * (Poly::constant(1) - Poly::monomial(arm_leg(&[1], 0, 0)[1] + 1, 1));
     println!(
         "{}",
         json!([
@@ -137,7 +155,10 @@ fn main() {
              "hook":hook.coefficients(),"J":integral.coefficients(),
              "atOne":[linear.evaluate(&1)/reduced.evaluate(&1),hook.evaluate(&1),integral.evaluate(&1)]}},
            {"id":"modified","input":[shape.parts(),target.parts()],"values":{"n":rows.iter().enumerate().map(|(i,r)|i*r).sum::<usize>(),
-             "cells":cells,"schur":qt,"atZero":at_zero}}
+             "cells":cells,"schur":qt,"atZero":at_zero}},
+           {"id":"reversal","input":[[2,1],[3]],"values":{"transformed":transformed.coefficients(),
+             "modified":reversed.coefficients()}},
+           {"id":"one","input":[[1]],"values":{"P":monic.coefficients(),"J":integral_one.coefficients()}}
         ])
     );
 }

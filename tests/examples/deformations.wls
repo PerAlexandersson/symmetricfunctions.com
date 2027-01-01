@@ -34,7 +34,14 @@ cells = Flatten[Table[If[r == 1, {shape[[r]] - c,0},
     {c-1, Count[shape[[r;;]], x_ /; x >= c]}],
     {r,Length[shape]}, {c,shape[[r]]}],1];
 check[Expand[Total[(q^First[#] t^Last[#]&) /@ cells] - 1 - h] === 0];
+small[f_] := coeff[Coefficient[ToSchurBasis[f],SchurSymbol[{3}]]];
+one[f_] := coeff[Coefficient[ToMonomialBasis[f],MonomialSymbol[{1}]]];
 cases = {
+  <|"id" -> "reversal","input" -> {{2,1},{3}},"values" -> <|
+    "transformed" -> small[HallLittlewoodTSymmetric[{2,1},t]],
+    "modified" -> small[HallLittlewoodMSymmetric[{2,1},t]]|>|>,
+  <|"id" -> "one","input" -> {{1}},"values" -> <|
+    "P" -> one[MacdonaldPSymmetric[{1},q,t]],"J" -> one[MacdonaldJSymmetric[{1},q,t]]|>|>,
   <|"id" -> "hall","input" -> input,"values" -> <|
     "P" -> coeff[hp],"Q" -> coeff[hq],"schur" -> (hp /. t -> 0)|>|>,
   <|"id" -> "monic","input" -> input,"values" -> <|"factors" -> factors|>|>,

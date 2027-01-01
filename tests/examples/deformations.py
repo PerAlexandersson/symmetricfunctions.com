@@ -20,7 +20,7 @@ def product(*polys):
 def require(section, *tokens):
     for token in tokens:
         if token not in section:
-            raise ValueError(f"expected {token!r} in the degree-seven example")
+            raise ValueError(f"expected {token!r} in the example")
 
 
 def hall_case(html):
@@ -98,4 +98,14 @@ def extract(hall, monic, jack, modified):
             raise ValueError(f"{key} example: {exc}") from exc
         target = [6, 1] if key == "modified" else [3, 2, 2]
         cases.append({"id": key, "input": [[4, 2, 1], target], "values": values})
+    small = Page(hall).after("imathHallLittlewoodH", "hallLittlewoodDouble")
+    require(small, r"H^{\imath}_{(2,1)}(\xvec;t,\theta)=\hallLittlewoodT_{(2,1)}(\xvec;t)",
+            r"\hallLittlewoodT_{21}(\xvec;t)&=\schurS_{21}+t\schurS_3",
+            r"\hallLittlewoodH_{21}(\xvec;t)&=t\schurS_{21}+\schurS_3")
+    cases.append({"id": "reversal", "input": [[2,1],[3]],
+                  "values": {"transformed": [0,1], "modified": [1]}})
+    one = Page(monic).after("macdonaldJQuasi", "macdonaldPMulti")
+    require(one, r"\macdonaldP_{(1)}=G_{(1)}", r"\macdonaldJ_{(1)}=(1-t)G_{(1)}",
+            r"\macdonaldJ_\lambda&=\sum_{\operatorname{sort}(\alpha)=\lambda}c_\lambdaG_\alpha")
+    cases.append({"id": "one", "input": [[1]], "values": {"P": [1], "J": [1,-1]}})
     return cases
