@@ -5,6 +5,13 @@ and skyline fillings, and expansions into Grothendieck polynomials.}
 \metakeywords{Lascoux polynomials,Lascoux atoms,divided-difference operators,
 set-valued tableaux,skyline fillings,Grothendieck polynomials}
 
+\hyperref[lascouxDefinition]{Lascoux polynomials} and
+\hyperref[lascouxAtom]{Lascoux atoms} are indexed by weak compositions.
+The parameter $\beta$ records extra entries in their filling models.
+At $\beta=0$ the two families give
+\hyperref[keyDefinitionOperators]{key polynomials} and
+\hyperref[atom]{Demazure atoms}, respectively.
+
 \section[lascoux]{Lascoux polynomials}
 
 \begin{polydata}{lascoux}
@@ -15,8 +22,8 @@ set-valued tableaux,skyline fillings,Grothendieck polynomials}
   Bib      & Lascoux2001  \\
   Year     & 2001 \\
   Symbol   & $\lascoux^{(\beta)}_{\alpha}(z)$ \\
-  Keywords & divided-difference, fillings, k-theoretic \\
   Category & Schur \\
+  Keywords & divided-difference, fillings, k-theoretic \\
   Generalizes & grothendieckGrassmann | Lascoux2001 \\
   KTheoreticAnalogueOf & key | Lascoux2001 | parameter=beta \\
   PositiveIn & lascouxAtom | MonicalPechenikSearles2021 | proof=via quasiLascoux basis \\
@@ -40,10 +47,14 @@ are $K$-theoretic analogues of the
 For a different use of the name Lascoux polynomials, see
 \cite{BorziChenMotwaniVenturelloVodicka2021}.
 
-\subsection[lascouxDefinition]{Definition}
+\subsection[lascouxDefinition]{$\beta$-divided difference definition}
 
 Let $s_i$ interchange $x_i$ and $x_{i+1}$, and let $\partial_i$ be the
 \hyperref[dividedDifferenceOperators]{divided difference operator}.
+For a weak composition $\alpha$, the part $\alpha_i$ is the exponent
+of $x_i$ in $\xvec^\alpha$. This monomial is the starting case when
+the parts are weakly decreasing. In the recursion, $s_i\alpha$ swaps
+the two adjacent parts in positions $i$ and $i+1$.
 We define the \defin{$\beta$-divided difference operators}
 \label{betaDividedDifferenceOperator} by
 \begin{align*}
@@ -74,10 +85,14 @@ Starting with $\lascoux^{(\beta)}_{21}=x_1^2x_2$, we obtain
  &=x_1^2x_2+x_1x_2^2+\beta x_1^2x_2^2.
 \end{align*}
 The first two terms give the \hyperref[keyAtom12]{key $\key_{12}$}.
+Here $12$ abbreviates $(1,2)$, so swapping its parts gives $(2,1)$
+and puts the larger exponent on $x_1$.
 In the \hyperref[grothendieckTableaux21]{set-valued tableau formula}
 for shape $(2,1)$ in two variables, the extra term comes from putting
 $\{1,2\}$ in the upper right box.
 \end{example}
+
+\subsection[lascouxFillingModels]{Set-valued tableaux and skyline fillings}
 
 \name{Cara Monical} conjectured combinatorial formulas for Lascoux polynomials
 and Lascoux atoms as sums over
@@ -309,7 +324,7 @@ $\beta^2x_1^2x_2^2x_3$ on the tableau side.
 
 
 
-\subsection[lascouxProperties]{Properties of Lascoux polynomials}
+\subsection[lascouxProperties]{Grothendieck expansions and product rules}
 
 The \hyperref[lascouxFaces]{Kogan face formula for set-valued tableaux}
 uses one face for all choices of entries. At $\beta=1$ we can also
@@ -385,7 +400,7 @@ sums obtained by specializing the Lascoux-atom--to--kaon and
 quasiLascoux--to--glide transition coefficients at $\beta=-1$ are always
 $0$ or $1$, and the proof is by a sign-reversing involution.
 
-\subsubsection[lascouxProductAtomCounterexamples]{Products and Lascoux atoms}
+\subsection[lascouxProductAtomCounterexamples]{Products and Lascoux atoms}
 
 Products of Lascoux polynomials do not always expand in Lascoux atoms with
 coefficients in $\setN[\beta]$.  Indeed, specializing such an expansion at
@@ -398,7 +413,7 @@ disprove this $K$-theoretic positivity conjecture
 
 
 
-\section[lascouxAtom]{Lascoux atom}
+\section[lascouxAtom]{Lascoux atoms}
 
 \begin{polydata}{lascouxAtom}
   Name   & Lascoux atom \\
@@ -408,12 +423,18 @@ disprove this $K$-theoretic positivity conjecture
   Bib      & Lascoux2004  \\
   Year     & 2004 \\
   Symbol   & $\lascouxAtom^{(\beta)}_{\alpha}(z)$ \\
-  Keywords & divided-difference, fillings, k-theoretic \\
   Category & Schur \\
+  Keywords & divided-difference, fillings, k-theoretic \\
   KTheoreticAnalogueOf & atom | Lascoux2004 | parameter=beta \\
   SpecializesTo & atom | Lascoux2004 | map=beta=0 \\
 \end{polydata}
 
+For an index $\gamma$, the Lascoux atom
+$\lascouxAtom^{(\beta)}_{\gamma}(\xvec)$ is the generating function of
+the \hyperref[setValuedSkylineFilling]{set-valued skyline fillings}
+above. The $i$th part of $\gamma$ gives the length of the row with
+basement entry $i$. Each entry beyond the first in a nonbasement box
+contributes a factor $\beta$.
 
 \subsection[lascouxAtomVertexModel]{A vertex model for Lascoux atoms}
 

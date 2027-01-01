@@ -1,6 +1,14 @@
 \metatitle{Character symmetric functions, the induced character basis and the induced trivial basis}
 \metadescription{Character symmetric functions, the induced character basis and the induced trivial basis}
 
+Three bases indexed by partitions encode characters by evaluation on
+the eigenvalues of permutation matrices. The
+\hyperref[characterEigenvalueEvaluation]{irreducible basis} fixes the
+rows below the first row of the index partition and lets that first
+row grow. The \hyperref[indCharBasis]{induced character basis} uses a
+Specht module on a fixed set of letters. The
+\hyperref[indTrivBasis]{induced trivial basis} induces the trivial
+representation of a product of symmetric groups on blocks of letters.
 
 \section[characterSymmetricFunctions]{Character symmetric functions}
 
@@ -12,34 +20,8 @@
   Bib      & OrellanaZabrocki2016 \\
   Year     & 2016 \\
   Symbol   &  $\tilde{s}_\lambda(\xvec)$ \\
+  Category & Schur \\
   Keywords & characters, kronecker, murnaghan-nakayama \\
-  Category & Schur \\
-\end{polydata}
-
-
-\label{indCharBasis}
-\begin{polydata}{indCharBasis}
-  Name     & Induced character basis \\
-  Space    & Sym \\
-  Basis    & True \\
-  Rating   & 1 \\
-  Bib      & OrellanaZabrocki2018\\
-  Year     & 2018 \\
-  Symbol   & $\indCharBasis$ \\
-  Category & Schur \\
-\end{polydata}
-
-
-\label{indTrivBasis}
-\begin{polydata}{indTrivBasis}
-  Name     & Induced trivial basis \\
-  Space    & Sym \\
-  Basis    & True \\
-  Rating   & 1 \\
-  Bib      & OrellanaZabrocki2018\\
-  Year     & 2018 \\
-  Symbol   & $\indTrivBasis$ \\
-  Category & Schur \\
 \end{polydata}
 
 
@@ -101,24 +83,50 @@ eigenvalues gives $\schurS_{(2,1)}(1,1,1)=8$, whereas
 $\chSym_{(1)}(1,1,1)=2$.
 \end{example}
 
-\subsection[characterBasisFormulas]{Three character bases}
+\subsection[characterBasisFormulas]{Induced character and induced trivial bases}
 
-Two related families are the \defin{induced character basis}
-$\{\indCharBasis_\lambda\}$ and the
-\defin{induced trivial character basis} $\{\indTrivBasis_\lambda\}$
+For $r=|\lambda|$ and $n\geq r$, the two induced bases record induced
+characters of $\symS_n$ by evaluation at $\Xi_\mu$
 \cite[Sec.~2.2]{OrellanaZabrocki2018}.
-For $r=|\lambda|$ and $n\geq r$, evaluation at $\Xi_\mu$ gives
-the values at cycle type $\mu$ of the following induced characters.
-\begin{itemize}
-\item For $\indCharBasis_\lambda$, induce from
-$\symS_{n-r}\times\symS_r$, taking the trivial representation on
-the first factor and $S^\lambda$ on the second.
-\item For $\indTrivBasis_\lambda$, induce the trivial representation
-from $\symS_{n-r}\times\symS_{\lambda_1}\times\cdots\times\symS_{\lambda_\ell}$,
+
+\begin{polydata}{indCharBasis}
+  Name     & Induced character basis \\
+  Space    & Sym \\
+  Basis    & True \\
+  Rating   & 1 \\
+  Bib      & OrellanaZabrocki2018 \\
+  Year     & 2018 \\
+  Symbol   & $\indCharBasis$ \\
+  Category & Schur \\
+\end{polydata}
+
+\label{indCharBasis}
+For $\indCharBasis_\lambda$ in the
+\defin{induced character basis}, induce from
+$\symS_{n-r}\times\symS_r$. Take the trivial representation on the
+first factor and the Specht module $S^\lambda$ on the second.
+
+\begin{polydata}{indTrivBasis}
+  Name     & Induced trivial basis \\
+  Space    & Sym \\
+  Basis    & True \\
+  Rating   & 1 \\
+  Bib      & OrellanaZabrocki2018 \\
+  Year     & 2018 \\
+  Symbol   & $\indTrivBasis$ \\
+  Category & Schur \\
+\end{polydata}
+
+\label{indTrivBasis}
+For $\indTrivBasis_\lambda$ in the
+\defin{induced trivial character basis}, induce the
+trivial representation from
+$\symS_{n-r}\times\symS_{\lambda_1}\times\dotsm\times\symS_{\lambda_\ell}$,
 where $\ell=\length(\lambda)$.
-\end{itemize}
 For example, $\indCharBasis_{(1)}=\indTrivBasis_{(1)}=\powerSum_1$
 counts all fixed points.
+
+\subsection[characterBasisPowerSums]{Power-sum formulas for the three bases}
 
 To write the three bases in power sums, invert the cycle-count
 substitution using the number-theoretic Möbius function $\mu$.
@@ -175,7 +183,7 @@ identity pattern of length $14$ which has only nine real roots
 \cite[Ex.~1.1]{Iskander2023x}.
 
 
-\subsection[charSymFuncProps]{Properties}
+\subsection[charSymFuncProps]{Reduced Kronecker coefficients and restriction}
 
 The multiplicative structure constants are given by 
 the \emph{reduced} \hyperref[schurKroneckerCoefficients]{Kronecker coefficients},

@@ -1,6 +1,21 @@
 \metatitle{Hook Schur polynomials}
 \metadescription{An introduction to hook Schur polynomials, their definitions via tableaux, Jacobi--Trudi identity, plethysm, and various properties including Cauchy identity and Littlewood formula.}
 
+\hyperref[hookSchurTableauDef]{Hook Schur polynomials} use two commuting
+alphabets in one tableau. Within the first alphabet, entries are
+strict in columns. Within the second, they are strict in rows.
+Identifying the two alphabets gives the
+\hyperref[bigSchurFunction]{big Schur functions}, and adding factorial
+parameters gives the \hyperref[factorialHookSchur]{factorial supersymmetric
+family}. \hyperref[schurSuperspace]{Schur polynomials in superspace}
+use anticommuting variables alongside the usual commuting ones.
+
+\hyperref[multiSchur]{Multi-Schur functions} vary the alphabets across
+the determinant. The \hyperref[schurHookGeneralizations]{quasisymmetric
+hook functions} refine the partition index to a composition.
+\hyperref[littlewoodSchur]{Littlewood--Schur functions} are another name
+for the two-alphabet hook functions.
+
 \section[hookSchur]{Hook Schur polynomials}
 
 
@@ -11,38 +26,12 @@
   Rating   & 5 \\
   Bib      & BereleRegev1983 \\
   Year     & 1983 \\
-  Keywords & jacobi-trudi,weyl,tableaux,character,plethysm,skew \\
   Symbol   & $\schurHook_\lambda(\xvec/\yvec)$ \\
   Category & Schur \\
+  Keywords & jacobi-trudi,weyl,tableaux,character,plethysm,skew \\
   Contains & schurSkew | YangRemmel1998 | scope=y alphabet empty \\
   SpecializesTo & bigSchur | Shigechi2017x | map=y=x \\
 \end{polydata}
-
-\begin{polydata}{multiSchur}
-  Name     & Multi-Schur functions \\
-  Space    & All \\
-  Basis    & False \\
-  Rating   & 1 \\
-  Bib      & Iwao2023 \\
-  Year     & 2023 \\
-  Symbol   & $S_{\lambda/\mu}^{\alpha/\beta}(\xvec)$ \\
-  Category & Schur \\
-  Generalizes & hookSchur | Iwao2023 \\
-  Generalizes & schurFlagged | Iwao2023 \\
-\end{polydata}
-
-\begin{polydata}{littlewoodSchur}
-  Name     & Littlewood--Schur functions \\
-  Space    & SuperSym \\
-  Basis    & False \\
-  Rating   & 1 \\
-  Bib      & Riedtmann2018x \\
-  Year     & 2018 \\
-  Symbol   & $\schurS_{\lambda/\mu}(\xvec/\yvec)$ \\
-  Category & Schur \\
-  Generalizes & hookSchur | Riedtmann2018x \\
-\end{polydata}
-
 
 The \defin{hook Schur functions}\label{hookSchurFunction}, also known as
 \emph{supersymmetric Schur functions}, are characters of the Lie superalgebra
@@ -57,24 +46,6 @@ This is also the sixth variant of Schur functions considered in
 Both alphabets here consist of commuting variables. This differs from
 \hyperref[schurSuperspace]{Schur polynomials in superspace},
 which involve anticommuting variables.
-
-\name{Slava Naprienko} introduces free fermionic Schur functions
-$\schurS_{\lambda/\mu;\avec,\bvec}(\xvec/\yvec)$
-\cite{Naprienko2024}.  These depend on two alphabets and two sequences of
-parameters, and specialize to several familiar families, including factorial,
-supersymmetric, and dual Schur functions.  The construction is based on a
-free-fermionic six-vertex model and gives supersymmetric Cauchy identities,
-determinantal formulas, and flagged formulas.
-\name{Shinsuke Iwao} gives a free-fermionic presentation of
-\defin{multi-Schur functions}\label{multiSchurFunction} \cite{Iwao2023}.
-This family generalizes
-supersymmetric Schur functions, flagged Schur functions, and refined dual
-Grothendieck functions, and Iwao gives a method for expanding multi-Schur
-functions in refined dual Grothendieck polynomials.
-\name{Helen Riedtmann} proves overlap identities for Littlewood--Schur
-functions \cite{Riedtmann2018x}.  These are closely related to the
-supersymmetric, or hook, Schur functions; the identities are obtained from
-the Moens--Van der Jeugt determinantal formula by Laplace expansion.
 
 \subsection[superSymmetricFunctions]{Supersymmetric functions}
 
@@ -374,7 +345,7 @@ At $r=1$ the two alphabets therefore add.
 
 
 
-\subsection[schurHookProperties]{Properties}
+\subsection[schurHookProperties]{Factorization and cancellation in two alphabets}
 
 The following four properties uniquely characterize the hook Schur functions,
 see \cite{Macdonald1995} and \cite{MoensJeugt2003}.
@@ -507,7 +478,58 @@ $\xvec$ empty and $\yvec=(y)$, only $\varnothing$ and $(1,1)$
 contribute, giving $1+y^2$. The diagonal factor for $y$ accounts
 for the second term.
 
-\subsection[schurHookGeneralizations]{Generalizations}
+\subsection[multiSchur]{Multi-Schur functions}
+
+\begin{polydata}{multiSchur}
+  Name     & Multi-Schur functions \\
+  Space    & All \\
+  Basis    & False \\
+  Rating   & 1 \\
+  Bib      & Iwao2023 \\
+  Year     & 2023 \\
+  Symbol   & $S_{\lambda/\mu}^{\alpha/\beta}(\xvec)$ \\
+  Category & Schur \\
+  Generalizes & hookSchur | Iwao2023 \\
+  Generalizes & schurFlagged | Iwao2023 \\
+\end{polydata}
+
+\name{Shinsuke Iwao} gives a free-fermionic presentation of
+\defin{multi-Schur functions}\label{multiSchurFunction} \cite{Iwao2023}.
+The determinant can use a separate alphabet at each row or column.
+Taking suitable alphabets recovers supersymmetric Schur functions,
+\hyperref[flaggedSchurPolynomialDefinition]{flagged Schur functions},
+and \hyperref[grothendieckRefinedDualStable]{refined dual Grothendieck
+functions}. Iwao gives a method for expanding multi-Schur functions in
+refined dual Grothendieck polynomials.
+
+\name{Slava Naprienko} introduces free fermionic Schur functions
+$\schurS_{\lambda/\mu;\avec,\bvec}(\xvec/\yvec)$
+\cite{Naprienko2024}.  These depend on two alphabets and two sequences of
+parameters, and specialize to several familiar families, including factorial,
+supersymmetric, and dual Schur functions.  The construction is based on a
+free-fermionic six-vertex model and gives supersymmetric Cauchy identities,
+determinantal formulas, and flagged formulas.
+
+\subsection[littlewoodSchur]{Littlewood--Schur functions}
+
+\begin{polydata}{littlewoodSchur}
+  Name     & Littlewood--Schur functions \\
+  Space    & SuperSym \\
+  Basis    & False \\
+  Rating   & 1 \\
+  Bib      & Riedtmann2018x \\
+  Year     & 2018 \\
+  Symbol   & $\schurS_{\lambda/\mu}(\xvec/\yvec)$ \\
+  Category & Schur \\
+  Generalizes & hookSchur | Riedtmann2018x \\
+\end{polydata}
+
+\name{Helen Riedtmann} uses the name Littlewood--Schur functions for the
+\hyperref[hookSchurFunction]{hook Schur functions} in two alphabets
+\cite{Riedtmann2018x}. She proves overlap identities by Laplace expansion
+of the Moens--Van der Jeugt determinant.
+
+\subsection[schurHookGeneralizations]{Quasisymmetric hook Schur functions}
 
 \begin{polydata}{hookSchurQS}
   Name     & Quasisymmetric hook Schur functions \\
@@ -520,7 +542,8 @@ for the second term.
   Category & Schur \\
 \end{polydata}
 
-The quasisymmetric refinement of \cite{MasonNiese2018} gives
+The quasisymmetric refinement of \cite{MasonNiese2018} replaces the
+partition index by a composition and gives
 \[
  \schurHook_\lambda(\xvec/\yvec)=
  \sum_{\alpha\sim\lambda}\schurHookQS_\alpha(\xvec/\yvec),
@@ -533,22 +556,7 @@ Mason and Niese conjecture that the structure constants for
 quasisymmetric hook Schur functions are the same as for the
 \hyperref[quasisymmetricSchurFunction]{quasisymmetric Schur functions}.
 
-\name{Susanna Fishel}, \name{Jessica Gatica}, \name{Luc Lapointe}, and
-\name[Maria Elena Pinto]{María Elena Pinto} study the fundamental
-quasisymmetric functions in superspace \cite{FishelGaticaLapointePinto2025}.
-They describe the coproduct, product, and antipode on this fundamental basis.
-They also extend Gessel's expansion of Schur functions into fundamental
-quasisymmetric functions to skew Schur functions in superspace.
-\name{Susanna Fishel}, \name{Luc Lapointe}, and
-\name[Maria Elena Pinto]{María Elena Pinto} establish Hopf-algebra
-structures on symmetric and quasisymmetric functions in superspace
-\cite{FishelLapointePinto2019}.  Here superspace means adjoining
-anticommuting variables to the ordinary commuting variables.
-\name{John Lentfer} proves the diagonal supersymmetry conjecture for
-coinvariant rings \cite{Lentfer2025x}.  More generally, bosonic-fermionic
-coinvariant rings for finite groups carry a
-$U(\mathfrak{gl}(k|j))\otimes \setC[G]$-module structure, and their character
-series expand in super Schur functions with universal coefficients.
+\subsection[hookSchurOtherExtensions]{Composite partitions and super-Young diagrams}
 
 \name{Dmitry Galakhov}, \name{Alexei Morozov}, and \name{Nikita Tselousov}
 give a combinatorial construction of supersymmetric Schur, Jack, and
@@ -576,9 +584,9 @@ was presented in \cite{Moens2007} and later proved in \cite{BinhDungHai2018}.
   Basis    & False \\
   Rating   & 1 \\
   Bib      & Shigechi2017x \\
-  Keywords & jacobi-trudi, tableau \\
   Year     & 2017 \\
   Category & Schur \\
+  Keywords & jacobi-trudi, tableau \\
   PositiveIn & monomial | Shigechi2017x \\
 \end{polydata}
 
@@ -627,6 +635,8 @@ We have
 This follows from the determinant $r_3r_2-r_4r_1$ below.
 \end{example}
 
+
+\subsection[bigSchurJacobiTrudi]{Jacobi--Trudi identity}
 
 The Jacobi--Trudi identity uses the one-row big Schur functions $r_k$.
 There is a corresponding skew determinant \cite{Shigechi2017x}.
@@ -690,6 +700,23 @@ These superspace families are distinct from the
 and are related to the \hyperref[macdonaldPMulti]{double Macdonald polynomials}
 through a stable limit.
 
+\name{Susanna Fishel}, \name{Jessica Gatica}, \name{Luc Lapointe}, and
+\name[Maria Elena Pinto]{María Elena Pinto} study the fundamental
+quasisymmetric functions in superspace \cite{FishelGaticaLapointePinto2025}.
+They describe the coproduct, product, and antipode on this fundamental basis.
+They also extend Gessel's expansion of Schur functions into fundamental
+quasisymmetric functions to skew Schur functions in superspace.
+\name{Susanna Fishel}, \name{Luc Lapointe}, and
+\name[Maria Elena Pinto]{María Elena Pinto} establish Hopf-algebra
+structures on symmetric and quasisymmetric functions in superspace
+\cite{FishelLapointePinto2019}.  Here superspace means adjoining
+anticommuting variables to the ordinary commuting variables.
+\name{John Lentfer} proves the diagonal supersymmetry conjecture for
+coinvariant rings \cite{Lentfer2025x}.  More generally, bosonic-fermionic
+coinvariant rings for finite groups carry a
+$U(\mathfrak{gl}(k|j))\otimes \setC[G]$-module structure, and their character
+series expand in super Schur functions with universal coefficients.
+
 \section[factorialHookSchur]{Factorial supersymmetric Schur polynomials}
 
 \begin{polydata}{factorialHookSchur}
@@ -699,14 +726,17 @@ through a stable limit.
   Rating   & 1 \\
   Bib      & Molev1996 \\
   Year     & 1996 \\
-  Keywords & jacobi-trudi,tableaux,skew \\
   Symbol   & $\schurS_\lambda(\xvec/\yvec|a)$ \\
   Category & Schur \\
+  Keywords & jacobi-trudi,tableaux,skew \\
 \end{polydata}
 
 
 In \cite[Def.~1.1]{Molev1996}, \name{Alexander Molev} introduces a factorial
-version of supersymmetric Schur functions.
+version of supersymmetric Schur functions. Each tableau entry has a
+factorial weight depending on its value and the content of its box.
+Setting all the factorial parameters to zero gives the
+\hyperref[hookSchurTableauDef]{ordinary hook Schur polynomial}.
 They can be described via tableaux and Jacobi--Trudi identities.
 Molev also proves a characterization theorem and a Sergeev--Pragacz type formula,
 and introduces the \defin{shifted supersymmetric Schur polynomials}

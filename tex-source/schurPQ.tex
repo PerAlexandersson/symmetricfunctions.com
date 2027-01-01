@@ -4,6 +4,14 @@ Cauchy identities, and generalized Schur P- and Q-functions.}
 \metakeywords{Schur P function, Schur Q function, shifted tableau, Pfaffian,
 generalized Schur P function}
 
+Schur \hyperref[schursPTableauformula]{$P$} and \hyperref[schurQFunction]{$Q$}
+functions are indexed by strict partitions and share a shifted tableau
+rule. For $P$ the diagonal entries are unprimed. For $Q$ they may
+be primed independently, giving the factor $2^{\length(\lambda)}$.
+The \hyperref[generalizedSchurP]{generalized family} replaces each
+monomial power in the Pfaffian construction by a polynomial chosen
+from a sequence.
+
 \section[schurP]{Schur's $P$ functions}
 
 
@@ -14,9 +22,9 @@ generalized Schur P function}
   Rating   & 4 \\
   Bib      & Schur1911\\
   Year     & 1911 \\
-  Keywords & pfaffian,tableaux,schur-positive \\
   Symbol   & $\schurP_\lambda(\xvec)$ \\
   Category & Schur \\
+  Keywords & pfaffian,tableaux,schur-positive \\
   PositiveIn & schurS | Stembridge1989 \\
   TransformsTo & schurQ | Schur1911 | map=multiply by $2^{\length(\lambda)}$ \\
 \end{polydata}
@@ -41,17 +49,6 @@ $\schurS_{\delta_n/\mu}$ expands nonnegatively in Schur's $P$ functions
 \cite{ArdilaSerrano2012}.  Their coefficients count fillings of shifted
 shapes; the special case $\schurS_{\delta_n/\delta_{n-2}}$ is related to
 \hyperref[eulerianSymmetry]{Eulerian numbers and alternating permutations}.
-\name{Matthew Fayers} proves a Pieri-type rule for Schur's $P$ functions in
-\cite[Prop.~3.6]{Fayers2020}.  For the reduction operators
-$\partial_{(a)}$ and $\partial_{(1^a)}$, one has
-\[
-\partial_{(a)}\schurP_\lambda=\partial_{(1^a)}\schurP_\lambda
-=\sum_\mu Hs_{\lambda/\mu}\schurP_\mu,
-\]
-where $Hs_{\lambda/\mu}=2^N$ if $\lambda/\mu$ is a horizontal strip and $N$
-counts columns $c+1$ containing a box of $\lambda/\mu$ such that column $c$
-contains none; otherwise $Hs_{\lambda/\mu}=0$.
-
 
 \subsection[schursPPfaffian]{Symmetrization formula}
 
@@ -65,7 +62,7 @@ Then
 \right).
 \]
 
-\subsection[schursPTableauformula]{Combinatorial formula}
+\subsection[schursPTableauformula]{Shifted tableau rule and diagonal priming}
 
 For a strict partition $\lambda$, draw row $i$ with $\lambda_i$ boxes
 starting in column $i$. The main diagonal consists of the leftmost
@@ -189,6 +186,19 @@ Here are the Schur expansions of $\schurP_\lambda(\xvec)$ for various $\lambda$.
 \end{array}
 \end{example*}
 
+\subsection[schurPReductionPieri]{Pieri-type reduction rule}
+
+\name{Matthew Fayers} proves a Pieri-type rule for Schur's $P$ functions in
+\cite[Prop.~3.6]{Fayers2020}. For the reduction operators
+$\partial_{(a)}$ and $\partial_{(1^a)}$, one has
+\[
+\partial_{(a)}\schurP_\lambda=\partial_{(1^a)}\schurP_\lambda
+=\sum_\mu Hs_{\lambda/\mu}\schurP_\mu,
+\]
+where $Hs_{\lambda/\mu}=2^N$ if $\lambda/\mu$ is a horizontal strip and $N$
+counts columns $c+1$ containing a box of $\lambda/\mu$ such that column $c$
+contains none; otherwise $Hs_{\lambda/\mu}=0$.
+
 \subsection[schurPLRRule]{Littlewood--Richardson rule}
 
 The coefficients $f_{\lambda\mu}^{\nu}$ in
@@ -231,9 +241,9 @@ For shifted tableau switching and related \hyperref[evacuation]{evacuation} oper
   Rating   & 3 \\
   Bib      & Schur1911\\
   Year     & 1911 \\
-  Keywords & pfaffian,tableaux,schur-positive \\
   Symbol   & $\schurQ_\lambda(\xvec)$ \\
   Category & Schur \\
+  Keywords & pfaffian,tableaux,schur-positive \\
   PositiveIn & schurS | Stembridge1989 \\
 \end{polydata}
 
@@ -255,6 +265,8 @@ the $Q$ tableaux \cite[Sec.~3]{Assaf2018ShiftedDual}.
 See the \hyperref[schurPQTwoOne]{two choices of filling
 for shape $(2,1)$}.
 
+\subsection[schurQSpinCharacters]{Spin characters and the power-sum expansion}
+
 
 Schur's $Q$ functions are related to
 \defin{spin characters}\label{spinCharacter},
@@ -274,23 +286,6 @@ Here, $\mu$ runs over partitions with odd parts,
 and $\epsilon$ is $0$ or $1$ depending on whether $n-m$ is even or odd.
 \end{theorem}
 
-The one-part partitions have a rather explicit expression:
-\[
-\schurQ_{(n)}(\xvec) = \sum_{\lambda \vdash n} 2^{\length(\lambda)} \monomial_{\lambda}(\xvec).
-\]
-
-
-\name{Hjalmar Rosengren} gives formulas for
-$\schurQ_{\lambda}(1,q,q^2,\dotsc,q^n)$ and also shows
-\cite[Prop.~3.1]{Rosengren2008} that for a partition $\lambda$ of length $m$,
-\[
-\schurQ_{\lambda}(1,q,q^2,\dotsc) = \prod_{i=1}^m \frac{(-1;q)_{\lambda_i}}{ (q;q)_{\lambda_i} }
-\prod_{1 \leq i \lt j \leq m} \frac{q^{\lambda_j} - q^{\lambda_i}}{1-q^{\lambda_i+\lambda_j}}.
-\]
-Rosengren notes that this formula is equivalent to
-\hyperref[schurKawanaka]{Kawanaka's identity} for \hyperref[schurFunction]{Schur functions}.
-
-
 A \hyperref[murnaghanNakayamaRule]{Murnaghan--Nakayama}-type formula for computing
 the spin characters $\zeta_{\mu}^{\lambda}$ is given in \cite{MorrisOlsson1988}.
 
@@ -302,6 +297,26 @@ This is similar to the properties of the classical irreducible
 character values for the symmetric group.
 Morris and Olsson use the abacus model to prove their results.
 
+For more on spin characters, see \cite{MatsumotoSniady2020}.
+
+\subsection[schurQSpecializations]{One-row functions and principal specialization}
+
+For a one-part partition we have
+\[
+\schurQ_{(n)}(\xvec) = \sum_{\lambda \vdash n} 2^{\length(\lambda)} \monomial_{\lambda}(\xvec).
+\]
+
+\name{Hjalmar Rosengren} gives formulas for
+$\schurQ_{\lambda}(1,q,q^2,\dotsc,q^n)$ and also shows
+\cite[Prop.~3.1]{Rosengren2008} that for a partition $\lambda$ of length $m$,
+\[
+\schurQ_{\lambda}(1,q,q^2,\dotsc) = \prod_{i=1}^m \frac{(-1;q)_{\lambda_i}}{ (q;q)_{\lambda_i} }
+\prod_{1 \leq i \lt j \leq m} \frac{q^{\lambda_j} - q^{\lambda_i}}{1-q^{\lambda_i+\lambda_j}}.
+\]
+Rosengren notes that this formula is equivalent to
+\hyperref[schurKawanaka]{Kawanaka's identity} for \hyperref[schurFunction]{Schur functions}.
+
+\subsection[schurQDeformations]{Hall--Littlewood deformations and Pfaffian formulas}
 
 \name{Gabriela Tudose} and \name{Mike Zabrocki} introduce a Hall--Littlewood
 analogue $G_\mu(\xvec;t)$ of $\schurQ_\mu(\xvec)$ \cite{TudoseZabrocki2003}.
@@ -326,8 +341,6 @@ $\schurQ_{\lambda/\mu}(\xvec)$ are \hyperref[powerSum]{power-sum} positive
 Schur $Q$-functions \cite{Nishiyama2022x}.  The conjecture expresses certain
 sums involving \hyperref[littlewoodRichardsonCoefficient]{Littlewood--Richardson coefficients} and two 2-reduced Schur
 functions as scalar multiples of Schur $Q$-functions.
-
-For more on spin characters, see \cite{MatsumotoSniady2020}.
 
 For stability under \hyperref[plethysm]{plethysm} of Schur's $Q$-functions,
 see \cite{GrafJing2024x}.
@@ -383,9 +396,9 @@ where the sum is over all strict partitions.
   Rating   & 1 \\
   Bib      & Okada2019x \\
   Year     & 2019 \\
-  Keywords & pfaffian,ninth-variation \\
   Symbol   & $P^F_\lambda(\xvec)$ \\
   Category & Schur \\
+  Keywords & pfaffian,ninth-variation \\
   Generalizes & schurP | Okada2019x | scope=$f_d(u)=u^d$ specialization \\
 \end{polydata}
 
@@ -396,9 +409,9 @@ where the sum is over all strict partitions.
   Rating   & 1 \\
   Bib      & Okada2019x \\
   Year     & 2019 \\
-  Keywords & pfaffian,ninth-variation \\
   Symbol   & $Q^F_\lambda(\xvec)$ \\
   Category & Schur \\
+  Keywords & pfaffian,ninth-variation \\
   Generalizes & schurQ | Okada2019x | scope=$f_d(u)=2u^d$ specialization \\
 \end{polydata}
 
@@ -406,10 +419,14 @@ where the sum is over all strict partitions.
 \defin{generalized Schur $P$-functions}\label{generalizedSchurPFunction} and
 \defin{generalized Schur $Q$-functions}\label{generalizedSchurQFunction}
 associated with an admissible polynomial sequence $F=\{f_d\}_{d\geq 0}$
-\cite{Okada2019x}. A Nimmo-type \hyperref[pfaffianDefinition]{Pfaffian}
-formula defines $P^F_\lambda(\xvec)$. This construction adapts Macdonald's
-ninth variation to Schur $P$- and $Q$-functions. We recover the ordinary
-functions by taking $f_d(u)=u^d$ and $f_d(u)=2u^d$, respectively.
+\cite{Okada2019x}. Admissibility requires $f_0=1$ and $\deg f_d=d$ for
+$d\geq 1$. A Nimmo-type \hyperref[pfaffianDefinition]{Pfaffian}
+defines $P^F_\lambda(\xvec)$ for strict $\lambda$, using $f_{\lambda_i}(x_j)$
+in the columns indexed by the parts and $f_0$ when an extra column
+is needed for parity. This adapts Macdonald's ninth variation.
+We obtain the ordinary $P$ and $Q$ functions from the same construction
+by taking $f_d(u)=u^d$ and $f_d(u)=2u^d$ for positive $d$, respectively,
+with $f_0=1$ in both cases.
 Other special cases include Ivanov's factorial $P$- and $Q$-functions and
 the $t=-1$ Hall--Littlewood functions attached to classical root systems.
 Okada proves Cauchy-type identities, a Józefiak--Pragacz--Nimmo formula

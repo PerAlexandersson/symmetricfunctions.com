@@ -5,6 +5,15 @@ Jacobi--Trudi identities, and Littlewood--Richardson rules.}
 \metakeywords{Shifted Schur polynomials,falling factorials,vanishing
 property,combinatorial formula,Jacobi-Trudi,Littlewood-Richardson rule}
 
+Both families are indexed by partitions and replace powers by falling
+factorials in the Schur alternant. The
+\hyperref[schurFactorialAlternant]{factorial Schur polynomial} is symmetric
+in the variables $x_i$. The \hyperref[shiftedSchurPolynomialDefinition]{shifted
+Schur polynomial} evaluates that same factorial polynomial at
+$x_i+n-i$ in position $i$. The shift therefore concerns the variables.
+The \hyperref[schursPTableauformula]{shifted tableaux for Schur $P$ and
+$Q$} use indented diagrams.
+
 \section[schurShifted]{Shifted Schur polynomials}
 
 
@@ -13,38 +22,28 @@ property,combinatorial formula,Jacobi-Trudi,Littlewood-Richardson rule}
   Space    & ShiftedSym \\
   Basis    & Yes \\
   Rating   & 3 \\
-  Symbol   & $\schurShifted_\mu(\xvec) $ \\
   Bib      & OkounkovOlshanski1996 \\
-  Keywords & shifted \\
   Year     & 1996 \\
+  Symbol   & $\schurShifted_\mu(\xvec) $ \\
   Category & Schur \\
+  Keywords & shifted \\
   SpecializesTo & schurS | OkounkovOlshanski1996 | map=top-degree component \\
 \end{polydata}
 
 
 Shifted Schur functions were studied in \cite{OkounkovOlshanski1996} and are
 closely related to the \hyperref[schurFactorial]{factorial Schur polynomials}.
-The shifted Schur functions are specializations of the \hyperref[jackShifted]{shifted Jack functions}.
-Here the symmetry is in the shifted variables $x_i-i$. In
-\hyperref[schursPTableauformula]{Schur's $P$ and $Q$ tableau model}, by
-contrast, the rows of the diagram are indented and the resulting functions
-are symmetric in the ordinary variables.
+The shifted Schur functions are specializations of the
+\hyperref[jackShifted]{shifted Jack functions}.
 
-\name{Jiyang Gao}, \name{Shiliang Gao}, and \name{Yibo Gao} introduce
-balanced shifted tableaux as type $B/C$ analogues of Edelman--Greene balanced
-tableaux \cite{GaoGaoGao2024Balanced}.  They give an explicit bijection with
-standard Young tableaux of the same shifted shape.
-\name{Andrea Brini} and \name{Antonio Teolis} identify certain central
-Schur elements in $\mathbf{U}(\mathfrak{gl}_n)$ with the preimages of shifted
-Schur polynomials under the Harish--Chandra isomorphism
-\cite{BriniTeolis2022}.  Equivalently, these elements recover Okounkov's
-quantum immanants.
+\subsection[shiftedSchurAlternant]{Falling-factorial definition}
 
 Define the \defin{falling factorial}\label{fallingFactorialDefinition} as
 \[
 \fallingFactorial{x}{k} \coloneqq x(x-1)\dotsm (x-k+1)
 \]
 for $k\geq 1$, with $\fallingFactorial{x}{0}=1$.
+
 
 For a partition $\mu$ of length at most $n$, the
 \defin{shifted Schur polynomials}\label{shiftedSchurPolynomialDefinition}
@@ -59,7 +58,7 @@ the Vandermonde in those variables, so the quotient is symmetric in
 $y_1,\dotsc,y_n$, or equivalently in $x_1-1,\dotsc,x_n-n$.
 
 
-\subsection[schurShiftedProperties]{Properties}
+\subsection[schurShiftedProperties]{Stability and vanishing at partitions}
 
 The shifted Schur polynomials are stable in the sense that
 \[
@@ -88,7 +87,7 @@ where $f^{\lambda/\mu}$ is the number of skew
 $\lambda/\mu$.
 
 
-\subsection[schurShiftedCombinatorialFormula]{Combinatorial formula}
+\subsection[schurShiftedCombinatorialFormula]{Reverse semistandard tableau formula}
 
 There is a combinatorial formula, see \cite{OkounkovOlshanski1996},
 \[
@@ -120,6 +119,11 @@ part is $x_1x_2(x_1+x_2)$, the ordinary Schur polynomial. The
 \hyperref[schurPQTwoOne]{shifted tableaux for $P_{21}$ and $Q_{21}$}
 use an indented diagram and ordinary monomial weights.
 \end{example}
+
+\name{Jiyang Gao}, \name{Shiliang Gao}, and \name{Yibo Gao} introduce
+balanced shifted tableaux as type $B/C$ analogues of Edelman--Greene balanced
+tableaux \cite{GaoGaoGao2024Balanced}. They give an explicit bijection with
+standard Young tableaux of the same shifted shape.
 
 
 \subsection[schurShiftedJacobiTrudi]{Jacobi--Trudi identities}
@@ -185,7 +189,13 @@ This recursion has an analogue for the
 Note that if $|\nu| = |\lambda|+|\mu|$, then $c^{\nu}_{\lambda\mu}$ is the
 classical \hyperref[littlewoodRichardsonModels]{Littlewood--Richardson coefficient} for the Schur functions.
 
+\subsection[shiftedSchurQuantumImmanants]{Quantum immanants}
 
+\name{Andrea Brini} and \name{Antonio Teolis} identify certain central
+Schur elements in $\mathbf{U}(\mathfrak{gl}_n)$ with the preimages of shifted
+Schur polynomials under the Harish--Chandra isomorphism
+\cite{BriniTeolis2022}. Equivalently, these elements recover Okounkov's
+quantum immanants.
 
 
 \section[schurFactorial]{Factorial Schur polynomials}
@@ -196,11 +206,11 @@ classical \hyperref[littlewoodRichardsonModels]{Littlewood--Richardson coefficie
   Space    & Sym \\
   Basis    & Yes \\
   Rating   & 2 \\
-  Symbol   & $\schurFactorial_\mu(\xvec)$ \\
   Bib      & BiedenharnLouck1989  \\
-  Keywords & factorial, jacobi-trudi, lr-rule, alternant, ssyt, gt-patterns \\
   Year     & 1989 \\
+  Symbol   & $\schurFactorial_\mu(\xvec)$ \\
   Category & Schur \\
+  Keywords & factorial, jacobi-trudi, lr-rule, alternant, ssyt, gt-patterns \\
   SpecializesTo & schurShifted | BiedenharnLouck1989 \\
   SpecializesTo & schurS | BiedenharnLouck1989 | map=top-degree component \\
 \end{polydata}
@@ -287,11 +297,14 @@ where $\Delta(\xvec)$ is the Vandermonde determinant; see
 Macdonald proved that the above formula leads to the simpler 
 \[
 \schurFactorial_{\lambda}(x_1,\dotsc,x_n) =
-\frac{\left| (x_i)_{\lambda_j+n-i} \right| }
+\frac{\left| (x_i)_{\lambda_j+n-j} \right| }
 { \prod_{i \lt j} (x_i - x_j) },
 \]
 which is analogous to the alternant quotient formula for Schur functions,
 see \cite[Thm.~3.2]{ChenLouck1993} for a proof.
+Replacing $x_i$ by $x_i+n-i$ in both determinants gives the
+\hyperref[shiftedSchurPolynomialDefinition]{shifted Schur polynomial}
+\cite[Eqs.~(0.3)--(0.4)]{OkounkovOlshanski1996}.
 
 
 \subsection[schurFactorialJT]{Jacobi--Trudi}
@@ -315,7 +328,7 @@ Molev--Sagan (see \cite{MolevSagan1999}) consider the
 defined via the alternant formula
 \[
 \schurFactorial_{\lambda}(x_1,\dotsc,x_n | \avec) =
-\frac{\left| (x_i|a)_{\lambda_j+n-i} \right|}
+\frac{\left| (x_i|a)_{\lambda_j+n-j} \right|}
 { \prod_{i \lt j} (x_i - x_j) },
 \]
 where $(y|a)_k \coloneqq (y-a_1)(y-a_2)\dotsm (y-a_k)$.

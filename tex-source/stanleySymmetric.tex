@@ -6,6 +6,26 @@ functions.}
 affine Schur function, reduced word, Schubert polynomial, Specht module,
 nilCoxeter algebra}
 
+\hyperref[stanleySymReducedWordDefinition]{Stanley symmetric functions}
+sum over factorizations of reduced words into decreasing blocks, with
+exponents given by the block lengths.
+The \hyperref[stanleySymBC]{type $B$ and $C$ functions} use unimodal
+blocks for signed permutations. The
+\hyperref[stanleySymDouble]{double functions} interpolate using two
+alphabets. The \hyperref[stanleySymAffine]{affine functions} use
+cyclically decreasing blocks for affine permutations.
+
+\hyperref[affineSchurFunction]{Affine Schur functions} restrict the
+affine index to Grassmannian representatives.
+\hyperref[stanleySymAffineSkew]{Skew affine Stanley functions} remove a
+reduced-word suffix, while \hyperref[schurAffineSkew]{skew affine Schur
+functions} use pairs of cores. The
+\hyperref[involutionStanleySymmetricFunction]{involution} and
+\hyperref[affineInvolutionStanleySymmetricFunction]{affine involution}
+versions sum over atoms. The
+\hyperref[stanleySymAffineFPF]{fixed-point-free version} uses atoms
+defined by conjugation within the chosen class.
+
 
 \section[stanleySym]{Stanley symmetric functions}
 
@@ -17,9 +37,9 @@ nilCoxeter algebra}
   Rating   & 5 \\
   Bib      & Stanley1984 \\
   Year     & 1984 \\
-  Keywords & schur-positive, operators, frobenius \\
   Symbol   & $\stanleySym_\omega(\xvec)$ \\
   Category & Schubert \\
+  Keywords & schur-positive, operators, frobenius \\
   PositiveIn & schurS | MorseSchilling2015 \\
 \end{polydata}
 
@@ -277,9 +297,9 @@ Morse and Schilling give a crystal proof of
   Rating   & 2 \\
   Bib      & FominKirillov1996 \\
   Year     & 1996 \\
-  Keywords & reduced-words \\
   Symbol   & $\stanleySym^B_\omega(\xvec)$ \\
   Category & Schubert \\
+  Keywords & reduced-words \\
   PositiveIn & schurP | Lam1996 | scope=type B \\
   PositiveIn & schurS | HawkesParamonovSchilling2017 \\
 \end{polydata}
@@ -287,6 +307,8 @@ Morse and Schilling give a crystal proof of
 \name{Sergey Fomin} and \name{Anatol N. Kirillov} introduced the type $B$
 and $C$ Stanley symmetric functions together with type $B$ and $C$ analogues
 of Schubert polynomials \cite{FominKirillov1996}.
+
+\subsection[stanleySymUnimodalWeights]{Unimodal factorizations and type $B$/$C$ weights}
 
 Let $W_C$ be the type $B_n/C_n$ Coxeter group of
 \hyperref[permutationsTypeB]{signed permutations}.
@@ -374,9 +396,9 @@ version of the Edelman--Greene insertion algorithm.
   Rating   & 2 \\
   Bib      & Lam2006 \\
   Year     & 2006 \\
-  Keywords & affine \\
   Symbol   & $\stanleySymAffine_w(\xvec)$ \\
   Category & Schubert \\
+  Keywords & affine \\
   Contains & schurAffine | Lam2006 | scope=affine Grassmannian permutations \\
   Contains & schurCylindric | Lam2006 \\
   Contains & stanleySym | Lam2006 | scope=finite permutations \\
@@ -388,6 +410,9 @@ version of the Edelman--Greene insertion algorithm.
 
 The \defin{affine Stanley symmetric functions}\label{affineStanleySymmetricFunction}
 were introduced by \name{Thomas Lam} in \cite{Lam2006}.
+
+\subsection[stanleySymAffineFactorizations]{Cyclically decreasing factorization formula}
+
 For $\omega\in\asymS_n$, we use
 \hyperref[stanleyDecreasingFactorizationDefinition]{decreasing factorizations}
 with indices read modulo $n$. A cyclically decreasing word uses
@@ -420,9 +445,9 @@ classical affine types \cite{Pon2012}.
   Rating   & 2 \\
   Bib      & Lam2006 \\
   Year     & 2006 \\
-  Keywords & affine \\
   Symbol   & $\stanleySymAffine_{w/v}(\xvec)$ \\
   Category & Schubert \\
+  Keywords & affine \\
   Contains & stanleySymAffine | Lam2006 | scope=$v=e$ \\
 \end{polydata}
 
@@ -454,7 +479,7 @@ gives the coproduct formula of \name{Thomas Lam}
 Here $X+Y$ denotes the union of the alphabets. Since the functions
 are symmetric, we may place the $Y$-variables first.
 
-\subsection[stanleySymAffineSchurExpansion]{Schur expansion}
+\subsection[stanleySymAffineSchurExpansion]{Expansion in ordinary Schur functions}
 
 \begin{example}[A negative ordinary Schur coefficient]
 \label{affineStanleyWordExample}
@@ -489,7 +514,7 @@ $\mu \subseteq (n-r)^r$, for $1 \leq r \lt n$.
 Their crystal gives highest-weight formulas for these coefficients in several
 cases \cite[Prop.~5.9 and Thm.~5.10]{MorseSchilling2015}.
 
-\subsection[stanleySymAffineSchurAffineExpansion]{Affine Schur expansion}
+\subsection[stanleySymAffineSchurAffineExpansion]{Expansion in affine Schur functions}
 
 Passing to the affine Schur basis restores positivity.
 \name{Thomas Lam} conjectured this in
@@ -518,9 +543,9 @@ This is the affine analogue of the
   Rating   & 2 \\
   Bib      & Lam2006 \\
   Year     & 2006 \\
-  Keywords & affine \\
   Symbol   & $\stanleySymAffine_{\lambda}(\xvec)$ \\
   Category & Schur \\
+  Keywords & affine \\
   DualTo & kSchur | MorseSchilling2015,LapointeMorse2008 | pairing=Hall inner product \\
 \end{polydata}
 
@@ -616,7 +641,8 @@ Hall inner product are
  \spaceSym_{(n)}&=\operatorname{span}\{\completeH_\lambda:\lambda\in Par^n\}.
 \end{align*}
 The affine Schur functions indexed by $Par^n$ form a basis of
-$\spaceSym^{(n)}$. The dual $k$-Schur basis lies in $\spaceSym_{(n)}$.
+$\spaceSym^{(n)}$. The $k$-Schur functions form the Hall-dual basis in
+$\spaceSym_{(n)}$.
 
 
 \section[schurAffineSkew]{Skew affine Schur functions}
@@ -628,9 +654,9 @@ $\spaceSym^{(n)}$. The dual $k$-Schur basis lies in $\spaceSym_{(n)}$.
   Rating   & 2 \\
   Bib      & Lam2006 \\
   Year     & 2006 \\
-  Keywords & affine \\
   Symbol   & $\stanleySymAffine_{\lambda/\mu}(\xvec)$ \\
   Category & Schur \\
+  Keywords & affine \\
   Contains & schurAffine | Lam2006 | scope=empty inner shape \\
   Contains & schurCylindric | Lam2006 \\
   PositiveIn & schurAffine | LapointeMorse2008 \\
@@ -638,7 +664,14 @@ $\spaceSym^{(n)}$. The dual $k$-Schur basis lies in $\spaceSym_{(n)}$.
 \end{polydata}
 
 
-Here we index by \hyperref[partitionCores]{$n$-cores}.
+The skew affine Schur functions use an inner and outer
+\hyperref[partitionCores]{$n$-core}. The outer core must be obtainable
+from the inner one by the action of an affine permutation.
+The \hyperref[stanleySymAffineSkew]{skew Stanley construction} instead
+starts with a pair of affine permutations.
+
+\subsection[skewAffineSchurCoreTableaux]{Core tableaux and the Pieri operator formula}
+
 The generator $u_i$ adds all addable corners of residue $i$,
 where a cell in row $r$ and column $c$ has residue $c-r$ modulo $n$.
 If there is no such corner, the result is zero.
@@ -723,9 +756,9 @@ functions in terms of affine Schur functions \cite[Thm.~6.9]{LapointeMorse2008}.
   Rating   & 1 \\
   Bib      & HamakerMarbergPawlowski2017 \\
   Year     & 2017 \\
-  Keywords & schur-positive \\
   Symbol   & $\stanleySymInvolution_{y}(\xvec)$ \\
   Category & Schubert \\
+  Keywords & schur-positive \\
   PositiveIn & stanleySym | HamakerMarbergPawlowski2017 \\
   PositiveIn & schurS | HamakerMarbergPawlowski2017 \\
   PositiveIn & schurP | HamakerMarbergPawlowski2017 \\

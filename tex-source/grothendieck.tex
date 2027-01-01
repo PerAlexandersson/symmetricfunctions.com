@@ -2,6 +2,27 @@
 \metadescription{An introduction to Grothendieck polynomials, divided differences, pipe dreams, stable Grothendieck polynomials, set-valued tableaux, Pieri rules, Schur expansions, and dual variants.}
 \metakeywords{Grothendieck polynomial, stable Grothendieck polynomial, set-valued tableau, K-theory, pipe dream, dual Grothendieck polynomial}
 
+\hyperref[grothendieckPolynomialDefinition]{Grothendieck polynomials}
+are indexed by permutations. Their terms of lowest degree give
+Schubert polynomials. The \hyperref[stableGrothendieckPolynomial]{stable limit}
+adds initial fixed points to the permutation. Its
+\hyperref[grassmannGrothendieckPolynomialDefinition]{Grassmannian subfamily}
+is indexed by partitions and counts set-valued tableaux, with a factor
+$\beta$ for each extra entry.
+
+The \hyperref[doubleGrothendieckPolynomial]{double family} uses a second
+alphabet, the \hyperref[grothendieckQuantumDouble]{quantum double family}
+introduces quantum parameters, and the
+\hyperref[flaggedFactorialGrothendieckPolynomial]{flagged factorial family}
+bounds tableau entries by row. The
+\hyperref[grothendieckCanonical]{canonical deformation} uses two parameters.
+The \hyperref[flaggedRefinedSkewStableGrothendieck]{flagged refinement of
+the skew stable family} has a key-polynomial expansion.
+\hyperref[grothendieckDualStable]{Dual stable functions} count reverse plane
+partitions by columns. We can refine the stable and dual weights by
+\hyperref[grothendieckRefinedSymmetric]{row excess} and
+\hyperref[grothendieckRefinedDualStable]{vertical equalities}, respectively.
+
 \section[grothendieck]{Grothendieck polynomials}
 
 
@@ -34,7 +55,7 @@ cross raises the degree by one. In the
 \hyperref[grothendieckTableaux21]{tableaux of shape $(2,1)$}, each
 extra entry has the same effect.
 
-\subsection[grothendieckOperatorformula]{Operator definition}
+\subsection[grothendieckOperatorformula]{Divided differences and the $\beta$ normalization}
 
 Let $s_i$ interchange $x_i$ and $x_{i+1}$, and let $\omega_0$ reverse
 the order of $1,\ldots,n$. Define
@@ -355,8 +376,8 @@ conjecture for the Hecke--Grothendieck specialization.
   Bib      & FominKirillov1994grothendieck \\
   Year     & 1994 \\
   Symbol   & $\grothendieckStable_\lambda(\xvec)$ \\
-  Keywords & jacobi-trudi, weyl, operators, cauchy-identity \\
   Category & Schubert \\
+  Keywords & jacobi-trudi, weyl, operators, cauchy-identity \\
   SpecializesTo & schurS | FominKirillov1994grothendieck | map=highest degree term \\
   KTheoreticAnalogueOf & schurS | FominKirillov1994grothendieck | parameter=beta \\
   PositiveIn & lascouxAtom | Monical2017 | proof=Thm. 1.2; semiring=NN[beta] \\
@@ -675,7 +696,7 @@ is \hyperref[schurPositiveDefinition]{Schur-positive} in each degree.
 Taking $\alpha=\lambda\vee\mu$ and $\nu=\lambda\wedge\mu$ gives
 the join--meet inequality in the Schur order.
 
-\subsection[grothendieckSkewStable]{Skew stable Grothendieck}
+\subsection[grothendieckSkewStable]{Skew stable Grothendieck functions}
 
 
 In \cite{Buch2002,LiMorseShields2016},
@@ -707,12 +728,7 @@ combinatorial interpretation.
 \sum_{\mu \supseteq \sigma} (-1)^{|A(\mu/\sigma)|} b_{\sigma,\mu} \grothendieckStable_\mu(\xvec).
 \end{align}
 
-\name{Siddheswar Kundu} \cite{Kundu2024x} studies a flagged refined skew
-stable Grothendieck polynomial $G_{\lambda/\mu}(X_\Phi;t)$.  Using a Demazure
-crystal structure on flagged semistandard set-valued tableaux, he obtains an
-expansion of this polynomial in key polynomials.  The coefficients carry the
-usual K-theoretic signs, and at $t=0$ the formula recovers the
-Reiner--Shimozono key expansion of flagged skew Schur functions.
+\subsection[flaggedRefinedSkewStableGrothendieck]{Flagged refined skew stable Grothendieck polynomials}
 
 \begin{polydata}{flaggedRefinedSkewStableGrothendieck}
   Name     & Flagged refined skew stable Grothendieck polynomials \\
@@ -725,6 +741,15 @@ Reiner--Shimozono key expansion of flagged skew Schur functions.
   Category & Schubert \\
   SignedIn & key | Kundu2024x | sign_rule=K-theoretic signs \\
 \end{polydata}
+
+\name{Siddheswar Kundu} \cite{Kundu2024x} studies a flagged refined skew
+stable Grothendieck polynomial $G_{\lambda/\mu}(X_\Phi;t)$. Using a Demazure
+crystal structure on flagged semistandard set-valued tableaux, he obtains an
+expansion of this polynomial in key polynomials. The coefficients carry the
+usual K-theoretic signs, and at $t=0$ the formula recovers the
+Reiner--Shimozono key expansion of flagged skew Schur functions.
+
+\subsection[grothendieckHybridWeights]{Hybrid weights for set-valued reverse plane partitions}
 
 \name{Peter L. Guo}, \name{Mingyang Kang}, and \name{Jiaji Liu} introduce
 \defin{hybrid Grothendieck polynomials}
@@ -790,7 +815,7 @@ fermionic description of flagged skew Grothendieck polynomials
 
 
 
-\subsection[grothendieckStableMoreInfo]{More information}
+\subsection[grothendieckStableMoreInfo]{Grassmann expansions, flagged formulas, and crystals}
 
 
 \name{Anders S. Buch}, \name{Andrew Kresch}, \name{Mark Shimozono},
@@ -846,9 +871,15 @@ and the \hyperref[lascouxExitCounts]{exit-count formula}.
 
 
 The \defin{double Grothendieck polynomials}\label{doubleGrothendieckPolynomial}
-are defined via \hyperref[dividedDifferenceOperators]{divided difference operators},
-$\pi_i$,
-defined by
+use the first alphabet $x$ for divided differences and the second
+alphabet $b$ as coefficients. Setting $b=0$ gives the single-alphabet
+\hyperref[grothendieckOperatorformula]{Grothendieck polynomials in the
+$\beta$ normalization}.
+
+\subsection[grothendieckDoubleRecursion]{Divided differences in the first alphabet}
+
+Use the \hyperref[dividedDifferenceOperators]{divided difference operators}
+$\pi_i$ given by
 \[
 \pi_i(f) \coloneqq \frac{ (1+\beta x_{i+1})f-(1+\beta x_i)s_i(f)}{x_i - x_{i+1}},
 \]
@@ -909,8 +940,8 @@ graphs \cite{Yeliussizov2019SkewGrothendieck}.
   Bib      & Yeliussizov2017 \\
   Year     & 2017 \\
   Symbol   & $\grothendieckStable^{(a,b)}_\lambda(\xvec)$ \\
-  Keywords & jacobi-trudi, weyl, cauchy-identity, tableau, operator \\
   Category & Schubert \\
+  Keywords & jacobi-trudi, weyl, cauchy-identity, tableau, operator \\
   SpecializesTo & schurS | Yeliussizov2017 | map=(a,b)=(0,0) \\
   SpecializesTo & grothendieckStable | Yeliussizov2017 | map=(a,b)=(0,-1) \\
 \end{polydata}
@@ -1126,12 +1157,15 @@ We then let
 \]
 where the sum runs over all flagged set-valued tableaux of shape $\lambda$
 and flag $f$.  This means that the sets in row $i$ may only contain elements
-from $\{f_1,\dotsc,f_i\}$.
+from $\{1,\dotsc,f_i\}$.
 Furthermore,
 \[
 [x|b]^T \coloneqq \prod_{e\in T} x_{val(e)} \oplus b_{val(e)-r(e)+c(e)}.
 \]
-Here, $a\oplus b \coloneqq a+b+\beta ab$.
+For an entry $e$, $\operatorname{val}(e)$ is its value and $r(e),c(e)$
+are its row and column. The operation is $a\oplus b\coloneqq a+b+\beta ab$.
+The row bound and content shift in the second alphabet follow
+\cite[Sec.~2]{MatsumuraSugimoto2019}.
 
 In \cite{MatsumuraSugimoto2019}, the authors give a Jacobi--Trudi type identity
 for flagged factorial Grothendieck polynomials, and
@@ -1155,14 +1189,16 @@ combinatorial proof of the Fehér--Némethi--Rimányi identity.
   Year     & 2007 \\
   Symbol   & $\grothendieckDual_\lambda(\xvec)$ \\
   Category & Schur \\
+  Keywords & schur-positive
   RefinedBy & grothendieckRefinedDualStable | GalashinGrinbergLiu2016 | map=t_i=1 \\
   PositiveIn & schurS | LamPylyavskyy2007combinatorialhopf \\
-  Keywords & schur-positive
 \end{polydata}
 
 
 The dual stable Grothendieck polynomials were first studied in \cite{LamPylyavskyy2007combinatorialhopf}.
-They are defined through the \hyperref[hallInnerProduct]{Hall inner product}
+They are dual to the partition-indexed
+\hyperref[grassmannGrothendieckPolynomialDefinition]{stable Grothendieck
+functions} through the \hyperref[hallInnerProduct]{Hall inner product}
 \[
 \langle \grothendieckDual_\lambda, \grothendieckStable_\mu \rangle = \delta_{\lambda \mu}.
 \]
@@ -1399,21 +1435,32 @@ where $ev(T)_i$ is the number of columns containing $i$, and $b(T)_j$ is the
 number of boxes in row $j$ whose entry is equal to the entry in the box
 immediately below it.
 
+\subsection[grothendieckDualDescentWeights]{The generalized dual family and its descent weights}
 
-In \cite{Yeliussizov2019}, the
-\defin{generalized dual stable Grothendieck polynomials}\label{generalizedDualStableGrothendieckPolynomial}
-are defined:
+For the \defin{generalized dual stable Grothendieck polynomials}
+\label{generalizedDualStableGrothendieckPolynomial}, use row parameters
+$x_1,\dotsc,x_n$ and entry variables $z_1,\dotsc,z_m$
+\cite[Def.~5.1]{Yeliussizov2019}. Let $PP(\lambda)$ be the set of
+plane partitions of shape $\lambda$ with entries in $[m]$, weakly
+decreasing along rows and columns. We take $\ell(\lambda)\leq n$.
+The descent set $\DES(\pi)$ consists of boxes whose entry exceeds the
+entry below, taking the entry below the last box of each column to be zero.
+The weight is
 \[
 \grothendieckDual_\lambda(\xvec;\zvec)
 \coloneqq \sum_{\pi \in PP(\lambda)} \prod_{(i,j) \in \DES(\pi)} x_i z_{\pi(i,j)}.
 \]
-Note that $\grothendieckDual_\lambda(1^n;\zvec) =  \grothendieckDual_\lambda(\zvec)$.
-Yeliussizov observes that
+Setting the row parameters to $1$ gives
+$\grothendieckDual_\lambda(1^n;\zvec)=\grothendieckDual_\lambda(\zvec)$.
+The generalized family counts strict descents while the refined family
+records vertical equalities. In our convention the refined family has
+entry variables before row parameters. Thus Yeliussizov's translation
+\cite[Rem.~5.6]{Yeliussizov2019} reads
 \[
 \grothendieckDual_\lambda(\xvec;\zvec)
 =
 \xvec^{\lambda}
-\grothendieckRefinedDualStable_\lambda(\xvec^{-1},\zvec),
+\grothendieckRefinedDualStable_\lambda(\zvec;\xvec^{-1}),
 \]
 where $\grothendieckRefinedDualStable_\lambda$ is a refined dual stable
 Grothendieck polynomial.
@@ -1421,8 +1468,8 @@ Grothendieck polynomial.
 
 \name{Damir Yeliussizov} proves \cite[Eq.~(11)]{Yeliussizov2019} that
 \[
-\sum_{\lambda : \length(\lambda)\leq n} \grothendieckDual_\lambda(x_1,\dotsc,x_m; z_1,\dotsc,z_n) =
-\prod_{i=1}^m \prod_{j=1}^n  \frac{1}{1-x_iz_j}.
+\sum_{\lambda : \length(\lambda)\leq n} \grothendieckDual_\lambda(x_1,\dotsc,x_n; z_1,\dotsc,z_m) =
+\prod_{i=1}^n \prod_{j=1}^m  \frac{1}{1-x_iz_j}.
 \]
 Yeliussizov proves several new $q$-identities involving
 \hyperref[planePartitions]{plane partitions} and dual Grothendieck polynomials
