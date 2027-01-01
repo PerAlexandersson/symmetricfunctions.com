@@ -6,12 +6,13 @@
 \section[schubert]{Schubert polynomials}
 
 \begin{polydata}{schubert}
-  Name   & Schubert polynomials \\
-  Space  & All \\
-  Basis  & Yes \\
-  Rating & 5 \\
-  Bib    & LascouxSchutzenberger1982 \\
-  Year   & 1982 \\
+  Name     & Schubert polynomials \\
+  Space    & All \\
+  Basis    & Yes \\
+  Rating   & 5 \\
+  Bib      & LascouxSchutzenberger1982 \\
+  Year     & 1982 \\
+  Symbol   & $\schubert_\omega(\xvec)$ \\
   Category & Schubert \\
   Contains & schurFlagged | LascouxSchutzenberger1982,ReinerShimozono1995 | scope=vexillary permutations \\
   Contains & schurS | LascouxSchutzenberger1982 | scope=Grassmannian permutations \\
@@ -24,11 +25,13 @@
 
 
 For a permutation $\omega\in\symS_n$, the Schubert polynomial
-$\schubert_\omega$ is homogeneous of degree $\length(\omega)$, the
-number of inversions of $\omega$. We compute $\schubert_{2143}$ using
-\hyperref[schubertOperatorformula]{divided differences},
-\hyperref[schubertReducedwordFormula]{reduced words} and
-\hyperref[schubertPipeComparison]{two kinds of pipe dreams}.
+$\schubert_\omega(x_1,\dotsc,x_n)$ is homogeneous of degree $\length(\omega)$,
+the number of inversions of $\omega$. We start with a monomial for the
+longest permutation and apply
+\hyperref[schubertOperatorformula]{divided differences}.
+For \hyperref[grassmannianPermutation]{Grassmannian permutations}, the
+result is an ordinary \hyperref[schurS]{Schur polynomial} in an initial
+segment of the variables.
 
 \name{Alain Lascoux} and
 \name[M.-P. Schützenberger]{Marcel-Paul Schützenberger} introduced
@@ -43,13 +46,15 @@ where $\elementaryE_i$ is the $i$th \hyperref[elementaryE]{elementary
 symmetric polynomial}. As $\omega$ ranges over $\symS_\infty$, the
 Schubert polynomials form an integral basis of $\setZ[x_1,x_2,\ldots]$.
 
-\hyperref[grassmannianPermutation]{Grassmannian permutations} give
-\hyperref[schurS]{Schur polynomials}. In \hyperref[kTheory]{$K$-theory},
+We compute $\schubert_{2143}$ using the operator definition,
+\hyperref[schubertReducedwordFormula]{reduced words} and
+\hyperref[schubertPipeComparison]{two kinds of pipe dreams}.
+In \hyperref[kTheory]{$K$-theory},
 \hyperref[grothendieck]{Grothendieck polynomials} play the role of
 Schubert polynomials. The \hyperref[grothendieckPipe2143]{seven pipe
 dreams for $2143$} illustrate the change of weights.
 
-\subsection[schubertOperatorformula]{Operator definition}
+\subsection[schubertOperatorformula]{Divided-difference definition}
 
 Consider the ring $\setR[x_1,\dotsc,x_n]$ and let $s_i$ act by permuting
 $x_i$ and $x_{i+1}$.
@@ -483,7 +488,7 @@ survey edge-labeled Young tableaux as models for equivariant \hyperref[schubertC
 calculus} of Grassmannians \cite{RobichauxYadavYong2022}.  They also report on
 a shifted analogue connected to isotropic Grassmannians.
 
-\subsection[schubertRepresentationTheory]{Representation theory}
+\subsection[schubertRepresentationTheory]{Schubert modules and their characters}
 
 This subsection follows the introduction in \cite{FanGuo2019}.
 
@@ -611,7 +616,7 @@ evolution of two-dimensional fermions.
 
 
 
-\subsection[schubertBlockDecomposition]{Block decomposition formula}
+\subsection[schubertBlockDecomposition]{Factorization for skew sums}
 
 If $\sigma \in \symS_j$ and $\tau \in \symS_{k}$,
 we can form the \hyperref[directSumPermutations]{skew sum}
@@ -730,23 +735,31 @@ Huang also proves Monk's rule for the double Schubert polynomials with this mode
 
 \subsection[schubertPieriRule]{Pieri rule}
 
-\name{Frank Sottile} provides the following Pieri-type formulas for Schubert
-polynomials \cite{Sottile1996}.
-Let $\omega \in \symS_n$, then
+\name{Frank Sottile} gives the following formulas
+\cite[Thm.~1]{Sottile1996}. Let $k,m$ be positive integers and let
+$\omega\in\symS_n$. We may extend $\omega$ by fixed points.
+Consider the chains
+\[
+  \omega=\omega^{(0)},\quad
+  \omega^{(i)}=\omega^{(i-1)}t_{a_i b_i}
+  \qquad (1\leq i\leq m)
+\]
+where $a_i\leq k\lt b_i$ and $\length(\omega^{(i)})=\length(\omega)+i$.
+For complete homogeneous symmetric polynomials we have
 \[
 \completeH_{m}(x_1,\dotsc,x_k) \schubert_\omega(\xvec) = \sum_{\omega'} \schubert_{\omega'}(\xvec)
 \]
-where the sum runs over all $\omega' = \omega t_{a_1b_1}\dotsm t_{a_mb_m}$ such that $a_i \leq k \leq b_i$,
-$\length(\omega t_{a_1b_1}\dotsm t_{a_ib_i}) = \length(\omega)+i$ and all $b_i$ distinct.
-
-Similarly,
+where we sum once over each endpoint $\omega'=\omega^{(m)}$ reachable
+by a chain with distinct $b_1,\dotsc,b_m$.
+For elementary symmetric polynomials we have
 \[
 \elementaryE_{m}(x_1,\dotsc,x_k) \schubert_\omega(\xvec) = \sum_{\omega'} \schubert_{\omega'}(\xvec)
 \]
-with the same sum as above, but now the $a_i$ are distinct.
+where we instead require $a_1,\dotsc,a_m$ to be distinct.
+For $m=1$ both formulas give \hyperref[schubertMonksRule]{Monk's rule}.
 
 
-\subsection[schubertSottileRule]{Sottile rule}
+\subsection[schubertSottileRule]{Sottile's rule for Schur hooks}
 
 Sottile also gives a rule for multiplying $\schubert_\omega(\xvec)$ by a Schur
 polynomial in the first $k$ variables when the Schur shape is a hook
@@ -767,7 +780,7 @@ Schubert polynomials gives the following
 \]
 
 
-\subsection[schubertLittlewoodRichardson]{Littlewood--Richardson rule}
+\subsection[schubertLittlewoodRichardson]{Products of two Schubert polynomials}
 
 
 Write the product of two Schubert polynomials as
@@ -985,7 +998,7 @@ the kernel vector.
 
 
 
-\subsection[schubertTwoRowProduct]{Two-row Schur times Schubert}
+\subsection[schubertTwoRowProduct]{Products with a two-row Schur polynomial}
 
 Fix $2\leq k<n$ and $a\geq b\geq0$.
 \name{Tianyi Yu} gives a positive formula for
@@ -1014,7 +1027,7 @@ holds, put $d=|\mathcal P|-k$ and $\alpha=(|C|-1:C\in\mathcal P)$. Then
 \]
 with value zero for a negative part or a size mismatch.
 
-\subsection[schubertStretching]{Polynomiality under stretching}
+\subsection[schubertStretching]{Stretched Schubert coefficients}
 
 The \hyperref[lehmerCodeDefinition]{Lehmer code} of a permutation $u$ has entries
 $\operatorname{code}(u)_i=|\{j>i:u_j<u_i\}|$.
@@ -1097,7 +1110,7 @@ columns form a chain under inclusion. This gives a unique finest
 factorization into nonconstant diagram characters; all other such
 factorizations group these factors.
 
-\subsection[schubertAsSumOfElementary]{Sum of elementary}
+\subsection[schubertAsSumOfElementary]{Expansion in standard elementary monomials}
 
 Let $\omega \in \symS_{n+1}$, and let $\elementaryE_{j}(m) = \elementaryE_{j}(x_1,\dotsc,x_m)$
 denote the elementary symmetric functions of degree $j$ in $m$ variables.
@@ -1130,6 +1143,7 @@ $D_j(w)=\{i:i<w^{-1}(j),\ w_i>j\}$ for the Rothe columns, we have
 The factors are unique up to order.
 
 
+\subsection[schubertPrincipalSpecializations]{Principal specializations}
 
 \begin{problem}[See \cite{MerzonSmirnov2015}]
 For each $n$, find a permutation $w\in\symS_n$
@@ -1160,6 +1174,9 @@ inclusion--exclusion expression for Schubert polynomials of permutations
 avoiding $1432$ and $1423$ \cite{MeszarosTanjaya2021x}.  This gives a partial
 answer to a conjecture of \name{Yibo Gao} on principal specializations of
 Schubert polynomials.
+
+\subsection[schubertDifferentialOperatorsAndSupport]{Differential operators and monomial support}
+
 \name{Gleb Nenashev} studies differential operators on Schur and Schubert
 polynomials \cite{Nenashev2020x}.
 \name{Hugh Dennin} gives a pipe-dream proof of the Gaetz--Tung positivity
@@ -1188,7 +1205,7 @@ $\schubert_\sigma(\xvec)\schubert_\tau(\mathbf{u})$.
 This remains true after dividing each weight by the largest product
 of jump rates that divides it.
 
-\subsection[schubertComplexity]{Complexity}
+\subsection[schubertComplexity]{Computing coefficients and testing vanishing}
 
 Computing a type $A$ Schubert structure constant is
 \hyperref[schubertConsistentLabels]{$\#P$-complete}.

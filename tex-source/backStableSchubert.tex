@@ -15,15 +15,28 @@ Stanley symmetric function, Dynkin reversal, reduced pipe dream}
   Bib      & LamLeeShimozono2018x \\
   Year     & 2018 \\
   Symbol   & $\overleftarrow{\schubert}_w$ \\
-  Keywords & back-stable, schubert, pipe-dreams \\
   Category & Schubert \\
+  Keywords & back-stable, schubert, pipe-dreams \\
   SpecializesTo & schubert | LamLeeShimozono2018x | map=positive-variable projection \\
 \end{polydata}
 
-Let $\symS_{\setZ}$ be the group of permutations of $\setZ$ with finite support, and
-let $\gamma(s_i)=s_{i+1}$ and $\gamma(x_i)=x_{i+1}$.  For
-$w\in\symS_\infty$, the \defin{back stable Schubert polynomial}
-\label{backStableSchubertPolynomial} is
+Back stable Schubert polynomials are indexed by permutations of the
+integers with finite support. Suppose the permutation fixes the
+nonpositive integers. We adjoin initial fixed points, form the ordinary
+\hyperref[schubert]{Schubert polynomial}, and shift the variable indices
+back by the number of points adjoined. The limit allows variables $x_i$
+with $i\leq 0$. Setting those variables to zero recovers the original
+Schubert polynomial.
+
+\subsection[backStableSchubertLimit]{The back stable limit}
+
+Let $\symS_{\setZ}$ be the group of permutations of $\setZ$ with finite
+support. For every integer $i$, write $s_i=(i,i+1)$ and define the shift
+by $\gamma(s_i)=s_{i+1}$ and $\gamma(x_i)=x_{i+1}$.
+For $w\in\symS_\infty$, a finitely supported permutation of the positive
+integers, let $1^m\times w$ denote $w$ with $m$ initial fixed points adjoined.
+The \defin{back stable Schubert polynomial}
+\label{backStableSchubertPolynomial} of \cite{LamLeeShimozono2018x} is
 \[
   \overleftarrow{\schubert}_w
   =
@@ -42,12 +55,44 @@ $\dotsc,x_{-1},x_0$.  The back stable Schubert polynomials form a basis of
   =
   \Lambda^-\otimes_{\setQ}\setQ[x_i:i\in\setZ]
 \]
-\cite[Thm.~3.5]{LamLeeShimozono2018x}.  For $w\in\symS_\infty$, setting $x_i=0$ for $i\leq0$
-recovers the ordinary \hyperref[schubert]{Schubert polynomial}.  Back stable
-Schubert polynomials also have
-\hyperref[bumplessPipeDream]{bumpless pipe-dream} formulas; double and
-enriched versions appear among the
-\hyperref[schubertDouble]{Schubert polynomial variations}.
+\cite[Thm.~3.5]{LamLeeShimozono2018x}. Back stable Schubert polynomials
+also have \hyperref[bumplessPipeDream]{bumpless pipe-dream} formulas.
+The \hyperref[schubertVariations]{companion page} covers double and
+enriched versions.
+
+
+\subsection[backStableShiftedSpecialization]{Shifted specialization}
+
+For $w\in\symS_\infty$ and $t\geq0$, Rodriguez's shifted specialization
+satisfies
+\[
+  \mathcal T_w(t)
+  =
+  \schubert_{1^t\times w}(1)
+  =
+  |\operatorname{RP}(1^t\times w)|,
+\]
+so it counts reduced \hyperref[pipeDream]{pipe dreams} after adjoining $t$
+fixed points \cite[Def.~6.1 and Prop.~6.3]{Rodriguez2026x}.
+
+\begin{example}
+\label{backStable2143}
+% Related Rust: sym-poly/multipoly/src/schubert_polynomial.rs, schubert_polynomial.
+For $w=2143=s_1s_3$, the two simple reflections commute. The
+\hyperref[schubertOperators2143]{ordinary Schubert polynomial} is
+$x_1(x_1+x_2+x_3)$. After adjoining $t$ fixed points, the two
+reflections are $s_{t+1}$ and $s_{t+3}$. The
+\hyperref[pipeDream]{pipe dreams} have one cross on each of two
+nonadjacent antidiagonals, so we may choose their rows independently.
+Thus
+\[
+ \schubert_{1^t\times w}
+ =\biggl(\sum_{i=1}^{t+1}x_i\biggr)\biggl(\sum_{j=1}^{t+3}x_j\biggr).
+\]
+In particular, $\mathcal T_w(t)=(t+1)(t+3)$.
+For $t=2$, the coefficient of $x_1x_2$ is two, since either cross
+can lie in the first row.
+\end{example}
 
 
 \subsection[backStableStandardMonomials]{Standard monomial bases}
@@ -84,7 +129,7 @@ Each family is a basis of $\mathcal R$
 The coefficients $\overleftarrow{\kappa}^w_\alpha$ can have either sign.
 
 
-\subsection[backStableSEMStabilization]{Stabilization}
+\subsection[backStableSEMStabilization]{Stabilization of elementary coefficients}
 
 The coefficients $\overleftarrow{\kappa}^w_\alpha$ determine the standard
 elementary expansion of every sufficiently far shift
@@ -112,7 +157,7 @@ $\widehat w=s_{-a_1}\dotsm s_{-a_\ell}$, and
 \cite[Thms.~4.3--4.6]{Rodriguez2026x}.
 
 
-\subsection[backStableStanleyOrbitSums]{Stanley symmetric functions}
+\subsection[backStableStanleyOrbitSums]{Elementary coefficients of Stanley symmetric functions}
 
 Let $\operatorname{par}(\alpha)$ be the partition obtained by sorting the
 nonzero entries of $\alpha$.  The orbit sums of the back stable coefficients
@@ -125,37 +170,3 @@ recover the elementary coefficients of the
   [e_\lambda]F_w
 \]
 \cite[Thm.~5.4]{Rodriguez2026x}.
-
-
-\subsection[backStableShiftedSpecialization]{Shifted specialization}
-
-For $w\in\symS_\infty$ and $t\geq0$, Rodriguez's shifted specialization
-satisfies
-\[
-  \mathcal T_w(t)
-  =
-  \schubert_{1^t\times w}(1)
-  =
-  |\operatorname{RP}(1^t\times w)|,
-\]
-so it counts reduced \hyperref[pipeDream]{pipe dreams} after adjoining $t$
-fixed points \cite[Def.~6.1 and Prop.~6.3]{Rodriguez2026x}.
-
-\begin{example}
-\label{backStable2143}
-% Related Rust: sym-poly/multipoly/src/schubert_polynomial.rs, schubert_polynomial.
-For $w=2143=s_1s_3$, the two simple reflections commute. The
-\hyperref[schubertOperators2143]{ordinary Schubert polynomial} is
-$x_1(x_1+x_2+x_3)$. After adjoining $t$ fixed points, the two
-reflections are $s_{t+1}$ and $s_{t+3}$. The
-\hyperref[pipeDream]{pipe dreams} have one cross on each of two
-nonadjacent antidiagonals, so we may choose their rows independently.
-Thus
-\[
- \schubert_{1^t\times w}
- =\biggl(\sum_{i=1}^{t+1}x_i\biggr)\biggl(\sum_{j=1}^{t+3}x_j\biggr).
-\]
-In particular, $\mathcal T_w(t)=(t+1)(t+3)$.
-For $t=2$, the coefficient of $x_1x_2$ is two, since either cross
-can lie in the first row.
-\end{example}

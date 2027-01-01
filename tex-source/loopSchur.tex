@@ -5,78 +5,49 @@
 \section[schurLoop]{Loop Schur polynomials}
 
 \begin{polydata}{schurLoop}
-  Name   & Loop Schur polynomials \\
+  Name     & Loop Schur polynomials \\
   Space    & LSym \\
   Basis    & False \\
   Rating   & 4 \\
   Bib      & LamPylyavskyy2012 \\
   Year     & 2012 \\
   Symbol   & $\schurS^{(r)}_{\lambda/\mu}(\xvec)$ \\
-  Keywords & murnaghan-nakayama, fillings, jacobi-trudi\\
   Category & Schur \\
+  Keywords & murnaghan-nakayama, fillings, jacobi-trudi \\
   SpecializesTo & schurS | LamPylyavskyy2012 | map=n=1; scope=empty inner shape \\
 \end{polydata}
 
 
-The loop \hyperref[schurFunction]{Schur functions} of
-\cite{Lam2010,LamPylyavskyy2012} use ordinary semistandard tableaux.
-Each box has a color determined by its position, so its label and its
-color together select the variable in the weight.
+Fix $n$ colors. A skew shape and a starting color modulo $n$ index
+a loop Schur polynomial. Each box of a semistandard tableau contributes
+a variable selected by its entry and its color, which depends on its
+position.
+Identifying the variables of all colors for each label recovers the
+ordinary \hyperref[schurSkew]{skew Schur polynomial}
+\cite{Lam2010,LamPylyavskyy2012}.
 
-\subsection[loopSymmetricFunctions]{Loop symmetric functions}
+\subsection[schurLoopDefinition]{Colored tableau definition}
 
-The following definitions are from \cite{LamPylyavskyy2013}.
-We fix $n$ and $m$ and consider the array of variables
+Fix the number of colors $n$ and the number of labels $m$.
+Let $\xvec$ be the array of variables
 \[
 x_i^{(r)} \quad 1\leq i \leq m \qquad r \in \setZ/n\setZ.
 \]
 
-The \defin{loop elementary symmetric functions}
-and the \defin{loop homogeneous symmetric functions}
-are defined as
-\[
-\elementaryE_{k}^{(r)}(\xvec) \coloneqq \sum_{1\leq i_1 \lt i_2 \lt \dotsc \lt i_k \leq m}
-\prod_{a=1}^k x_{i_a}^{(r+a-1)},
-\]
-\[
-\completeH_{k}^{(r)}(\xvec) \coloneqq \sum_{1\leq i_1 \leq i_2 \leq \dotsc \leq i_k \leq m}
-\prod_{a=1}^k x_{i_a}^{(r-a+1)},
-\]
-where the upper indices are taken modulo $n$.
-The superscript is commonly referred to as the \defin{color}.
-When $n=1$, there is only one color and the formulas are the usual
-elementary and complete homogeneous functions. For any $n$, we
-obtain the same specialization by identifying $x_i^{(r)}=x_i$
-for every color $r$.
-
-The loop elementary symmetric functions generate a ring ---
-this is the ring of loop symmetric functions, $LSym_n$.
-
-\name{Shinsuke Iwao}, \name{Kohei Motegi}, and \name{Ryo Ohkawa} obtain
-tensor Schur polynomials and $q$-deformed loop elementary symmetric functions
-as three-dimensional partition functions of tetrahedral $L$-operators
-\cite{IwaoMotegiOhkawa2026x}.  At $q=0$ their construction gives products of
-Schur polynomials and recovers the Schur shuffle formula; at generic $q$ it
-produces explicit deformations of the loop elementary functions.
-
-\emph{Remark:} There are two versions defined in \cite{LamPylyavskyy2012},
-"whirl" and "curl". This is the "whirl" notation.
-The difference is in how the color indices progress.
-
-
-\subsection[schurLoopDefinition]{Definition}
-
-Given a square $(i,j)$, (row, column) in a (skew) \hyperref[youngDiagram]{Young diagram},
-define its content as $c(i,j)\coloneqq i-j$ mod $n$.
-For a \hyperref[semistandardYoungTableau]{semistandard tableau} $T$
-of shape $\lambda/\mu$ with labels in $[m]$, let
+The superscript $r$ is the \defin{color}.
+For a box in row $i$ and column $j$ of a skew
+\hyperref[youngDiagram]{Young diagram}, we set $c(i,j)\coloneqq i-j$ modulo $n$.
+Let $\SSYT(\lambda/\mu)$ be the set of
+\hyperref[semistandardYoungTableau]{semistandard tableaux}
+of shape $\lambda/\mu$ with labels in $[m]$. For such a tableau $T$,
+the weight with starting color $r$ is
 \[
 \mathrm{wt}_r(T) \coloneqq
 \prod_{(i,j)\in \lambda/\mu} x_{T(i,j)}^{(r+c(i,j))}.
 \]
-The \defin{loop Schur polynomial} is then defined as
+The \defin{loop Schur polynomial} is
 \[
-\schurS^{(r)}_{\lambda/\mu}(x_1,\dotsc,x_m) \coloneqq 
+\schurS^{(r)}_{\lambda/\mu}(\xvec) \coloneqq
 \sum_{T \in \SSYT(\lambda/\mu)} \mathrm{wt}_r(T).
 \]
 
@@ -109,10 +80,45 @@ The superscripts indicate the colors. Identifying the colors gives
 $x_1^2x_2^2(x_1+x_2)=\schurS_{32}(x_1,x_2)$.
 \end{example}
 
+\subsection[loopSymmetricFunctions]{The ring of loop symmetric functions}
+
+The \defin{loop elementary symmetric functions}
+and the \defin{loop homogeneous symmetric functions} of
+\cite{LamPylyavskyy2013} are
+\[
+\elementaryE_{k}^{(r)}(\xvec) \coloneqq \sum_{1\leq i_1 \lt i_2 \lt \dotsc \lt i_k \leq m}
+\prod_{a=1}^k x_{i_a}^{(r+a-1)},
+\]
+\[
+\completeH_{k}^{(r)}(\xvec) \coloneqq \sum_{1\leq i_1 \leq i_2 \leq \dotsc \leq i_k \leq m}
+\prod_{a=1}^k x_{i_a}^{(r-a+1)},
+\]
+where we take the upper indices modulo $n$.
+For $n=1$ the formulas give the usual elementary and complete
+homogeneous functions. For any $n$, we obtain the same specialization
+by identifying $x_i^{(r)}=x_i$ for every color $r$.
+
+The loop elementary symmetric functions generate the ring $LSym_n$ of
+loop symmetric functions. We use the \enquote{whirl} convention of
+\cite{LamPylyavskyy2012}. The corresponding \enquote{curl} formulas
+use a different progression of colors.
+
+\name{Shinsuke Iwao}, \name{Kohei Motegi}, and \name{Ryo Ohkawa} obtain
+tensor Schur polynomials and $q$-deformed loop elementary symmetric functions
+as three-dimensional partition functions of tetrahedral $L$-operators
+\cite{IwaoMotegiOhkawa2026x}.  At $q=0$ their construction gives products of
+Schur polynomials and recovers the Schur shuffle formula. For generic $q$
+it produces explicit deformations of the loop elementary functions.
+
+For one color the straight shapes with at most $m$ rows give the
+ordinary Schur basis in $m$ variables. In general the loop Schur
+functions do not form a basis of $LSym_n$. Monomials in the loop
+elementary generators do give a basis \cite[Thm.~4.4]{Lam2010}.
+
 \begin{problem}
-The loop Schur functions do not span the ring of loop symmetric functions.
-Also, they are not linearly independent! 
-It is an open problem, see \cite{Lam2010}, to find an appropriate Schur-like basis (or a monomial-like basis) for $LSym_n$.
+For several colors, \name{Thomas Lam} asks for a Schur-like basis
+and a monomial-like basis of $LSym_n$
+\cite[Problems~5.2 and~5.3]{Lam2010}.
 \end{problem}
 
 

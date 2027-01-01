@@ -6,28 +6,32 @@
 \section[pGrothendieck]{P-Grothendieck polynomials}
 
 \begin{polydata}{pGrothendieck}
-  Name   & P-Grothendieck polynomials \\
-  Space  & Sym \\
-  Basis  & True \\
-  Rating & 1 \\
-  Bib    & Hawkes2023 \\
-  Year   & 2023 \\
+  Name     & P-Grothendieck polynomials \\
+  Space    & Sym \\
+  Basis    & True \\
+  Rating   & 1 \\
+  Bib      & Hawkes2023 \\
+  Year     & 2023 \\
+  Symbol   & $\grothendieckPDual_\mu(\xvec;\tvec)$ \\
   Category & Schur \\
   KTheoreticAnalogueOf & schurP | Hawkes2023 \\
   PositiveIn & schurP | Hawkes2023 | scope=weak P-Grothendieck polynomials \\
 \end{polydata}
 
 In \cite{Hawkes2023}, \name{Graham Hawkes} deforms
-\hyperref[schurP]{Schur $P$ functions} using
-\hyperref[strictPartition]{strict partitions} as shapes. His weak
-$P$-Grothendieck functions are formal power series, even with finitely
-many variables, because entries can repeat within a box. This is the
-shifted analogue of the multiset model for weak stable Grothendieck
-functions. The combinatorial model uses \defin{shifted multiset
-tableaux}: shifted tableaux whose boxes contain nonempty multisets in the
-alphabet $1'\lt 1\lt 2'\lt 2\lt \dotsb$, with primed entries appearing with
-multiplicity at most one in each box and with shifted row and column
-semistandard conditions.
+\hyperref[schurP]{Schur $P$ functions} by allowing a multiset of
+entries in each box of the shifted diagram of a
+\hyperref[strictPartition]{strict partition}. Repeated entries
+give formal power series even in finitely many variables. Each extra
+entry contributes a parameter for its diagonal, so setting all those
+parameters to zero recovers the Schur $P$ function.
+
+\subsection[weakPShiftedMultisets]{Shifted multiset tableaux}
+
+Fix a strict partition $\mu$. The boxes of \defin{shifted multiset
+tableaux} of shape $\mu$ contain nonempty multisets with entries in the
+alphabet $1'\lt 1\lt 2'\lt 2\lt \dotsb$. A primed entry occurs at most
+once in any box. The row and column conditions use two comparisons.
 
 Following \cite[Def.~4.5]{Hawkes2023}, write $a\lt_u z$ if $a\lt z$, or if
 $a=z$ and both entries are unprimed.  Similarly, write $a\lt_p z$ if
@@ -38,10 +42,7 @@ every $z\in b'$ there must exist some $a\in b$ with $a\lt_p z$.  The set
 $\mathrm{SMT}_0(\mu)$ consists of those shifted multiset tableaux for which
 the smallest entry in each row is unprimed.
 
-Hawkes proves that these functions are \hyperref[schurP]{Schur $P$}-positive
-by homogeneous degree.  This is analogous to the Schur-positivity of weak
-\hyperref[stableGrothendieckPolynomial]{stable Grothendieck polynomials}.
-The combinatorial definition is
+The weak $P$-Grothendieck series is
 \[
   \grothendieckPDual_\mu(\xvec;\tvec)
   =
@@ -55,6 +56,10 @@ diagonal $j$ contributes one factor $t_j$ to the diagonal weight
 $\mathrm{dw}(P)$ \cite[Thm.~4.17]{Hawkes2023}. Setting all $t_j=1$
 gives the unrefined weak series. Setting all $t_j=0$ keeps one entry
 per box and gives $\schurP_\mu$.
+
+Hawkes proves Schur $P$ positivity by homogeneous degree. This parallels the
+Schur positivity of the weak \hyperref[stableGrothendieckPolynomial]{stable
+Grothendieck polynomials}, which also have a multiset model.
 
 \begin{example}
 \label{weakPFirstBox}
@@ -92,6 +97,8 @@ with exactly one extra entry beyond the three boxes of the shifted shape.
 Equivalently, this degree-four piece is
 $(t_1+t_2)\schurP_{31}(x_1,x_2)$; compare \cite[Ex.~4.18]{Hawkes2023}.
 \end{example*}
+
+\subsection[weakPAlternatingFormula]{Alternating sum in finitely many variables}
 
 Suppose $\mu$ is a strict partition with $m$ parts.
 The \defin{weak symmetric $P$-Grothendieck polynomial} $\grothendieckPDual_\mu(\xvec)$

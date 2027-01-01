@@ -2,10 +2,10 @@
 \metadescription{Flagged Schur polynomials, flagged skew Schur polynomials, and flagged Kostka coefficients.}
 \metakeywords{flagged Schur polynomials,flagged skew Schur polynomials,flagged Kostka coefficients,key polynomials}
 
-\section[schurFlagged]{Schur polynomials (flagged)}
+\section[schurFlagged]{Flagged Schur polynomials}
 
 \begin{polydata}{schurFlagged}
-  Name   & Schur polynomials (flagged) \\
+  Name     & Schur polynomials (flagged) \\
   Space    & All \\
   Basis    & False \\
   Rating   & 2 \\
@@ -20,29 +20,29 @@
 \end{polydata}
 
 
-The flagged Schur polynomials generalize the classical
-\hyperref[schurS]{Schur polynomials}, but they are no longer symmetric in general.
-They were first considered in \cite{LascouxSchutzenberger1982},
-in the study of Schubert polynomials.
+Flagged Schur polynomials count
+\hyperref[prelimTableaux]{semistandard tableaux} of a partition shape
+with a separate upper bound for each row. The sequence of bounds
+is the flag. When every bound is $n$, we recover the ordinary
+\hyperref[schurS]{Schur polynomial} in $n$ variables. Other flags can
+break symmetry. The family arose in the study of
+\hyperref[schubert]{Schubert polynomials} \cite{LascouxSchutzenberger1982}.
+
+\subsection[flaggedSchurTableauDefinition]{Tableau definition}
 
 We follow the introduction given in \cite{MerzonSmirnov2015}.
 
-Let $m \leq n$ be fixed integers and let $\lambda$ be a partition with
-$m$ parts.  Let $1 \leq b_1 \leq b_2 \leq \dotsb \leq b_m \leq n$ be
-a weakly increasing sequence of integers.
-Let $T(\lambda,b)$ denote the set of
-\hyperref[prelimTableaux]{semistandard tableaux}
-of shape $\lambda$ such that the entries in row $i$ do not exceed $b_i$.
-Rows are numbered from top to bottom. The upper bounds $b_i$ are called
-the row flags.
+Fix $m\leq n$, a partition $\lambda$ with $m$ parts, and an integer flag
+$1\leq b_1\leq b_2\leq\dotsb\leq b_m\leq n$.
+Let $T(\lambda,b)$ be the set of semistandard tableaux of shape $\lambda$
+such that the entries in row $i$ do not exceed $b_i$.
+We number rows from top to bottom and give each entry $j$ weight $x_j$.
 
-Then the \defin{flagged Schur polynomial}\label{flaggedSchurPolynomialDefinition}
-is defined as
+The \defin{flagged Schur polynomial}\label{flaggedSchurPolynomialDefinition}
+is the sum of the tableau weights,
 \[
 \schurS_{\lambda,b}(x_1,\dotsc,x_n) \coloneqq \sum_{T \in T(\lambda,b)} \xvec^T.
 \]
-Note that if $b_1=\dotsb = b_m = n$, then $\schurS_{\lambda,b}(\xvec)$
-is the usual Schur polynomial in $n$ variables.
 
 \begin{example}[A change of row flag]
 \label{flaggedSchurTwoOne}
@@ -64,7 +64,7 @@ $\schurS_{21}(x_1,x_2)=x_1^2x_2+x_1x_2^2$. The same diagram is a
 
 Every flagged Schur polynomial $\schurS_{\lambda,b}(\xvec)$ with $b_i \geq i$ for all $i$ is a \hyperref[key]{key polynomial} (otherwise it is $0$),
 see \cite[Thm.~23]{ReinerShimozono1995}.
-Moreover, a \hyperref[schubert]{Schubert polynomial} $\schubert_w(\xvec)$ is a flagged Schur function
+A Schubert polynomial $\schubert_w(\xvec)$ is a flagged Schur function
 if and only if $w$ is a \hyperref[vexillary]{vexillary permutation} (avoids 2143).
 \name{Sam Armon}, \name{Sami Assaf}, \name{Grant Bowling}, and
 \name{Henry Ehrhard} prove a \hyperref[kohnert]{Kohnert rule} for flagged
@@ -121,14 +121,16 @@ conditions needed for such Gessel--Viennot determinants
 bounds, give a necessary and sufficient nonpermutability criterion, and
 identify efficient representatives among row-bound tuples.
 
+\subsection[flaggedSchurSkew]{Skew tableaux with row intervals}
 
-The \defin{flagged skew Schur polynomials}
-\label{flaggedSkewSchurPolynomialDefinition},
-$\schurS_{\lambda/\mu,a,b}(\avec,\bvec)$, are now defined as the sum over all
-skew \hyperref[prelimTableaux]{semistandard Young tableaux} of shape
-$\lambda/\mu$ such that entries in row $i$ must be from the interval
-$\{a_i,a_i+1,\dotsb,b_i\}$.
-We still require that the corresponding flags are weakly increasing.
+Let $\avec$ and $\bvec$ be weakly increasing sequences of positive integers,
+one bound of each kind for every row of $\lambda/\mu$, with $a_i\leq b_i$.
+The \defin{flagged skew Schur polynomial}
+\label{flaggedSkewSchurPolynomialDefinition}
+$\schurS_{\lambda/\mu}(\avec,\bvec)$ is the sum of the monomial weights of
+\hyperref[prelimTableaux]{semistandard tableaux} of shape $\lambda/\mu$
+whose entries in row $i$ lie in $\{a_i,a_i+1,\dotsc,b_i\}$.
+Here we display the two flags and suppress the alphabet $\xvec$.
 Taking \(a_i=1\) and \(b_i=n\) for every row recovers the ordinary
 \hyperref[schurSkew]{skew Schur polynomial} in the variables
 \(x_1,\dotsc,x_n\).
@@ -137,16 +139,19 @@ the flags become equalities between consecutive entries of the pattern, so
 flagged tableaux are the lattice points of a face of a \hyperref[gtPolytope]{Gelfand--Tsetlin
 polytope} \cite[Lem.~25]{AlexanderssonOguz2023x}.
 
-With $\completeH_m(a,b) \coloneqq  \completeH_m(x_a,x_{a+1},\dotsc,x_b)$,
-one can show the Jacobi--Trudi type formula
+Let $\ell=\length(\lambda)$ and pad $\mu$ with zeros to length $\ell$.
+Write $\completeH_m(a,b)$ for the complete homogeneous function of
+degree $m$ in the variables $x_j$ with $a\leq j\leq b$.
+We take $\completeH_0(a,b)=1$ and $\completeH_m(a,b)=0$ for $m<0$
+or for $m>0$ with $a>b$. The flagged Jacobi--Trudi identity gives
 \begin{equation}
  \schurS_{\lambda/\mu}(\avec,\bvec) =
  \left|
    \completeH_{\lambda_i-\mu_j - i + j}(a_j,b_i)
  \right|_{1 \leq i,j \leq \ell}.
 \end{equation}
-This was proved by \name{Ira Gessel} and \name{Xavier Viennot}
-\cite{GesselViennot1989} and later in \cite{Wachs1985}.
+For proofs, see \name{Ira Gessel} and \name{Xavier Viennot}
+\cite{GesselViennot1989} and \name{Michelle Wachs} \cite[Thm.~3.5]{Wachs1985}.
 An alternative proof is given in \cite{Chu1992}, which relies on a recursion.
 
 There are also operator constructions, but the cleanest statements usually
@@ -163,19 +168,15 @@ be produced by operators after placing them in these frameworks, while the
 tableau and determinant definitions remain the most direct standalone
 definitions.
 
+\subsection[flaggedSchurColumnFlags]{Column flags and elementary determinants}
 
-Unlike the classical Jacobi--Trudi identities, exchanging
-$\completeH \leftrightarrow \elementaryE$ does not in general yield the same
-determinant.
-Rather, the corresponding determinant of elementary symmetric polynomials is
-equal to a \enquote{column-flagged} Schur polynomial, where the tableaux in the
-generating set have bounds on the columns rather than the rows; see
-\cite{Wachs1985}.
-An identity between determinants of this type is given in \cite{McDowell2023},
-thus giving a \enquote{duality} for row- and column-flagged Schur polynomials
-under certain conditions.
+The corresponding Jacobi--Trudi determinant of elementary symmetric
+polynomials gives a \enquote{column-flagged} Schur polynomial, with
+bounds on columns \cite{Wachs1985}. Row and column flags give different
+polynomials in general. Conditions for equality of the two kinds of
+determinants appear in \cite{McDowell2023}.
 
-\subsection[flaggedSchurKostka]{Kostka coefficients}
+\subsection[flaggedSchurKostka]{Flagged Kostka coefficients and stretching}
 
 The flagged Kostka coefficients are defined as the coefficients in the 
 monomial expansion of the flagged Schur functions. Given a \hyperref[skewShapeDefinition]{skew shape} $\lambda/\mu$
