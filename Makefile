@@ -217,7 +217,7 @@ $(TEST_EDGE_CHECK): tests/check_edge_cases.lua tests/fixtures/preprocess.tex tes
 	@$(LUA) tests/check_edge_cases.lua
 	@touch $@
 
-$(TEST_JSON_CHECK): tests/check_json_determinism.lua $(FILE_READING_LUA) $(UTILS_LUA) $(RELATION_GRAPH_LUA) $(RELATION_REGISTRY_LUA) $(BIBHANDLER_LUA) | $(TEST_META_DIR)/.created
+$(TEST_JSON_CHECK): tests/check_json_determinism.lua $(FILE_READING_LUA) $(UTILS_LUA) $(RELATION_GRAPH_LUA) $(RELATION_REGISTRY_LUA) $(BIBHANDLER_LUA) $(REFS_JSON) | $(TEST_META_DIR)/.created
 	$(LOG) "Checking deterministic JSON encoding ..."
 	@$(LUA) tests/check_json_determinism.lua
 	@touch $@
