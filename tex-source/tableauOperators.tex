@@ -222,17 +222,15 @@ Littlewood--Richardson rule for the \hyperref[hookSchur]{super Schur functions}
 
 \subsection[promotion]{Promotion}
 
-\emph{Warning!} What is called promotion here is sometimes denoted $\promotion^{-1}$.
-
-\bigskip
-
-We define \defin{promotion}\label{tableauPromotion}, $\promotion$, on a
-(skew) standard Young tableau with $n$ boxes by the composition
+We compose operators from right to left. On a skew or straight standard
+Young tableau with $n$ boxes, we define
+\defin{promotion}\label{tableauPromotion} by
 \[
-\promotion(T) \coloneqq \left( BK_{n-1} \circ BK_{n-2} \circ \dotsm \circ BK_2 \circ BK_1 \right)(T).
+  \promotion \coloneqq BK_{n-1} \circ \dotsb \circ BK_2 \circ BK_1.
 \]
-In other words, we swap 1 and 2 if they are not in the same row or column,
-then swap 2 and 3 if they are not in the same row or column, and so on.
+Thus we first swap $1$ and $2$ if they lie in different rows and different
+columns. We then apply the same rule to $2$ and $3$, and continue up to
+$n-1$ and $n$. Some authors call the inverse operation promotion.
 
 \name{Marcel-Paul Schützenberger} showed that $\promotion^n(T)=T$
 for any standard Young tableau $T$ of \emph{rectangular} shape, with $n$ boxes.
@@ -240,16 +238,16 @@ For SYT of shape $2 \times k$, a bijection to \hyperref[nonCrossingMatchingCSP]{
 promotion to rotation; see
 \hyperref[cspNonCrossingMatchingsI]{this example of cyclic sieving}.
 
-Promotion has the following properties, where $T$ is any skew standard Young tableau:
+For any skew standard Young tableau $T$, promotion commutes with
+transposition, and reverse-complement conjugates it to its inverse.
 \[
-\promotion(T)^t = \promotion(T^t)
-\quad
-\text{ and }
-\quad
-\promotion \circ \revCompl \circ T  = \revCompl \circ \promotion^{-1} \circ T.
+\begin{aligned}
+\promotion(T)^t &= \promotion(T^t),\\
+\promotion(\revCompl(T)) &= \revCompl(\promotion^{-1}(T)).
+\end{aligned}
 \]
 
-Alternatively, the \emph{inverse} of promotion can be defined via jeu-de-taquin as follows.
+We can compute inverse promotion by jeu de taquin.
 Given $T \in \SYT(\lambda)$, replace the largest entry with a $\bullet$,
 and perform jeu-de-taquin slides until $\bullet$ is in the $(1,1)$ corner.
 Add $1$ to all entries in the tableau and finally replace the $\bullet$ with a $1$.
@@ -267,7 +265,7 @@ We replace the $9$ with a bullet and perform slides:
 \ytableaushort{1345,{\bullet}68,27}
 \ytableaushort{{\bullet}345,168,27}
 \end{figure}
-The $\promotion^{-1}(T)$ is therefore
+Adding $1$ and filling the empty cell gives $\promotion^{-1}(T)$, shown below.
 \begin{figure}
 \ytableaushort{1456,279,38}
 \end{figure}
@@ -374,41 +372,65 @@ Alternatively, evacuation on $T \in \SYT(\lambda)$ can be computed using row-ins
 \evac(T) = \ins \circ \revCompl \circ \rw(T)
 \]
 
-We may also define evacuation via Bender--Knuth operators, now acting on $\SSYT(\lambda,d)$:
+On $\SSYT(\lambda,d)$ we group the Bender--Knuth involutions into
+blocks. For $1\leq j<d$, put
 \[
-\evac_d \coloneqq (BK_1) \circ (BK_2 \circ BK_1) \circ (BK_3 \circ BK_2 \circ BK_1)
-\circ \dotsb \circ (BK_{d-1} \circ BK_{d-2} \circ \dotsb \circ BK_2 \circ BK_1)
+  B_j = BK_j \circ \dotsb \circ BK_1.
 \]
-Furthermore, $\evac_d : \SSYT(\lambda,d) \to \SSYT(\lambda,d)$ is also defined via
+Then
 \[
-\evac_d(T) = \jdt \circ \revCompl_d(T) = \ins \circ \revCompl_d \circ \rw(T).
+  \evac_d = B_1 \circ B_2 \circ \dotsb \circ B_{d-1}.
+\]
+Equivalently, we can rectify the reverse-complement or insert its reading word.
+\[
+\begin{aligned}
+\evac_d(T) &= \jdt(\revCompl_d(T)) \\
+           &= \ins(\revCompl_d(\rw(T))).
+\end{aligned}
 \]
 
-
-There is also the notion of
-\defin{dual evacuation}\label{dualEvacuation}, $\evac^*$,
-which can be defined via promotion and ordinary evacuation as
-$\evac^*(T) \coloneqq \promotion^n \circ \evac(T)$, see \cite{Stanley2009} for details.
+On standard tableaux with $n$ boxes, we obtain
+\defin{dual evacuation}\label{dualEvacuation} by applying evacuation
+and then promoting $n$ times \cite[Thm.~2.1]{Stanley2009}.
+\[
+  \evac^*(T) = \promotion^n(\evac(T)).
+\]
 \name{Michael Chmutov}, \name{Gabriel Frieden}, \name{Dongkwan Kim},
 \name[Joel B. Lewis]{Joel Brewster Lewis}, and \name{Elena Yudovina}
 construct an \defin{affine evacuation}\label{affineEvacuation} operator on \hyperref[tabloidDefinition]{tabloids}
 \cite{ChmutovFriedenKimLewisYudovina2022}.  The fixed points of the affine
 evacuation involution are counted by a Green polynomial evaluated at $q=-1$.
 
-As a map $\evac_d^* : \SSYT(\lambda,d) \to \SSYT(\lambda,d)$, it
-can be defined via Bender--Knuth operators:
+For dual evacuation on $\SSYT(\lambda,d)$ we reverse the indices of
+the Bender--Knuth involutions, replacing $BK_i$ by $BK_{d-i}$.
+Thus for $1\leq j<d$ we have
 \[
-\evac_d^*
-\coloneqq (BK_{d-1}) \circ (BK_{d-2} \circ BK_{d-1}) \circ (BK_{d-3} \circ BK_{d-2} \circ BK_{d-1})
-\circ \dotsb \circ (BK_{1} \circ BK_2 \circ \dotsb \circ BK_{d-2} \circ BK_{d-1}).
+\begin{aligned}
+  B_j^* &= BK_{d-j} \circ \dotsb \circ BK_{d-1},\\
+  \evac_d^* &= B_1^* \circ B_2^* \circ \dotsb \circ B_{d-1}^*.
+\end{aligned}
 \]
 
-We have the following properties of evacuation and promotion on SYT with $n$ boxes.
+On standard tableaux with $n$ boxes the identities take the following
+form. Stanley writes the operators on the right of a tableau
+\cite[Thm.~2.1]{Stanley2009}, so we reverse the order of the factors
+when writing compositions.
 \[
-\evac^2 = (\evac^*)^2 = id \qquad
-\promotion \evac = \evac \promotion^{-1} \qquad
-\promotion^n  = \evac \evac^*
+\begin{aligned}
+\evac^2 &= (\evac^*)^2 = \mathrm{id},\\
+\promotion \circ \evac &= \evac \circ \promotion^{-1},\\
+\promotion^n &= \evac^* \circ \evac.
+\end{aligned}
 \]
+
+\begin{example*}[The order of the two evacuations]
+\label{evacuationOrderExample}
+A standard tableau of shape $(3,1)$ is determined by the single entry
+in its second row. On this entry promotion acts by the cycle $(2,4,3)$,
+evacuation by $(2,4)$ and dual evacuation by $(2,3)$. Starting with
+$2$, four promotions give $4$, as does evacuation followed by dual
+evacuation. Applying the two involutions in the opposite order gives $3$.
+\end{example*}
 
 \begin{problem}[See \cite[Rem.~2.12]{PonWang2011}]
 Can $\evac^*$ be described using RSK, as with $\evac$?
@@ -420,16 +442,21 @@ $\revCompl^*(w) \rskArrow (\evac^* \circ P, \evac^* \circ Q)$?
 
 
 \begin{proposition}[RSK and evacuation]
-Let $w \in [d]^n$, then
+Let $w\in[d]^n$. The insertion tableau has entries in $[d]$,
+whereas the recording tableau has entries in $[n]$. If
+$w\rskArrow(P,Q)$, then
 \[
-w \rskArrow (P,Q) \iff \revCompl(w) \rskArrow (\evac_n \circ P, \evac \circ Q).
+  \revCompl_d(w) \rskArrow (\evac_d(P),\evac(Q)).
 \]
-For dual RSK, we have
+For example, the reverse-complement of $12$ in $[3]$ is $23$.
+The insertion tableau changes from the row $12$ to the row $23$,
+while the recording tableau remains $12$.
+
+For dual RSK the transpose $P^t$ is semistandard. Thus if
+$w\rskDualArrow(P,Q)$, then
 \[
-w \rskDualArrow (P,Q) \iff  \revCompl(w) \rskDualArrow (\evac_n \circ P, \evac \circ Q).
+  \revCompl_d(w) \rskDualArrow (\evac_d(P^t)^t,\evac(Q)).
 \]
-Of course, here one needs to transpose $P$ before and after applying $\evac_n$
-as $P^t$ is a semistandard Young tableau.
 \end{proposition}
 
 
@@ -451,86 +478,72 @@ which were not available for checking.}
 
 \begin{proposition}[RSK, dual RSK and evacuation]
 
-Let $\left(\begin{smallmatrix} u \\ v \end{smallmatrix} \right)$
-be a \hyperref[biword]{biword} with no repeated entries, lexicographically sorted.
-Suppose
+Let $\left(\begin{smallmatrix}u\\v\end{smallmatrix}\right)$ be a
+lexicographically sorted \hyperref[biword]{biword} with distinct
+columns and top entries in $[m]$. Suppose
 \[
-\begin{pmatrix}
-u \\
-v
-\end{pmatrix}
-\rskArrow (P,Q).
+  \begin{pmatrix}u\\v\end{pmatrix}\rskArrow(P,Q).
 \]
-Then, by choosing $m$ sufficiently large,
+Then
 \[
-\begin{pmatrix}
-\revCompl_m \circ u \\
-\rev(v)
-\end{pmatrix}
-\rskDualArrow (P^t,\evac_m(Q^t)).
+  \begin{pmatrix}\revCompl_m(u)\\\rev(v)\end{pmatrix}
+  \rskDualArrow (P^t,\evac_m(Q)^t).
 \]
 \end{proposition}
 \begin{proof*}
-First, \cite[Prop.~2.3.14]{Butler1994} states that for any word,
+Within each block of equal top entries, the bottom entries now decrease
+strictly, as required for dual RSK. The insertion tableau follows from
+the reversal rule \cite[Prop.~2.3.14]{Butler1994},
 \[
-w \rskArrow P \iff \rev(w) \rskDualArrow P^t.
+  w\rskArrow P \iff \rev(w)\rskDualArrow P^t.
 \]
-We can therefore be sure that the insertion tableaux are correct.
 
-Suppose now that $v$ is a permutation and that
-\[
-\begin{pmatrix}
-1 & 2 & \dotsc & n \\
-v_1 & v_2 & \dotsc & v_n
-\end{pmatrix} \rskArrow (P,Q).
-\]
-A property of RSK, due to \name[M.-P. Schützenberger]{Marcel-Paul Schützenberger},
-says that
-\[
-\pi \rskArrow (P,Q) \iff \rev(\pi) \rskArrow (P^t,\evac(Q^t)),
-\]
-see \cite[Thm.~4.1.1]{Leeuwen1996}.
-Thus
-\[
-\begin{pmatrix}
-n & n-1 & \dotsc & 1 \\
-v_n & v_{n-1} & \dotsc & v_1
-\end{pmatrix} \rskArrow (P^t, n+1-(\evac_n(Q)^t)).
-\]
-Note that entries in $Q$ must be complemented, as the top row is decreasing.
+For a permutation $\pi$ with recording tableau $Q$, the
+\hyperref[rskProperties]{reversal symmetry} of
+\name[M.-P. Schützenberger]{Marcel-Paul Schützenberger} gives
+$\rev(\pi)\rskArrow(P^t,\evac(Q)^t)$
+\cite[Thm.~4.1.1]{Leeuwen1996}. Ordinary and dual insertion agree
+on permutations.
 
-Furthermore, the insertion algorithms imply that for \emph{permutations} $\pi$,
-$\pi \rskArrow (P,Q)$ if and only if $\pi \rskDualArrow (P,Q)$.
-Hence, we can conclude that
-\[
-\begin{pmatrix}
-n & n-1 & \dotsc & 1 \\
-v_n & v_{n-1} & \dotsc & v_1
-\end{pmatrix} \rskDualArrow (P^t, n+1-(\evac_n(Q)^t)).
-\]
-For $v$ still being a permutation,
-\[
-\begin{pmatrix}
-u \\
-v
-\end{pmatrix} \rskArrow (P,Q)
-\iff
-\begin{pmatrix}
-\revCompl_m \circ u \\
-\rev(v)
-\end{pmatrix} \rskDualArrow (P^t, \evac_m(Q)^t).
-\]
-Hence, the recording tableaux agree whenever $v$ has distinct entries.
+For a general biword, we recover the recording tableau one shape
+at a time. Fix $h\in[m]$. The columns with new top entry at most $h$
+come from the suffix with $u_i\geq m+1-h$. By the reversal rule, the
+shape after dual insertion of these columns is the transpose of the
+ordinary insertion shape of that suffix.
 
-Further properties of RSK say that
-\[
-\rev(w) \rskDualArrow P \iff \std(w) \rskArrow \std(P^t),
-\]
-so by standardization, the proposition holds for all biwords
-with distinct entries.
+To see the same shape in $\evac_m(Q)^t$, exchange the rows of the
+original biword and sort the columns again. By
+\hyperref[rskProperties]{RSK symmetry}, the new bottom word inserts
+to $Q$. It is therefore \hyperref[knuthRelations]{Knuth-equivalent}
+to the reading word of $Q$. Deleting letters below $m+1-h$ preserves
+this equivalence, since each Knuth move either survives or leaves the
+same subword on both sides. By symmetry again, the restricted reading
+word has the insertion shape of the suffix above.
+
+Reverse-complement preserves insertion shape. After reverse-complementing
+the reading word of $Q$, the retained letters are precisely those at most
+$h$. In row insertion, larger letters cannot bump smaller ones, so these
+letters give the subtableau of $\evac_m(Q)$ with entries at most $h$.
+Transposing proves the desired equality of shapes for every $h$.
 \end{proof*}
 
-
+\begin{example*}[Repeated letters in both rows]
+\label{dualBiwordEvacuationExample}
+Take $m=3$, $u=11223$ and $v=13132$. Ordinary RSK gives $P$ and $Q$,
+respectively,
+\begin{figure}
+\ytableaushort{112,33}
+\ytableaushort{112,23}
+\end{figure}
+The new rows are $12233$ and $23131$. Dual RSK gives
+$P^t$ and $\evac_3(Q)^t$, respectively,
+\begin{figure}
+\ytableaushort{13,13,2}
+\ytableaushort{12,23,3}
+\end{figure}
+Here $Q^t$ has two equal entries in its first column. We therefore
+evacuate the semistandard tableau $Q$ before transposing.
+\end{example*}
 
 
 \section[tableauOpRelations]{Relation with crystal operators}
@@ -593,11 +606,12 @@ The biword is then re-sorted according to the top row:
 
 For proofs of the following statements, see \cite[Thm.~5.5.1]{Lothaire2002}.
 
-Let $w \in [d]^n$. Then
+If $w\in[d]^n$ and $w\rskArrow(P,Q)$, applying $\cryse_i$ to the
+word changes only the insertion tableau. Whenever $\cryse_i(w)$ is defined,
 \[
-w \rskArrow (P,Q)  \qquad \iff  \qquad \cryse_i \circ w  \rskArrow (\cryse_i \circ P,Q).
+  \cryse_i(w) \rskArrow (\cryse_i(P),Q).
 \]
-This follows from the following more general statement.
+This is a special case of the biword rule.
 Let $W = (w_1,w_2)^T$ be a biword. Then the following are equivalent.
 \begin{align}
 \begin{pmatrix} w_1 \\ w_2 \end{pmatrix} & \rskArrow (P,Q)  \\
@@ -608,7 +622,7 @@ Let $W = (w_1,w_2)^T$ be a biword. Then the following are equivalent.
 
 We also have the following relations with evacuation, see
 \cite[Prop.~2.87]{Shimozono2005}.
-Here $T$ is a semistandard tableau with $n$ boxes.
+Here $T$ is a semistandard tableau with entries in $[n]$ and $1\leq i<n$.
 \begin{itemize}
 
 \item
@@ -622,12 +636,14 @@ $\cryss_i(\evac_n(T)) = \evac_n( \cryss_{n-i}(T) )$
 
 \end{itemize}
 
-Note that if $\equiv$ denotes Knuth equivalence, then
+Write $\equiv$ for Knuth equivalence. When the displayed operators are defined, we have
 \cite[Thm.~5.5.1]{Lothaire2002}
 \[
-w \equiv w' \iff  \cryse_i(w) \equiv \cryse_i(w')
-\iff  \crysf_i(w) \equiv \crysf_i(w')
-\iff  \cryss_i(w) \equiv \cryss_i(w').
+\begin{aligned}
+ w \equiv w' &\iff \cryse_i(w) \equiv \cryse_i(w')\\
+             &\iff \crysf_i(w) \equiv \crysf_i(w')\\
+             &\iff \cryss_i(w) \equiv \cryss_i(w').
+\end{aligned}
 \]
 
 
