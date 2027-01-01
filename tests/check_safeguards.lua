@@ -74,6 +74,22 @@ local function polydata(rows)
       rows .. "\n\\end{polydata}\n"
 end
 
+-- Dated and undated topic cards share the same link and image conventions.
+local cards = expect_ok([[
+\begin{topicgrid}
+\topiccard[2024-02-29]{firstProof}{First proof}{One argument.}
+\topiccard{secondProof}{Second proof}{Another argument.}
+\end{topicgrid}
+]])
+for _, fragment in ipairs({ "topic-card-grid", "card-firstProof.svg",
+    "card-secondProof.svg", "2024-02-29", "29 February 2024" }) do
+  if not contains(cards, fragment) then fail("topic cards lost " .. fragment) end
+end
+local _, dates = cards:gsub("<time ", "")
+if dates ~= 1 then fail("only the dated card should contain a time element") end
+expect_error([[\topiccard[2025-02-29]{invalid}{Title}{Body}]], "invalid topic card date")
+expect_error([[\topiccard[2025-2-1]{invalid}{Title}{Body}]], "invalid topic card date")
+
 -- ===== Content that would be dropped is an error ===========================
 
 expect_error("\\begin{claim}Kept?\\end{claim}", "Unsupported TeX block")

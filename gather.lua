@@ -655,14 +655,23 @@ local function parse_icon(s)
 end
 
 
---\topiccard{ID}{Title}{Body}
--- <a href="ID" class="topic-card">
---   <p>Body</p>
---   <img src="nav-images/card-ID.svg" alt="Title"/>
--- </a>
+-- \topiccard[YYYY-MM-DD]{ID}{Title}{Description}. The date is optional.
+local function card_date(iso, context)
+  local year, month, day = iso:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)$")
+  local stamp = year and os.time({year=tonumber(year), month=tonumber(month), day=tonumber(day)})
+  if not stamp or os.date("%Y-%m-%d", stamp) ~= iso then
+    print_error("%s: invalid topic card date '%s' (expected YYYY-MM-DD)", context, iso)
+    return
+  end
+  local display = tonumber(day) .. os.date(" %B %Y", stamp)
+  return pandoc.RawInline("html", '<time datetime="' .. iso .. '">' .. display .. '</time>')
+end
+
 local function topic_card(s)
- -- Capture ID, Title, Description
-  local id, title, description = s:match("^%s*\\topiccard%s*(%b{})%s*(%b{})%s*(%b{})%s*$")
+  local date, id, title, description = s:match("^%s*\\topiccard%s*(%b[])%s*(%b{})%s*(%b{})%s*(%b{})%s*$")
+  if not id then
+    id, title, description = s:match("^%s*\\topiccard%s*(%b{})%s*(%b{})%s*(%b{})%s*$")
+  end
 
   if id and title and description then
     local id_inner    = trim(id:sub(2, -2))
@@ -695,7 +704,11 @@ local function topic_card(s)
     local title_span = pandoc.Span(title_content, {class="card-title"})
     
     -- Wrap text in a container span (Flexbox helper)
-    local text_wrapper = pandoc.Span({title_span}, {class="card-text"})
+    local text = {title_span}
+    if date then
+      text[2] = card_date(date:sub(2, -2), source_loc ~= "" and source_loc or id_inner)
+    end
+    local text_wrapper = pandoc.Span(text, {class="card-text"})
 
     -- Create Link: 
     -- Content: [Text Wrapper] + [Image]
@@ -1317,7 +1330,15 @@ end
   end
 
 
-  -- \begin{topicssection}{Title} ... \end{topicssection}
+  -- A grid below a separate, labelled section heading.
+  do
+    local body = s:match("^%s*\\begin%s*%{topicgrid%}([%s%S]-)\\end%s*%{topicgrid%}%s*$")
+    if body then
+      return pandoc.Div(parse_blocks_walk(body), pandoc.Attr("", { "topic-card-grid", "auto-fit" }))
+    end
+  end
+
+  -- \begin{topicsection}{Title} ... \end{topicsection}
   do
     local title, body = s:match("^%s*\\begin%s*%{topicsection%}%s*(%b{})%s*([%s%S]-)\\end%s*%{topicsection%}%s*$")
 

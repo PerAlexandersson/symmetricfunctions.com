@@ -413,7 +413,7 @@ input = annotate_hyperrefs(input, source_filename)
 input = annotate_first_braced_arg(input, source_filename, "svgimg", true)
 input = annotate_first_braced_arg(input, source_filename, "includegraphics", true)
 input = annotate_first_braced_arg(input, source_filename, "icon", false)
-input = annotate_first_braced_arg(input, source_filename, "topiccard", false)
+input = annotate_first_braced_arg(input, source_filename, "topiccard", true)
 
 -- ============================================================================
 -- STEP 1B: Normalize raw angle brackets in math

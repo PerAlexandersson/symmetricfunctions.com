@@ -366,6 +366,21 @@ https://arxiv.symmetricfunctions.com/api/bibtex.json?doi=10.1002/jgt.22704
 `svg-tex/src/` and run `make svg`; the generated card SVG belongs in
 `assets/nav-images/`.
 
+**Listing a proof** on `tex-source/newProofs.tex` uses
+`\topiccard[YYYY-MM-DD]{pageId}{Title}{Description}` in the relevant
+`topicgrid` environment. Give each subject a labelled `\subsection` and
+list its proofs newest first. Use the date the proof page first reached
+`master`. For an existing page, take the date portion of the earliest
+timestamp from the following command.
+
+```bash
+git log --first-parent --diff-filter=A --format=%cI master -- tex-source/pageId.tex
+```
+
+Keep the original date when revising a proof or moving its card. The date
+is optional for topic cards elsewhere. Builds use the dates in the source
+and work without Git history.
+
 **Adding a reference**: Add a BibLaTeX entry to `bibliography.bib`, then use
 `\cite{Key}` in `.tex` files.
 
