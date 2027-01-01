@@ -1,12 +1,20 @@
 \metatitle{The cyclic sieving phenomenon}
-\metadescription{Index over topics concerning the cyclic sieving phenomenon.}
+\metadescription{Fixed-point evaluations, orbit formulas, and examples of
+cyclic sieving, with representation-theoretic methods and related actions.}
 
 
 \section[cyclicSieving]{The cyclic sieving phenomenon}
 
-See below for the \hyperref[cspDefinition]{definition of the cyclic sieving phenomenon} (CSP).
-There are many instances of the CSP, which we have put into different categories
-based roughly on the type of combinatorial object it concerns.
+A polynomial exhibits the \hyperref[cspDefinition]{cyclic sieving phenomenon}
+for a finite set with a cyclic action when its root-of-unity evaluations
+count the objects fixed by the corresponding powers of a generator.
+For example, a $q$-binomial coefficient counts the order ideals fixed by
+\hyperref[cspRowmotionFive]{rowmotion on a product of two chains}. The
+\hyperref[cspOrbitCongruence]{orbit congruence} gives a second way to
+compare the action with the polynomial.
+
+\subsection[cspExamplesByObject]{Examples by combinatorial object}
+
 \begin{itemize}
 \item \hyperref[cspCatalan]{CSP on Catalan objects.}
 \item \hyperref[cspMatch]{CSP on matchings.}
@@ -17,7 +25,7 @@ based roughly on the type of combinatorial object it concerns.
 \end{itemize}
 
 
-\subsection[cspDefinition]{Definition}
+\subsection[cspDefinition]{Fixed-point definition}
 
 The \defin{cyclic sieving phenomenon} (CSP) was introduced by \name{Vic Reiner}, \name{Dennis Stanton} and 
 \name{Dennis White} in \cite{ReinerStantonWhite2004}. 
@@ -52,13 +60,7 @@ cyclic sieving for the \hyperref[cspWords]{rotation of binary words}
 with two ones and three zeros.
 \end{example}
 
-\name[Geng-Rui Zhang]{Geng-Rui Zhang} studies realizable and almost realizable
-integer sequences, where $a_n$ counts periodic points of period dividing $n$
-for a self-map \cite{Zhang2024Realizable}.  This gives a useful neighboring
-dynamical viewpoint on root-of-unity and fixed-point phenomena: many classical
-combinatorial sequences are realizable, while Catalan, Motzkin, and
-Schröder-type sequences are not almost realizable.
-
+\subsection[cspOrbitCongruence]{Fixed points and the orbit congruence}
 
 \begin{proposition}
 Let $\xi$ be a primitive $n^\thsup$ root of unity,
@@ -82,8 +84,8 @@ h_d(\xi^j) = h_d( \xi^{\gcd(j,n)})
 \]
 for all $d \mid n$, $j\in \setZ$, which is straightforward.
 \end{proof*}
-This proposition is very handy: Suppose we know that $f$ is an integer at $n^\thsup$ roots of unity.
-Then it suffices to verify that, for all $d \mid n$,
+If $f$ takes integer values at the $n^\thsup$ roots of unity, it suffices
+to verify that, for all $d \mid n$,
 \[
 |\{x \in X : g^d \circ x =x \}| = f\left(\exp\left(2\pi i  \frac{d}{n}\right)\right)
 \]
@@ -148,7 +150,8 @@ size $3$.
 
 \end{theorem}
 
-There is a converse to the above theorem.
+\subsection[cspRealizationCriterion]{Realizing a polynomial by a cyclic action}
+
 \begin{theorem}[From \cite{AlexanderssonAmini2018}]
 
 Let $\xi$ be a primitive $n$th root of unity,
@@ -164,10 +167,9 @@ In other words, these are necessary and sufficient conditions on $f(q) \in \setN
 for there to be a CSP involving $f(q)$.
 \end{theorem}
 
-Research situation: You have your favorite set $X$ and a $q$-analog $f(q)$.
-The previous theorem allows you to check (by computer, preferably) if there is 
-some CSP phenomenon on $X$, involving $f(q)$.
-Note that it is not sufficient for $f(q)$ to evaluate to non-negative integers at roots of unity!
+For a set $X$ of cardinality $f(1)$, this theorem tests whether some cyclic
+action on $X$ realizes the proposed polynomial. The example below has
+nonnegative integer root-of-unity evaluations and a negative Möbius sum.
 
 The number of orbits of size $k$ is determined by $\frac{1}{k}\sum_{j|k} \mu(k/j) f(\xi^j)$,
 and it follows that the total number of orbits is 
@@ -185,8 +187,13 @@ and it follows that the total number of orbits is
  such that $(X,C_6,f(q))$ is a CSP-triple.
 \end{example*}
 
+\name[Geng-Rui Zhang]{Geng-Rui Zhang} studies realizable and almost realizable
+integer sequences, where $a_n$ counts periodic points of period dividing $n$
+for a self-map \cite{Zhang2024Realizable}. Many classical combinatorial
+sequences are realizable, while Catalan, Motzkin, and Schröder-type sequences
+are not almost realizable.
 
-\subsection[cspAndRepTheory]{Connection with representation theory}
+\subsection[cspAndRepTheory]{Permutation characters and eigenvalues}
 
 We can prove cyclic sieving using \hyperref[representationTheory]{representation theory}.
 
@@ -216,7 +223,11 @@ see \cite{BergetEuReiner2011,ReinerStantonWhite2004}.
 \name{Young-Tak Oh} and \name{Euiyong Park} use $q$-dimensions of highest
 weight crystals to obtain cyclic sieving phenomena \cite{OhPark2020x}.
 
+\subsection[orbitalHarmonics]{Orbital harmonics}
 
+\name{Jaeseong Oh} and \name{Brendon Rhoades} give an introduction to
+orbital harmonics as a representation-theoretic method for proving cyclic
+sieving \cite{OhRhoades2021}.
 
 \subsection[cspUniversal]{Universal CSP statistics}
 
@@ -330,7 +341,7 @@ Such evidence should give strong hints about
 possible corresponding cyclic group actions, 
 as it should in principle behave as a type of cyclic shift on words.
 
-\section[lyndonCSPII]{q-Gauß congruences}
+\section[lyndonCSPII]{$q$-Gauß congruences}
 
 In \cite{Gorodetsky2019}, \name{Ofir Gorodetsky} introduces the notion of $q$-Gauß congruences.
 A sequence of polynomials $\{ a_n(q) \}_{n=1}^\infty$ is said to 
@@ -363,14 +374,7 @@ sequences built from smallest and greatest prime factors.
 
 
 
-\section[orbitalHarmonics]{Orbital harmonics}
-
-In \cite{OhRhoades2021}, \name{Jaeseong Oh} and \name{Brendon Rhoades}
-gives an introduction to a representation-theoretical approach to proving 
-cyclic sieving results.
-
-
-\section[dihedralSieving]{Dihedral Sieving and $G$-sieving}
+\section[dihedralSieving]{Dihedral sieving and $G$-sieving}
 
 It is possible to extend the cyclic sieving phenomenon to other groups, see \cite{RaoSuk2020}.
 The next natural example is the dihedral group, $D_n$. This group
@@ -384,6 +388,7 @@ coinvariants} up to a dihedral sign character \cite{JosuatVerges2026x}.
 
 \name{Sujit Rao} and \name{Joe Suk} have introduced the notion of \defin{$G$-sieving} for arbitrary groups.
 
+\section[cspGraphAndPermutationActions]{Cyclic actions on graphs and permutations}
 
 \subsection[toricPromotionRefraction]{Toric promotion with refraction}
 
@@ -421,6 +426,8 @@ A Hexagon preprint deposited by \name{Yufeng Liu} gives a counterexample
 at $n=30$ \cite[Thm.~1]{FindStat4942026Hexagon}. In fact,
 $F_{30}(-1)\equiv 10\pmod{31}$.
 
+\subsection[cspContinuedFractionsAndMaps]{Continued fractions and planar maps}
+
 \name{Bishal Deb} gives cyclic sieving phenomena using continued-fraction
 identities for permutations, set partitions, perfect matchings, and
 $D$-permutations \cite{Deb2025ContinuedFractionsCSP}.  The proofs pass
@@ -433,7 +440,7 @@ and for tree-rooted planar maps \cite{BousquetMelouKrattenthaler2025x}.
 
 
 
-\section[homomesy]{Homomesy}
+\section[homomesy]{Homomesy and homometry}
 
 
 The term \defin{homomesy} was introduced by \name{Jim Propp} and
