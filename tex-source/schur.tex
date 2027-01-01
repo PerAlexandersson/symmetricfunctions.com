@@ -7,12 +7,13 @@ Definitions and formulas, the Murnaghan--Nakayama rule and Hamel--Goulden formul
 \section[schurS]{Schur polynomials}
 
 \begin{polydata}{schurS}
-  Name   & Schur polynomials \\
-  Space  & Sym \\
-  Basis  & Yes \\
-  Rating & 8 \\
-  Bib    & Jacobi1841 \\
-  Year   & 1841 \\
+  Name     & Schur polynomials \\
+  Space    & Sym \\
+  Basis    & Yes \\
+  Rating   & 8 \\
+  Bib      & Jacobi1841 \\
+  Year     & 1841 \\
+  Symbol   & $\schurS_\lambda(\xvec)$ \\
   PositiveIn & atom | Lascoux1990Keys \\
   PositiveIn & generalizedDemazureAtoms | Lascoux1990Keys \\
   PositiveIn & gessel | Gessel1984 \\
@@ -27,6 +28,9 @@ Definitions and formulas, the Murnaghan--Nakayama rule and Hamel--Goulden formul
 \hyperref[partitionDefinition]{partition} $\lambda$ of $d$, the Schur
 function $\schurS_\lambda$ is homogeneous of degree $d$. In $n$ variables
 we obtain the Schur polynomial $\schurS_\lambda(x_1,\ldots,x_n)$.
+Removing an inner diagram gives a \hyperref[schurSkew]{skew Schur polynomial}.
+In the \hyperref[ellipticSchur]{elliptic version}, the shape stays fixed
+and the weights change.
 
 We compute $\schurS_{31}$ in three variables using
 \hyperref[schurCombinatorialFormula]{tableaux},
@@ -232,6 +236,81 @@ same Schur function,
 =\elementaryE_2\elementaryE_1-\elementaryE_3.
 \end{align*}
 
+\subsection[schur421]{A shape and its conjugate}
+
+Let $\lambda=(4,2,1)$. Reading the column lengths gives the
+conjugate partition $\lambda'=(3,2,1,1)$. We draw both diagrams
+with the longest row at the top.
+
+\begin{figure}
+\begin{ytableau}
+ & & & \\
+ & \\
+ \phantom{1}
+\end{ytableau}
+\begin{ytableau}
+ & & \\
+ & \\
+ \phantom{1}\\
+ \phantom{1}
+\end{ytableau}
+\end{figure}
+
+Consider the coefficient of $x_1^3x_2^2x_3^2$ in $\schurS_{421}$.
+Rows increase weakly and columns increase strictly. The first column
+must contain $1,2,3$ in that order, and all three $1$'s must lie in
+the first row. We can put either of the remaining entries, $2$ and $3$,
+at the end of that row.
+
+\begin{figure}
+\begin{ytableau}
+1 & 1 & 1 & 2 \\
+2 & 3 \\
+3
+\end{ytableau}
+\begin{ytableau}
+1 & 1 & 1 & 3 \\
+2 & 2 \\
+3
+\end{ytableau}
+\end{figure}
+
+The conjugate shape has a column of length four, so it admits no
+filling with these entries. Thus the two
+\hyperref[kostkaCoefficients]{Kostka coefficients} are
+\[
+  K_{421,322}=2,\qquad K_{3211,322}=0.
+\]
+We meet the same coefficients when we
+\hyperref[standardBases421]{expand a product of complete homogeneous
+functions in the Schur basis}.
+
+\begin{example*}[Transposing the Jacobi--Trudi formula]
+\label{schur421Determinants}
+The two determinants have the same indices. The
+\hyperref[standardInvolution]{involution $\omega$} replaces each
+$\completeH_i$ by $\elementaryE_i$ and conjugates the Schur index.
+\[
+ \schurS_{421}=
+ \begin{vmatrix}
+ \completeH_4&\completeH_5&\completeH_6\\
+ \completeH_1&\completeH_2&\completeH_3\\
+ 0&1&\completeH_1
+ \end{vmatrix},
+\]
+\[
+ \schurS_{3211}=
+ \begin{vmatrix}
+ \elementaryE_4&\elementaryE_5&\elementaryE_6\\
+ \elementaryE_1&\elementaryE_2&\elementaryE_3\\
+ 0&1&\elementaryE_1
+ \end{vmatrix}.
+\]
+In three variables the entire first row of the second determinant
+vanishes. We need at least four variables to see both polynomials.
+\end{example*}
+
+
 \subsection[schurSpecializations]{Specializations}
 
 Setting all $m$ variables equal to $1$ counts tableaux with entries
@@ -291,34 +370,6 @@ diamond in a random environment \cite{BufetovPetrovZografos2025x}.  Their
 results extend law-of-large-numbers and central-limit-theorem tools for
 particle systems via Schur generating functions and identify different
 fluctuation regimes for the domino height function.
-
-
-\subsection[ellipticSchur]{Elliptic Schur functions}
-
-\begin{polydata}{ellipticSchur}
-  Name     & Elliptic Schur functions \\
-  Space    & Other \\
-  Basis    & False \\
-  Rating   & 1 \\
-  Bib      & Schlosser2007EllipticPaths \\
-  Year     & 2007 \\
-  Symbol   & $s^{\mathrm{ell}}_\lambda(\xvec)$ \\
-  Category & Schur \\
-\end{polydata}
-
-\defin{Elliptic Schur functions}\label{ellipticSchurFunction} are elliptic
-analogues of Schur functions
-obtained by replacing the ordinary lattice-path or tableau weights by
-theta-function weights.  \name{Michael Schlosser} gives such a construction
-from elliptically weighted \hyperref[lgvLemma]{non-intersecting lattice paths}
-\cite{Schlosser2007EllipticPaths}.  The resulting functions have a closed
-product formula under \hyperref[principalSpecialization]{principal specialization}, but they are not known to be
-orthogonal with respect to a natural elliptic scalar product.
-
-\name{Kohei Motegi} derives a Cauchy formula for elliptic Schur functions from
-scalar products in the elliptic Felderhof model \cite{Motegi2018Elliptic}.
-This places elliptic Schur functions closer to elliptic hypergeometric and
-integrable-model constructions than to the ordinary bases of $\spaceSym$.
 
 
 \subsection[schurHallInnerProduct]{Hall inner product}
@@ -956,12 +1007,13 @@ Koike--Terada universal-character products.
 \section[schurSkew]{Skew Schur polynomials}
 
 \begin{polydata}{schurSkew}
-  Name   & Skew Schur polynomials \\
-  Space  & Sym \\
-  Basis  & No \\
-  Bib    & Schur1901 \\
-  Year   & 1901 \\
-  Rating & 5 \\
+  Name     & Skew Schur polynomials \\
+  Space    & Sym \\
+  Basis    & No \\
+  Rating   & 5 \\
+  Bib      & Schur1901 \\
+  Year     & 1901 \\
+  Symbol   & $\schurS_{\lambda/\mu}(\xvec)$ \\
   Category & Schur \\
   Contains & schurS | Schur1901 | scope=empty inner shape \\
   Contains & schurRibbon | Schur1901 | scope=ribbon skew shapes \\
@@ -971,7 +1023,12 @@ Koike--Terada universal-character products.
 \end{polydata}
 
 
-The \defin{skew Schur polynomials}\label{skewSchurPolynomial} are defined via the property
+For partitions $\mu\subseteq\lambda$, we remove the boxes of $\mu$
+from the upper left corner of $\lambda$. The
+\defin{skew Schur polynomial}\label{skewSchurPolynomial}
+$\schurS_{\lambda/\mu}$ counts
+\hyperref[skewSchurCombinatorialFormula]{tableaux on the remaining boxes}
+by weight. Equivalently, for every partition $\nu$ it satisfies
 \[
  \langle \schurS_\mu  \schurS_\nu, \schurS_{\lambda} \rangle = \langle \schurS_{\lambda/\mu}, \schurS_\nu \rangle.
 \]
@@ -1037,7 +1094,7 @@ polynomial \cite{GrinbergKorniichukMolokanovKhomych2024x}.  This generalizes
 \name{Anna Weigandt}'s formula for ordinary Schur polynomials.
 
 
-\subsection[skewSchurCombinatorialFormula]{Combinatorial formula}
+\subsection[skewSchurCombinatorialFormula]{Tableaux of skew shape}
 
 
 The skew Schur polynomials can be expressed as a sum over skew
@@ -1076,7 +1133,7 @@ Gelfand--Tsetlin polytopes}, conjectured by Alexandersson and Alhajjar.
 
 
 
-\subsection[skewJacobiTrudi]{Jacobi--Trudi identity}
+\subsection[skewJacobiTrudi]{Skew Jacobi--Trudi identity}
 
 Suppose $\lambda/\mu$ is a skew shape with at most $\ell$ rows.
 Then
@@ -1165,7 +1222,7 @@ transformations include the Lascoux--Pragacz transformation between the
 Giambelli determinant and the rim-ribbon determinant as a special case.
 
 
-\subsection[skewSchurGesselExpansion]{Fundamental quasi-symmetric expansion}
+\subsection[skewSchurGesselExpansion]{Fundamental quasisymmetric expansion}
 
 
 Skew Schur polynomials, and thus Schur polynomials, expand positively in the
@@ -1201,7 +1258,33 @@ See \cite{Macdonald1995} for the following identity:
 \end{equation*}
 
 
-\section[schurSVarious]{Various topics}
+\section[ellipticSchur]{Elliptic Schur functions}
+
+\begin{polydata}{ellipticSchur}
+  Name     & Elliptic Schur functions \\
+  Space    & Other \\
+  Basis    & False \\
+  Rating   & 1 \\
+  Bib      & Schlosser2007EllipticPaths \\
+  Year     & 2007 \\
+  Symbol   & $s^{\mathrm{ell}}_\lambda(\xvec)$ \\
+  Category & Schur \\
+\end{polydata}
+
+\defin{Elliptic Schur functions}\label{ellipticSchurFunction} are elliptic
+analogues of Schur functions
+obtained by replacing the ordinary lattice-path or tableau weights by
+theta-function weights.  \name{Michael Schlosser} gives such a construction
+from elliptically weighted \hyperref[lgvLemma]{non-intersecting lattice paths}
+\cite{Schlosser2007EllipticPaths}.  The resulting functions have a closed
+product formula under \hyperref[principalSpecialization]{principal specialization}, but they are not known to be
+orthogonal with respect to a natural elliptic scalar product.
+
+\name{Kohei Motegi} derives a Cauchy formula for elliptic Schur functions from
+scalar products in the elliptic Felderhof model \cite{Motegi2018Elliptic}.
+
+
+\section[schurSVarious]{Further constructions and identities}
 
 For the complexity of symbolically computing Schur polynomials, see
 \cite{ChauguleKumarLimayeMohapatraSheSrinivasan2023}.

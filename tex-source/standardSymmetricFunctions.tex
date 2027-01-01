@@ -148,39 +148,42 @@ separate page.
 \section[monomial]{Monomial symmetric functions}
 
 \begin{polydata}{monomial}
-  Name   & Monomial symmetric functions \\
+  Name     & Monomial symmetric functions \\
   Space    & Sym \\
   Basis    & Yes \\
   Rating   & 5 \\
-  Symbol   & $\monomial_\lambda(\xvec)$ \\
   Year     & 1700 \\
+  Symbol   & $\monomial_\lambda(\xvec)$ \\
   Category & Elementary \\
   RefinedBy & qmonom | Gessel1984 | proof=refinement \\
 \end{polydata}
 
-\begin{polydata}{augmentedMonomial}
-  Name   & Augmented monomial symmetric functions \\
-  Space  & Sym \\
-  Basis  & Yes \\
-  Rating & 2 \\
-  Bib    & Merca2015 \\
-  Year   & 2015 \\
-  Symbol & $\widetilde{\monomial}_\lambda(\xvec)$ \\
-  Category & Elementary \\
-  PositiveIn & monomial | Merca2015 \\
-\end{polydata}
-
-Given a partition $\lambda$, we define the monomial symmetric functions as
+For a partition $\lambda$ we sum the distinct monomials whose positive
+exponents are the parts of $\lambda$. Thus
 \[
 \monomial_\lambda(\xvec) = \sum_{\alpha \sim \lambda} \xvec^{\alpha}
 \]
-where $\alpha \sim \lambda$ if the parts of $\alpha$ are a rearrangement of
-the parts of $\lambda$.  For example,
+where $\alpha$ runs through the distinct rearrangements of $\lambda$
+padded with zeros to the size of the alphabet. For example,
 \[
 \monomial_{21}(x_1,x_2,x_3)
 =x_1^2x_2+x_1^2x_3+x_1x_2^2+x_2^2x_3+x_1x_3^2+x_2x_3^2.
 \]
 
+
+\subsection[augmentedMonomial]{Augmented monomial symmetric functions}
+
+\begin{polydata}{augmentedMonomial}
+  Name     & Augmented monomial symmetric functions \\
+  Space    & Sym \\
+  Basis    & Yes \\
+  Rating   & 2 \\
+  Bib      & Merca2015 \\
+  Year     & 2015 \\
+  Symbol   & $\widetilde{\monomial}_\lambda(\xvec)$ \\
+  Category & Elementary \\
+  PositiveIn & monomial | Merca2015 \\
+\end{polydata}
 
 The \defin{augmented monomial symmetric functions} are the diagonal rescaling
 defined by
@@ -193,6 +196,8 @@ defined by
 For example,
 $\widetilde{\monomial}_{(2,1,1)}=2\monomial_{(2,1,1)}$.
 See \cite{Merca2015} for more background.
+
+\subsection[monomialApplications]{Roots of unity and partition division}
 
 \name{Naoya Yamaguchi}, \name{Yuka Yamaguchi}, and
 \name{Genki Shibukawa} study principal specializations of monomial symmetric
@@ -212,18 +217,19 @@ for every partition $\mu$ of size divisible by $k$
 
 
 \begin{polydata}{elementaryE}
-  Name   & Elementary symmetric functions \\
+  Name     & Elementary symmetric functions \\
   Space    & Sym \\
   Basis    & Yes \\
   Rating   & 5 \\
-  Symbol   & $\elementaryE_\lambda(\xvec)$ \\
   Year     & 1700 \\
+  Symbol   & $\elementaryE_\lambda(\xvec)$ \\
   Category & Elementary \\
   PositiveIn & monomial | Macdonald1995 \\
   PositiveIn & schurS | Sagan2001 \\
 \end{polydata}
 
-The elementary symmetric functions are defined as follows:
+Each term of $\elementaryE_k$ uses $k$ distinct variables. We take
+$\elementaryE_0=1$ and multiply one factor for each part of $\lambda$.
 \[
 \elementaryE_k(\xvec)
 =
@@ -242,6 +248,11 @@ Their generating function is
   \prod_i (1+x_i z).
 \]
 
+Under the \hyperref[standardInvolution]{standard involution}, the
+product $\elementaryE_{322}$ corresponds to $\completeH_{322}$.
+The \hyperref[standardBases421]{degree-seven example} shows how this
+changes the Schur expansion.
+
 \name{Ning Cao}, \name{Xuanxuan Hu}, and \name{Feida Jiang}
 introduce product analogues of the elementary symmetric means and prove
 Newton-type log-concavity and Maclaurin-type inequalities for them.  Their
@@ -253,12 +264,12 @@ Gårding cones and $k$-convex cones
 \section[completeH]{Complete homogeneous symmetric functions}
 
 \begin{polydata}{completeH}
-  Name   & Complete homogeneous symmetric functions \\
+  Name     & Complete homogeneous symmetric functions \\
   Space    & Sym \\
   Basis    & Yes \\
   Rating   & 5 \\
-  Symbol   & $\completeH_\lambda(\xvec)$ \\
   Year     & 1700 \\
+  Symbol   & $\completeH_\lambda(\xvec)$ \\
   Category & Elementary \\
   PositiveIn & monomial | Macdonald1995 \\
   PositiveIn & powerSum | Macdonald1995 | semiring=QQ_nonnegative \\
@@ -267,8 +278,9 @@ Gårding cones and $k$-convex cones
 
 
 
-Analogously to the elementary symmetric functions, the complete homogeneous
-functions are defined by
+In $\completeH_k$ we allow variables to repeat. Each monomial of
+degree $k$ occurs once. We take $\completeH_0=1$ and again multiply
+one factor for each part of $\lambda$.
 \[
 \completeH_k(\xvec)
 =
@@ -291,6 +303,28 @@ For example, $\completeH_2=\monomial_2+\monomial_{11}$ and
 $\completeH_3=\monomial_3+\monomial_{21}+\monomial_{111}$, while
 $\elementaryE_2=\monomial_{11}$ and $\powerSum_2=\monomial_2$.
 
+\begin{example}[From a tableau count to two basis changes]
+\label{standardBases421}
+The \hyperref[schur421]{two tableaux of shape $(4,2,1)$} and weight
+$(3,2,2)$ give the coefficient of $\monomial_{322}$ in $\schurS_{421}$.
+Since the complete homogeneous and monomial bases are dual for the
+\hyperref[hallInnerProduct]{Hall inner product}, we have
+\[
+  \langle\completeH_{322},\schurS_{421}\rangle=2.
+\]
+The Schur functions are orthonormal, so $\schurS_{421}$ occurs twice
+in $\completeH_3\completeH_2^2$. Applying
+\hyperref[standardInvolution]{$\omega$} gives
+\[
+  \langle\elementaryE_{322},\schurS_{3211}\rangle=2.
+\]
+The product keeps its index, while the Schur index changes to the
+conjugate partition. In fact,
+$\langle\elementaryE_{322},\schurS_{421}\rangle=0$, since
+$K_{3211,322}=0$. Compare the
+\hyperref[schur421Determinants]{two Jacobi--Trudi determinants}.
+\end{example}
+
 \name{Alexander Heaton} and \name{Isabelle Shankar} give a sum-of-squares
 certificate showing that
 $\completeH_{(4,4)}-\completeH_{(5,2,1)}$ is nonnegative on the
@@ -302,12 +336,12 @@ force dominance comparability, as happens for several other \hyperref[standardBa
 
 
 \begin{polydata}{powerSum}
-  Name   & Power-sum symmetric functions \\
+  Name     & Power-sum symmetric functions \\
   Space    & Sym \\
   Basis    & Yes \\
   Rating   & 5 \\
-  Symbol   & $\powerSum_\lambda(\xvec)$ \\
   Year     & 1700 \\
+  Symbol   & $\powerSum_\lambda(\xvec)$ \\
   Category & Elementary \\
   PositiveIn & qPsi | BallantineDaughertyHicksMason2020 \\
   PositiveIn & qPhi | BallantineDaughertyHicksMason2020 \\
@@ -442,12 +476,12 @@ components; see \cite[Sec.~3.2]{BorgerWieland2005}.
 \section[forgotten]{Forgotten symmetric functions}
 
 \begin{polydata}{forgotten}
-  Name   & Forgotten symmetric functions \\
+  Name     & Forgotten symmetric functions \\
   Space    & Sym \\
   Basis    & Yes \\
   Rating   & 3 \\
-  Symbol   & $\forgotten_\lambda(\xvec)$ \\
   Year     & 1900 \\
+  Symbol   & $\forgotten_\lambda(\xvec)$ \\
   Category & Elementary \\
   TransformsTo & monomial | StanleyEC2 | map=omega \\
   DualTo & elementaryE | StanleyEC2 | pairing=Hall inner product \\
@@ -482,7 +516,7 @@ Applying $\omega$ gives a short proof of
 \hyperref[partitionGraphProof]{forgotten positivity for partition graphs}.
 
 
-\section[standardIdentities]{Various identities}
+\section[standardIdentities]{Identities and specializations}
 
 \[
 \sum_{i=0}^n (-1)^i \elementaryE_i \completeH_{n-i} = \delta_{n,0}.
