@@ -15,76 +15,107 @@
   Category & Schur \\
 \end{polydata}
 
+\name{Florent Hivert} introduced these polynomials as quasisymmetric
+analogues of \hyperref[hallLittlewoodP]{Hall--Littlewood polynomials}
+\cite{Hivert2000}. We use commuting variables and index the polynomials
+by compositions. The order of the parts determines the powers of $t$.
+At $t=0$ we obtain the \hyperref[gessel]{Gessel fundamental functions},
+and at $t=1$ the \hyperref[qmonom]{monomial quasisymmetric functions}.
 
-Hivert polynomials were introduced by \name{Florent Hivert} in \cite{Hivert2000},
-as a quasisymmetric analog of the \hyperref[hallLittlewoodP]{Hall--Littlewood polynomials}.
-These interpolate between the \hyperref[gessel]{Gessel quasisymmetric functions}
-and the \hyperref[qmonom]{monomial quasisymmetric functions}.
+\subsection[hivertRefinement]{Refining a composition}
 
-Transition matrices involving Hivert polynomials are studied in \cite{LoehrSerranoWarrington2013}.
+Let $\alpha=(\alpha_1,\dotsc,\alpha_k)$. A
+\hyperref[compositionRefinementOrder]{refinement} $\beta$ of $\alpha$
+splits each $\alpha_j$ into a list of $b_j$ positive parts.
+Write $\mathrm{Bre}(\beta,\alpha)=(b_1,\dotsc,b_k)$ and set
+\[
+ s(\alpha,\beta)=\sum_{j=1}^k j(b_j-1).
+\]
+Each new cut in part $j$ contributes a factor $-t^j$.
+Using the transition formula of
+\cite[Thm.~11]{LoehrSerranoWarrington2013} as our definition,
+we obtain the \defin{Hivert polynomial}
+\[
+ \hivert_\alpha(\xvec;t)
+ =\sum_{\beta\text{ refines }\alpha}
+ (-1)^{\ell(\beta)-\ell(\alpha)}
+ t^{s(\alpha,\beta)}\gessel_\beta(\xvec).
+\]
+In subscripts we omit parentheses and commas when each part has
+one digit.
 
-Let $\alpha=(\alpha_1,\dotsc,\alpha_k)$ be a composition and let $\beta$ be a
-refinement of $\alpha$.  If the parts of $\beta$ refining $\alpha_j$ are
-counted by $b_j$, set
+\begin{example}[Splitting the first or the second part]
+\label{hivertRefinementExample}
+For $\alpha=(1,2)$ we can split the second part to get
+$\beta=(1,1,1)$. Then $\mathrm{Bre}(\beta,\alpha)=(1,2)$
+and $s(\alpha,\beta)=2$. For $(2,1)$ the same refinement
+splits the first part, so the exponent is $1$. Thus
+\begin{align*}
+ \hivert_{12}&=\gessel_{12}-t^2\gessel_{111},\\
+ \hivert_{21}&=\gessel_{21}-t\gessel_{111}.
+\end{align*}
+Since $\gessel_{12}=\qmonom_{12}+\qmonom_{111}$,
 \[
-\mathrm{Bre}(\beta,\alpha)=(b_1,\dotsc,b_k), \qquad
-s(\alpha,\beta)\coloneqq \sum_{j=1}^k j(b_j-1).
+ \hivert_{12}=\qmonom_{12}+(1-t^2)\qmonom_{111}.
 \]
-One convenient normalization of the \defin{Hivert polynomial} is
-\[
-\hivert_\alpha(\xvec;t)
-=
-\sum_{\beta\text{ refines }\alpha}
-(-1)^{\ell(\beta)-\ell(\alpha)}
-t^{s(\alpha,\beta)}\gessel_\beta(\xvec).
-\]
-This is \cite[Thm.~11]{LoehrSerranoWarrington2013}, written as a definition.
-It gives
-\[
-\hivert_\alpha(\xvec;0)=\gessel_\alpha(\xvec),
-\qquad
-\hivert_\alpha(\xvec;1)=\qmonom_\alpha(\xvec).
-\]
-
-\begin{example}
-% Related Rust: sym-poly/qsym/src/hivert.rs and
-% sym-poly/qsym/examples/hivert_site_example.rs
-For $\alpha=(3)$, the refinements are $(3)$, $(2,1)$, $(1,2)$, and
-$(1,1,1)$.  Thus
-\[
-\hivert_3
-=
-\gessel_3
--t\gessel_{21}
--t\gessel_{12}
-+t^2\gessel_{111}.
-\]
-In the monomial quasisymmetric basis this becomes
-\[
-\hivert_3
-=
-\qmonom_3
-+(1-t)\qmonom_{21}
-+(1-t)\qmonom_{12}
-+(1-t)^2\qmonom_{111}.
-\]
-The inverse transition begins
-\[
-\gessel_3
-=
-\hivert_3
-+t\hivert_{21}
-+t\hivert_{12}
-+t^3\hivert_{111},
-\]
-which is the degree-three case of \cite[Thm.~26]{LoehrSerranoWarrington2013}.
+In three variables, $\qmonom_{12}=x_1x_2^2+x_1x_3^2+x_2x_3^2$.
+The only other monomial in $\hivert_{12}$ is $x_1x_2x_3$,
+with coefficient $1-t^2$. Compare the
+\hyperref[slideRefinementExample]{fundamental slide polynomial}
+indexed by $(1,0,2)$, where the zero restricts the allowed positions.
 \end{example}
 
-Hivert also introduced quasisymmetric divided-difference operators.  Replacing
-the ordinary divided differences by Hivert's operators in the construction of
-\hyperref[schurFunction]{Schur functions} recovers the \hyperref[gessel]{fundamental quasisymmetric
-functions}.  \name{Angela Hicks} and \name{Elizabeth Niese}
-\cite{HicksNiese2024x} apply the same idea to key polynomials and \hyperref[demazureAtom]{Demazure
-atoms}.  The resulting analogues are the \hyperref[slideF]{fundamental slide
+\subsection[hivertTransitions]{Monomial coefficients and the inverse transition}
+
+Fix a refinement $\beta$. To find the coefficient of $\qmonom_\beta$,
+we use $\gessel_\gamma=\sum_{\delta\text{ refines }\gamma}\qmonom_\delta$.
+Each new cut of $\beta$ inside $\alpha_j$ can already occur in $\gamma$,
+contributing $-t^j$, or enter only when expanding $\gessel_\gamma$,
+contributing $1$. The choices are independent, so
+\[
+ [\qmonom_\beta]\hivert_\alpha
+ =\prod_{j=1}^k(1-t^j)^{b_j-1}
+\]
+as in \cite[Thm.~13]{LoehrSerranoWarrington2013}.
+The coefficient vanishes unless $\beta$ refines $\alpha$.
+At $t=0$ every refinement has coefficient $1$, while at $t=1$
+only $\beta=\alpha$ survives. Hence
+\begin{align*}
+ \hivert_\alpha(\xvec;0)&=\gessel_\alpha(\xvec),\\
+ \hivert_\alpha(\xvec;1)&=\qmonom_\alpha(\xvec).
+\end{align*}
+
+\begin{example}[The four refinements of a single part]
+% Related Rust: sym-poly/qsym/src/hivert.rs and
+% sym-poly/qsym/examples/hivert_site_example.rs
+For $\alpha=(3)$, the refinements are $(3)$, $(2,1)$, $(1,2)$
+and $(1,1,1)$. Both cuts have weight $-t$. We get
+\begin{align*}
+ \hivert_3
+ &=\gessel_3-t(\gessel_{21}+\gessel_{12})+t^2\gessel_{111}\\
+ &=\qmonom_3+(1-t)(\qmonom_{21}+\qmonom_{12})\\
+ &\quad +(1-t)^2\qmonom_{111}.
+\end{align*}
+Solving the first line for $\gessel_3$ and substituting the
+\hyperref[hivertRefinementExample]{two-part formulas} gives
+\[
+ \gessel_3=\hivert_3+t(\hivert_{21}+\hivert_{12})+t^3\hivert_{111}.
+\]
+Indeed, $\hivert_{111}=\gessel_{111}$ and its coefficient is
+$t(t+t^2)-t^2=t^3$. This is the degree-three case of
+\cite[Thm.~26 and Ex.~28]{LoehrSerranoWarrington2013}.
+\end{example}
+
+\subsection[hivertDividedDifferences]{Quasisymmetric divided differences}
+
+\name{Florent Hivert} also introduced quasisymmetric
+divided-difference operators. Replacing the ordinary divided
+differences by these operators in the construction of
+\hyperref[schurFunction]{Schur functions} recovers the
+\hyperref[gessel]{fundamental quasisymmetric functions}.
+\name{Angela Hicks} and \name{Elizabeth Niese} apply the same idea
+to \hyperref[key]{key polynomials} and
+\hyperref[demazureAtom]{Demazure atoms} \cite{HicksNiese2024x}.
+The resulting analogues are the \hyperref[slideF]{fundamental slide
 polynomials} and the \hyperref[fundamentalParticle]{fundamental particle
 basis}, respectively.

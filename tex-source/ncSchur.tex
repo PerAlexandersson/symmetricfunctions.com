@@ -9,240 +9,244 @@ functions in noncommuting variables.}
 \section[schurInNonCom]{Symmetric functions in noncommuting variables}
 
 
-The content on this page is mainly based on \cite{AliniaeifardLiWilligenburg2022},
-and has been contributed by \name{Farid Aliniaeifard}.
+We multiply words by concatenation. For example, $x_1x_2x_1$ and
+$x_1^2x_2$ are different words. Symmetry means invariance under
+renaming the variables. In the first word the equal letters occupy
+positions $1$ and $3$, and renaming preserves that pair of positions.
+
+Thus a \hyperref[setPartitions]{set partition} $\pi$ of $[n]$
+records the equality pattern of a word of length $n$.
+We write $13|2$ for $\{\{1,3\},\{2\}\}$.
+In \hyperref[nonComFunctions]{NSym}, a composition records the degrees
+of the generators in a product. We will compare these two kinds of
+indices using the \hyperref[ncSchurRootedLifts]{embedding of NSym}.
 
 \name{Farid Aliniaeifard}, \name{Shu Xiao Li}, and
-\name[Stephanie van Willigenburg]{Stephanie van Willigenburg} define \hyperref[schurFunction]{Schur
-functions} in noncommuting variables using a noncommutative Jacobi--Trudi
-determinant \cite{AliniaeifardLiWilligenburg2022}.  These functions commute
-to ordinary Schur functions, a subset indexed by set partitions forms a basis
-of $\mathrm{NCSym}$, and the construction refines the Rosas--Sagan Schur
-functions.
+\name[Stephanie van Willigenburg]{Stephanie van Willigenburg} define
+\hyperref[schurFunction]{Schur functions} in noncommuting variables
+using a Jacobi--Trudi determinant \cite{AliniaeifardLiWilligenburg2022}.
+Their construction refines the Rosas--Sagan Schur functions.
+This page is based on their paper, with content contributed by
+\name{Farid Aliniaeifard}.
 
-
+\subsection[ncSchurWordBases]{Four bases indexed by set partitions}
 
 The graded \defin{Hopf algebra of symmetric functions in noncommuting variables}
-\label{NCSymHopfAlgebra} is
+\label{NCSymHopfAlgebra} consists of the bounded-degree formal series
+over $\setQ$ fixed by every finite permutation of the variables.
+We write
 \[
-\mathrm{NCSym} = \mathrm{NCSym}^0 \oplus \mathrm{NCSym}^1 \oplus \dotsb
-\subset
-\setQ \langle \langle x_1, x_2, \dotsc \rangle\rangle
-\].
-Here $\langle\langle x_1,x_2,\dotsc\rangle\rangle$ denotes formal power
-series in noncommuting variables, $\mathrm{NCSym}^0=\mathrm{span}\{1\}$,
-and the $n$th graded piece
-for $n\geq 1$ has the following bases \cite{RosasBruce2006}, known respectively as
-the $n$th graded piece of the
-\defin{$m$-, $p$-, $e$-, $h$-basis of $\mathrm{NCSym}$}
-\label{NCSymStandardBases},
-\[
-\mathrm{NCSym}^n = \mathrm{span}\{ m_\pi : \pi\vdash [n]\}
-= \mathrm{span}\{ p_\pi : \pi\vdash [n]\}
-= \mathrm{span}\{ e_\pi : \pi\vdash [n]\}
-= \mathrm{span}\{  {h_\pi} : \pi\vdash [n]\}
+ \mathrm{NCSym}=\bigoplus_{n\geq0}\mathrm{NCSym}^n,
+ \quad \mathrm{NCSym}^0=\setQ.
 \]
-where these functions are defined below, and $\pi$ is a
-\hyperref[setPartitions]{set partition} of $[n]$.
-
-The symmetric functions in noncommuting variables, indexed by set partitions,
-are a superset of \hyperref[nonComFunctions]{noncommutative symmetric
-functions}, which are indexed by integer compositions.
-
-
+For each $n\geq1$ the following four families, indexed by
+$\pi\vdash[n]$, give the
+\defin{$m$-, $p$-, $e$-, $h$-basis of $\mathrm{NCSym}$}
+\label{NCSymStandardBases} in degree $n$ \cite{RosasBruce2006}.
+We use the same set partition $13|2$ in each example.
 
 The \defin{monomial symmetric function in $\mathrm{NCSym}$}
-\label{NCSymMonomialBasis}, $m_\pi$, is given by
-\[
-m_\pi =
-\sum _{(i_1, i_2, \dotsc, i_n)} x_{i_1}x_{i_2} \dotsm x_{i_n}
-\]
-summed over all tuples $(i_1, i_2, \dotsc, i_n)$ with $i_j=i_k$
-if and only if $j$ and $k$ are in the same block of $\pi$.
+\label{NCSymMonomialBasis} $m_\pi$ sums the words $x_{i_1}\cdots x_{i_n}$
+with $i_j=i_k$ if and only if $j$ and $k$ lie in the same block.
+Each word occurs once.
 
-\begin{example*}[Expansion of $m_{13|2}$]
-$m_{13|2}=x_1x_2x_1+x_2x_1x_2+x_1x_3x_1+x_3x_1x_3+x_2x_3x_2+x_3x_2x_3+\cdots$
-\end{example*}
+\begin{example}[Expansion of $m_{13|2}$]
+\label{ncSchurWordExample}
+We need the first and third letters to agree and the middle
+letter to differ. Thus
+\[
+ m_{13|2}=\sum_{i\ne j}x_ix_jx_i.
+\]
+In three variables the six terms are
+\begin{align*}
+ &x_1x_2x_1+x_2x_1x_2\\
+ &\quad+x_1x_3x_1+x_3x_1x_3\\
+ &\quad+x_2x_3x_2+x_3x_2x_3.
+\end{align*}
+\end{example}
 
 
 The \defin{power-sum symmetric function in $\mathrm{NCSym}$}
-\label{NCSymPowerSumBasis}, $p_\pi$, is given by
-\[
-p_\pi =
-\sum _{(i_1, i_2, \dotsc, i_n)} x_{i_1}x_{i_2} \dotsm x_{i_n}
-\]
-summed over all tuples $(i_1, i_2, \dotsc, i_n)$ with $i_j=i_k$ if $j$ and
-$k$ are in the same block of $\pi$.
+\label{NCSymPowerSumBasis} $p_\pi$ requires equality within each
+block. Letters in different blocks may also agree.
 
-\begin{example*}[Expansion of $p_{13|2}$]
-$p_{13|2}=x_1x_2x_1+x_2x_1x_2+\cdots + x_1^3+x_2^3 +\cdots $
-\end{example*}
+\begin{example}[Expansion of $p_{13|2}$]
+We can now take the same letter in all three positions. Thus
+\[
+ p_{13|2}=m_{13|2}+m_{123}.
+\]
+Here $m_{123}=\sum_i x_i^3$.
+The two-variable specialization has the two words $x_1x_2x_1$
+and $x_2x_1x_2$ together with $x_1^3$ and $x_2^3$.
+\end{example}
 
 The \defin{elementary symmetric function in $\mathrm{NCSym}$}
-\label{NCSymElementaryBasis}, $e_\pi$, is given by
+\label{NCSymElementaryBasis} $e_\pi$ sums the words whose letters
+in each block are pairwise distinct.
+
+\begin{example}[Expansion of $e_{13|2}$]
+The middle letter can agree with the first, agree with the third,
+or differ from both. Hence
 \[
-e_\pi =
-\sum _{(i_1, i_2, \dotsc, i_n)} x_{i_1}x_{i_2} \dotsm x_{i_n}
+ e_{13|2}=m_{12|3}+m_{1|23}+m_{1|2|3}.
 \]
-summed over all tuples $(i_1, i_2, \dotsc, i_n)$ with $i_j\neq i_k$ if $j$
-and $k$ are in the same block of $\pi$.
-
-\begin{example*}[Expansion of $e_{13|2}$]
-$e_{13|2}= {x_1x_1x_2+x_1x_2x_2+x_2x_2x_1+x_2x_1x_1}+\cdots + x_1x_2x_3+x_2x_3x_4 +\cdots$
-\end{example*}
-
-The \defin{complete homogeneous symmetric function in $\mathrm{NCSym}$}
-\label{NCSymCompleteHomogeneousBasis}, $h_\pi$, is given by
-\begin{equation}
-h_{\pi}=
-\sum_{\eta} \sum_{(i_1,i_2,\dotsc,i_n)}
-x_{i_{\eta(1)}}x_{i_{\eta(2)}}\dotsm x_{i_{\eta(n)}}
-\end{equation}
-where
-the first sum is over all $\eta\in \symS_n$ that fixes the blocks of $\pi$,
-and the second sum is over all $(i_1,i_2,\dotsc,i_n)\in \setN^n$ such that if
-$j$ and $k$ are in the same block of $\pi$ with $j \lt k$, then
-$i_j\leq i_k$.
-
-\begin{example*}[Expansion of $h_{13|2}$]
-$h_{13|2}= 2 m_{123} + m_{12|3} + m_{1|23} + 2 m_{13|2} + m_{1|2|3}$
-\end{example*}
-
-
-The \defin{permutation map}\label{NCSymPermutationMap}
-\cite[p.~219]{RosasBruce2006} and \cite[p.~230]{GebhardSagan2001},
-which is an action on places (not variables), is defined as follows.
-Given $\delta \in \symS_n$ and a monomial of degree $n$ in noncommuting variables, define
+In two variables we get
 \[
-\delta \circ (x_{i_1}x_{i_2} \dotsm x_{i_n})
-= x_{i_{\delta^{-1}(1)}}x_{i_{\delta^{-1}(2)}} \dotsm
-x_{i_{\delta^{-1}(n)}}
+ x_1^2x_2+x_1x_2^2+x_2^2x_1+x_2x_1^2.
 \]
-and extend linearly.
-In \cite[p.~219]{RosasBruce2006}, it is noted that if $\pi$ is a basis element
-of any of the above bases of $\mathrm{NCSym}$ and $\delta$ is a permutation,
-then
+Words such as $x_1x_2x_3$ and $x_2x_3x_4$ occur in the final summand
+when we allow more letters.
+\end{example}
 
-\begin{equation}
-\delta \circ b_\pi = b_{\delta\pi}
-\end{equation}
-where $\delta$ acts on set partitions in the natural way.
+For the \defin{complete homogeneous symmetric function in $\mathrm{NCSym}$}
+\label{NCSymCompleteHomogeneousBasis} $h_\pi$, start with words whose
+indices increase weakly along each block, read in order of position.
+Permute the positions within each block in all possible ways, keeping
+multiplicities. Thus
+\[
+ h_\pi=\sum_i\sum_\eta x_{i_{\eta(1)}}\cdots x_{i_{\eta(n)}},
+\]
+where $i$ ranges over the starting words' index sequences and
+$\eta$ preserves each block setwise.
 
+\begin{example}[Expansion of $h_{13|2}$]
+When the first and third letters agree, interchanging them
+produces the same word twice. Otherwise one of the two orders
+is weakly increasing and the swap gives the other. Thus
+\begin{align*}
+ h_{13|2}&=2m_{123}+m_{12|3}+m_{1|23}\\
+ &\quad +2m_{13|2}+m_{1|2|3}.
+\end{align*}
+\end{example}
 
-The \defin{noncommutative analogue of Leibniz' determinantal formula}
-\label{noncommutativeDeterminant}
-for any matrix $A=(a_{ij}) _{1\leq i,j\leq n}$ with noncommuting entries $a_{ij}$
-is defined to be
-\begin{equation}
-\mathbf{det}(A) =
-\sum_{\varepsilon \in \symS_n}
-\sign (\varepsilon) a_{1\varepsilon (1)}a_{2\varepsilon (2)}
-\dotsm a_{n\varepsilon (n)}
-\end{equation}
-that takes the product of the entries from the top
-row to the bottom row, and $\sign (\varepsilon)$ is
-the sign of permutation $\varepsilon$.
+\subsection[ncSchurCommutation]{Products and commuting variables}
 
+Multiplying a word of length $k$ by a second word shifts each position
+of the second word by $k$. For example, $h_{12}h_1=h_{12|3}$
+and $h_1h_{12}=h_{1|23}$. The requirements defining $h$ act
+independently on the two groups of positions.
 
+Let $\rho:\mathrm{NCSym}\to\spaceSym$ make the letters commute.
+Write $\lambda=\lambda(\pi)$ for the partition of block sizes,
+$u=\prod_i\lambda_i!$ and $v=\prod_j m_j(\lambda)!$, where
+$m_j(\lambda)$ counts parts equal to $j$. Then
+\begin{align*}
+ \rho(m_\pi)&=v\,\monomial_\lambda,&
+ \rho(p_\pi)&=\powerSum_\lambda,\\
+ \rho(e_\pi)&=u\,\elementaryE_\lambda,&
+ \rho(h_\pi)&=u\,\completeH_\lambda.
+\end{align*}
+For $m_\pi$ we can permute equal-sized blocks without changing the
+commutative monomial. For $e_\pi$ and $h_\pi$ we can permute the
+positions inside each block. These counts give the factors $v$ and
+$u$, respectively \cite[Thm.~2.1]{RosasBruce2006}.
+For instance, $\rho(h_{13|2})=2\completeH_2\completeH_1$
+and $\rho(m_{1|2|3})=6\monomial_{111}$.
+
+\subsection[ncSchurPlaces]{Permuting positions}
+
+The \defin{permutation map}\label{NCSymPermutationMap} moves the
+letter in position $j$ to position $\delta(j)$ for $\delta\in\symS_n$
+\cite[p.~219]{RosasBruce2006} and \cite[p.~230]{GebhardSagan2001}.
+We extend this action linearly from words,
+\[
+ \delta\circ(x_{i_1}\cdots x_{i_n})
+ =x_{i_{\delta^{-1}(1)}}\cdots x_{i_{\delta^{-1}(n)}}.
+\]
+For each $b\in\{m,p,e,h\}$ we have
+$\delta\circ b_\pi=b_{\delta\pi}$, where $\delta$ sends each
+block to its image. This action preserves the commutative image.
+
+For example, the permutation $132$ interchanges positions $2,3$.
+It sends $x_1x_2x_1$ to $x_1x_1x_2$ and $m_{13|2}$ to $m_{12|3}$.
+Renaming the variables by $x_1\leftrightarrow x_2$ sends
+$x_1x_2x_1$ to $x_2x_1x_2$ and fixes the sum $m_{13|2}$.
 
 \section[sourceSchur]{Source Schur functions}
 
-Before the definition of \hyperref[schurS]{Schur functions} in noncommuting
-variables, we define the source functions from which they are built.
+We construct the \hyperref[schurS]{Schur functions} in noncommuting
+variables in two steps. First we form a determinant in row order.
+Then we permute the positions in the resulting words.
+
+For an $n\times n$ matrix $A=(a_{ij})$ with noncommuting entries,
+our \defin{noncommutative analogue of Leibniz' determinantal formula}
+\label{noncommutativeDeterminant} is
+\[
+ \mathbf{det}(A)=\sum_{\varepsilon\in\symS_n}
+ \sign(\varepsilon)\prod_{i=1}^n a_{i,\varepsilon(i)}.
+\]
+We multiply from the first row to the last. For a two-row matrix
+this gives $a_{11}a_{22}-a_{12}a_{21}$.
+
+Let $[r]$ denote the one-block partition of $r$ positions for $r>0$.
+Set $C_0=h_{[0]}=h_\emptyset=1$, $C_r=0$ for $r<0$, and
+\[
+ C_r=\frac{h_{[r]}}{r!}\qquad(r>0).
+\]
+The factorial ensures that $\rho(C_r)=\completeH_r$.
 
 \begin{definition}
-Let $\lambda / \mu$ be a skew diagram.
-Then the \defin{source skew Schur function in noncommuting variables}
-\label{sourceSkewSchurNoncommuting}
-$s_{[\lambda/\mu]}$ is defined to be
-\begin{equation}
-s_{[\lambda/\mu]} =
-\mathbf{det} \left( \frac{1}{(\lambda _i -\mu _j - i +j)! }
-h_{[\lambda _i -\mu_j - i + j]}\right) _{1\leq i,j \leq \ell(\lambda)}
-\end{equation}
-where we set $\mu_j = 0$ for all $\ell(\mu) \lt j \leq \ell(\lambda)$, $h_{[0]}=h_\emptyset = 1$
-and any function with a negative index equals 0.
+For a skew diagram $\lambda/\mu$, pad $\mu$ with zeros to length
+$\ell(\lambda)$. The \defin{source skew Schur function in noncommuting variables}
+\label{sourceSkewSchurNoncommuting} is
+\[
+ s_{[\lambda/\mu]}=\mathbf{det}(C_{\lambda_i-\mu_j-i+j})_{i,j=1}^{\ell(\lambda)}.
+\]
 When $\mu = \emptyset$, we call $s_{[\lambda]}$
 a \defin{source Schur function in noncommuting variables}
 \label{sourceSchurNoncommuting}.
 \end{definition}
 
+By the \hyperref[skewJacobiTrudi]{skew Jacobi--Trudi formula},
+$\rho(s_{[\lambda/\mu]})=\schurS_{\lambda/\mu}$.
 
-\begin{example}
-The source Schur function in noncommuting variables $s_{[21]}$ is
+\begin{example}[Two products in opposite orders]
+\label{ncSchurSourceExample}
+For $\lambda=(2,1)$, the determinant gives
 \begin{align*}
-s_{[21]}
-&  = {\mathbf{det} \begin{pmatrix}
-\frac{1}{2!} h_{[2]}& \frac{1}{3!} h_{[3]}\\
-\frac{1}{0!} h_{[0]}& \frac{1}{1!} h_{[1]}
-\end{pmatrix}}
-= \mathbf{det} \begin{pmatrix}
-\frac{1}{2!} h_{12}& \frac{1}{3!} h_{123}\\
-\frac{1}{0!} h_{\emptyset}& \frac{1}{1!} h_{1}
-\end{pmatrix}\\
-&= \frac{1}{2!} h_{12} \frac{1}{1!} h_{1}
-- \frac{1}{3!} h_{123}\frac{1}{0!} h_{\emptyset}
-= \frac{1}{2} h_{12|3} - \frac{1}{6} h_{123}.
+ s_{[21]}&=\mathbf{det}\begin{pmatrix} C_2&C_3\\1&C_1\end{pmatrix}\\
+ &=C_2C_1-C_3\\
+ &=\tfrac12 h_{12|3}-\tfrac16 h_{123}.
 \end{align*}
-
-Meanwhile, the source skew Schur function in noncommuting variables
-$s_{[22|1]}$ is
+For the skew diagram $(2,2)/(1)$, the first row has just one
+cell. We write $22/1$ inside the brackets to distinguish the
+skew shape from the bars that separate blocks of a set partition.
 \begin{align*}
-s_{[22|1]}
-&=  {\mathbf{det} \begin{pmatrix}
-\frac{1}{1!} h_{[1]}& \frac{1}{3!} h_{[3]}\\
-\frac{1}{0!} h_{[0]}& \frac{1}{2!} h_{[2]}
-\end{pmatrix}}
-=  \mathbf{det} \begin{pmatrix}
-\frac{1}{1!} h_{1}& \frac{1}{3!} h_{123}\\
-\frac{1}{0!} h_{\emptyset}& \frac{1}{2!} h_{12}
-\end{pmatrix}\\
-&= \frac{1}{1!} h_{1}\frac{1}{2!} h_{12}
-- \frac{1}{3!} h_{123}\frac{1}{0!} h_{\emptyset}
-= \frac{1}{2} h_{1|23} - \frac{1}{6} h_{123}.
+ s_{[22/1]}&=\mathbf{det}\begin{pmatrix} C_1&C_3\\1&C_2\end{pmatrix}\\
+ &=C_1C_2-C_3\\
+ &=\tfrac12 h_{1|23}-\tfrac16 h_{123}.
 \end{align*}
+Both map to $\completeH_2\completeH_1-\completeH_3=\schurS_{21}$.
+We can tell the products apart before applying $\rho$ by looking at
+$x_1x_1x_2$. Its coefficient in $h_{12|3}$ is $2$ and in $h_{1|23}$
+it is $1$.
 \end{example}
-
-
-
 
 \section[ncSchur]{Schur functions in noncommuting variables}
 
 \subsection[NCSYMBases]{The standard and permuted bases}
 
-Recall the definition of \hyperref[skewShapes]{skew diagrams} and
-\hyperref[standardYoungTableau]{standard Young tableaux}.
-In particular, the \defin{permutation}\label{tableauRowPermutation}
-$\delta_T \in \symS_n$ of a tableau $T$
-is obtained by concatenating the rows of $T$, from first to last row.
-This definition makes sense as long as entries from $[n]$ appear exactly once;
-the tableau is not required for this definition to make sense.
-Observe that this is different from the \emph{reading word of $T$}, where rows
-are read in a different order.
-Evidently, $T \leftrightarrow (\delta_T, sh(T))$ is a bijection, where $sh(T)$
-is the shape of $T$.
+For a \hyperref[skewShapes]{skew diagram} with $n$ cells, fill each
+cell with a different number from $1,\dotsc,n$.
+The \defin{permutation}\label{tableauRowPermutation}
+$\delta_T\in\symS_n$ of this filling $T$ is obtained by reading
+each row from left to right, starting with the top row and moving down.
+We use this order even when the usual tableau reading word starts
+at the bottom. The shape and $\delta_T$ recover $T$ by cutting
+the word at the row boundaries. The filling need not satisfy the
+conditions for a \hyperref[standardYoungTableau]{standard Young tableau}.
 
-Now consider the set of all Young tableaux $T$ such that
+For a set partition $\pi\vdash[n]$, we choose a particular filling
+$T_\pi$ of shape $\lambda(\pi)$.
 \begin{enumerate}
-\item $sh(T) = \lambda$ for some fixed integer partition $\lambda\vdash n$,
-\item the entries in each row of $T$ increase from left to right,
-\item if $\lambda = \lambda _1 \lambda _2\dotsm \lambda _{\ell(\lambda)}$
-and $\lambda _i = \lambda _j$ with $i\lt j$, then in $T$
-\[
-\text{(the first entry of row $i$)}  \lt \text{(the first entry of row $j$)}.
-\]
+\item Sort the blocks by decreasing size, breaking ties by increasing
+least element.
+\item Write each block in increasing order as a row, from top to bottom.
+\item Read the rows in this order to obtain $\delta_\pi=\delta_{T_\pi}$.
 \end{enumerate}
-
-Observe that this set is in bijection with the set consisting
-of all set partitions $\pi$ of $[n]$:
-the Young tableau $T_\pi$ corresponds to the set partition $\pi$ if and only if
-the entries in each row of $T_\pi$ are precisely the blocks of $\pi$,
-and the integer partition determined by the block sizes of $\pi$ is
-$sh(T_\pi)$.
-In this case, define the permutation $\delta_\pi \coloneqq \delta_{T_\pi}$.
-Informally, $\delta_\pi$ is obtained from the set-partition $\pi$
-by sorting blocks by length decreasingly; blocks with smaller first entry are placed first.
-Finally, bars separating blocks are erased.
+For a fixed shape $\lambda$, this gives a bijection with the set
+partitions of block sizes $\lambda$. The inverse takes the set of
+entries in each row as a block.
 
 \begin{example*}[Obtaining $\delta_T$ from tableaux]
 If $T$ is
@@ -268,10 +272,6 @@ then $\pi = 169|378|45|2 = 169|2|378|45$ and
 $\delta_\pi = \delta_{T_\pi} = 169378452$.
 \end{example*}
 
-
-
-
-
 \begin{polydata}{ncSchur}
   Name     & Schur functions in noncommuting variables \\
   Space    & NCSym \\
@@ -288,95 +288,112 @@ $\delta_\pi = \delta_{T_\pi} = 169378452$.
 Let $\lambda/\mu$ be a skew diagram of size $n$ and $\delta \in \symS_n$.
 Then the \defin{skew Schur function in noncommuting variables}
 \label{skewSchurNoncommuting}
-$s_{(\delta, \lambda /\mu)}$ is defined to be
-\begin{equation}
-s_{(\delta, \lambda /\mu)}
-= \delta \circ s_{[\lambda/\mu]}
-= \delta \circ \mathbf{det} \left(
-\frac{1}{(\lambda _i -\mu _j - i +j)! }
-h_{[\lambda _i -\mu_j - i + j]}\right) _{1\leq i,j \leq \ell(\lambda)}.
-\end{equation}
-Moreover, if $\mu = \emptyset$, then we call $s_{(\delta, \lambda)}$ a
+is obtained by permuting the positions of the source function,
+\[
+ s_{(\delta,\lambda/\mu)}=\delta\circ s_{[\lambda/\mu]}.
+\]
+If $\mu=\emptyset$ we call $s_{(\delta,\lambda)}$ a
 \defin{Schur function in noncommuting variables}\label{SchurNoncommuting}.
 
-Furthermore, if $\pi \vdash [n]$ and
-$\lambda (\pi) = \lambda _1 \lambda _2 \dotsm \lambda _{\ell(\pi)}$, then the
+For $\pi\vdash[n]$ the
 \defin{standard Schur function in noncommuting variables}
-\label{standardSchurNoncommuting} $s_\pi$ is defined to be
-\begin{equation}
-s_{\pi}
-= s_{(\delta _\pi, \lambda (\pi))}= \delta _\pi \circ s_{[\lambda (\pi)]} =
-\delta_\pi \circ \mathbf{det}
-\left( \frac{1}{(\lambda   _i  - i +j)! }
-h_{[\lambda   _i  - i + j]}\right) _{1\leq i,j \leq \ell(\lambda(\pi))}.
-\end{equation}
+\label{standardSchurNoncommuting} is
+\[
+ s_\pi=s_{(\delta_\pi,\lambda(\pi))}
+ =\delta_\pi\circ s_{[\lambda(\pi)]}.
+\]
 \end{definition}
 
-
-
-\begin{example*}[Schur functions in noncommuting variables]
-If $\pi = 12|3$, then $\delta _\pi = 123 = \mathrm{id}$.
-
-Hence, the standard Schur function in noncommuting variables $s_{12|3}$ is
+\begin{example}[The set partitions $12|3$ and $13|2$]
+\label{ncSchurStandardExample}
+Both have block sizes $(2,1)$. For $12|3$ we get the identity
+permutation $123$. For $13|2$ we get $132$, which swaps positions
+$2$ and $3$. Applying these permutations to the
+\hyperref[ncSchurSourceExample]{source function} gives
 \begin{align*}
-s_{12|3} &= \mathrm{id} \circ s_{[21]} = \mathrm{id} \circ \mathbf{det}
-\begin{pmatrix} \frac{1}{2!} h_{12}& \frac{1}{3!} h_{123}\\
-\frac{1}{0!} h_{\emptyset}& \frac{1}{1!} h_{1}
-\end{pmatrix}\\
-&= \frac{1}{2!} h_{12} \frac{1}{1!} h_{1}
-- \frac{1}{3!} h_{123}\frac{1}{0!} h_{\emptyset}
-= \frac{1}{2} h_{12|3} - \frac{1}{6} h_{123}.
+ s_{12|3}&=s_{[21]}\\
+ &=\tfrac12 h_{12|3}-\tfrac16 h_{123},\\
+ s_{13|2}&=132\circ s_{[21]}\\
+ &=\tfrac12 h_{13|2}-\tfrac16 h_{123}.
 \end{align*}
-If $\pi = 13|2$, then $\delta _\pi = 132$.
-Hence, the standard Schur function in noncommuting variables $s_{13|2}$ is
-\[
-s_{13|2}
-= 132 \circ s_{[21]}
-= 132\circ \left(\frac{1}{2} h_{12|3} - \frac{1}{6} h_{123}\right)
-= \frac{1}{2} h_{13|2} - \frac{1}{6} h_{123}.
-\]
-\end{example*}
+The one-block partition $123$ is fixed in the second calculation.
+Both standard functions map to $\schurS_{21}$ under $\rho$.
+\end{example}
 
-\begin{theorem}
+\begin{theorem}[{\cite[Thm.~4.5]{AliniaeifardLiWilligenburg2022}}]
 The set $\{s_\pi : \pi\vdash[n],\ n\geq 0\}$ is a basis for
 $\mathrm{NCSym}$.
 \end{theorem}
 
-This basis lives in $\mathrm{NCSym}$, the algebra of symmetric functions in
-noncommuting variables.  It should be compared with the Schur-like bases of
-\hyperref[nonComFunctions]{noncommutative symmetric functions} $\mathrm{NSym}$:
-the \hyperref[nonComSchur]{noncommutative Schur functions}, the
-\hyperref[immaculateSchur]{immaculate Schur functions}, and the ribbon basis.
-Under the duality between $\mathrm{NSym}$ and $\spaceQSym$, the immaculate
-basis is paired with the \hyperref[diSchur]{dual immaculate Schur functions}.
-See \cite{AliniaeifardLiWilligenburg2022} for precise connections between
-\hyperref[schurFunction]{Schur functions} in noncommuting variables, \hyperref[immaculateSchurFunctionDefinition]{immaculate Schur functions}, and
-ribbon Schur functions.
+In degree three, this gives five basis elements, one for each set
+partition. The three set partitions of block sizes $(2,1)$ contribute
+three distinct elements with the same image. In
+\hyperref[nonComFunctions]{noncommutative symmetric functions}
+$\mathrm{NSym}$ there are four compositions of $3$, so each of the
+\hyperref[nonComSchur]{noncommutative Schur},
+\hyperref[immaculateSchur]{immaculate Schur} and ribbon bases
+has four elements in this degree.
+The immaculate basis pairs with the
+\hyperref[diSchur]{dual immaculate Schur functions} in $\spaceQSym$.
 
 \subsection[ncSchurHallLittlewood]{A Hall--Littlewood basis}
 
 \name{Soojin Cho} and \name{Emma Yu Jin} introduce functions
 $P_\pi(\xvec;t)$ indexed by set partitions $\pi$ of $[n]$
 \cite{ChoJin2026NCSym}. They form a $\setQ[t]$-basis in degree $n$.
-Making the variables commute gives a scalar multiple of the ordinary
-\hyperref[hallLittlewoodP]{Hall--Littlewood function} indexed by the
-partition of block sizes. At $t=0$ we obtain a different Schur basis
-from the one above. Each element of this basis has a nonnegative
-expansion in the monomial basis of $\mathrm{NCSym}$.
+For $\lambda=\lambda(\pi)$ and the
+\hyperref[ncSchurCommutation]{factorial products $u,v$ above},
+their projection is
+\[
+ \rho(P_\pi(\xvec;t))=uv\,P_\lambda(X;t),
+\]
+where the right side uses the ordinary
+\hyperref[hallLittlewoodP]{Hall--Littlewood function}
+\cite[Lem.~3.2]{ChoJin2026NCSym}.
+At $t=0$ we obtain a different Schur basis with nonnegative
+monomial coefficients. For instance,
+\[
+ P_{12|3}(\xvec;0)=2m_{12|3}+\tfrac23m_{1|2|3}
+\]
+by \cite[Ex.~3.1]{ChoJin2026NCSym}. This maps to $2\schurS_{21}$,
+whereas the \hyperref[ncSchurStandardExample]{standard function}
+$s_{12|3}$ maps to $\schurS_{21}$.
 
 \subsection[ncSchurRootedLifts]{Rooted Hopf-algebra lifts}
 
-The normalized complete functions $h_{[n]}/n!$, where $[n]$ is the
-one-block set partition, form a
+The normalized complete functions $C_n=h_{[n]}/n!$ form a
 \hyperref[rootedHopfAlgebra]{root} in $\mathrm{NCSym}$.
-They give a Hopf embedding
+They give a Hopf embedding \cite[Prop.~6.1]{AliniaeifardWilligenburg2026x}
 \[
- J:\mathrm{NSym}\hookrightarrow\mathrm{NCSym},\qquad
- J(H_n)=\frac{h_{[n]}}{n!}
+ J:\mathrm{NSym}\hookrightarrow\mathrm{NCSym},
+ \qquad J(H_n)=C_n.
 \]
-\cite[Prop.~6.1]{AliniaeifardWilligenburg2026x}.
-The universal creation operators recover source Schur functions and
-give Hall--Littlewood and Macdonald lifts. Applying the construction along
-atomic concatenation factors extends the source families to bases indexed
-by all set partitions
-\cite[Prop.~6.4 and Thm.~6.5]{AliniaeifardWilligenburg2026x}.
+Since $\rho(C_n)=\completeH_n$, we have $\rho\circ J=\chi$.
+For the \hyperref[nonComWordExample]{two words of degree three},
+\begin{align*}
+ J(H_2H_1)&=\tfrac12 h_{12|3},\\
+ J(H_1H_2)&=\tfrac12 h_{1|23}.
+\end{align*}
+The image of the \hyperref[immaculateSchurFunctionDefinition]{immaculate
+function} $\mathfrak{S}_\lambda$ indexed by a partition is the source
+function $s_{[\lambda]}$. Ribbons map to source ribbon
+\hyperref[schurFunction]{Schur functions}
+\cite[Prop.~6.5]{AliniaeifardLiWilligenburg2022}.
+In the \hyperref[ncSchurSourceExample]{two-row example},
+$J(R_{(2,1)})=s_{[21]}$ and $J(R_{(1,2)})=s_{[22/1]}$.
+Subtracting gives the image of the
+\hyperref[immaculateOrderExample]{immaculate function indexed by $(1,2)$},
+\[
+ J(\mathfrak{S}_{(1,2)})=s_{[22/1]}-s_{[21]}.
+\]
+
+With the normalized complete functions as root, the universal
+creation operators recover source Schur functions and give
+Hall--Littlewood and Macdonald lifts. To index a basis by all set
+partitions, factor a set partition into atomic factors under shifted
+concatenation. In the normalized complete product, replace each
+maximal run of one-block factors by the corresponding source
+function. This gives Schur and Hall--Littlewood bases
+\cite[Prop.~6.4]{AliniaeifardWilligenburg2026x}. Starting instead
+from the normalized elementary functions gives Schur and modified
+Hall--Littlewood bases \cite[Thm.~6.5]{AliniaeifardWilligenburg2026x}.

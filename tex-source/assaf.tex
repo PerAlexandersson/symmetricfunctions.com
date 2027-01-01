@@ -17,48 +17,63 @@
   PositiveIn & monomial | AssafSearles2016 | scope=nonsymmetric monomials; proof=definition \\
 \end{polydata}
 
-The \defin{monomial slide polynomials}\label{monomialSlidePolynomialDefinition}
-were introduced by \name{Sami Assaf} and \name{Dominic Searles}
-in \cite{AssafSearles2016}.
-The slide polynomials form a basis for the space of polynomials, and can be seen as a lift
-of the \hyperref[qmonom]{monomial quasisymmetric functions}.
-Together with the \hyperref[slideF]{fundamental slide polynomials}, they give
-finite-variable lifts of the two basic bases of
-\hyperref[quasiSymmetricFunctions]{quasisymmetric functions}.  This page also
-records nearby nonsymmetric families such as glide, forest, and lock
-polynomials.
+\name{Sami Assaf} and \name{Dominic Searles} introduced the
+\defin{monomial slide polynomials}\label{monomialSlidePolynomialDefinition}
+in \cite{AssafSearles2016}. Fix $n$ commuting variables.
+A weak composition $\alpha=(\alpha_1,\dotsc,\alpha_n)$ records the
+exponents of $\xvec^\alpha=x_1^{\alpha_1}\cdots x_n^{\alpha_n}$.
+A monomial slide lets each positive exponent move to an earlier
+variable, keeping the positive exponents in order and in distinct
+positions. A \hyperref[slideF]{fundamental slide} also lets us split
+an exponent into several positive parts.
 
+These two bases of the polynomial ring lift the monomial and
+fundamental bases of \hyperref[quasiSymmetricFunctions]{quasisymmetric
+functions}. We start by explaining how the zero positions in the index
+restrict the available variables.
 
 \begin{definition}
-For a \hyperref[weakCompositionDefinition]{weak composition} $\alpha$, set
+For a \hyperref[weakCompositionDefinition]{weak composition} $\alpha$,
+the \defin{flat composition}\label{flatComposition}
+$\mathrm{flat}(\alpha)$ is obtained by deleting the zeros.
+We use \hyperref[dominanceOrder]{dominance order} on weak compositions
+of equal length and sum, without sorting. We write
+$b\trianglerighteq\alpha$ when
 \[
-\slideM_\alpha(\xvec)
-\coloneqq
-\sum_{\substack{b \trianglerighteq \alpha \\
-                \mathrm{flat}(b)=\mathrm{flat}(\alpha)}}
-\xvec^b
+ b_1+\cdots+b_j\geq\alpha_1+\cdots+\alpha_j
 \]
-where $\mathrm{flat}(\beta)$ is the
-\defin{flat composition}\label{flatComposition} obtained by removing all 0s
-from $\beta$, and $\trianglerighteq$ denotes
-\hyperref[dominanceOrder]{dominance order}.
+for every $j$. The monomial slide polynomial is
+\[
+ \slideM_\alpha(\xvec)=
+ \sum_{\substack{b\trianglerighteq\alpha\\
+ \mathrm{flat}(b)=\mathrm{flat}(\alpha)}}\xvec^b.
+\]
 \end{definition}
 
-As an example (from \cite[Eq.~3.7]{AssafSearles2016}),
+\begin{example}[Moving two exponents]
+\label{slideMonomialExample}
+For $\alpha=(0,2,0,3)$, the exponent $2$ must occur by position
+$2$ and the exponent $3$ must occur strictly later. We get five terms
+\cite[Eq.~3.7]{AssafSearles2016},
+\begin{align*}
+ \slideM_{(0,2,0,3)}
+ &=x_1^2x_2^3+x_1^2x_3^3+x_1^2x_4^3\\
+ &\quad +x_2^2x_3^3+x_2^2x_4^3.
+\end{align*}
+Among the terms of
+$\qmonom_{(2,3)}(x_1,x_2,x_3,x_4)$, only $x_3^2x_4^3$ is missing.
+Its first two exponents sum to zero.
+\end{example}
+
+Prepending $m$ zeros to $\alpha$ shifts each position bound to the
+right by $m$. Every fixed choice of increasing indices eventually
+meets these bounds, giving the coefficientwise limit
 \[
-\slideM_{(0,2,0,3)}(\xvec)
-=
-x_1^2x_2^3 + x_1^2x_3^3 + x_1^2 x_4^3
-+ x_2^2 x_3^3  + x_2^2 x_4^3.
+ \lim_{m\to\infty}\slideM_{0^m\times\alpha}(\xvec)
+ =\qmonom_{\mathrm{flat}(\alpha)}(\xvec).
 \]
-
-
-
-The monomial slide polynomials have the \hyperref[qmonom]{monomial quasisymmetric functions}
-as stable limit:
-\[
- \lim_{m \to \infty} \slideM_{0^m\times \alpha}(\xvec) = \qmonom_{\mathrm{flat}(\alpha)}(\xvec).
-\]
+Here $\qmonom$ denotes the
+\hyperref[qmonom]{monomial quasisymmetric function}.
 
 
 \section[slideF]{Fundamental slide polynomials}
@@ -78,34 +93,12 @@ as stable limit:
   PositiveIn & fundamentalParticle | Searles2019PolynomialBases,HicksNiese2024x | proof=Thm. 3.13 and Cor. 3.11 \\
 \end{polydata}
 
-The \defin{fundamental slide polynomials}\label{fundamentalSlidePolynomialDefinition}
-(or sometimes just \defin{slide polynomials})
-were introduced by \name{Sami Assaf} and \name{Dominic Searles} in \cite{AssafSearles2016}.
-The slide polynomials form a basis for the space of polynomials, and can be seen as a lift
-of the \hyperref[gessel]{Gessel quasisymmetric functions}.
-\name{Oliver Pechenik} and \name{Dominic Searles} give a survey of
-asymmetric function theory \cite{PechenikSearles2020}.  It is a useful entry
-point for slide, glide, key, \hyperref[demazureAtom]{Demazure atom}, and related nonsymmetric or
-quasisymmetric families.
-
-The $K$-theoretic analogue of fundamental slide polynomials is given by the
-\defin{glide polynomials}\label{glidePolynomial}
-\cite{PechenikSearles2017}.
-They refine \hyperref[grothendieck]{Grothendieck polynomials} in the
-same way that fundamental slide polynomials refine
-\hyperref[schubert]{Schubert polynomials}.
-A definition and a small example are given after the fundamental slide
-example below.
-
-
-The fundamental slide polynomials expand positively 
-in the \hyperref[slideM]{monomial slide polynomials}.
-Moreover, the \hyperref[schubert]{Schubert polynomials}
-expand positively in the fundamental slide polynomials
-\cite[Thm.~3.13]{AssafSearles2016}.
-The main motivation for introducing the fundamental slide polynomials,
-is that products of Schubert polynomials can be expanded, with a combinatorial
-formula, into fundamental slide polynomials.
+The \defin{fundamental slide polynomials}\label{fundamentalSlidePolynomialDefinition},
+also called \defin{slide polynomials}, were introduced by
+\name{Sami Assaf} and \name{Dominic Searles} in \cite{AssafSearles2016}.
+They form a second basis of the polynomial ring. We keep the same
+prefix inequalities as for \hyperref[slideM]{monomial slides}
+and allow a refinement of the positive parts.
 
 \begin{definition}
 For a \hyperref[weakCompositionDefinition]{weak composition} $\alpha$, the
@@ -126,53 +119,72 @@ $\trianglerighteq$ denotes \hyperref[dominanceOrder]{dominance order}.
 \end{definition}
 
 
-The fundamental slide polynomials have the \hyperref[gessel]{Gessel quasisymmetric functions}
-as stable limit:
-\[
- \lim_{m \to \infty} \slideF_{0^m\times \alpha}(\xvec) = \gessel_{\mathrm{flat}(\alpha)}(\xvec).
-\]
+A refinement cuts each positive part into a list of positive parts
+with the same sum, keeping the lists in order.
 
-\begin{example}
+\begin{example}[One additional monomial]
+\label{slideRefinementExample}
 % Related Rust: sym-poly/multipoly/src/slide_polynomial.rs and
 % sym-poly/multipoly/examples/slide_site_example.rs
-For $\alpha=(1,0,2)$, the monomial slide polynomial is
+For $\alpha=(1,0,2)$ we have $\mathrm{flat}(\alpha)=(1,2)$.
+The first exponent must be positive. The part $2$ may stay at
+position $3$ or move to position $2$, giving
 \[
-\slideM_{(1,0,2)}(\xvec)
-=
-x_1x_3^2+x_1x_2^2.
+ \slideM_{(1,0,2)}=x_1x_3^2+x_1x_2^2.
 \]
-The support can be seen directly from the weak-composition diagrams.  We record
-the same information by listing the rows from top to bottom: row $3$, row $2$,
-then row $1$.
+We can also split the $2$ into $1+1$. The diagrams below list rows
+from top to bottom, so we read the row lengths as $b_3,b_2,b_1$.
 \[
 \begin{aligned}
-b=(1,0,2)&:\quad
-(\bullet\bullet,\ \emptyset,\ \bullet)
-  &&\longmapsto x_1x_3^2,\\
-b=(1,1,1)&:\quad
-(\bullet,\ \bullet,\ \bullet)
-  &&\longmapsto x_1x_2x_3,\\
-b=(1,2,0)&:\quad
-(\emptyset,\ \bullet\bullet,\ \bullet)
-  &&\longmapsto x_1x_2^2.
+ b=(1,0,2)&:\;(\bullet\bullet,\ \emptyset,\ \bullet)
+   &&\longmapsto x_1x_3^2,\\
+ b=(1,1,1)&:\;(\bullet,\ \bullet,\ \bullet)
+   &&\longmapsto x_1x_2x_3,\\
+ b=(1,2,0)&:\;(\emptyset,\ \bullet\bullet,\ \bullet)
+   &&\longmapsto x_1x_2^2.
 \end{aligned}
 \]
-The first and last diagrams have flat composition $(1,2)$, so they contribute
-to $\slideM_{(1,0,2)}$.  The middle diagram has flat composition $(1,1,1)$,
-which refines $(1,2)$ but is not equal to it.
-The fundamental slide polynomial permits the refinement $(1,1,1)$ of
-$\mathrm{flat}(\alpha)=(1,2)$, so
-\[
-\slideF_{(1,0,2)}(\xvec)
-=
-x_1x_3^2+x_1x_2x_3+x_1x_2^2
-=
-\slideM_{(1,0,2)}(\xvec)+\slideM_{(1,1,1)}(\xvec).
-\]
+The middle diagram is the only one with flat composition $(1,1,1)$.
+It gives the additional monomial in
+\begin{align*}
+ \slideF_{(1,0,2)}
+ &=x_1x_3^2+x_1x_2x_3+x_1x_2^2\\
+ &=\slideM_{(1,0,2)}+\slideM_{(1,1,1)}.
+\end{align*}
+Moving the zero to the front admits $x_2x_3^2$ as well.
+Hence $\slideF_{(0,1,2)}=\gessel_{(1,2)}(x_1,x_2,x_3)$.
+The \hyperref[hivertRefinementExample]{Hivert polynomial}
+$\hivert_{12}$ uses the same refinement with a parameter $t$.
 \end{example}
 
-\name{Oliver Pechenik} and \name{Dominic Searles} define the glide
-polynomials using weak compositions with coloured entries.
+As for monomial slides, prepended zeros eventually remove every
+position bound. The stable limit is the
+\hyperref[gessel]{Gessel fundamental quasisymmetric function}
+\[
+ \lim_{m\to\infty}\slideF_{0^m\times\alpha}(\xvec)
+ =\gessel_{\mathrm{flat}(\alpha)}(\xvec).
+\]
+
+Fundamental slides expand positively in monomial slides.
+In turn, \hyperref[schubert]{Schubert polynomials} expand positively
+in fundamental slides \cite[Thm.~3.13]{AssafSearles2016}.
+The slide product rule gives a combinatorial expansion of products
+of Schubert polynomials in the same basis.
+For a survey covering slides, glides, keys and
+\hyperref[demazureAtom]{Demazure atoms}, see
+\name{Oliver Pechenik} and \name{Dominic Searles}
+\cite{PechenikSearles2020}.
+
+\subsection[slideGlides]{Glide polynomials}
+
+\name{Oliver Pechenik} and \name{Dominic Searles} define the
+\defin{glide polynomials}\label{glidePolynomial}
+as $K$-theoretic analogues of fundamental slides
+\cite{PechenikSearles2017}. They refine
+\hyperref[grothendieck]{Grothendieck polynomials} in the same way
+that fundamental slides refine \hyperref[schubert]{Schubert polynomials}.
+The extra parameter records a colouring of the positive parts.
+
 A \defin{weak komposition}\label{weakKomposition} (the spelling is theirs) is
 a weak composition whose positive entries are each coloured black or red.
 The \defin{excess} $\mathrm{ex}(b)$ of a weak komposition $b$ is its number
@@ -182,13 +194,14 @@ of red entries.
 Let $\alpha$ be a weak composition of length $n$ with nonzero entries in
 positions $n_1<\dotsb<n_\ell$.  A weak komposition $b$ of length $n$ is a
 \defin{glide}\label{glideOfWeakComposition} of $\alpha$ if there are integers
-$0=i_0<i_1<\dotsb<i_\ell$, with $b_k=0$ for $k>i_\ell$, such that for every
-$1\leq j\leq \ell$:
+$0=i_0<i_1<\dotsb<i_\ell$ with $b_k=0$ for $k>i_\ell$ satisfying
+the following conditions. Write $B_j=(b_{i_{j-1}+1},\dotsc,b_{i_j})$
+for the $j$th block. For each $1\leq j\leq\ell$ we require
 \begin{itemize}
-\item $\alpha_{n_j}=b_{i_{j-1}+1}+\dotsb+b_{i_j}
-  -\mathrm{ex}(b_{i_{j-1}+1},\dotsc,b_{i_j})$,
-\item $i_j\leq n_j$, and
-\item the leftmost nonzero entry among $b_{i_{j-1}+1},\dotsc,b_{i_j}$ is black.
+\item the sum of the entries in $B_j$ to be
+$\alpha_{n_j}+\mathrm{ex}(B_j)$,
+\item the end position $i_j$ to satisfy $i_j\leq n_j$, and
+\item the leftmost nonzero entry of $B_j$ to be black.
 \end{itemize}
 The \hyperref[glidePolynomial]{glide polynomial} is
 \[
@@ -208,24 +221,26 @@ Setting $\beta=0$ keeps only the glides without red entries, and
 $\mathcal{G}^{(0)}_\alpha=\slideF_\alpha$
 \cite[Prop.~2.16]{PechenikSearles2017}.
 
-\begin{example}
-Let $\alpha=(1,0,2)$, so $n_1=1$ and $n_2=3$.
+\begin{example}[Adding a red entry]
+\label{slideGlideExample}
+For \hyperref[slideRefinementExample]{$\alpha=(1,0,2)$} we have
+$n_1=1$ and $n_2=3$.
 The first block is $b_1$ alone.  Its only nonzero entry must be black, so
 $b_1=1$.
-The second block is $b_2$ or $b_2b_3$, and its sum is $2$ plus its number of
-red entries.
+The second block is $(b_2)$ or $(b_2,b_3)$. Its sum is $2$ plus
+its number of red entries.
 Without red entries we get $(1,0,2)$, $(1,1,1)$ and $(1,2,0)$, the three
 exponents of $\slideF_{(1,0,2)}$ above.
 A red entry must be $b_3$, with $b_2\geq 1$ black.  This gives the two glides
 $(1,1,2)$ and $(1,2,1)$ with $b_3$ red.  Two red entries are impossible.
-Hence
-\[
-\mathcal{G}^{(\beta)}_{(1,0,2)}(\xvec)
-=
-x_1x_3^2+x_1x_2x_3+x_1x_2^2
-+\beta\left(x_1x_2x_3^2+x_1x_2^2x_3\right),
-\]
-and setting $\beta=0$ recovers $\slideF_{(1,0,2)}(\xvec)$.
+Each colouring contributes once, even if a block boundary could be
+chosen in several ways. Hence
+\begin{align*}
+ \mathcal{G}^{(\beta)}_{(1,0,2)}
+ &=x_1x_3^2+x_1x_2x_3+x_1x_2^2\\
+ &\quad+\beta(x_1x_2x_3^2+x_1x_2^2x_3).
+\end{align*}
+The constant term in $\beta$ is $\slideF_{(1,0,2)}$.
 \end{example}
 
 \subsection[fundamentalParticle]{Fundamental particle basis}
@@ -247,8 +262,9 @@ and setting $\beta=0$ recovers $\slideF_{(1,0,2)}(\xvec)$.
 \defin{fundamental particle basis}\label{fundamentalParticleBasis}
 \cite{Searles2019PolynomialBases}.  \name{Angela Hicks} and \name{Elizabeth Niese}
 identify this basis with the fundamental Demazure atoms obtained by replacing
-the usual Demazure atom operators with Hivert's quasisymmetric \hyperref[dividedDifferenceOperators]{divided
-difference operators} \cite{HicksNiese2024x}.  In this form the basis has an
+the usual Demazure atom operators with Hivert's quasisymmetric
+\hyperref[dividedDifferenceOperators]{divided difference operators}
+\cite{HicksNiese2024x}. In this form the basis has an
 explicit monomial-positive formula, and the fundamental slide polynomials
 expand positively in the fundamental particle basis.
 
@@ -264,8 +280,9 @@ function of the slides of $\alpha$, and
 L_\alpha(\xvec) \coloneqq \sum_{b \text{ fixed slide of } \alpha} \xvec^{b}
 \]
 \cite[Def.~4.1, Lem.~4.3 and Def.~4.4]{Searles2019PolynomialBases}.
-The fundamental slide polynomials expand into fundamental particles by the
-same rule that expands monomial slide polynomials into monomials:
+The indices of the particles in the expansion of $\slideF_\alpha$
+are precisely the exponent vectors occurring in $\slideM_\alpha$.
+Thus
 \[
 \slideF_\alpha(\xvec)
 =
@@ -275,25 +292,22 @@ L_b(\xvec)
 \]
 \cite[Prop.~4.7]{Searles2019PolynomialBases}.
 
-\begin{example}
-Let $\alpha=(1,0,2)$ as in the fundamental slide example above.
+\begin{example}[Grouping the three monomials into particles]
+Let $\alpha=(1,0,2)$ as in the \hyperref[slideRefinementExample]{slide example}.
 Its slides are $(1,0,2)$, $(1,1,1)$ and $(1,2,0)$.
 Position $3$ is nonzero in $\alpha$, so a fixed slide may not move all of the
 $2$ out of position $3$.  This excludes $(1,2,0)$, and
-\[
-L_{(1,0,2)}(\xvec)=x_1x_3^2+x_1x_2x_3,
-\qquad
-L_{(1,2,0)}(\xvec)=x_1x_2^2.
-\]
-The weak compositions $b\trianglerighteq(1,0,2)$ with
-$\mathrm{flat}(b)=(1,2)$ are $(1,0,2)$ and $(1,2,0)$, so
-\[
-\slideF_{(1,0,2)}(\xvec)
-=
-L_{(1,0,2)}(\xvec)+L_{(1,2,0)}(\xvec)
-=
-\slideM_{(1,0,2)}(\xvec)+\slideM_{(1,1,1)}(\xvec).
-\]
+\begin{align*}
+ L_{(1,0,2)}&=x_1x_3^2+x_1x_2x_3,\\
+ L_{(1,2,0)}&=x_1x_2^2.
+\end{align*}
+The allowed indices with flat composition $(1,2)$ are
+$(1,0,2)$ and $(1,2,0)$. Thus
+\begin{align*}
+ \slideF_{(1,0,2)}
+ &=L_{(1,0,2)}+L_{(1,2,0)}\\
+ &=\slideM_{(1,0,2)}+\slideM_{(1,1,1)}.
+\end{align*}
 Both expansions have two terms, but they group the monomial $x_1x_2x_3$
 differently.  In the monomial slide expansion it forms
 $\slideM_{(1,1,1)}$ on its own.  In the particle expansion it lies in
@@ -310,15 +324,16 @@ $\sum_{j=1}^{c} \xvec^{(a,c-j,j)}$
 
 \hyperref[key]{Key polynomials} expand positively in the
 fundamental slide basis \cite[Thm.~2.13]{AssafSearles2018}.
-In \cite{ChoWilligenburg2022}, the authors determine for which $\alpha$,
-the key polynomials $\key_\alpha$ expanded into slide polynomials are multiplicity free.
+\name{Soojin Cho} and \name{Stephanie van Willigenburg} characterize
+the indices $\alpha$ for which the slide expansion of $\key_\alpha$
+is multiplicity-free \cite{ChoWilligenburg2022}.
 
 The \hyperref[pPartitionsFlagged]{flagged $(P,w)$-partition generating functions}
 of \name{Sami Assaf} and \name{Nantel Bergeron} are slide-positive
 \cite{AssafBergeron2019}.
-In \cite{TewariWilsonZhang2022}, it is shown that certain polynomials similar to 
-\hyperref[chromaticQuasisymmetric]{chromatic symmetric functions} are slide-positive.
-
+The chromatic nonsymmetric polynomials of Dyck graphs,
+related to \hyperref[chromaticQuasisymmetric]{chromatic quasisymmetric
+functions}, are also slide-positive \cite{TewariWilsonZhang2022}.
 
 See \cite{SmirnovTutubalina2021} for the notion of \emph{slide complexes}.
 
@@ -344,18 +359,51 @@ page.
   PositiveIn & slideF | NadeauTewari2023x | proof=Thm. 1.3 \\
 \end{polydata}
 
-\name{Philippe Nadeau} and \name{Vasu Tewari}
-\cite{NadeauTewari2023x} introduce
-\defin{forest polynomials}\label{forestPolynomialDefinition}, indexed by
-forests with labeled vertices.  These polynomials can be defined as generating functions for
-labelings of forest posets with weak and strict inequalities along the two
-types of edges.  This puts them close in spirit to flagged
-\hyperref[pPartition]{P-partitions}.
+\name{Philippe Nadeau} and \name{Vasu Tewari} introduce
+\defin{forest polynomials}\label{forestPolynomialDefinition}
+as generating functions for labelings of indexed forests
+\cite[Defs.~3.1 and~3.4]{NadeauTewari2023x}.
 
-Forest polynomials form a basis of the polynomial ring, and they expand
-positively in the \hyperref[slideF]{fundamental slide basis}.  Conversely,
-\hyperref[schubert]{Schubert polynomials} expand positively in the forest
-polynomial basis.
+Choose a finite set of positive integers. For each maximal interval
+of consecutive integers in this set, take a plane binary tree with
+one internal node per integer. Assign those integers to the internal
+nodes in inorder, visiting the left subtree, the node itself, then
+the right subtree. For an internal node $v$, let $\rho_F(v)$ be the
+least assigned integer in its subtree.
+
+We now choose a positive label $\kappa(v)\leq\rho_F(v)$ at each
+internal node. Labels increase weakly down left edges and strictly
+down right edges between internal nodes. The forest polynomial is the
+flagged \hyperref[pPartition]{$P$-partition} sum
+\[
+ P_F(\xvec)=\sum_\kappa\prod_{v} x_{\kappa(v)}
+\]
+over these labelings, with one factor per internal node.
+
+\begin{example}[Two trees on the interval $\{2,3\}$]
+\label{slideForestExample}
+If the internal child lies on the left, its inorder number is $2$
+and the root's is $3$. Both bounds are $2$, so the root and child
+labels satisfy $1\leq i\leq j\leq2$. We get
+\[
+ P_F=x_1^2+x_1x_2+x_2^2=\slideF_{(0,2)}.
+\]
+These are the terms of the
+\hyperref[kohnertFirstExample]{key polynomial $\key_{(0,2)}$}.
+
+If the internal child lies on the right, the root has bound $2$
+and the child has bound $3$. Now $1\leq i\lt j\leq3$, giving
+\[
+ P_F=x_1x_2+x_1x_3+x_2x_3=\slideF_{(0,1,1)}.
+\]
+This is the \hyperref[kohnertRotheExample]{Schubert polynomial
+$\schubert_{1342}$}.
+\end{example}
+
+Forest polynomials form a basis of the polynomial ring and expand
+positively in the \hyperref[slideF]{fundamental slide basis}.
+The \hyperref[schubert]{Schubert polynomials} in turn expand
+positively in the forest basis \cite{NadeauTewari2023x}.
 
 \name{Philippe Nadeau}, \name{Hunter Spink}, and \name{Vasu Tewari}
 \cite{NadeauSpinkTewari2024x} develop a quasisymmetric divided-difference
@@ -364,11 +412,13 @@ Their trimming operators are indexed by forests and governed by the Thompson
 monoid.  In this setting forest polynomials are characterized recursively by
 the action of the trimming operators, and products of forest polynomials are
 forest-positive.
-\name{Annie Guo} and \name{Dora Woodruff} characterize when a Schubert
-polynomial is itself a forest polynomial \cite{GuoWoodruff2026x}.  Their
-criterion is that the indexing permutation avoids a specific set of six
-patterns, giving another pattern-avoidance description of a special Schubert
-class.
+
+\name{Annie Guo} and \name{Dora Woodruff}
+\cite[Thm.~1.1]{GuoWoodruff2026x} show that $\schubert_w$ is a
+single forest polynomial precisely when $w$
+\hyperref[permutationPattern]{avoids} the six patterns
+$1432$, $2413$, $2431$, $14523$, $32154$ and $341265$.
+
 \name{Matthew J. Samuel} gives a Littlewood--Richardson rule for products of
 forest polynomials using forest \hyperref[rcGraph]{RC-graphs} and a Schubert bialgebra
 \cite{Samuel2026x}.  The same bialgebra framework yields product rules for
@@ -391,28 +441,57 @@ dual Schubert, key, and slide polynomials.
   PositiveIn & slideM | AssafSearles2019 | proof=Thm. 3.7 \\
 \end{polydata}
 
-The \defin{lock polynomials}\label{lockPolynomialDefinition} were introduced by
-\name{Sami Assaf} and \name{Dominic Searles} in \cite{AssafSearles2019}.
-The lock polynomials form a basis for the polynomial ring,
-and are indexed by \hyperref[weakCompositionDefinition]{weak compositions}.
-The combinatorial formula for these is
+\name{Sami Assaf} and \name{Dominic Searles} introduced the
+\defin{lock polynomials}\label{lockPolynomialDefinition} in
+\cite{AssafSearles2019}. They form a basis of the polynomial ring
+indexed by \hyperref[weakCompositionDefinition]{weak compositions}.
+In this section $\lock_\alpha$ denotes a lock polynomial. We use the
+same symbol for \hyperref[slideF]{fundamental slides} above.
+
+We draw $\alpha_i$ cells in row $i$, counting from the bottom,
+and justify all rows to the right. Applying
+\hyperref[kohnertMove]{Kohnert moves} to this lock diagram gives the
+diagrams contributing to $\lock_\alpha$. Each diagram contributes
+once, with one factor $x_i$ per cell in row $i$.
+
+Equivalently we use \defin{lock tableaux}\label{lockTableau}.
+Put $d=\max_i\alpha_i$. Write $\mathrm{LT}(\alpha)$ for the
+fillings with $\alpha_i$ entries equal to $i$ for each $i$
+satisfying the following conditions \cite[Def.~3.1]{Wang2020}.
+\begin{itemize}
+\item Each $i$ occurs once in each of the last $\alpha_i$ columns
+of $1,\dotsc,d$.
+\item An entry in row $r$ is at least $r$.
+\item Cells labeled $i$ descend weakly from left to right.
+\item Each column increases strictly from bottom to top.
+\end{itemize}
+The column conditions determine the labels from the diagram.
+With $\operatorname{wt}(T)$ counting cells by row, we have
 \[
-\lock_\alpha(\xvec) \coloneqq \sum_{T \in LT(\alpha)} \xvec^T
-\]
-where the sum is over all \defin{lock tableaux}\label{lockTableau}.
-
-As an example (from \cite{Wang2020}), we have
-\[
-\lock_{(0,2,3)}(\xvec)
-= x_2^2 x_3^3 + x_1x_2x_3^3 + x_1^2x_3^3 + x_1x_2^2x_3^2
-+ x_1^2x_2x_3^2 + x_1^2x_2^2x_3 + x_1^2 x_2^3
+ \lock_\alpha(\xvec)=
+ \sum_{T\in\mathrm{LT}(\alpha)}\xvec^{\operatorname{wt}(T)}.
 \]
 
-Whenever the nonzero parts of $\alpha$ are weakly decreasing,
-the lock polynomial coincides with a \hyperref[key]{key polynomial};
-$\lock_\alpha(\xvec)=\key_\alpha(\xvec)$, see
-\cite[Thm.~6.12]{AssafSearles2019}.
+\begin{example}[A jump in the rightmost column]
+\label{lockMoveExample}
+For $\alpha=(0,2,3)$, row $2$ occupies columns $2,3$ and row $3$
+occupies columns $1,2,3$. The rightmost cell in row $3$ can jump
+over the cell in row $2$ and land in row $1$. This gives the term
+$x_1x_2^2x_3^2$. The full expansion from \cite{Wang2020} is
+\begin{align*}
+ \lock_{(0,2,3)}
+ &=x_2^2x_3^3+x_1x_2x_3^3+x_1^2x_3^3\\
+ &\quad+x_1x_2^2x_3^2+x_1^2x_2x_3^2\\
+ &\quad+x_1^2x_2^2x_3+x_1^2x_2^3.
+\end{align*}
+The fundamental slide of index $(0,2,3)$ omits $x_1x_2^2x_3^2$,
+since $(1,2,2)$ has no prefix of sum $2$ and hence cannot refine
+$(2,3)$.
+\end{example}
 
-There is a \hyperref[crystals]{crystal structure} on lock polynomials, 
-explored by \name{George Wang} in \cite{Wang2020}.
-This crystal structure embeds naturally into \hyperref[key]{Demazure crystals}.
+Whenever the nonzero parts of $\alpha$ decrease weakly, the
+lock polynomial equals the \hyperref[key]{key polynomial}
+$\key_\alpha$ \cite[Thm.~6.12]{AssafSearles2019}.
+\name{George Wang} studies a \hyperref[crystals]{crystal structure}
+on lock tableaux and embeds it into the corresponding
+\hyperref[key]{Demazure crystal} \cite{Wang2020}.

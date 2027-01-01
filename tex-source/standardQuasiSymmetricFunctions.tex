@@ -24,14 +24,11 @@ for any $0 \lt i_1 \lt i_2 \lt \dotsb \lt i_{\ell}$.
 The set of quasisymmetric functions forms a graded ring, $\spaceQSym$.
 
 
-Quasisymmetric functions of degree $n$ are usually indexed by either
-\hyperref[compositions]{integer compositions} of $n$, or subsets of $[n-1]$.
-Given a composition $\alpha \vDash n$ with $\ell$ parts, define
+We often index bases of $\spaceQSym$ in degree $n$ by
+\hyperref[compositions]{compositions} of $n$ or by subsets of $[n-1]$.
+For a composition $\alpha$ with $\ell$ parts, take the proper partial sums
 \[
-S_\alpha
-\coloneqq
-\{\alpha_1, \alpha_1+\alpha_2,\dotsc,
-\alpha_1+\alpha_2+\dotsb+\alpha_{\ell-1}\}.
+ S_\alpha=\{\alpha_1+\dotsb+\alpha_i:1\leq i<\ell\}.
 \]
 The bijection $\alpha \mapsto S_\alpha$ maps compositions of $n$ to subsets of
 $[n-1]$. To recover the parts, insert cuts after the positions in the
@@ -46,18 +43,17 @@ When $\alpha \leq \beta$, we illustrate this relationship with bars between
 parts of $\alpha$, such that parts between bars add to parts of $\beta$.
 
 \begin{example*}[Refinement and bars]
-Taken from \cite{AlexanderssonSulzgruber2019}.
+In the example from \cite{AlexanderssonSulzgruber2019}, we cut
+$\alpha=11234121342$ into five blocks,
 \[
-112|341|21|34|2
-\quad\text{corresponds to}\quad
-\alpha = 11234121342,
-\quad
-\beta = 48372.
+ 112\mid341\mid21\mid34\mid2.
 \]
+Adding the parts in each block gives $\beta=48372$.
 \end{example*}
 
 
-The most prevalent quasisymmetric functions are perhaps the \hyperref[gessel]{Gessel quasisymmetric functions}.
+The \hyperref[gessel]{fundamental quasisymmetric functions} of Gessel
+use both indexing conventions.
 \name{Philippe Nadeau} and \name{Vasu Tewari} study the interaction between
 quasisymmetric polynomials and Postnikov's divided symmetrization operator
 \cite{NadeauTewari2021Divided}.  Their formulas are motivated by \hyperref[schubertCalculusDefinition]{Schubert
@@ -107,80 +103,84 @@ structures.
 
 \section[qsymNSymDuality]{Duality with noncommutative symmetric functions}
 
-The algebra $\spaceQSym$ is graded-dual to the algebra
-\hyperref[nonComFunctions]{NSym} of \hyperref[noncommutativeSymmetricFunctionDefinition]{noncommutative symmetric functions}
-\cite{GelfandKrobLascouxLeclercRetakhThibon1995}.
-Under the standard pairing,
+The graded dual of $\spaceQSym$ is the algebra
+\hyperref[nonComFunctions]{NSym} of
+\hyperref[noncommutativeSymmetricFunctionDefinition]{noncommutative
+symmetric functions} \cite{GelfandKrobLascouxLeclercRetakhThibon1995}.
+Write $H_\alpha$ for the ordered product $H_{\alpha_1}\dotsm H_{\alpha_k}$
+of noncommutative complete homogeneous functions. We define the pairing by
 \[
- \langle \completeH_\alpha,\qmonom_\beta\rangle=\delta_{\alpha,\beta},
+ \langle H_\alpha,\qmonom_\beta\rangle=\delta_{\alpha,\beta}.
 \]
-where $\completeH_\alpha$ denotes the noncommutative complete homogeneous
-basis and $\qmonom_\beta$ denotes the monomial quasisymmetric basis.
-Thus multiplication in $\spaceQSym$ is dual to comultiplication in NSym,
-and comultiplication in $\spaceQSym$ is dual to multiplication in NSym.
+Multiplication in either algebra is dual to comultiplication in the other.
 
-For \hyperref[symmetricFunctionsSpace]{symmetric functions}, the
-\hyperref[schurFunction]{Schur functions} form a self-dual basis under the
-Hall inner product. For $\spaceQSym$, the dual bases belong to NSym.
-They include the noncommutative complete, ribbon, immaculate and
-\hyperref[noncommutativeSchurFunctionDefinition]{noncommutative Schur functions}.
-
-The table lists some of these pairs.
+In \hyperref[symmetricFunctionsSpace]{$\spaceSym$}, the
+\hyperref[schurFunction]{Schur functions} form a self-dual basis for
+the Hall inner product. Here the two bases belong to different algebras.
+For example, the \hyperref[gessel]{fundamental functions} are dual to
+the \hyperref[nonComRibbonBasis]{ribbons} $R_\alpha$. The following
+table uses $X$ to distinguish the quasisymmetric power sums from their
+noncommutative counterparts.
 \[
-\begin{array}{lll}
+\begin{array}{ll}
 \toprule
-\text{QSym basis} & \text{Dual NSym basis} & \text{What it records}\\
+ \spaceQSym & \text{Dual in NSym}\\
 \midrule
-\qmonom_\alpha & \completeH_\alpha
-  & \text{ordered blocks of a composition}\\
-\gessel_\alpha & R_\alpha
-  & \text{descent sets and ribbon shapes}\\
-\text{dual immaculate} & \text{immaculate}
-  & \text{composition-tableau Schur analogues}\\
-\qPsi_\alpha,\qPhi_\alpha & \Psi_\alpha,\Phi_\alpha
-  & \text{power-sum analogues}\\
+ \qmonom_\alpha & H_\alpha\\
+ \gessel_\alpha & R_\alpha\\
+ \qSchur_\alpha & \mathbf{s}_\alpha\\
+ \text{dual immaculate} & \text{immaculate}\\
+ \qPsi_\alpha(X)/z_\alpha & \Psi_\alpha\\
+ \qPhi_\alpha(X)/z_\alpha & \Phi_\alpha\\
 \bottomrule
 \end{array}
 \]
-Here \(R_\alpha\) denotes the noncommutative ribbon basis.  The first row is
-the defining pairing, while the second row is often the practical one: many
-combinatorial generating functions naturally expand in the fundamental
-functions \(\gessel_\alpha\), and their dual statements use ribbons in NSym.
+Here $\mathbf{s}_\alpha$ denotes a
+\hyperref[noncommutativeSchurFunctionDefinition]{noncommutative Schur function}.
+For the last two rows we work over $\setQ$ and use
+$z_\alpha=\prod_{i\geq1}i^{m_i}m_i!$, where $m_i$ counts parts of size
+$i$ in $\alpha$ \cite{BallantineDaughertyHicksMason2020}.
+See the \hyperref[nonComDualBases]{companion table} for the images
+in $\spaceSym$.
 
 \begin{example}
-For compositions of $2$, the duality gives
-\[
- \langle \completeH_{2},\qmonom_{2}\rangle=1,\qquad
- \langle \completeH_{2},\qmonom_{11}\rangle=0,\qquad
- \langle \completeH_{11},\qmonom_{11}\rangle=1.
-\]
-The refinement order appears when changing from monomial quasisymmetric
-functions to the \hyperref[gessel]{fundamental basis}; dually, the same
-incidence matrix changes the noncommutative complete basis to the ribbon
-basis.
+\label{qsymDualityTwo}
+In degree two we have
+\begin{align*}
+ \gessel_2&=\qmonom_2+\qmonom_{11},&
+ \gessel_{11}&=\qmonom_{11},\\
+ R_2&=H_2,& R_{11}&=H_{11}-H_2.
+\end{align*}
+Thus $R_{11}$ pairs to $1$ with $\gessel_{11}$ and to $1-1=0$
+with $\gessel_2$. For the power sums,
+$\Psi_2=2H_2-H_{11}$ and $\qPsi_2(X)=\qmonom_2$. Their pairing
+is $2=z_{(2)}$, which explains the division by $z_\alpha$.
 \end{example}
 
-The representation-theoretic shadow of this duality is the
-\hyperref[zeroHeckeAlgebra]{0-Hecke algebra}.  The Grothendieck group of
-finite-dimensional $0$-Hecke modules identifies with $\spaceQSym$, while the
-Grothendieck group of projective modules identifies with NSym
-\cite{KrobThibon1997}.  Under the \hyperref[quasisymmetricCharacteristic]{quasisymmetric characteristic}, simple
-$0$-Hecke modules map to the fundamental quasisymmetric functions.
-Induction of modules corresponds to multiplication, and restriction
-corresponds to coproduct.  This is the direct analogue of how the Frobenius
-characteristic packages induction and restriction for symmetric-group
-representations.
-
+This duality also occurs in the representation theory of the
+\hyperref[zeroHeckeAlgebra]{0-Hecke algebras}. Taking the direct sum
+over all degrees, we obtain $\spaceQSym$ from the Grothendieck groups
+of finite-dimensional modules and NSym from those of projective modules
+\cite{KrobThibon1997}. Under the
+\hyperref[quasisymmetricCharacteristic]{quasisymmetric characteristic},
+simple modules map to fundamental quasisymmetric functions.
+Induction corresponds to multiplication and restriction to the coproduct.
 
 \subsection[qsymToricRichardsonGeometry]{Toric Richardson varieties}
 
+A binary word $w$ of length $d-1$ indexes the degree-$d$ fundamental
+function $\gessel_w=\gessel_{d,\{i:w_i=1\}}$. We use a separate symbol
+$\epsilon$ in degree zero, with $\gessel_\epsilon=1$.
+
 For a binary word $s$, let $X_s$ be the associated toric Richardson variety
-in a Grassmannian.  The variety $X_s$ has a torus-invariant affine paving with
-cells indexed by the subwords of $s$, where subword means a not necessarily
-consecutive subsequence.  Its integral cohomology has the presentation
+in a Grassmannian. It has a torus-invariant affine paving with cells
+indexed by the subwords of $s$. We allow arbitrary subsequences,
+including the empty word, and count $\epsilon$ as a subword of every
+word. Let $I_s$ be the ideal generated by the fundamental
+functions $\gessel_w$ for words $w$ that are not subwords of $s$.
+The integral cohomology has the presentation
 \[
- H^*(X_s,\setZ) \cong
- \spaceQSym/(\gessel_w : w\text{ is not a subword of }s).
+ H^*(X_s,\setZ)\cong\spaceQSym/I_s.
 \]
 The fundamental function $\gessel_t$ is dual to the closure of the cell
 indexed by $t$
@@ -275,8 +275,8 @@ Adding these, and grouping the compositions by the partition they rearrange
 to as in the formula above,
 \begin{align*}
   \schurS_{31}
-  &=\qmonom_{31}+\qmonom_{13}+\qmonom_{22}\\
-  &\quad +2(\qmonom_{211}+\qmonom_{121}+\qmonom_{112})+3\qmonom_{1111}\\
+  &=\qmonom_{31}+\qmonom_{13}+\qmonom_{22}+3\qmonom_{1111}\\
+  &\quad +2(\qmonom_{211}+\qmonom_{121}+\qmonom_{112})\\
   &=\monomial_{31}+\monomial_{22}+2\monomial_{211}+3\monomial_{1111}.
 \end{align*}
 The coefficients $1,1,2,3$ are the Kostka numbers $K_{31,\mu}$, the numbers of
@@ -313,10 +313,11 @@ enriched monomial basis of $\spaceQSym$ from weighted posets
   PositiveIn & qmonom | BallantineDaughertyHicksMason2020 \\
 \end{polydata}
 
-There are two quasisymmetric refinements of the
-\hyperref[powerSum]{power-sum symmetric functions} introduced in
-\cite{BallantineDaughertyHicksMason2020}, denoted $\qPsi_\alpha$ and
-$\qPhi_\alpha$.
+The two families $\qPsi_\alpha$ and $\qPhi_\alpha$ of
+\cite{BallantineDaughertyHicksMason2020} refine the
+\hyperref[powerSum]{power-sum symmetric functions}. Both sum over
+coarsenings of $\alpha$. The difference lies in the weight of each
+block of parts that we merge.
 
 \name{Anthony Lazzeroni} introduces another powersum basis for
 quasisymmetric functions, defined by matrix fillings
@@ -331,42 +332,40 @@ cycle types with cycle compositions, and a special case attached to
 second immanants.
 
 
-Given a pair of compositions of $n$, $\alpha \leq \beta$, related by
-\begin{equation*}
- \alpha_{11} \alpha_{12} \dotsc \alpha_{1,i_1}|
- \alpha_{21} \alpha_{22} \dotsc \alpha_{2,i_2} | \dotsb |
- \alpha_{k1} \alpha_{k2} \dotsc \alpha_{k,i_k}
-\end{equation*}
-let 
-\begin{equation*}
-\pi(\alpha,\beta)
-\coloneqq
-\prod_{j=1}^k
-(\alpha_{j1})(\alpha_{j1}+\alpha_{j2})\dotsb
-(\alpha_{j1}+\alpha_{j2}+\dotsb +\alpha_{j,i_j}).
-\end{equation*}
-The \defin{quasisymmetric power sum}\label{quasisymmetricPowerSumPsi}
-$\qPsi_\alpha$ is defined as
-\begin{equation*}
-\qPsi_\alpha(\xvec)
-\coloneqq
-z_\alpha
-\sum_{\beta \geq \alpha}
-\frac{1}{\pi(\alpha,\beta)} \qmonom_\beta(\xvec).
-\end{equation*}
-For example,
-$\Psi_{231} =
-\frac{1}{10}\qmonom_6 +
-\frac{1}{4}\qmonom_{24}+
-\frac{3}{5}\qmonom_{51}+\qmonom_{231}$.
-It was shown in \cite{BallantineDaughertyHicksMason2020}
-that quasisymmetric power sums refine the usual power sums as
+Write $\alpha\leq\beta$ if we can obtain $\beta$ by adding adjacent
+parts of $\alpha$. Cut $\alpha$ into consecutive blocks
+$\gamma^{(1)},\dotsc,\gamma^{(k)}$ whose sums are $\beta_1,\dotsc,\beta_k$.
+For a block $\gamma=(c_1,\dotsc,c_r)$, multiply its partial sums,
 \[
-\powerSum_{\lambda}(\xvec) = \sum_{\alpha \sim \lambda}\qPsi_{\alpha}(\xvec).
+ \pi(\gamma)=\prod_{i=1}^r(c_1+\dotsb+c_i).
+\]
+Set $\pi(\alpha,\beta)=\prod_j\pi(\gamma^{(j)})$. With $z_\alpha$
+as in the \hyperref[qsymNSymDuality]{duality table}, the
+\defin{quasisymmetric power sum}\label{quasisymmetricPowerSumPsi}
+of the first kind is
+\[
+ \qPsi_\alpha(\xvec)=z_\alpha
+ \sum_{\beta\geq\alpha}\frac{\qmonom_\beta(\xvec)}{\pi(\alpha,\beta)}.
 \]
 
+\begin{example}
+\label{qPsiBlocks}
+For $\alpha=(2,3,1)$, we have $z_\alpha=6$. The cut $2,3\mid1$
+gives $\beta=(5,1)$ and denominator $(2\cdot5)\cdot1=10$.
+The four cuts give
+\begin{align*}
+ \qPsi_{231}&=\qmonom_{231}+\tfrac35\qmonom_{51}\\
+ &\quad+\tfrac14\qmonom_{24}+\tfrac1{10}\qmonom_6.
+\end{align*}
+\end{example}
 
-The $\qPsi_\alpha$ have a nice relationship with \hyperref[gesselQuasiPowerSum]{Gessel quasisymmetric functions}.
+Summing over the distinct rearrangements of a partition $\lambda$
+recovers the ordinary power sum \cite{BallantineDaughertyHicksMason2020},
+\[
+ \powerSum_\lambda(\xvec)=\sum_{\alpha\sim\lambda}\qPsi_\alpha(\xvec).
+\]
+See also the \hyperref[gesselQuasiPowerSum]{signed expansion of
+fundamental quasisymmetric functions} in this basis.
 
 \name{Seung-Il Choi}, \name{Young-Hun Kim}, and \name{Young-Tak Oh}
 \cite{ChoiKimOh2024} study quasisymmetric power-sum expansions through
@@ -393,6 +392,28 @@ $\qPsi$-expansions.
 \end{polydata}
 
 
+
+For the second kind, a block $\gamma=(c_1,\dotsc,c_r)$ contributes
+$\operatorname{sp}(\gamma)=r!\,c_1\dotsm c_r$ in place of its product
+of partial sums. Using the \hyperref[qPsi]{same cuts} of $\alpha$, set
+$\operatorname{sp}(\alpha,\beta)=\prod_j\operatorname{sp}(\gamma^{(j)})$.
+Then \cite[Sec.~3]{BallantineDaughertyHicksMason2020} gives
+\[
+ \qPhi_\alpha(\xvec)=z_\alpha
+ \sum_{\beta\geq\alpha}
+ \frac{\qmonom_\beta(\xvec)}{\operatorname{sp}(\alpha,\beta)}.
+\]
+
+\begin{example}
+\label{qPhiBlocks}
+For the cut $2,3\mid1$ in the \hyperref[qPsiBlocks]{preceding example},
+the new denominator is $(2!\cdot2\cdot3)\cdot1=12$. Either way of
+merging two adjacent parts gives the same denominator. Thus
+\begin{align*}
+ \qPhi_{231}&=\qmonom_{231}+\tfrac12\qmonom_{51}\\
+ &\quad+\tfrac12\qmonom_{24}+\tfrac16\qmonom_6.
+\end{align*}
+\end{example}
 
 \section[qRho]{Powersum quasisymmetric functions (p)}
 
@@ -436,25 +457,19 @@ $\sigma=\pi_i\dotsm\pi_j$ is a consecutive substring, then $\DES(\sigma)$ is
 obtained from $\DES(\pi)\cap\{i,\dotsc,j-1\}$ by subtracting $i-1$ from each
 position.
 
-For example, in the substring coalgebra for the descent statistic,
-\[
-\begin{aligned}
-\Delta([213]_{\DES})
-&= [\,]_{\DES}\otimes [213]_{\DES}
- + [2]_{\DES}\otimes [13]_{\DES} \\
-&\quad + [21]_{\DES}\otimes [3]_{\DES}
- + [213]_{\DES}\otimes [\,]_{\DES}.
-\end{aligned}
-\]
-Under the Hopf isomorphism $[ \pi]_{\DES}\mapsto
-\gessel_{\operatorname{comp}(\DES(\pi))}$, this becomes the usual coproduct
-\[
-\Delta(\gessel_{(1,2)})
-= 1\otimes\gessel_{(1,2)}
-  + \gessel_{(1)}\otimes\gessel_{(2)}
-  + \gessel_{(1,1)}\otimes\gessel_{(1)}
-  + \gessel_{(1,2)}\otimes 1.
-\]
+Write $[w]$ for the class of words with the same length and descent
+set as $w$, and $[\,]$ for the class of the empty word. Cutting $213$ in all four
+positions gives
+\begin{align*}
+ \Delta([213])&=[\,]\otimes[213]+[2]\otimes[13]\\
+ &\quad+[21]\otimes[3]+[213]\otimes[\,].
+\end{align*}
+The Hopf isomorphism sends $[\,]$ to $1$ and the class of a nonempty
+word $w$ to $\gessel_{|w|,\DES(w)}$. Thus we recover the coproduct
+\begin{align*}
+ \Delta(\gessel_{12})&=1\otimes\gessel_{12}+\gessel_1\otimes\gessel_2\\
+ &\quad+\gessel_{11}\otimes\gessel_1+\gessel_{12}\otimes1.
+\end{align*}
 \end{example*}
 
 \name{Nantel Bergeron}, \name{Kelvin Chan}, \name{Farhad Soltani}, and
@@ -480,21 +495,14 @@ where $R_{\alpha \beta}$ is the number of
 \[
  \gamma_1 | \gamma_2 | \dotsb | \gamma_k
 \]
-with the following two properties. The word
-\[
-\lambda_{\gamma_{11}}, \lambda_{\gamma_{12}},\dotsc,\;
-\lambda_{\gamma_{21}}, \lambda_{\gamma_{22}},\dotsc,\; \dotsc,
-\lambda_{\gamma_{k1}}, \lambda_{\gamma_{k2}},\dotsc,
-\]
-is equal to $\alpha$, and
-$
-\lambda_{\gamma_{i1}}+ \lambda_{\gamma_{i2}}+\dotsb = \beta_i
-$
-for all $i$. For example, if $\lambda = 322211$, then
-the set-partition $235|16|4$ contributes to $R_{\alpha \beta}$ where
-\[
-\alpha = (2,2,1,3,1,2), \qquad \beta = (5,4,2).
-\]
+of the positions of $\lambda$. Within each block, read the positions
+in increasing order and replace each position $i$ by $\lambda_i$.
+Concatenating the resulting words must give $\alpha$, and adding
+the entries in each block must give the successive parts of $\beta$.
+
+For example, if $\lambda=322211$, the ordered set partition
+$235\mid16\mid4$ gives $221\mid31\mid2$. It contributes to
+$R_{\alpha\beta}$ for $\alpha=(2,2,1,3,1,2)$ and $\beta=(5,4,2)$.
 The original article \cite{AliniaeifardWangWilligenburg2021x}
 uses the enumeration of certain matrices to define the $R_{\alpha \beta}$,
 but the above definition is equivalent to theirs.
@@ -505,7 +513,7 @@ The following table shows the monomial expansion of $\qRho_\alpha$.
 \begin{array}{ll}
 \toprule
 \alpha & \qRho_\alpha \\
- \bottomrule
+ \midrule
  4 & \qmonom_4 \\
  13 & \qmonom_{13} \\
  22 & \qmonom_4+2 \qmonom_{22} \\
@@ -513,8 +521,9 @@ The following table shows the monomial expansion of $\qRho_\alpha$.
  112 & \qmonom_{22}+2 \qmonom_{112} \\
  121 & 2 \qmonom_{13}+2 \qmonom_{121} \\
  211 & \qmonom_4+\qmonom_{22}+2 \qmonom_{31}+2 \qmonom_{211} \\
- 1111 & \qmonom_4+4 \qmonom_{13}+6 \qmonom_{22}+4 \qmonom_{31}+12 \qmonom_{112}+12
-   \qmonom_{121}+12 \qmonom_{211}+24 \qmonom_{1111} \\
+ 1111 & \qmonom_4+4\qmonom_{13}+6\qmonom_{22}+4\qmonom_{31}\\
+ & {}+12(\qmonom_{112}+\qmonom_{121}+\qmonom_{211})\\
+ & {}+24\qmonom_{1111}\\
  \bottomrule
 \end{array}
 \end{example*}
@@ -540,9 +549,10 @@ concrete self-duality map compatible with the bidendriform structure.
 
 For a labeled \hyperref[matroidDefinition]{matroid} $M$ on $[d]$, a map
 $f:[d]\longrightarrow\setZ_{>0}$ is \defin{$M$-generic} if $M$ has a unique
-maximum-weight basis.  Its chromatic word-quasisymmetric function is
+maximum-weight basis for the weights $f(i)$. Summing over these maps
+gives the chromatic word-quasisymmetric function
 \[
- \psi(M)=\sum_{f\text{ is }M\text{-generic}}
+ \psi(M)=\sum_f
  w_{f(1)}w_{f(2)}\dotsm w_{f(d)} \in \mathrm{WQSym}.
 \]
 This is a valuative Hopf-algebra morphism, and commutativization recovers the
@@ -559,21 +569,16 @@ upper bound is conjectured
 
 \section[standardQuasiInvolution]{Involutions on quasisymmetric functions}
 
-The \hyperref[standardInvolution]{standard involution on symmetric functions}
-that sends $\schurS_\lambda$ to $\schurS_{\lambda'}$
-can be extended to quasisymmetric functions by $\omega$.
-Two other useful involutions, $\rho$ and $\psi$, are also defined via the
-\hyperref[gessel]{Gessel quasisymmetric functions}
-\cite{LuotoMykytiukWilligenburg2013}:
-\[
-\omega \gessel_{n,S}(x)
-  = \gessel_{n,[n-1]\setminus (n-S)}(x), \qquad
-\rho \gessel_{n,S}(x)
-  = \gessel_{n,n-S}(x), \qquad
-\psi \gessel_{n,S}(x)
-  = \gessel_{n, [n-1]\setminus S}(x).
-\]
-Here, $n-S$ is the set $\{n-s : s \in S\}$.
+The \hyperref[standardInvolution]{standard involution}
+$\omega\schurS_\lambda=\schurS_{\lambda'}$ extends to $\spaceQSym$.
+We describe it and two other involutions on the
+\hyperref[gessel]{fundamental basis} \cite{LuotoMykytiukWilligenburg2013}.
+For $S\subseteq[n-1]$ put $n-S=\{n-s:s\in S\}$. Then
+\begin{align*}
+ \rho\gessel_{n,S}&=\gessel_{n,n-S},\\
+ \psi\gessel_{n,S}&=\gessel_{n,[n-1]\setminus S},\\
+ \omega\gessel_{n,S}&=\gessel_{n,[n-1]\setminus(n-S)}.
+\end{align*}
 Equivalently, $\rho\gessel_\alpha=\gessel_{\alpha^r}$, where $\alpha^r$
 is the reverse composition.
 The map $\omega$ restricts to the usual involution on $\spaceSym$, while

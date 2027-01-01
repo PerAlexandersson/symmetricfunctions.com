@@ -4,29 +4,84 @@
 
 \section[nonCommutativeShiftedSymmetricFunctions]{Non-commutative shifted symmetric functions}
 
-\name{Robert Laugwitz} and \name{Vladimir Retakh} introduce
-non-commutative analogues of \hyperref[shiftedSymmetricFunctionDefinition]{shifted symmetric functions}, such as power-sum,
-complete and elementary symmetric functions, and ribbon \hyperref[schurFunction]{Schur functions}
+We keep the ordered products in
+\hyperref[nonComFunctions]{noncommutative symmetric functions}
+and replace powers of a series variable by products of shifted factors.
+\name{Robert Laugwitz} and \name{Vladimir Retakh} use this construction
+to define complete, elementary and power-sum analogues of
+\hyperref[shiftedSymmetricFunctionDefinition]{shifted symmetric functions},
+as well as ribbon \hyperref[schurFunction]{Schur functions}
 \cite{LaugwitzRetakh2020}.
 
-The ring depends on a sequence of shift parameters $a=(a_i)_{i\in\setZ}$.
-The choice $a_i=0$ recovers the
-\hyperref[nonComFunctions]{noncommutative symmetric functions}, and
-$a_i=i-1$ gives a noncommutative analogue of the
+\subsection[nonComShiftedSeries]{Complete and elementary generators}
+
+Fix scalars $a=(a_i)_{i\in\setZ}$. The shifted complete functions
+$S_{1;a},S_{2;a},\dotsc$ freely generate an associative algebra.
+A composition $(p,q)$ indexes $S_{p;a}S_{q;a}$, with the factors
+in the indicated order. We take $t$ to commute with the generators.
+Write
+\[
+ (t\downarrow a)^k=\prod_{j=1}^k(t-a_j),
+ \qquad \widehat a_i=-a_{1-i}.
+\]
+The empty product is $1$. Set $S_{0;a}=\Lambda_{0;a}=1$ and form
+\begin{align*}
+ \sigma^a(t)&=\sum_{k\geq0}\frac{S_{k;a}}{(t\downarrow a)^k},\\
+ \lambda^{\widehat a}(t)&=\sum_{k\geq0}\frac{\Lambda_{k;a}}{(t\downarrow\widehat a)^k}.
+\end{align*}
+We determine the elementary generators $\Lambda_{k;a}$ successively
+by expanding the identity
+\[
+ \sigma^a(t)\lambda^{\widehat a}(-t)=1
+\]
+in powers of $t^{-1}$ \cite[Sec.~2.1]{LaugwitzRetakh2020}.
+
+For $a_i=0$ the denominators are $t^k$ and we recover
+\hyperref[nonComFunctions]{NSym}. For $a_i=i-1$ they are falling
+powers in the complete series, and $\widehat a_i=i$.
+This choice gives a noncommutative analogue of the
 \hyperref[schurShifted]{shifted symmetric functions} of
 \name{Andrei Okounkov} and \name{Grigori Olshanski}
 \cite[Ex.~2 and Ex.~5]{LaugwitzRetakh2020}.
-For equally spaced parameters, the generators can be realized as rational
-functions in noncommuting variables \cite[Thm.~51]{LaugwitzRetakh2020}.
-For $a_i=i-1$ and commuting variables, the complete homogeneous and
-elementary generators become the commutative shifted functions
-$h^*_k$ and $e^*_k$ \cite[Prop.~56]{LaugwitzRetakh2020}.
-As recalled in \cite[Sect.~1]{LaugwitzRetakh2020}, the commutative shifted
-symmetric functions describe the center of $U(\mathfrak{gl}_n)$ and
-normalized characters of symmetric groups.
-For the noncommutative analogue, the authors expect applications to the
-representation theory of the $0$-Hecke algebra
-\cite[Sect.~1.5]{LaugwitzRetakh2020}.
+
+\begin{example}[The first shifted correction]
+\label{nonComShiftedExample}
+Take $a_i=i-1$ and write $S_k^*,\Lambda_k^*$ for the two generators
+of index $k$. The terms of index $1$ in the two factors of the
+identity are
+\[
+ \frac{S_1^*}{t},\qquad -\frac{\Lambda_1^*}{t+1}.
+\]
+Comparing coefficients of $t^{-1}$ gives $\Lambda_1^*=S_1^*$.
+The second fraction also contributes $+\Lambda_1^*$ to the
+coefficient of $t^{-2}$. The terms of index $2$ have denominators
+$t(t-1)$ and $(t+1)(t+2)$, so
+\[
+ S_2^*-S_1^*\Lambda_1^*+\Lambda_1^*+\Lambda_2^*=0.
+\]
+We conclude that
+\[
+ \Lambda_2^*=(S_1^*)^2-S_2^*-S_1^*.
+\]
+The final linear term disappears in the unshifted formula.
+\end{example}
+
+\subsection[nonComShiftedSpecialization]{Commuting variables}
+
+For equally spaced parameters, the generators admit a realization as
+rational functions in noncommuting variables
+\cite[Thm.~51]{LaugwitzRetakh2020}. At $a_i=i-1$, making these
+variables commute sends $S_k^*$ to $h_k^*$ and $\Lambda_k^*$ to $e_k^*$
+\cite[Prop.~56]{LaugwitzRetakh2020}. In one variable $x$ we have
+$h_1^*=x$ and $h_2^*=x(x-1)$, so the example gives
+$e_2^*=x^2-x(x-1)-x=0$.
+
+Commutative shifted symmetric functions describe the center of
+$U(\mathfrak{gl}_n)$ and normalized characters of symmetric groups
+\cite[Sec.~1]{LaugwitzRetakh2020}. For the noncommutative analogue,
+the authors suggest applications to the representation theory of the
+\hyperref[zeroHeckeAlgebra]{$0$-Hecke algebra}
+\cite[Sec.~1.5]{LaugwitzRetakh2020}.
 
 \todo{Add examples showing where non-commutative shifted symmetric functions
 are used, once such applications appear.  As of November 2026, OpenAlex,
