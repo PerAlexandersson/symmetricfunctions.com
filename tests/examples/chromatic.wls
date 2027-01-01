@@ -40,5 +40,15 @@ If[Together[Total[probs]] =!= 1, Exit[1]];
 {p31, p4} = Cancel[(1+q+q^2) #]& /@ probs;
 add["triangle", area, <|"m211" -> m[g,{2,1,1}], "m1111" -> m[g,{1,1,1,1}],
     "e31" -> c31, "e4" -> c4, "p31" -> p31, "p4" -> p4|>];
+(* In two variables, isolate s33 from the middle monomial and its neighbor. *)
+star[0] = 1;
+star[r_Integer] := star[r] = Expand[Sum[(-1)^(r-j+1) Binomial[r,j] star[j]
+    Sum[x^i y^(r-j-i),{i,0,r-j}],{j,0,r-1}]];
+s33[f_] := Coefficient[Coefficient[Expand[f],x,3],y,3] -
+    Coefficient[Coefficient[Expand[f],x,4],y,2];
+part[d_] := Binomial[78,d] star[d];
+AppendTo[cases,<|"id" -> "star","input" -> {78,3},"values" -> <|
+    "products" -> {s33[star[3]^2],s33[star[2] star[4]]},
+    "s33" -> s33[part[3]^2-part[2] part[4]]|>|>];
 If[Export["wolfram.json", <|"version" -> $Version, "cases" -> cases|>, "RawJSON"] === $Failed, Exit[1]];
 Exit[0];

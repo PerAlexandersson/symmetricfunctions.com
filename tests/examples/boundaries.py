@@ -1,5 +1,7 @@
 """Check small examples that distinguish two conventions or hypotheses."""
 
+import re
+
 from .rendered import Page, match, polynomial
 
 CRATES = {"combinatoric-core": "combinatoric-core", "sym-poly-sym": "sym-poly/sym",
@@ -27,7 +29,7 @@ def domino(source):
     return {"id": "domino", "input": [3, 3], "values": {"inversions": inv, "spin": spin}}
 
 
-def extract(llt, matroids, flags, products, snakes):
+def extract(llt, matroids, flags, products, snakes, parking):
     cases = [domino(llt)]
     text = Page(matroids, None).after("whitneyNumbersSecondKind", "matricubes")
     require(text, r"1,26,26,26.", r"rank\(76.", r"W_{74}(M)^2\ltW_{73}(M)W_{75}(M)")
@@ -53,4 +55,18 @@ def extract(llt, matroids, flags, products, snakes):
     parts = [match(r"^\\schurS_\{(\d+)\}$", term)[0] for term in row.split("+")]
     support = sorted([int(char) for char in shape] for shape in parts)
     cases.append({"id": "skew", "input": [[4, 2, 1], [1]], "values": {"support": support}})
+
+    page = Page(parking, None)
+    text = page.after("conjParkingPolytopeMagic", "parkingMagicFourteen")
+    require(text, r"u_i=b_1+\dotsb+b_i-1", r"\mu_it^i(1+t)^{n-i}")
+    expansion, = match(r"\\mathfrak{X}_3\(3,2,2\)\\\)is\\\(([+t^\d]+)\.", text)
+    cases.append({"id": "parking3", "input": [3, 2, 2],
+                  "values": {"hStar": polynomial(expansion)}})
+    text = page.after("parkingMagicFourteen", "openProblemsPolymatroid")
+    require(text, r"n=14", r"b_i=1", r"b_6=b_{10}=287", r"b_6=188", r"b_{10}=228")
+    fractions = re.findall(r"\\mu_2=(-?)\\frac{(\d+)}{(\d+)}", text)
+    if len(fractions) != 2:
+        raise ValueError("expected two second magic coefficients")
+    for (key, pair), (sign, num, den) in zip([("chan", [287,287]), ("schubr", [188,228])], fractions):
+        cases.append({"id": key, "input": pair, "values": {"magic2": [int(sign + num), int(den)]}})
     return cases

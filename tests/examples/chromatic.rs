@@ -1,10 +1,11 @@
 //! Read the coefficients of the printed basis elements in ascending q-degree.
-use combinatoric_core::Graph;
+use combinatoric_core::{numeric::binomial_u128, Graph};
 use serde_json::json;
 use sym_poly_core::{Composition, Partition, UnivariatePolynomial};
 use sym_poly_qsym::q_chromatic_quasisymmetric_function;
 use sym_poly_sym::{
-    q_chromatic_symmetric_function, unicellular_llt_symmetric_function, SymmetricFunction,
+    graph_mobius_symmetric_function, q_chromatic_symmetric_function,
+    unicellular_llt_symmetric_function, SymmetricFunction,
 };
 
 type Poly = UnivariatePolynomial<i64>;
@@ -67,5 +68,19 @@ fn main() {
         "m211":coeff(&x,&[2,1,1]),"m1111":coeff(&x,&[1,1,1,1]),
         "e31":coeff(&e,&[3,1]),"e4":coeff(&e,&[4]),
         "p31":p31.coefficients(),"p4":p4.coefficients()}}));
+    // Only the component containing the center can have positive degree.
+    // Obtain its Schur coefficients from the full bond lattice on <=5 vertices.
+    let [two, three, four] = [2, 3, 4].map(|r| {
+        let edges: Vec<_> = (1..=r).map(|i| (0, i)).collect();
+        let star = Graph::new(r + 1, &edges);
+        graph_mobius_symmetric_function::<i64>(&star).unwrap()
+    });
+    let target = Partition::new(vec![3, 3]);
+    let square = three.multiply(&three).to_schur_basis().coefficient(&target);
+    let cross = two.multiply(&four).to_schur_basis().coefficient(&target);
+    let choose = |r| binomial_u128(78, r).unwrap() as i64;
+    let defect = choose(3).pow(2) * square - choose(2) * choose(4) * cross;
+    cases.push(json!({"id":"star","input":[78,3],"values":{
+        "products":[square,cross],"s33":defect}}));
     println!("{}", json!(cases));
 }

@@ -329,15 +329,17 @@ class ChromaticExamples(RelatedPages):
             (0, "q^2,", "q^3,", "fork.*M12"),
             (1, "t+2t^2+t^3", "t+3t^2+t^3", "triangle.*e31"),
             (1, r"\frac{t+t^2}{[3]_t}", r"\frac{t+t^3}{[3]_t}", "triangle.*p31"),
+            (3, "-38076038", "-38076037", "star.*s33"),
+            (3, r"37\binom m3", r"38\binom m3", "star.*products"),
             (2, r"2q\schurS_{21}+q^2", r"3q\schurS_{21}+q^2", "llt011.*s21"),
         ]:
             self.check_changed(page, token, replacement, field)
 
     def test_ascent_and_factorial_conventions(self):
-        path, triangle, llt = self.pages
+        path, triangle, llt, bond = self.pages
         for token in [r"(4-r)t", r"[4]_t!", r"(0,1,2,1)"]:
             with self.subTest(token=token), self.assertRaises(ValueError):
-                chromatic.extract(path, triangle.replace(token, ""), llt)
+                chromatic.extract(path, triangle.replace(token, ""), llt, bond)
 
 
 class BoundaryExamples(RelatedPages):
@@ -349,6 +351,9 @@ class BoundaryExamples(RelatedPages):
             (1, "52954525", "52954524", "larson.*whitney"),
             (2, r"-\key_{(1,0)}", r"+\key_{(1,0)}", "flag.*key"),
             (3, "2q^4+q^5+q^6", "3q^4+q^5+q^6", "almkvist.*counts"),
+            (5, "268t+661t", "268t+662t", "parking3.*hStar"),
+            (5, "8337823", "8337824", "chan.*magic2"),
+            (5, "50450400", "50450401", "schubr.*magic2"),
             (4, r"\schurS_{411}", r"\schurS_{33}", "skew.*support"),
         ]:
             self.check_changed(page, token, replacement, field)
@@ -446,6 +451,8 @@ class NonsymmetricExamples(unittest.TestCase):
             (1, r"(x_1x_2+q_1)(y_1+y_2)", r"(x_1x_2+q_1)(y_1+y_1)"),
             (2, r"x_1^2x_2^2x_3+x_1^2x_2^3", r"x_1^2x_2^2x_3+x_1^3x_2^2"),
             (3, r"\atom_{12}(z)=z_1z_2^2", r"\atom_{12}(z)=z_1^2z_2"),
+            (5, r"x_1+qA x_2", r"x_1+A x_2"),
+            (5, r"A=(1-t)/(1-qt)", r"A=(1-q)/(1-qt)"),
             (4, r"+\beta x_1^2x_2^2", r"+\beta x_1x_2^2"),
         ]:
             with self.subTest(page=index, term=old):

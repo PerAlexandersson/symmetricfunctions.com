@@ -47,7 +47,19 @@ def cauchy(text, quantum):
             "values": {"second": list(map(int, v)), "terms": sorted(result)}}
 
 
-def extract(schubert, variations, assaf, keys, lascoux):
+def basements(html):
+    text = Page(html, None).after("macdonaldEpermTwoBasements", "macdonaldEPermShape")
+    for fragment in [r"A=(1-t)/(1-qt)", r"(1-q)A\neq0", r"\mu=(2,1)", r"x_1x_2",
+                     r"R'_{\mu,\sigma}(q,t)"]:
+        if fragment not in text:
+            raise ValueError(f"missing basement formula {fragment}")
+    first, = match(r"\\macdonaldE\^\{\(1,2\)\}_\{\(1,0\)\}&=x_1\+([qA]+)x_2,", text)
+    second, = match(r"\\macdonaldE\^\{\(2,1\)\}_\{\(1,0\)\}&=x_2\+([qA]+)x_1\.", text)
+    return {"id": "basements", "input": [[1,0],[2,1]],
+            "values": {"rows": [["1", first], [second, "1"]]}}
+
+
+def extract(schubert, variations, assaf, keys, lascoux, permuted):
     ordinary = display(schubert, "schubertCauchyFormula")
     quantum = display(variations, "schubertQuantumDoubleCauchyIdentity")
     for text, formula in [
@@ -68,7 +80,7 @@ def extract(schubert, variations, assaf, keys, lascoux):
     las = match(r"\\lascoux\^\{\(\\beta\)\}_\{12\}=\\pi_1\^\{\(\\beta\)\}"
                 r"\(x_1\^2x_2\)=([^.]+)\.\\\]", display(lascoux, "lascoux12"))[0]
     return [
-        cauchy(ordinary, False), cauchy(quantum, True),
+        cauchy(ordinary, False), cauchy(quantum, True), basements(permuted),
         {"id": "lock", "input": [0, 2, 3], "values": {
             "terms": terms(expansion, ["x_1", "x_2", "x_3"]), "slide122": 0}},
         {"id": "key", "input": [1, 2], "values": {

@@ -30,7 +30,19 @@ cauchy[quantum_] := Module[{w = {2,3,1}, kernel, sum},
 
 a = {0,2,3}; b = {1,2};
 vars = Array[x, 3];
+(* Use the Knop-Sahi and basement operators, then clear denominators. *)
+mac[shape_,base_] := MacdonaldEPolynomial[shape,base,x,q,t];
+label[c_] := Which[
+    Together[c-1] === 0, "1",
+    Together[(1-q t)c - (1-t)] === 0, "A",
+    Together[(1-q t)c - q(1-t)] === 0, "qA",
+    True, Exit[1]];
+row[base_] := Module[{f = mac[{1,0},base]},
+    check[Together[mac[{2,1},base] - x[1] x[2] f] === 0];
+    label /@ (Coefficient[Expand[f], x[#]]& /@ {1,2})];
+rows = row /@ {{1,2},{2,1}};
 cases = {
+  <|"id" -> "basements", "input" -> {{1,0},{2,1}}, "values" -> <|"rows" -> rows|>|>,
   cauchy[False], cauchy[True],
   <|"id" -> "lock", "input" -> a, "values" -> <|
     "terms" -> support[LockPolynomial[a,x],vars],

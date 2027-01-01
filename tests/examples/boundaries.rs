@@ -34,6 +34,85 @@ fn whitney() -> [u128; 3] {
     result
 }
 
+// Chan, Lemma 2.2. Use D = lcm(1,...,14) to avoid rational roundoff.
+// The first two Ehrhart coefficients have scales D and D^2, respectively.
+fn parking_magic(sixth: i128, tenth: i128) -> [i128; 2] {
+    const D: i128 = 360360;
+    let choose = |n, k| binomial_u128(n, k).unwrap() as i128;
+    let mut b = [1; 14];
+    b[5] = sixth;
+    b[9] = tenth;
+    let mut w = [0; 15];
+    w[1] = b[0] - 1;
+    for k in 2..=14 {
+        for j in 0..=k - 2 {
+            w[k] += (-1i128).pow(j as u32) * choose(k - 2, j) * b[k - j - 1];
+        }
+    }
+    let mut h = [0; 15];
+    for i in 1..=14 {
+        h[i] = h[i - 1] + D / i as i128;
+    }
+    let mut first = 0;
+    let mut second = 0;
+    for k in 1..=14 {
+        let term = choose(14, k) * w[k];
+        first += term * h[k];
+        for a in 1..=k {
+            second += term * w[k] * h[a - 1] * (D / a as i128);
+        }
+        // Two distinct subsets of sizes k and l and union size u.
+        // Count unordered pairs using k <= l and halve only for k = l.
+        for l in k..=14 {
+            for u in l..=14.min(k + l) {
+                if k == u {
+                    continue;
+                }
+                let mut pairs = choose(14, k) * choose(k, k + l - u) * choose(14 - k, u - k);
+                if k == l {
+                    assert_eq!(pairs % 2, 0);
+                    pairs /= 2;
+                }
+                for a in 1..=k {
+                    second += pairs * w[k] * w[l] * h[l.min(u - a)] * (D / a as i128);
+                }
+            }
+        }
+    }
+    let num = second - 13 * first * D + choose(14, 2) * D * D;
+    let den = D * D;
+    let (mut a, mut b) = (num.abs(), den);
+    while b != 0 {
+        (a, b) = (b, a % b);
+    }
+    [num / a, den / a]
+}
+
+// Translate the lower bounds to zero. Test the singleton, pair and
+// full-set inequalities of the convex hull, then multiply by (1-t)^4.
+fn parking_three() -> [i64; 4] {
+    let mut result = [0; 4];
+    for m in 0..=3 {
+        let mut count = 0;
+        for i in 0..=6 * m {
+            for j in 0..=6 * m {
+                for k in 0..=6 * m {
+                    count += i64::from(
+                        i + j <= 10 * m
+                            && i + k <= 10 * m
+                            && j + k <= 10 * m
+                            && i + j + k <= 12 * m,
+                    );
+                }
+            }
+        }
+        for r in 0..=3 - m {
+            result[m + r] += count * [1, -4, 6, -4][r];
+        }
+    }
+    result
+}
+
 fn main() {
     // Enumerate the quotient fillings with a <= c. In reading order
     // the two comparisons a > b and b > c cannot both hold.
@@ -93,6 +172,9 @@ fn main() {
     println!(
         "{}",
         json!([
+            {"id":"parking3","input":[3,2,2],"values":{"hStar":parking_three()}},
+            {"id":"chan","input":[287,287],"values":{"magic2":parking_magic(287,287)}},
+            {"id":"schubr","input":[188,228],"values":{"magic2":parking_magic(188,228)}},
             {"id":"domino","input":[3,3],"values":{"inversions":inversions,"spin":spins}},
             {"id":"larson","input":[1,26,26,26],"values":{"whitney":whitney()}},
             {"id":"almkvist","input":[2,2],"values":{"counts":counts}},

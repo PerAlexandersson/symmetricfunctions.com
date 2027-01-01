@@ -70,6 +70,35 @@ fn support(p: Poly) -> Vec<Vec<u32>> {
     p.terms().keys().cloned().collect()
 }
 
+// The site uses English rows. Compute the two columns of coefficients
+// independently by non-attacking fillings and compare in Q(q,t).
+fn basements() -> Value {
+    use sym_poly_core::{qt_constant, qt_unit_monomial, QtRationalFunction};
+    use sym_poly_multipoly::permuted_basement_macdonald_filling_formula as macdonald;
+    let q = qt_unit_monomial::<i64>(1, 0);
+    let t = qt_unit_monomial::<i64>(0, 1);
+    let one = qt_constant(1);
+    let den = one.clone() - q.clone() * t.clone();
+    let a = one.clone() - t;
+    let names = [
+        ("1", QtRationalFunction::new(one.clone(), one)),
+        ("A", QtRationalFunction::new(a.clone(), den.clone())),
+        ("qA", QtRationalFunction::new(q * a, den)),
+    ];
+    let rows = [[1, 2], [2, 1]].map(|basement| {
+        let single = macdonald::<i64>(&[1, 0], &basement);
+        let shifted = macdonald::<i64>(&[2, 1], &basement);
+        assert_eq!(single.terms().len(), 2);
+        assert_eq!(shifted.terms().len(), 2);
+        [[1, 0], [0, 1]].map(|[i, j]| {
+            let c = single.coefficient(&[i, j]);
+            assert_eq!(c, shifted.coefficient(&[i + 1, j + 1]));
+            names.iter().find(|(_, v)| v == &c).unwrap().0
+        })
+    });
+    json!({"id":"basements","input":[[1,0],[2,1]],"values":{"rows":rows}})
+}
+
 fn main() {
     let a = [0, 2, 3];
     let b = [1, 2];
@@ -88,7 +117,7 @@ fn main() {
     println!(
         "{}",
         json!([
-            cauchy(false), cauchy(true),
+            cauchy(false), cauchy(true), basements(),
             {"id":"lock", "input":a, "values":{"terms":support(lock_polynomial(&a)),
                 "slide122":slide.coefficient(&[1,2,2])}},
             {"id":"key", "input":b, "values":{"terms":support(key_polynomial(&b)),

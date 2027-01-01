@@ -56,7 +56,7 @@ def triangle(elementary):
         "p31": polynomial(p31), "p4": polynomial(p4)}}
 
 
-def extract(chromatic, expansion, llt):
+def extract(chromatic, expansion, llt, bond):
     article = Page(chromatic)
     elementary = Page(expansion)
     all_colors = Page(llt)
@@ -85,4 +85,13 @@ def extract(chromatic, expansion, llt):
         cases.append({"id": "llt" + area, "input": list(map(int, area)), "values": {
             "s3": [1], "s21": polynomial(a.strip("()") or "1", "q"),
             "s111": polynomial(b or "1", "q")}})
+
+    text = Page(bond, None).after("weightedBondStar")
+    require(text, r"m=78", r"(\Psi_{S_m}|_3)^2-(\Psi_{S_m}|_2)(\Psi_{S_m}|_4)",
+            r"B_r=(-1)^rM_{S_r}", r"\schurS_{33}\)in",
+            r"\frac{m^2(m-1)^2(m-2)(77-m)}{72}")
+    a, b = match(r"&(\d+)\\binomm3\^\{\\!2\}-(\d+)\\binomm2\\binomm4", text)
+    defect, = match(r"\\\]is\\\((-?\d+)\.\\\)", text)
+    cases.append({"id": "star", "input": [78, 3],
+                  "values": {"products": [int(a), int(b)], "s33": int(defect)}})
     return cases
