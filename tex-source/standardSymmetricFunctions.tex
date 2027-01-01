@@ -157,6 +157,7 @@ separate page.
   Year     & ? \\
   Symbol   & $\monomial_\lambda(\xvec)$ \\
   Category & Elementary \\
+  DualTo & completeH | Macdonald1995 | pairing=Hall inner product \\
   RefinedBy & qmonom | Gessel1984 | proof=refinement \\
 \end{polydata}
 
@@ -228,6 +229,7 @@ for every partition $\mu$ of size divisible by $k$
   Year     & ? \\
   Symbol   & $\elementaryE_\lambda(\xvec)$ \\
   Category & Elementary \\
+  TransformsTo & completeH | Macdonald1995 | map=omega \\
   PositiveIn & monomial | Macdonald1995 \\
   PositiveIn & schurS | Sagan2001 \\
 \end{polydata}
@@ -277,6 +279,8 @@ Gårding cones and $k$-convex cones
   Symbol   & $\completeH_\lambda(\xvec)$ \\
   Category & Elementary \\
   PositiveIn & monomial | Macdonald1995 \\
+  DualTo & monomial | Macdonald1995 | pairing=Hall inner product \\
+  TransformsTo & elementaryE | Macdonald1995 | map=omega \\
   PositiveIn & powerSum | Macdonald1995 | semiring=QQ_nonnegative \\
   PositiveIn & schurS | Sagan2001 \\
 \end{polydata}
@@ -330,12 +334,19 @@ $K_{3211,322}=0$. Compare the
 \hyperref[schur421Determinants]{two Jacobi--Trudi determinants}.
 \end{example}
 
-\name{Alexander Heaton} and \name{Isabelle Shankar} give a sum-of-squares
-certificate showing that
-$\completeH_{(4,4)}-\completeH_{(5,2,1)}$ is nonnegative on the
-nonnegative orthant \cite{HeatonShankar2021}.  This disproves a conjecture
-that such nonnegativity for complete homogeneous symmetric functions should
-force dominance comparability, as happens for several other \hyperref[standardBasis]{standard bases}.
+\begin{example}[An inequality for normalized complete homogeneous functions]
+\label{completeNormalizedInequality}
+In three variables, put
+$H_\lambda(\xvec)=\completeH_\lambda(\xvec)/\completeH_\lambda(1,1,1)$.
+\name{Alexander Heaton} and \name{Isabelle Shankar} prove that
+$H_{44}(\xvec)\geq H_{521}(\xvec)$ for $x_1,x_2,x_3\geq0$
+by writing the difference as a sum of squares after replacing each
+$x_i$ by $x_i^2$ \cite[Thm.~2]{HeatonShankar2021}.
+The partitions are incomparable in \hyperref[dominanceOrder]{dominance order},
+since $4<5$ but $4+4>5+2$. Thus the inequality does not imply dominance.
+The normalization matters even at $(1,1,1)$, where
+$\completeH_{44}=15^2=225$ and $\completeH_{521}=21\cdot6\cdot3=378$.
+\end{example}
 
 \section[powerSum]{Power-sum symmetric functions}
 
@@ -349,47 +360,42 @@ force dominance comparability, as happens for several other \hyperref[standardBa
   Year     & ? \\
   Symbol   & $\powerSum_\lambda(\xvec)$ \\
   Category & Elementary \\
+  PositiveIn & monomial | EgeciogluRemmel1991 \\
   PositiveIn & qPsi | BallantineDaughertyHicksMason2020 \\
   PositiveIn & qPhi | BallantineDaughertyHicksMason2020 \\
 \end{polydata}
 
 
-The power-sum symmetric functions are defined as
+For $r\geq1$, the power sum $\powerSum_r$ adds the $r$th powers
+of the variables. We multiply one power sum for each part of $\lambda$.
+\begin{align*}
+ \powerSum_r(\xvec)&=\sum_i x_i^r=\monomial_{(r)}(\xvec),\\
+ \powerSum_\lambda&=\prod_{i=1}^{\length(\lambda)}\powerSum_{\lambda_i}.
+\end{align*}
+For example, $\powerSum_{21}=\monomial_{21}+\monomial_3$.
+The two factors can use different variables or the same variable.
+Summing the geometric series for each variable gives
 \[
-\powerSum_k(\xvec)
-=
-x_{1}^k + x_2^k + x_3^k + \dotsb
-= \monomial_{(k)}(\xvec),
-\qquad
-\powerSum_\lambda(\xvec)
-=
-\powerSum_{\lambda_1} \powerSum_{\lambda_2} \dotsm \powerSum_{\lambda_\ell}.
-\]
-The ordinary generating function for the individual power sums is
-\[
-  \sum_{k\geq 1} \powerSum_k(\xvec) z^{k-1}
-  =
-  \sum_i \frac{x_i}{1-x_i z}.
+  \sum_{r\geq1}\powerSum_r(\xvec)z^{r-1}=\sum_i\frac{x_i}{1-x_i z}.
 \]
 
-
-They serve as an orthogonal basis for the
-\hyperref[hallInnerProduct]{Hall inner product}.
-We have the following product expansions \cite[Ch.~I, (4.1) and (4.1')]{Macdonald1995}
-(see the \hyperref[prelimPartitionStatistics]{preliminaries} for the
-definition of $z_\lambda$):
+The power sums are orthogonal for the
+\hyperref[hallInnerProduct]{Hall inner product}. With the
+\hyperref[prelimPartitionStatistics]{usual factor $z_\lambda$}, we have
 \[
-\prod_{i,j\geq 1}(1-x_i y_j)^{-1}
-=
-\sum_{\lambda} z_\lambda^{-1}
-\powerSum_\lambda(\xvec)\powerSum_\lambda(\yvec).
+ \langle\powerSum_\lambda,\powerSum_\mu\rangle
+ =\delta_{\lambda\mu}z_\lambda.
 \]
-and
+The two Cauchy identities take the following form
+\cite[Ch.~I, (4.1) and (4.1')]{Macdonald1995}.
 \[
-\prod_{i,j\geq 1}(1+x_i y_j)
-=
-\sum_{\lambda} (-1)^{|\lambda|-\length(\lambda)} z_\lambda^{-1}
-\powerSum_\lambda(\xvec)\powerSum_\lambda(\yvec).
+ \prod_{i,j\geq1}(1-x_i y_j)^{-1}
+ =\sum_\lambda\frac{\powerSum_\lambda(\xvec)\powerSum_\lambda(\yvec)}{z_\lambda},
+\]
+\[
+ \prod_{i,j\geq1}(1+x_i y_j)
+ =\sum_\lambda\frac{(-1)^{|\lambda|-\length(\lambda)}}{z_\lambda}
+ \powerSum_\lambda(\xvec)\powerSum_\lambda(\yvec).
 \]
 
 \begin{lemma}
@@ -402,19 +408,13 @@ and
 \]
 \end{lemma}
 \begin{proof*}
-First note that
-\begin{align}
-\prod_{i,j,k\geq 1}(1+x_i y_j z_k)
-&=
-\prod_{k\geq 1} \prod_{i,j\geq 1}(1+x_i (y_j z_k)) \\
-&=
-\prod_{k\geq 1}
-\sum_{\lambda} (-1)^{|\lambda|-\length(\lambda)} z_\lambda^{-1}
-\powerSum_\lambda(\xvec)\powerSum_\lambda(\yvec z_k).
-\end{align}
-Now using that
-$\powerSum_\lambda(\yvec z_k) = z_k^{|\lambda|}\powerSum_\lambda(\yvec)$,
-we deduce the statement.
+Apply the second Cauchy identity with the alphabet of all products
+$y_jz_k$ in place of $\yvec$. For each $r\geq1$,
+\[
+ \sum_{j,k}(y_jz_k)^r
+ =\powerSum_r(\yvec)\powerSum_r(\zvec).
+\]
+Multiplying over the parts of $\lambda$ gives the result.
 \end{proof*}
 
 
@@ -503,10 +503,12 @@ $\forgotten_\lambda=\omega(\monomial_\lambda)$, where $\omega$ is the
 $(-1)^{|\lambda|-\length(\lambda)}$. With our convention,
 $\langle \forgotten_\lambda, \elementaryE_\mu \rangle = \delta_{\lambda \mu}$.
 
-This basis does not have as many applications as the other \hyperref[standardBasis]{standard bases}.
+At the two extremes, $\forgotten_{(k)}=(-1)^{k-1}\powerSum_k$ and
+$\forgotten_{1^k}=\completeH_k$, since $\monomial_{(k)}=\powerSum_k$
+and $\monomial_{1^k}=\elementaryE_k$.
 
-\name{Richard Stanley} gives the following monomial expansion, where
-$\lambda \vdash n$ has $\ell$ parts \cite[Ex.~7.9]{StanleyEC2}:
+For $\lambda\vdash n$ with $\ell$ parts, \name{Richard Stanley} gives
+the monomial expansion \cite[Ex.~7.9]{StanleyEC2}
 \begin{equation}
 (-1)^{n-\ell} \forgotten_\lambda(\xvec)
 =
@@ -519,6 +521,11 @@ of $(\lambda_1,\dotsc,\lambda_\ell)$ such that
  \{ \alpha_1+ \dotsb + \alpha_i : i \in [\ell] \} \supseteq
  \{ \mu_1+ \dotsb + \mu_j : j \in [\length(\mu)] \}.
 \]
+
+For example, the rearrangements $(2,1)$ and $(1,2)$ both have partial
+sum $3$, but only the first has partial sum $2$. Thus
+$-\forgotten_{21}=\monomial_{21}+2\monomial_3$.
+Compare the expansion of \hyperref[powerSum]{$\powerSum_{21}$}.
 
 For a disjoint union of stars with at least two leaves each, applying
 $\omega$ gives a short proof of
@@ -557,7 +564,8 @@ Another common identity is
 Note that $\sum_{\lambda \vdash n} 2^{\length(\lambda)} \monomial_{\lambda}(\xvec)$ is the
 \hyperref[schurQ]{Schur's Q function} $\schurQ_{(n)}(\xvec)$.
 
-Using the relation above,
+The monomial expansion of $\completeH_n=\forgotten_{1^n}$ gives
+the second identity below. Applying $\omega$ gives the first.
 \[
   \sum_{\lambda \vdash n} \forgotten_\lambda(\xvec) = \monomial_{1^n}(\xvec), \qquad
   \sum_{\lambda \vdash n} \monomial_\lambda(\xvec) = \forgotten_{1^n}(\xvec).
@@ -604,82 +612,76 @@ n\elementaryE_n & \elementaryE_{n-1} & \dotsc & & \elementaryE_1 &
 
 \subsection[standardSpecialization]{Principal specializations}
 
-Given a symmetric function $f$, we define the following
-\defin{principal specializations}\label{principalSpecialization}:
+For an alphabet of size $k$, the
+\defin{principal specialization}\label{principalSpecialization} is
 \[
-\princSpec_k^q(f) = f(1,q,q^2,\dotsc,q^{k-1})
-\qquad
-\princSpec_k^1(f) = f(\underbrace{1,1,\dotsc,1}_k)
-\qquad
-\princSpec(f) = f(1,q,q^2,\dotsc)
+ \princSpec_k^q(f)=f(1,q,q^2,\dotsc,q^{k-1}).
 \]
-The last specialization is a formal power series,
-and is called the \defin{stable principal specialization}\label{stablePrincipalSpecialization}.
+At $q=1$ this gives $\princSpec_k^1(f)=f(1^k)$, where $1^k$ denotes
+$k$ ones. The \defin{stable principal specialization}\label{stablePrincipalSpecialization}
+$\princSpec(f)=f(1,q,q^2,\dotsc)$ is a formal power series in $q$.
 
-\begin{example*}[Small example]
-For example, consider $\powerSum_1(\xvec)=x_1+x_2+x_3+\dotsb$.
-The stable principal specialization is
+\begin{example*}[A geometric series for each power sum]
+For $r\geq1$ we have
 \[
-\powerSum_1(1,q,q^2,\dotsc) = 1+q+q^2+\dotsb = \frac{1}{1-q}.
+ \powerSum_r(1,q,q^2,\dotsc)=1+q^r+q^{2r}+\dotsb=\frac{1}{1-q^r}.
 \]
-In a similar manner, with $\powerSum_k(\xvec)=x_1^k + x_2^k + x_3^k + \dotsb$, we find that
-\[
-\powerSum_k(1,q,q^2,\dotsc) = 1+q^k+q^{2k}+\dotsb = \frac{1}{1-q^k}.
-\]
-Since every symmetric function $f$ can be expressed in terms of power-sum symmetric functions,
-this gives one possible way for computing $\princSpec(f)$.
+Since the power sums form a basis over $\setQ$, we can compute
+$\princSpec(f)$ by expanding $f$ in that basis.
 \end{example*}
 
-Let $\lambda$ be a partition of $n$ with $\ell$ parts, and let $m_i$ be the
-number of parts of size $i$.  We use the notation of rising and \hyperref[fallingFactorialDefinition]{falling
-factorials}.
-\begin{itemize}
-\item
-$\princSpec_k^1(\monomial_\lambda) = \frac{(k)_{\ell}}{m_1!m_2!\dotsm m_\ell!}$
+Let $\lambda\vdash n$ have $\ell$ parts and let $m_i$ count its parts
+of size $i$. Put $d_\lambda=\prod_{i\geq1}m_i!$, the factor in the
+\hyperref[augmentedMonomial]{augmented monomial} normalization.
+For $\monomial_\lambda$ we choose $\ell$ variables and distribute the
+parts among them in $\ell!/d_\lambda$ distinct orders. For
+$(-1)^{n-\ell}\forgotten_\lambda$, the
+\hyperref[forgotten]{monomial expansion} allows successive
+parts to use the same variable. Thus we choose a multiset
+of $\ell$ variables instead. The five specializations are
+\begin{align*}
+ \princSpec_k^1(\monomial_\lambda)
+  &=\frac{\ell!}{d_\lambda}\binom{k}{\ell},\\
+ \princSpec_k^1(\forgotten_\lambda)
+  &=(-1)^{n-\ell}\frac{\ell!}{d_\lambda}\binom{k+\ell-1}{\ell},\\
+ \princSpec_k^1(\powerSum_\lambda)&=k^\ell,\\
+ \princSpec_k^1(\completeH_\lambda)&=\prod_{j=1}^\ell\binom{k+\lambda_j-1}{\lambda_j},\\
+ \princSpec_k^1(\elementaryE_\lambda)&=\prod_{j=1}^\ell\binom{k}{\lambda_j}.
+\end{align*}
+For related specialization formulas, see \cite{Rosas2002}.
 
-\item
-$\princSpec_k^1(\powerSum_\lambda) = k^{\ell}$
-
-\item
-$\princSpec_k^1(\forgotten_\lambda) = (-1)^{n-\ell}\frac{(k)^{\ell}}{m_1!m_2!\dotsm m_\ell!}$
-
-\item
-$\princSpec_k^1(\completeH_\lambda) = \prod_{j=1}^\ell \frac{(k)^{\lambda_j}}{\lambda_j!}$
-
-\item
-$\princSpec_k^1(\elementaryE_\lambda) = \prod_{j=1}^\ell \frac{(k)_{\lambda_j}}{\lambda_j!}$
-\end{itemize}
-
-We also have
+\begin{example}[Repeated parts]
+\label{standardSpecialization441}
+Take $\lambda=(4,4,1)$ and $k=4$. Although $\ell=3$, the factor
+$d_\lambda$ includes $m_4!=2!$. There are three distinct orders of
+the parts. We choose a set of three variables in $\binom{4}{3}=4$
+ways or a multiset in $\binom{6}{3}=20$ ways. Hence
 \[
-\princSpec_k^q( \elementaryE_n ) = q^{\binom{n}{2}} \qbinom{k}{n}_q, \qquad
-\princSpec_k^q( \completeH_n )  =  \qbinom{n+k-1}{n}_q \qquad
-\princSpec_k^q( \powerSum_n )  =  \frac{1-q^{kn}}{1-q^n}.
+ \monomial_{441}(1^4)=12,\quad
+ \forgotten_{441}(1^4)=60.
 \]
+For the three multiplicative bases, we obtain
+\begin{align*}
+ \powerSum_{441}(1^4)&=4^3=64,\\
+ \completeH_{441}(1^4)&=35^2\cdot4=4900,\\
+ \elementaryE_{441}(1^4)&=1^2\cdot4=4.
+\end{align*}
+\end{example}
 
-For reference and proofs, see e.g. \cite{Rosas2002}.
-\emph{Warning!} Note that \name{Mercedes Rosas} uses the non-standard notation
-$|\lambda|=m_1!m_2!\dotsm m_\ell!$.
-
-We also have the following stable principal specializations,
-see \cite[p.~303]{StanleyEC2} for details.
-
-\begin{itemize}
-\item
-$\princSpec(\powerSum_\lambda) = \prod_{j=1}^\ell \frac{1}{1-q^{\lambda_j}} $
-
-\item
-$\princSpec(\completeH_\lambda)
-=
-\prod_{j=1}^\ell \frac{1}{(1-q)(1-q^2)\dotsm (1-q^{\lambda_j})} $
-
-\item
-$\princSpec(\elementaryE_\lambda)
-=
-\prod_{j=1}^\ell
-\frac{q^{\binom{\lambda_j}{2}}}{(1-q)(1-q^2)\dotsm (1-q^{\lambda_j})} $
-
-\end{itemize}
+For general $q$ the one-part specializations are
+\begin{align*}
+ \princSpec_k^q(\elementaryE_n)&=q^{\binom{n}{2}}\qbinom{k}{n}_q,\\
+ \princSpec_k^q(\completeH_n)&=\qbinom{n+k-1}{n}_q,\\
+ \princSpec_k^q(\powerSum_n)&=\frac{1-q^{kn}}{1-q^n}\qquad(n\geq1).
+\end{align*}
+Passing to the limit coefficientwise and multiplying over the parts
+of $\lambda$ gives \cite[p.~303]{StanleyEC2}
+\begin{align*}
+ \princSpec(\powerSum_\lambda)&=\prod_{j=1}^\ell\frac{1}{1-q^{\lambda_j}},\\
+ \princSpec(\completeH_\lambda)&=\prod_{j=1}^\ell\prod_{i=1}^{\lambda_j}\frac{1}{1-q^i},\\
+ \princSpec(\elementaryE_\lambda)&=q^{\sum_j\binom{\lambda_j}{2}}
+ \princSpec(\completeH_\lambda).
+\end{align*}
 
 \name{Cormac O'Sullivan} studies the combinatorics involving the elementary,
 power-sum, and complete homogeneous polynomials \cite{OSullivan2022x}, where
@@ -750,19 +752,21 @@ signed combinatorial interpretations for many integral constants in algebraic
 combinatorics, including structure constants and transition coefficients for
 standard symmetric and quasisymmetric bases \cite{PakRobichaux2024x}.
 
-In the table below, we show the coefficients in the expansion
-\[
-\mathrm{v}_\lambda = \sum_{\mu} c_{\lambda \mu} \mathrm{u}_\mu,
-\]
-for different choices of bases $\{\mathrm{v}_\lambda\}$ and $\{\mathrm{u}_\lambda\}$.
+Read each column as an expansion of the function at the top.
+The entry in row $\mathrm{u}_\mu$ and column $\mathrm{v}_\lambda$
+is the coefficient of $\mathrm{u}_\mu$ in $\mathrm{v}_\lambda$.
+Here $\lambda,\mu\vdash n$, $I$ denotes $\delta_{\lambda\mu}$, and
+$K_{\lambda,\mu}$ counts tableaux of shape $\lambda$ and weight $\mu$.
+For instance, the \hyperref[standardBases421]{example of shape $(4,2,1)$}
+gives $K_{421,322}=2$ in row $\schurS_{421}$ and column $\completeH_{322}$.
 
 \begin{array}{llllll}
 \toprule
  \; & \completeH_\lambda & \elementaryE_\lambda & \schurS_\lambda & \powerSum_\lambda & \monomial_\lambda  \\
 \midrule
-\completeH_\mu & I & (-1)^{n-\length(\mu)}|B_{\mu,\lambda}| & (K_{\lambda,\mu})^{-1} & (-1)^{\length(\mu)-\length(\lambda)}w(B_{\mu,\lambda}) & (IM_{\lambda,\mu})^{-1} \\
-\elementaryE_\mu & (-1)^{n-\length(\mu)}|B_{\mu,\lambda}| & I & (K_{\lambda',\mu})^{-1} & (-1)^{n-\length(\mu)}w(B_{\mu,\lambda}) & (BM_{\lambda,\mu})^{-1} \\
-\schurS_\mu & K_{\lambda,\mu} & K_{\lambda',\mu} & I & \chi_{\mu,\lambda} & (K_{\lambda,\mu})^{-1} \\
+\completeH_\mu & I & (-1)^{n-\length(\mu)}|B_{\mu,\lambda}| & (K^{-1})_{\mu,\lambda} & (-1)^{\length(\mu)-\length(\lambda)}w(B_{\mu,\lambda}) & (IM^{-1})_{\mu,\lambda} \\
+\elementaryE_\mu & (-1)^{n-\length(\mu)}|B_{\mu,\lambda}| & I & (K^{-1})_{\mu,\lambda'} & (-1)^{n-\length(\mu)}w(B_{\mu,\lambda}) & (BM^{-1})_{\mu,\lambda} \\
+\schurS_\mu & K_{\mu,\lambda} & K_{\mu',\lambda} & I & \chi_{\mu,\lambda} & (K^{-1})_{\lambda,\mu} \\
 \powerSum_\mu & |OB_{\mu,\lambda}|/z_\mu & (-1)^{n-\length(\mu)}|OB_{\mu,\lambda}|/z_\mu & \chi_{\lambda,\mu}/z_\mu & I & (-1)^{\length(\mu)-\length(\lambda)}w(B_{\lambda,\mu})/z_\mu  \\
 \monomial_\mu & IM_{\lambda,\mu} &  BM_{\lambda,\mu} & K_{\lambda,\mu} & |OB_{\lambda,\mu}| & I  \\
 \bottomrule
@@ -774,7 +778,7 @@ $\lambda$ and column sums given by $\mu$.  Similarly, $IM_{\lambda,\mu}$ is
 the number of nonnegative integer matrices with row sums given by $\lambda$
 and column sums given by $\mu$.
 Combinatorial interpretations for computing the matrices
-$(IM_{\lambda,\mu})^{-1}$ and $(BM_{\lambda,\mu})^{-1}$ are given in
+the entries of $IM^{-1}$ and $BM^{-1}$ are given in
 \cite{KulikauskasRemmel2006}.
 
 
@@ -782,10 +786,14 @@ The coefficient $\chi_{\lambda,\mu}$ is a character value, and can be computed
 using the \hyperref[schurMurnaghanNakayama]{Murnaghan--Nakayama rule}.
 
 
-The coefficients $B_{\mu,\lambda}$ and $OB_{\mu,\lambda}$ may be computed by
-counting certain \defin{brick tabloids}\label{brickTabloid}, see
+A \defin{brick tabloid}\label{brickTabloid} in $B_{\mu,\lambda}$
+tiles the rows of the diagram of $\lambda$ by horizontal bricks whose
+lengths are the parts of $\mu$. Bricks of equal length are indistinguishable.
+The weight of a tiling is the product of the lengths of the rightmost
+bricks in its rows, and $w(B_{\mu,\lambda})$ is the sum of these weights.
+For $OB_{\mu,\lambda}$, label the bricks by their indices in $\mu$
+and require the labels to increase along each row
 \cite{EgeciogluRemmel1991}.
-
 
 \subsection[kostkaInverseModel]{Model for inverse Kostka coefficients}
 
@@ -853,7 +861,11 @@ step.  Thus $(K^{-1})_{866431,7753222}=(-1)^4=1$, giving
 
 \begin{example*}[The inverse Kostka matrix for $n=4$]
 
-The inverse Kostka matrix for $n=4$ is the $5\times 5$-transition matrix below:
+\label{standardTransitionFour}
+The column vector of Schur functions is $(K^{-1})^{\mathsf T}$ times
+the column vector of complete homogeneous functions. Indeed, the
+coefficient of $\completeH_\mu$ in $\schurS_\lambda$ is
+$(K^{-1})_{\mu,\lambda}$. For $n=4$ this gives
 \[
 \begin{pmatrix}
 \schurS_{4} \\
@@ -878,8 +890,8 @@ The inverse Kostka matrix for $n=4$ is the $5\times 5$-transition matrix below:
 \completeH_{1111} \\
 \end{pmatrix}.
 \]
-The rows and columns are indexed by the partitions of $4$ in lexicographic order:
-$(4), (3,1), (2,2), (2,1,1), (1,1,1,1)$.
+Both indices run through the partitions of $4$ in decreasing lexicographic order,
+$(4)$, $(3,1)$, $(2,2)$, $(2,1,1)$ and $(1,1,1,1)$.
 For example,
 $\schurS_{31} = (-1)\completeH_{4} + \completeH_{31}$.
 
@@ -891,8 +903,8 @@ $\schurS_{31} = (-1)\completeH_{4} + \completeH_{31}$.
 \end{figure}
 
 
-By applying the $\omega$ involution, we get the transition matrix
-from the Schur basis to the elementary basis:
+Applying $\omega$ conjugates the Schur index and leaves the product
+index unchanged. Reordering the rows gives
 \[
 \begin{pmatrix}
 \schurS_{4} \\

@@ -99,6 +99,19 @@ class SchurExample(unittest.TestCase):
         with self.assertRaises(ValueError):
             schur.extract(self.page, wrong)
 
+    def test_standard_specializations_and_transitions(self):
+        for old, new, detail in [
+                (r"\cdot3=378", r"\cdot3=377", "normalization.*denominators"),
+                (r"\forgotten_{441}(1^4)=60", r"\forgotten_{441}(1^4)=120",
+                 "repeated.*specializations"),
+                ("1 &amp; -3 &amp; 1", "1 &amp; -2 &amp; 1", "degree4.*values.h")]:
+            with self.subTest(old=old):
+                wrong = self.other.replace(old, new, 1)
+                self.assertNotEqual(wrong, self.other)
+                rows = schur.extract(self.page, wrong)
+                with self.assertRaisesRegex(ValueError, detail):
+                    compare({"printed": rows, "reviewed": self.fixture["cases"]}, self.fixture)
+
     def test_wrong_tableau(self):
         prefix, section = self.page.split('id="schur421"', 1)
         wrong = section.replace("$1 $", "$2 $", 1)

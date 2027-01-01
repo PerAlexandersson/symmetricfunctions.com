@@ -1,6 +1,8 @@
 """Read the paired shapes, tableaux and basis coefficients from two pages."""
 
 
+import re
+
 from .rendered import Page, match
 
 CRATES = {"sym-poly-core": "sym-poly/core", "sym-poly-sym": "sym-poly/sym"}
@@ -17,11 +19,41 @@ def indices(text, function, shape):
     return [[index(entry) for entry in row.split("&")] for row in body.split(r"\\")]
 
 
+def degree_four(page):
+    text = page.after("standardTransitionFour", "inverseKostkaCancellation")
+    blocks = re.findall(r"\\begin\{pmatrix\}(.*?)\\end\{pmatrix\}", text)
+    if len(blocks) != 6:
+        raise ValueError("expected two matrix equations")
+    parts = [[4], [3, 1], [2, 2], [2, 1, 1], [1, 1, 1, 1]]
+    values = {}
+    for offset, key, symbol in [(0, "h", "completeH"), (3, "e", "elementaryE")]:
+        for i, basis in [(offset, "schurS"), (offset + 2, symbol)]:
+            expected = "".join("\\" + basis + "_{" + "".join(map(str, p)) + r"}\\" for p in parts)
+            if blocks[i] != expected:
+                raise ValueError(f"wrong order of {basis} indices")
+        values[key] = [[int(c) for c in row.split("&")]
+                       for row in blocks[offset + 1].removesuffix(r"\\").split(r"\\")]
+    return {"id": "degree4", "input": parts, "values": values}
+
+
+def specializations(page):
+    text = page.after("standardSpecialization441", "jacobiStirlingSpecializations")
+    shape = list(map(int, match(r"\\lambda=\(([\d,]+)\)", text)[0].split(",")))
+    size = int(match(r"\\\(k=(\d+)\.", text)[0])
+    index = "".join(map(str, shape))
+    values = []
+    for name in ("monomial", "forgotten", "powerSum", "completeH", "elementaryE"):
+        start = re.escape("\\" + name + "_{" + index + "}(1^" + str(size) + ")")
+        values.append(int(match(start + r"&?=(?:[^.,=]+=)?(-?\d+)[.,]", text)[0]))
+    return {"id": "repeated", "input": [shape, size], "values": {"specializations": values}}
+
+
 def extract(source, standard):
     page = Page(source)
     intro = page.after("schur421", "schur421Determinants")
     formulas = page.after("schur421Determinants", "schurSpecializations")
-    example = Page(standard).after("standardBases421", "powerSum")
+    bases = Page(standard)
+    example = bases.after("standardBases421", "powerSum")
     shape = match(r"\\lambda=\(([\d,]+)\)", intro)[0].split(",")
     dual = match(r"\\lambda'=\(([\d,]+)\)", intro)[0].split(",")
     key = "".join(shape)
@@ -48,6 +80,11 @@ def extract(source, standard):
     matrix = indices(formulas, "completeH", key)
     if matrix != indices(formulas, "elementaryE", conjugate):
         raise ValueError("the two Jacobi–Trudi determinants use different indices")
+    denominators = match(r"\\completeH_\{44\}=15\^2=(\d+)\\\)and"
+                         r"\\\(\\completeH_\{521\}=21\\cdot6\\cdot3=(\d+)", example)
     return [{"id": key, "input": [list(map(int, shape)), list(map(int, weight))],
              "values": {"conjugate": list(map(int, dual)), "tableaux": tableaux,
-                        "kostka": kostka, "hall": hall, "indices": matrix}}]
+                        "kostka": kostka, "hall": hall, "indices": matrix}},
+            {"id": "normalization", "input": [[4, 4], [5, 2, 1], 3],
+             "values": {"denominators": list(map(int, denominators))}},
+            specializations(bases), degree_four(bases)]

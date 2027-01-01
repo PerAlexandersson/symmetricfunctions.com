@@ -40,12 +40,53 @@ fn main() {
                 .collect()
         })
         .collect();
+    let repeated = Partition::new(vec![4, 4, 1]);
+    let specializations = [
+        Sym::<i64>::monomial(repeated.clone()),
+        Sym::forgotten(repeated.clone()),
+        Sym::power_sum(repeated.clone()),
+        Sym::complete_homogeneous(repeated.clone()),
+        Sym::elementary(repeated.clone()),
+    ]
+    .map(|f| f.principal_specialization(4).iter().sum::<i64>());
+    let shapes = [Partition::new(vec![4, 4]), Partition::new(vec![5, 2, 1])];
+    let denominators = shapes.each_ref().map(|p| {
+        Sym::<i64>::complete_homogeneous(p.clone())
+            .principal_specialization(3)
+            .iter()
+            .sum::<i64>()
+    });
+
+    // Each row is a Schur function, with columns in the indicated product basis.
+    let parts: Vec<_> = [vec![4], vec![3, 1], vec![2, 2], vec![2, 1, 1], vec![1; 4]]
+        .into_iter()
+        .map(Partition::new)
+        .collect();
+    let matrix = |convert: fn(&Sym<i64>) -> Sym<i64>| {
+        parts
+            .iter()
+            .map(|p| {
+                let row = convert(&Sym::schur(p.clone()));
+                parts.iter().map(|q| row.coefficient(q)).collect::<Vec<_>>()
+            })
+            .collect::<Vec<_>>()
+    };
     println!(
         "{}",
         json!([{
             "id": "421", "input": [shape.parts(), weight.parts()],
             "values": {"conjugate": dual.parts(), "tableaux": tableaux,
                        "kostka": kostka, "hall": hall, "indices": indices}
+        }, {
+            "id": "normalization", "input": [shapes[0].parts(), shapes[1].parts(), 3],
+            "values": {"denominators": denominators}
+        }, {
+            "id": "repeated", "input": [repeated.parts(), 4],
+            "values": {"specializations": specializations}
+        }, {
+            "id": "degree4", "input": parts.iter().map(Partition::parts).collect::<Vec<_>>(),
+            "values": {"h": matrix(Sym::to_complete_homogeneous_basis),
+                       "e": matrix(Sym::to_elementary_basis)}
         }])
     );
 }

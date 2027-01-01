@@ -77,8 +77,10 @@ python3 -B tests/check_examples.py --www "$WWW_DIR" --regenerate \
   --scratch "$SCRATCH" --suite dyck
 ```
 
-Use `--suite schur` for the tableaux of shape $(4,2,1)$ and `--suite tableaux`
-for promotion, evacuation and RSK. The `--suite deformations` option compares
+Use `--suite schur` for the tableaux of shape $(4,2,1)$, the Heaton–Shankar
+normalization factors, the five specializations at $(4,4,1)$ and both
+degree-four Schur transition matrices. Use `--suite tableaux` for
+promotion, evacuation and RSK. The `--suite deformations` option compares
 the same shape in the Hall–Littlewood, Jack and two Macdonald articles.
 It also distinguishes the two Hall–Littlewood normalizations at $(2,1)$
 and the monic and integral Macdonald forms at $(1)$. For the pair
