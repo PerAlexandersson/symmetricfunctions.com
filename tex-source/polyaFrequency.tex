@@ -467,10 +467,19 @@ the same recurrence for \(n\geq2\),
 These polynomials occur as \(h^*\)-polynomials of regular snake posets.
 \end{example*}
 
-The Delannoy network has two translation symmetries. To see which
-one we need, put the row index \(n\) on the horizontal axis and the
-column index \(j\) on the vertical axis. We can study both the path
-matrix and the Toeplitz matrix of a row by translating paths vertically.
+The Delannoy network has two translation symmetries. Which one gives
+the Pólya frequency property for rows? Following \name{Francesco Brenti},
+we put the row index \(n\) on the horizontal axis and the column index
+\(j\) on the vertical axis. Write \(P(u,v)\) for the total weight of
+paths from \(u\) to \(v\). Brenti calls the network weakly \(y\)-invariant if
+\[
+  P((0,i),(n,j))=P((0,0),(n,j-i))
+\]
+for \(n\geq0\) and \(0\leq i\leq j\)
+\cite[Eq.~(28), Thm.~4.1 and Cor.~4.2]{Brenti1995}.
+In the following theorem, vertical translation preserves each step and
+its weight, so we get this identity by translating the paths themselves.
+Brenti uses “totally positive” for what we call totally non-negative.
 
 \begin{theorem}[Vertically invariant planar paths]\label{thm:brenti}
 Fix a finite set of nonzero steps with non-negative integer coordinates.
@@ -509,9 +518,8 @@ The claim about zeros follows from the
 
 \begin{example*}[Brenti's recurrence]
 \label{brentiPathRecurrence}
-We use the formulation of Brenti's result \cite{Brenti1995} in
-\cite[Eq.~(1.5) and Cor.~7.2]{CuiZhu2023x}. For an integer \(t\geq1\),
-take steps \((1,0)\), \((t,1)\) and \((t+1,1)\) with respective weights
+Following Brenti \cite[Thm.~4.3, Eq.~(31)]{Brenti1995}, fix an integer
+\(t\geq0\). Take steps \((1,0)\), \((t,1)\) and \((t+1,1)\) with weights
 \(x_n,z_n,y_n\) when the step ends at horizontal coordinate \(n\).
 The three possible last steps give
 \[
@@ -523,13 +531,21 @@ The three possible last steps give
 \]
 for \(n+j>0\), with \(M_{0,0}=1\) and zero entries at negative indices.
 
-Cui and Zhu draw the endpoint as \((j,n)\). Their height \(n\) is
-our horizontal coordinate, so the weights permit both translations
-in the proof. The network is planar since the two rising steps
+The network is planar since the two rising steps
 differ in horizontal length by one. Within a strip of height one,
 their horizontal order therefore cannot reverse. The path argument
 also works with indeterminates. Each minor is a sum of products of
-weights of disjoint paths and has non-negative coefficients.
+weights of disjoint paths and has non-negative coefficients. This
+holds for both \(M\) and the Toeplitz matrix of each row.
+
+For \(t\geq1\), every rise advances at least \(t\) units to the right,
+so \(M_{n,j}=0\) for \(tj>n\). When \(t=0\), a rise can be vertical.
+Even row zero can have infinite support, since \(M_{0,j}=z_0^j\).
+
+Cui and Zhu draw the endpoint as \((j,n)\)
+\cite[Eq.~(1.5) and Cor.~7.2]{CuiZhu2023x}. Their height \(n\) is
+our horizontal coordinate. Thus their weights also stay fixed when
+we translate paths in the \(j\)-direction.
 \end{example*}
 
 \begin{example*}[Why the height matters]
