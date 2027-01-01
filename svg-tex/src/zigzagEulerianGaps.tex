@@ -1,0 +1,17 @@
+\documentclass[tikz,border=2pt]{standalone}
+\definecolor{rootblue}{RGB}{40,114,200}
+\begin{document}
+\begin{tikzpicture}[x=1.05cm,y=1cm,line cap=round]
+  \draw[line width=.75pt] (0,0)--(8,0);
+  \foreach \x/\lab/\sgn in {0/{-1}/+,1.5/{u_1}/-,4/{u_2}/+,6.5/{u_3}/-,8/{1}/+}{
+    \node[above=4pt] at (\x,0) {$\lab$};
+    \node[below=4pt] at (\x,0) {$\sgn$};
+  }
+  \foreach \x in {0,8} \draw[line width=.85pt] (\x,-.09)--(\x,.09);
+  \foreach \x in {1.5,4,6.5} \fill (\x,0) circle[radius=2.3pt];
+  \foreach \x/\i in {.60/1,2.85/2,5.15/3,7.40/4}{
+    \draw[rootblue,line width=1.3pt,fill=white] (\x,0) circle[radius=2.65pt];
+    \node[above=4pt,text=rootblue] at (\x,0) {$s_{\i}$};
+  }
+\end{tikzpicture}
+\end{document}
