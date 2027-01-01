@@ -88,6 +88,10 @@ Research stories and the Stirling permutation table. Use `--suite statistics`
 for big descents, long cycles, matchings and acyclic orientations.
 Use `--suite coefficients` for the Jack Pieri rules, the shifted Jack
 download, the base-14 simplex and the missing plethysm monomial.
+Use `--suite nonsymmetric` for the lock and slide comparison, the key
+and Lascoux polynomials of index $(1,2)$, and the two Cauchy identities.
+Both engines sum all six terms for $n=3$. Rust quantizes elementary
+generators and Mathematica takes divided differences in the second alphabet.
 Omit `--suite` to check all examples.
 
 The optional `--cargo`, `--rustc` and `--kernel` arguments select executables.

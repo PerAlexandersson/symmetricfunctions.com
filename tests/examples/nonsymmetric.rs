@@ -1,0 +1,99 @@
+//! Check all six summands in rank three, in variables x1,x2,y1,y2,q1.
+use combinatoric_core::{all_permutations_one_indexed_iter, compose_permutations};
+use serde_json::{json, Value};
+use sym_poly_core::UnivariatePolynomial;
+use sym_poly_multipoly::{
+    atom_polynomial, fundamental_slide_polynomial, key_polynomial, lascoux_polynomial_by_operators,
+    lock_polynomial, schubert_polynomial, MultiPoly,
+};
+
+type Poly = MultiPoly<i64>;
+
+fn variable(i: usize) -> Poly {
+    Poly::variable(5, i)
+}
+
+// The classical staircase monomials become polynomials in the
+// elementary generators e_i(j), then e_2(2) gains q_1.
+fn first_factor(w: &[usize], quantum: bool) -> Poly {
+    let (a, b) = (variable(0), variable(1));
+    let mut result = Poly::zero(5);
+    for (powers, &c) in schubert_polynomial::<i64>(w).terms() {
+        let term = if quantum && powers == &[2, 0, 0] {
+            // x1^2 = e1(1)e1(2) - e2(2).
+            a.clone() * (a.clone() + b.clone()) - (a.clone() * b.clone() + variable(4))
+        } else {
+            let mut term = Poly::monomial(5, vec![powers[0], powers[1], 0, 0, 0], 1);
+            if quantum && powers[0] > 0 && powers[1] == 1 {
+                term.add_term(vec![powers[0] - 1, 0, 0, 0, 1], &1);
+            }
+            term
+        };
+        result.add_scaled(&term, &c);
+    }
+    result
+}
+
+fn cauchy(quantum: bool) -> Value {
+    let mut sum = Poly::zero(5);
+    let mut sample = None;
+    for w in all_permutations_one_indexed_iter(3) {
+        let v = compose_permutations(&w, &[3, 2, 1]);
+        let mut second = Poly::zero(5);
+        for (powers, &c) in schubert_polynomial::<i64>(&v).terms() {
+            let sign = if !quantum && (powers[0] + powers[1]) % 2 == 1 {
+                -1
+            } else {
+                1
+            };
+            second.add_term(vec![0, 0, powers[0], powers[1], 0], &(sign * c));
+        }
+        let term = first_factor(&w, quantum) * second;
+        sum.add_assign_ref(&term);
+        if w == [2, 3, 1] {
+            let terms: Vec<_> = term.terms().iter().collect();
+            sample = Some(json!({
+                "id": if quantum { "quantum" } else { "ordinary" },
+                "input": w, "values": {"second":v, "terms":terms}
+            }));
+        }
+    }
+    let y = |i| if quantum { variable(i) } else { -variable(i) };
+    let q = if quantum { variable(4) } else { Poly::zero(5) };
+    let kernel = (variable(0) + y(3)) * ((variable(0) + y(2)) * (variable(1) + y(2)) + q);
+    assert_eq!(sum, kernel);
+    sample.unwrap()
+}
+
+fn support(p: Poly) -> Vec<Vec<u32>> {
+    assert!(p.terms().values().all(|c| *c == 1));
+    p.terms().keys().cloned().collect()
+}
+
+fn main() {
+    let a = [0, 2, 3];
+    let b = [1, 2];
+    let slide = fundamental_slide_polynomial::<i64>(&a);
+    let beta = UnivariatePolynomial::<i64>::monomial(1, 1);
+    let lascoux = lascoux_polynomial_by_operators(&b, &beta);
+    let mut terms = Vec::new();
+    for (powers, c) in lascoux.terms() {
+        for (i, &v) in c.coefficients().iter().enumerate() {
+            if v != 0 {
+                assert_eq!(v, 1);
+                terms.push([powers[0], powers[1], i as u32]);
+            }
+        }
+    }
+    println!(
+        "{}",
+        json!([
+            cauchy(false), cauchy(true),
+            {"id":"lock", "input":a, "values":{"terms":support(lock_polynomial(&a)),
+                "slide122":slide.coefficient(&[1,2,2])}},
+            {"id":"key", "input":b, "values":{"terms":support(key_polynomial(&b)),
+                "atom":support(atom_polynomial(&b))}},
+            {"id":"lascoux", "input":b, "values":{"terms":terms}}
+        ])
+    );
+}

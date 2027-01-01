@@ -9,7 +9,7 @@ import subprocess
 import sys
 import tempfile
 
-from examples import coefficients, deformations, dyck, posets, rows, schur, statistics, tableaux
+from examples import coefficients, deformations, dyck, nonsymmetric, posets, rows, schur, statistics, tableaux
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "tests" / "examples"
@@ -17,6 +17,7 @@ SUITES = {
     "dyck": dyck, "schur": schur, "tableaux": tableaux,
     "deformations": deformations, "posets": posets, "rows": rows,
     "statistics": statistics, "coefficients": coefficients,
+    "nonsymmetric": nonsymmetric,
 }
 
 

@@ -8,7 +8,7 @@ import sys
 import unittest
 
 from check_examples import EXAMPLES, compare, indexed, parse, run
-from examples import coefficients, deformations, dyck, posets, rows, schur, statistics, tableaux
+from examples import coefficients, deformations, dyck, nonsymmetric, posets, rows, schur, statistics, tableaux
 
 
 class PrintedExamples(unittest.TestCase):
@@ -285,6 +285,33 @@ class CoefficientExamples(unittest.TestCase):
                 pages[index] = pages[index].replace(old, new)
                 with self.assertRaises(ValueError):
                     actual = coefficients.extract(*pages)
+                    compare({"printed": actual, "reviewed": self.fixture["cases"]}, self.fixture)
+
+
+class NonsymmetricExamples(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        site = Path(os.environ["WWW_DIR"])
+        cls.fixture = parse((EXAMPLES / "nonsymmetric.json").read_text())
+        cls.pages = [(site / name).read_text() for name in
+                     [cls.fixture["page"], *cls.fixture["related"]]]
+
+    def test_operator_and_index_order(self):
+        for index, old, new in [
+            (0, r"\schubert_{\omega\omega_0}(-\yvec)", r"\schubert_{\omega_0\omega}(-\yvec)"),
+            (0, r"\schubert_{132}(-\yvec)", r"\schubert_{213}(-\yvec)"),
+            (1, r"\schubert_{\omega \omega_0}(\yvec)", r"\schubert^q_{\omega \omega_0}(\yvec)"),
+            (1, r"(x_1x_2+q_1)(y_1+y_2)", r"(x_1x_2+q_1)(y_1+y_1)"),
+            (2, r"x_1^2x_2^2x_3+x_1^2x_2^3", r"x_1^2x_2^2x_3+x_1^3x_2^2"),
+            (3, r"\atom_{12}(z)=z_1z_2^2", r"\atom_{12}(z)=z_1^2z_2"),
+            (4, r"+\beta x_1^2x_2^2", r"+\beta x_1x_2^2"),
+        ]:
+            with self.subTest(page=index, term=old):
+                pages = self.pages.copy()
+                self.assertIn(old, pages[index])
+                pages[index] = pages[index].replace(old, new)
+                with self.assertRaises(ValueError):
+                    actual = nonsymmetric.extract(*pages)
                     compare({"printed": actual, "reviewed": self.fixture["cases"]}, self.fixture)
 
 
