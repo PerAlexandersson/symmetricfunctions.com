@@ -1,0 +1,308 @@
+\metatitle{A signed strip rule for monomials in the key basis}
+\metadescription{Remove strips from a key diagram to expand a monomial in key polynomials. A sign-reversing involution proves the rule and summing over rearrangements gives the inverse Kostka matrix.}
+
+\section[keyStripsProof]{A signed strip rule for monomials in the key basis}
+
+For \hyperref[weakCompositionDefinition]{weak compositions} of length $n$, write
+\[
+ x^\alpha=\sum_\beta d_{\alpha,\beta}\,\key_\beta(x).
+\]
+We compute the coefficient of a \hyperref[key]{key polynomial} by removing
+strips from a single diagram. Each row shortened above the bottom row
+contributes a minus sign. Even when the bottom row is empty, the strip
+can meet rows above it. This is one difference from the
+\hyperref[atomInverse]{special snake rule for Demazure atoms}
+of \name{Henry Ehrhard} \cite[Sec.~7]{Ehrhard2023x}.
+
+\subsection[keyStripRule]{Removing a strip}
+
+Let $w_0$ reverse the order of the parts. Start with the
+\hyperref[keyDiagram]{key diagram} $D(w_0\beta)$, so the row lengths
+from top to bottom are $\beta_1,\dotsc,\beta_n$.
+At each step number the current rows from the bottom up, with lengths
+$b=(b_1,\dotsc,b_m)$.
+
+Remove the whole bottom row and a possibly empty suffix of each other row.
+Let $a=(0,a_2,\dotsc,a_m)$ be the lengths left behind.
+For the strip $S=D(b)\setminus D(a)$, let
+\[
+ S_k=\{i:a_i<k\leq b_i\},\qquad k\geq1.
+\]
+Thus $S_k$ lists the rows of the strip in column $k$.
+Set $S_0=\{1\}$, as if there were an extra cell just to the left of the
+bottom row. This cell does not count towards the size of the strip.
+
+\begin{definition}
+A removal is allowed if the following three conditions hold.
+\begin{enumerate}
+ \item For $2\leq i<j\leq m$, if $b_i<b_j$ then $a_i<a_j$.
+ \item If $S_k$ is nonempty for $k\geq1$, then $S_{k-1}$ is nonempty
+ and $\max S_k\geq\min S_{k-1}$. Thus the highest cell of the strip in
+ column $k$ lies weakly above its lowest cell in the preceding column.
+ \item If $i\in S_{k-1}\cap S_k$ for $k\geq1$, then $i=\min S_{k-1}$.
+ In other words, only the lowest cell of the strip in a column
+ may continue horizontally to the right.
+\end{enumerate}
+The sign of the removal is $(-1)^{h(S)}$, where
+\[
+ h(S)=\#\{i\geq2:a_i<b_i\}.
+\]
+Discard the bottom row even for a strip of size zero.
+Keep all the remaining rows, including empty ones.
+\end{definition}
+
+\begin{theorem}[Signed strip rule]
+\label{keyStripsTheorem}
+Starting with $D(w_0\beta)$, remove strips $S^{(1)},\dotsc,S^{(n)}$
+of sizes $\alpha_n,\dotsc,\alpha_1$ in this order. Then
+\[
+ d_{\alpha,\beta}=\sum_T\prod_{r=1}^n(-1)^{h(S^{(r)})},
+\]
+where $T$ runs over all allowed sequences of removals.
+\end{theorem}
+
+For instance, $x_2=\key_{01}-\key_{10}$. In the first diagram the
+single cell lies in the bottom row. In the second it lies above an empty
+bottom row, so removing it contributes $-1$.
+
+\begin{example}
+\label{keyStripsExample}
+To find the coefficient of $\key_{3412}$ in $x_2^2x_3^3x_4^5$,
+remove strips of sizes $5,3,2,0$. We label each cell by its removal step.
+\begin{figure}
+\begin{ytableau}
+*(#8774e538) 3 & *(#8774e538) 3 & *(#e9961445) 2 \\
+*(#e9961445) 2 & *(#e9961445) 2 & *(#00b3ac40) 1 & *(#00b3ac40) 1 \\
+*(#00b3ac40) 1 \\
+*(#00b3ac40) 1 & *(#00b3ac40) 1
+\end{ytableau}
+\begin{ytableau}
+*(#8774e538) 3 & *(#e9961445) 2 & *(#00b3ac40) 1 \\
+*(#8774e538) 3 & *(#e9961445) 2 & *(#00b3ac40) 1 & *(#00b3ac40) 1 \\
+*(#e9961445) 2 \\
+*(#00b3ac40) 1 & *(#00b3ac40) 1
+\end{ytableau}
+\end{figure}
+After the first step, the only possible row lengths from bottom to top
+are $(0,2,3)$ on the left and $(1,2,2)$ on the right.
+The next step forces $(0,2)$ and $(1,1)$, respectively.
+For instance, on the left we remove three cells above an empty bottom
+row, shortening both nonempty rows. This step has sign $+1$.
+In both fillings the four values of $h$ are $2,2,1,0$. Hence
+\[
+ [\key_{3412}]\,x_2^2x_3^3x_4^5=-1-1=-2.
+\]
+\end{example}
+
+
+\subsection[keyStripsDuality]{Extracting a key coefficient}
+
+We first express $d_{\alpha,\beta}$ as a monomial coefficient in a
+product involving a \hyperref[atom]{Demazure atom}. We then expand
+the two factors one variable at a time. A cancellation removes the
+choice of an intermediate diagram at each step.
+
+Let $w$ be the shortest permutation taking a weakly decreasing $\lambda$
+to $b$. With the \hyperref[keyDefinitionOperators]{isobaric divided
+differences} $\pi_i$ and $\theta_i=\pi_i-1$, we have
+\[
+ \key_b=\pi_w x^\lambda,\qquad \atom_b=\theta_w x^\lambda.
+\]
+Both definitions extend to integer vectors. Adding $p$ to all $m$ parts
+multiplies the polynomial by $(x_1\cdots x_m)^p$.
+Put
+\[
+ \Delta_m(x)=\prod_{1\leq i<j\leq m}(1-x_i/x_j).
+\]
+The duality of \name{Amy Fu} and \name{Alain Lascoux}
+\cite[Thm.~15]{FuLascoux2009}, in the Laurent polynomial form of
+\cite[Thm.~5.3]{BlasiakMorsePun2020x}, gives
+\[
+ d_{\alpha,\beta}=[x^{w_0\alpha}]\,\Delta_n(x)\atom_{w_0\beta}(x).
+\]
+Indeed, for $b=w_0\beta$ the constant term of
+\[
+ \key_\gamma(x)\atom_b(x_n^{-1},\dotsc,x_1^{-1})\Delta_n(x)
+\]
+is $\delta_{\gamma,\beta}$. Replace $\key_\gamma$ by the key expansion
+of $x^\alpha$, then reverse and invert the variables. This substitution
+preserves $\Delta_n$ and the constant term.
+
+In particular, if $b$ has a negative part, $\Delta_m\atom_b$ contains
+no monomial with all exponents nonnegative. Indeed, ordinary monomials
+expand in keys indexed by nonnegative vectors.
+
+
+\subsection[keyStripsBranching]{Two expansions of Demazure atoms}
+
+Write $x=(t,Y)$ with $Y=(x_2,\dotsc,x_m)$ and put
+$c'=(c_2,\dotsc,c_m)$. The branching rule of \name{Timothy Miller}
+with identity basement \cite[Def.~3.2 and Thm.~3.4]{Miller2025x} gives
+\[
+ \atom_b(t,Y)=\sum_c t^{|b|-|c|}\atom_{c'}(Y).
+\]
+Here $c_1=0$, $0\leq c_i\leq b_i$, and the cells
+$H=D(b)\setminus D(c)$ satisfy two conditions.
+\begin{itemize}
+ \item No two cells of $H$ lie in the same column.
+ \item If $H$ contains a cell in row $j$ and column $k$,
+ no lower row $i<j$ has $b_i=k-1$.
+\end{itemize}
+To see this, for $i<j$ the conditions in \cite[Def.~3.2]{Miller2025x}
+reduce to
+\begin{align*}
+ b_i<b_j &\implies c_j>b_i,\\
+ b_i\geq b_j>c_j &\implies c_i\geq b_j.
+\end{align*}
+The first implication is the second condition on $H$. It also separates
+the two removed intervals when $b_i<b_j$. For $b_i\geq b_j$, an overlap
+occurs precisely when both intervals contain column $b_j$.
+
+We need a second expansion to account for the factors of $\Delta_m$
+that involve $t$.
+
+\begin{lemma}
+\label{keyStripsVertical}
+For a weak composition $u$ of length $r$, take the atoms in variables
+$y_1,\dotsc,y_r$. Then
+\[
+ \atom_u\prod_{i=1}^r(1-t/y_i)
+ =\sum_v(-t)^{|u|-|v|}\atom_v.
+\]
+The sum is over $v$ with $u_i-v_i\in\{0,1\}$ such that
+$u_i<u_j$ implies $v_i<v_j$ for $i<j$.
+We allow parts equal to $-1$.
+\end{lemma}
+
+\begin{proof}
+Write $u=w\lambda$ as above. Multiplication by the symmetric product
+commutes with $\theta_w$, so we may first expand the product against
+$y^\lambda$. Each exponent $\nu=\lambda-\epsilon$ with
+$\epsilon\in\{0,1\}^r$ satisfies $\atom_\nu=y^\nu$.
+Indeed, if $i<j$ and $\nu_i<\nu_j$, then $\nu_j-\nu_i=1$.
+Reversing a shortest sorting sequence therefore swaps only adjacent
+parts $p+1,p$. On such a monomial $\theta_i$ simply interchanges the
+two exponents.
+
+Follow a \hyperref[reducedWord]{reduced word} taking $\lambda$ to $u$.
+Each crossing swaps a larger part with a smaller one. After the
+subtractions the two parts remain in this order or become equal.
+On an atom, $\theta_i$ interchanges a strict descent by the defining
+recursion and kills an equal pair. For the latter assertion, write the
+current index as $z\mu$ with $\mu$ weakly decreasing and $z$ shortest.
+Equal adjacent parts come from consecutive equal parts $\mu_j=\mu_{j+1}$.
+Thus $s_i z=z s_j$ has length $\ell(z)+1$, and
+\[
+ \theta_i\theta_z y^\mu=\theta_z\theta_j y^\mu=0.
+\]
+The crossed pairs finish exactly at the pairs $i<j$ with $u_i<u_j$.
+Hence the surviving indices $v=w\nu$ are precisely those in the lemma,
+each occurring once.
+\end{proof}
+
+
+\subsection[keyStripsCancellation]{Cancellation in one strip}
+
+\begin{proof}[Signed strip rule]
+With $x=(t,Y)$, factor the product as
+\[
+ \Delta_m(x)=\Delta_{m-1}(Y)\prod_{j=2}^m(1-t/x_j).
+\]
+Apply the \hyperref[keyStripsBranching]{branching rule} and then the
+\hyperref[keyStripsVertical]{lemma} to $\atom_{c'}(Y)$.
+By \hyperref[keyStripsDuality]{duality} we may discard terms with
+a negative remaining part. Fix the final lengths $a=(0,a_2,\dotsc,a_m)$
+and put $a'=(a_2,\dotsc,a_m)$. Each intermediate $c$ contributes
+\[
+ (-1)^{|c|-|a|}t^{|b|-|a|}\Delta_{m-1}(Y)\atom_{a'}(Y).
+\]
+Only the sign depends on $c$.
+
+\textbf{The possible markings.}
+Mark the cells of $D(c)\setminus D(a)$ in $S$. The unmarked cells
+form $H$, and each mark contributes a minus sign.
+In a row above the bottom, only the leftmost removed cell can be marked.
+For each $k$, list all rows $i\geq2$ with $a_i=k-1$ from bottom to top.
+The marked rows must form an initial segment of this list.
+Indeed, since $c_i-a_i\in\{0,1\}$, the only way to violate
+$c_i<c_j\implies a_i<a_j$ for $2\leq i<j$ is to have $a_i=a_j$
+with row $i$ unmarked and row $j$ marked.
+
+In the \emph{full marking}, we mark the leftmost removed cell of every
+shortened row above the bottom. If any marking is admissible,
+so is the full marking. Adding marks preserves both conditions on $H$.
+The only possible obstruction to the initial segment condition would be
+an unchanged row of length $k-1$ below a cell to be marked in column $k$.
+But such a cell could neither be marked, by the initial segment condition,
+nor left unmarked, by branching.
+
+\textbf{When the full marking is admissible.}
+In column $k$ the unmarked cells of the full marking have row set
+\[
+ P_k=S_{k-1}\cap S_k.
+\]
+Our convention for $S_0$ includes the bottom cell of column one when present.
+Suppose the full marking is admissible. For $2\leq i<j$ with $b_i<b_j$,
+branching gives $c_j>b_i\geq c_i$, so the lemma gives $a_i<a_j$.
+Also $P_k$ has at most one element. If $j\in P_k$ and a lower $i$
+belonged to $S_{k-1}$, then $i\notin S_k$ and $b_i=k-1$, contradicting
+branching. Thus $j=\min S_{k-1}$.
+
+Conversely, assume conditions 1 and 3 of the \hyperref[keyStripRule]{rule}.
+Condition 1 gives the initial segment condition, since a lower unchanged
+row of length $k-1$ cannot lie below a higher row shortened to $k-1$.
+Condition 3 gives at most one unmarked cell in each column.
+For $j\in P_k$, any lower row of original length $k-1$ would either belong
+to $S_{k-1}$, contradicting condition 3, or be an unchanged row above
+the bottom, contradicting condition 1. This proves admissibility.
+
+\textbf{Pairing opposite signs.}
+If $P_k$ is nonempty, condition 2 holds in this column and no further
+cell can be unmarked. Now suppose $S_k$ is nonempty and $P_k$ is empty.
+Branching allows at most one cell to be unmarked, and the initial segment
+condition forces it to be the highest cell of $S_k$.
+We may unmark this cell exactly when no lower row has original length $k-1$.
+
+Such a lower row, if present, must belong to $S_{k-1}$ by condition 1
+and the convention for $S_0$. Conversely every row of $S_{k-1}$ ends at
+$k-1$ since $P_k$ is empty. Thus the change is forbidden precisely when
+$S_{k-1}$ is nonempty and $\max S_k>\min S_{k-1}$.
+This is condition 2, since the two sets are disjoint.
+
+Each list of rows belongs to a single column $k$, and the restrictions
+on $H$ apply separately in each column. The choices are therefore
+independent. In the first column where a change is possible, toggle
+the mark on the highest cell. This pairs markings of opposite signs.
+The full marking survives alone exactly when all three conditions hold.
+It has $h(S)$ marks, so the step contributes $(-1)^{h(S)}$.
+Iterating and extracting the coefficient of $x^{w_0\alpha}$ proves the
+\hyperref[keyStripsTheorem]{theorem}.
+\end{proof}
+
+
+\subsection[keyStripsKostka]{The inverse Kostka matrix}
+
+Let $\lambda,\mu$ be partitions padded with zeros to length $n$.
+Summing the strip rule over the distinct rearrangements of $\lambda$ gives
+\[
+ (K^{-1})_{\lambda,\mu}
+ =\sum_{\sort(\alpha)=\lambda}d_{\alpha,w_0\mu}.
+\]
+Indeed, the sum of the monomials $x^\alpha$ is the
+\hyperref[monomial]{monomial symmetric polynomial} $\monomial_\lambda$,
+and $\key_{w_0\mu}$ is the \hyperref[schurS]{Schur polynomial} $\schurS_\mu$.
+Compare this with the \hyperref[kostkaInverseModel]{special rim hook rule}.
+
+In this case $\atom_\mu=x^\mu$, so the
+\hyperref[keyStripsDuality]{coefficient formula} gives an even shorter test
+for each summand. Put $\delta=(0,1,\dotsc,n-1)$. Since
+\[
+ x^\delta\Delta_n(x)=\det(x_i^{j-1})_{i,j=1}^n,
+\]
+the coefficient $d_{\alpha,w_0\mu}$ vanishes unless $w_0\alpha-\mu+\delta$
+is a permutation of $\delta$. When it is, the coefficient is the sign
+of that permutation.
+
+\begin{remark}
+OpenAI Codex helped find the strip rule and write the proof.
+\end{remark}

@@ -1,0 +1,25 @@
+\documentclass[tikz,border=0mm]{standalone}
+\definecolor{iconblue}{RGB}{70,140,255}
+
+\begin{document}
+\begin{tikzpicture}[line width=1.2mm,line cap=round,line join=round]
+  \useasboundingbox (-1,-1) rectangle (1,1);
+  \draw[rounded corners=0.25cm] (-0.9,-0.9) rectangle (0.9,0.9);
+
+  % The first strip of the left filling of shape (3,4,1,2).
+  \begin{scope}[x=3.45mm,y=3.45mm,line width=0.42mm]
+    \foreach \row/\length/\kept in {0/3/3,1/4/2,2/1/0,3/2/0} {
+      \foreach \col in {1,...,\length} {
+        \ifnum\col>\kept
+          \def\shadecell{iconblue}
+        \else
+          \def\shadecell{iconblue!12}
+        \fi
+        \filldraw[fill=\shadecell] (\col-3,2-\row) rectangle ++(1,-1);
+      }
+    }
+    \draw[iconblue,line width=0.62mm] (0.55,-1.25) -- (1.55,-1.25);
+    \draw[iconblue,line width=0.62mm] (1.05,-1.75) -- (1.05,-0.75);
+  \end{scope}
+\end{tikzpicture}
+\end{document}
