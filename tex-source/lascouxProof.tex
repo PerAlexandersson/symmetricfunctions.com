@@ -7,14 +7,17 @@ Which set-valued tableaux contribute to a
 \hyperref[lascouxDefinition]{Lascoux polynomial}? We show that the
 choices of entries must all lie on \hyperref[lascouxFaces]{one Kogan face}.
 
-We also group \hyperref[lascouxPipes]{rectangular pipe dreams} by
-\hyperref[lascouxFixedP]{insertion tableau}. Each group gives one
-Lascoux polynomial, proving \cite[Conj.~4.12]{MarbergTongYu2025x}.
+At $\beta=1$ we also prove the positivity conjecture of Marberg, Tong
+and Yu \cite[Conj.~4.12]{MarbergTongYu2025x}. We start with a union of
+crystal components of \hyperref[lascouxPipes]{rectangular pipe dreams}
+and impose a Bruhat bound. Grouping the remaining diagrams by
+\hyperref[lascouxFixedP]{insertion tableau} gives one Lascoux polynomial
+per group.
 
 \begin{remark}
 OpenAI Codex suggested the arguments and helped write them up.
-The \hyperref[lascouxLean]{Lean formalization} of the second argument
-takes five insertion properties as hypotheses.
+The \hyperref[lascouxLean]{Lean proof of the character expansion}
+at $\beta=1$ assumes five properties of insertion.
 \end{remark}
 
 \subsection[lascouxFaces]{One face for all choices}
@@ -85,8 +88,8 @@ patterns $G(T)$ obtained by choosing one entry in each box.
 \subsection[lascouxPipes]{Rectangular pipe dreams}
 
 From now on $\beta=1$. We follow the numbering in the arXiv versions of
-\href{https://arxiv.org/abs/2106.13922}{Shimozono--Yu} and
-\href{https://arxiv.org/abs/2501.16640}{Marberg--Tong--Yu}.
+\href{https://arxiv.org/abs/2106.13922v1}{Shimozono--Yu} and
+\href{https://arxiv.org/abs/2501.16640v2}{Marberg--Tong--Yu}.
 
 Let $\mathcal C$ be a union of connected components of the
 \hyperref[grothendieckStableMoreInfo]{square root crystal} of $n$-by-$m$
@@ -125,6 +128,9 @@ labels and $v$ acts on the right exit positions.
 Number the columns from the right, starting at $1$.
 Read the bumps from the bottom row up, from right to left within each
 row. Record their column numbers $a$ and row numbers $i$.
+The pair $(a,i)$ is compatible in the sense of
+\cite[Def.~1.7]{ShimozonoYu2021}. Indeed, the row numbers decrease
+weakly, and within a row the column numbers increase strictly.
 The \hyperref[lascouxPipeExample]{three-row diagram} gives $(a,i)=(4213,3211)$.
 
 Apply Hecke column insertion
@@ -198,8 +204,9 @@ Thus we still have a union of components.
 
 By \cite[Def.~3.8]{MarbergTongYu2025x} the rotated insertion input
 is $(m+1-a,n+1-i)$, entry by entry. Complementing the two output
-alphabets gives $(P,Q)$. By \cite[Thm.~3.14]{MarbergTongYu2025x},
-each fixed $P$ therefore occurs with every reverse set-valued $Q$ of
+alphabets gives $(P,Q)$. We apply \cite[Thm.~3.14]{MarbergTongYu2025x}
+to the rotation of the full union $\mathcal C$ before imposing the
+Bruhat bound. Each fixed $P$ therefore occurs with every reverse set-valued $Q$ of
 its shape on $[n]$ exactly once, with $x^D=x^{Q}$.
 
 By the reverse tableau formula \cite[Thm.~1.1]{ShimozonoYu2021},
@@ -344,10 +351,10 @@ The local
 \href{https://github.com/PerAlexandersson/AFPublic/blob/e27589aceddba55fc0533c6fdd402b4dca721c8e/AFPublic/Shared/MarbergTong/Grid.lean#L92-L104}{tile rule}
 is the one in the \hyperref[lascouxCorner]{corner diagram}.
 The five hypotheses in
-\href{https://github.com/PerAlexandersson/AFPublic/blob/e27589aceddba55fc0533c6fdd402b4dca721c8e/AFPublic/Shared/MarbergTong/Insertion.lean#L112-L125}{InsertionFacts}
+\href{https://github.com/PerAlexandersson/AFPublic/blob/e27589aceddba55fc0533c6fdd402b4dca721c8e/AFPublic/Shared/MarbergTong/Insertion.lean#L106-L125}{InsertionFacts}
 concern validity, weight, the bijection at fixed $P$, the first right-key
 column and the two key updates. From these,
-\href{https://github.com/PerAlexandersson/AFPublic/blob/e27589aceddba55fc0533c6fdd402b4dca721c8e/AFPublic/Shared/MarbergTong/Character.lean#L66-L110}{fiber and expansion}
+\href{https://github.com/PerAlexandersson/AFPublic/blob/e27589aceddba55fc0533c6fdd402b4dca721c8e/AFPublic/Shared/MarbergTong/Character.lean#L64-L119}{fiber and expansion}
 give the individual summands and the character formula.
 For the matching step, see also PaperLib's
 \href{https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/KeyPolynomial/ReverseTableau.lean#L891-L893}{left-key operation}
