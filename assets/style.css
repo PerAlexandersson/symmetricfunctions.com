@@ -700,6 +700,13 @@
     flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem;
   }
   .figure p, .ytabs p { display: contents; margin: 0; }
+  /* A twelve-column tableau needs room for its first and last cells. */
+  @media (max-width: 380px) {
+    section:has(> #gtSnakesProof) .figure > .ytableau.inline {
+      font-size: min(0.9rem, 3.6vw);
+      margin-inline: 0;
+    }
+  }
   /* Keep the proof diagrams at their natural size on wide screens. */
   section:has(> #koganProof, > #lascouxProof) .figure img { max-width: max-content; }
   section:has(> #weightedMNProof) .figure { max-width: max(50%, 19rem); }
