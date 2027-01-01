@@ -19,6 +19,36 @@ All sections must have a label in brackets:
 `stanleyMonotonicity`, `ehrhartMacdonaldReciprocity`). Kebab-case labels exist
 in some older files (e.g., `parking-functions`) but camelCase is preferred.
 
+The site title is the page's H1. The metadata title does not create a
+visible article heading. Both `\section` (H2) and `\subsection` (H3) appear
+in the contents. Use `\subsubsection` (H4) for a local detail that needs a
+permalink. Keep existing labels when changing a heading's text or level.
+
+### Family introductions and outlines
+
+In the opening paragraph, tell the reader what the family counts or how
+it changes a familiar construction. Identify the indexing objects and
+explain the choice of variables or normalization where it matters. Link
+to the related definition. Keep the attribution close to the definition
+and put a worked example nearby, before a long survey of results.
+
+- **One family** — Use its name as the section heading. Give substantial
+  topics descriptive subsections, such as “Differentiation and standard
+  tableaux” in [schurSS.tex](../tex-source/schurSS.tex).
+- **Shared definition** — Introduce the variants together and explain
+  where their rules differ. Keep distinct family records and links under
+  the common heading, as in [schurKP.tex](../tex-source/schurKP.tex).
+- **Several independent families** — Compare the constructions briefly
+  before the first section, as in [schurMisc.tex](../tex-source/schurMisc.tex),
+  or in a linked overview, as in
+  [schubertVariations.tex](../tex-source/schubertVariations.tex).
+  Give peer families equal heading levels. Put their principal rules
+  and formulas in the contents.
+
+Check the outline in the rendered page. Follow the family index link to
+each definition. A secondary construction can have its own record and
+a subsection within the main discussion.
+
 ### Text and definitions
 
 - Write accented letters directly in UTF-8 (Schröder, Erdős, Pólya), also in
@@ -45,8 +75,9 @@ in some older files (e.g., `parking-functions`) but camelCase is preferred.
 ### Environments
 
 Standard theorem-like environments: `definition`, `theorem`, `proposition`,
-`lemma`, `conjecture`, `remark`, `example`, `proof`, and `proof*`
-(unnumbered).
+`lemma`, `conjecture`, `remark`, `example` and `proof`. Use a starred
+environment such as `proof*` or `example*` for an expandable proof or
+calculation. Keep the main result visible when the reader closes it.
 
 A `figuregallery` shows several figures one at a time, with previous/next
 buttons, dots and a counter (all slides stay in the HTML):
@@ -80,17 +111,37 @@ row of tab buttons (without JavaScript all panels are shown with their titles):
 ### Polynomial family metadata
 
 ```tex
-\begin{polydata}{id}
-  Name    & Display name \\
-  Symbol  & $\schurS_\lambda$ \\
-  Year    & 1900 \\
-  PositiveIn  & schur | SomeBibKey \\
-  Contains    & otherFamily \\
-  Generalizes & schur \\
-  Generalizes & hallLittlewoodP | SomeBibKey \\
-  ...
+\begin{polydata}{schurKP}
+  Name     & K-theoretic Schur P-functions \\
+  Space    & Sym \\
+  Basis    & True \\
+  Rating   & 1 \\
+  Bib      & IkedaNaruse2013 \\
+  Year     & 2013 \\
+  Symbol   & $\schurKP_{\lambda}(\xvec)$ \\
+  Category & Schur \\
+  Keywords & jacobi-trudi,tableaux,pieri,littlewood-richardson \\
+  KTheoreticAnalogueOf & schurP | IkedaNaruse2013 \\
 \end{polydata}
 ```
+
+Keep each record near the corresponding definition. Preserve the family
+ID used by the index and relation graph, even if the page or section has
+a different ID. Use the field order above for new records, with relations
+last. Check the symbol, ambient space and basis claim against the definition
+in the stated normalization.
+
+- The merger requires `Name`, `Space`, `Rating` (a number from 0 to 10)
+  and `Year`. Keep `?` for an unresolved year. Check historical dates
+  against sources before changing them.
+- Use `Basis` with `True`, `False` or `?`. The forms `yes`, `no`, `1`, `0`
+  and `unknown` are also accepted, ignoring case. The family index emits
+  `data-basis` as `true`, `false` or `unknown`. An omitted basis is unknown.
+- The optional `Bib` field takes one or more comma-separated keys from
+  `bibliography.bib`. The merger checks every key. Cite the source in the
+  prose as well. Each relation needs its own reference.
+- Use existing categories and keywords for comparable families. Leave
+  optional fields out when there is no supported value.
 
 Relation targets are other `polydata` ids. Preferred relation rows use:
 
