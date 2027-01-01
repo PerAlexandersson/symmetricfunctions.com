@@ -312,6 +312,10 @@ For Stirling permutations we count internal descents in both libraries.
 Adding the final descent multiplies the generating polynomial by $t$.
 The table gives the coefficients of $P_n(t)/t$, starting at degree zero.
 The Wolfram driver also recovers $P_n(t)$ from the differential recurrence.
+At $n=20$ compare the linear coefficient of the unshifted Ehrhart
+polynomial. Rust counts lattice points for all dilations from 0 to 40
+and extracts the coefficient by differences. Mathematica checks the
+Bernoulli sum with $B_1=1/2$ against the Ehrhart numerator.
 
 For the long-cycle rows we use one-line notation, count descents at
 $i<n$ and test excedances against the position $i$. With minimum cycle

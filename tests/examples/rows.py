@@ -1,8 +1,11 @@
 """Printed triangle rows and the two conventions for the final descent."""
 
-from .rendered import Page, numeric_rows, polynomial
+from .rendered import Page, match, numeric_rows, polynomial
 
 CRATES = {"combpoly": "combpoly", "sym-poly-core": "sym-poly/core"}
+
+
+DEPENDENCIES = {"num-bigint": "0.4", "num-rational": "0.4"}
 
 
 def require(text, *tokens):
@@ -34,4 +37,8 @@ def extract(story, stirling):
     for i, row in enumerate(numeric_rows(grid), 1):
         cases.append({"id": f"stirling{i}", "input": [i],
                       "values": {"coefficients": row, "withFinal": [0, *row]}})
+    text = block.after("stirlingPermutationDescentPolynomial")
+    require(text, r"P_0(t)=1", r"B_1=1/2", r"[m]L_n(m)=n+\sum_{j=1}^n\frac{B_j}{j}")
+    n, a, b = match(r"For\\\(n=(\d+)\\\)thelinearcoefficientis\\\((-?\d+)/(\d+)\.", text)
+    cases.append({"id": "comb20", "input": [int(n)], "values": {"linear": [int(a), int(b)]}})
     return cases

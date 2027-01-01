@@ -265,6 +265,12 @@ class TriangleExamples(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "stirling6.*coefficients"):
             compare({"printed": actual, "reviewed": self.fixture["cases"]}, self.fixture)
 
+    def test_comb_coefficient(self):
+        wrong = self.stirling.replace("-22354369153", "22354369153")
+        actual = rows.extract(self.story, wrong)
+        with self.assertRaisesRegex(ValueError, "comb20.*linear"):
+            compare({"printed": actual, "reviewed": self.fixture["cases"]}, self.fixture)
+
     def test_final_descent(self):
         wrong = self.stirling.replace("P_n(t)/t", "P_n(t)", 1)
         self.assertNotEqual(wrong, self.stirling)

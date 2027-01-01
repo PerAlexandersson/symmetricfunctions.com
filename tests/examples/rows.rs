@@ -3,6 +3,42 @@ use combpoly::permutation::all_stirling_permutations;
 use serde_json::json;
 use sym_poly_core::UnivariatePolynomial as Poly;
 
+// At fixed dilation m, the state is y_i in [0,m]. Sum over y_{i-1} <= y_i,
+// then choose x_i in [y_i,m]. Extract the linear coefficient of L(m)
+// by expanding in binomial(m,j), using [m] binomial(m,j) = (-1)^(j-1)/j.
+fn comb_linear(n: usize) -> [i64; 2] {
+    use num_bigint::BigInt;
+    use num_rational::BigRational;
+    let mut values: Vec<BigInt> = (0..=2 * n)
+        .map(|m| {
+            let mut row = vec![BigInt::from(0); m + 1];
+            row[0] = BigInt::from(1);
+            for _ in 0..n {
+                let mut prefix = BigInt::from(0);
+                for (i, v) in row.iter_mut().enumerate() {
+                    prefix += &*v;
+                    *v = &prefix * (m + 1 - i);
+                }
+            }
+            row.into_iter().sum()
+        })
+        .collect();
+    let mut linear = BigRational::from_integer(BigInt::from(0));
+    for j in 1..=2 * n {
+        values = values.windows(2).map(|pair| &pair[1] - &pair[0]).collect();
+        let term = BigRational::new(values[0].clone(), BigInt::from(j));
+        if j % 2 == 1 {
+            linear += term;
+        } else {
+            linear -= term;
+        }
+    }
+    [
+        linear.numer().try_into().unwrap(),
+        linear.denom().try_into().unwrap(),
+    ]
+}
+
 fn main() {
     let mut cases = vec![];
     let mut rows = vec![
@@ -27,5 +63,7 @@ fn main() {
         cases.push(json!({"id":format!("stirling{n}"),"input":[n],
         "values":{"coefficients":row[1..],"withFinal":row}}));
     }
+    assert_eq!(comb_linear(1), [3, 2]);
+    cases.push(json!({"id":"comb20","input":[20],"values":{"linear":comb_linear(20)}}));
     println!("{}", json!(cases));
 }

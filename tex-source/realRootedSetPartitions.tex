@@ -58,13 +58,15 @@ the partner of $n$. Thus
 \[
  D_n(t) = t\left( D'_{n-1}(t) + (n-1) D_{n-2}(t) \right)
 \]
-and consecutive polynomials $D_{n-1}(t)$ and $D_n(t)$ have interlacing zeros
-\cite[Thm.~1]{BonaHezo2016}.
+and $D_{n-1}\interl D_n$ for $n\geq3$
+\cite[Thm.~1]{BonaHezo2016}. The
+\hyperref[interleavesPolynomial]{interleaving} is weak since both
+polynomials vanish at the origin.
 For $n\geq2$ the degree of $D_n(t)$ is $\lfloor n/2\rfloor$. Its
 coefficients are the associated Stirling numbers of the second kind
 \oeis{A008299}. For example, $D_6(t)=t+25t^2+15t^3$.
 
-To prove interlacing by induction, start with $D_2(t)=D_3(t)=t$.
+To prove the interleaving by induction, start with $D_2(t)=D_3(t)=t$.
 Suppose $D_{n-2}\interl D_{n-1}$ for some $n\geq4$.
 Since $D'_{n-1}\interl D_{n-1}$ as well, Wagner's lemma gives
 \[
@@ -76,8 +78,9 @@ All zeros are nonpositive, so adjoining a zero at the origin gives
 \]
 which is $D_{n-1}\interl D_n$ by the recurrence.
 
-Interlacing also follows from \cite[Subsec.~3.4]{Hitczenko2024x}.
-The same section gives a recurrence due to \name{Louis Comtet} for
+\name{Paweł Hitczenko} uses this recurrence to study the distribution
+of the number of blocks \cite[Sec.~3.4]{Hitczenko2024x}.
+He also gives a recurrence due to \name{Louis Comtet} for
 set partitions with all blocks of size at least $s$. Real-rootedness
 does not follow immediately from this recurrence. The next example
 explains how the answer changes if we allow blocks of all sizes
@@ -131,8 +134,10 @@ $S_{6,3}(t)=1+42t+10t^2$.
 If every block has size at least $k$, the block-counting polynomials
 are the $k$-associated Bell polynomials. They are
 \hyperref[realRootedPolynomial]{real-rooted}, and any $k+1$ consecutive
-rows interlace pairwise (Alexandersson, 2026). The case $k=2$ gives the
-previous example. When all block sizes are allowed but only the large
+rows interleave pairwise (Alexandersson, 2026). Rows $1$ through
+$k-1$ vanish, so comparisons involving these rows use the
+\hyperref[interleavesPolynomial]{zero polynomial convention}.
+The case $k=2$ gives the previous example. When all block sizes are allowed but only the large
 ones are counted, real-rootedness
 \hyperref[conjBigBlocks]{fails} for $k=9$.
 For ordered set partitions, the analogous
@@ -145,7 +150,8 @@ for every fixed $k\geq2$ once $n$ is sufficiently large
 \name{Khaled Abdelli} \cite[Sec.~2]{Abdelli2026OrderedBigBlocks} proved that
 $O_{n,2}(t)$, which counts ordered set partitions of $[n]$ by the number of
 nonsingleton blocks, has $\lfloor n/2\rfloor$ simple negative zeros for
-$n\geq1$. Consecutive rows strictly interlace for $n\geq2$.
+$n\geq1$. For $n\geq2$, $O_{n,2}$ strictly interleaves $O_{n+1,2}$.
+The empty ordered partition gives $O_{0,2}=1$.
 The proof writes each block in increasing order and refines the resulting
 barred permutations by their last letter. A Wronskian identity cancels the
 cross terms in the induction. The
@@ -176,7 +182,7 @@ for $n\geq2$ we have
   M_n=2tM'_{n-1}+2(n-2)tM_{n-2},
 \]
 with $M_0(t)=1$ and $M_1(t)=t$.
-The polynomials $M_n(t)$ are real-rooted and consecutive members interlace
+The polynomials are real-rooted and $M_n\interl M_{n+1}$ for $n\geq1$
 \cite[Prop.~27 and Cor.~28]{AlexanderssonBeyeneMantaci2026x}.
 The authors also prove real-rootedness of the block polynomials for
 type $B$ partitions that are both merging-free and separated
@@ -205,14 +211,16 @@ of the Touchard polynomials.
 
 \begin{example*}[Stirling permutations]
 
-For a \hyperref[permutationsStirling]{Stirling permutation} $\pi\in Q_n$
-we count the final position as a descent. Thus $\des(\pi)$ is the size of
+The empty word has no descents. For a
+\hyperref[permutationsStirling]{Stirling permutation} $\pi\in Q_n$
+with $n\geq1$, we count the final position as a descent. Thus $\des(\pi)$ is the size of
 \[
  \{1\leq i<2n : \pi_i \gt \pi_{i+1} \} \cup \{2n\}.
 \]
 The \defin{Stirling permutation descent polynomials}
 \label{stirlingPermutationDescentPolynomial}
-$P_n(t)=\sum_{\pi\in Q_n}t^{\des(\pi)}$ satisfy $P_1(t)=t$ and, for $n\geq2$,
+$P_n(t)=\sum_{\pi\in Q_n}t^{\des(\pi)}$ satisfy
+$P_0(t)=1$, $P_1(t)=t$ and, for $n\geq2$,
 \begin{equation}
   P_n=(2n-1)tP_{n-1}+t(1-t)P'_{n-1},
 \end{equation}
@@ -236,15 +244,25 @@ of $t$, starting at $n=1$ \oeis{A008517}.
 \end{array}
 \]
 These numbers appear in the \hyperref[hilbertSeries]{Hilbert series} of the Whitehouse complex;
-see \cite{Readdy2005}. The polynomials $P_n(t)/t$ are the
+see \cite[Cor.~3.5]{Readdy2005}. For $n\geq1$ the polynomials
+$P_n(t)/t$ are the
 \hyperref[hStarPolynomial]{$h^*$-polynomials} of the
 \hyperref[orderPolytope]{order polytope} defined by the inequalities
 \[
   y_1\leq y_2\leq\dotsb\leq y_n,\quad 0\leq y_j\leq x_j\leq1
 \]
-for $j=1,\dotsc,n$. Its Ehrhart polynomial need not have positive
-coefficients. For $n=20$
-the linear coefficient is $-22354369153/6983776800$.
+for $j=1,\dotsc,n$ \cite[Prop.~4.6]{Boncompagni2026Stirling}.
+Although the numerator has positive coefficients, the Ehrhart
+polynomial $L_n(m)$ can have a negative linear coefficient.
+With the convention $B_1=1/2$ for the Bernoulli numbers,
+\name{Jack Boncompagni} gives the formula
+\cite[Prop.~4.5]{Boncompagni2026Stirling}
+\[
+ [m]L_n(m)=n+\sum_{j=1}^n\frac{B_j}{j}.
+\]
+% Related Rust: tests/examples/rows.rs, comb_linear, counts the allowed coordinates.
+For $n=20$ the linear coefficient is $-22354369153/6983776800$.
+
 \name{Shi-Mei Ma}, \name{Jun Ma}, \name{Jean Yeh}, and
 \name{Yeong-Nan Yeh} prove $e$-positivity for multivariate $k$th-order
 Eulerian polynomials attached to $k$-Stirling permutations
@@ -254,15 +272,17 @@ coefficients in related gamma-type expansions.
 \name{Miklós Bóna} proved that $P_n(t)$ has only real zeros \cite{Bona2009}.
 The recurrence above, together with the
 \hyperref[maWangDerivativeCriterion]{Ma--Wang criterion}, also gives
-real-rootedness and interlacing.
+$P_{n-1}\interl P_n$ for $n\geq2$. The two polynomials share
+the zero at the origin.
 
 \name{Jim Haglund} and \name{Mirko Visontai} \cite[Thm.~3.3]{HaglundVisontai2012}
 show that a multivariate generalization is stable.
 \end{example*}
 
-\begin{theorem*}[Dey's interlacing criterion, \cite{Dey2023InterlacingZeroes}]
+\begin{theorem*}[Consecutive interleaving from a derivative recurrence]
 \label{deyInterlacingCriterion}
-Let $(F_n(x))_{n\geq 0}$ be a sequence of polynomials satisfying
+Let $(F_n(x))_{n\geq 0}$ be a sequence of polynomials with positive
+leading coefficients satisfying
 \[
   \begin{aligned}
     F_n(x)={}&\bigl(\alpha_1(n)x+\alpha_2\bigr)F_{n-1}(x)\\
@@ -271,7 +291,7 @@ Let $(F_n(x))_{n\geq 0}$ be a sequence of polynomials satisfying
 \]
 where $\alpha_2,\alpha_3\in\setN\cup\{0\}$. Suppose that each
 $F_n(x)$ is real-rooted with distinct nonpositive zeros, and that
-some integer $k$ satisfies, for all $n\geq k$,
+some integer $k\geq1$ satisfies, for all $n\geq k$,
 \[
   \begin{aligned}
     2\alpha_1(n)&>n\alpha_3,\\
@@ -281,11 +301,31 @@ some integer $k$ satisfies, for all $n\geq k$,
 Then $F_{n-1}(x)\interl F_n(x)$ for all $n\geq k$.
 \end{theorem*}
 
-Dey applies this criterion to the type $A$ and type $B$ Eulerian
-polynomials, to the Stirling permutation polynomials above, and to
+\begin{proof*}
+Fix $n\geq k$ and write $f=F_{n-1}$, $g=F_n$.
+The inequalities imply $\alpha_3>0$ and $\alpha_1(n)>0$.
+The zeros of $f$ are nonpositive, so all its coefficients
+are nonnegative. Write $d=\deg f$. The coefficient of $x^{d+1}$ in $g$ is
+$\alpha_1(n)-d\alpha_3$ times the leading coefficient of $f$.
+If it vanishes, then $d\geq1$. Writing $a_j=[x^j]f(x)$, we get
+\[
+ [x^d]g=(\alpha_2+d\alpha_3)a_d+\alpha_3a_{d-1}>0.
+\]
+Thus $d\leq\deg g\leq d+1$ in either case. At every zero $r$ of
+$f$ we have $\alpha_3r(1-r)\leq0$. The
+\hyperref[maWangDerivativeCriterion]{Ma--Wang criterion} now gives
+$f\interl g$.
+\end{proof*}
+
+\name{Hiranya Kishore Dey} gives a criterion for consecutive
+interleaving from a recurrence \cite{Dey2023InterlacingZeroes}.
+The argument above uses the Ma--Wang criterion directly.
+Compare the recurrences for the
+\hyperref[classicalTypeEulerianRealRooted]{type $A$ and type $B$
+Eulerian polynomials} and for
 \hyperref[restrictedEulerianPolynomial]{restricted Eulerian polynomials}.
-Under its hypotheses the criterion upgrades real-rootedness to
-consecutive interlacing.
+For the Stirling recurrence we take $\alpha_1(n)=2n-1$, $\alpha_2=0$
+and $\alpha_3=1$. Both inequalities hold for $n\geq2$.
 
 
 \subsection[jacobiStirlingDescentRealRooted]{Jacobi--Stirling descent polynomials}
@@ -352,7 +392,8 @@ and set
 \[
  \widetilde{Q}_n(t) \coloneqq \sum_{\pi \in \widetilde{Q}_n} t^{\des(\pi)},
 \]
-where the final position is counted as a descent, as above.
+where we count the final position as a descent for $n\geq1$.
+The empty word gives $\widetilde{Q}_0(t)=1$.
 
 For example, $\widetilde{Q}_2(t)=t+3t^2$ and
 $\widetilde{Q}_3(t)=t+13t^2+16t^3$; the coefficients form \oeis{A331998}.
@@ -365,10 +406,12 @@ More generally, for $1 \leq r \leq n$, let
    J_{n,r}(t)&\coloneqq\sum_{\pi \in \operatorname{Inj}([n-r],[n])} t^{\exc(\pi)},
  \end{aligned}
 \]
-where $\exc_r(\pi) \coloneqq |\{i:\pi_i \geq i+r\}|$.
+where $\exc_r(\pi) \coloneqq |\{i:\pi_i \geq i+r\}|$
+and $\exc=\exc_1$. For injections, $i$ ranges over the domain $[n-r]$.
 Then $A_{n,r}(t)$ and $J_{n,r}(t)$ also have real, distinct, and nonpositive
 roots.
-The quasi-Stirling case follows from the relation
+For $r=n$ the polynomials are constant, with $A_{n,n}=n!$ and
+$J_{n,n}=1$. For $n\geq1$ the quasi-Stirling case follows from the relation
 \[
  \widetilde{Q}_n(t)=t J_{2n,n+1}(t).
 \]

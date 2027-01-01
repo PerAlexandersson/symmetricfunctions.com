@@ -15,6 +15,14 @@ words = Table[
   <|"id" -> "stirling"<>ToString[n],"input" -> {n},
     "values" -> <|"coefficients" -> row,"withFinal" -> CoefficientList[p,t]|>|>,
   {n,6}];
-cases = Join[stories,words];
+(* The paper uses positive B_1. Check also with binomial inversion
+   of the Stirling recurrence, whose Ehrhart numerator omits t. *)
+linear = 20 + 1/2 + Sum[BernoulliB[j]/j, {j,2,20}];
+Do[p = Expand[(2n-1)t p+t(1-t)D[p,t]], {n,7,20}];
+fromRows = HarmonicNumber[40] + Sum[
+    (-1)^(j-1) Coefficient[p,t,j+1]/(j Binomial[40,j]),{j,1,19}];
+If[linear =!= fromRows, Exit[1]];
+cases = Join[stories,words,{<|"id" -> "comb20","input" -> {20},
+  "values" -> <|"linear" -> {Numerator[linear],Denominator[linear]}|>|>}];
 If[Export["wolfram.json", <|"version" -> $Version, "cases" -> cases|>, "RawJSON"] === $Failed, Exit[1]];
 Exit[0];
