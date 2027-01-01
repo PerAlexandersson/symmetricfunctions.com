@@ -79,7 +79,10 @@ vanished for every $k$ tested.
 
 This suggested a third-order recurrence. The repeated degrees
 already rule out an orthogonal polynomial sequence in degree order.
-The Mathematica calculation was as follows.
+The Mathematica calculation was as follows. To reproduce it, take
+$\texttt{p}[i]=p_{i-1}(q)$ for $1\leq i\leq12$. The two additional
+rows are in the table for paths on $12$ and $13$ vertices
+\cite[Ex.~4.1]{ShapiroSmirnovVaintrob2022x}.
 
 \begin{lstlisting}
 eqns = Table[
@@ -104,6 +107,19 @@ The generating function determined by this recurrence is
 \frac{(1 + q) + 2 q t + (-2 q) t^2}{
  1 - t - 3 q t^2 + 2 q t^3}.
 \]
+
+We can now explain the table. For a path with $m$ edges, let $H_m(q)$
+be the Hilbert series of the filtered
+\hyperref[postnikovShapiroAlgebra]{graphical zonotopal algebra}
+with vertex generators $X_v+X_v^2$. The coefficient of $q^j$ is the
+increase in dimension when we allow products of length $j$.
+The table starts with the one-edge path, so $p_n(q)=H_{n+1}(q)$.
+
+\name{Boris Shapiro}, \name{Ilya Smirnov} and \name{Arkady Vaintrob}
+prove the recurrence for $H_m$ starting at $m=4$
+\cite[Eq.~(4.20) and Cor.~4.14]{ShapiroSmirnovVaintrob2026x}.
+Since $H_0=1$, subtracting $1$ from their generating function and
+dividing by $t$ gives the series above.
 
 The computations suggest that the zeros accumulate along a curve
 with endpoints $\frac{1}{24}(-1,\pm5\sqrt{5/3})$ as $k\to\infty$.
