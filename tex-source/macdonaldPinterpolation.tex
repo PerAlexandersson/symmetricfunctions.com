@@ -15,14 +15,19 @@
   Category & Schur \\
 \end{polydata}
 
-The type $A$ \defin{interpolation Macdonald polynomials} are also
-called \emph{shifted Macdonald polynomials} or \emph{inhomogeneous
-Macdonald polynomials}. Their values at partitions determine them.
+The type $A$ \defin{interpolation Macdonald polynomials} are indexed by
+partitions $\lambda$ with at most $n$ parts and are symmetric in
+$x_1,x_2t^{-1},\dotsc,x_nt^{1-n}$. The usual
+\hyperref[macdonaldP]{Macdonald $P$ polynomial} in those variables gives
+the top-degree part. Vanishing at points indexed by partitions determines
+the lower-degree terms. The polynomials are also called \emph{shifted}
+or \emph{inhomogeneous Macdonald polynomials}.
 
-Fix $n$ variables and a partition $\lambda$ with at most $n$ parts.
-Write $q^\mu=(q^{\mu_1},\ldots,q^{\mu_n})$, padding $\mu$ with zeros.
-We use the normalization of \cite{Okounkov1998shifted}. The polynomial
-$\macdonaldP^*_\lambda(\xvec;q,t)$ is symmetric in
+\subsection[macdonaldPiVanishing]{Vanishing conditions and normalization}
+
+Write $q^\mu=(q^{\mu_1},\dotsc,q^{\mu_n})$, padding $\mu$ with zeros.
+In the normalization of \name{Andrei Okounkov} \cite{Okounkov1998shifted},
+the polynomial $\macdonaldP^*_\lambda(\xvec;q,t)$ is symmetric in
 $x_1,x_2t^{-1},\ldots,x_nt^{1-n}$ and has degree $|\lambda|$.
 Its highest homogeneous component is
 \[
@@ -33,6 +38,18 @@ The remaining terms are uniquely determined by the vanishing conditions
  \macdonaldP^*_\lambda(q^\mu;q,t)=0
  \quad\text{if }\lambda\not\subseteq\mu.
 \]
+
+\begin{example}
+In one variable, the shape $(r)$ gives a monic polynomial with zeros
+$1,q,\ldots,q^{r-1}$. Thus
+\[
+ \macdonaldP^*_{(r)}(x;q,t)=\prod_{j=0}^{r-1}(x-q^j).
+\]
+Replacing $x$ by $q^x$ and dividing each factor by $q-1$ gives the
+falling factorial $x(x-1)\cdots(x-r+1)$ as $q\to1$.
+\end{example}
+
+\subsection[macdonaldPiJackLimit]{Shifted Jack and shifted Schur limits}
 
 For the \hyperref[jackShifted]{shifted Jack polynomials} we use the
 Jack parameter $a$ and set $t=q^{1/a}$, so that Okounkov's parameter
@@ -45,17 +62,7 @@ $\theta$ is $1/a$ \cite[Sec.~7]{Okounkov1998shifted}. Then
 At $a=1$ the same limit gives the
 \hyperref[schurShifted]{shifted Schur polynomial} $\schurShifted_\lambda(\xvec)$.
 
-\begin{example}
-In one variable, the shape $(r)$ gives a monic polynomial with zeros
-$1,q,\ldots,q^{r-1}$. Thus
-\[
- \macdonaldP^*_{(r)}(x;q,t)=\prod_{j=0}^{r-1}(x-q^j).
-\]
-Replacing $x$ by $q^x$ and dividing each factor by $q-1$ gives the
-falling factorial $x(x-1)\cdots(x-r+1)$ in the limit.
-\end{example}
-
-\subsection[macdonaldPiRSSYTFormula]{RSSYT formula}
+\subsection[macdonaldPiRSSYTFormula]{Reverse semistandard tableau formula}
 
 In the tableau formula of \name{Andrei Okounkov}
 \cite{Okounkov1998shifted}, we sum over
@@ -75,6 +82,8 @@ Thus
 For the highest homogeneous component we take $t^{1-k}x_k$
 from each factor. This accounts for the shifted variables in the
 ordinary Macdonald polynomial above.
+
+\subsection[macdonaldPiMultilineQueues]{Signed multiline queues}
 
 \name{Houcine Ben Dali} and \name{Lauren Williams} give a combinatorial
 formula for interpolation Macdonald polynomials in terms of signed \hyperref[multilineQueueMacdonald]{multiline

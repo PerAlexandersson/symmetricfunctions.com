@@ -20,13 +20,17 @@
   SpecializesTo & hallLittlewoodH | Macdonald1987 | map=q=0 \\
 \end{polydata}
 
-We obtain the modified \hyperref[macdonaldPolynomialDefinition]{Macdonald polynomials}
-from the \hyperref[macdonaldP]{monic polynomials} in two steps. First we
-multiply by the hook product to obtain the \hyperref[macdonaldJ]{integral
-form}. Then we change the alphabet and the parameter $t$.
+For each partition $\mu$, the modified
+\hyperref[macdonaldPolynomialDefinition]{Macdonald polynomial}
+$\macdonaldH_\mu(\xvec;q,t)$ is a homogeneous symmetric function
+of degree $|\mu|$. We obtain it from the \hyperref[macdonaldJ]{integral form}
+by inverting $t$ and rescaling the power sums in the alphabet. At $q=0$
+we recover the \hyperref[hallLittlewoodH]{modified Hall--Littlewood polynomials}.
 
-\subsection[macdonaldHDefinitionViaMacdonaldJ]{From the integral form to the modified form}
+\subsection[macdonaldHDefinitionViaMacdonaldJ]{Plethystic definition from the integral form}
 
+Multiplying the \hyperref[macdonaldP]{monic polynomial} by the hook
+product gives the integral form $\macdonaldJ_\mu$.
 Write $X=x_1+x_2+\dotsb$ and
 $n(\mu)=\sum_i(i-1)\mu_i$. In
 \hyperref[plethysm]{plethystic notation}, the
@@ -59,7 +63,7 @@ We can also read this coefficient from the
 \hyperref[macdonaldHSixFillings]{six standard fillings}.
 \end{example}
 
-\subsection[macdonaldHUniqueDefinition]{Inner product characterization}
+\subsection[macdonaldHUniqueDefinition]{Schur support and the Hall inner product}
 
 The modified Macdonald polynomials $\{\macdonaldH_{\mu} \}_{\mu \vdash n}$
 are the unique family of symmetric functions with coefficients in $\setQ(q,t)$,
@@ -89,18 +93,19 @@ $\langle\macdonaldH_\mu,\schurS_\lambda[X(1-t)]\rangle=0$
 unless $\lambda$ dominates $\mu'$. Indeed, these substitutions act
 diagonally on the orthogonal power sums, so they are self-adjoint.
 
-\subsection[macdonaldHCombinatorialFormula]{Haglund's combinatorial formula}
+\subsection[macdonaldHCombinatorialFormula]{Haglund--Haiman--Loehr filling formula}
 
-A combinatorial formula for the modified Macdonald polynomials was obtained in
-\cite{HaglundHaimanLoehr2005}.
-It is given by
+\name{Jim Haglund}, \name{Mark Haiman}, and \name{Nicholas Loehr}
+express the modified Macdonald polynomial as a sum over positive-integer
+fillings $T$ of $\lambda$ \cite{HaglundHaimanLoehr2005}. Each filling
+contributes its monomial $\xvec^T$, weighted by its inversion statistic
+and major index,
 \[
 \macdonaldH_{\lambda}(\xvec;q,t)
 =
 \sum_{T:\lambda \to \setP}
-q^{\inv_\lambda(T)} t^{\maj_\lambda(T)} \xvec^T,
+q^{\inv_\lambda(T)} t^{\maj_\lambda(T)} \xvec^T.
 \]
-where $\inv_\lambda(T)$ and $\maj_\lambda(T)$ are certain combinatorial statistics.
 
 For background on the discovery of these statistics, see
 \name{Jim Haglund}'s \emph{The genesis of the Macdonald polynomial statistics}
@@ -221,7 +226,7 @@ For example, $\macdonaldH_{31}(\xvec;q,t)$ is given by
 % on this page; the table is recomputed from that formula in
 % svg-tex/generators/macdonald_h_haglund_example.py.
 
-\subsection[macdonaldHPositivity]{Frobenius characteristics and positivity}
+\subsection[macdonaldHPositivity]{Frobenius characteristics and Schur positivity}
 
 
 \name{Mark Haiman} proved that the modified Macdonald polynomials are
@@ -231,11 +236,26 @@ certain $\symS_n$-modules that appear in
 For details on this story, see \name{Joshua P. Swanson}'s notes from the
 $n!$ conjecture seminar \cite{Swanson2017NFactorialSeminar}.
 
-A combinatorial formula for the modified Macdonald polynomials was proved in
-\cite{HaglundHaimanLoehr2005}, where the connection with
-\hyperref[LLT]{LLT polynomials} gives an LLT-positive expansion.
-The canonical reference on modified Macdonald polynomials is the book by
+For background on modified Macdonald polynomials, see the book by
 \name{Jim Haglund} \cite{qtCatalanBook}.
+
+\subsection[macdonaldHPositiveExpansions]{Positive expansions in LLT and $k$-Schur polynomials}
+
+The filling formula of \cite{HaglundHaimanLoehr2005} gives a positive
+expansion in \hyperref[LLT]{LLT polynomials}.
+
+\name{Syu Kato} constructs Chen--Haiman modules whose graded characters are
+$k$-Schur functions and proves an unconditional affine Demazure filtration
+for the Garsia--Haiman modules \cite[Thm.~4.12 and Cor.~10.10]{Kato2025x}.
+If $\lambda$ is a $k$-bounded partition, then $\macdonaldH_\lambda$ expands
+positively in the $t$-graded $k$-Schur functions, with coefficients in
+$\setN[q,t]$ \cite[Thm.~C]{BaiGuoSuXiong2026x}. Kato had earlier proved
+this for $m\leq\max\{2k,19\}$, where $m=|\lambda|$
+\cite[Thm.~10.1 and Cor.~10.12]{Kato2025x}. See the
+\hyperref[kSchurMacdonald]{discussion on the $k$-Schur page}.
+
+\subsection[macdonaldHModelFormulas]{Lattice models and raising operators}
+
 \name{Alexandr Garbali} and \name{Michael Wheeler} construct a two-alphabet
 family $W_\lambda(x;q,t;z)$ using integrable lattice models
 \cite{GarbaliWheeler2020}.  Under specializations this family reduces to the
@@ -248,29 +268,24 @@ the Yang--Baxter equation.
 raising-operator formula for the modified Macdonald polynomials
 \cite{BlasiakHaimanMorsePunSeelinger2023xRaising}.  Their formula follows
 from a formula for $\nabla$ on LLT polynomials together with the
-Haglund--Haiman--Loehr expansion.  The same method produces
+Haglund--Haiman--Loehr expansion. The same method produces
 $(1,n)$-Macdonald polynomials. The authors conjectured
 \hyperref[schurPositiveDefinition]{Schur positivity} over $\setN[q,t]$
 for these polynomials. For $n\geq3$ there are
 \hyperref[macdonaldHSkew]{counterexamples} \cite[Thm.~1]{JingLiu2026Negative}.
+
+\subsection[macdonaldHFactorizedPieriRules]{Factorizations of the Pieri rules}
+
 \name{Adriano M. Garsia} and \name{Mark D. Haiman} factor the
 Stanley--Macdonald Pieri rules by embedding Macdonald polynomials into
 polynomials indexed by lattice square diagrams \cite{GarsiaHaiman1995Pieri}.
 The resulting recursions give partial results for the Macdonald--Kostka
 coefficients, including special cases for two-row shapes.
-Macdonald asked for a formula for the \hyperref[macdonaldHSchurPositivity]{Schur expansion}
-in terms of standard Young tableaux. For general techniques for proving
-\hyperref[schurPositivity]{Schur positivity}, see the discussion of RSK,
-dual equivalence and crystals.
-\name{Syu Kato} constructs Chen--Haiman modules whose graded characters are
-$k$-Schur functions and proves an unconditional affine Demazure filtration
-for the Garsia--Haiman modules \cite[Thm.~4.12 and Cor.~10.10]{Kato2025x}.
-If $\lambda$ is a $k$-bounded partition, then $\macdonaldH_\lambda$ expands
-positively in the $t$-graded $k$-Schur functions, with coefficients in
-$\setN[q,t]$ \cite[Thm.~C]{BaiGuoSuXiong2026x}.  Kato had earlier proved
-this for $m\leq\max\{2k,19\}$, where $m=|\lambda|$
-\cite[Thm.~10.1 and Cor.~10.12]{Kato2025x}.  See the
-\hyperref[kSchurMacdonald]{discussion on the $k$-Schur page}.
+Macdonald asked for a \hyperref[macdonaldHSchurPositivity]{formula for these
+coefficients in terms of standard Young tableaux}.
+
+\subsection[macdonaldHButlerPositivity]{Butler positivity for intersections}
+
 \name{Donghyun Kim}, \name{Seung Jin Lee}, and \name{Jaeseong Oh} introduced
 a column-exchange rule for LLT equivalence, proved monomial positivity, and
 settled several cases of Butler's conjecture
@@ -330,7 +345,7 @@ Haglund's statistics; the other uses the insertion algorithm of
 Bhattacharya--Ratheesh--Viswanath and realizes the fermionic formula for the
 $m_{1^n}$-coefficient of a \hyperref[qWhittaker]{$q$-Whittaker polynomial}.
 
-\subsection[macdonaldHCombinatorialFormula2]{Alternative combinatorial formulas}
+\subsection[macdonaldHCombinatorialFormula2]{Tabloids, sorted tableaux and multiline queues}
 
 A second combinatorial formula is given by \name{Ryan Kaliszewski} and
 \name{Jennifer Morse} in \cite{KaliszewskiMorse2019}.
@@ -354,8 +369,7 @@ where certain terms are grouped together:
 where $\mathrm{perm}_t(\sigma,\lambda)$ is a certain $t$-multinomial
 coefficient, and $\mathrm{ST}(\lambda)$ is the set of
 \defin{sorted tableaux}\label{sortedTableauxMacdonald} of shape $\lambda$.
-In some sense, certain monomial terms in the original formula have been
-grouped together in order to produce multinomial coefficients.
+Grouping terms in the filling formula gives the $t$-multinomial factors.
 
 \name{Nicholas A. Loehr} gives bijective proofs of \hyperref[coinversion]{coinversion} identities
 arising in the multiline-queue formula for modified Macdonald polynomials
@@ -372,7 +386,7 @@ using quinv-weighted tableaux, and the partition function is
 $\macdonaldH_\lambda(\xvec;1,t)$.
 
 
-\subsection[macdonaldHProperties]{Properties}
+\subsection[macdonaldHProperties]{Specializations and parameter symmetries}
 
 We have the following specializations:
 \[
@@ -421,12 +435,13 @@ and these are in turn closely related to the
 
 
 
-\subsection[macdonaldHSchurPositivity]{Schur expansion}
+\subsection[macdonaldHSchurPositivity]{Schur coefficients and standard tableaux}
 
 \name{Mark Haiman} proved Schur positivity by realizing the modified Macdonald
 polynomials as the \hyperref[frobeniusCharacteristic]{Frobenius characteristics}
 of bigraded $\symS_n$-modules \cite{Haiman2001}.
-
+For general techniques for proving \hyperref[schurPositivity]{Schur positivity},
+see the discussion of RSK, dual equivalence and crystals.
 
 \begin{problem}[Macdonald, \cite{Macdonald1995}]
 Find pairs of statistics $\maj_\mu(\cdot)$ and $\inv_\mu(\cdot)$
@@ -479,7 +494,7 @@ index of this set. To obtain the exponent of $q$, they subtract a
 weighted sum over the set from the \hyperref[cochargeStatistic]{cocharge}
 of $T$.
 
-\subsection[macdonaldHqtKostka]{$qt$-Kostka polynomials}
+\subsection[macdonaldHqtKostka]{$qt$-Kostka normalizations and symmetries}
 
 The following properties can be found in \cite[p.32]{qtCatalanBook}.
 
@@ -520,12 +535,11 @@ K_{\lambda,\mu}(q,t) &=   K_{\lambda',\mu'}(t,q)\\
 
 
 
-\subsection[macdonaldHstretching]{Stretching symmetry property}
+\subsection[macdonaldHstretching]{Stretching and conjugation at $t=q^k$}
 
-The following property is stated as a conjecture in \cite{LeeOhRhoades2022x},
-but it was later revealed that this is a known property, following from
-a result by \name{Adriano M. Garsia} and \name{Glenn Tesler}
-\cite[Thm.~I.1]{GarsiaTesler1996}.
+The following identity follows from a result by \name{Adriano M. Garsia}
+and \name{Glenn Tesler} \cite[Thm.~I.1]{GarsiaTesler1996}. It was also
+stated as a conjecture in \cite{LeeOhRhoades2022x}.
 
 %
 % To be precise, they showed that the (q,t)-Kostka polynomial
@@ -543,12 +557,11 @@ Let $k$ be a positive integer. Then
 \[
 \macdonaldH_{k \mu}(\xvec;q,q^k) = \macdonaldH_{k \mu'}(\xvec;q,q^k).
 \]
-That is, we have a type of symmetry under conjugation and stretching.
 \end{proposition}
 
 
 
-\subsection[macdonaldHSkew]{General diagrams}
+\subsection[macdonaldHSkew]{Skew diagrams and $(1,n)$-Macdonald polynomials}
 
 In \cite{Bandlow2007}, \name{Jason Bandlow} studies more general shapes, in
 particular \hyperref[skewShapeDefinition]{skew shapes}.

@@ -8,33 +8,31 @@ semistandard tableaux,Littlewood--Richardson coefficients}
 
 
 \begin{polydata}{jackShifted}
-  Name   & Shifted Jack polynomials \\
+  Name     & Shifted Jack polynomials \\
   Space    & ShiftedSym \\
   Basis    & True \\
   Rating   & 3 \\
   Bib      & Sahi1994 \\
   Year     & 1994 \\
   Symbol   & $\jackShifted_\lambda(\xvec)$ \\
-  Keywords & inner-product\\
   Category & Schur \\
+  Keywords & inner-product \\
   SpecializesTo & jackP | OkounkovOlshanski1997 | map=top-degree component \\
   SpecializesTo & schurShifted | Sahi1994 \\
 \end{polydata}
 
-Fix $a>0$. We call a polynomial in $x_1,\ldots,x_n$
+Fix $a>0$. We call a polynomial in $x_1,\dotsc,x_n$
 \defin{shifted symmetric}\label{shiftedSymmetricFunctionDefinition}
 if it is symmetric in the variables $x_i-i/a$.
-The shifted Jack polynomials $\jackShifted_\mu(\xvec;a)$, indexed by
-partitions with at most $n$ parts, form a basis of this ring $\Lambda^a$.
-Their highest homogeneous components are the
-\hyperref[jackP]{Jack $P$ polynomials}. At $a=1$ we recover the
+The shifted Jack polynomials $\jackShifted_\mu(\xvec;a)$ form a basis
+of this ring $\Lambda^a$, indexed by partitions $\mu$ with at most $n$
+parts. Each polynomial has degree at most $|\mu|$ and vanishes at every
+partition of size at most $|\mu|$ other than $\mu$.
+We use the normalization whose highest homogeneous component is the
+\hyperref[jackP]{monic Jack polynomial} of shape $\mu$. At $a=1$ we recover the
 \hyperref[schurShifted]{shifted Schur polynomials}.
 
-We can also obtain $\jackShifted_\mu$ from the
-\hyperref[macdonaldPi]{interpolation Macdonald polynomials} by taking
-$t=q^{1/a}$ and letting $q\to1$ after rescaling.
-
-\subsection[jackShiftedDef]{Definition}
+\subsection[jackShiftedDef]{Vanishing conditions and hook normalization}
 
 We use the two \hyperref[lowerHookLength]{Jack hook products}
 \begin{align*}
@@ -99,7 +97,11 @@ $x_2(x_1+1)(x_1+x_2-2)$, as in the
 \hyperref[shiftedSchurTwoOne]{shifted Schur example}.
 \end{example*}
 
-\subsection[jackShiftedRSSYTDef]{RSSYT formula}
+We can also obtain $\jackShifted_\mu$ from the
+\hyperref[macdonaldPi]{interpolation Macdonald polynomials} by taking
+$t=q^{1/a}$ and letting $q\to1$ after rescaling.
+
+\subsection[jackShiftedRSSYTDef]{Reverse semistandard tableau formula}
 
 For each \hyperref[reverseSemistandardYoungTableau]{reverse semistandard
 Young tableau} $T$ of shape $\mu$, we use the weight $\psi_T(a)$ from
@@ -116,7 +118,7 @@ Jack polynomial $\jackP_\mu(\xvec;a)$ in degree $|\mu|$.
 The shifts $-\arm'(s)+\leg'(s)/a$ come from the corresponding
 \hyperref[macdonaldPiRSSYTFormula]{interpolation Macdonald factors}.
 
-\section[jackShiftedLittlewoodRichardson]{Littlewood--Richardson coefficients}
+\subsection[jackShiftedLittlewoodRichardson]{Littlewood--Richardson coefficients}
 
 We define the structure constants $c^\lambda_{\mu\nu}(a)$ by
 \[
@@ -140,7 +142,7 @@ The vanishing conditions \cite{KnopSahi1996} imply that
 $c^\lambda_{\mu\nu}(a)=0$ unless $\mu,\nu\subseteq\lambda$.
 For the argument at $a=1$, see \cite[p.~4434]{MolevSagan1999}.
 
-\subsection[jackShiftedLittlewoodRichardsonConjecture]{Generalization of Stanley's conjecture}
+\subsection[jackShiftedLittlewoodRichardsonConjecture]{Positivity conjecture for the shifted coefficients}
 
 Following \cite{AlexanderssonFeray2019}, set
 \[
@@ -167,7 +169,7 @@ is a polynomial in $a$ with rational coefficients
 \cite[Prop.~2]{AlexanderssonFeray2019}.
 \end{proposition}
 
-\subsection[jackShiftedLittlewoodRichardsonFormula]{Recursion for the $c^{\lambda}_{\mu\nu}(a)$}
+\subsection[jackShiftedLittlewoodRichardsonFormula]{Recursion for the structure constants}
 
 For $\nu=\lambda$ the initial value is
 $c^\lambda_{\mu\lambda}(a)=\jackShifted_\mu(\lambda;a)$.
@@ -195,7 +197,7 @@ from $\lambda$. Then
 \end{proposition}
 Each step reduces $|\lambda|-|\nu|$ by one.
 
-\subsection[jackShiftedLittlewoodRichardsonData]{Data for structure constants}
+\subsection[jackShiftedLittlewoodRichardsonData]{Data for normalized structure constants}
 
 The \filelink{files/jackStructureConstants6.m}{Mathematica data file
 (1.4 MB)} contains values of $g^\lambda_{\mu\nu}(a)$ for

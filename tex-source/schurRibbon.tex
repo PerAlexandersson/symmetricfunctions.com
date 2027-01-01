@@ -6,24 +6,28 @@
 \section[schurRibbon]{Ribbon Schur polynomials}
 
 \begin{polydata}{schurRibbon}
-  Name   & Ribbon Schur polynomials \\
-  Space  & Sym \\
-  Basis  & No \\
-  Bib    & Schur1901 \\
-  Year   & 1901 \\
-  Rating & 5 \\
+  Name     & Ribbon Schur polynomials \\
+  Space    & Sym \\
+  Basis    & No \\
+  Rating   & 5 \\
+  Bib      & Schur1901 \\
+  Year     & 1901 \\
+  Symbol   & $r_\alpha(\xvec)$ \\
   Category & Schur \\
   PositiveIn & schurS | Sagan2001 \\
   PositiveIn & gessel | Gessel1984 | proof=skew Schur fundamental expansion \\
   SignedIn & completeH | Moustakas2023x | sign_rule=coarsening parity \\
 \end{polydata}
 
-The \defin{ribbon Schur polynomials} are
-the \hyperref[schurSkew]{skew Schur polynomials}
-indexed by \hyperref[skewShapes]{ribbons}.
-We write $r_\alpha$ for the skew Schur function of the ribbon whose row
-lengths from bottom to top form the composition $\alpha$. Gessel's
-fundamental expansion gives
+The \defin{ribbon Schur polynomials} are the
+\hyperref[schurSkew]{skew Schur polynomials} of connected skew diagrams
+with no $2\times2$ square. Each \hyperref[ribbonDefinition]{ribbon} is determined
+up to translation by its bottom-to-top row lengths, which form a
+\hyperref[compositions]{composition} $\alpha$. We write $r_\alpha$
+for the corresponding skew Schur function with its usual tableau weights.
+
+\hyperref[skewSchurGesselExpansion]{Gessel's fundamental expansion}
+gives
 \[
   r_\alpha(\xvec)
   =
@@ -45,30 +49,6 @@ The two-variable specialization agrees with the
 \hyperref[flaggedSchurTwoOne]{unrestricted row flag} on the same shape.
 \end{example}
 
-There are $2^{n-1}$ ribbon shapes with $n$ boxes. Different shapes can have
-equal ribbon Schur functions. Reversing the row-length composition
-always gives the same function. Billera, Thomas, and van Willigenburg
-classify the equalities \cite{BilleraThomasWilligenburg2006}. For the
-number of distinct functions, see \cite{Rubey2010x}.
-
-\name{Amanda Riehl} uses ribbon Schur identities to compute generating
-functions for permutations with prescribed descent sets \cite{Riehl2008}.
-She also studies the dual basis to the ribbon Schur functions $Z_\lambda$
-indexed by partitions, giving a combinatorial interpretation for the
-monomial coefficients of the dual basis and applications to expansions
-between arbitrary ribbon Schur functions and those indexed by partitions.
-
-\name{Peter McNamara} and \name{Stephanie van Willigenburg} study the
-\hyperref[schurPositivity]{Schur-positivity} order on
-\hyperref[schurSkew]{skew Schur functions}, with particular attention to
-ribbons \cite{McNamaraWilligenburg2009Ribbon}.
-For ribbons with a fixed
-number of rows, they show that the corresponding subposet is convex.  They
-also give a complete description for multiplicity-free ribbons: such a
-ribbon has at most two rows and at most two columns of length greater than
-one, and the resulting Schur-positivity poset is essentially a product of
-two chains.
-
 \subsection[schurRibbonIntoH]{Complete homogeneous expansion}
 
 The ribbon Schur function $r_\alpha$ can be expanded in the
@@ -85,7 +65,7 @@ A generalization to \emph{colored ribbon Schur functions} can also be found in t
 
 \subsection[schurRibbonProduct]{Products of ribbon Schur functions}
 
-For \hyperref[compositions]{compositions} $\alpha=(\alpha_1,\dotsc,\alpha_k)$ and
+For compositions $\alpha=(\alpha_1,\dotsc,\alpha_k)$ and
 $\beta=(\beta_1,\dotsc,\beta_\ell)$, let
 $\alpha\cdot\beta$ denote \defin{concatenation} and let
 \[
@@ -128,3 +108,30 @@ The product rule gives, for instance,
   r_{(1,1,2)}+r_{(1,3)}.
 \]
 \end{example}
+
+\subsection[schurRibbonEqualities]{Equality and expansions among ribbons}
+
+There are $2^{n-1}$ ribbon shapes with $n$ boxes, but some give the same
+ribbon Schur function. For example, reversing the row-length composition
+always gives the same function. \name{Louis J. Billera}, \name{Hugh Thomas},
+and \name{Stephanie van Willigenburg} classify the equalities
+\cite{BilleraThomasWilligenburg2006}. For the number of distinct functions,
+see \cite{Rubey2010x}.
+
+\name{Amanda Riehl} uses ribbon Schur identities to compute generating
+functions for permutations with prescribed descent sets \cite{Riehl2008}.
+She also studies the dual basis to the ribbon Schur functions $Z_\lambda$
+indexed by partitions. She gives a combinatorial interpretation for the
+monomial coefficients of the dual basis and applies it to expansions
+between arbitrary ribbon Schur functions and those indexed by partitions.
+
+\subsection[schurRibbonPositivityOrder]{Schur-positivity order on ribbons}
+
+\name{Peter McNamara} and \name{Stephanie van Willigenburg} study the
+\hyperref[schurPositivity]{Schur-positivity} order on
+\hyperref[schurSkew]{skew Schur functions}, with particular attention to
+ribbons \cite{McNamaraWilligenburg2009Ribbon}. For ribbons with a fixed
+number of rows, they show that the corresponding subposet is convex.
+They also describe the multiplicity-free case. Each such ribbon has at
+most two rows and at most two columns of length greater than one, and
+the resulting Schur-positivity poset is essentially a product of two chains.

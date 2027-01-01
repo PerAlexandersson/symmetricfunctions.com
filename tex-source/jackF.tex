@@ -7,33 +7,36 @@
 
 
 \begin{polydata}{jackPi}
-  Name   & Jack interpolation polynomials \\
-  Space    & All \\
+  Name     & Jack interpolation polynomials \\
+  Space    & Sym \\
   Basis    & True \\
   Rating   & 2 \\
   Bib      & Sahi1994 \\
   Year     & 1994 \\
   Symbol   & $\jackP^{\rho}_\lambda(\xvec)$ \\
-  Keywords & fillings \\
   Category & Schur \\
+  Keywords & fillings \\
 \end{polydata}
 
-\name{Siddhartha Sahi} introduced the interpolation polynomials
-$\jackP^\rho_\lambda(\xvec)$ \cite{Sahi1994}. They are symmetric in
-$\xvec=(x_1,\dotsc,x_n)$. Their lower-degree terms are determined by
-vanishing at prescribed points. For a particular shift $\rho$, their
-highest homogeneous part is a \hyperref[jackP]{monic Jack polynomial}.
+For a partition $\lambda$ with at most $n$ parts, the Jack interpolation
+polynomial $\jackP^\rho_\lambda$ is symmetric in $x_1,\dotsc,x_n$ with
+coefficient $1$ at the \hyperref[monomial]{monomial symmetric function}
+$\monomial_\lambda$.
+Its prescribed zeros are partitions translated by a vector $\rho$.
+For a staircase shift, the top-degree part is the
+\hyperref[jackP]{monic Jack polynomial} of shape $\lambda$.
 
 
-\subsection[jackPiDef]{Definition}
+\subsection[jackPiDef]{Vanishing conditions and Jack normalization}
 
+\name{Siddhartha Sahi} introduced these polynomials \cite{Sahi1994}.
 Let $\lambda$ be a partition with at most $n$ parts, and take
 $\rho=(\rho_1,\dotsc,\rho_n)$ to be a vector of indeterminates.
 The unique symmetric polynomial $\jackP^\rho_\lambda(\xvec)$ of degree
 $|\lambda|$ is determined by the two conditions
 \begin{itemize}
 \item $\jackP^\rho_\lambda(\mu+\rho)=0$ for every partition $\mu\ne\lambda$
-with $|\mu|\leq|\lambda|$ and at most $n$ parts,
+with $|\mu|\leq|\lambda|$ and at most $n$ parts.
 \item $[\monomial_\lambda]\jackP^\rho_\lambda=1$.
 \end{itemize}
 We pad partitions with zeros to length $n$ before adding $\rho$.
@@ -41,9 +44,7 @@ We pad partitions with zeros to length $n$ before adding $\rho$.
 Let $\delta=(n-1,n-2,\dotsc,1,0)$ and set $\rho=r\delta$ with $r=1/a>0$.
 Here $a$ is the parameter in the \hyperref[jackP]{Macdonald limit $q=t^a$}.
 The degree-$|\lambda|$ part of $\jackP^{r\delta}_\lambda$ is
-$\jackP_\lambda(\xvec;a)$ \cite{NaqviSahiSergel2021x}. For $n\geq3$,
-the \hyperref[jackDegreeThree]{coefficient of $x_1x_2x_3$ for $(2,1)$}
-remains $6/(a+2)$.
+$\jackP_\lambda(\xvec;a)$ \cite{NaqviSahiSergel2021x}.
 
 \begin{example}[Interpolation in two variables]
 For $\lambda=(1)$ the only required zero is $\mu+\rho=(r,0)$.
@@ -53,6 +54,9 @@ The monic linear symmetric polynomial vanishing there is
 \]
 Its linear part is $\jackP_{(1)}(x_1,x_2;a)=x_1+x_2$.
 \end{example}
+
+For $n\geq3$, the \hyperref[jackDegreeThree]{coefficient of $x_1x_2x_3$
+for $(2,1)$} is $6/(a+2)$ in both the ordinary and interpolation forms.
 
 Replacing $x_i$ by $x_i+(n-i)/a$ moves the interpolation points
 to $\mu$. The resulting polynomial is symmetric in $x_i-i/a$,
@@ -73,7 +77,7 @@ They show that the coefficients $c_{\mu}(a)$ in the expansion
 \[
 \jackJ^{r \delta}_\lambda(\xvec) = \sum_{\mu} a^{|\mu|-|\lambda|} c_{\mu}(a) \monomial_\mu(\xvec)
 \]
-are elements in $\setN[a]$.
+belong to $\setN[a]$.
 
 For a partition $\lambda$ they give a combinatorial expansion
 \cite[Thm.~5.4]{NaqviSahiSergel2021x},
@@ -84,7 +88,8 @@ For a partition $\lambda$ they give a combinatorial expansion
 where $\xvec^{\underline{w(T)}}$ is a \emph{bar monomial} with
 coefficients in $\setN[r]$. For example, the normalized polynomial
 in the preceding example is $x_1+x_2+1/a$.
-This formula is the interpolation analog of the \hyperref[jackCombinatorialFormula]{Knop--Sahi formula}.
+This formula is the interpolation analogue of the
+\hyperref[jackCombinatorialFormula]{Knop--Sahi formula}.
 The same paper proves the non-symmetric interpolation version of this
 positivity statement.  In that setting partitions are replaced by
 compositions, and the positive bar-monomial expansion is governed by the
