@@ -142,12 +142,39 @@ For $1\leq n\leq299$, we reproduced all $224848$ cases of
 zero polynomial. The calculation uses exact signs at rational points
 to isolate negative roots.
 
-For $n\geq300$, Le uses analytic estimates and interval arithmetic.
-We reran the \href{https://github.com/linh-math-proofs/gessel-zhuang-2306-15785-c3227920e/tree/370dddc5ef854ec082379c9650ce3a499006ce2b/scripts}{interval calculations}
-using two other routines in the archive to supply missing functions.
-For the bound $0.9597$ in Proposition~9, we refined the subdivision
-until the computed upper bound was less than $0.9597$ before rounding.
-The derivation of the estimates still needs independent review.
+For $n\geq300$, we found gaps in the estimates used in
+\cite[Props.~9 and~12]{Le2026PeakSlicesHexagon}.
+We can correct the coefficient comparison below. We could not verify
+the bound on the sum in Eq.~(6) needed for Proposition~12.
+See our \href{https://github.com/PerAlexandersson/symmetricfunctions.com/issues/51#issuecomment-8290269275}{calculations and discussion}
+of the \href{https://github.com/linh-math-proofs/gessel-zhuang-2306-15785-c3227920e/tree/370dddc5ef854ec082379c9650ce3a499006ce2b/scripts}{verification scripts}.
+
+\begin{example*}[A coefficient bound in Proposition 9]
+\label{inversePeaksCoefficientBound}
+In family (d) we fix $k$ peaks and count inverse left peaks.
+Put $d=2k+2$. In Eq.~(3) of \cite{Le2026PeakSlicesHexagon}, the
+first correction lowers the order from $d$ to $d-2$. Its coefficient
+is the coefficient of $q$ in
+\[
+  C(q)=\frac{(1-q)^{n+2}}{(1+q)^{n-2k}}.
+\]
+Thus $[q]C(q)=-(2n+4-d)$.
+Since the order drops by two, we compare its absolute value with
+the coefficient of $\mu^2$ in the proposed majorant for type L.
+At $n=300$ and $k=2$ we have $d=6$. The absolute value is $598$,
+whereas the coefficient in the majorant is
+\[
+  [\mu^2]\frac{(1+\mu)^2(1+\mu^2)^{301}}{(1-\mu^2)^{295}}.
+\]
+This gives only $1+301+295=597$.
+Replacing the exponent $n+1-d$ in the denominator by $n+2-d$
+repairs this comparison for every $n,k$ in family (d). Indeed, the
+even part of the resulting series is
+\[
+  \frac{(1+\mu^2)^{n+2}}{(1-\mu^2)^{n-2k}},
+\]
+which equals $C(-\mu^2)$.
+\end{example*}
 
 See also the \hyperref[gammaPositivityOpenProblems]{companion conjectures
 on gamma-positivity}.
