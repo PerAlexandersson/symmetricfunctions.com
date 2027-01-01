@@ -626,11 +626,17 @@ monomial with coefficient $-1$ for every $n\geq3$
 
 \subsection[macdonaldHCumulants]{Macdonald cumulants}
 
-A generalization of the $qt$-Kostka coefficients is defined in
-\cite{Dolega2019}.  These coefficients are related to a Schur-positivity
-problem generalizing Schur positivity of the modified Macdonald polynomials.
+For $k$ partitions, \name{Maciej Dołęga} divides the
+\hyperref[schurCumulant]{cumulant} of their modified Macdonald polynomials
+by $(q-1)^{k-1}$ \cite[Eq.~(4)]{Dolega2019}. He conjectures that the
+resulting Schur coefficients belong to $\setN[q,t]$. For $k=1$ these
+coefficients are the $qt$-Kostka polynomials.
 
-For single-row shapes, \name{Jim Haglund} and \name{Vasu Tewari} express the
+For arbitrary input partitions, Dołęga proves positivity of the
+coefficient of each hook Schur function $\schurS_{(n-r,1^r)}$, where
+$n$ is the total size of the inputs \cite[Thm.~6.1]{Dolega2019}.
+
+For single-row input shapes, \name{Jim Haglund} and \name{Vasu Tewari} express the
 \defin{Macdonald cumulants}
 \label{singleRowMacdonaldCumulantLLTPositivity} as
 $\setZ_{\geq 0}[q]$-linear combinations of vertical-strip
@@ -641,15 +647,34 @@ positivity in the single-row case
 
 For arbitrary partitions, an AI-generated preprint deposited by
 \name{Axel Hu} reports a proof of Schur positivity
-\cite[Thm.~1.1]{Cumulants2026Hexagon}. For two partitions $\lambda,\mu$,
-the claim is that
-\[
- \frac{\macdonaldH_{\lambda+\mu}
-       -\macdonaldH_\lambda\macdonaldH_\mu}{q-1}
-\]
-has Schur coefficients in $\setN[q,t]$, where we add the partitions
-componentwise. The proof uses
+\cite[Thm.~1.1]{Cumulants2026Hexagon}. The proposed proof uses
 \hyperref[lltCumulants]{cumulants of LLT polynomials}.
+
+% Related Rust: sym-poly/sym/src/macdonald.rs, modified_qt_kostka_polynomial.
+\begin{example}[A coefficient of a Macdonald cumulant]
+\label{macdonaldHCumulant421}
+Take $\lambda=(3,2,1)$ and $\mu=(1)$ as in the
+\hyperref[schurCumulant421]{Schur example}. We compute the coefficient
+of $\schurS_{61}$ in
+\[
+ \frac{\macdonaldH_{421}-\macdonaldH_{321}\macdonaldH_1}{q-1}.
+\]
+In $\macdonaldH_{421}$ the coefficient is
+\hyperref[macdonaldH421]{$q+q^2+q^3+t+qt+t^2$}.
+By the \hyperref[schurPieriRule]{Pieri rule}, only $\schurS_6$ and
+$\schurS_{51}$ contribute to $\schurS_{61}$ when we multiply
+$\macdonaldH_{321}$ by $\macdonaldH_1=\schurS_1$.
+The coefficient of $\schurS_6$ is $1$. Placing a single $2$ in
+shape $(3,2,1)$ as before gives the coefficient of $\schurS_{51}$,
+\[
+ q+q^2+t+qt+t^2.
+\]
+The coefficient in the numerator is therefore $q^3-1$.
+After normalization we obtain
+\[
+ \frac{q^3-1}{q-1}=1+q+q^2.
+\]
+\end{example}
 
 \subsection[macdonaldHNonCommutative]{Non-commutative Macdonald polynomials}
 

@@ -780,8 +780,12 @@ g( (n,\nu),\; (n+|\lambda|,\mu),\; (n+|\mu|,\lambda) ) = c^{\nu}_{\lambda \mu}.
 \end{theorem}
 
 \begin{problem}[Murnaghan 1938]
-It is a major open problem to find a combinatorial interpretation for the Kronecker coefficients.
+Find a combinatorial interpretation of the Kronecker coefficients.
 \end{problem}
+
+The covering procedure below gives a counting rule. The procedure
+may visit exponentially many tableaux, so it leaves open the stronger
+question of membership in $\#P$ discussed below.
 
 \name{Verity Nwabuisi} reports that for each $m$, every Kronecker coefficient
 of $\symS_m$ occurs in the Schur expansion of a single symmetric cubic
@@ -1349,27 +1353,51 @@ and stretched Schur polynomials; see
 An explicit application is the
 \hyperref[toeplitzReciprocalRecurrence]{recurrence for pentadiagonal Toeplitz determinants}.
 
-\subsection[schurCumulants]{Cumulants of Schur polynomials}
+\subsection[schurCumulants]{Cumulants and Schur positivity}
 
-\name{Maciej Dołęga} has introduced the notion of cumulants of families of symmetric functions \cite{Dolega2019}.
-Let $\{X_\lambda\}$ be such a family, indexed by partitions.
-The \defin{cumulant}\label{schurCumulant} is defined as
+Let $X_\lambda$ be a symmetric function for each partition $\lambda$.
+Given partitions $\lambda^1,\dotsc,\lambda^k$ and a nonempty subset
+$B\subseteq [k]$, write $\lambda^B=\sum_{i\in B}\lambda^i$.
+We add the parts componentwise, padding shorter partitions with zeros.
+Following \name{Maciej Dołęga} \cite{Dolega2019}, we define the
+\defin{cumulant}\label{schurCumulant}
+$\kappa(X_{\lambda^1},\dotsc,X_{\lambda^k})$ to be the sum
 \[
-\kappa( X_{\lambda^1}, \dotsc, X_{\lambda^k} ) \coloneqq
-\sum_{\pi \in \mathrm{SetPart}([r])}
-(-1)^{|\pi|-1}(|\pi|-1)!
-\prod_{ B \in \pi }
-X_{\lambda^{B_1} \oplus \dotsb \oplus \lambda^{B_\ell}}
+\sum_{\pi}(-1)^{|\pi|-1}(|\pi|-1)!
+  \prod_{B\in\pi}X_{\lambda^B},
 \]
-where $\mathrm{SetPart}([r])$ denotes set partitions of $[r]$, $|\pi|$ denotes the number of blocks of $\pi$
-and $\oplus$ denotes entrywise addition of the parts of the partitions.
+where $\pi$ runs over the set partitions of $[k]$ and $|\pi|$ is the
+number of blocks of $\pi$.
 
+\begin{example}[Two Schur polynomials]
+\label{schurCumulant421}
+For two partitions we get $X_{\lambda+\mu}-X_\lambda X_\mu$.
+Even if every $X_\lambda$ is a Schur polynomial, the cumulant can have
+negative Schur coefficients. Take $\lambda=(3,2,1)$ and $\mu=(1)$.
+The \hyperref[schurPieriRule]{Pieri rule} gives
+\begin{align*}
+\kappa(\schurS_{321},\schurS_1)
+ &=\schurS_{421}-\schurS_{321}\schurS_1\\
+ &=-\schurS_{331}-\schurS_{322}-\schurS_{3211}.
+\end{align*}
+\end{example}
 
-\begin{problem}[M. Dołęga, 2017+]
-Prove that $\kappa( X_{\lambda^1}, \dotsc, X_{\lambda^k} )$ is \hyperref[schurPositivity]{Schur-positive}.
+Dołęga's conjecture concerns a specific family and includes a
+normalization factor.
+
+\begin{problem}[M. Dołęga, 2017, \cite[Conj.~1.2]{Dolega2019}]
+For the \hyperref[macdonaldH]{modified Macdonald polynomials}, prove that
+\[
+ \frac{\kappa(\macdonaldH_{\lambda^1},\dotsc,\macdonaldH_{\lambda^k})}
+ {(q-1)^{k-1}}
+\]
+is \hyperref[schurPositivity]{Schur-positive} over $\setN[q,t]$.
 \end{problem}
 
-There is a generalization of this to \hyperref[macdonaldHCumulants]{modified Macdonald polynomials}.
+See \hyperref[macdonaldHCumulants]{Macdonald cumulants} for the single-row
+case and a reported proof for arbitrary partitions.
+
+\subsection[schurHopfHierarchy]{The Hopf hierarchy}
 
 \name{Boris Dubrovin} relates Schur polynomials to the quantization of the
 Hopf hierarchy and to symplectic field theory of a disk
