@@ -158,22 +158,20 @@ The following theorem is proved using lattice paths.
 \begin{theorem}[See {\cite{McDowell2023}}]
 Let $A$ and $B$ be subsets of $\{0,1,\dotsc,n\}$ of equal size, and let
 $A^c$, $B^c$ be their complements.
-Then
+Index the rows and columns of two matrices $H,E$ from $0$ to $n$.
+In row $a$ and column $b$ put
+\begin{align*}
+ H_{ab}&=\completeH_{b-a}(x_1,\dotsc,x_{a+1}),\\
+ E_{ab}&=\elementaryE_{a-b}(x_1,\dotsc,x_a).
+\end{align*}
+Here $H_{A,B}$ denotes the submatrix on rows $A$ and columns $B$,
+both in increasing order. Then
 \[
-\det \left[
-  \completeH_{b-a}(x_1,x_2,\dotsc,x_{a+1})
-\right]_{a \in A, b \in B}
-=
-\det \left[
-  \elementaryE_{a'-b'}(x_1,x_2,\dotsc,x_{a'})
-\right]_{a' \in A^c, b' \in B^c}.
+ \det H_{A,B}=\det E_{A^c,B^c}.
 \]
-A related identity of \name{Alexander Craig Aitken} is
-\[
-\det \left[ \completeH_{b-a}(\xvec) \right]_{a \in A, b \in B}
-=
-\det \left[ \elementaryE_{a'-b'}(\xvec) \right]_{a' \in A^c, b' \in B^c}.
-\]
+The identity of \name{Alexander Craig Aitken} gives the same equality
+when every row uses the same alphabet $\xvec$, so
+$H_{ab}=\completeH_{b-a}(\xvec)$ and $E_{ab}=\elementaryE_{a-b}(\xvec)$.
 \end{theorem}
 
 
@@ -229,10 +227,11 @@ $\nu$ with $\mu \subseteq \nu \subseteq \lambda$ has North-step labels
 \[
   p_i = i+c-\nu_i,\qquad 1 \leq i \leq r.
 \]
-Equivalently, these labels satisfy
+Write $L_i=i+c-\lambda_i$ and $U_i=i+c-\mu_i$ for the bounds
+from the two boundaries. Equivalently, the labels form a strictly
+increasing sequence $p_1<\dotsb<p_r$ satisfying
 \[
-  i+c-\lambda_i \leq p_i \leq i+c-\mu_i,\qquad
-  p_1 \lt p_2 \lt \dotsb \lt p_r.
+  L_i\leq p_i\leq U_i\qquad(1\leq i\leq r).
 \]
 We then define
 \[
@@ -243,18 +242,19 @@ set of North-step labels of $P$.
 Equivalently, $F_{\lambda/\mu}(\xvec)$ is the \hyperref[basisGeneratingPolynomial]{basis-generating polynomial} of
 the corresponding \hyperref[latticePathMatroidDefinition]{lattice path matroid}.
 
-The weighted version of the determinant above is
+The weighted determinant uses an $r\times r$ matrix $M$.
+In entry $(i,j)$ we take the lower bound from row $i$ and
+the upper bound from row $j$,
 \[
-  F_{\lambda/\mu}(\xvec)
-  =
-  \det\left[
-    \completeH_{i-j+1}
-    \bigl(x_{i+c-\lambda_i},x_{i+c-\lambda_i+1},\dotsc,x_{j+c-\mu_j}\bigr)
-  \right]_{1\leq i,j \leq r},
+ M_{ij}=\completeH_{i-j+1}(x_{L_i},\dotsc,x_{U_j}),
 \]
 where $\completeH_k$ denotes the
 \hyperref[completeH]{complete homogeneous symmetric function}, with
 $\completeH_0=1$ and $\completeH_k=0$ for $k \lt 0$.
+The alphabet is empty if $L_i>U_j$. Then
+\[
+ F_{\lambda/\mu}(\xvec)=\det M.
+\]
 Put $d=i-j+1$ and $b=\lambda_i-\mu_j+1$. The entry is zero
 for $d<0$ and is one for $d=0$. For $d>0$ the interval of variables
 has $\max(0,b-d+1)$ letters, so at all ones the entry becomes
@@ -280,18 +280,18 @@ family of two paths. Here each monomial records one path with two
 north steps.
 \end{example}
 
-In particular,
+In particular, setting every variable to $1$ gives
 \[
-  F_{\lambda/\mu}(1,1,\dotsc)
+  F_{\lambda/\mu}(\mathbf{1})
   =
   \det \left[
     \binom{\lambda_i-\mu_j+1}{i-j+1}
-  \right]_{1\leq i,j \leq r}.
+  \right]_{i,j=1}^r.
 \]
 For the \hyperref[principalSpecialization]{principal specialization}
 let $d=i-j+1$ as above. The matrix entries become
 \[
- A_{ij}=q^{d(i+c-\lambda_i-1)}
+ A_{ij}=q^{d(L_i-1)}
  \qbinom{\lambda_i-\mu_j+1}{d}_q,
 \]
 with $A_{ij}=0$ unless $0\leq d\leq\lambda_i-\mu_j+1$.
@@ -308,17 +308,13 @@ the path corresponding to the non-nesting rook placement $\rho$, then
 \[
   |N(L_\rho)\cap S_{\lambda/\mu}|=|\rho|.
 \]
-The set $S_{\lambda/\mu}$ depends only on the shape. Hence
-\[
-  \left.
-  F_{\lambda/\mu}(\xvec)
-  \right|_{x_i=t\text{ for }i\in S_{\lambda/\mu},\,
-           x_i=1\text{ otherwise}}
-  =
-  \sum_{\rho\in \mathrm{NN}(\lambda/\mu)} t^{|\rho|}
-  =
-  \sum_{\sigma\in \mathcal{L}(P_{\lambda/\mu})} t^{\des(\sigma)}.
-\]
+The set $S_{\lambda/\mu}$ depends only on the shape. Set $x_i=t$
+for $i\in S_{\lambda/\mu}$ and $x_i=1$ otherwise. We obtain
+\begin{align*}
+ F_{\lambda/\mu}(\xvec)
+ &=\sum_{\rho\in \mathrm{NN}(\lambda/\mu)} t^{|\rho|}\\
+ &=\sum_{\sigma\in \mathcal{L}(P_{\lambda/\mu})} t^{\des(\sigma)}.
+\end{align*}
 Here $P_{\lambda/\mu}$ is the naturally labeled width-two poset associated
 with the shape.
 

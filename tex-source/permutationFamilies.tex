@@ -87,12 +87,12 @@ If both orientations are included, then for $n\gt 1$ the count is twice an
 Euler number, as in \oeis{A001250}.
 
 \item A permutation $\pi$ is a \defin{ballot permutation} if every prefix has
-no more descents than ascents; equivalently, for every $j$,
+no more descents than ascents. Since a prefix of length $j$ has $j-1$
+adjacent pairs, this is equivalent to requiring
 \[
-  \#\{i<j:\pi_i>\pi_{i+1}\}
-  \leq
-  \#\{i<j:\pi_i<\pi_{i+1}\}.
+  \des(\pi_1\dotsm\pi_j)\leq (j-1)/2
 \]
+for every $j\in[n]$.
 The number of ballot permutations is given by \oeis{A000246}; see
 \cite{LinWangZhao2022Ballot} for a decomposition and bijection with odd-order
 permutations.
@@ -194,13 +194,11 @@ A permutation is \defin{vexillary} if it avoids the pattern 2143; see
 \oeis{A005802}.
 
 \item \defin{Wachs permutations} --- \oeis{A359039}.
-These are the permutations in $\symS_n$ defined as
+We write $W_n$ for the permutations $\sigma\in\symS_n$ satisfying
 \[
- W_n \coloneqq
- \{\sigma\in\symS_n:|\sigma^{-1}(i)-\sigma^{-1}(i^*)|\leq 1
- \text{ for all }i\in[n-1]\},
+ |\sigma^{-1}(i)-\sigma^{-1}(i^*)|\leq 1
 \]
-where $i^*$ is defined as
+for every $i\in[n-1]$, where
 \[
  i^* \coloneqq \begin{cases}
  i-1 &\text{if $i$ is even}  \\
