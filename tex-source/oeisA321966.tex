@@ -7,6 +7,11 @@ have only simple negative zeros which interlace.}
 
 This page is part of the \hyperref[oeisProofs]{OEIS proof collection}.
 
+The row polynomials of \oeis{A321966} count matchings in a graph formed by
+joining a clique and an independent set of the same size. This interpretation
+gives a generating function. We use it to prove that the zeros are simple
+and negative, and that consecutive row polynomials strictly interlace.
+
 For $n\geq3$, the row polynomials of \oeis{A321966} satisfy
 \begin{align*}
  P_n(y)&=(y+3n-2)P_{n-1}(y)\\
@@ -14,8 +19,9 @@ For $n\geq3$, the row polynomials of \oeis{A321966} satisfy
  &\quad{}+(n-1)(n-2)^2P_{n-3}(y)
 \end{align*}
 with $P_0=1$, $P_1=1+y$ and $P_2=2+5y+y^2$. The entry conjectures that
-$P_n$ has only simple negative zeros. We give a matching interpretation and
-prove the conjecture.
+$P_n$ has only simple negative zeros.
+
+\subsection[oeisA321966Matchings]{Matchings and the generating function}
 
 Let $G_n$ be the complete split graph obtained by joining a clique
 $\{c_1,\dotsc,c_n\}$ to an independent set $\{i_1,\dotsc,i_n\}$, and let
@@ -55,6 +61,8 @@ Since $(L+L^2/2)'=(1-z)^{-3}$, the generating function $F$ satisfies
 $(1-z)^3F_z=\big((1-z)^2+y\big)F$.  Comparing coefficients of $z^n/n!$ gives
 the defining recurrence above, and the initial values agree.
 \end{proof}
+
+\subsection[oeisA321966Zeros]{Simple negative zeros and interlacing}
 
 \begin{theorem}
 For $n\geq1$, the polynomial $P_n$ has $n$ simple negative zeros, and the zeros
