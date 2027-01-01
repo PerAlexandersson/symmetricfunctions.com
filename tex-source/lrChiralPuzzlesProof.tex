@@ -143,10 +143,9 @@ Apply this identity to every image triangle, with sign $+1$ for upward
 triangles and $-1$ for downward triangles. Matching internal edges cancel.
 Each remaining disagreement contributes $-1$, while the boundary
 contributes the number of northwest ones minus the number of northeast
-ones. Hence
+ones. Writing $|u|_1$ for the number of ones in $u$, we obtain
 \[
- \#\{\text{disagreements}\}=\#\{\mathtt{1}\text{ in }u\}
-                         -\#\{\mathtt{1}\text{ in }v\}=0.
+ \#\{\text{disagreements}\}=|u|_1-|v|_1=0.
 \]
 Thus $\varphi$ sends every four-label puzzle with an LR boundary to a
 Knutson--Tao puzzle with that boundary.
@@ -177,21 +176,18 @@ Its upper horizontal word is again an admissible decoration.
 
 \begin{proof}
 Read a horizontal KT word and its decoration from left to right.
-Record one of four states:
-$N$ if the underlying KT word is empty or ends in $\mathtt{0}$ or $\mathtt{x}$;
-$F$ after the first $\mathtt{1}$ of a run;
-$U$ after at least two unchanged $\mathtt{1}$'s;
-and $P$ after a run of the form $\mathtt{1}\mathtt{b}\dotsm\mathtt{b}$
-with at least one $\mathtt{b}$.
+We start in state $N$. The first $\mathtt{1}$ in a run takes us
+to $F$. From the second letter on, the state records whether the run
+is unchanged ($U$) or decorated with $\mathtt{b}$'s ($P$).
 Appending $\mathtt{0}$ or $\mathtt{x}$ returns to $N$.
 For a new $\mathtt{1}$, the allowed transitions, labelled by its
 decoration, are
 \[
- N\xrightarrow{\mathtt{1}}F,\qquad
- F\xrightarrow{\mathtt{1}}U,\qquad
- F\xrightarrow{\mathtt{b}}P,\qquad
- U\xrightarrow{\mathtt{1}}U,\qquad
- P\xrightarrow{\mathtt{b}}P.
+ \begin{gathered}
+ N\xrightarrow{\mathtt{1}}F,\\
+ F\xrightarrow{\mathtt{1}}U,\quad U\xrightarrow{\mathtt{1}}U,\\
+ F\xrightarrow{\mathtt{b}}P,\quad P\xrightarrow{\mathtt{b}}P.
+ \end{gathered}
 \]
 
 Scan the triangle row as an upward triangle followed by a downward
@@ -330,10 +326,10 @@ The exterior labels are precisely the displayed boundaries.
 Let $h_r$ be the second horizontal label in the word of length $r$ in a
 four-label lift. In each row of the first displayed form, the first
 up--down pair lifts to $(\mathtt{0a1},\mathtt{aa1})$.
-The second pair is determined by the lower label:
+The lower label determines the second pair of triangles as follows.
 \[
 \begin{array}{c|cc|c}
-h_r&\text{upward triangle}&\text{downward triangle}&h_{r-1}\\ \hline
+h_r&\text{up}&\text{down}&h_{r-1}\\ \hline
 \mathtt{1}&\mathtt{ab1}&\mathtt{abb}&\mathtt{b}\\
 \mathtt{b}&\mathtt{aab}&\mathtt{aa1}&\mathtt{1}.
 \end{array}
@@ -371,8 +367,10 @@ claim.
 \begin{example}\label{lrChiralLocalityExample}
 At $n=6$, the two boundary triples are
 \[
- A_6=(\mathtt{000011},\mathtt{110000},\mathtt{110000}),\qquad
- B_6=(\mathtt{100011},\mathtt{110001},\mathtt{111000}).
+ \begin{aligned}
+ A_6&=(\mathtt{000011},\mathtt{110000},\mathtt{110000}),\\
+ B_6&=(\mathtt{100011},\mathtt{110001},\mathtt{111000}).
+ \end{aligned}
 \]
 Each figure shows the Knutson--Tao puzzle and its four-label lift.
 The Knutson--Tao puzzles have identical triangles above their bottom rows;
@@ -401,17 +399,20 @@ puzzle has horizontal words
 $\mathtt{1},\mathtt{1b},\mathtt{110}$, from apex to base.
 After swapping the two inputs, the unique puzzle has rows
 \[
- \mathtt{000};\qquad
- \mathtt{111},\mathtt{b10},\mathtt{b10};\qquad
+ \begin{gathered}
+ \mathtt{000}\\
+ \mathtt{111},\mathtt{b10},\mathtt{b10}\\
  \mathtt{111},\mathtt{111},\mathtt{111},\mathtt{b10},\mathtt{b10},
+ \end{gathered}
 \]
 again read as alternating upward and downward triangles.
 Its horizontal words are $\mathtt{0},\mathtt{10},\mathtt{110}$.
 Thus
 \[
- C_{\mathtt{011},\mathtt{110}}^{\mathtt{110}}(q)=q,
- \qquad
- C_{\mathtt{110},\mathtt{011}}^{\mathtt{110}}(q)=1.
+ \begin{aligned}
+ C_{\mathtt{011},\mathtt{110}}^{\mathtt{110}}(q)&=q,\\
+ C_{\mathtt{110},\mathtt{011}}^{\mathtt{110}}(q)&=1.
+ \end{aligned}
 \]
 These are the two orders of multiplication by the unit.
 A diagonal basis rescaling multiplies both coefficients by the same factor
