@@ -132,8 +132,16 @@ last. Check the symbol, ambient space and basis claim against the definition
 in the stated normalization.
 
 - The merger requires `Name`, `Space`, `Rating` (a number from 0 to 10)
-  and `Year`. Keep `?` for an unresolved year. Check historical dates
-  against sources before changing them.
+  and `Year`. Use a documented formulation of the family in the stated
+  convention. A public preprint or the corresponding publication can
+  supply the year. Keep valid dates and use `?` when the dating remains
+  uncertain. Attribute a formula, a name and a later generalization
+  separately when their histories differ.
+- In the index, `Sym` includes families in its degree completion. Say
+  explicitly in the definition when unbounded degrees are allowed. For
+  bases, give the coefficient field or ring and the indexing set in the
+  article. A symbol for a basis should use the basis index, even when
+  the page also defines skew versions.
 - Use `Basis` with `True`, `False` or `?`. The forms `yes`, `no`, `1`, `0`
   and `unknown` are also accepted, ignoring case. The family index emits
   `data-basis` as `true`, `false` or `unknown`. An omitted basis is unknown.
