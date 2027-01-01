@@ -43,8 +43,9 @@ The \hyperref[eulerianPolynomial]{Eulerian polynomials} are
 \[
   A_n(t) \coloneqq \sum_{\sigma \in \symS_n} t^{\des(\sigma)},
 \]
-with coefficients the Eulerian numbers \oeis{A008292}. Starting at
-$A_1(t)=1$, they satisfy
+with coefficients the Eulerian numbers \oeis{A008292}. We count
+descents only at positions $1\leq i<n$. Thus $A_0(t)=A_1(t)=1$.
+For $n\geq2$ we have
 \begin{align*}
   A_n(t)&=(1+(n-1)t)A_{n-1}(t)\\
         &\quad+t(1-t)A'_{n-1}(t).
@@ -118,9 +119,13 @@ use multivariate generalizations of MacMahon's identity above.
 
 \name{Xue Yan} subsequently proved real-rootedness for all positive
 multiplicity and color vectors, without the self-interlacing restrictions
-above.  Both the descent polynomial and its sentinel-ascent analogue are
-real-rooted, and increasing one multiplicity gives an interlacing in each
-family \cite[Thms.~1.4--1.5]{Yan2026ColoredMultiset}.
+above. For words of length $m$ on the letters $1,\dotsc,d$, compare
+colors first and letters second. To count descents, append $d+1$
+in color $1$ and compare at positions $1,\dotsc,m$. To count ascents,
+prepend $1$ in color $1$ and compare at positions $0,\dotsc,m-1$.
+Both polynomials are real-rooted. If we increase one multiplicity
+by one and keep the colors fixed, each polynomial interleaves its
+successor \cite[Thms.~1.4--1.5]{Yan2026ColoredMultiset}.
 \end{example*}
 
 \begin{example*}[Multiset Eulerian--Narayana polynomials]
@@ -203,17 +208,18 @@ The descent polynomial of \hyperref[parkingFunctions]{parking functions} is
 \[
  D_n(t) \coloneqq \sum_{a\in\mathrm{PF}_n}t^{\des(a)}.
 \]
-Its coefficients form \oeis{A333829}.  For every $n\geq 1$, the polynomial
+Here $D_0(t)=1$ for the empty parking function. The coefficients
+form \oeis{A333829}. For every $n\geq 1$, the polynomial
 $D_n(t)$ is real-rooted \cite[Cor.~7.1]{Alexandersson2026ParkingSmirnov}.
 \name{Alice L. L. Gao}, \name{Xin-Bei Liu}, \name{Arthur L. B. Yang} and
 \name{James J. Y. Zhao} proved that the reversed polynomials
-$t^{n-1}D_n(1/t)$ form a \hyperref[generalizedSturmSequence]{generalized Sturm sequence}, so consecutive ones
+$t^{n-1}D_n(1/t)$ for $n\geq1$ form a \hyperref[generalizedSturmSequence]{generalized Sturm sequence}, so consecutive ones
 interlace \cite[Thm.~6.5]{GaoLiuYangZhao2026x}; they also identify them with
 numerators of Lascoux series for cyclic permutations.
 \label{parkingFunctionDescentsRealRooted}
 
 To prove real-rootedness of $D_n(t)$, we first count all words of
-length $n$ on an alphabet of size $m$. Put
+length $n\geq1$ on an alphabet of size $m\geq1$. Put
 \[
  W_{n,m}(t) \coloneqq \sum_{w\in[m]^n}t^{\des(w)}.
 \]
@@ -246,7 +252,7 @@ noncrossing partition lattices}.
 
 \begin{example*}[Image size and pattern avoidance in parking functions]
 \label{parkingFunctionStatisticsRealRooted}
-Let $|\operatorname{im}(a)|$ count the distinct letters of a parking
+Fix $n\geq1$. Let $|\operatorname{im}(a)|$ count the distinct letters of a parking
 function $a$. The image-size polynomial is
 \[
   \begin{aligned}
@@ -310,7 +316,8 @@ binary trees.
 
 \begin{example*}[Cyclic and even-top descents]
 For northeast paths from $(0,0)$ to $(n,n)$, let $\operatorname{cdes}(w)$
-count cyclic occurrences of a north step followed by an east step.  Then
+count cyclic occurrences of a north step followed by an east step.
+The empty path gives $C_0(t)=1$. For $n\geq1$ we have
 \begin{align*}
  C_n(t)&=\sum_wt^{\operatorname{cdes}(w)}\\
  &=2\sum_{k=1}^n\binom nk\binom{n-1}{k-1}t^k.
@@ -321,7 +328,7 @@ and $n-1$ simple negative zeros.
 If $R_N(t)$ enumerates permutations by descents whose top entry is even,
 then its coefficient triangle is \oeis{A134434}.  For $N\geq2$, all zeros
 of $R_N(t)$ are simple and negative, and consecutive polynomials strictly
-interlace \cite[Thms.~3.1 and~4.1]{Alexandersson2026Eulerian}.
+interleave \cite[Thms.~3.1 and~4.1]{Alexandersson2026Eulerian}.
 \end{example*}
 
 \begin{example*}[Rook-Eulerian polynomials]
@@ -377,12 +384,14 @@ Define the refinement
   \sum_{\substack{\sigma \in \symS_n \\ \sigma(n)=j}}
   t^{\des(\sigma)}q^{\inv(\sigma)} .
 \]
-For any $q \gt 0$,
+For $n\geq1$ and $q>0$, list the last letters in decreasing order.
+Then
 \[
  A_{n,n}(t,q), A_{n,n-1}(t,q), \dotsc, A_{n,1}(t,q)
 \]
-is an interlacing sequence, see \cite{SavageVisontai2015}.
-A short proof is given in \cite{AthanasiadisEvangelinou2023x}.
+form an interlacing sequence \cite{AthanasiadisEvangelinou2023x}.
+Their sum is the real-rooted $q$-Eulerian polynomial of
+\cite[Thm.~5.4]{SavageVisontai2015}.
 \end{example*}
 
 
@@ -458,11 +467,13 @@ are simple, negative and strictly interlacing, except for $n=2$, $q=1$,
 where $D_2(t)=(1+t)^2$ and $D_3(t)=(1+t)(t^2+10t+1)$ share the zero $-1$.
 \end{theorem}
 
-The case $q=1$ answers the question of Chow above.  The proof sums the rows
-of the last-entry refinement: the members of each row interlace
-\cite{YangZhang2014x}, they have no common zero, and so the sum of the next
-row changes sign once between consecutive zeros of $D_n(t;q)$.  The case
-$q=1$ is formalized in the
+The case $q=1$ answers the question of Chow above.
+The proof uses Yang and Zhang's refinement by the last entry of an
+inversion sequence \cite{YangZhang2014x}. Its row sum is
+$(1+q)D_n(t;q)$. Outside the exceptional case the sign argument
+places a zero of the next row sum between each pair of consecutive
+zeros of the current row sum. The two outer zeros also belong to
+$D_{n+1}(t;q)$. The case $q=1$ is formalized in the
 \href{https://github.com/PerAlexandersson/RealRooted}{RealRooted} Lean
 library, where the row interlacing is proved directly from the recurrence.
 \end{example*}
@@ -498,7 +509,7 @@ page} for the argument and for a strict version by \name{Khaled Abdelli}.
 
 
 \begin{example*}[Ascents and descents in inversion sequences]
-Fix positive integers $\svec=(s_1,\dotsc,s_n)$. The
+Fix $n\geq1$ and a sequence $\svec=(s_1,\dotsc,s_n)$ of positive integers. The
 \defin{inversion sequences}\label{inversionSequence} associated with
 $\svec$ form the set $\mathcal{I}_n^\svec$ of integer vectors
 $\evec=(e_1,\dotsc,e_n)$ with $0\leq e_i<s_i$ for every $i\in[n]$.
@@ -523,7 +534,10 @@ and their collision-free counterparts are
 \]
 Interlacing sequences give real-rootedness for $E^\svec_n$ in
 \cite{SavageVisontai2015} and for $D^\svec_n$ in
-\cite{GustafssonSolus2020}. In particular, if we take successive
+\cite{GustafssonSolus2020}. The collision-free set can be empty.
+For instance, if $s_1=1$ then $e_1=e_0=0$ forces a collision,
+and similarly if $s_n=1$. In these cases $D^\svec_n=0$.
+For the unrestricted polynomials, if we take successive
 prefixes of a fixed sequence $\svec$ of positive integers, then
 $E^\svec_n(t)\interl E^\svec_{n+1}(t)$. See also the proof in
 \cite[Sec.~8.2]{Branden2015}.
@@ -546,12 +560,23 @@ Their \defin{binomial \(\svec\)-Eulerian polynomial}
   (1+t)^{\operatorname{coll}(\evec)} t^{\asc(\evec)}.
 \]
 They prove that \(\widetilde{E}_n^\svec(t)\) is real-rooted for every
-positive integer sequence \(\svec\).  More precisely, after refining by the
-last entry \(e_m=k\), the polynomials
+positive integer sequence \(\svec\). For the refinement on a prefix
+of length $m$, fix the last entry $e_m=k$. Let $p_{m,k}^\svec(t)$
+count ascents and collisions as above, but only at positions $0,\dotsc,m-1$.
+The polynomials
 \[
   p_{m,0}^\svec(t),p_{m,1}^\svec(t),\dotsc,p_{m,s_m-1}^\svec(t)
 \]
-form an interlacing sequence for every \(m\).
+form an interlacing sequence for every $1\leq m\leq n$.
+The final comparison with $e_{n+1}=0$ gives a collision exactly
+when $e_n=0$, so
+\[
+ \widetilde E_n^\svec(t)
+ =(1+t)p_{n,0}^\svec(t)+\sum_{k=1}^{s_n-1}p_{n,k}^\svec(t).
+\]
+For example, with $\svec=(2)$ the two entries give $1+t$ and $t$
+before the final comparison. The full polynomial is $(1+t)^2+t$.
+
 The proof writes the recurrence from \(m-1\) to \(m\) as multiplication by a
 matrix whose entries are \(1\), \(t\), and \(1+t\).  They then use
 \hyperref[realMatrixRecursion]{Brändén's matrix criterion} for interlacing
@@ -571,9 +596,9 @@ The unsigned Stirling number $|s(n,k)|$ counts permutations of $[n]$
 with $k$ cycles. It also counts those with $k$ left-to-right minima
 \oeis{A132393}. The factored form
 \[
-  \sum_{k=1}^n|s(n,k)|t^k=\prod_{j=0}^{n-1}(t+j)
+  \sum_{k=0}^n|s(n,k)|t^k=\prod_{j=0}^{n-1}(t+j)
 \]
-makes the zeros of both generating polynomials explicit.
+makes the zeros explicit. The empty permutation gives $|s(0,0)|=1$.
 \end{example*}
 
 \begin{example*}[Higher-order Stirling triangles]
@@ -679,8 +704,9 @@ Let
  W_n(t)=\sum_{w\in\{0,1,2\}^n}t^{\operatorname{run}(w)},
 \]
 where $\operatorname{run}(w)$ counts maximal strictly increasing consecutive
-factors.  The coefficient triangle is \oeis{A120987}.  Every $W_n(t)$ is
-real-rooted, and $W_n(t)$ and $W_{n+1}(t)$ weakly interlace
+factors. The empty word gives $W_0(t)=1$. The coefficient triangle
+is \oeis{A120987}. For $n\geq0$, $W_n(t)$ is real-rooted and
+$W_n(t)\interl W_{n+1}(t)$
 \cite[Thm.~6.1]{Alexandersson2026Eulerian}.
 \end{example*}
 
@@ -693,8 +719,9 @@ $\sigma_{i-1}<\sigma_i>\sigma_{i+1}$. The
 \[
   P_n(x)=\sum_{\sigma\in\symS_n}x^{\text{peaks}(\sigma)}
 \]
-have coefficients \oeis{A008303}.
-Real-rootedness was proved in \cite{WarrenSeneta1996}, by using the recursion
+have coefficients \oeis{A008303}. We have $P_0(x)=P_1(x)=1$.
+The proof of real-rootedness in \cite{WarrenSeneta1996} uses the
+following recurrence for $n\geq2$.
 \begin{equation}
  \begin{aligned}
  P_n(x)&=(2+x(n-2)) P_{n-1}(x)\\
@@ -702,7 +729,7 @@ Real-rootedness was proved in \cite{WarrenSeneta1996}, by using the recursion
  \end{aligned}
 \end{equation}
 
-After setting \(Q_n=xP_n\), the recursion becomes
+With $Q_n=xP_n$ we have $Q_1=x$ and, for $n\geq2$,
 \begin{equation}
  \begin{aligned}
  Q_n(x)&=nx Q_{n-1}(x)\\
@@ -714,10 +741,11 @@ The operator \(T_n:f \mapsto nx f + 2(1-x)x f'\) does not by itself
 give a real-rootedness preserver through the stable-operator criterion.
 However, the Ma--Wang theorem \cite{MaWang2008} applies to the recurrence,
 and gives that all roots of \(Q_n\) are real and that
-\(Q_n\interl Q_{n+1}\).
+$Q_n\interl Q_{n+1}$ for $n\geq1$.
+The two polynomials share the zero at the origin.
 
 More precisely, for $n\geq3$, $P_n$ has $\lfloor(n-1)/2\rfloor$ simple
-negative zeros, and consecutive polynomials strictly alternate.  If
+negative zeros and strictly interleaves $P_{n+1}$.  If
 $\operatorname{pkv}(\sigma)$ is the set of values appearing at peaks, then
 \[
  \widehat P_n(\mathbf x)=
@@ -741,11 +769,13 @@ of $i$ but not next to it.  The swap polynomial
 \[
  H_n(t)=\sum_{\sigma\in\mathcal{A}_n}t^{\operatorname{swaps}(\sigma)}
 \]
-satisfies $tH_n(t)=Z_n(t)$, the
-\hyperref[zigZagEulerianGammaPositive]{zig-zag Eulerian polynomial} of
-\name{T. Kyle Petersen} and \name{Yan Zhuang}. Here $Z_n(t)$ is the
-$P$-Eulerian polynomial of the zig-zag poset, and $H_n(t)$ is the
-$h^*$-polynomial of its \hyperref[orderPolytopeDefinition]{order polytope}
+is the \hyperref[pEulerianPolynomial]{$P$-Eulerian polynomial}
+of the naturally labeled zig-zag poset for $n\geq1$. In the shifted
+convention of \name{T. Kyle Petersen} and \name{Yan Zhuang},
+the \hyperref[zigZagEulerianGammaPositive]{zig-zag Eulerian polynomial}
+is $Z_n(t)=tH_n(t)$ \cite[Eq.~(6)]{PetersenZhuang2024x}.
+The unshifted $H_n(t)$ is the $h^*$-polynomial of the
+\hyperref[orderPolytopeDefinition]{order polytope}
 \cite{CoonsSullivant2023}. For example, $H_5(t)=1+7t+7t^2+t^3$ and
 $H_6(t)=1+14t+31t^2+14t^3+t^4$; the coefficients form the zig-zag Eulerian
 triangle \oeis{A205497}.
@@ -779,25 +809,24 @@ polynomial of every canonically labeled rank-one poset
 \begin{example*}[Alternating runs]
 \name{Shi-Mei Ma} and \name{Yi Wang} consider the
 \defin{alternating-run polynomial}\label{alternatingRunPolynomial}
-with coefficients \oeis{A059427}:
+with coefficients \oeis{A059427}. For $n\geq2$ it is
 \[
   P_n(x) = x \cdot \sum_{\sigma \in \symS_n} x^{\text{peaks}(\sigma)+\text{valleys}(\sigma)}.
 \]
-The polynomials satisfy the recursion
+Following Ma and Wang, put $P_1=1$ and $P_2=2x$. For $n\geq3$,
 \begin{align*}
  P_n&=x(nx-2x+2)P_{n-1}\\
     &\quad+x(1-x^2) P'_{n-1}.
 \end{align*}
-Ma and Wang's general theorem gives the
-interlacing relation $P_n \interl P_{n+1}$ here as well
-\cite{MaWang2008}.  However, note that $x=-1$ is a root with multiplicity
-$\lfloor n/2 \rfloor -1$.  See \cite{MaWang2008} for more
-references---real-rootedness was observed earlier.
+For $n\geq2$, we have $P_n\interl P_{n+1}$ and $-1$ has
+multiplicity $\lfloor n/2\rfloor-1$ in $P_n$
+\cite[Sec.~3.3 and Cor.~8]{MaWang2008}. In particular, $-1$
+first occurs at $n=4$.
 \end{example*}
 
 \begin{example*}[Up-down runs and Stirling permutation codes]
 Let $T(n,k)$ count permutations in $\symS_n$ with $k$ up-down runs after a
-leading zero is adjoined. These numbers form \oeis{A186370}. Put
+leading zero is adjoined. These numbers form \oeis{A186370}. For $n\geq1$ put
 $U_n(x)=\sum_kT(n,k)x^k$ and $f_n(x)=2U_n(x)/x$. The
 \hyperref[permutationsStirling]{Stirling-permutation-code}
 expansion separates the odd and even run counts as
@@ -815,8 +844,9 @@ Starting from $f_1(x)=2$, the polynomials satisfy
 Every zero of $f_n$ lies in $[-1,0)$, and $f_n$ weakly interlaces
 $f_{n+1}$.  More precisely, $-1$ has multiplicity $\lfloor n/2\rfloor$
 and the remaining $\lfloor(n-1)/2\rfloor$ zeros are simple and lie in
-$(-1,0)$.  The polynomials $\xi_n$ and $\zeta_n$ also have only simple
-negative zeros; $\zeta_{2m}$
+$(-1,0)$. We have $\xi_1=1$ and $\zeta_1=0$. For $n\geq2$ both
+$\xi_n$ and $\zeta_n$ have only simple negative zeros. For $m\geq1$,
+$\zeta_{2m}$
 \hyperref[alternatesLeftOf]{alternates left of} $\xi_{2m}$, while
 $\zeta_{2m+1}$ interlaces $\xi_{2m+1}$
 \cite[Thm.~6]{MaQiYehYeh2024x}.
@@ -879,16 +909,16 @@ also give rise to real-rooted polynomials \cite{MaYeh2016}.
 \begin{example*}[Descents in run-sorted permutations]
 In joint work with \name{Olivia Nabawanda}, we show that the
 \defin{run-sorted descent polynomials}\label{runSortedDescentPolynomial}
-$R_n(t)$ given by $R_1(t)=R_2(t)=t$ and the recursion
+$R_n(t)$ given by $R_1(t)=R_2(t)=t$ and the recurrence for $n\geq3$
 \begin{equation}
 R_n(t) = t\cdot R'_{n-1}(t) + t\cdot (n-2) R_{n-2}(t),
 \end{equation}
-satisfy $R_{n-1} \interl R_{n}$ for all $n \geq 1$
+satisfy $R_{n-1} \interl R_n$ for $n\geq2$
 \cite{AlexanderssonNabawanda2021}.
 The triangle of coefficients can be found in \oeis{A124324}.
 
-The polynomial $R_n(t)$ is the generating function for the number of runs in
-\emph{run-sorted permutations}:
+For $n\geq1$, $R_n(t)$ counts \emph{run-sorted permutations}
+by their number of runs,
 \[
  R_n(t) = \sum_{\pi \in \text{RSP}(n)} t^{\des(\pi)+1}.
 \]
@@ -903,26 +933,40 @@ These are therefore closely related to the
 The \defin{derangement polynomial}\label{derangementPolynomial} is
 $P_n(t)\coloneqq \sum_{\pi \in D(n)} t^{\exc(\pi)}$,
 where $D(n)$ is the set of derangements (fixed-point-free permutations) of size $n$,
-see \oeis{A046739}. Then $P_{n-1} \interl P_n$.
+see \oeis{A046739}. The empty permutation gives $P_0=1$, and $P_1=0$.
+For $n\geq3$, we have $P_{n-1}\interl P_n$. The zero at the
+origin is common to both polynomials.
 
-By \cite{MantaciRakotondrajao2003}, we have $P_1=0$, $P_2=t$ and
-$P_n=t((n-1)P_{n-2}+Q_{n-1})$ for $n\geq3$, where
+The first comparison is $P_2=t\interl t+t^2=P_3$.
+For $n\geq3$ the recurrence of \cite{MantaciRakotondrajao2003} gives
 \[
-  Q_{n-1}=(n-1)P_{n-1}+(1-t)P'_{n-1}.
+ P_n=t\bigl((n-1)P_{n-2}+Q_{n-1}\bigr),
 \]
-For $n\geq2$, the degree of $P_n$ is $n-1$, since the permutation
-$2345\dotsc n1$ has $n-1$ excedances and the last position can never
-be an excedance.
+where $Q_{n-1}=(n-1)P_{n-1}+(1-t)P'_{n-1}$. See also
+\cite[Eq.~(3.2)]{LiuWang2007}. For $n\geq2$, the degree of $P_n$
+is $n-1$, since $234\dotsc n1$ has $n-1$ excedances and the last
+position can never be an excedance.
 
-Assume $P_{n-2}\interl P_{n-1}$. Since $P'_{n-1}\interl P_{n-1}$,
-we also have $Q_{n-1}\interl P_{n-1}$. By \cite{Wagner1992},
+Suppose $n\geq4$ and $P_{n-2}\interl P_{n-1}$. To see why
+$Q_{n-1}\interl P_{n-1}$, write the zeros of $P_{n-1}$ as
+$r_1,\dotsc,r_{n-2}$, with multiplicity. Logarithmic differentiation
+gives
+\[
+ \frac{Q_{n-1}(t)}{P_{n-1}(t)}
+ =1+\sum_{j=1}^{n-2}\frac{1-r_j}{t-r_j}.
+\]
+Each $r_j$ is nonpositive. The quotient decreases from $1$ to
+$-\infty$ to the left of the first pole, and from $+\infty$ to
+$-\infty$ between successive distinct poles. At a zero of multiplicity
+$m$ in $P_{n-1}$, the numerator retains multiplicity $m-1$.
+Thus $Q_{n-1}$ \hyperref[alternatesLeftOf]{alternates left of}
+$P_{n-1}$. Wagner's lemma \cite{Wagner1992} gives
 \[
   (n-1)P_{n-2}+Q_{n-1}\interl P_{n-1}.
 \]
-Multiplication by $t$ gives $P_n\interl tP_{n-1}$, and hence
-$P_{n-1}\interl P_n$.
+Multiplying the left side by $t$ adds a rightmost zero. This proves
+$P_{n-1}\interl P_n$ by induction.
 
-See \cite{LiuWang2007} for a proof using a different recurrence.
 For permutations whose cycles all have length at least $k\geq3$, the
 analogous statement is \hyperref[conjLongCycleExcedances]{also true}.
 \end{example*}
@@ -946,7 +990,7 @@ $0<n<k$, since even one cycle would require at least $k$ letters.
 \label{conjLongCycleExcedances}
 For every $k\geq3$ and $n\geq k$, the polynomial $E_{n,k}(t)/t$ has only
 simple negative zeros, and the zeros of $E_{n,k}(t)/t$ and $E_{n+1,k}(t)/t$
-strictly interlace, with $E_{n+1,k}$ supplying both outer zeros.
+strictly interlace, with $E_{n+1,k}/t$ supplying both outer zeros.
 \end{theorem}
 
 Real-rootedness and consecutive interlacing were conjectured by Alexandersson
@@ -976,8 +1020,14 @@ a new $k$-cycle through $n$. Thus
   \end{aligned}
 \]
 Indeed, inserting $n$ after $i$ in its cycle keeps the excedance count if
-$i$ was an excedance, and raises it by one otherwise.  Since every
-$tA_{m-1}(t)$ is palindromic, so is every $E_{n,k}(t)$.  The values
+$i$ was an excedance, and raises it by one otherwise.
+For $n\geq k\geq2$, taking inverses exchanges excedances and
+deficiencies because there are no fixed points. Thus
+\[
+ E_{n,k}(t)=t^n E_{n,k}(1/t).
+\]
+In particular, $E_{n,k}(t)/t$ is palindromic of degree $n-2$.
+The values
 $E_{n,3}(1)$ are \oeis{A038205}, and the first polynomials for $k=3$ are
 \[
 \begin{array}{rl}
@@ -1044,8 +1094,9 @@ double zero.
 
 Real-rootedness for $k\geq3$ was conjectured by Alexandersson in 2026.
 \name{ProgramComputer} had proved the
-case $k\gt n/2$, where $\symS_n^{(k)}$ consists of the $n$-cycles, for all
-$n$, and simple nonpositive zeros for every nonnegative combination of the
+case $n/2\lt k\leq n$, where $\symS_n^{(k)}$ consists of the $n$-cycles.
+ProgramComputer also proved simplicity and nonpositivity of all zeros
+for every nonzero nonnegative combination of the
 conjugacy classes with all cycles of length at least $k$ when $n\geq25$ and
 $k\geq52\log n$ \cite{ProgramComputer2026LongCycleDescents}.
 
@@ -1093,7 +1144,9 @@ $D_{n,k}(t)/t$ \hyperref[interlacesPolynomial]{interlaces} the Eulerian
 polynomial $A_{n-1}(t)$ for every $3\leq k\leq n$; this holds for
 $6\leq n\leq38$.
 
-The polynomial $D_{n,3}(t)$ is palindromic.  Indeed, $\prod_{j\geq1}H[L_j]$
+For $n\geq3$, $D_{n,3}(t)=t^{n-1}D_{n,3}(1/t)$, so
+$D_{n,3}(t)/t$ is palindromic of degree $n-3$.
+Indeed, $\prod_{j\geq1}H[L_j]$
 is $(1-\powerSum_1)^{-1}$, and $L_1=\completeH_1$, $L_2=\elementaryE_2$.
 By Littlewood's identity $H\cdot H[\elementaryE_2]=\sum_\lambda\schurS_\lambda$
 \cite[Ex.~I.5.4]{Macdonald1995}, so
@@ -1102,7 +1155,8 @@ By Littlewood's identity $H\cdot H[\elementaryE_2]=\sum_\lambda\schurS_\lambda$
 \]
 which is fixed by $\omega$.  Since $\omega$ sends a descent set to its
 complement (up to reversal), $\des\mapsto n-1-\des$ preserves the
-distribution.  For $k=2$ and $k\geq4$ palindromicity fails; see the
+distribution. For $k=2$ and $k\geq4$ palindromicity can fail.
+See the
 \hyperref[counterexamplesPalindromic]{counterexamples}.
 \[
 \begin{array}{rl}
