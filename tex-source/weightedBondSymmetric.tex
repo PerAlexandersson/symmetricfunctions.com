@@ -9,11 +9,16 @@ symmetric function, chordal graph, parking function, Schur log-concavity}
 \section[weightedBondSymmetric]{Weighted-bond symmetric functions}
 
 \name{Rafael S. González D'León} and \name{Michelle L. Wachs} associate two
-symmetric functions with the multiweighted bond posets of a graph
-\cite{DLeonWachs2026x}. The weights are assigned to connected blocks of
-vertices. The first function uses maximal weighted partitions to refine
-the Möbius invariant of the bond lattice. The second uses all weighted
-partitions to refine the \hyperref[chromaticPolynomial]{chromatic polynomial}.
+symmetric functions with the \hyperref[weightedBondPoset]{multiweighted
+bond posets} of a graph $G$ \cite{DLeonWachs2026x}. A weight on each
+connected block specifies the exponents of its monomial. The
+\hyperref[mobiusSymmetricFunction]{Möbius symmetric function} $M_G$ sums
+over maximal weighted partitions. Summing over all weighted partitions
+with the same weights gives the
+\hyperref[weightedBondChromaticSymmetric]{weighted-bond chromatic symmetric
+function} $\Psi_G$. Thus $M_G$ is its top homogeneous component, and
+$\Psi_G(t,0,\dotsc)$ gives the reversed
+\hyperref[chromaticPolynomial]{chromatic polynomial}.
 
 
 \subsection[weightedBondPoset]{Multiweighted bond posets}
@@ -46,6 +51,11 @@ weighted partitions whose underlying partition lies in \(\Pi_G\).  We write
 parts.  If \(G\) has \(n\) vertices and \(k\) connected components, then
 \(\Pi_G^r\) is pure of length \(n-k\).
 
+For \(\boldsymbol{\pi}\in\Pi_G^\infty\), let \(w(\boldsymbol{\pi})\) be
+the sum of its block weights. Both functions give this partition the
+monomial \(\xvec^{w(\boldsymbol{\pi})}\) with coefficient
+\(\mu_{\Pi_G^\infty}(\widehat{0},\boldsymbol{\pi})\), the Möbius value of
+the interval from the minimum.
 
 \subsection[mobiusSymmetricFunction]{The Möbius symmetric function}
 
@@ -60,9 +70,8 @@ parts.  If \(G\) has \(n\) vertices and \(k\) connected components, then
   Category & Other \\
 \end{polydata}
 
-For an element \(\boldsymbol{\pi}\) of \(\Pi_G^\infty\), let
-\(w(\boldsymbol{\pi})\) be the sum of its block weights.  The
-\defin{Möbius symmetric function of \(G\)} is
+The \defin{Möbius symmetric function of \(G\)} uses just the
+maximal elements of the multiweighted bond poset:
 
 \[
   M_G(\xvec)
@@ -149,7 +158,7 @@ For every graph \(G\) with \(n\) vertices and \(k\) connected components,
 \end{conjecture}
 
 
-\subsection[weightedBondChromaticSymmetric]{A chromatic symmetric analogue}
+\subsection[weightedBondChromaticSymmetric]{The weighted-bond chromatic symmetric function}
 
 \begin{polydata}{weightedBondChromaticSymmetric}
   Name     & Weighted-bond chromatic symmetric functions \\
@@ -163,7 +172,7 @@ For every graph \(G\) with \(n\) vertices and \(k\) connected components,
   Contains & mobiusSymmetricFunction | DLeonWachs2026x | scope=top homogeneous component \\
 \end{polydata}
 
-Define
+We include all weighted partitions to obtain
 
 \[
   \Psi_G(\xvec)

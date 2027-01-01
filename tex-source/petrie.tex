@@ -3,15 +3,22 @@
 \metadescription{Petrie symmetric functions, modular Schur functions, Schur expansions, recurrences, and Pieri rules.}
 \metakeywords{Petrie symmetric functions,modular Schur functions,Schur expansion,Pieri rule}
 
+The \hyperref[petrieSymmetricFunctionDefinition]{Petrie symmetric function}
+$G(k,m)$ sums the degree-$m$ monomials with all exponents less than $k$.
+The \hyperref[modularSchurDefinition]{modular Schur function} $G(k,\lambda)$
+uses the same truncation in every entry of the Jacobi--Trudi determinant.
+The one-row case $\lambda=(m)$ gives $G(k,m)$.
+
 \section[petrie]{Petrie symmetric functions}
 
 \begin{polydata}{petrie}
-  Name   & Petrie symmetric functions \\
-  Space  & Sym \\
-  Basis  & False \\
-  Rating & 1 \\
-  Bib    & DotyWalker1992 \\
-  Year   & 1992 \\
+  Name     & Petrie symmetric functions \\
+  Space    & Sym \\
+  Basis    & False \\
+  Rating   & 1 \\
+  Bib      & DotyWalker1992 \\
+  Year     & 1992 \\
+  Symbol   & $G(k,m)$ \\
   Category & Other \\
   Contains & elementaryE | DotyWalker1992 | scope=k=2 \\
   PositiveIn & monomial | DotyWalker1992 \\
@@ -35,10 +42,6 @@ A later paper by \name{Abdelkader Bazeniar}, \name{Moussa Ahmia}, and
 \defin{generalized elementary symmetric functions}, while studying variants of
 $q$-binomial coefficients \cite{BazeniarAhmiaBelbachir2018}.
 See also \name{Moussa Ahmia} and \name{Mircea Merca} \cite{AhmiaMerca2020x}.
-
-The Petrie symmetric functions are special cases of the \hyperref[modularSchur]{modular Schur functions}.
-
-
 
 To obtain $G(k,m)$, we keep the monomials of degree $m$ in which
 each exponent is less than $k$. Thus
@@ -69,7 +72,7 @@ are defined using a series $a(t)=\sum_{j\geq0}a_jt^j$. We set
 Taking $a(t)=1+t+\dotsb+t^{k-1}$ gives $G(k,m)$ in $n$ variables.
 
 
-\subsection[petrieRecursion]{Recurrence relations and identities}
+\subsection[petrieRecursion]{Generating functions and recurrences}
 
 Following \cite{BazeniarAhmiaBelbachir2018}, we take $s\geq1$ and
 define two families by their generating functions,
@@ -110,7 +113,7 @@ the series for $H^{(s)}_k$ gives the generalized Newton identity
 evaluations of monomial symmetric functions at roots of unity
 \cite{AhmiaMerca2020x}.
 
-\subsection[petrieCombinatorial]{Combinatorial interpretation}
+\subsection[petrieCombinatorial]{Lattice paths with bounded north runs}
 
 Consider lattice paths from $(0,0)$ to $(n,k)$ with unit north and
 east steps, ending in an east step. Before the $i$th east step, take
@@ -246,7 +249,7 @@ with $u_\mu \in \{-1,0,1\}$.
 This conjecture has now been proved in \cite[Thm.~1.5]{ChengChouEuFuYao2022x}.
 
 
-\subsection[petrieHopf]{Hopf algebra}
+\subsection[petrieHopf]{Coproduct}
 
 There is a \hyperref[hopfAlgebra]{coproduct formula} for the Petrie symmetric
 functions:
@@ -274,7 +277,27 @@ Alternative proofs are given in \cite{WuEuKuShih2025x}, and the rule is
 extended to \hyperref[skewShapeDefinition]{skew shapes} there.
 
 
-\subsection[petrieDeterminant]{Generalization}
+\section[modularSchur]{Modular Schur functions}
+
+\begin{polydata}{modularSchur}
+  Name     & Modular Schur functions \\
+  Space    & Sym \\
+  Basis    & False \\
+  Rating   & 1 \\
+  Bib      & DotyWalker1992 \\
+  Year     & 1992 \\
+  Symbol   & $G(k,\lambda)$ \\
+  Category & Schur \\
+  Contains & petrie | DotyWalker1992 | scope=one-row partitions \\
+  SpecializesTo & schurS | DotyWalker1992 | parameter=k greater than the largest hook length \\
+\end{polydata}
+
+The \defin{modular Schur functions}\label{modularSchurDefinition} were introduced
+by \name{Stephen Doty} and \name{Grant Walker} \cite[Eq.~(3.20)]{DotyWalker1992},
+and further studied by \name{Grant Walker} \cite{Walker1994}. They are indexed
+by a partition $\lambda$ and a positive integer $k$.
+
+\subsection[petrieDeterminant]{Jacobi--Trudi determinant with Petrie entries}
 
 Following \cite[Eq.~(3.20)]{DotyWalker1992}, we replace each
 $\completeH_j$ in the Jacobi--Trudi determinant by $G(k,j)$.
@@ -319,26 +342,8 @@ For a two-row example with both signs in the Schur expansion, we have
 \end{aligned}
 \]
 
-\section[modularSchur]{Modular Schur functions}
+\subsection[modularSchurCharacters]{Characters in positive characteristic}
 
-\begin{polydata}{modularSchur}
-  Name   & Modular Schur functions \\
-  Space  & Sym \\
-  Basis  & False \\
-  Rating & 1 \\
-  Bib    & DotyWalker1992 \\
-  Year   & 1992 \\
-  Category & Schur \\
-  Contains & petrie | DotyWalker1992 | scope=one-row partitions \\
-  SpecializesTo & schurS | DotyWalker1992 | parameter=k greater than the largest hook length \\
-\end{polydata}
-
-The \defin{modular Schur functions}\label{modularSchurDefinition} were introduced
-by \name{Stephen Doty} and \name{Grant Walker} \cite[Eq.~(3.20)]{DotyWalker1992},
-and further studied by \name{Grant Walker} \cite{Walker1994}.
-
-They are indexed by two parameters, a partition $\lambda$ and a positive
-integer $k$.
 For prime $k$, the one-row function $G(k,m)$ in $n$ variables is the
 character of the degree-$m$ part of the truncated polynomial ring
 $K[x_1,\dotsc,x_n]/(x_1^k,\dotsc,x_n^k)$,

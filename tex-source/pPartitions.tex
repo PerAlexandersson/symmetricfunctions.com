@@ -9,13 +9,13 @@ polynomials,flagged P-partitions}
 \section[pPartition]{P-partitions}
 
 \begin{polydata}{pPartition}
-  Name   & P-partitions \\
+  Name     & P-partitions \\
   Space    & QSym \\
   Basis    & False \\
   Rating   & 1 \\
   Bib      & Gessel1984 \\
   Year     & 1984 \\
-  Symbol   & $\pPartition_P(x)$ \\
+  Symbol   & $\pPartition_{(P,w)}(\xvec)$ \\
   Category & QuasiElementary \\
   Contains & schurSkew | Gessel1984 \\
   Contains & elementaryE | Gessel1984 \\
@@ -26,10 +26,12 @@ polynomials,flagged P-partitions}
 \end{polydata}
 
 
-A $P$-partition assigns positive integers to the elements of a poset in
-order-preserving fashion. The labels of the poset determine which
-inequalities must be strict. Changing the labeling can change whether
-the generating function is symmetric.
+A \hyperref[labeledPPartition]{$(P,w)$-partition} assigns positive integers
+to the elements of a labeled poset. We use the order-preserving
+convention, with a strict increase whenever the poset order compares two
+elements whose labels decrease. Each assigned integer $i$ contributes
+a factor $x_i$. The \hyperref[flaggedPPartition]{flagged version}
+also bounds the integer assigned to each element.
 
 The generating functions of $P$-partitions are
 \hyperref[quasiSymmetricFunctions]{quasisymmetric} and positive in the
@@ -38,7 +40,7 @@ The generating functions of $P$-partitions are
 and \hyperref[completeH]{complete homogeneous} symmetric functions, and the
 \hyperref[gessel]{fundamental quasisymmetric functions}.
 
-\subsection[pPartitionDefinition]{Definition}
+\subsection[pPartitionDefinition]{Order-preserving maps and strict covers}
 
 Let $P$ be a finite \hyperref[poset]{poset} with $n$ elements and let
 $w:P\to[n]$ be a bijection. We write $(P,w)$ for the resulting
@@ -174,13 +176,16 @@ extensions of $P$. This is the \hyperref[jordanHolderSet]{Jordan--Hölder set}.
 Equivalently, $\pi\in\symS_n$ belongs to $\mathcal{L}(P,w)$ if and only if
 $\pi^{-1}\circ w$ is order-preserving.
 
-The expansion in the \hyperref[gessel]{fundamental quasisymmetric basis}
-is \cite[Eq.~(7.95)]{StanleyEC2}
+Read $\pi$ from the least to the greatest element in the linear extension
+and write $\DES(\pi)=\{i\in[n-1]:\pi_i>\pi_{i+1}\}$ for its
+\hyperref[descentSet]{descent set}. The expansion in the
+\hyperref[gessel]{fundamental quasisymmetric basis} is
+\cite[Eq.~(7.95)]{StanleyEC2}
 \[
 \pPartition_{(P,w)}(\xvec)
 = \sum_{\pi \in \mathcal{L}(P,w)} \gessel_{n,\DES(\pi)}(\xvec),
 \]
-where $\DES(\pi)$ is the \hyperref[descentSet]{descent set} of $\pi$.
+with one summand for each extension word.
 To obtain the word associated to a $(P,w)$-partition $f$, sort the
 elements by increasing $f$-value and break ties by increasing label.
 This gives a linear extension. In the resulting word of labels, each
@@ -248,7 +253,14 @@ giving the contribution $i$ to the major index.
 \end{example*}
 
 
-\subsection[orderPolynomials]{The order polynomial}
+\subsection[orderPolynomials]{Order polynomials and the descent numerator}
+
+For the weak inequalities in the order polynomial, choose a natural
+labeling of $P$. The descent variable $t$ in
+\hyperref[pEulerianPolynomial]{$W_P(t)$} records the number of descents
+with no shift. If the series starts with $\Omega_P(1)t$, its numerator
+is $tW_P(t)$. In the Ehrhart series, $\Omega_P(1)$ is the constant term,
+and the numerator is $W_P(t)$.
 
 \begin{proposition}[See \cite[Ch.~7.19]{StanleyEC2}]
 Let $P$ be a poset on $[n]$.
@@ -364,7 +376,7 @@ The analogues of \hyperref[gessel]{fundamental quasisymmetric functions} are the
 \hyperref[peakQSym]{peak quasisymmetric functions}.
 
 
-\subsection[pPartitionPsiExp]{Quasisymmetric powersum expansion}
+\subsection[pPartitionPsiExp]{Quasisymmetric power-sum expansion}
 
 
 \name{Per Alexandersson} and \name{Robin Sulzgruber}
@@ -591,6 +603,17 @@ and \name{Hiroshi Naruse}.
   PositiveIn & slideF | AssafBergeron2019 \\
 \end{polydata}
 
-\name{Sami Assaf} and \name{Nantel Bergeron} \cite{AssafBergeron2019}
+\name{Sami Assaf} and \name{Nantel Bergeron}
+\cite[Defs.~13 and~29]{AssafBergeron2019}
 consider \defin{flagged $(P,w)$-partitions}\label{flaggedPPartition}.
-They show that these are positive in the \hyperref[slideF]{fundamental slide basis}.
+The map $f$ satisfies the \hyperref[labeledPPartition]{same order
+conditions} and the bounds $f(y)\leq\rho(y)$ for each $y\in P$.
+A flag $\rho:P\to\setP$ gives equal bounds across every weak cover
+and weakly increasing bounds across every strict cover.
+The generating polynomial $\pPartition_{(P,w),\rho}(\xvec)$ uses the
+same monomial $\prod_{y\in P}x_{f(y)}$ for each allowed map.
+Letting all the bounds tend to infinity recovers the ordinary generating
+function coefficientwise.
+
+Assaf and Bergeron prove that the flagged polynomials expand positively
+in the \hyperref[slideF]{fundamental slide basis} \cite[Thm.~1]{AssafBergeron2019}.

@@ -8,6 +8,13 @@ quasisymmetric power sums,involution on quasisymmetric functions}
 
 \section[quasiSymmetricFunctions]{Quasisymmetric functions}
 
+The \hyperref[qmonom]{monomial quasisymmetric function} fixes the order
+of the exponents and lets the variable indices increase. The
+\hyperref[quasisymmetricPowerSums]{quasisymmetric power sums} refine
+ordinary power sums by retaining the order of the parts. Their
+$\Psi$ and $\Phi$ versions weight merges of adjacent parts, and the
+combinatorial version counts ordered set partitions.
+
 Quasisymmetric functions were formally introduced by \name{Ira Gessel} in
 \cite{Gessel1984}.
 Earlier work on \hyperref[pPartition]{$P$-partitions} anticipated this
@@ -23,6 +30,7 @@ $x_{i_1}^{\alpha_1} \dotsm x_{i_\ell}^{\alpha_\ell}$,
 for any $0 \lt i_1 \lt i_2 \lt \dotsb \lt i_{\ell}$.
 The set of quasisymmetric functions forms a graded ring, $\spaceQSym$.
 
+\subsection[qsymCompositionIndexing]{Composition indexing and refinement}
 
 We often index bases of $\spaceQSym$ in degree $n$ by
 \hyperref[compositions]{compositions} of $n$ or by subsets of $[n-1]$.
@@ -54,157 +62,17 @@ Adding the parts in each block gives $\beta=48372$.
 
 The \hyperref[gessel]{fundamental quasisymmetric functions} of Gessel
 use both indexing conventions.
-\name{Philippe Nadeau} and \name{Vasu Tewari} study the interaction between
-quasisymmetric polynomials and Postnikov's divided symmetrization operator
-\cite{NadeauTewari2021Divided}.  Their formulas are motivated by \hyperref[schubertCalculusDefinition]{Schubert
-calculus} and use the Aval--Bergeron--Bergeron decomposition modulo positive
-degree quasisymmetric polynomials.
-\name{Nantel Bergeron}, \name{Lucas Gagnon}, \name{Philippe Nadeau},
-\name{Hunter Spink}, and \name{Vasu Tewari} introduce
-\defin{equivariant quasisymmetry}\label{equivariantQuasisymmetry} for
-polynomials in two alphabets
-\cite{BergeronGagnonNadeauSpinkTewari2025x}.  This leads to double
-fundamental and double forest polynomials, intended as quasisymmetric
-analogues of double Schur and double Schubert polynomials.
-\name{Hojoon Lee} gives a common lattice-path model for these families and
-their $K$-theoretic analogues \cite{Lee2026ForestPaths}.
-The double fundamental expansion of a double Schur polynomial is a weighted
-sum over admissible deletion sets in \hyperref[reducedWordDefinition]{reduced words}; each weight is a product
-of positive roots $t_j-t_i$ with $i<j$
-\cite[Cor.~35]{Lee2026ForestPaths}. The same model interprets coefficients
-in the expansion of \hyperref[grothendieck]{Grothendieck polynomials} in
-grove polynomials as counts of endpoint-decreasing Hecke words
-\cite[Thm.~46]{Lee2026ForestPaths}.
-
-\name{Ryan Bansal} defines an analogue of \hyperref[bruhatOrderDefinition]{Bruhat order} on indexed binary
-forests using the multiplicity-free Monk rule
-\[
- (x_1+\dotsb+x_i)P_F=\sum_G P_G:
-\]
-we declare $G$ to cover $F$ when $P_G$ occurs for some $i$.
-Here $P_F$ is the forest polynomial. For the finite window of forests
-whose support lies in $[1,n]$, the resulting \hyperref[rankedPoset]{ranked poset} is strongly
-Sperner: for every $k$, the largest union of $k$ antichains has size equal
-to the sum of the $k$ largest rank sizes
-\cite[Thm.~3.5 and Cor.~3.7]{Bansal2026x}.
-
-\name{Ron M. Adin}, \name{Ira M. Gessel}, \name{Victor Reiner}, and
-\name{Yuval Roichman} introduce
-\defin{cyclic quasisymmetric functions}\label{cyclicQuasisymmetricFunction}
-\cite{AdinGesselReinerRoichman2021}.  These are quasisymmetric functions
-with compatibility under cyclic rotation of the variables, and the paper
-develops cyclic analogues of descent-set enumerators and related bases.
-\name{Xing Gao}, \name{Li Guo}, and \name{Xiao-Song Peng} introduce
-\defin{multi-quasisymmetric functions}\label{multiQuasisymmetricFunction}
-with semigroup exponents
-\cite{GaoGuoPeng2024x}.  Their construction extends the usual
-quasisymmetric Hopf-algebra framework and interacts with Rota--Baxter algebra
-structures.
-
-\section[qsymNSymDuality]{Duality with noncommutative symmetric functions}
-
-The graded dual of $\spaceQSym$ is the algebra
-\hyperref[nonComFunctions]{NSym} of
-\hyperref[noncommutativeSymmetricFunctionDefinition]{noncommutative
-symmetric functions} \cite{GelfandKrobLascouxLeclercRetakhThibon1995}.
-Write $H_\alpha$ for the ordered product $H_{\alpha_1}\dotsm H_{\alpha_k}$
-of noncommutative complete homogeneous functions. We define the pairing by
-\[
- \langle H_\alpha,\qmonom_\beta\rangle=\delta_{\alpha,\beta}.
-\]
-Multiplication in either algebra is dual to comultiplication in the other.
-
-In \hyperref[symmetricFunctionsSpace]{$\spaceSym$}, the
-\hyperref[schurFunction]{Schur functions} form a self-dual basis for
-the Hall inner product. Here the two bases belong to different algebras.
-For example, the \hyperref[gessel]{fundamental functions} are dual to
-the \hyperref[nonComRibbonBasis]{ribbons} $R_\alpha$. The following
-table uses $X$ to distinguish the quasisymmetric power sums from their
-noncommutative counterparts.
-\[
-\begin{array}{ll}
-\toprule
- \spaceQSym & \text{Dual in NSym}\\
-\midrule
- \qmonom_\alpha & H_\alpha\\
- \gessel_\alpha & R_\alpha\\
- \qSchur_\alpha & \mathbf{s}_\alpha\\
- \text{dual immaculate} & \text{immaculate}\\
- \qPsi_\alpha(X)/z_\alpha & \Psi_\alpha\\
- \qPhi_\alpha(X)/z_\alpha & \Phi_\alpha\\
-\bottomrule
-\end{array}
-\]
-Here $\mathbf{s}_\alpha$ denotes a
-\hyperref[noncommutativeSchurFunctionDefinition]{noncommutative Schur function}.
-For the last two rows we work over $\setQ$ and use
-$z_\alpha=\prod_{i\geq1}i^{m_i}m_i!$, where $m_i$ counts parts of size
-$i$ in $\alpha$ \cite{BallantineDaughertyHicksMason2020}.
-See the \hyperref[nonComDualBases]{companion table} for the images
-in $\spaceSym$.
-
-\begin{example}
-\label{qsymDualityTwo}
-In degree two we have
-\begin{align*}
- \gessel_2&=\qmonom_2+\qmonom_{11},&
- \gessel_{11}&=\qmonom_{11},\\
- R_2&=H_2,& R_{11}&=H_{11}-H_2.
-\end{align*}
-Thus $R_{11}$ pairs to $1$ with $\gessel_{11}$ and to $1-1=0$
-with $\gessel_2$. For the power sums,
-$\Psi_2=2H_2-H_{11}$ and $\qPsi_2(X)=\qmonom_2$. Their pairing
-is $2=z_{(2)}$, which explains the division by $z_\alpha$.
-\end{example}
-
-This duality also occurs in the representation theory of the
-\hyperref[zeroHeckeAlgebra]{0-Hecke algebras}. Taking the direct sum
-over all degrees, we obtain $\spaceQSym$ from the Grothendieck groups
-of finite-dimensional modules and NSym from those of projective modules
-\cite{KrobThibon1997}. Under the
-\hyperref[quasisymmetricCharacteristic]{quasisymmetric characteristic},
-simple modules map to fundamental quasisymmetric functions.
-Induction corresponds to multiplication and restriction to the coproduct.
-
-\subsection[qsymToricRichardsonGeometry]{Toric Richardson varieties}
-
-A binary word $w$ of length $d-1$ indexes the degree-$d$ fundamental
-function $\gessel_w=\gessel_{d,\{i:w_i=1\}}$. We use a separate symbol
-$\epsilon$ in degree zero, with $\gessel_\epsilon=1$.
-
-For a binary word $s$, let $X_s$ be the associated toric Richardson variety
-in a Grassmannian. It has a torus-invariant affine paving with cells
-indexed by the subwords of $s$. We allow arbitrary subsequences,
-including the empty word, and count $\epsilon$ as a subword of every
-word. Let $I_s$ be the ideal generated by the fundamental
-functions $\gessel_w$ for words $w$ that are not subwords of $s$.
-The integral cohomology has the presentation
-\[
- H^*(X_s,\setZ)\cong\spaceQSym/I_s.
-\]
-The fundamental function $\gessel_t$ is dual to the closure of the cell
-indexed by $t$
-\cite[Thms.~I and~III]{GonzalesLeLowen2026x}.
-
-Under the dual homology description, torus-invariant subvarieties map to
-generalized \hyperref[nonComRibbonBasis]{noncommutative ribbon functions};
-effectiveness is equivalent to ribbon positivity.  Taking a direct limit over the words $s$
-gives the \defin{infinite quasisymmetric Grassmannian}
-\label{infiniteQuasisymmetricGrassmannian}, whose cohomology and homology are
-the \hyperref[hopfAlgebraDefinition]{Hopf algebras} QSym and NSym, respectively
-\cite[Thms.~II and~IV]{GonzalesLeLowen2026x}.
-
 
 \section[qmonom]{Monomial quasisymmetric functions}
 
 \begin{polydata}{qmonom}
-  Name   & Monomial quasisymmetric functions \\
+  Name     & Monomial quasisymmetric functions \\
   Space    & QSym \\
   Basis    & Yes \\
   Rating   & 5 \\
   Bib      & Gessel1984 \\
-  Symbol   & $\qmonom_\alpha(\xvec)$ \\
   Year     & 1984 \\
+  Symbol   & $\qmonom_\alpha(\xvec)$ \\
   Category & QuasiElementary \\
   PositiveIn & monomial | Gessel1984 | scope=nonsymmetric monomials; proof=definition \\
 \end{polydata}
@@ -299,38 +167,31 @@ enriched monomial basis of $\spaceQSym$ from weighted posets
 \hyperref[pPartition]{$P$-partition} enumerators and quasisymmetric bases.
 
 
-\section[qPsi]{Powersum quasisymmetric functions (Psi)}
+\section[quasisymmetricPowerSums]{Quasisymmetric power sums}
+
+The \hyperref[qPsi]{$\Psi$} and \hyperref[qPhi]{$\Phi$} bases of
+\cite{BallantineDaughertyHicksMason2020} use the same cuts of $\alpha$
+into blocks. Each block gives a part of the coarsened composition.
+For $\Psi$ the denominator uses the product of the partial sums in each
+block. For $\Phi$ it uses the product of the parts times the factorial of
+the number of parts in the block. Both formulas use
+$z_\alpha=\prod_{i\geq1}i^{m_i}m_i!$, where $m_i$ counts parts of size
+$i$ in $\alpha$. The \hyperref[qRho]{combinatorial power sums} enumerate
+ordered set partitions.
+
+\subsection[qPsi]{Power sums of the first kind}
 
 \begin{polydata}{qPsi}
-  Name   & Powersum quasisymmetric functions (Psi) \\
+  Name     & Powersum quasisymmetric functions (Psi) \\
   Space    & QSym \\
   Basis    & Yes \\
   Rating   & 3 \\
   Bib      & BallantineDaughertyHicksMason2020 \\
-  Symbol   & $\qPsi_\alpha(\xvec)$ \\
   Year     & 2017 \\
+  Symbol   & $\qPsi_\alpha(\xvec)$ \\
   Category & QuasiElementary \\
   PositiveIn & qmonom | BallantineDaughertyHicksMason2020 \\
 \end{polydata}
-
-The two families $\qPsi_\alpha$ and $\qPhi_\alpha$ of
-\cite{BallantineDaughertyHicksMason2020} refine the
-\hyperref[powerSum]{power-sum symmetric functions}. Both sum over
-coarsenings of $\alpha$. The difference lies in the weight of each
-block of parts that we merge.
-
-\name{Anthony Lazzeroni} introduces another powersum basis for
-quasisymmetric functions, defined by matrix fillings
-\cite{Lazzeroni2023}.  It has a shuffle product, a deconcatenation coproduct,
-and a change-of-basis rule to the fundamental quasisymmetric functions using
-tuples of ribbons.  The construction also lifts to quasisymmetric functions in
-non-commuting variables.
-\name{John M. Campbell} uses quasisymmetric power sums to define
-quasi-immanants \cite{Campbell2025x}.  These refine immanants by replacing
-cycle types with cycle compositions, and a special case attached to
-\hyperref[qSchur]{quasisymmetric Schur functions} gives an analogue of
-second immanants.
-
 
 Write $\alpha\leq\beta$ if we can obtain $\beta$ by adding adjacent
 parts of $\alpha$. Cut $\alpha$ into consecutive blocks
@@ -339,8 +200,8 @@ For a block $\gamma=(c_1,\dotsc,c_r)$, multiply its partial sums,
 \[
  \pi(\gamma)=\prod_{i=1}^r(c_1+\dotsb+c_i).
 \]
-Set $\pi(\alpha,\beta)=\prod_j\pi(\gamma^{(j)})$. With $z_\alpha$
-as in the \hyperref[qsymNSymDuality]{duality table}, the
+Set $\pi(\alpha,\beta)=\prod_j\pi(\gamma^{(j)})$. With the normalization
+$z_\alpha$ above, the
 \defin{quasisymmetric power sum}\label{quasisymmetricPowerSumPsi}
 of the first kind is
 \[
@@ -360,7 +221,8 @@ The four cuts give
 \end{example}
 
 Summing over the distinct rearrangements of a partition $\lambda$
-recovers the ordinary power sum \cite{BallantineDaughertyHicksMason2020},
+recovers the \hyperref[powerSum]{ordinary power sum}
+\cite{BallantineDaughertyHicksMason2020},
 \[
  \powerSum_\lambda(\xvec)=\sum_{\alpha\sim\lambda}\qPsi_\alpha(\xvec).
 \]
@@ -377,16 +239,16 @@ $\qPsi$-expansions.
 
 
 
-\section[qPhi]{Powersum quasisymmetric functions (Phi)}
+\subsection[qPhi]{Power sums of the second kind}
 
 \begin{polydata}{qPhi}
-  Name   & Powersum quasisymmetric functions (Phi) \\
+  Name     & Powersum quasisymmetric functions (Phi) \\
   Space    & QSym \\
   Basis    & Yes \\
   Rating   & 3 \\
   Bib      & BallantineDaughertyHicksMason2020 \\
-  Symbol   & $\qPhi_\alpha(\xvec)$ \\
   Year     & 2017 \\
+  Symbol   & $\qPhi_\alpha(\xvec)$ \\
   Category & QuasiElementary \\
   PositiveIn & qmonom | BallantineDaughertyHicksMason2020 \\
 \end{polydata}
@@ -415,16 +277,16 @@ merging two adjacent parts gives the same denominator. Thus
 \end{align*}
 \end{example}
 
-\section[qRho]{Powersum quasisymmetric functions (p)}
+\subsection[qRho]{Combinatorial power sums}
 
 \begin{polydata}{qRho}
-  Name   & Powersum quasisymmetric functions (p) \\
+  Name     & Powersum quasisymmetric functions (p) \\
   Space    & QSym \\
   Basis    & Yes \\
   Rating   & 2 \\
   Bib      & AliniaeifardWangWilligenburg2021x \\
-  Symbol   & $\qRho_\alpha(\xvec)$ \\
   Year     & 2021 \\
+  Symbol   & $\qRho_\alpha(\xvec)$ \\
   Category & QuasiElementary \\
   PositiveIn & qmonom | AliniaeifardWangWilligenburg2021x \\
 \end{polydata}
@@ -435,53 +297,6 @@ a third quasisymmetric refinement of the power-sum basis, denoted $\qRho_\alpha$
 They refer to this basis as the
 \defin{combinatorial quasisymmetric power-sum basis}
 \label{combinatorialQuasisymmetricPowerSumBasis}.
-
-\name{Ricky Ini Liu} and \name{Michael Tang} study shuffle bases of
-quasisymmetric functions and use infinitesimal characters to characterize
-when such bases give Hopf-algebra isomorphisms with the shuffle algebra of
-compositions \cite{LiuTang2023x}.  Their framework gives general
-constructions of quasisymmetric power sums, recovering several earlier
-bases in a uniform way.
-\name{Michael Tang} studies substring-compatible permutation statistics,
-constructing a \defin{substring coalgebra}\label{substringCoalgebra}
-analogous to the shuffle algebra of a
-shuffle-compatible statistic \cite{Tang2025x}.  Under a weak shuffle
-compatibility hypothesis, the shuffle algebra and substring coalgebra combine
-to form a \hyperref[hopfAlgebraDefinition]{Hopf algebra}; the paper conjectures that the descent, peak, and
-valley sets are the only nontrivial statistics satisfying both compatibilities.
-
-\begin{example*}[Substring coalgebra for descents]
-The \hyperref[descentSet]{descent set} is substring-compatible.
-If $\pi=\pi_1\dotsm\pi_n$ and
-$\sigma=\pi_i\dotsm\pi_j$ is a consecutive substring, then $\DES(\sigma)$ is
-obtained from $\DES(\pi)\cap\{i,\dotsc,j-1\}$ by subtracting $i-1$ from each
-position.
-
-Write $[w]$ for the class of words with the same length and descent
-set as $w$, and $[\,]$ for the class of the empty word. Cutting $213$ in all four
-positions gives
-\begin{align*}
- \Delta([213])&=[\,]\otimes[213]+[2]\otimes[13]\\
- &\quad+[21]\otimes[3]+[213]\otimes[\,].
-\end{align*}
-The Hopf isomorphism sends $[\,]$ to $1$ and the class of a nonempty
-word $w$ to $\gessel_{|w|,\DES(w)}$. Thus we recover the coproduct
-\begin{align*}
- \Delta(\gessel_{12})&=1\otimes\gessel_{12}+\gessel_1\otimes\gessel_2\\
- &\quad+\gessel_{11}\otimes\gessel_1+\gessel_{12}\otimes1.
-\end{align*}
-\end{example*}
-
-\name{Nantel Bergeron}, \name{Kelvin Chan}, \name{Farhad Soltani}, and
-\name{Mike Zabrocki} study quasisymmetric polynomials in anticommuting
-variables \cite{BergeronChanSoltaniZabrocki2023}.  The quotient of the
-exterior algebra by the ideal generated by these quasisymmetric polynomials
-has a ballot-sequence basis and \hyperref[hilbertSeries]{Hilbert series}
-\[
-  \sum_{k=0}^{\lfloor n/2\rfloor} f^{(n-k,k)} q^k.
-\]
-The coefficients $f^{(n-k,k)}=\binom{n}{k}-\binom{n}{k-1}$ form the ballot
-triangle \oeis{A008315}.
 
 Let $\alpha$ be a composition and let $\lambda$
 be the partition obtained from $\alpha$ by rearranging the parts in decreasing
@@ -529,6 +344,213 @@ The following table shows the monomial expansion of $\qRho_\alpha$.
 \end{example*}
 
 The authors also give formulas for computing product and coproduct.
+
+
+\subsection[qsymPowerSumExtensions]{Further power-sum and shuffle constructions}
+
+\name{Anthony Lazzeroni} introduces another powersum basis for
+quasisymmetric functions, defined by matrix fillings
+\cite{Lazzeroni2023}.  It has a shuffle product, a deconcatenation coproduct,
+and a change-of-basis rule to the fundamental quasisymmetric functions using
+tuples of ribbons.  The construction also lifts to quasisymmetric functions in
+non-commuting variables.
+\name{John M. Campbell} uses quasisymmetric power sums to define
+quasi-immanants \cite{Campbell2025x}.  These refine immanants by replacing
+cycle types with cycle compositions, and a special case attached to
+\hyperref[qSchur]{quasisymmetric Schur functions} gives an analogue of
+second immanants.
+
+\name{Ricky Ini Liu} and \name{Michael Tang} study shuffle bases of
+quasisymmetric functions and use infinitesimal characters to characterize
+when such bases give Hopf-algebra isomorphisms with the shuffle algebra of
+compositions \cite{LiuTang2023x}.  Their framework gives general
+constructions of quasisymmetric power sums, recovering several earlier
+bases in a uniform way.
+\name{Michael Tang} studies substring-compatible permutation statistics,
+constructing a \defin{substring coalgebra}\label{substringCoalgebra}
+analogous to the shuffle algebra of a
+shuffle-compatible statistic \cite{Tang2025x}.  Under a weak shuffle
+compatibility hypothesis, the shuffle algebra and substring coalgebra combine
+to form a \hyperref[hopfAlgebraDefinition]{Hopf algebra}; the paper conjectures that the descent, peak, and
+valley sets are the only nontrivial statistics satisfying both compatibilities.
+
+\begin{example*}[Substring coalgebra for descents]
+The \hyperref[descentSet]{descent set} is substring-compatible.
+If $\pi=\pi_1\dotsm\pi_n$ and
+$\sigma=\pi_i\dotsm\pi_j$ is a consecutive substring, then $\DES(\sigma)$ is
+obtained from $\DES(\pi)\cap\{i,\dotsc,j-1\}$ by subtracting $i-1$ from each
+position.
+
+Write $[w]$ for the class of words with the same length and descent
+set as $w$, and $[\,]$ for the class of the empty word. Cutting $213$ in all four
+positions gives
+\begin{align*}
+ \Delta([213])&=[\,]\otimes[213]+[2]\otimes[13]\\
+ &\quad+[21]\otimes[3]+[213]\otimes[\,].
+\end{align*}
+The Hopf isomorphism sends $[\,]$ to $1$ and the class of a nonempty
+word $w$ to $\gessel_{|w|,\DES(w)}$. Thus we recover the coproduct
+\begin{align*}
+ \Delta(\gessel_{12})&=1\otimes\gessel_{12}+\gessel_1\otimes\gessel_2\\
+ &\quad+\gessel_{11}\otimes\gessel_1+\gessel_{12}\otimes1.
+\end{align*}
+\end{example*}
+
+
+\section[qsymNSymDuality]{Duality with noncommutative symmetric functions}
+
+The graded dual of $\spaceQSym$ is the algebra
+\hyperref[nonComFunctions]{NSym} of
+\hyperref[noncommutativeSymmetricFunctionDefinition]{noncommutative
+symmetric functions} \cite{GelfandKrobLascouxLeclercRetakhThibon1995}.
+Write $H_\alpha$ for the ordered product $H_{\alpha_1}\dotsm H_{\alpha_k}$
+of noncommutative complete homogeneous functions. We define the pairing by
+\[
+ \langle H_\alpha,\qmonom_\beta\rangle=\delta_{\alpha,\beta}.
+\]
+Multiplication in either algebra is dual to comultiplication in the other.
+
+In \hyperref[symmetricFunctionsSpace]{$\spaceSym$}, the
+\hyperref[schurFunction]{Schur functions} form a self-dual basis for
+the Hall inner product. Here the two bases belong to different algebras.
+For example, the \hyperref[gessel]{fundamental functions} are dual to
+the \hyperref[nonComRibbonBasis]{ribbons} $R_\alpha$. The following
+table uses $X$ to distinguish the quasisymmetric power sums from their
+noncommutative counterparts.
+\[
+\begin{array}{ll}
+\toprule
+ \spaceQSym & \text{Dual in NSym}\\
+\midrule
+ \qmonom_\alpha & H_\alpha\\
+ \gessel_\alpha & R_\alpha\\
+ \qSchur_\alpha & \mathbf{s}_\alpha\\
+ \text{dual immaculate} & \text{immaculate}\\
+ \qPsi_\alpha(X)/z_\alpha & \Psi_\alpha\\
+ \qPhi_\alpha(X)/z_\alpha & \Phi_\alpha\\
+\bottomrule
+\end{array}
+\]
+Here $\mathbf{s}_\alpha$ denotes a
+\hyperref[noncommutativeSchurFunctionDefinition]{noncommutative Schur function}.
+For the last two rows we work over $\setQ$ and use the normalization
+$z_\alpha$ from the
+\hyperref[quasisymmetricPowerSums]{power-sum definitions}
+\cite{BallantineDaughertyHicksMason2020}.
+See the \hyperref[nonComDualBases]{companion table} for the images
+in $\spaceSym$.
+
+\begin{example}
+\label{qsymDualityTwo}
+In degree two we have
+\begin{align*}
+ \gessel_2&=\qmonom_2+\qmonom_{11},&
+ \gessel_{11}&=\qmonom_{11},\\
+ R_2&=H_2,& R_{11}&=H_{11}-H_2.
+\end{align*}
+Thus $R_{11}$ pairs to $1$ with $\gessel_{11}$ and to $1-1=0$
+with $\gessel_2$. For the power sums,
+$\Psi_2=2H_2-H_{11}$ and $\qPsi_2(X)=\qmonom_2$. Their pairing
+is $2=z_{(2)}$, which explains the division by $z_\alpha$.
+\end{example}
+
+This duality also occurs in the representation theory of the
+\hyperref[zeroHeckeAlgebra]{0-Hecke algebras}. Taking the direct sum
+over all degrees, we obtain $\spaceQSym$ from the Grothendieck groups
+of finite-dimensional modules and NSym from those of projective modules
+\cite{KrobThibon1997}. Under the
+\hyperref[quasisymmetricCharacteristic]{quasisymmetric characteristic},
+simple modules map to fundamental quasisymmetric functions.
+Induction corresponds to multiplication and restriction to the coproduct.
+
+\subsection[qsymToricRichardsonGeometry]{Toric Richardson varieties}
+
+A binary word $w$ of length $d-1$ indexes the degree-$d$ fundamental
+function $\gessel_w=\gessel_{d,\{i:w_i=1\}}$. We use a separate symbol
+$\epsilon$ in degree zero, with $\gessel_\epsilon=1$.
+
+For a binary word $s$, let $X_s$ be the associated toric Richardson variety
+in a Grassmannian. It has a torus-invariant affine paving with cells
+indexed by the subwords of $s$. We allow arbitrary subsequences,
+including the empty word, and count $\epsilon$ as a subword of every
+word. Let $I_s$ be the ideal generated by the fundamental
+functions $\gessel_w$ for words $w$ that are not subwords of $s$.
+The integral cohomology has the presentation
+\[
+ H^*(X_s,\setZ)\cong\spaceQSym/I_s.
+\]
+The fundamental function $\gessel_t$ is dual to the closure of the cell
+indexed by $t$
+\cite[Thms.~I and~III]{GonzalesLeLowen2026x}.
+
+Under the dual homology description, torus-invariant subvarieties map to
+generalized \hyperref[nonComRibbonBasis]{noncommutative ribbon functions};
+effectiveness is equivalent to ribbon positivity.  Taking a direct limit over the words $s$
+gives the \defin{infinite quasisymmetric Grassmannian}
+\label{infiniteQuasisymmetricGrassmannian}, whose cohomology and homology are
+the \hyperref[hopfAlgebraDefinition]{Hopf algebras} QSym and NSym, respectively
+\cite[Thms.~II and~IV]{GonzalesLeLowen2026x}.
+
+
+\section[qsymRelatedAlgebras]{Variants and divided symmetrization}
+
+\name{Philippe Nadeau} and \name{Vasu Tewari} study the interaction between
+quasisymmetric polynomials and Postnikov's divided symmetrization operator
+\cite{NadeauTewari2021Divided}.  Their formulas are motivated by \hyperref[schubertCalculusDefinition]{Schubert
+calculus} and use the Aval--Bergeron--Bergeron decomposition modulo positive
+degree quasisymmetric polynomials.
+\name{Nantel Bergeron}, \name{Lucas Gagnon}, \name{Philippe Nadeau},
+\name{Hunter Spink}, and \name{Vasu Tewari} introduce
+\defin{equivariant quasisymmetry}\label{equivariantQuasisymmetry} for
+polynomials in two alphabets
+\cite{BergeronGagnonNadeauSpinkTewari2025x}.  This leads to double
+fundamental and double forest polynomials, intended as quasisymmetric
+analogues of double Schur and double Schubert polynomials.
+\name{Hojoon Lee} gives a common lattice-path model for these families and
+their $K$-theoretic analogues \cite{Lee2026ForestPaths}.
+The double fundamental expansion of a double Schur polynomial is a weighted
+sum over admissible deletion sets in \hyperref[reducedWordDefinition]{reduced words}; each weight is a product
+of positive roots $t_j-t_i$ with $i<j$
+\cite[Cor.~35]{Lee2026ForestPaths}. The same model interprets coefficients
+in the expansion of \hyperref[grothendieck]{Grothendieck polynomials} in
+grove polynomials as counts of endpoint-decreasing Hecke words
+\cite[Thm.~46]{Lee2026ForestPaths}.
+
+\name{Ryan Bansal} defines an analogue of \hyperref[bruhatOrderDefinition]{Bruhat order} on indexed binary
+forests using the multiplicity-free Monk rule
+\[
+ (x_1+\dotsb+x_i)P_F=\sum_G P_G:
+\]
+we declare $G$ to cover $F$ when $P_G$ occurs for some $i$.
+Here $P_F$ is the forest polynomial. For the finite window of forests
+whose support lies in $[1,n]$, the resulting \hyperref[rankedPoset]{ranked poset} is strongly
+Sperner: for every $k$, the largest union of $k$ antichains has size equal
+to the sum of the $k$ largest rank sizes
+\cite[Thm.~3.5 and Cor.~3.7]{Bansal2026x}.
+
+\name{Ron M. Adin}, \name{Ira M. Gessel}, \name{Victor Reiner}, and
+\name{Yuval Roichman} introduce
+\defin{cyclic quasisymmetric functions}\label{cyclicQuasisymmetricFunction}
+\cite{AdinGesselReinerRoichman2021}.  These are quasisymmetric functions
+with compatibility under cyclic rotation of the variables, and the paper
+develops cyclic analogues of descent-set enumerators and related bases.
+\name{Xing Gao}, \name{Li Guo}, and \name{Xiao-Song Peng} introduce
+\defin{multi-quasisymmetric functions}\label{multiQuasisymmetricFunction}
+with semigroup exponents
+\cite{GaoGuoPeng2024x}.  Their construction extends the usual
+quasisymmetric Hopf-algebra framework and interacts with Rota--Baxter algebra
+structures.
+
+\name{Nantel Bergeron}, \name{Kelvin Chan}, \name{Farhad Soltani}, and
+\name{Mike Zabrocki} study quasisymmetric polynomials in anticommuting
+variables \cite{BergeronChanSoltaniZabrocki2023}.  The quotient of the
+exterior algebra by the ideal generated by these quasisymmetric polynomials
+has a ballot-sequence basis and \hyperref[hilbertSeries]{Hilbert series}
+\[
+  \sum_{k=0}^{\lfloor n/2\rfloor} f^{(n-k,k)} q^k.
+\]
+The coefficients $f^{(n-k,k)}=\binom{n}{k}-\binom{n}{k-1}$ form the ballot
+triangle \oeis{A008315}.
 
 
 \section[wordQuasiSymmetricFunctions]{Word quasisymmetric functions}

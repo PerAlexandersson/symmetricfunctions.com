@@ -4,24 +4,32 @@ Schur-positivity, and the Foulkes conjecture.}
 \metakeywords{cycle index polynomials,Lyndon symmetric functions,
 Schur-positive,Foulkes conjecture}
 
+The \hyperref[cycleIndexPolynomialDefinition]{cycle index polynomial}
+of a permutation group averages power sums indexed by the cycle types
+of its elements. This counts orbits of colorings. A
+\hyperref[lyndonSymmetricFunctionDefinition]{Lyndon symmetric function}
+fixes the cycle type and sums fundamental functions indexed by descents.
+The three-cycles of $\symS_3$ enter its
+\hyperref[cycleIndexThree]{cycle index} through their common cycle type
+and their \hyperref[lyndonThree]{Lyndon function} through their two descent sets.
 
 \section[cycleIndexPolynomial]{Cycle index polynomials}
 
 \begin{polydata}{cycleIndexPolynomial}
   Name     & Cycle index polynomials \\
-  Space    & Sym   \\
-  Basis    & False   \\
-  Rating   & 2     \\
-  Bib      & Polya1937\\
+  Space    & Sym \\
+  Basis    & False \\
+  Rating   & 2 \\
+  Bib      & Polya1937 \\
   Year     & 1937 \\
-  Keywords & schur-positive \\
   Symbol   & $\cyc_G(\xvec)$ \\
   Category & Other \\
+  Keywords & schur-positive \\
   PositiveIn & schurS | LoehrWarrington2019 \\
 \end{polydata}
 
-Let $G\subseteq\symS_n$ act on the positions of a word of length $n$.
-How many colorings of the positions are there up to this action?
+Let $G$ be a subgroup of $\symS_n$ acting on the positions of a word of
+length $n$.
 A coloring is fixed by $\pi\in G$ precisely when it is constant on
 each cycle of $\pi$. If color $i$ has weight $x_i$, a cycle of length
 $j$ thus contributes the \hyperref[powerSum]{power sum}
@@ -60,10 +68,14 @@ This also follows from the trivial action on the single coset
 in $\symS_3/\symS_3$.
 \end{example}
 
-In general, the \hyperref[frobeniusCharacteristic]{Frobenius characteristic}
+\subsection[cycleIndexCosetCharacter]{The coset representation}
+
+The \hyperref[frobeniusCharacteristic]{Frobenius characteristic}
 of the permutation module $\setC[\symS_n/G]$ on left cosets is
 $\cyc_G$ \cite{LoehrWarrington2019}. In particular, every cycle index
 polynomial is \hyperref[schurPositivity]{Schur-positive}.
+
+\subsection[cycleIndexFoulkes]{Block partitions and Foulkes' conjecture}
 
 Let $X_{a,b}$ be the set of partitions of $[ab]$ into $a$ blocks of
 size $b$. The symmetric group $\symS_{ab}$ acts transitively on this
@@ -100,14 +112,14 @@ See also \cite{Tetreault2020x} and \cite{GutierrezSzwej2025x}.
 
 \begin{polydata}{lyndonSymmetric}
   Name     & Lyndon symmetric functions \\
-  Space    & Sym   \\
-  Basis    & False   \\
-  Rating   & 2  \\
-  Bib      & GesselReutenauer1993\\
+  Space    & Sym \\
+  Basis    & False \\
+  Rating   & 2 \\
+  Bib      & GesselReutenauer1993 \\
   Year     & 1993 \\
-  Keywords & schur-positive \\
   Symbol   & $L_\lambda(\xvec)$ \\
   Category & Sym \\
+  Keywords & schur-positive \\
   PositiveIn & gessel | GesselReutenauer1993 \\
   PositiveIn & schurS | GesselReutenauer1993 \\
 \end{polydata}
@@ -138,7 +150,9 @@ Thus $L_3$ encodes the descents of the three-cycles. In the
 each contribute $\powerSum_3$ before averaging.
 \end{example}
 
-For a partition $\lambda=1^{m_1}2^{m_2}\cdots$, group the cycles by
+\subsection[lyndonPlethysticPositivity]{Plethystic formulas and Schur positivity}
+
+For a partition $\lambda=1^{m_1}2^{m_2}\dotsm$, group the cycles by
 length. The formulas of \name{Ira Gessel} and
 \name{Christophe Reutenauer} \cite[Thm.~3.6]{GesselReutenauer1993}
 give
@@ -165,6 +179,9 @@ is Schur-positive \cite{Hou2026x}.  Consequently,
 $\prod_{r=1}^{M}(1-\powerSum_r)^{-1}$ is Schur-positive.  The same paper
 gives a counterexample to the proposed refinement in which the factors are
 separated by congruence class.
+
+\subsection[lyndonNecklacesRoots]{Primitive necklaces and permutation roots}
+
 A monomial expansion for $L_{\lambda}(\xvec)$ is given by summing over all
 multisets of primitive necklaces whose sizes are given by $\lambda$.
 \name{Ira Gessel} then gives a bijection from such multisets to
@@ -190,6 +207,7 @@ coefficients counted by words with constraints on their Lyndon factorizations.
 This gives another natural appearance of Lyndon-type symmetric functions in
 representation-theoretic transition matrices.
 
+\subsection[lyndonOpenProblems]{Schur coefficients and dimension of the span}
 
 \begin{problem}[Thrall's problem]
 Find a combinatorial formula for the Schur expansion of $L_{\lambda}(\xvec)$.
@@ -216,6 +234,7 @@ It is an open problem, discussed by \name{Richard P. Stanley} in
 $L_\lambda$.
 \end{problem}
 
+\subsection[lyndonWhitehouse]{Lie characters and Whitehouse modules}
 
 The functions $L_{n}(\xvec)$ are Lie characters, see
 \cite[Thm.~8.3]{Reutenauer1993}.
