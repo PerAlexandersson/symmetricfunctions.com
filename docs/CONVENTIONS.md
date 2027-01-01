@@ -59,6 +59,39 @@ a subsection within the main discussion.
 - Link the first mention of a defined term on a page (or in a long section),
   but not generic one-word terms such as "lattice" or "tableau".
 
+### Notation across articles
+
+Keep an author's convention when reproducing a formula. At the first
+point where a different convention affects the result, give the conversion
+and link to the relevant definition.
+
+- The monic Macdonald $P$ becomes the integral form $J$ after multiplication
+  by $c_\lambda$. The modified function also changes the alphabet, inverts
+  $t$ and multiplies by $t^{n(\lambda)}$. See `macdonaldPUniqueDefinition`,
+  `integralFormMacdonaldPolynomial` and `macdonaldHDefinitionViaMacdonaldJ`.
+- For Hall–Littlewood functions distinguish $Q=b_\lambda P$, the transformed
+  $Q'_\lambda[X;t]=Q_\lambda[X/(1-t);t]$ and its coefficient reversal
+  $t^{n(\lambda)}Q'_\lambda[X;t^{-1}]$. Link `hallLittlewoodT` for the
+  transform and `hallLittlewoodH` for the reversal. A source may use $H$
+  for either one.
+- For Jack functions $J=H_\lambda P$. The lower hook product $H_\lambda$
+  uses $a\cdot\mathrm{arm}+\mathrm{leg}+1$. The upper hook product
+  $H'_\lambda$ uses $a\cdot\mathrm{arm}+\mathrm{leg}+a$. Both appear in
+  the squared norm. Link `jackJHookProducts`.
+- The part $\alpha_i$ of a weak composition goes with variable $x_i$.
+  When comparing skyline diagrams, specify where row one lies. Distinguish
+  reversing the diagram index from reversing the variables. Use `\slideF`
+  for fundamental slides and `\lock` for locks.
+- Permutations compose from right to left. Right multiplication by $s_i$
+  swaps positions. In the Schubert splitting formula the second index
+  for the longest permutation is $\omega\omega_0$. See `schubertCauchy231`
+  for the sign change in the quantum convention.
+- In label words, compare adjacent letters only. When the source counts
+  a final descent, give the shift and the convention for the empty word.
+  For posets use `pEulerianPolynomial` for $W$ and `posetSeriesParallelEulerian`
+  for the surjection polynomial $E$. Use `orderPolynomials` for the
+  change of numerator when the series starts in degree one.
+
 ### Key macros
 
 | Macro | Purpose |
@@ -244,9 +277,17 @@ for the Schur coefficient at $(6,1)$. Each inner array holds a polynomial
 in $q$ and the outer index is the exponent of $t$. The seven single-2
 fillings are in French notation, starting at the bottom left.
 
-For the two poset examples, the exponent counts internal descents. Divide
+The nonsymmetric examples use exponent vectors in the order of the
+variables on the page. Put the deformation parameter last. For the Cauchy
+summands the order is $x_1,x_2,y_1,y_2,q_1$. Both drivers compare the sum
+of all six products with the longest-element polynomial.
+
+For posets the exponent in $W$ counts internal descents. Divide
 the Mathematica package's `PEulerianPolynomial` by its variable before
-comparing values. For large posets the two drivers avoid listing linear
+comparing values. For ordinal sums and disjoint unions the Rust check
+computes the coefficients of $E$ by taking successive forward differences
+of the order polynomial at zero. The Wolfram check counts surjections.
+For large posets the two drivers avoid listing linear
 extensions. Rust counts strict order-preserving maps in both cases.
 Mathematica counts weak maps for the graded poset and divides extensions
 into three subwords for the unweighted example. We compare all coefficients

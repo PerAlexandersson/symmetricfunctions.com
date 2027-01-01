@@ -52,7 +52,21 @@ fail[m_] := Select[Range[125],Function[j,
  w[[j+1]]^2 j (m-j) < w[[j]] w[[j+2]] (j+1)(m-j+1)]];
 If[fail[126] =!= {125} || fail[127] =!= {}, Exit[1]];
 Export["ulc.wl",ToString/@w,"Lines"];
+(* Enumerate onto maps directly and remove the package's extra power of t. *)
+PacletDirectoryLoad[Environment["SYMCAT_PACKAGES"]];
+Needs["PosetData`"];
+small[name_, size_, covers_] := Module[{t, poset, onto, wpoly},
+  poset = Poset[size, covers];
+  wpoly = Cancel[PEulerianPolynomial[poset,t]/t];
+  onto[k_] := Count[Tuples[Range[k],size], f_ /;
+    Length[Union[f]] == k && AllTrue[covers, f[[First[#]]] <= f[[Last[#]]] &]];
+  <|"id" -> name, "input" -> {size,covers},
+    "values" -> <|"W" -> CoefficientList[wpoly,t], "E" -> Table[onto[k],{k,0,size}]|>|>
+];
 cases = {
+  small["parallel2", 2, {}], small["series2", 2, {{1,2}}],
+  small["parallel4", 4, {{1,3},{2,3}}],
+  small["series4", 4, {{1,3},{2,3},{3,4}}],
   <|"id" -> "graded","input" -> {n,-4600},"values" -> <|"violates" -> (gap>0)|>|>,
   <|"id" -> "unweighted","input" -> {16,63},"values" -> <|
     "degree" -> Length[w]-1,"top" -> (ToString /@ Take[Reverse[w],3])|>|>

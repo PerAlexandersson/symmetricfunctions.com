@@ -107,16 +107,26 @@ basis.
 
 \section[pEulerianPolynomial]{$P$-Eulerian polynomials}
 
-Let $(P,w)$ be a labeled poset.  The
-\defin{$P$-Eulerian polynomial} is the descent
-generating polynomial of the Jordan--Hölder set,
+Let $(P,w)$ be a labeled poset with $n$ elements. Read the labels along
+each linear extension.
+A word $\sigma$ in the \hyperref[jordanHolderSet]{Jordan--Hölder set}
+has a \hyperref[descentSet]{descent} at $i$ if $i\lt n$ and
+$\sigma_i\gt\sigma_{i+1}$. The \defin{$P$-Eulerian polynomial} is
 \[
   W_{P,w}(t)
   \coloneqq
   \sum_{\sigma\in\mathcal{L}(P,w)} t^{|\DES(\sigma)|}.
 \]
 If the labeling is understood, or if $P$ is naturally labeled, we often write
-$W_P(t)$.
+$W_P(t)$. A word with no descents contributes $1$.
+For a natural labeling, the \hyperref[orderPolynomials]{order-polynomial
+series} starting at $m=1$ has numerator $tW_P(t)$. For an arbitrary
+labeling we obtain $tW_{P,w}(t)$ by counting
+\hyperref[pPartition]{$(P,w)$-partitions} with entries in $[m]$.
+The Mathematica
+function \href{https://github.com/PerAlexandersson/Mathematica-packages/blob/4cb46edbe6c7c9ba76904c122b48ea3b65de1bee/Kernel/PosetData.m#L362-L364}{\texttt{PEulerianPolynomial}}
+uses the vertex numbers as labels and includes this factor of $t$.
+Divide its output by $t$ to recover $W_{P,w}(t)$.
 
 \begin{example*}[Relabeled Jordan--Hölder sets]
 For the naturally labeled poset $1,2\lt 3$, the Jordan--Hölder set is
@@ -464,13 +474,12 @@ relations, one for each way of adding a single element to a subset of $[3]$.
 \subsection[posetSeriesParallelConstruction]{Series and parallel composition}
 
 A \defin{series-parallel poset}\label{seriesParallelPoset} is built from
-one-element posets using two operations:
-\hyperref[disjointUnionPoset]{disjoint union}, also called parallel
-composition, and \hyperref[ordinalSumPoset]{ordinal sum}, also called series
-composition.  Such posets are often amenable to recursive enumeration because
-both operations have simple effects on linear extensions.  These operations
-preserve real-rootedness of $P$-Eulerian polynomials; see the
-\hyperref[posetRealRooted]{real-rootedness discussion}.
+one-element posets using \hyperref[disjointUnionPoset]{disjoint union}
+and \hyperref[ordinalSumPoset]{ordinal sum}. In a disjoint union we
+interleave the two linear extensions. In an ordinal sum we concatenate
+them. For natural labelings, the
+\hyperref[posetSeriesParallelEulerian]{corresponding polynomial identities}
+imply that the $P$-Eulerian polynomial has only real zeros.
 
 \subsection[posetForbiddenPatterns]{Forbidden subposets and interval orders}
 

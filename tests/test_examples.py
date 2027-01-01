@@ -190,6 +190,16 @@ class PosetExamples(unittest.TestCase):
         cls.fixture = parse((EXAMPLES / "posets.json").read_text())
         cls.page = (Path(os.environ["WWW_DIR"]) / cls.fixture["page"]).read_text()
 
+    def test_surjection_and_descent_polynomials(self):
+        for old, new in [(r"xE_{P\oplus Q}(x)", r"E_{P\oplus Q}(x)"),
+                         ("1+5t+2t^2", "1+4t+2t^2"),
+                         ("8x^2+15x^3", "8x^2+14x^3")]:
+            with self.subTest(term=old):
+                self.assertIn(old, self.page)
+                with self.assertRaises(ValueError):
+                    actual = posets.extract(self.page.replace(old, new))
+                    compare({"printed": actual, "reviewed": self.fixture["cases"]}, self.fixture)
+
     def test_evaluation_point(self):
         changed = self.page.replace("x=-4600,", "x=-460,")
         with self.assertRaisesRegex(ValueError, "neggersStanleyConjecture"):

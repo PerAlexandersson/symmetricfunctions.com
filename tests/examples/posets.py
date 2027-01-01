@@ -1,7 +1,7 @@
-"""Check the two poset counterexamples and their separate normalizations."""
+"""Check series and parallel sums and the two poset counterexamples."""
 
 from math import comb
-from .rendered import Page, match
+from .rendered import Page, match, polynomial
 
 CRATES = {"combinatoric-core": "combinatoric-core"}
 DEPENDENCIES = {"num-bigint": "0.4"}
@@ -22,6 +22,25 @@ def require(text, *tokens):
     for token in tokens:
         if token not in text:
             raise ValueError(f"missing poset term {token!r}")
+
+
+def small_cases(page):
+    text = page.after("posetSeriesParallelEulerian", "posetEulerianULC")
+    require(text, r"W_{P\oplusQ}(t)=W_P(t)W_Q(t)",
+            r"E_P(x)=x(1+x)^{n-1}W_P\!\left(\frac{x}{1+x}\right)",
+            r"E_{P\sqcupQ}(x)&=E_P(x)\diamondE_Q(x)",
+            r"xE_{P\oplusQ}(x)&=(1+x)E_P(x)E_Q(x)",
+            r"1,2\lt3", r"theelement\(4.\)", r"\(2143\)and\(4213\)")
+    w, e, u, f = match(r"inparallelgive\\\(W=([^)]+)\\\)and\\\(E=x\\diamondx=([^.]+)\."
+                        r"\\\)Inseriestheygive\\\(W=([^)]+)\\\)and\\\(E=([^.]+)\.", text)
+    a, b = match(r"W_\{P\\sqcupQ\}\(t\)&=([^,]+),\\\\W_\{P\\oplusQ\}\(t\)&=([^.]+)\.", text)
+    c, d = match(r"E_\{P\\sqcupQ\}\(x\)&=([^,]+),\\\\E_\{P\\oplusQ\}\(x\)&=([^.]+)\.", text)
+    return [{"id": name, "input": [size, covers],
+             "values": {"W": polynomial(descents), "E": polynomial(onto, "x")}}
+            for name, size, covers, descents, onto in [
+                ("parallel2", 2, [], w, e), ("series2", 2, [[1, 2]], u, f),
+                ("parallel4", 4, [[1, 3], [2, 3]], a, c),
+                ("series4", 4, [[1, 3], [2, 3], [3, 4]], b, d)]]
 
 
 def extract(html):
@@ -59,7 +78,7 @@ def extract(html):
     require(text, rf"125\cdot{upper}^2\lt{{}}252\cdot{lower}")
     if not (top[1] < upper*b0 and top[2] > lower*b0 and 125*upper**2 < 252*lower):
         raise ValueError("invalid bounds for the ULC comparison")
-    return [
+    return small_cases(page) + [
         {"id": "graded", "input": [size, x], "values": {"violates": True}},
         {"id": "unweighted", "input": [16, 63],
          "values": {"degree": degree, "top": list(map(str, top))}},

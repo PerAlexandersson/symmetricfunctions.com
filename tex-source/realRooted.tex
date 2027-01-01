@@ -672,9 +672,11 @@ Taking $r=x^n$ recovers the two-polynomial bound.
 
 \subsection[neggersStanleyConjecture]{Neggers--Stanley conjecture}
 
-For a naturally \hyperref[labeledPoset]{labeled poset} $P$, the
-\hyperref[pEulerianPolynomial]{$P$-Eulerian polynomial} is the descent
-generating polynomial of the \hyperref[linearExtension]{linear extensions} of $P$.  The
+For a \hyperref[naturalLabeling]{naturally labeled} poset $P$, the
+\hyperref[pEulerianPolynomial]{$P$-Eulerian polynomial} $W_P(t)$ counts
+linear extensions by the number of descents in their
+\hyperref[jordanHolderSet]{label words}. We count only adjacent pairs
+of letters, so the increasing word contributes $1$. The
 \defin{Neggers--Stanley conjecture}\label{neggersStanleyConjectureDefinition}
 predicted that these polynomials have only
 real zeros.  The conjecture is false in this generality: counterexamples were
@@ -729,30 +731,77 @@ $h(x)h''(x)-h'(x)^2>0$ at $x=-4600$.
 
 \subsection[posetSeriesParallelEulerian]{Eulerian polynomials of series-parallel posets}
 
-\begin{example*}[P-Eulerian polynomials for series-parallel posets]
-Let $E(P,t)$ denote the Eulerian polynomial associated with the naturally
-labeled poset $P$.
-The \defin{ordinal sum}\label{ordinalSumPoset} $P \oplus Q$ of two posets is
-the poset
-where
+Every naturally labeled \hyperref[seriesParallelPoset]{series-parallel
+poset} has a real-rooted descent polynomial \cite{Wagner1992,Wagner1992en}.
+To see how a disjoint union affects its zeros, we change the objects we count.
+
+\begin{example*}[Counting linear extensions and surjective maps]
+For the \defin{ordinal sum}\label{ordinalSumPoset} $P\oplus Q$, we
+place every element of $P$ below every element of $Q$. For the
+\defin{disjoint union}\label{disjointUnionPoset} $P\sqcup Q$, we
+make no comparisons between the two posets. In both cases we keep all
+comparisons within each poset.
+
+Use natural labelings and give $P$ the smaller labels. Every linear
+extension of $P\oplus Q$ concatenates an extension of $P$ with one of
+$Q$. Since the join introduces no descent,
 \[
-x \prec y \iff x \prec_P y \text{ or } x \prec_Q y \text{ or } x \in P, y \in Q.
+ W_{P\oplus Q}(t)=W_P(t)W_Q(t).
 \]
-The Eulerian polynomial then has the property that
+For a disjoint union, the extensions can interleave. Instead we count
+order-preserving maps. Let $e_k(P)$ count the surjective ones from $P$
+to $[k]$. Choosing the image of a map to $[m]$ gives
 \[
-E(P \oplus Q, t) = E(P,t) \cdot E(Q,t).
+ \Omega_P(m)=\sum_{k\geq0}e_k(P)\binom{m}{k}.
 \]
-Moreover, for the \defin{disjoint union}\label{disjointUnionPoset} of posets,
-we have
+Write $E_P(x)=\sum_{k\geq0}e_k(P)x^k$.
+For $n=|P|\geq1$ the \hyperref[orderPolynomials]{order-polynomial series}
+gives
 \[
-E(P \sqcup Q, t) = E(P,t) \diamond E(Q,t),
+ E_P(x)=x(1+x)^{n-1}
+ W_P\!\left(\frac{x}{1+x}\right).
 \]
-where $\diamond$ is the \hyperref[diamondProduct]{diamond product} above.
-These operations preserve \hyperref[realRootedPolynomial]{real-rootedness}, so
-all \hyperref[seriesParallelPoset]{series-parallel posets} have
-real-rooted Eulerian polynomials,
-see \cite{Wagner1992,Wagner1992en}.
-This result extends to labeled posets, see \cite{Branden2004operators}.
+Indeed, summing the binomial expansion against $t^m$ gives
+$E_P(t/(1-t))/(1-t)$. Equate this to $tW_P(t)/(1-t)^{n+1}$ and set
+$t=x/(1+x)$.
+
+The order polynomial of $P\sqcup Q$ is the product $\Omega_P\Omega_Q$.
+In the binomial basis, multiplication corresponds to the
+\hyperref[diamondProduct]{diamond product} on the $E$-polynomials.
+For nonempty $P$ and $Q$, the two operations therefore give
+\begin{align*}
+ E_{P\sqcup Q}(x)&=E_P(x)\diamond E_Q(x),\\
+ xE_{P\oplus Q}(x)&=(1+x)E_P(x)E_Q(x)
+\end{align*}
+\cite[Prop.~14 and Eq.~(6)]{Branden2004operators}.
+% Related Rust: combinatoric-core/src/poset, Poset::order_polynomial_values
+% and Poset::p_eulerian_polynomial. See tests/examples/posets.rs.
+For example, a singleton has $W=1$ and $E=x$. Two singletons in
+parallel give $W=1+t$ and $E=x\diamond x=x+2x^2$. In series they
+give $W=1$ and $E=x+x^2$.
+
+Now take $P$ with $1,2\lt3$ and let $Q$ consist of the element $4$.
+An extension of $P\sqcup Q$ inserts $4$ into one of the four gaps
+of $123$ or $213$, including the two ends. For $P\oplus Q$ only
+the last gap is available. We obtain
+\begin{align*}
+ W_{P\sqcup Q}(t)&=1+5t+2t^2,\\
+ W_{P\oplus Q}(t)&=1+t.
+\end{align*}
+For instance, exactly $2143$ and $4213$ have two descents in the
+disjoint union. The corresponding surjection counts give
+\begin{align*}
+ E_{P\sqcup Q}(x)&=x+8x^2+15x^3+8x^4,\\
+ E_{P\oplus Q}(x)&=x+4x^2+5x^3+2x^4.
+\end{align*}
+
+Both operations keep the zeros of $E$ in $[-1,0]$. The change
+of variable above then gives real nonpositive zeros of $W$ at
+each step of the construction.
+Brändén also treats labelings constructed recursively by allowing
+either block to have the smaller labels in an ordinal sum. In a
+disjoint union one can interleave the label sets while preserving
+their relative orders \cite[Thm.~15]{Branden2004operators}.
 \end{example*}
 
 \subsection[posetEulerianULC]{Ultra-log-concavity in the actual degree}

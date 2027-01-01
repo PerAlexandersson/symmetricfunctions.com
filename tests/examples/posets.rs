@@ -150,6 +150,30 @@ fn ulc() -> serde_json::Value {
    "top":[w[126].to_string(),w[125].to_string(),w[124].to_string()]}})
 }
 
+// Forward differences of the order polynomial at zero count surjective
+// maps. Compute W separately by the order-ideal recursion.
+fn small(name: &str, n: usize, covers: &[(usize, usize)]) -> serde_json::Value {
+    let poset = combinatoric_core::poset::Poset::new(n, covers);
+    let mut row = poset.order_polynomial_values(n);
+    let mut e = Vec::new();
+    while !row.is_empty() {
+        e.push(row[0]);
+        row = row.windows(2).map(|p| p[1] - p[0]).collect();
+    }
+    let edges: Vec<_> = covers.iter().map(|(i, j)| [i + 1, j + 1]).collect();
+    json!({"id":name, "input":[n,edges], "values":{"W":poset.p_eulerian_polynomial(), "E":e}})
+}
+
 fn main() {
-    println!("{}", json!([ferroni(), ulc()]));
+    println!(
+        "{}",
+        json!([
+            ferroni(),
+            ulc(),
+            small("parallel2", 2, &[]),
+            small("series2", 2, &[(0, 1)]),
+            small("parallel4", 4, &[(0, 2), (1, 2)]),
+            small("series4", 4, &[(0, 2), (1, 2), (2, 3)])
+        ])
+    );
 }
