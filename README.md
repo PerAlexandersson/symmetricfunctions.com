@@ -81,8 +81,9 @@ Use `--suite schur` for the tableaux of shape $(4,2,1)$ and `--suite tableaux`
 for promotion, evacuation and RSK. The `--suite deformations` option compares
 the same shape in the Hall–Littlewood, Jack and two Macdonald articles.
 It also distinguishes the two Hall–Littlewood normalizations at $(2,1)$
-and the monic and integral Macdonald forms at $(1)$. It compares the
-transformed and modified forms at $(2,1)$.
+and the monic and integral Macdonald forms at $(1)$. For the pair
+$(3,2,1)$ and $(1)$, it checks the Schur cumulant and a coefficient
+of the modified Macdonald cumulant before and after normalization.
 Use `--suite posets` for the graded counterexample and the failure of
 ultra-log-concavity in the actual degree, as well as products for disjoint
 unions and ordinal sums. Use `--suite ssyt` for principal specializations,

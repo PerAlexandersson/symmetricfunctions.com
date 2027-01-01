@@ -4,7 +4,7 @@ use std::collections::BTreeMap;
 use sym_poly_core::{Partition, Tableau, UnivariatePolynomial};
 use sym_poly_sym::{
     haglund_haiman_loehr_statistics, hall_littlewood_p_symmetric_function,
-    kostka_foulkes_polynomial, modified_qt_kostka_polynomial,
+    kostka_foulkes_polynomial, modified_qt_kostka_polynomial, SymmetricFunction,
 };
 
 type Poly = UnivariatePolynomial<i64>;
@@ -161,6 +161,35 @@ fn main() {
     });
     // At one box the monic coefficient is one. The sole arm and leg vanish.
     let one = Partition::new(vec![1]);
+    // Compare the unnormalized Schur cumulant with the normalized
+    // hook coefficient of the modified Macdonald cumulant.
+    let staircase = Partition::new(vec![3, 2, 1]);
+    let schur = SymmetricFunction::<i64>::schur;
+    let difference = schur(shape.clone()) - schur(staircase.clone()).multiply(&schur(one.clone()));
+    let mut support: Vec<_> = difference
+        .terms()
+        .iter()
+        .map(|(p, c)| (p.parts(), *c))
+        .collect();
+    support.sort();
+    // Pieri leaves exactly two removable corners of (6,1).
+    let raw = modified.clone()
+        - modified_qt_kostka_polynomial::<i64>(&Partition::new(vec![6]), &staircase)
+        - modified_qt_kostka_polynomial::<i64>(&Partition::new(vec![5, 1]), &staircase);
+    assert_eq!(raw.coefficients().len(), 1);
+    let numerator = raw.coefficient(0);
+    let quotient = Poly::new(
+        numerator
+            .coefficients()
+            .iter()
+            .scan(0, |sum, c| {
+                *sum -= c;
+                Some(*sum)
+            })
+            .collect(),
+    );
+    assert_eq!(quotient.clone() * Poly::new(vec![-1, 1]), numerator);
+
     let monic = hall_littlewood_p_symmetric_function::<i64>(&one)
         .to_monomial_basis()
         .coefficient(&one);
@@ -169,6 +198,8 @@ fn main() {
     println!(
         "{}",
         json!([
+           {"id":"cumulant","input":[staircase.parts(),one.parts()],"values":{"schur":support,
+             "raw":numerator.coefficients(),"normalized":quotient.coefficients()}},
            {"id":"hall","input":input,"values":{"P":hp.coefficients(),"Q":hq.coefficients(),"schur":hp.evaluate(&0)}},
            {"id":"monic","input":input,"values":{"factors":weights}},
            {"id":"jack","input":input,"values":{"P":[linear.coefficients(),reduced.coefficients()],

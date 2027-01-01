@@ -1,7 +1,7 @@
 """Read the two strip products, hook normalization and seven filling weights."""
 
 import re
-from .rendered import Page, match
+from .rendered import Page, match, polynomial
 
 CRATES = {"sym-poly-core": "sym-poly/core", "sym-poly-sym": "sym-poly/sym"}
 
@@ -88,7 +88,26 @@ def modified_case(html):
             "schur": qt, "atZero": [powers.count(i) for i in range(max(powers) + 1)]}
 
 
-def extract(hall, monic, jack, modified, kschur):
+def cumulant_case(schur, modified):
+    text = Page(schur, None).after("schurCumulant421", "schurHopfHierarchy")
+    require(text, r"\kappa(\schurS_{321},\schurS_1)&=\schurS_{421}-\schurS_{321}\schurS_1",
+            r"{(q-1)^{k-1}}")
+    rhs, = match(r"&=([+\-\\\w{}]+)\.\\end{aligned}", text)
+    terms = re.findall(r"([+-])\\schurS_{(\d+)}", rhs)
+    if "".join(sign + r"\schurS_{" + part + "}" for sign, part in terms) != rhs:
+        raise ValueError(f"unexpected Schur expansion {rhs}")
+    support = sorted([list(map(int, part)), -1 if sign == "-" else 1] for sign, part in terms)
+
+    text = Page(modified, None).after("macdonaldHCumulant421", "macdonaldHNonCommutative")
+    require(text, r"\frac{\macdonaldH_{421}-\macdonaldH_{321}\macdonaldH_1}{q-1}",
+            r"\schurS_{61}", r"q+q^2+q^3+t+qt+t^2", r"\[q+q^2+t+qt+t^2.\]")
+    degree, constant, result = match(r"\\frac{q\^(\d)-(\d+)}{q-1}=([+q^\d]+)\.", text)
+    require(text, r"\(q^" + degree + "-" + constant + r".\)")
+    return {"schur": support, "raw": [-int(constant)] + [0]*(int(degree)-1) + [1],
+            "normalized": polynomial(result, "q")}
+
+
+def extract(hall, monic, jack, modified, kschur, schur):
     cases = []
     for key, reader, html in [("hall", hall_case, hall), ("monic", monic_case, monic),
                               ("jack", jack_case, jack), ("modified", modified_case, modified)]:
@@ -116,4 +135,6 @@ def extract(hall, monic, jack, modified, kschur):
             r"C_{\mu,\lambda}(q,t)&=t^{n(\lambda)}K^{(k)}_{\mu,\lambda}(q,t^{-1})")
     cases.append({"id": "graded", "input": [[1, 1], 1],
                   "values": {"transformed": [[1], [0, 1]], "modified": [[0, 1], [1]]}})
+    cases.append({"id": "cumulant", "input": [[3, 2, 1], [1]],
+                  "values": cumulant_case(schur, modified)})
     return cases

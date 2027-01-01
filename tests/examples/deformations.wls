@@ -41,7 +41,20 @@ column = ToSchurBasis[MacdonaldHSymmetric[{1,1},q,t]];
 check[Expand[graded - ToSchurBasis[HallLittlewoodTSymmetric[{1,1},t]]] === 0];
 check[Expand[column - t (graded /. t -> 1/t)] === 0];
 two[f_] := (coeff[Coefficient[f,SchurSymbol[#]]]& /@ {{1,1},{2}});
+(* Form both products in full before extracting any coefficients. *)
+stair = {3,2,1};
+diff[f_] := ToSchurBasis[Expand[f[shape] - f[stair] f[{1}]]];
+ordinary = diff[SchurSymbol];
+partitions = SortBy[IntegerPartitions[Total[shape]], PadRight[#, Total[shape]]&];
+support = Select[partitions, Coefficient[ordinary, SchurSymbol[#]] != 0&];
+macH[p_] := MacdonaldHSymmetric[p,q,t];
+raw = Expand[Coefficient[diff[macH], SchurSymbol[target]]];
+normalized = Cancel[raw/(q-1)];
+check[FreeQ[raw,t] && PolynomialQ[normalized,q]];
 cases = {
+  <|"id" -> "cumulant","input" -> {stair,{1}},"values" -> <|
+    "schur" -> ({#,Coefficient[ordinary, SchurSymbol[#]]}& /@ support),
+    "raw" -> CoefficientList[raw,q],"normalized" -> CoefficientList[normalized,q]|>|>,
   <|"id" -> "graded","input" -> {{1,1},1},"values" -> <|
     "transformed" -> two[graded],"modified" -> two[column]|>|>,
   <|"id" -> "reversal","input" -> {{2,1},{3}},"values" -> <|

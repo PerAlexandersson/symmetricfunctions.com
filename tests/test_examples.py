@@ -163,7 +163,7 @@ class DeformationExamples(unittest.TestCase):
             with self.subTest(page=fragment):
                 pages = self.pages.copy()
                 self.assertIn(old, pages[i])
-                pages[i] = pages[i].replace(old, new)
+                pages[i] = pages[i].replace(old, new, 1)
                 rows = deformations.extract(*pages)
                 with self.assertRaisesRegex(ValueError, fragment):
                     compare({"printed": rows, "reviewed": self.fixture["cases"]}, self.fixture)
@@ -177,6 +177,17 @@ class DeformationExamples(unittest.TestCase):
                 pages[i] = pages[i].replace(old, new)
                 with self.assertRaises(ValueError):
                     deformations.extract(*pages)
+
+    def test_cumulant_sign_and_quotient(self):
+        for i, old, new in [(5, r"-\schurS_{3211}.", r"+\schurS_{3211}."),
+                            (3, r"\frac{q^3-1}{q-1}=1+q+q^2", r"\frac{q^3-1}{q-1}=1+q+q^3")]:
+            with self.subTest(page=i):
+                pages = self.pages.copy()
+                self.assertIn(old, pages[i])
+                pages[i] = pages[i].replace(old, new)
+                rows = deformations.extract(*pages)
+                with self.assertRaisesRegex(ValueError, "cumulant"):
+                    compare({"printed": rows, "reviewed": self.fixture["cases"]}, self.fixture)
 
     def test_graded_basis_parameter(self):
         for i, index in [(3, r"^{(k)}_\mu"), (4, r"^{(1)}_{11}")]:
