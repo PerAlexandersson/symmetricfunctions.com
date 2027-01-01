@@ -285,8 +285,8 @@ Let $(F_n(x))_{n\geq 0}$ be a sequence of polynomials with positive
 leading coefficients satisfying
 \[
   \begin{aligned}
-    F_n(x)={}&\bigl(\alpha_1(n)x+\alpha_2\bigr)F_{n-1}(x)\\
-    &+\alpha_3x(1-x)F'_{n-1}(x),
+    F_n={}&\bigl(\alpha_1(n)x+\alpha_2\bigr)F_{n-1}\\
+    &+\alpha_3x(1-x)F'_{n-1},
   \end{aligned}
 \]
 where $\alpha_2,\alpha_3\in\setN\cup\{0\}$. Suppose that each
@@ -317,15 +317,46 @@ $f$ we have $\alpha_3r(1-r)\leq0$. The
 $f\interl g$.
 \end{proof*}
 
-\name{Hiranya Kishore Dey} gives a criterion for consecutive
-interleaving from a recurrence \cite{Dey2023InterlacingZeroes}.
-The argument above uses the Ma--Wang criterion directly.
-Compare the recurrences for the
+\name{Hiranya Kishore Dey} gives the two inequalities above
+\cite[Thm.~3]{Dey2023InterlacingZeroes}. Here we use
+\hyperref[interleavesPolynomial]{interleaving} to include the case of
+equal degrees. For \hyperref[interlacesPolynomial]{interlacing} in the
+sense of \cite[Def.~2]{Dey2023InterlacingZeroes}, we also need the degree
+to increase. The leading coefficient calculation shows that this happens
+precisely when $\alpha_1(n)>\alpha_3\deg F_{n-1}$.
+
+\begin{example*}[Two consecutive quadratics]
+\label{deyEqualDegrees}
+Take $F_0=1$, $\alpha_2=\alpha_3=1$ and $\alpha_1(n)=n$ except that
+$\alpha_1(3)=2$. The two inequalities hold for $n\geq2$. We obtain
+\[
+ \begin{aligned}
+ F_1(x)&=1+x,\\
+ F_2(x)&=1+4x+x^2,\\
+ F_3(x)&=1+10x+7x^2.
+ \end{aligned}
+\]
+All three have simple negative zeros, but $F_2$ and $F_3$ have the
+same degree. Thus $F_2$ \hyperref[alternatesLeftOf]{alternates left of}
+$F_3$.
+
+To check the hypotheses for every $n\geq4$, suppose $F_{n-1}$ has
+degree $n-2$ and simple negative zeros. The leading coefficient doubles
+and $F_n(0)=1$. At each zero $r$ of $F_{n-1}$ we have
+$F_n(r)=r(1-r)F'_{n-1}(r)$. These signs alternate, with negative sign
+at the largest zero. The signs at $-\infty$ and at $0$ give one more
+zero on each side. Thus $F_n$ has $n-1$ simple negative zeros.
+\end{example*}
+
+Dey applies the criterion to
 \hyperref[classicalTypeEulerianRealRooted]{type $A$ and type $B$
-Eulerian polynomials} and for
-\hyperref[restrictedEulerianPolynomial]{restricted Eulerian polynomials}.
-For the Stirling recurrence we take $\alpha_1(n)=2n-1$, $\alpha_2=0$
-and $\alpha_3=1$. Both inequalities hold for $n\geq2$.
+Eulerian polynomials}, \hyperref[restrictedEulerianPolynomial]{restricted
+Eulerian polynomials} and Stirling permutations
+\cite[Sec.~4]{Dey2023InterlacingZeroes}.
+With the \hyperref[stirlingPermutationDescentPolynomial]{final descent}
+included, the word $11$ gives $P_1(x)=x$. Inserting $nn$ gives
+$\alpha_1(n)=2n-1$, $\alpha_2=0$ and $\alpha_3=1$. Both inequalities
+hold for $n\geq2$, and the degree increases by one at each step.
 
 
 \subsection[jacobiStirlingDescentRealRooted]{Jacobi--Stirling descent polynomials}
