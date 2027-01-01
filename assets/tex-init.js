@@ -181,7 +181,7 @@ window.KATEX_MACROS = {
         "\\schurSp": "{\\mathrm{sp}}",
         "\\schurSpQ": "{\\mathrm{Q}^C}",
         "\\schubert": "{\\mathfrak{S}}",
-        "\\slideF": "{\\mathfrak{L}}",
+        "\\slideF": "{\\mathfrak{F}}",
         "\\slideM": "{\\mathfrak{m}}",
         "\\stanleySym": "{F}",
         "\\stanleySymAffine": "{\\tilde{F}}",
