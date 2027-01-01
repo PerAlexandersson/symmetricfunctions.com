@@ -713,6 +713,39 @@ the two polynomials, have $2r-2$ simple negative roots for $r\geq3$
 \cite[Thm.~2]{CaoFu2026x}. The whirl polynomial agrees with that of the
 \hyperref[orderPolytope]{crown order polytope} on $2r$ elements.
 
+For every matroid $M$ of rank two or corank two, Fu proves that the
+coefficients of $h^*(P_M;t)$ are positive and
+\hyperref[ultraLogConcavity]{ultra-log-concave} of order
+$d=\deg h^*(P_M;t)$ \cite[Thm.~1.2]{Fu2026RankTwo}. Even in rank two,
+the polynomial can have nonreal zeros. This disproves
+\name{Luis Ferroni}'s real-rootedness conjecture for matroid base polytopes.
+
+\begin{example*}[Three parallel classes in rank two]
+\label{rankTwoMatroidHStar}
+Partition the ground set into three classes of sizes $c\leq a\leq b$.
+The bases are the pairs of elements from distinct classes.
+For $1\leq c\leq3$, Fu proves real-rootedness for every $a,b$.
+For $c=4$, it fails for $(a,b)=(561,600)$ and for $(a,a+29)$
+with $a$ sufficiently large \cite[Thm.~1.1]{Fu2026RankTwo}.
+
+In the first counterexample, $H(t)=h^*(P_M;t)$ has degree $564$.
+To test for nonreal zeros, Fu reverses and rescales the polynomial.
+Up to a positive constant, the resulting polynomial is
+\[
+ Q(x)=x^{564}H(-564^2/x).
+\]
+If $H$ had only real zeros, so would $Q$. But at $x=481$,
+Fu obtains $Q'(x)^2<Q(x)Q''(x)$, contradicting Laguerre's inequality
+\cite[Eq.~(4.6)]{Fu2026RankTwo}.
+
+The \hyperref[matroidDual]{dual} is the cycle matroid of the graph
+formed by three internally disjoint paths of lengths $c,a,b$ joining
+two vertices. Indeed, deleting one edge from each of two distinct
+paths gives a spanning tree, and every spanning tree arises this way.
+Taking complements of bases preserves the $h^*$-polynomial via the
+map $x\mapsto\mathbf{1}-x$.
+\end{example*}
+
 Every matroid base polytope has a \defin{regular unimodular triangulation}
 \label{regularUnimodularTriangulation}; see \cite{BackmanLiu2023x}.
 This implies that the base polytope satisfies the
@@ -1157,10 +1190,34 @@ word-quasisymmetric function} of a labeled matroid
 of the ground set; in particular, it is not a matroid-isomorphism invariant.
 
 \name{Alex Fink}, \name{Kris Shaw}, and \name{David E. Speyer} introduce the
-$\omega$-invariant of a matroid as the top coefficient of Speyer's
-$g$-polynomial \cite{FinkShawSpeyer2024x}.  They give simplified formulas and
+$\omega$-invariant of a rank-$r$ matroid $M$ as the coefficient of $t^r$
+in \defin{Speyer's $g$-polynomial}\label{speyerGPolynomial} $g_M(t)$
+\cite{FinkShawSpeyer2024x}. They give simplified formulas and
 show how nonnegativity of this invariant for minors can imply nonnegativity of
 all coefficients of $g_M(t)$ under connectivity hypotheses.
+
+In a preprint, \name{Yiyu Wang} proves Speyer's conjecture that
+$g_M(t)$ has nonnegative coefficients for every matroid $M$
+\cite[Thm.~1.1]{Wang2026Speyer}. This gives Speyer's bound on the
+number of interior faces in a subdivision of the
+\hyperref[hypersimplex]{hypersimplex} $P_{U_{r,n}}$ into matroid base
+polytopes. For $1\leq i\leq\min(r,n-r)$, the number of such faces of
+dimension $n-i$ is at most $[t^i]g_{U_{r,n}}(t)$
+\cite[Cor.~1.2]{Wang2026Speyer}.
+
+\name{Matthew H. Y. Xie}, \name{Ying Zhang}, and
+\name{Michael X. X. Zhong} introduce a bivariate refinement $P_M(q,u)$.
+For a loopless matroid, $P_M(q,0)$ is the $h$-polynomial of the broken
+circuit complex. Suppose that $M$ is nonempty, has $c$ connected
+components and has neither loops nor coloops. Then
+\[
+ (-1)^c g_M(t)=(-t)^r P_M(-t^{-1},t)
+\]
+\cite[Thm.~1.1]{XieZhangZhong2026Speyer}.
+For any nonempty loopless matroid of rank $r$, the $g$-polynomials of
+its free extension and of its truncations to ranks $1\leq k<r$ have
+\hyperref[logConcavePolynomial]{log-concave} coefficients with no internal
+zeros \cite[Thm.~1.4]{XieZhangZhong2026Speyer}.
 
 \subsection[matroidLogConcavityStability]{Log-concavity and stability}
 
