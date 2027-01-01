@@ -45,8 +45,8 @@ In the variables $\xvec=(x_1,\dotsc,x_N)$ the chromatic symmetric function is
  \chrom_G(\xvec)=\sum_{\kappa\text{ proper}}\xvec^\kappa.
 \]
 
-Give color $i$ a parameter $t_i$ and each arc from color $i$ to color $j$
-the weight
+Give color $i$ a parameter $t_i$. With $s$ an indeterminate, assign
+each edge from color $i$ to color $j$ the weight
 \[
  w_{ij}\coloneqq\frac{t_j-t_i}{t_j-t_i-s}.
 \]
@@ -58,23 +58,25 @@ We sum over all colorings to obtain
 Since $w_{ii}=0$, only proper colorings contribute.
 At $s=0$ each of these has weight $\xvec^\kappa$, so $P_D=\chrom_G(\xvec)$.
 
-For color multiplicities $\alpha=(\alpha_1,\dotsc,\alpha_N)$ put
+The coefficient $[\xvec^\alpha]P_D$ of $x_1^{\alpha_1}\dotsm x_N^{\alpha_N}$
+sums the weights of colorings with $\alpha_i$ vertices of color $i$
+for each $i$. Put
 \[
  B_\alpha(D)\coloneqq
- \frac{[\xvec^{\alpha}]P_D}{\prod_{i\ne j} w_{ij}^{\min(\alpha_i,\alpha_j)}}.
+ \frac{[\xvec^\alpha]P_D}{\prod_{i\ne j} w_{ij}^{\min(\alpha_i,\alpha_j)}}.
 \]
-In a proper coloring the arcs from $i$ to $j$ form a matching.
-Indeed, two heads sharing a tail must have different colors, as must
-two tails sharing a head. If there are $r$ arcs from $i$ to $j$, the
-factor for this ordered pair in $B_\alpha(D)$ is therefore
+In a proper coloring the vertices in $N_D^+(v)$ have distinct colors,
+and so do those in $N_D^-(v)$. Thus among the edges from color $i$ to
+color $j$, no two start at the same vertex and no two end at the same
+vertex. If there are $r$ such edges, then $r\leq\min(\alpha_i,\alpha_j)$.
+The factor for this ordered pair in $B_\alpha(D)$ is therefore
 $(1/w_{ij})^{\min(\alpha_i,\alpha_j)-r}$.
 
-For a \hyperref[partitionDefinition]{partition} $\lambda\vdash n$ padded
-with zeros, define
+For a \hyperref[partitionDefinition]{partition} $\lambda\vdash n$, define
 \[
  b_\lambda(D)\coloneqq\left.B_\lambda(D)\right|_{s=1,\,t_i=i}.
 \]
-After cancellation, each factor is a power of
+After the cancellation above, we need only evaluate powers of
 \[
  \frac{1}{w_{ij}}=\frac{j-i-1}{j-i}\geq 0.
 \]
@@ -82,17 +84,17 @@ Thus $b_\lambda(D)\geq 0$. We will show that $b_\lambda(D)$ is the
 coefficient of $\elementaryE_{\lambda'}$ in $\chrom_G$, where
 $\lambda'$ is the \hyperref[conjugatePartition]{conjugate partition}.
 
-Let $K_\mu$ be a disjoint union of cliques of sizes $\mu_1,\mu_2,\dotsc$.
+For $\mu\vdash n$, let $K_\mu$ be the disjoint union of cliques of sizes $\mu_1,\mu_2,\dotsc$.
 Orient each clique from smaller to larger labels and call this orientation
 $D_\mu$. For $j=i+1$ the factor $1/w_{ij}$ vanishes. Since
 $\lambda_i\geq\lambda_{i+1}$, every vertex of color $i+1$ must receive
-an arc from color $i$ for the coloring to contribute.
+an edge from color $i$ for the coloring to contribute.
 A clique of size $k$ must therefore use the colors $1,\dotsc,k$ in
 increasing order, giving color multiplicities $\mu'$ over all cliques.
 
-For $i<j$, every vertex of color $j$ receives an arc from color $i$.
-Only the factors $1/w_{ji}$ remain, one for each clique containing both colors. A clique of size $k$
-contributes
+For $i<j$, each clique containing both colors has an edge from color $i$
+to color $j$. Thus only the factors $1/w_{ji}$ remain, one per such clique.
+A clique of size $k$ contributes
 \[
  \prod_{j=2}^k\prod_{i=1}^{j-1}\frac{j-i+1}{j-i}
  =\prod_{j=2}^k j=k!.
@@ -110,7 +112,7 @@ Hence
 We extend $P$, $B_\alpha$ and $b_\lambda$ by linearity to rational
 linear combinations of such oriented graphs on $n$ vertices.
 Suppose all $b_\lambda$ vanish but $P\ne 0$. Choose a monomial
-$\xvec^{\alpha}$ in $P$ maximizing $\sum_k \alpha_k^2$.
+$\xvec^\alpha$ in $P$ maximizing $\sum_k \alpha_k^2$.
 Relabel colors and parameters together so that $\alpha$ is weakly decreasing.
 
 The only possible poles of $B_\alpha$ occur at $t_i=t_j$.
@@ -118,7 +120,7 @@ Fix $i\ne j$, put $d\coloneqq t_j-t_i$ and change variables to
 $u\coloneqq d x_i$ and $y\coloneqq x_i+x_j$. We first show that $P$ has no pole at
 $d=0$ in these variables.
 
-Start with a separate parameter at each vertex and multiply the arc
+Start with a separate parameter at each vertex and multiply the edge
 weights. To color a vertex with parameter $z$, replace the resulting
 function $h(z)$ by $\sum_k x_k h_k$, where $h_k\coloneqq h(t_k)$.
 The terms for colors $i$ and $j$ give
@@ -126,8 +128,8 @@ The terms for colors $i$ and $j$ give
  x_i h_i+x_j h_j=y h_j-u\,\frac{h_j-h_i}{d}.
 \]
 The numerator $h_j-h_i$ vanishes at $d=0$. Since the shift $s$ keeps
-the arc denominators nonzero there, we can repeat this calculation
-at every vertex.
+the denominators of the edge weights nonzero there, we can repeat this
+calculation at every vertex.
 
 Fix all exponents except those of $x_i,x_j$ and put $m\coloneqq \min(\alpha_i,\alpha_j)$.
 Every remaining term contains $(x_i x_j)^m$, since a more unequal pair
@@ -139,7 +141,7 @@ Since
 \[
  u^m(dy-u)^m=d^{2m}(x_i x_j)^m,
 \]
-substituting back shows that $[\xvec^{\alpha}]P$ vanishes to order at
+substituting back shows that $[\xvec^\alpha]P$ vanishes to order at
 least $2m$. This cancels the possible poles from both $(i,j)$ and $(j,i)$
 in $B_\alpha$. Hence $B_\alpha$ is a polynomial, constant by homogeneity
 of degree zero in $s,t_1,\dotsc,t_N$. Its value is $b_\alpha=0$,
