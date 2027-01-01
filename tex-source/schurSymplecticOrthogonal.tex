@@ -43,9 +43,9 @@ polynomials and symplectic characters.
 these varieties
 \cite{Balla2022}.
 
-We work in the alphabet
+Use the paired weight alphabet
 \[
- \xvec = (x_1,x_1^{-1},x_2,x_2^{-1},\dotsc,x_n,x_n^{-1}).
+ A=(x_1,x_1^{-1},x_2,x_2^{-1},\dotsc,x_n,x_n^{-1}).
 \]
 A \defin{symplectic tableau}\label{symplecticTableau} (also known as King
 tableau) of shape $\lambda/\mu$ is a filling of the shape $\lambda/\mu$
@@ -53,17 +53,34 @@ with entries in
 \[
 1 \lt \overline{1} \lt 2 \lt \overline 2 \lt \dotsb \lt n \lt \overline{n}
 \]
-such that entries are weakly increasing along rows and strictly increasing
-along columns, and entries in row $i$ are greater than or equal to $i$.
+such that entries increase weakly along rows and strictly down columns.
+In Hamel's skew convention, an entry $k$ or $\bar{k}$ in box $(i,j)$
+requires $k\geq i-j+1$, where rows are numbered from the top.
+For a straight diagram this is equivalent to the usual row bound $k\geq i$,
+since the leftmost box in each row is in column $1$.
 Let $SP(\lambda/\mu)$ denote the set of such tableaux.
 Define the \defin{even symplectic Schur polynomials}
 \label{evenSymplecticSchurPolynomial}
 (using the definition in \cite{Hamel1997}) as
 \[
-\schurSp_{\lambda/\mu}(\xvec) = \sum_{T \in SP(\lambda/\mu)} \xvec^{T},
+\schurSp_{\lambda/\mu}(A) = \sum_{T \in SP(\lambda/\mu)} \xvec^{T},
 \]
 where entries $i$ in $T$ contribute with $x_i$, and entries $\overline{j}$
 contribute with $x_j^{-1}$.
+
+\begin{example}[A column of height two]
+\label{symplecticColumnTwo}
+Use the rank-two alphabet $1<\bar1<2<\bar2$. The
+\hyperref[schurCombinatorialFormula]{ordinary Schur function} of a
+two-box column allows any two distinct letters in increasing order.
+The symplectic row condition excludes the column $(1,\bar1)$,
+whose weight would be $x_1x_1^{-1}=1$. The other five columns give
+\[
+ \schurSp_{11}(A)=1+(x_1+x_1^{-1})(x_2+x_2^{-1}).
+\]
+The \hyperref[schurSymplecticJacobiTrudi]{universal determinant}
+accounts for the same subtraction of $1$.
+\end{example}
 
 \begin{example}
 The following tableau is an element of $SP(642)$; its weight is
@@ -92,15 +109,14 @@ structure}; see \cite{AzenhasFellerTorres2022}.
 
 \subsection[schurSymplecticBialternant]{Bialternant formula}
 
-The \emph{even symplectic Schur functions} can be expressed as
+For $\lambda$ with at most $n$ parts, set
+$\delta=(n,n-1,\dotsc,1)$. Write
 \[
-\schurSp_\lambda(x^{\pm 1}_{1},x^{\pm 1}_{2},\dotsc, x^{\pm 1}_{n})
-=
-\frac{
-\left| x_i^{\lambda_j+n-j+1} - x_i^{-(\lambda_j+n-j+1)}\right|_{1 \leq i,j \leq n}
-}{
-\left| x_i^{n-j+1} - x_i^{-(n-j+1)}\right|_{1 \leq i,j \leq n}
-}
+ D_\alpha=\det[x_i^{\alpha_j}-x_i^{-\alpha_j}]_{i,j=1}^n.
+\]
+Then the even symplectic Schur function in the paired alphabet $A$ is
+\[
+ \schurSp_\lambda(A)=\frac{D_{\lambda+\delta}}{D_\delta}.
 \]
 
 The \emph{odd symplectic Schur functions} have a more complicated
@@ -117,12 +133,16 @@ symplectic, even orthogonal, and odd orthogonal characters.
 \subsection[schurSymplecticCauchy]{Cauchy identity}
 
 
-In her thesis \cite{SundaramThesis}, \name{Sheila Sundaram} proved the
-following \hyperref[cauchyIdentity]{Cauchy identity}.
+Let $Y=(y_1,\dotsc,y_n)$. Write the ordinary
+\hyperref[cauchyIdentity]{Cauchy product} for $A$ and $Y$ as
 \[
-\sum_{\lambda} \schurSp_\lambda(x^{\pm 1}_{1},x^{\pm 1}_{2},\dotsc, x^{\pm 1}_{n}) \schurS_\lambda(y_1,\dotsc,y_n)
-= \prod_{1\leq i \lt j \leq n} (1-y_i y_j)
-\prod_{i,j=1}^{n} \frac{1}{(1-y_i x_j)(1-y_i x^{-1}_j)}.
+ C(A,Y)=\prod_{a\in A}\prod_{i=1}^n\frac{1}{1-ay_i}.
+\]
+In her thesis \cite{SundaramThesis}, \name{Sheila Sundaram} proved
+the symplectic identity
+\[
+ \sum_\lambda\schurSp_\lambda(A)\schurS_\lambda(Y)
+ =C(A,Y)\prod_{i<j}(1-y_i y_j).
 \]
 
 \name[Ronald C. King]{Ronald C.~King} derives multiplicative generating
@@ -153,25 +173,35 @@ edge kernels.
 
 \subsection[schurSymplecticJacobiTrudi]{Jacobi--Trudi}
 
-In \cite{FulmekKrattenthaler1997}, the following analogues of the
-Jacobi--Trudi identities are proved:
-\begin{align}
-\schurSp_\lambda(x^{\pm 1}_{1},x^{\pm 1}_{2},\dotsc, x^{\pm 1}_{n})
-& = \frac{1}{2}
-\det[ \completeH_{\lambda_i - i+j}(\xvec)
-      + \completeH_{\lambda_i - i- j + 2}(\xvec) ]_{1\leq i,j \leq \length(\lambda)} \\
-& = \det[ \elementaryE_{\lambda'_j - j+i}(\xvec) - \elementaryE_{\lambda'_j - j- i}(\xvec) ]_{1\leq i,j \leq \lambda_1}.
-\end{align}
-These formulas allow us to consider $\schurSp_\lambda(\xvec)$ as a symmetric
-function, by instead using the infinite alphabet $x_1,x_2,\dotsc$.
+For a nonempty partition $\lambda$ of length $\ell\leq n$,
+we evaluate $\completeH_r$ and $\elementaryE_r$ in the paired
+alphabet $A$. The Jacobi--Trudi formulas of
+\cite{FulmekKrattenthaler1997} give
+\begin{align*}
+\schurSp_\lambda(A)
+ &=\tfrac12\det[
+    \completeH_{\lambda_i-i+j}
+    +\completeH_{\lambda_i-i-j+2}]_{i,j=1}^{\ell}\\
+ &=\det[\elementaryE_{\lambda'_j-j+i}
+        -\elementaryE_{\lambda'_j-j-i}]_{i,j=1}^{\lambda_1}.
+\end{align*}
+The first column in the $h$ determinant is doubled, accounting for
+the factor $1/2$. Taking an independent alphabet instead gives the
+universal symplectic symmetric functions. For $\lambda=(1,1)$ the
+$e$ determinant gives $\elementaryE_2-1$ before specializing.
 
 \begin{example}
-For example, the monomial expansions begin as follows:
+In degree four the universal functions have monomial expansions
 \begin{align}
-\schurSp_{4}  &= \monomial_{4} + \monomial_{22} + \monomial_{31}+\monomial_{211}+\monomial_{1111} \\
-\schurSp_{31} &= -\monomial_{2} - \monomial_{11} + \monomial_{22}+\monomial_{31}+2\monomial_{211}+3\monomial_{1111} \\
-\schurSp_{22} &= - \monomial_{11} + \monomial_{22} + \monomial_{211}+2\monomial_{1111} \\
-\schurSp_{211} &= 1 - \monomial_{2} -2 \monomial_{11} + \monomial_{211} + 3\monomial_{1111} \\
+\schurSp_{4}  &= \monomial_{4} + \monomial_{22} + \monomial_{31}\\
+              &\quad +\monomial_{211}+\monomial_{1111} \\
+\schurSp_{31} &= -\monomial_{2} - \monomial_{11} + \monomial_{22}
+                 +\monomial_{31}\\
+              &\quad +2\monomial_{211}+3\monomial_{1111} \\
+\schurSp_{22} &= - \monomial_{11} + \monomial_{22}
+                 + \monomial_{211}+2\monomial_{1111} \\
+\schurSp_{211} &= 1 - \monomial_{2} -2 \monomial_{11}\\
+              &\quad + \monomial_{211} + 3\monomial_{1111} \\
 \schurSp_{1111} &= - \monomial_{11} + \monomial_{1111}
 \end{align}
 The finite symplectic alphabet must be substituted in these expressions in
@@ -179,8 +209,9 @@ order for these formulas to agree with the tableau definition.
 For example,
 \begin{align}
 \schurSp_{11}(\xvec) &= - 1 + \monomial_{11}(\xvec)\\
-\schurSp_{11}(x_1,x_1^{-1},x_2,x_2^{-1}) &=
-1 + x_1^{-1}x_2^{-1} + x_1x^{-1}_2+x^{-1}_1x_2 + x_1x_2
+\schurSp_{11}(A)&=
+1+x_1^{-1}x_2^{-1}+x_1x^{-1}_2\\
+&\quad +x^{-1}_1x_2+x_1x_2
 \end{align}
 \end{example}
 
@@ -341,48 +372,66 @@ where the sum is over all partitions $\mu$ where the columns are even.
 \end{polydata}
 
 
-A \defin{special orthogonal tableau}\label{specialOrthogonalTableau} of shape
-$\lambda/\mu$ is a filling of the shape $\lambda/\mu$
-with entries in
+A \defin{special orthogonal tableau}\label{specialOrthogonalTableau} in
+Hamel's odd orthogonal convention \cite{Hamel1997} is a filling of
+shape $\lambda/\mu$ with entries in
 \[
 1 \lt \overline{1} \lt 2 \lt \overline 2 \lt \dotsb \lt n \lt \overline{n} \lt \infty
 \]
 such that (a) entries are weakly increasing along rows
 and all finite entries are strictly increasing along columns,
-(b) entries in row $i$ are greater than or equal to $i$,
+(b) a finite entry $k$ or $\bar{k}$ in box $(i,j)$ requires $k\ge i-j+1$,
 and (c) there is at most one $\infty$ in every row.
 Let $SO(\lambda/\mu)$ denote the set of such tableaux.
 
-Define the \defin{even orthogonal Schur polynomials}
-\label{evenOrthogonalSchurPolynomial} using the definition in
-\cite{Hamel1997}:
+For the odd group $\mathrm{SO}(2n+1)$, the straight-shape characters
+extend to the skew tableau sum
 \[
-\schurOr_{\lambda/\mu}(\xvec) = \sum_{T \in SO(\lambda/\mu)} \xvec^{T},
+\operatorname{so}_{\lambda/\mu}(A)
+=\sum_{T\in SO(\lambda/\mu)}\xvec^T,
 \]
 where entries $i$ in $T$ contribute with $x_i$ and entries $\overline{j}$
 contribute with $x_j^{-1}$.
-The $\infty$-elements do not contribute.
+Each $\infty$ contributes weight $1$.
 
-The \hyperref[standardInvolution]{standard involution on symmetric functions}
-satisfies $\omega(\schurSp_\lambda)=\schurOr_{\lambda'}$.
+The \defin{even orthogonal Schur polynomials}
+\label{evenOrthogonalSchurPolynomial} $\schurOr_\lambda(A)$ use the
+paired alphabet in the \hyperref[schurOrthogonalJacobiTrudi]{determinant below}.
+The extra weight $1$ in the
+odd model corresponds to the extra eigenvalue $1$ of the odd-dimensional
+torus. For straight shapes the odd specialization uses $A$ together
+with that extra letter in the universal orthogonal character.
+
+\begin{example}[Even and odd characters for a single box]
+\label{orthogonalOneBox}
+In rank one the paired alphabet is $(x,x^{-1})$.
+The even determinant gives $\schurOr_{(1)}=x+x^{-1}$.
+In the odd tableau model the third possible entry is $\infty$, so
+$\operatorname{so}_{(1)}=x+x^{-1}+1$.
+The \hyperref[symplecticQOneBox]{symplectic $Q$ one-box example}
+uses primes and gives $2(x+x^{-1})$.
+\end{example}
+
+The \hyperref[standardInvolution]{standard involution} on the universal
+symmetric functions satisfies $\omega(\schurSp_\lambda)=\schurOr_{\lambda'}$
+before any finite-alphabet substitution.
 
 
 \subsection[schurOrthogonalJacobiTrudi]{Jacobi--Trudi}
 
-The orthogonal Schur polynomials satisfy the following Jacobi--Trudi
-identities; see \cite{FulmekKrattenthaler1997,Hamel1997}.
-They follow from the symplectic identities using
-$\omega(\schurSp_\lambda)=\schurOr_{\lambda'}$.
+For a nonempty partition $\lambda$ of length $\ell\leq n$, the even
+orthogonal Jacobi--Trudi identities follow from the universal symplectic
+ones by applying $\omega$, conjugating the partition and specializing
+to $A$ \cite{FulmekKrattenthaler1997,JingLiWang2024}. With
+$\completeH_r$ and $\elementaryE_r$ evaluated in $A$, we obtain
 
 \begin{align}
-\schurOr_\lambda(x^{\pm 1}_{1},x^{\pm 1}_{2},\dotsc, x^{\pm 1}_{n})
-&
-=\det[ \completeH_{\lambda_i - i+j}(\xvec) - \completeH_{\lambda_i - i- j }(\xvec) ]_{1\leq i,j \leq \length(\lambda)} \\
-& =\frac{1}{2}\det[ \elementaryE_{\lambda'_i - i+j}(\xvec) +
-\elementaryE_{\lambda'_i - i- j + 2}(\xvec) ]_{1\leq i,j \leq \lambda_1}.
+\schurOr_\lambda(A)
+&=\det[\completeH_{\lambda_i-i+j}
+     -\completeH_{\lambda_i-i-j}]_{i,j=1}^{\ell}\\
+&=\tfrac12\det[\elementaryE_{\lambda'_i-i+j}
+     +\elementaryE_{\lambda'_i-i-j+2}]_{i,j=1}^{\lambda_1}.
 \end{align}
-Note that the functions on the right-hand side are also evaluated in
-the alphabet $\xvec = (x^{\pm 1}_{1},x^{\pm 1}_{2},\dotsc, x^{\pm 1}_{n})$.
 
 
 For more general determinantal formulas analogous to the
@@ -424,12 +473,13 @@ Gelfand--Tsetlin-pattern models, branching rules, and Cauchy-type identities.
 
 \subsection[schurOrthogonalCauchy]{Cauchy identity}
 
+With $Y$ and $C(A,Y)$ as in the
+\hyperref[schurSymplecticCauchy]{symplectic identity}, we have
 \[
-\sum_{\lambda} \schurOr_\lambda(x^{\pm 1}_{1},x^{\pm 1}_{2},\dotsc, x^{\pm 1}_{n}) \schurS_\lambda(y_1,\dotsc,y_n)
-=
-\prod_{1\leq i \leq j \leq n} (1-y_i y_j)
-\prod_{i,j=1}^{n} \frac{1}{(1-y_i x_j)(1-y_i x^{-1}_j)}.
+ \sum_\lambda\schurOr_\lambda(A)\schurS_\lambda(Y)
+ =C(A,Y)\prod_{i\leq j}(1-y_i y_j).
 \]
+Here the product includes the diagonal factors $1-y_i^2$.
 
 \subsection[schurOrthogonalOtherProperties]{Further properties}
 

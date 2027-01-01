@@ -117,28 +117,47 @@ The \defin{supersymmetric monomial polynomials}
 \sum_{\mu\cup \nu = \lambda}
 \monomial_{\mu}(\xvec) \omega(\monomial_{\nu}(\yvec)).
 \]
-All these give bases for $\spaceSym(\xvec/\yvec)$.
+The stable versions of these families give bases over $\setQ$.
+With a fixed number of variables in each alphabet their specializations
+may become dependent. The hook Schur functions with
+$\lambda_{m+1}\leq n$ form a basis for that finite-alphabet ring
+\cite{MoensJeugt2003}.
 
 \subsection[hookSchurTableauDef]{Tableau definition}
 
-There is also a definition in terms of fillings of a Ferrers diagram of shape
-$\lambda$.
-We fill the shape with entries
+Use the ordinary or skew Ferrers diagram, with one alphabet for each
+kind of entry:
 \[
-1 \lt 2 \lt \dotsb \lt k \lt 1' \lt 2' \lt \dotsb \lt l'.
+1 \lt 2 \lt \dotsb \lt m \lt 1' \lt 2' \lt \dotsb \lt n'.
 \]
-A filling in $SST(\lambda)$ is defined as a filling of $\lambda$ with entries
-in the alphabet above such that rows and columns are weakly increasing.
+A filling in $SST(\lambda/\mu)$ has weakly increasing rows and columns.
 Furthermore, the unprimed entries must be strictly increasing down columns,
 and the primed entries must be strictly increasing along rows.
-The weight $x^{w_x(T)} y^{w_y(T)}$ keeps track of the primed and
-the unprimed alphabets. We have
+The weight $x^{w_x(T)}y^{w_y(T)}$ assigns $x_i$ to $i$ and $y_j$ to $j'$.
+We obtain
 \[
 \schurHook_{\lambda/\mu}(\xvec/\yvec) \coloneqq
-\sum_{T \in SST(\lambda/\mu)} x^{w_x(T)} y^{w_y(T)}
+\sum_{T \in SST(\lambda/\mu)} x^{w_x(T)} y^{w_y(T)}.
 \]
-where the expansion in the last sum is in terms of the
-classical \hyperref[schurS]{Schur functions}.
+Setting the $y$-alphabet to zero leaves the
+\hyperref[schurSkew]{ordinary skew Schur polynomial}.
+
+\begin{example}[One letter in each alphabet]
+\label{hookSchurTwoOne}
+In shape $(2,1)$, use $1<1'$ with weights $x,y$. The first column
+must have top entry $1$ and bottom entry $1'$. Two copies of $1$ in
+that column would violate the unprimed rule. If the upper entry
+were $1'$, the top row would repeat a primed letter.
+The remaining box can contain either $1$ or $1'$, so
+\[
+ \schurHook_{(2,1)}(x/y)=x^2y+xy^2=xy(x+y).
+\]
+At $y=-x$ the two terms cancel. With only the unprimed alphabet there
+is no filling, as for the \hyperref[schurRibbonTwoOne]{ordinary
+Schur polynomial} in one variable. Shape $(2,2)$ illustrates a finite
+alphabet restriction. Its bottom row would have to contain two copies
+of $1'$, so $\schurHook_{(2,2)}(x/y)=0$.
+\end{example}
 
 \begin{example*}[A small hook Schur polynomial]
 % Related Rust: sym-poly/sym/src/hook_schur.rs and
@@ -154,17 +173,16 @@ For the alphabet $1\lt2\lt1'$ and shape $(3,1)$, the two hook tableaux
 1'
 \end{ytableau}
 \end{figure}
-both contribute the monomial $x_1^2x_2y_1$.  Enumerating all hook tableaux
-of this shape gives
-\[
-\begin{aligned}
-\schurHook_{(3,1)}(x_1,x_2/y_1)
-={}&x_1^3x_2+x_1^2x_2^2+x_1x_2^3+x_1^3y_1
-   +2x_1^2x_2y_1 \\
-&\quad +2x_1x_2^2y_1+x_2^3y_1
-   +x_1^2y_1^2+x_1x_2y_1^2+x_2^2y_1^2.
-\end{aligned}
-\]
+both contribute $x_1^2x_2y_1$. To group the terms by the number
+of primed letters, put $u=x_1+x_2$ and $v=x_1x_2$. Enumerating all
+the tableaux gives
+\begin{align*}
+ \schurHook_{(3,1)}(x_1,x_2/y_1)
+ &=v(u^2-v)\\
+ &\quad+y_1u(u^2-v)\\
+ &\quad+y_1^2(u^2-v).
+\end{align*}
+Indeed, $u(u^2-v)=x_1^3+2x_1^2x_2+2x_1x_2^2+x_2^3$.
 \end{example*}
 
 \begin{example}
@@ -200,8 +218,13 @@ are then given as
 \]
 There is also the dual version of this identity.
 
-The functions $\schurHook_\lambda(\xvec/\yvec)$ are identically zero whenever
-$\lambda_{m+1} \geq n$.
+For a straight shape the polynomial vanishes precisely when
+$\lambda_{m+1}>n$. In row $m+1$ every entry must be primed, since
+a column can contain at most $m$ unprimed entries. The row therefore
+has at most $n$ boxes. Conversely, if $\lambda_{m+1}\leq n$, fill
+row $i$ with $i$ for $i\leq m$ and fill the remaining boxes in column
+$j$ with $j'$. This also explains why equality is allowed in the
+\hyperref[hookSchurTwoOne]{one-letter example}.
 
 \name{Alibek Adilzhan} and \name{Damir Yeliussizov} give
 Hamel--Goulden type ribbon-decomposition determinant formulas for flagged
@@ -219,7 +242,7 @@ consecutive variables \cite[Def.~3.2]{AdilzhanYeliussizov2025x}.  It has the
 tableau formula
 \[
   \mathsf{S}^{\avec,\bvec}_{\lambda/\mu}(\yvec/\zvec)
-  =\sum_{T}\prod_{(i,j)\in\lambda/\mu}\bigl(y_{T(i,j)}-z_{T(i,j)+j-i}\bigr),
+  =\sum_{T}\prod_{(i,j)\in\lambda/\mu}(y_{T(i,j)}-z_{T(i,j)+j-i}),
 \]
 where $T$ runs over the semistandard tableaux of shape $\lambda/\mu$ with
 integer entries satisfying $a_j\leq T(i,j)\leq b_j$ in column $j$.  This is
@@ -245,13 +268,12 @@ in the tableau formula for the matrix entries.  Cut $\theta_i\#\theta_j$ into
 its columns from left to right.  For its $r$-th column, let $m$ be the leftmost
 cell of $\lambda/\mu$ with the content of the top box of that column, and let
 $M$ be the rightmost cell of $\lambda/\mu$ with the content of the bottom box.
-The \defin{induced ribbon flags} are then
-\[
-  a^{ij}_r=a_{\mathrm{col}(m)}-\mu'_{\mathrm{col}(m)}-1+\mathrm{row}(m),
-  \qquad
-  b^{ij}_r=b_{\mathrm{col}(M)}-\lambda'_{\mathrm{col}(M)}+\mathrm{row}(M)
-\]
-\cite[Def.~5.4]{AdilzhanYeliussizov2025x}.
+Write $u=\mathrm{col}(m)$ and $v=\mathrm{col}(M)$.
+The \defin{induced ribbon flags} of \cite[Def.~5.4]{AdilzhanYeliussizov2025x} are
+\begin{align*}
+ a^{ij}_r&=a_u-\mu'_u-1+\mathrm{row}(m),\\
+ b^{ij}_r&=b_v-\lambda'_v+\mathrm{row}(M).
+\end{align*}
 
 \begin{theorem}[Adilzhan--Yeliussizov {\cite[Thm.~5.8]{AdilzhanYeliussizov2025x}}]
 For every outer ribbon decomposition $(\theta_1,\dotsc,\theta_k)$ of a
@@ -291,15 +313,13 @@ Contents $-1$ go up while contents $0$ and $1$ go right, so $\theta_1\#\theta_1$
 is the hook $(2,1)$ with contents $-1,0,1$, $\theta_1\#\theta_2$ is a vertical
 domino with contents $-1,0$, $\theta_2\#\theta_1$ is a horizontal domino with
 contents $0,1$, and $\theta_2\#\theta_2$ is one box of content $0$.  The
-induced flags are
-\[
-  (\avec^{11},\bvec^{11})=((1,1),(2,1)),\quad
-  (\avec^{12},\bvec^{12})=((1),(2)),\quad
-  (\avec^{21},\bvec^{21})=((1,1),(2,1)),\quad
-  (\avec^{22},\bvec^{22})=((1),(2)).
-\]
+induced flags depend only on $j$. For $i=1,2$ they are
+\begin{align*}
+ (\avec^{i1},\bvec^{i1})&=((1,1),(2,1)),\\
+ (\avec^{i2},\bvec^{i2})&=((1),(2)).
+\end{align*}
 The flag $b^{11}_2=1$ forces the box of content $1$ in the hook to contain
-$1$.  The admissible tableaux for the four entries are
+$1$.  The following tableaux contribute to the four entries.
 \begin{figure}
 \begin{ytableau}
 1 & 1 \\
@@ -323,16 +343,15 @@ $1$.  The admissible tableaux for the four entries are
 2
 \end{ytableau}
 \end{figure}
-so the theorem gives
+Write $d_{ij}=y_i-z_j$. The lower-right entry comes from the
+two one-box tableaux, so it is $d_{11}+d_{22}$. The determinant for
+$\mathsf{S}^{\avec,\bvec}_{(2,2)}(\yvec/\zvec)$ is
 \[
-\begin{aligned}
-  \mathsf{S}^{\avec,\bvec}_{(2,2)}(\yvec/\zvec)
-  &=\det\begin{bmatrix}
-    (y_1-z_1)(y_1-z_2)(y_2-z_1) & (y_1-z_1)(y_2-z_1)\\
-    (y_1-z_1)(y_1-z_2) & y_1+y_2-z_1-z_2
-  \end{bmatrix}\\
-  &=(y_1-z_1)(y_1-z_2)(y_2-z_1)(y_2-z_2).
-\end{aligned}
+ \det\begin{bmatrix}
+ d_{11}d_{12}d_{21}&d_{11}d_{21}\\
+ d_{11}d_{12}&d_{11}+d_{22}
+ \end{bmatrix}
+ =\prod_{i,j=1}^2d_{ij}.
 \]
 This agrees with the tableau formula, since the only admissible tableau of
 shape $(2,2)$ has rows $1\,1$ and $2\,2$.  Without flags and with $\zvec=0$,
@@ -345,11 +364,13 @@ $\schurS_{22}=\schurS_{21}\schurS_{1}-\schurS_{11}\schurS_{2}$.
 The $(m,n)$-hook Schur functions can be
 defined in \hyperref[plethysm]{plethystic notation} as
 \[
-\schurHook_\lambda(x_1,\dotsc,x_m/y_1,\dotsc,y_n) \coloneqq
-\schurS_\lambda(X - t Y) \vert_{t=-1}
+\schurHook_\lambda(\xvec/\yvec)=\schurS_\lambda[X-tY]\vert_{t=-1},
 \]
 where $X= x_1+\dotsb+x_m$ and $Y= y_1+\dotsb+y_n$, see
 \cite[Eq.~(55)]{YangRemmel1998}.
+Since $\powerSum_r[X-tY]=\powerSum_r[X]-t^r\powerSum_r[Y]$,
+setting $t=-1$ gives the sign $(-1)^{r-1}$ on the $Y$-power sum.
+At $r=1$ the two alphabets therefore add.
 
 
 
@@ -375,23 +396,18 @@ so that $\lambda = (n^m + \tau)\cup \eta$, then
 \]
 
 \item
-(Cancellation) We have that
+(Cancellation) Adjoining a pair $t,-t$ to the two alphabets leaves
+the polynomial unchanged,
 \[
-\schurHook_{\lambda}(x_1,\dotsc,x_{m-1},t/y_1,\dotsc,y_{n-1},-t)
-=\schurHook_{\lambda}(x_1,\dotsc,x_{m-1}/y_1,\dotsc,y_{n-1}).
+ \schurHook_\lambda(\xvec,t/\yvec,-t)=\schurHook_\lambda(\xvec/\yvec).
 \]
 
 \item
-(Restriction) We have that
-\[
-\schurHook_{\lambda}(x_1,\dotsc,x_{m-1},0/\yvec)
-=\schurHook_{\lambda}(x_1,\dotsc,x_{m-1}/\yvec)
-\]
-and
-\[
-\schurHook_{\lambda}(\xvec/y_1,\dotsc,y_{n-1},0)
-=\schurHook_{\lambda}(\xvec/y_1,\dotsc,y_{n-1}).
-\]
+(Restriction) Adjoining zero to either alphabet has no effect,
+\begin{align*}
+ \schurHook_\lambda(\xvec,0/\yvec)&=\schurHook_\lambda(\xvec/\yvec),\\
+ \schurHook_\lambda(\xvec/\yvec,0)&=\schurHook_\lambda(\xvec/\yvec).
+\end{align*}
 \end{itemize}
 
 We have the following properties of the hook Schur functions,
@@ -455,34 +471,41 @@ is given.
 
 \subsection[schurHookCauchy]{Cauchy identity}
 
-In \cite{BereleRemmel1985}, the following Cauchy-type identity is proved.
-\[
-\sum_{\lambda}
-\schurHook_\lambda(\xvec / \svec)
-\schurHook_\lambda(\yvec / \tvec) =
-\prod_{i,j} \frac{1+x_i t_j}{1-x_iy_j} \frac{1+y_i s_j}{1-s_i t_j}
-\]
-A bijective proof can be found in \cite{YangRemmel1998}.
-
+The Cauchy identity of \cite{BereleRemmel1985} uses four alphabets.
+Put $C(X,Y)=\prod_{i,j}(1-x_i y_j)^{-1}$ and
+$E(X,Y)=\prod_{i,j}(1+x_i y_j)$. Then
+\begin{align*}
+ &\sum_\lambda\schurHook_\lambda(\xvec/\svec)
+                    \schurHook_\lambda(\yvec/\tvec)\\
+ &\quad=C(X,Y)C(S,T)E(X,T)E(Y,S).
+\end{align*}
+Setting $S=T=\emptyset$ gives the ordinary
+\hyperref[cauchyIdentity]{Cauchy identity}. For a bijective proof,
+see \cite{YangRemmel1998}.
 
 \subsection[schurHookLittlewoodFormula]{Littlewood formula}
-\name{M. Yang} and \name{Jeffrey Remmel} \cite{YangRemmel1998} prove that
-\[
-\prod_{i\lt j} (1-x_i x_j)
-\prod_{i\gt j} (1+y_i y_j)
-\prod_{i, j} \frac{1}{1-x_iy_j}
-= 1 +\sum_{\alpha} \schurHook_\alpha(x_1,\dotsc,x_m/y_1,\dotsc,y_n)
-\]
-where we sum over all partitions of the form
-\[
-\alpha =
-\begin{pmatrix}
-a_1  & a_2 & \dotsc & a_r \\
-a_1+1& a_2+1& \dotsc & a_r+1
-\end{pmatrix}
-\]
-in \hyperref[prelimPartitions]{Frobenius notation}.
 
+\name{M. Yang} and \name{Jeffrey Remmel} give bijective proofs
+of hook Schur analogues of Littlewood's identities \cite{YangRemmel1998}. We sum over the empty partition and the
+partitions with \hyperref[prelimPartitions]{Frobenius notation}
+\[
+ \alpha=\begin{pmatrix}
+ a_1&a_2&\dotsc&a_r\\
+ a_1+1&a_2+1&\dotsc&a_r+1
+ \end{pmatrix}.
+\]
+In this convention the identity is
+\begin{align*}
+ \sum_\alpha\schurHook_\alpha(\xvec/\yvec)
+ &=\prod_{i<j}(1+x_i x_j)\\
+ &\quad\times\prod_{i\leq j}(1+y_i y_j)\\
+ &\quad\times\prod_{i,j}(1-x_i y_j)^{-1}.
+\end{align*}
+Equivalently, interchange the alphabets and conjugate the partitions
+in the second identity of \cite[Rem.~3.4]{ChengWang2001}. With
+$\xvec$ empty and $\yvec=(y)$, only $\varnothing$ and $(1,1)$
+contribute, giving $1+y^2$. The diagonal factor for $y$ accounts
+for the second term.
 
 \subsection[schurHookGeneralizations]{Generalizations}
 
@@ -497,18 +520,16 @@ in \hyperref[prelimPartitions]{Frobenius notation}.
   Category & Schur \\
 \end{polydata}
 
-A quasisymmetric refinement is introduced in \cite{MasonNiese2018},
-and the symmetric hook Schur functions can be
-decomposed into such quasisymmetric counterparts.
-That is
+The quasisymmetric refinement of \cite{MasonNiese2018} gives
 \[
-\schurHook_\lambda(x_1,\dotsc,x_m/y_1,\dotsc,y_n) =
-\sum_{\alpha \sim \lambda} \schurHookQS_\alpha(x_1,\dotsc,x_m/y_1,\dotsc,y_n)
+ \schurHook_\lambda(\xvec/\yvec)=
+ \sum_{\alpha\sim\lambda}\schurHookQS_\alpha(\xvec/\yvec),
 \]
+where the sum is over the distinct rearrangements of $\lambda$.
 
 The quasisymmetric hook Schur functions are positive in the
 super Gessel fundamental basis, see \cite[Thm.~4.2]{MasonNiese2018}.
-They conjecture that the structure constants for
+Mason and Niese conjecture that the structure constants for
 quasisymmetric hook Schur functions are the same as for the
 \hyperref[quasisymmetricSchurFunction]{quasisymmetric Schur functions}.
 
@@ -552,7 +573,7 @@ was presented in \cite{Moens2007} and later proved in \cite{BinhDungHai2018}.
 \begin{polydata}{bigSchur}
   Name   & Big Schur functions \\
   Space    & Sym \\
-  Basis    & Yes \\
+  Basis    & False \\
   Rating   & 1 \\
   Bib      & Shigechi2017x \\
   Keywords & jacobi-trudi, tableau \\
@@ -562,9 +583,10 @@ was presented in \cite{Moens2007} and later proved in \cite{BinhDungHai2018}.
 \end{polydata}
 
 
-In \cite{Shigechi2017x}, \name{Keiichi Shigechi} introduces the big Schur functions.
-These are closely related to \hyperref[schurP]{Schur's P functions},
-and the \hyperref[hookSchur]{supersymmetric Schur functions}.
+\name{Keiichi Shigechi} studies the big Schur functions and their relations
+to \hyperref[schurP]{Schur's $P$ functions}
+\cite{Shigechi2017x}. They arise from the
+\hyperref[hookSchur]{hook Schur functions} by identifying the alphabets.
 
 We consider fillings of $\lambda$ with entries in
 the alphabet $1' \lt 1 \lt 2' \lt 2 \lt \dotsb $
@@ -587,20 +609,27 @@ is defined as
 \]
 where the weight of a tableau is obtained by treating primed entries as unprimed.
 
-We can also realize $\bigSchur_{\lambda}(\xvec)$ as the specialization $\schurHook_{\lambda}(\xvec/\xvec)$.
+The specialization $\schurHook_\lambda(\xvec/\xvec)$ identifies the two
+alphabets. In power-sum coordinates it sends $\powerSum_r$ to
+$2\powerSum_r$ for odd $r$ and to zero for even $r$. In degree two,
+both $\schurS_{(2)}$ and $\schurS_{(1,1)}$ therefore map to
+$2\powerSum_1^2$. The full family is linearly dependent in the ring
+of symmetric functions.
 
 
 \begin{example}
 We have
-\[
-\bigSchur_{211}
-= 12 \monomial_{32}+4 \monomial_{41}+40 \monomial_{221}
-+24 \monomial_{311}+80 \monomial_{2111}+160 \monomial_{11111}.
-\]
+\begin{align*}
+\bigSchur_{32}
+&=12\monomial_{32}+4\monomial_{41}+40\monomial_{221}\\
+&\quad+24\monomial_{311}+80\monomial_{2111}+160\monomial_{11111}.
+\end{align*}
+This follows from the determinant $r_3r_2-r_4r_1$ below.
 \end{example}
 
 
-Of course, there is a Jacobi--Trudi identity (also valid in the skew case):
+The Jacobi--Trudi identity uses the one-row big Schur functions $r_k$.
+There is a corresponding skew determinant \cite{Shigechi2017x}.
 \[
 \bigSchur_{\lambda}(\xvec) = \det\left[ r_{\lambda_i -i +j}(\xvec) \right]_{1\leq i, j \leq \length(\lambda)}
 \]
@@ -644,8 +673,11 @@ The \defin{Schur superpolynomials} are two limits of the
  &=\lim_{t\to\infty}P_\Lambda(\xvec,\theta;t,t).
  \end{aligned}
 \]
-When $\Lambda^a$ is empty, both reduce to the ordinary
+When $\Lambda^a$ is empty, both reduce to the \hyperref[schurS]{Schur function}
 $\schurS_{\Lambda^s}(\xvec)$.
+The symmetric superpolynomials of commuting degree zero and
+anticommuting degree one are spanned by $\theta_1+\dotsb+\theta_N$.
+For $\Lambda=(0;\varnothing)$ both Schur limits give this sum. Its square is zero because the mixed terms cancel in pairs.
 \name{Olivier Blondeau-Fournier} and \name{Pierre Mathieu}
 proposed tableau descriptions and Pieri rules
 \cite{BlondeauFournierMathieu2015}.

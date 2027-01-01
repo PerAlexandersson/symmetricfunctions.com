@@ -17,41 +17,47 @@
 \end{polydata}
 
 
-The \defin{symplectic $Q$ functions} are the type $C$ version of the
-\hyperref[schurQ]{Schur's Q} functions. 
+The \defin{symplectic $Q$ functions} are the type $C$ analogue of
+\hyperref[schurQ]{Schur's $Q$ functions}. They retain
+\hyperref[strictPartition]{strict partitions} and shifted diagrams.
+In rank $n$, each index $i$ has both an ordinary and a barred copy,
+contributing $x_i$ and $x_i^{-1}$, respectively.
 
-The symplectic $Q$ functions $\schurSpQ_{\lambda}(\xvec)$ are indexed by \hyperref[strictPartition]{strict partitions},
-and may be defined as the $t=-1$ specialization of the symplectic Hall--Littlewood polynomial,
-multiplied by a power of 2.
-
-Let $W_n$ be the $\symS_n \ltimes (\setZ/2\setZ)^n$,
-acting on variables by permuting indices and inverting.
-Let $\lambda$ be a partition of length $\leq n$.
-The \defin{symplectic Hall--Littlewood polynomial} is defined as
-\begin{equation*}
-\hallLittlewoodPsp_\lambda(\xvec;t) \coloneqq 
-\frac{1}{v_\lambda^{(n)}(t)} \sum_{w \in W_n} w\left(
-\prod_{i=1}^n x_i^{\lambda_i} 
-\prod_{i=1^n} \frac{1-tx_i^{-2}}{1-x_i^{-2}}
-\prod_{1 \leq i\lt j \leq n}
-\frac{1-tx_i^{-1}x_j}{1-x_i^{-1}x_j}
-\frac{1-tx_i^{-1}x^{-1}_j}{1-x_i^{-1}x^{-1}_j}
-\right).
-\end{equation*}
-The normalizing constant $v_\lambda^{(n)}(t)$ is defined as
+Let $W_n=\symS_n\ltimes(\setZ/2\setZ)^n$ act on the variables by
+permuting them and taking inverses. Pad the partition $\lambda$ to
+length $n$ by zeros. Write the
+\defin{symplectic Hall--Littlewood polynomial} as
 \[
-v_\lambda^{(n)}(t) \coloneqq 
-\prod_{j=1}^{m_0} 
-\frac{1-t^{2j}}{1-t} 
-\cdot 
-\prod_{k \geq 1} \prod_{j=1}^m 
-\frac{1-t^{j}}{1-t} 
+\hallLittlewoodPsp_\lambda(\xvec;t)
+\coloneqq\frac{1}{v_\lambda^{(n)}(t)}
+\sum_{w\in W_n} w(\xvec^\lambda R_t(\xvec)),
 \]
-where $m_k \coloneqq |\{i \in [n] : \lambda_i = k \}|$.
+where
+\begin{align*}
+R_t(\xvec)
+ &=\prod_{i=1}^n\frac{1-tx_i^{-2}}{1-x_i^{-2}}\\
+ &\quad\cdot\prod_{1\leq i<j\leq n}
+ \frac{1-tx_i^{-1}x_j}{1-x_i^{-1}x_j}
+ \frac{1-tx_i^{-1}x_j^{-1}}{1-x_i^{-1}x_j^{-1}}.
+\end{align*}
+For $m_k=|\{i\in[n]:\lambda_i=k\}|$, the normalization is
+\[
+v_\lambda^{(n)}(t)
+=\prod_{j=1}^{m_0}\frac{1-t^{2j}}{1-t}
+ \prod_{k\geq1}\prod_{j=1}^{m_k}\frac{1-t^j}{1-t}.
+\]
 
-Finally, we set
-$\schurSpQ_{\lambda}(\xvec) \coloneqq 2^{\length(\lambda)}\hallLittlewoodPsp_\lambda(\xvec;-1)$.
-
+The sum and normalization give a Laurent polynomial with coefficients in
+$\setZ[t]$. At $t=0$ it is the
+\hyperref[schurSymplectic]{symplectic Schur polynomial}.
+For a strict $\lambda$, we first simplify the quotient as a polynomial
+in $t$ and then set $t=-1$. This gives the symplectic $P$ normalization,
+denoted $P^C_\lambda$, and
+\[
+\schurSpQ_\lambda(\xvec)=2^{\length(\lambda)}P^C_\lambda(\xvec).
+\]
+When there are padded zeros, the factors of $v_\lambda^{(n)}$ that vanish
+at $t=-1$ are canceled before specializing.
 
 Several properties for symplectic $Q$ functions are proved in \cite{Okada2020x}.
 Moreover, the author also introduces the \defin{skew factorial universal symplectic $Q$ functions}.
@@ -66,28 +72,52 @@ formula.
 
 \subsection[schurSymplecticQTab]{Tableau formula}
 
-In \cite{Okada2020x}, \name{Soichi Okada} proves a conjecture by King--Hamel \cite[Conj. 3.1]{KingHamel2007},
-which presents $\schurSpQ_{\lambda}(\xvec)$ as a sum over shifted tableaux.
+\name{Soichi Okada} proves a conjecture of King and Hamel
+\cite[Conj.~3.1]{KingHamel2007}, giving a sum over shifted tableaux
+\cite{Okada2020x}. In rank $n$ we use the alphabet
+\[
+1'<1<\bar1'<\bar1<\dotsb<n'<n<\bar n'<\bar n.
+\]
+Rows and columns are weakly increasing. Each primed letter occurs
+at most once in a row and each unprimed letter at most once in a column.
+The main diagonal contains at most one letter of each index $i$, among
+the four letters $i',i,\bar i',\bar i$. A prime does not change the
+weight, while a bar changes $x_i$ to $x_i^{-1}$.
 
+\begin{example}[A single box in rank one]
+\label{symplecticQOneBox}
+The box can contain $1',1,\bar1',\bar1$, giving
+$\schurSpQ_{(1)}(x)=2(x+x^{-1})$. The rank-one Hall--Littlewood sum is
+$\hallLittlewoodPsp_{(1)}(x;t)$. Its two terms simplify to
+\[
+ \frac{x(1-tx^{-2})}{1-x^{-2}}+
+ \frac{x^{-1}(1-tx^2)}{1-x^2}=x+x^{-1}.
+\]
+At $t=-1$ the $Q$ normalization doubles this result. In
+\hyperref[schurPQTwoOne]{ordinary Schur $Q$ tableaux} a prime also
+preserves weight. Here the barred pair gives the additional inverse weight.
+Shape $(2,1)$ has two diagonal boxes. Rank one offers four letters
+but only one index, so there is no tableau of that shape.
+\end{example}
 
 \subsection[schurSymplecticQPieri]{Pieri rule}
 
-A Pieri rule for computing the coefficients in the expansion
+A Pieri rule of \name{Soichi Okada} computes the coefficients in the
+universal symplectic $P$ basis when one factor has one row \cite[Thm.~5.1]{Okada2020x}.
+Writing $\mathcal P^C_\lambda$ for the universal functions, this is
 \[
-\schurSpQ_{\mu}(\xvec) \schurSpQ_{(r)}(\xvec) = 
-\sum_{\mu}  f^{\lambda}_{\mu,(r)} \schurSpQ_{\lambda}(\xvec)
+\mathcal P^C_\mu\mathcal P^C_{(r)}
+=\sum_\lambda f^{\lambda}_{\mu,(r)}\mathcal P^C_\lambda.
 \]
-is also given in \cite{Okada2020x} (with a combinatorial formula).
+Specializing gives the finite-rank rule, and multiplying each basis
+element by $2^{\length(\lambda)}$ converts between $P$ and $Q$.
 
-\begin{conjecture}[See \cite[Conj. 6.1]{Okada2020x}]
+\begin{conjecture}[See \cite[Conj.~6.1]{Okada2020x}]
 The multiplicative structure constants $f^{\lambda}_{\mu,\nu}$
-(indexed by strict partitions) defined via 
+for strict partitions in
 \[
-\schurSpQ_{\mu}(\xvec) \schurSpQ_{\nu}(\xvec) = 
-\sum_{\mu}  f^{\lambda}_{\mu,\nu} \schurSpQ_{\lambda}(\xvec)
+\mathcal P^C_\mu\mathcal P^C_\nu
+=\sum_\lambda f^{\lambda}_{\mu,\nu}\mathcal P^C_\lambda
 \]
-are non-negative integers.
-
+are nonnegative integers.
 \end{conjecture}
-
-

@@ -8,7 +8,7 @@
 \begin{polydata}{oddSchur}
   Name   & Odd Schur functions \\
   Space    & OSym \\
-  Basis    & False \\
+  Basis    & Yes \\
   Rating   & 1 \\
   Bib      & EllisKhovanov2012 \\
   Year     & 2012 \\
@@ -17,44 +17,68 @@
 \end{polydata}
 
 The odd \hyperref[schurFunction]{Schur functions} are introduced in \cite{EllisKhovanovLauda2012,EllisKhovanov2012}.
-They constitute a basis for the space of \defin{odd symmetric functions}.
+They constitute a basis for the algebra of \defin{odd symmetric functions}.
+In the polynomial model, distinct variables satisfy $x_i x_j=-x_j x_i$.
+Products of powers keep track of the order of the letters. Squares are
+allowed here, whereas the anticommuting variables in
+\hyperref[schurSuperspace]{Schur polynomials in superspace} have square zero.
 
 For fixed $n$, the algebra of odd symmetric functions $O\Lambda_n$ may be
 presented with generators $\oddElementaryE_1,\dotsc,\oddElementaryE_n$,
 where $\oddElementaryE_0=1$ and $\oddElementaryE_i=0$ for $i\notin[0,n]$.
-The defining relations are
+For even $i+j$ the generators commute,
 \[
   \oddElementaryE_i\oddElementaryE_j
   =
-  \oddElementaryE_j\oddElementaryE_i
-  \quad\text{if } i+j \text{ is even},
+  \oddElementaryE_j\oddElementaryE_i.
 \]
-and
-\[
-  \oddElementaryE_i\oddElementaryE_j
+For odd $i+j$ the defining relation is
+\begin{align*}
+  &\oddElementaryE_i\oddElementaryE_j
   +(-1)^i\oddElementaryE_j\oddElementaryE_i
-  =
-  \oddElementaryE_{j-1}\oddElementaryE_{i+1}
-  +(-1)^i\oddElementaryE_{i+1}\oddElementaryE_{j-1}
-  \quad\text{if } i+j \text{ is odd}.
-\]
-The stable algebra $O\Lambda=\varinjlim O\Lambda_n$ is the $q=-1$
+  \\
+  &\quad=\oddElementaryE_{j-1}\oddElementaryE_{i+1}
+  +(-1)^i\oddElementaryE_{i+1}\oddElementaryE_{j-1}.
+\end{align*}
+Setting the last variable to zero gives the maps $O\Lambda_{n+1}\to
+O\Lambda_n$. The inverse limit in graded rings, $O\Lambda$, is the $q=-1$
 specialization of the $q$-Hopf algebra construction of
 \name{Alexander Ellis} and \name{Mikhail Khovanov}, and is a
-$\setZ$-graded Hopf superalgebra \cite{EllisKhovanov2012}.  It contains odd
-analogues of the elementary, complete homogeneous, power-sum, monomial, and
-Schur bases.
+$\setZ$-graded Hopf superalgebra \cite{EllisKhovanov2012}.  It has odd
+elementary, complete homogeneous, monomial and Schur bases. The odd
+power sums satisfy relations already in degree two. In the notation
+of \cite[Sec.~3.2]{EllisKhovanov2012}, $p_2=p_1^2$.
 
 
 There are several definitions of the \defin{odd Schur functions},  $\{\oddSchur_\lambda\}$,
-using \hyperref[dividedDifferenceOperators]{divided difference operators} or plactic relations. In \cite{Ellis2012},
-it was shown that all the previous definitions coincide, and that we have the following tableau formula.
+using \hyperref[dividedDifferenceOperators]{divided difference operators},
+plactic relations, or signed tableau counts. \name{Alexander Ellis} proves
+that these definitions agree \cite{Ellis2012}. For a partition $\mu$ of
+$d$, take the ordered product
+$\oddCompleteH_\mu=\oddCompleteH_{\mu_1}\dotsm\oddCompleteH_{\mu_{\length(\mu)}}$.
+The change of basis is
 \[
- \oddCompleteH_\mu = \sum_{T \in \SSYT(\lambda,\mu)} \sign(T_\lambda) \sign(T) \oddSchur_\lambda.
+ \oddCompleteH_\mu=\sum_{\lambda\vdash d} K^{\mathrm{odd}}_{\lambda\mu}
+ \oddSchur_\lambda,
 \]
-Here, $\sign(T)$ is the sign of the shortest permutation that sorts
-the reading word of $T$ in an increasing fashion, and $T_\lambda$ is the unique SSYT in 
-$\SSYT(\lambda,\lambda)$.
+where $K^{\mathrm{odd}}_{\lambda\mu}$ is $\sign(T_\lambda)$ times the sum
+of $\sign(T)$ over semistandard tableaux of shape $\lambda$ and content
+$\mu$. The sign of $T$ is $(-1)^{\inv(w)}$, with $w$ read left to right
+in each row and from bottom to top across the rows. The tableau $T_\lambda$
+fills row $i$ with $i$.
 
+\begin{example}[A signed count for $(2,1)$]
+\label{oddSchurTwoOne}
+With entries $1,2,3$, the two tableaux of shape $(2,1)$ have top rows
+$1,3$ and $1,2$ and bottom entries $2$ and $3$, respectively. Their
+reading words $213$ and $312$ have opposite signs. The odd Kostka number
+is therefore zero, whereas the
+\hyperref[schurPositivityWordsThree]{ordinary count} is two.
+The one-row and one-column shapes each contribute $1$ to the change
+of basis, giving
+\[
+ \oddCompleteH_1^3=\oddSchur_{(3)}+\oddSchur_{(1,1,1)}.
+\]
+\end{example}
 
 In \cite{Ellis2012}, a Littlewood--Richardson rule is proved for the odd Schur functions.

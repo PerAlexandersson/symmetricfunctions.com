@@ -20,28 +20,53 @@
 
 
 
-Let us first introduce $S_j(\xvec)$ via the expansion
+Use an independent coordinate $x_r$ for each power sum
+$\powerSum_r$, scaled so that $\powerSum_r\mapsto r x_r$. The usual
+generating series for the complete homogeneous functions becomes
 \[
 \sum_{j \geq 0} S_j z^j = \exp\left( \sum_{j \geq 1} x_j z^j\right).
 \]
-Then define 
+Set $S_j=0$ for $j<0$. The ordinary
+\hyperref[schurJacobiTrudi]{Jacobi--Trudi determinant} under this
+change of coordinates gives
 \[
- S_\lambda(\xvec) \coloneqq \det[ S_{\lambda_j-j+i} ].
+ S_\lambda(\xvec)
+ \coloneqq\det[S_{\lambda_i-i+j}]_{1\leq i,j\leq\length(\lambda)}.
 \]
-Note that this is the image of $\schurS_\lambda$ under 
-the algebra homomorphism $\completeH_j \mapsto S_j$.
+Thus $\completeH_j\mapsto S_j$, with $S_0=1$, and the weighted degree
+of $S_\lambda$ is $|\lambda|$ when $x_r$ has degree $r$.
+
+\begin{example}
+\label{schurSSTwoOne}
+For shape $(2,1)$ the determinant is $S_2S_1-S_3$. The series gives
+$S_1=x_1$, $S_2=x_2+x_1^2/2$, and $S_3=x_3+x_1x_2+x_1^3/6$. Hence
+\[
+ S_{21}(\xvec)=x_1^3/3-x_3.
+\]
+The two
+\hyperref[schurRibbonTwoOne]{standard tableaux of shape $(2,1)$}
+account for the third derivative in $x_1$, which equals $2$.
+\end{example}
 
 As an example,
-\[
-S_{32}(\xvec)= \frac{x_1^5}{24}+\frac{1}{6} x_2 x_1^3-\frac{1}{2}
-   x_3 x_1^2+\frac{1}{2} x_2^2 x_1-x_4 x_1+x_2 x_3.
-\]
+the next determinant $S_{32}=S_3 S_2-S_4S_1$ gives
+\begin{align*}
+ S_{32}(\xvec)
+ &=\frac{x_1^5}{24}+\frac{x_2x_1^3}{6}-\frac{x_3x_1^2}{2}\\
+ &\quad+\frac{x_2^2x_1}{2}-x_4x_1+x_2x_3.
+\end{align*}
 
-After this map, $\{ S_\lambda \}_\lambda$
-is a basis for $\setQ[\xvec]$, which is a bit unusual compared 
-to other families of Schur polynomials.
+The power sums freely generate the symmetric functions over $\setQ$.
+Their images are independent coordinates, so $\{S_\lambda\}_\lambda$
+is a basis of $\setQ[\xvec]$.
 
-In \cite{BehzadGatto2020x}, the main result is that when $\lambda \vdash d$, 
+These coordinates are used in \cite{BehzadGatto2020x} for the bosonic
+Fock space. The coefficient of $\powerSum_1^d$ in
+$\schurS_\lambda$ is $f^\lambda/d!$, by the
+\hyperref[frobeniusCharacteristic]{Frobenius characteristic} at cycle type
+$(1^d)$. Since $x_1^d$ is the only term that can survive $d$
+differentiations in $x_1$, we obtain
 \[
-   \frac{\partial^d}{\partial x_1^d} S_\lambda(x) =  f^\lambda.
+   \frac{\partial^d}{\partial x_1^d} S_\lambda(\xvec)=f^\lambda
+   \qquad(\lambda\vdash d).
 \]

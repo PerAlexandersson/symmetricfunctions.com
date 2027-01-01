@@ -20,29 +20,38 @@
 
 
 The \defin{Schur multiple zeta functions} were introduced in \cite{NakasujiPhuksuwanYamasaki2018}
-in order to interpolate between previous generalizations of the Riemann zeta function.
-They are defined as
+to extend multiple zeta values to Young diagrams. Use the same
+semistandard tableaux as for the
+\hyperref[schurCombinatorialFormula]{ordinary Schur function}. A box
+$(i,j)$ containing $m$ contributes $m^{-s_{ij}}$ in place of $x_m$,
+so equal entries in different boxes can carry different exponents.
+The zeta series is
 \[
  \zeta_\lambda(\svec) \coloneqq
  \sum_{T \in \SSYT(\lambda)} \prod_{(i,j) \in \lambda} T_{ij}^{-s_{ij}}.
 \]
-The product is taken over all boxes in the diagram of $\lambda$.
-Note that this is not a symmetric function and not a polynomial in $\svec$.
-In fact, when $\lambda = (1)$, $\zeta_\lambda(\svec)$ coincides
-with the classical Riemann zeta function.
+The series is defined in its domain of absolute convergence. It suffices
+to take $\operatorname{Re}(s_{ij})\geq1$ in every box, with strict
+inequality at the southeast corners.
 
 \begin{example}
 For the one-box partition,
 \[
  \zeta_{(1)}(s) = \sum_{m\geq 1} m^{-s},
 \]
-which is the classical Riemann zeta function.
+which is the classical Riemann zeta series for $\operatorname{Re}(s)>1$.
 \end{example}
 
-When $\lambda$ is a single row or a single column, we recover the functions
-previously introduced by Hoffman \cite{Hoffman1992} and Zaiger \cite{Zagier1994}.
+For a single row the entries form a weakly increasing sequence, giving a
+multiple zeta-star series. For a single column they increase strictly,
+giving a multiple zeta series. In both cases the indices here increase
+in diagram order. These are the functions studied by
+\name{Michael Hoffman} \cite{Hoffman1992} and
+\name{Don Zagier} \cite{Zagier1994}.
 
-If we set all variables equal, then
+If we set all the exponents equal to $s$ with $\operatorname{Re}(s)>1$,
+the weights depend only on the entry in each box. The series then is an
+ordinary Schur specialization:
 \[
 \zeta_\lambda(s,s,s,\dotsc,s) = \schurS_\lambda(1^{-s},2^{-s},3^{-s},\dotsc).
 \]
@@ -81,15 +90,19 @@ sum as the straight case, using semistandard tableaux of shape $\lambda/\mu$.
 Let $\lambda/\mu$ be a nonempty \hyperref[skewShapeDefinition]{skew shape} with $N$ boxes. Suppose
 $\operatorname{Re}s_u\geq1$ for every box $u$, with strict inequality
 at every southeast corner (a box with neither a box to its right nor below).
-Then the following series converge absolutely and
+For each standard tableau $T$, read the exponents in the order
+of its entries. This gives the vector
+\[
+ \svec_T=(s_{T^{-1}(1)},\dotsc,s_{T^{-1}(N)}),
+\]
+where $T^{-1}(j)$ is the box containing $j$. Then the following
+series converge absolutely and
 \[
  \zeta_{\lambda/\mu}(\svec)
  =\sum_{T\in\SYT(\lambda/\mu)}
-   \zeta^{\mathrm{ar}}_{\operatorname{Des}(T)}
-       \bigl(s_{T^{-1}(1)},\dotsc,s_{T^{-1}(N)}\bigr).
+   \zeta^{\mathrm{ar}}_{\operatorname{Des}(T)}(\svec_T),
 \]
-Here $T^{-1}(j)$ is the box containing $j$, and
-$\operatorname{Des}(T)$ is the \hyperref[tableauDescentSet]{descent set}.
+where $\operatorname{Des}(T)$ is the \hyperref[tableauDescentSet]{descent set}.
 \end{theorem}
 
 Standardizing each semistandard tableau gives the index $T$ and the
@@ -97,6 +110,25 @@ weakly increasing sequence of entries in the displayed sum.
 The authors' diagram slides realize this decomposition geometrically;
 replacing the zeta weights by monomials recovers
 \hyperref[skewSchurGesselExpansion]{Gessel's fundamental expansion}.
+
+\begin{example}[Two orders for shape $(2,1)$]
+\label{schurZetaTwoOne}
+Let the top row have exponents $a,b$ and let the bottom box have exponent
+$c$. Write the corresponding entries as $u,v,w$. The tableau conditions
+are $u\leq v$ and $u<w$. If $v<w$, read the entries in the order $u,v,w$,
+with a strict increase after the second entry. If $w\leq v$, read them in
+the order $u,w,v$, with a strict increase after the first. Thus
+\[
+ \zeta_{21}(a,b,c)
+ =\zeta^{\mathrm{ar}}_{\{2\}}(a,b,c)
+  +\zeta^{\mathrm{ar}}_{\{1\}}(a,c,b).
+\]
+The two cases are indexed by the
+\hyperref[schurRibbonTwoOne]{two standard tableaux of this shape}.
+At $a=b=c=s$, the ordinary Schur identity
+$\schurS_{21}=(\powerSum_1^3-\powerSum_3)/3$ gives
+$(\zeta(s)^3-\zeta(3s))/3$.
+\end{example}
 
 \subsection[jackMultipleZeta]{Jack multiple zeta functions}
 
