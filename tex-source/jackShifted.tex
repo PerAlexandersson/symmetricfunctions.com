@@ -180,36 +180,40 @@ the corresponding weight is
 \]
 The recursion uses the method of \cite{MolevSagan1999}.
 \begin{proposition}[See \cite{Sahi2011,AlexanderssonFeray2019}]
-Let $\mu,\nu\subseteq\lambda$ with $\nu\ne\lambda$. Then
-\begin{equation*}
-c^{\lambda}_{\mu\nu} = 
-\frac{1}{|\lambda|-|\nu|}\left( 
- \sum_{\nu \to \nu^+} \psi'_{\nu^+ / \nu} c^{\lambda}_{\mu \nu^+} -
- \sum_{\lambda^- \to \lambda } \psi'_{\lambda / \lambda^-} c^{\lambda^-}_{\mu \nu}
-\right)
-\end{equation*}
-where the first sum is taken over all possible ways to add one box to the diagram $\nu$,
-and the second sum is over all ways to remove one box from $\lambda$.
+Let $\mu,\nu\subseteq\lambda$ with $\nu\ne\lambda$. Set
+\[
+\begin{aligned}
+ A &= \sum_{\nu\to\nu^+}\psi'_{\nu^+/\nu}c^\lambda_{\mu\nu^+},\\
+ B &= \sum_{\lambda^-\to\lambda}\psi'_{\lambda/\lambda^-}c^{\lambda^-}_{\mu\nu}.
+\end{aligned}
+\]
+The first sum adds one box to $\nu$ and the second removes one box
+from $\lambda$. Then
+\[
+  c^\lambda_{\mu\nu}=\frac{A-B}{|\lambda|-|\nu|}.
+\]
 \end{proposition}
 Each step reduces $|\lambda|-|\nu|$ by one.
 
 \subsection[jackShiftedLittlewoodRichardsonData]{Data for structure constants}
 
-Let
-\[
-\mathtt{JackStructureConstant}_{\mu,\nu,\lambda}(a)
-\coloneqq H'_\lambda H_\mu H_\nu c^{\lambda}_{\mu\nu}(a)
-\]
-be the structure constants $g^{\lambda}_{\mu \nu}(a)$ appearing
-in \hyperref[jackShiftedLittlewoodRichardsonConjecture]{the generalized Stanley conjecture}.
-We have computed these for all $\mu,\nu$ with size at most $6$, and the
-\filelink{files/jackStructureConstants6.m}{data is available for download
-here (1.4 MB)}.
+The \filelink{files/jackStructureConstants6.m}{Mathematica data file
+(1.4 MB)} contains values of $g^\lambda_{\mu\nu}(a)$ for
+$|\mu|,|\nu|\leq 6$. The function in the file is
+\texttt{JackJStructureConstant}. It takes a single list of three
+partitions in the order $\mu,\nu,\lambda$ and uses the symbol $a$
+for the Jack parameter.
 
-For example, in the data one can find that
-$\mathtt{JackStructureConstant}_{311,222,42211}(a)$ is equal to
-\begin{align}
-& 192a^4(1 + a)^2(3 + a)(4 + a)(1 + 2a)(2 + 3a) \cdot \\
-& (45 + 276a + 547a^2 + 426a^3 + 134a^4 + 12a^5).
-\end{align}
+For example, take $\mu=(3,1,1)$, $\nu=(2,2,2)$ and $\lambda=(4,2,2,1,1)$.
+Here $|\lambda|=10$ and $|\mu|+|\nu|=11$, so the product of ordinary
+Jack polynomials would miss this term. The shifted structure constant is
+\[
+\begin{aligned}
+ g^{42211}_{311,222}(a)&=192a^4(1+a)^2\\
+   &\quad{}\cdot(3+a)(4+a)\\
+   &\quad{}\cdot(1+2a)(2+3a)F(a),\\
+ F(a)&=45+276a+547a^2\\
+     &\quad{}+426a^3+134a^4+12a^5.
+\end{aligned}
+\]
 Note that some of these constants are Laurent polynomials in $a$.
