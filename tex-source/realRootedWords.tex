@@ -9,14 +9,16 @@ interlacing polynomial}
 
 \section[realRootedWords]{Permutation statistics and words}
 
-Many polynomials counting permutations and words by a statistic are
-real-rooted, and many form
-\hyperref[sturmSequenceDefinition]{Sturm sequences}, meaning that
-\(P_j\interl P_{j+1}\) for all \(j\).  Others use
-\hyperref[interlacingSequenceDefinition]{interlacing sequences},
-\hyperref[stablePolynomial]{stable polynomials}, or
-\hyperref[polyaFrequency]{total-positivity} methods.  For the broader
-context of real-rootedness and unimodality, see
+For a word $w=w_1\dotsm w_n$, a descent is a position $i$ with
+$w_i>w_{i+1}$. We count internal descents unless we specify an extra
+letter or endpoint. The descent polynomials for permutations form a
+\hyperref[sturmSequenceDefinition]{Sturm sequence}, so consecutive
+polynomials interlace. For words, a useful refinement is to fix the
+\hyperref[parkingFunctionDescentsRealRooted]{last letter}.
+
+Other proofs below use \hyperref[interlacingSequenceDefinition]{interlacing
+sequences}, \hyperref[stablePolynomial]{stable polynomials} or
+\hyperref[polyaFrequency]{total positivity}. For background, see
 \hyperref[polynomialRootIntro]{unimodality and real-rootedness}.
 For descent polynomials of \hyperref[linearExtension]{linear extensions} of
 posets, including
@@ -37,39 +39,37 @@ The \hyperref[eulerianPolynomial]{Eulerian polynomials} are
 \[
   A_n(t) \coloneqq \sum_{\sigma \in \symS_n} t^{\des(\sigma)},
 \]
-with coefficients the Eulerian numbers \oeis{A008292}.  They satisfy
+with coefficients the Eulerian numbers \oeis{A008292}. Starting at
+$A_1(t)=1$, they satisfy
 \[
-A_n(t) = (1+t(n-1))A_{n-1}(t) + t(1-t) A'_{n-1}(t), \quad A_1(t)=1
+  A_n(t)=(1+(n-1)t)A_{n-1}(t)+t(1-t)A'_{n-1}(t).
 \]
-and this recurrence implies that \(A_j(t)\interl A_{j+1}(t)\) for all \(j\).
-The coefficient \(n-1\) is large enough that this is not a
-direct application of \hyperref[interlacingPolynomials]{Wagner's lemma}; the
-root positions must be used more carefully.
+To deduce $A_j(t)\interl A_{j+1}(t)$ for every $j$, we need to track
+signs at the old roots. The coefficient $n-1$ prevents a direct
+application of \hyperref[interlacingPolynomials]{Wagner's lemma}.
 
 This result goes back to \name{Frobenius} \cite{Frobenius1910}.
 
-The proof proceeds as follows.  Introduce
-$\tilde{A}_n(x) \coloneqq x A_n(x)$.
-The recursion then becomes
+Write $B_n(x)=xA_n(x)$ for the moment. The recurrence becomes
 \[
-\tilde{A}_n(x) = x(1-x)\tilde{A}'_{n-1}(x) + nx \tilde{A}_{n-1}(x).
+  B_n(x)=x(1-x)B'_{n-1}(x)+nxB_{n-1}(x).
 \]
-Since \(\tilde{A}'_{n-1}\interl \tilde{A}_{n-1}\), the two summands have
-controlled roots.  The term \(x(1-x)\tilde{A}'_{n-1}(x)\) has negative
-leading coefficient, while the sum
+Since $B'_{n-1}\interl B_{n-1}$, the signs of $B'_{n-1}$ alternate
+at successive simple zeros of $B_{n-1}$. At any such zero $r\leq0$,
 \[
-x(1-x)\tilde{A}'_{n-1}(x) + nx \tilde{A}_{n-1}(x)
+  A_n(r)=(1-r)B'_{n-1}(r).
 \]
-has a positive leading coefficient due to $n \geq 2$ in the recursion.
-Drawing the roots on the line gives the desired interlacing.
+Starting with $B_1=x$, we obtain a zero of $A_n$ between each pair
+of consecutive zeros of $B_{n-1}$. The leading coefficient of $A_n$
+is positive, so there is one more zero to the left of the smallest
+zero of $B_{n-1}$. This accounts for all $n-1$ zeros and gives the
+induction step.
 
-The figure shows the roots for $n=3,\dotsc,7$, with the roots of $A_n$ on the
-$n$-th line from the top.  Every root is negative, so we place the root
-$t<0$ at horizontal position $-\log_{10}(-t)$: this keeps the order of the
-real line, and it is natural here because the roots of $A_n$ are invariant
-under $t\mapsto 1/t$.  The dashed segments join each root of $A_{n}$ to the
-line of $A_{n+1}$; each one crosses between two consecutive roots of $A_{n+1}$,
-as $A_n\interl A_{n+1}$ requires.
+The figure shows $A_3,\dotsc,A_7$ from top to bottom. We plot a
+negative root $t$ at $-\log_{10}(-t)$. This preserves the order of
+the roots and places reciprocal roots symmetrically about zero.
+The dashed segments show how each root of $A_n$ lies between two
+consecutive roots of $A_{n+1}$.
 
 \begin{figure}
 \svgimg[width=0.8\textwidth]{svg-images/realRootedEulerianRoots.svg}{Roots of the Eulerian polynomials A_3 to A_7 on five parallel horizontal lines, plotted on a logarithmic scale in minus t from -100 to -0.01. Each line has one more root than the line above it, and the roots alternate between consecutive lines.}
@@ -82,14 +82,14 @@ $A_4=1+11t+11t^2+t^3$.
 
 
 \begin{example*}[Multi-Eulerian polynomials]
-Let $\symS_M$ be the permutations of some multiset
-$1^{\mu_1},2^{\mu_2},\dotsc,n^{\mu_n}$ with $N=|\mu|$.
-Define
+For a multiset $M=\{1^{\mu_1},2^{\mu_2},\dotsc,n^{\mu_n}\}$ of size
+$N=|\mu|$, let $\symS_M$ be its set of permutations. Weighting each
+permutation by its descent number and major index gives
 \[
  A_M(x;q) \coloneqq  \sum_{\pi \in \symS_M } x^{\des(\pi)}q^{\maj(\pi)}.
 \]
 These are the \defin{multi-Eulerian polynomials}\label{multiEulerianPolynomial}.
-Then (MacMahon, \cite{MacMahon1960})
+MacMahon's identity \cite{MacMahon1960} gives
 \[
  \frac{A_M(x;q)}{\prod_{j=0}^N (1-x q^j)}
  =
@@ -136,9 +136,10 @@ A_M(t)\coloneqq
 \qquad
 P_M(t)\coloneqq A_M(t)/t.
 \]
-The extreme cases $M=\{1^N\}$ and $M=\{1,\dotsc,N\}$ give the
-\hyperref[classicalNarayanaPolynomialsRealRooted]{Narayana} and
-\hyperref[eulerianPolynomial]{Eulerian} polynomials, respectively.
+If $M=\{1^N\}$, then $A_M(t)$ is the peak-counting
+\hyperref[classicalNarayanaPolynomialsRealRooted]{Narayana polynomial}.
+If $M=\{1,\dotsc,N\}$, then $P_M(t)$ is the ordinary
+\hyperref[eulerianPolynomial]{Eulerian polynomial}.
 
 \name{Philip B. Zhang} and \name{Tongyuan Zhao} prove that, for $N\geq2$,
 $P_M(t)$ has degree $N-1$ and all its zeros are simple and negative
@@ -167,18 +168,19 @@ A \defin{canon permutation}\label{canonPermutation} of
 $\{1^k,2^k,\dotsc,n^k\}$ is a multiset permutation for which the subsequence
 formed by the $j$th copy of every letter is the same permutation
 $\sigma\in\symS_n$ for every $j\in[k]$.
-Write
+Let $C_n^k(t)=\sum_\pi t^{\des(\pi)}$ count canon permutations by
+descents and write $C_n^{k,\sigma}(t)$ for the sum with $\sigma$ fixed.
+Elizalde proved the factorizations
 \[
- C_n^k(t)\coloneqq\sum_{\pi}t^{\des(\pi)}.
-\]
-Elizalde proved the factorization
-\[
- C_n^k(t)=A_n(t)N_{n,k}(t),
- \qquad
- C_n^{k,\sigma}(t)=t^{\des(\sigma)}N_{n,k}(t),
+  \begin{aligned}
+    C_n^k(t)&=A_n(t)N_{n,k}(t),\\
+    C_n^{k,\sigma}(t)&=t^{\des(\sigma)}N_{n,k}(t),
+  \end{aligned}
 \]
 where $N_{n,k}(t)=t^{1-n}W_{(k^n)}(t)$ is a rectangular Narayana
-polynomial \cite[Eq.~(5) and Thm.~3.1]{Elizalde2025Canon}.
+polynomial \cite[Eq.~(5) and Thm.~3.1]{Elizalde2025Canon}. Here
+$W_{(k^n)}$ counts \hyperref[sytDescentRealRooted]{standard Young
+tableaux} of shape $(k^n)$ by descents.
 Rectangular Narayana polynomials are real-rooted
 \cite[Thm.~3.1]{ChenYangZhang2018Rectangular}, as are the Eulerian
 polynomials.  Thus $C_n^k(t)$ and every fixed-$\sigma$ refinement
@@ -211,7 +213,8 @@ interlace \cite[Thm.~6.5]{GaoLiuYangZhao2026x}; they also identify them with
 numerators of Lascoux series for cyclic permutations.
 \label{parkingFunctionDescentsRealRooted}
 
-Indeed, set
+To prove real-rootedness of $D_n(t)$, we first count all words of
+length $n$ on an alphabet of size $m$. Put
 \[
  W_{n,m}(t) \coloneqq \sum_{w\in[m]^n}t^{\des(w)}.
 \]
@@ -220,19 +223,18 @@ The descent-set equidistribution of \name{Persi Diaconis} and
 \[
  D_n(t)=\frac{1}{n+1}W_{n,n+1}(t).
 \]
-For the word side, let $F_{r,j}(t)$ enumerate the words in $[m]^r$ ending in
-$m+1-j$.  Appending the final letter gives
+Let $F_{r,j}(t)$ count words in $[m]^r$ ending in $m+1-j$, so
+$F_{1,j}(t)=1$ for $1\leq j\leq m$. Appending $m+1-j$ after
+$m+1-i$ creates a descent exactly when $i<j$. Thus
 \[
- F_{1,j}(t)=1,\qquad
- F_{r+1,j}(t)
- =t\sum_{i<j}F_{r,i}(t)+\sum_{i\geq j}F_{r,i}(t).
+  F_{r+1,j}(t)=t\sum_{i<j}F_{r,i}(t)+\sum_{i\geq j}F_{r,i}(t).
 \]
 The coefficient matrix has $t$ below the diagonal and $1$ on and above it;
 the \hyperref[matrixPreservesInterlacingSequences]{matrix interlacing
 criterion} shows that $F_{r,1},\dotsc,F_{r,m}$ have a \hyperref[commonInterlacing]{common interlacing}.
 The \hyperref[commonInterlacingCompatibilityTheorem]{compatibility theorem}
-then implies that their sum $W_{r,m}(t)$ is real-rooted.  The transfer identity
-proves the claim.
+then gives real-rootedness of their sum $W_{r,m}(t)$. Taking $r=n$
+and $m=n+1$ proves the claim.
 
 Neither excedances nor peaks on \hyperref[parkingFunctionDefinition]{parking functions} give real-rooted
 polynomials: the excedance polynomials first fail at $n=17$ and the peak
@@ -245,13 +247,16 @@ noncrossing partition lattices}.
 
 \begin{example*}[Image size and pattern avoidance in parking functions]
 \label{parkingFunctionStatisticsRealRooted}
-The image-size polynomial of parking functions is
+Let $|\operatorname{im}(a)|$ count the distinct letters of a parking
+function $a$. The image-size polynomial is
 \[
- M_n(t)\coloneqq\sum_{a\in\mathrm{PF}_n}t^{|\operatorname{im}(a)|-1}
- =\sum_{j=0}^{n-1}\binom{n}{j}S(n,j+1)\,j!\,t^j,
+  \begin{aligned}
+    M_n(t)&\coloneqq\sum_{a\in\mathrm{PF}_n}t^{|\operatorname{im}(a)|-1}\\
+    &=\sum_{j=0}^{n-1}\binom{n}{j}S(n,j+1)\,j!\,t^j,
+  \end{aligned}
 \]
-where $S(n,k)$ is a Stirling number of the second kind; the coefficients
-form \oeis{A141618}.  For every $n\geq1$, $M_n(t)$ has $n-1$
+where $S(n,k)$ is a Stirling number of the second kind. The coefficients
+form \oeis{A141618}. For every $n\geq1$, $M_n(t)$ has $n-1$
 simple negative zeros \cite[Thm.~9.1]{Alexandersson2026ParkingSmirnov}.
 
 For $a\in\mathrm{PF}_n$, let $\phi(a)$ list the positions $j$ with
@@ -429,16 +434,12 @@ When $n$ is odd, all three polynomials have the common zero $-1$.  This
 within-rank half interlacing is distinct from consecutive interlacing of
 $D_n(t)$ and $D_{n+1}(t)$, treated below.
 
-There is also a $q$-refinement.  For an even signed permutation
-$\sigma=(\sigma_1,\dotsc,\sigma_n)$, let
-\[
- \DES_D(\sigma)=
- \{0:\sigma_1+\sigma_2<0\}
- \cup\{i\in[n-1]:\sigma_i>\sigma_{i+1}\},
- \qquad
- \operatorname{neg}_D(\sigma)=|\{i\geq2:\sigma_i<0\}|,
-\]
-and set
+There is also a $q$-refinement. For an even signed permutation
+$\sigma=(\sigma_1,\dotsc,\sigma_n)$, let $\DES_D(\sigma)$ consist
+of the ordinary internal descents together with position $0$ if
+$\sigma_1+\sigma_2<0$. Let
+$\operatorname{neg}_D(\sigma)=|\{2\leq i\leq n:\sigma_i<0\}|$.
+We set
 \[
  D_n(t;q)=\sum_{\sigma\in D_n}
  q^{\operatorname{neg}_D(\sigma)}t^{|\DES_D(\sigma)|}.
@@ -496,14 +497,14 @@ page} for the argument and for a strict version by \name{Khaled Abdelli}.
 
 
 \begin{example*}[Ascents and descents in inversion sequences]
-Fix $\svec = (s_1,\dotsc,s_n)$ and define
+Fix positive integers $\svec=(s_1,\dotsc,s_n)$. The
+\defin{inversion sequences}\label{inversionSequence} associated with
+$\svec$ form the set
 \[
-\mathcal{I}_n^\svec \coloneqq
-\{ (e_1,\dotsc,e_n) \in \setZ^n : 0 \leq e_i \lt s_i,\; 1 \leq i \leq n \}
+  \mathcal{I}_n^\svec=\{\evec\in\setZ^n:0\leq e_i<s_i
+     \text{ for all }i\in[n]\}.
 \]
-with the conventions that $e_0 = e_{n+1} =0$ and $s_0 = s_{n+1}=1$.
-This is the set of
-\defin{inversion sequences}\label{inversionSequence} associated with $\svec$.
+We put $e_0=e_{n+1}=0$ and $s_0=s_{n+1}=1$.
 
 An index $0 \leq i \leq n$ is an
 \defin{ascent}\label{inversionSequenceAscent},
@@ -518,19 +519,19 @@ of an inversion sequence $\evec$ if
 respectively. Moreover, let $\mathcal{D}_n^\svec \subset \mathcal{I}_n^\svec$
 be the set of inversion sequences without collisions.
 
-It was proved in \cite{SavageVisontai2015} and
-\cite{GustafssonSolus2020}, respectively, that
+The \defin{\(\svec\)-Eulerian polynomials}\label{sEulerianPolynomial}
+and their collision-free counterparts are
 \[
-E^\svec_n(t) = \sum_{\evec \in \mathcal{I}_n^\svec} t^{\asc(\evec)} \quad \text{and} \quad
-D^\svec_n(t) = \sum_{\evec \in \mathcal{D}_n^\svec} t^{\asc(\evec)}
+  \begin{aligned}
+    E^\svec_n(t)&=\sum_{\evec \in \mathcal{I}_n^\svec}t^{\asc(\evec)},\\
+    D^\svec_n(t)&=\sum_{\evec \in \mathcal{D}_n^\svec}t^{\asc(\evec)}.
+  \end{aligned}
 \]
-are real-rooted. The methods use the theory of interlacing sequences of polynomials.
-In particular, if $\svec$ is a fixed \emph{sequence} of positive integers,
-then $E^\svec_n(t) \interl E^\svec_{n+1}(t)$.
-
-The proof by Savage and Visontai also shows that the
-\defin{\(\svec\)-Eulerian polynomials}\label{sEulerianPolynomial}
-are real-rooted.  See also the proof in
+Interlacing sequences give real-rootedness for $E^\svec_n$ in
+\cite{SavageVisontai2015} and for $D^\svec_n$ in
+\cite{GustafssonSolus2020}. In particular, if we take successive
+prefixes of a fixed sequence $\svec$ of positive integers, then
+$E^\svec_n(t)\interl E^\svec_{n+1}(t)$. See also the proof in
 \cite[Sec.~8.2]{Branden2015}.
 
 \name{Jim Haglund} and \name[P.B. Zhang]{Philip B. Zhang}
@@ -571,15 +572,14 @@ matrices, together with the convexity closure for interlacing sums.
 \subsection[sturmPermutations]{Stirling numbers and pattern statistics}
 
 
-\begin{example*}[Type 1 Stirling numbers (cycles, left to right minima)]
-
-The unsigned Stirling numbers of the first kind appear in the identity
+\begin{example*}[Stirling numbers of the first kind]
+The unsigned Stirling number $|s(n,k)|$ counts permutations of $[n]$
+with $k$ cycles. It also counts those with $k$ left-to-right minima
+\oeis{A132393}. The factored form
 \[
-t(t+1)(t+2)\dotsm (t+n-1) = \sum_{k=1}^n |s(n,k)|t^k
-= \sum_{\pi \in \symS_n} t^{\mathrm{numberOfCycles}(\pi)} = \sum_{\pi \in \symS_n} t^{\mathrm{leftToRightMinima}(\pi)}
+  \sum_{k=1}^n|s(n,k)|t^k=\prod_{j=0}^{n-1}(t+j)
 \]
-where $|s(n,k)|$ denotes the unsigned Stirling number of the first kind;
-see \oeis{A132393}.
+makes the zeros of both generating polynomials explicit.
 \end{example*}
 
 \begin{example*}[Higher-order Stirling triangles]
@@ -600,12 +600,12 @@ A descent $i$ of a permutation $\pi$ is called a
 $\pi_i>\pi_{i+1}+1$.  \name{Sergi Elizalde}, \name{Johnny Rivera}, and
 \name{Yan Zhuang} classify the big-descent distributions on permutations
 avoiding one or two patterns of length three \cite{ElizaldeRiveraZhuang2026}.
-Among their future directions, they prove real-rootedness for the
-big-descent polynomial on $231$-avoiding permutations and formulate
-real-rootedness, log-concavity, and
-\hyperref[schurPositivity]{Schur-positivity} questions for the
-associated quasisymmetric functions.  Their real-rootedness
-conjecture for the other single patterns and most pairs is now a theorem.
+They prove real-rootedness for the big-descent polynomial on
+$231$-avoiding permutations and pose questions about real-rootedness,
+log-concavity and \hyperref[schurPositivity]{Schur positivity} of
+the associated distributions and quasisymmetric functions. The next
+theorem settles their real-rootedness conjecture. Here
+$\operatorname{bdes}(\pi)$ denotes the number of big descents.
 \end{example*}
 
 \begin{theorem}[Elizalde--Rivera--Zhuang; Alexandersson; Lee, 2026]
@@ -657,12 +657,14 @@ n & B_n(t;132) & B_n(t;321) \\
 \bottomrule
 \end{array}
 \]
-With $s=1-t$, the generating functions are
+Put $s=1-t$ and
+\[
+  \Delta=1-4z+6sz^2-4s^2z^3+s^2z^4.
+\]
+The two generating functions are
 \[
   \sum_{n\geq0}B_n(t;132)z^n
-  =\frac{1-2sz+s(1-2t)z^2-\sqrt{\Delta}}{2tz(1-sz)},
-  \quad
-  \Delta=1-4z+6sz^2-4s^2z^3+s^2z^4,
+  =\frac{1-2sz+s(1-2t)z^2-\sqrt{\Delta}}{2tz(1-sz)}
 \]
 and
 \[
@@ -690,9 +692,11 @@ real-rooted, and $W_n(t)$ and $W_{n+1}(t)$ weakly interlace
 
 \begin{example*}[Peak polynomials, peaks in permutations]\label{ex:peakSturm}
 
-The \defin{peak-generating polynomials}\label{peakGeneratingPolynomial}
+A peak of $\sigma$ is an internal position $i$ with
+$\sigma_{i-1}<\sigma_i>\sigma_{i+1}$. The
+\defin{peak-generating polynomials}\label{peakGeneratingPolynomial}
 \[
-  P_n(x)=\sum_{\sigma\in\symS_n} x^{\text{peaks}(\sigma)}
+  P_n(x)=\sum_{\sigma\in\symS_n}x^{\text{peaks}(\sigma)}
 \]
 have coefficients \oeis{A008303}.
 Real-rootedness was proved in \cite{WarrenSeneta1996}, by using the recursion
@@ -738,9 +742,10 @@ of $i$ but not next to it.  The swap polynomial
 \]
 satisfies $tH_n(t)=Z_n(t)$, the
 \hyperref[zigZagEulerianGammaPositive]{zig-zag Eulerian polynomial} of
-\name{T. Kyle Petersen} and \name{Yan Zhuang}: the $P$-Eulerian polynomial
-of the zig-zag poset, and the $h^*$-polynomial of its \hyperref[orderPolytopeDefinition]{order polytope}
-\cite{CoonsSullivant2023}.  For example, $H_5(t)=1+7t+7t^2+t^3$ and
+\name{T. Kyle Petersen} and \name{Yan Zhuang}. Here $Z_n(t)$ is the
+$P$-Eulerian polynomial of the zig-zag poset, and $H_n(t)$ is the
+$h^*$-polynomial of its \hyperref[orderPolytopeDefinition]{order polytope}
+\cite{CoonsSullivant2023}. For example, $H_5(t)=1+7t+7t^2+t^3$ and
 $H_6(t)=1+14t+31t^2+14t^3+t^4$; the coefficients form the zig-zag Eulerian
 triangle \oeis{A205497}.
 
@@ -896,32 +901,24 @@ $P_n(t)\coloneqq \sum_{\pi \in D(n)} t^{\exc(\pi)}$,
 where $D(n)$ is the set of derangements (fixed-point-free permutations) of size $n$,
 see \oeis{A046739}. Then $P_{n-1} \interl P_n$.
 
-The proof is as follows.
-From \cite{MantaciRakotondrajao2003}, one obtains \(P_1=0\), \(P_2=t\),
-and for \(n\geq 3\),
+By \cite{MantaciRakotondrajao2003}, we have $P_1=0$, $P_2=t$ and
+$P_n=t((n-1)P_{n-2}+Q_{n-1})$ for $n\geq3$, where
 \[
- P_n = t \left( (n - 1) P_{n - 2} + (n-1)  P_{n - 1} + (1-t) P'_{n - 1} \right).
+  Q_{n-1}=(n-1)P_{n-1}+(1-t)P'_{n-1}.
 \]
-Note that $P_n(t)$ is a polynomial of degree $n-1$, as the
-permutation $\pi=2345\dotsc n 1$ contributes with $t^{n-1}$ in the definition.
+For $n\geq2$, the degree of $P_n$ is $n-1$, since the permutation
+$2345\dotsc n1$ has $n-1$ excedances and the last position can never
+be an excedance.
 
-Proceed by induction over \(n\), and assume that
-\(P_{n-2}\interl P_{n-1}\) for some \(n\geq 3\).
-
-By the induction hypothesis, and using that $P'_{n-1} \interl P_{n-1}$, we can deduce that
+Assume $P_{n-2}\interl P_{n-1}$. Since $P'_{n-1}\interl P_{n-1}$,
+we also have $Q_{n-1}\interl P_{n-1}$. By \cite{Wagner1992},
 \[
-  P_{n-2} \interl P_{n-1}, \text{ and }
- (n-1)P_{n-1} + (1-t)P'_{n-1} \interl P_{n-1}.
+  (n-1)P_{n-2}+Q_{n-1}\interl P_{n-1}.
 \]
-Using \cite{Wagner1992}, we have
-\begin{align*}
- (n-1)P_{n - 2} + (n-1)P_{n - 1} + (1-t)P'_{n-1} &\interl P_{n-1} \\
- t\left((n-1)P_{n - 2} + (n-1)P_{n - 1} + (1-t)P'_{n-1}\right) &\interl t P_{n-1} \\
- P_{n} &\interl t P_{n-1}.
-\end{align*}
-It follows that \(P_{n-1}\interl P_n\).
+Multiplication by $t$ gives $P_n\interl tP_{n-1}$, and hence
+$P_{n-1}\interl P_n$.
 
-See also \cite{LiuWang2007} where this is proved using a different recursion.
+See \cite{LiuWang2007} for a proof using a different recurrence.
 For permutations whose cycles all have length at least $k\geq3$, the
 analogous statement is \hyperref[conjLongCycleExcedances]{also true}.
 \end{example*}
@@ -951,17 +948,22 @@ verification record includes a replay with an independently implemented
 kernel and a comparison with a separately written statement of the
 conjecture \cite{ProgramComputer2026LongCycleExcedances}.
 
-The excedances of the cycles of length $m$ are counted by $tA_{m-1}(t)$,
-where $A_m(t)$ is the \hyperref[eulerianPolynomial]{Eulerian polynomial}
-with $A_0=1$.  The exponential formula gives
+For $k\geq2$, every allowed cycle has length $m\geq2$. Its excedance
+polynomial is $tA_{m-1}(t)$, where $A_j(t)$ is the
+\hyperref[eulerianPolynomial]{Eulerian polynomial} with $A_0=1$.
+The exponential formula gives
 \[
   \sum_{n\geq 0}E_{n,k}(t)\frac{z^n}{n!}
   =\exp\Bigl(\sum_{m\geq k}tA_{m-1}(t)\frac{z^m}{m!}\Bigr).
 \]
-Inserting $n$ into a cycle, or closing a new $k$-cycle through $n$, gives
+For $n\geq k$, we either insert $n$ into an existing cycle or close
+a new $k$-cycle through $n$. Thus
 \[
-  E_{n,k}(t)=(n-1)t\,E_{n-1,k}(t)+t(1-t)E'_{n-1,k}(t)
-  +\binom{n-1}{k-1}tA_{k-1}(t)\,E_{n-k,k}(t).
+  \begin{aligned}
+    E_{n,k}(t)={}&(n-1)tE_{n-1,k}(t)\\
+    &+t(1-t)E'_{n-1,k}(t)\\
+    &+\binom{n-1}{k-1}tA_{k-1}(t)E_{n-k,k}(t).
+  \end{aligned}
 \]
 Indeed, inserting $n$ after $i$ in its cycle keeps the excedance count if
 $i$ was an excedance, and raises it by one otherwise.  Since every
@@ -988,9 +990,9 @@ induction.  For $k\geq3$ the lagged term carries the extra factor
 $A_{k-1}(t)$.
 
 
-The descent distribution is a different normalization.\label{derangementDescentPolynomial}
-Writing
-$\mathcal{D}_n$ for the derangements in $\symS_n$, the polynomial
+We can count derangements by descents as well.
+\label{derangementDescentPolynomial}
+Writing $\mathcal{D}_n$ for the derangements in $\symS_n$, the polynomial
 \[
   D_n^{\des}(t)=\sum_{\pi\in\mathcal{D}_n}t^{\des(\pi)}
 \]
@@ -1033,9 +1035,10 @@ function for \hyperref[descentSet]{descent sets} over $\symS_n^{(k)}$ is the deg
 $\prod_{j\geq k}H[L_j]$, where $L_j$ is the Lie character and
 $H=\sum_{m\geq0}\completeH_m$.  Counting necklaces gives
 \[
-  \frac{D_{n,k}(t)}{(1-t)^{n+1}}=\sum_{N\geq1}f_{n,k}(N)\,t^{N-1},
-  \qquad
-  f_{n,k}(q)=[x^n]\prod_{j\geq k}(1-x^j)^{-M_j(q)},
+  \begin{aligned}
+    \frac{D_{n,k}(t)}{(1-t)^{n+1}}&=\sum_{N\geq1}f_{n,k}(N)t^{N-1},\\
+    f_{n,k}(q)&=[x^n]\prod_{j\geq k}(1-x^j)^{-M_j(q)},
+  \end{aligned}
 \]
 for $n\geq1$, where $M_j(q)=\frac1j\sum_{d\mid j}\mu(d)q^{j/d}$.
 Zuo evaluates the signs of $D_{n,k}$ on a fixed mesh of points.  For

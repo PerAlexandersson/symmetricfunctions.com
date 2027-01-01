@@ -8,28 +8,29 @@ rational generating function, recurrence space, annihilating ideal}
 
 \section[polynomialRecurrences]{Polynomial recurrences}
 
-A polynomial sequence can satisfy several useful recurrences. A relation
-among many consecutive polynomials can sometimes be replaced by one among
-fewer polynomials and their derivatives.
+How many earlier polynomials do we need to compute the next one?
+For $P_n(x)=1+x^n+(x+1)^n$ we can use three consecutive terms, two
+terms and a first derivative, or one term and its first two derivatives.
+We study how to find such recurrences and how to verify them from
+finitely many terms.
 
 Unless stated otherwise, $P_n(x)\in\setQ[x]$ and $n\geq0$. We write
+$\mathbf{P}=(P_0,P_1,\dotsc)$ and use the ordinary generating function
 \[
- \mathbf{P}=(P_0,P_1,\dotsc),\qquad
- F(x,t)\coloneqq\sum_{n\geq0}P_n(x)t^n.
+  F(x,t)\coloneqq\sum_{n\geq0}P_n(x)t^n.
 \]
 A linear \defin{differential--difference equation} of order $r$ in the index
 and derivative order at most $m$ has the form
 \[
  D(n,x)P_{n+r}(x)
- =\sum_{j=0}^{r-1}\sum_{s=0}^{m}A_{j,s}(n,x)P_{n+j}^{(s)}(x),
- \qquad D\ne0.
+ =\sum_{j=0}^{r-1}\sum_{s=0}^{m}A_{j,s}(n,x)P_{n+j}^{(s)}(x).
 \]
-The superscript denotes differentiation in $x$. For $m=0$ this is an ordinary
-linear recurrence. An identity determines the next polynomial
-only at indices where $D(n,x)$ is not the zero polynomial in $x$.
-Whether a shorter recurrence exists depends on the allowed coefficients:
-polynomials of bounded degree, arbitrary rational functions, or a leading
-coefficient $D=D(n)$ independent of $x$.
+Here $D\ne0$, and the superscript denotes differentiation in $x$.
+For $m=0$ we have an ordinary linear recurrence. We can solve for
+$P_{n+r}$ only at indices $n$ where $D(n,x)$ is nonzero as a polynomial
+in $x$. The shortest possible recurrence depends on whether we bound
+the coefficient degrees, allow arbitrary rational functions or require
+the leading coefficient $D=D(n)$ to be independent of $x$.
 
 The general operator framework is the $\partial$-finite theory of
 \name{Frédéric Chyzak} and \name{Bruno Salvy}
@@ -49,17 +50,31 @@ Consider
 \[
  P_n(x)=1+x^n+(x+1)^n.
 \]
-It satisfies three different recurrences:
-\begin{align*}
- P_{n+3}
-  &=(2x+2)P_{n+2}-(x^2+3x+1)P_{n+1}+x(x+1)P_n,\\
- 2nP_{n+2}
-  &=3n(x+1)P_{n+1}-n(3x+1)P_n-x(x-1)(x+1)P_n',\\
- n(n-1)P_{n+1}
-  &=n(n-1)P_n+(n-1)x(3x+1)P_n'-2x^2(x+1)P_n''.
-\end{align*}
-Each identity holds for $n\geq0$; it suffices to check it for each of the
-three summands separately.
+Without derivatives we have an order-three recurrence,
+\[
+  \begin{aligned}
+    P_{n+3}={}&(2x+2)P_{n+2}\\
+    &-(x^2+3x+1)P_{n+1}+x(x+1)P_n.
+  \end{aligned}
+\]
+A first derivative reduces the order to two,
+\[
+  \begin{aligned}
+    2nP_{n+2}={}&3n(x+1)P_{n+1}\\
+    &-n(3x+1)P_n-x(x-1)(x+1)P_n'.
+  \end{aligned}
+\]
+With two derivatives we need only $P_n$,
+\[
+  \begin{aligned}
+    n(n-1)P_{n+1}={}&n(n-1)P_n\\
+    &+(n-1)x(3x+1)P_n'\\
+    &-2x^2(x+1)P_n''.
+  \end{aligned}
+\]
+We can check each identity separately on the three summands of $P_n$.
+All three identities hold for $n\geq0$. To compute a new term, however,
+we need $n\geq1$ in the second recurrence and $n\geq2$ in the third.
 
 \begin{tabular}{ccc}
  Recurrence order & Derivative order & Leading coefficient\\
@@ -78,14 +93,14 @@ Such recurrences arise, for example, from the
 \hyperref[transferMatrixMethod]{transfer matrix method}.
 
 Let $S$ shift the index, so $(S\mathbf{P})_n=P_{n+1}$, and let
-$\partial_x$ differentiate each polynomial. Fix a nonempty finite set of allowed
-monomials and consider operators
+$\partial_x$ differentiate each polynomial. Fix a nonempty finite set of
+monomials $x^v n^u S^j\partial_x^s$ with nonnegative indices. We consider
+the finite-dimensional vector space of operators
 \[
- L=\sum_{j,s,u,v}\gamma_{j,s,u,v}x^v n^u S^j\partial_x^s,
- \qquad \gamma_{j,s,u,v}\in\setQ.
+  L=\sum_{j,s,u,v}\gamma_{j,s,u,v}x^v n^u S^j\partial_x^s
 \]
-All indices in this sum are nonnegative. Coefficients act on the left, so
-$(nS\mathbf{P})_n=nP_{n+1}$. These operators form a finite-dimensional vector space.
+with $\gamma_{j,s,u,v}\in\setQ$. Coefficients act on the left, so
+$(nS\mathbf{P})_n=nP_{n+1}$. We call $(L\mathbf{P})_n$ the residual at $n$.
 
 \begin{theorem}[Identities from initial terms]
 \label{recurrenceFiniteVerification}
@@ -100,12 +115,9 @@ kernel of a finite matrix over $\setQ$.
 \end{theorem}
 
 \begin{proof*}
-Write
-\[
- F(x,t)=\frac{N(x,t)}{Q(x,t)},
- \qquad Q(x,0)=1,\quad \deg_tN<k,\quad\deg_tQ\leq k.
-\]
-Every shifted sequence has a generating function
+Write $F(x,t)=N(x,t)/Q(x,t)$ with $Q(x,0)=1$,
+$\deg_tN<k$ and $\deg_tQ\leq k$. Since shifting the sequence preserves
+its defining recurrence, every shift has a generating function
 $F_j(x,t)\coloneqq\sum_{n\geq0}P_{n+j}(x)t^n=N_j/Q$ with
 $\deg_tN_j<k$. Multiplication by $n$ corresponds to
 $\theta=t\partial_t$. Thus the residual generating function is
@@ -113,11 +125,11 @@ $\theta=t\partial_t$. Thus the residual generating function is
  \sum_{n\geq0}(L\mathbf{P})_nt^n
  =\sum_{j,s,u,v}\gamma_{j,s,u,v}x^v\theta^u\partial_x^sF_j.
 \]
-Putting this expression over $Q^h$ gives a numerator of $t$-degree less than
-$hk$: each differentiation or application of $\theta$ raises the needed
+Each differentiation or application of $\theta$ raises the needed
 power of $Q$ by at most one and the numerator degree by at most $k$.
-Since $Q(x,0)=1$, its first $hk$ coefficients vanish if and only if that
-numerator is zero.
+Thus over the common denominator $Q^h$ the numerator has $t$-degree
+less than $hk$. Since $Q(x,0)=1$, the first $hk$ residuals vanish if
+and only if this numerator is zero.
 \end{proof*}
 
 For example, $P_n=1+x^n+(x+1)^n$ from the
@@ -161,16 +173,14 @@ vanish, then all of them do.
 
 \section[recurrenceComputation]{Computing recurrences}
 
-Fix the allowed coefficient degrees, derivative orders and starting index.
-Substituting unknown coefficients and equating powers of $x$ gives a linear
-system whose kernel is the space of recurrences with these bounds; the
-recurrences proper are the kernel vectors with nonzero leading coefficient
-$D$. When the sequence is defined by a recurrence with constant-in-$n$
-coefficients, the
+Fix the starting index and bounds on coefficient degrees, shifts and
+derivative orders. We solve the linear system above and retain the
+kernel vectors with nonzero leading coefficient $D$. If the defining
+recurrence has coefficients independent of $n$, the
 \hyperref[recurrenceFiniteVerification]{theorem on initial terms}
-shows that this kernel is exactly the space of identities valid for all
-$n$. If every kernel vector has $D=0$, there is no recurrence with $D\ne0$
-using the allowed monomials.
+guarantees that these identities hold at every index from the starting
+index onward. If every kernel vector has $D=0$, the allowed monomials
+give no recurrence for the proposed next term.
 
 If the defining recurrence has coefficients depending polynomially on $n$,
 the generating function need not be rational. One can instead differentiate
@@ -188,21 +198,23 @@ For a proposed identity
  (d_0+d_1n)P_{n+1}
  =(A_0(x)+nA_1(x))P_n+B(x)P_n',
 \]
-where $d_0,d_1\in\setQ$ and $A_0,A_1,B\in\setQ[x]$, summation gives the
-following equivalent equation:
+with $d_0,d_1\in\setQ$ and $A_0,A_1,B\in\setQ[x]$, we multiply by
+$t^{n+1}$ and sum over $n\geq0$. Put
 \[
- t(d_1-tA_1)F_t-tBF_x+(d_0-d_1-tA_0)F=(d_0-d_1)P_0.
+ V=t(d_1-tA_1)\partial_t-tB\partial_x,
 \]
-This is a first-order linear partial differential equation. If the derivative
-coefficient is instead $B_0(x)+nB_1(x)$, the equation contains the additional
-term $-t^2B_1F_{xt}$ and is generally of second order.
+and write $C=d_0-d_1-tA_0$ and $H=(d_0-d_1)P_0$.
+The identity is equivalent to the first-order linear partial
+differential equation
+\[
+ V(F)+CF=H.
+\]
+If we replace $B$ by $B_0(x)+nB_1(x)$, taking $B=B_0$ in $V$, we
+obtain the additional term $-t^2B_1F_{xt}$ on the left. The resulting
+equation is generally of second order.
 
-Whether the identity holds can be read off from the reduced fraction
-$F=N/Q$. Define
-\[
- V=t(d_1-tA_1)\partial_t-tB\partial_x,\qquad
- C=d_0-d_1-tA_0,\qquad H=(d_0-d_1)P_0.
-\]
+For a rational generating function we can test the first-order
+equation using its reduced numerator and denominator.
 
 \begin{proposition}[Denominator and numerator criterion]
 Suppose $F=N/Q\ne0$ with $N,Q\in\setQ[x,t]$ coprime. The proposed
@@ -247,8 +259,10 @@ $\deg_n a_i=m_i-1$, since
 On $E(n)^d$, with amplitude vector $\mathbf{a}=(a_i)$, define operators
 on $\mathbf{v}=(v_i)$ by
 \[
- (\mathsf S\mathbf{v})_i=\lambda_i v_i(n+1,x),\qquad
- (\nabla\mathbf{v})_i=\partial_xv_i+n\frac{\lambda_i'}{\lambda_i}v_i.
+  \begin{aligned}
+    (\mathsf S\mathbf{v})_i&=\lambda_i v_i(n+1,x),\\
+    (\nabla\mathbf{v})_i&=\partial_xv_i+n\frac{\lambda_i'}{\lambda_i}v_i.
+  \end{aligned}
 \]
 Differentiation includes the algebraic dependence on $x$ in $E$.
 These operators commute and represent shift and differentiation of the
@@ -256,17 +270,14 @@ corresponding exponential sums.
 
 \begin{theorem}[Rank criterion]
 \label{recurrenceRankCriterion}
-Let $1\leq r\leq d$ and $m\geq0$. There is an eventual identity
+Let $1\leq r\leq d$ and $m\geq0$. Write $W_{r,m}$ for the span over
+$E(n)$ of the vectors $\nabla^s\mathsf S^j\mathbf{a}$ with $0\leq j<r$
+and $0\leq s\leq m$. An identity
 \[
- P_{n+r}=\sum_{j=0}^{r-1}\sum_{s=0}^{m}A_{j,s}(n,x)P_{n+j}^{(s)},
- \qquad A_{j,s}\in\setQ(n,x),
+  P_{n+r}=\sum_{j=0}^{r-1}\sum_{s=0}^{m}A_{j,s}(n,x)P_{n+j}^{(s)}
 \]
-if and only if
-\[
- \mathsf S^r\mathbf{a}\in
- W_{r,m}\coloneqq\operatorname{span}_{E(n)}
- \{\nabla^s\mathsf S^j\mathbf{a}:0\leq j<r,\ 0\leq s\leq m\}.
-\]
+with $A_{j,s}\in\setQ(n,x)$ holds for all sufficiently large $n$ if
+and only if $\mathsf S^r\mathbf{a}\in W_{r,m}$.
 If such an identity exists at any derivative order, one exists with
 $m\leq d-r$.
 \end{theorem}
@@ -291,19 +302,25 @@ For identities holding at all sufficiently large indices, the least order
 of a recurrence without derivatives is $d$ with coefficients in $\setQ(n,x)$,
 and $\sum_i m_i$ with coefficients in $\setQ(x)$.
 
-For example, $(n+1)x^n$ has a double pole at $t=1/x$ and satisfies both
+For example, the generating function of $P_n=(n+1)x^n$ has a double
+pole at $t=1/x$. With coefficients independent of $n$, we have
 \[
- P_{n+2}=2xP_{n+1}-x^2P_n,
- \qquad (n+1)P_{n+1}=(n+2)xP_n.
+ P_{n+2}=2xP_{n+1}-x^2P_n.
+\]
+Allowing $n$ in the coefficients reduces the order to one,
+\[
+ (n+1)P_{n+1}=(n+2)xP_n.
 \]
 
 \subsection[recurrenceAnnihilatingIdeal]{The annihilating ideal}
 
 In the \defin{Ore algebra} $\setQ(n,x)\langle S,\partial_x\rangle$,
-operators satisfy
+the shift $S$ commutes with $\partial_x$. For $f\in\setQ(n,x)$ we have
 \[
- S f(n,x)=f(n+1,x)S,\qquad
- \partial_x f=f\partial_x+\partial_x(f),\qquad S\partial_x=\partial_xS.
+  \begin{aligned}
+    S f(n,x)&=f(n+1,x)S,\\
+    \partial_x f&=f\partial_x+\partial_x(f).
+  \end{aligned}
 \]
 The operators annihilating the sequence eventually form its
 \defin{annihilating ideal}. Expressing $\mathsf S^d\mathbf{a}$ and $\nabla\mathbf{a}$ in
@@ -400,10 +417,11 @@ More derivatives do not always shorten a recurrence. For
 \[
  P_n(x)=(1+2^n)x^n,
 \]
-every derivative is a rational multiple of $P_n$, whereas $P_{n+1}$ is not.
-The two characteristic roots $x$ and $2x$ have the same logarithmic derivative.
-Thus no finite number of derivatives of $P_n$ can express $P_{n+1}$
-with rational coefficients.
+each derivative of $P_n$ is a multiple of $P_n$ over $\setQ(n,x)$.
+The characteristic roots $x$ and $2x$ have the same logarithmic derivative,
+but shifting $n$ multiplies the two terms by different factors.
+Thus $P_{n+1}$ is not a multiple of $P_n$ over $\setQ(n,x)$, and
+no finite number of derivatives of $P_n$ suffices to express $P_{n+1}$.
 
 Requiring the coefficient of $P_{n+1}$ to depend only on $n$ creates another
 obstruction. For each integer $\ell\geq1$, the sequence

@@ -8,31 +8,36 @@ Jacobi-Stirling permutation, quasi-Stirling permutation, Sturm sequence}
 
 \section[sturmSetPartitions]{Set partitions}
 
-
+We first count \hyperref[setPartitions]{set partitions} by their blocks.
+Restricting the allowed block sizes and counting only the large blocks
+lead to different polynomials. We then turn to descents in
+\hyperref[sturmOther]{Stirling and quasi-Stirling permutations}.
 
 \begin{example*}[Touchard polynomials (blocks in set partitions), with proof]\label{touchardPolynomial}
 
 The \defin{Touchard polynomials}\label{touchardPolynomialDefinition}
-may be defined via
+count partitions of $[n]$ by number of blocks. For $n\geq1$ we have
 \[
 T_n(x) \coloneqq \sum_{P \in SP(n)} x^{\mathrm{blocks}(P)}
 = \sum_{k=1}^n S(n,k) x^k,
 \]
-where $SP(n)$ is the set of set partitions of $[n]$, and we count the number
-of blocks.
-The coefficients are the Stirling numbers of the second kind,
-\oeis{A008277}.
+where $SP(n)$ is the set of partitions of $[n]$ and $S(n,k)$ is a
+Stirling number of the second kind \oeis{A008277}. We put $T_0(x)=1$.
 
-Wilf gives the recurrence \cite[pp.~20, 139]{Wilf1994}
+The element $n$ either forms a singleton or joins one of the existing
+blocks. These two possibilities give the terms in Wilf's recurrence
+\cite[pp.~20, 139]{Wilf1994}
 \[
   T_n(x) = x \cdot  T_{n-1}(x) + x\cdot T'_{n-1}(x).
 \]
-We know $T_{n-1} \interl x T_{n-1}$. Moreover, $T_{n-1} \interl x T'_{n-1}$,
-so by \cite{Wagner1992}, we have $T_{n-1} \interl x T_{n-1} +  x T'_{n-1}$.
-But this is exactly $T_{n-1} \interl T_n$.
+We start with $T_1(x)=x$. For $n\geq2$, suppose by induction that
+$T_{n-1}$ has only real nonpositive zeros.
+We have $T_{n-1}\interl xT_{n-1}$ and $T_{n-1}\interl xT'_{n-1}$.
+By Wagner's lemma \cite{Wagner1992}, $T_{n-1}$ interlaces the sum of
+these two polynomials, which is $T_n$.
 
-Another way to prove real-rootedness is by interpreting \(T_n(x)\) as a
-\hyperref[touchardAsMatching]{matching polynomial}.
+We can also prove real-rootedness by interpreting \(x^nT_n(1/x)\)
+as a \hyperref[touchardAsMatching]{matching polynomial}.
 \end{example*}
 
 
@@ -41,60 +46,61 @@ Another way to prove real-rootedness is by interpreting \(T_n(x)\) as a
 Define \(D_n(t)=\sum_{\pi \in SP_2(n)} t^{\mathrm{blocks}(\pi)}\),
 where $SP_2(n)$ is the set of set partitions of $[n]$ whose blocks all have
 size at least $2$.
-Then
+We have $D_0(t)=1$ and $D_1(t)=0$. For $n\geq2$, the block containing
+$n$ either has at least three elements or is a pair. In the first case
+we can delete $n$ alone. In the second we delete the pair and record
+the partner of $n$. Thus
 \[
  D_n(t) = t\left( D'_{n-1}(t) + (n-1) D_{n-2}(t) \right)
 \]
 and consecutive polynomials $D_{n-1}(t)$ and $D_n(t)$ have interlacing zeros
 \cite[Thm.~1]{BonaHezo2016}.
-The degree of $D_n(t)$ is $\lfloor n/2 \rfloor$, and the coefficients are
-the associated Stirling numbers of the second kind \oeis{A008299}; for
-example, $D_6(t)=t+25t^2+15t^3$.
+For $n\geq2$ the degree of $D_n(t)$ is $\lfloor n/2\rfloor$. Its
+coefficients are the associated Stirling numbers of the second kind
+\oeis{A008299}. For example, $D_6(t)=t+25t^2+15t^3$.
 
-
-We prove interlacing by induction using Wagner's lemma.
-The base case is immediate. Suppose $D_{n-2} \interl D_{n-1}$ for some
-$n \geq 2$. Then
+To prove interlacing by induction, start with $D_2(t)=D_3(t)=t$.
+Suppose $D_{n-2}\interl D_{n-1}$ for some $n\geq4$.
+Since $D'_{n-1}\interl D_{n-1}$ as well, Wagner's lemma gives
 \[
-D'_{n-1} \interl D_{n-1} \text{ and } (n-1)D_{n-2} \interl D_{n-1}.
+  D'_{n-1}+(n-1)D_{n-2}\interl D_{n-1}.
 \]
-By Wagner's lemma,
+All zeros are nonpositive, so adjoining a zero at the origin gives
 \[
-D'_{n-1} + (n-1)D_{n-2} \interl D_{n-1}
-\implies
-D_{n-1} \interl t \left( D'_{n-1} + (n-1)D_{n-2} \right),
+  D_{n-1}\interl t\left(D'_{n-1}+(n-1)D_{n-2}\right),
 \]
-which gives $D_{n-1} \interl D_n$ by the recurrence.
+which is $D_{n-1}\interl D_n$ by the recurrence.
 
 Interlacing also follows from \cite[Subsec.~3.4]{Hitczenko2024x}.
 The same section gives a recurrence due to \name{Louis Comtet} for
 set partitions with all blocks of size at least $s$. Real-rootedness
-does not follow immediately from this recurrence.
-Counting all set partitions by their blocks of size at least $j$ gives
-another family that is \hyperref[conjBigBlocks]{conjectured} to be
-\hyperref[realRootedPolynomial]{real-rooted}.
+does not follow immediately from this recurrence. The next example
+explains how the answer changes if we allow blocks of all sizes
+and count only the \hyperref[conjBigBlocks]{large blocks}.
 
 \end{example*}
 
 
 
 \begin{example*}[Big blocks]\label{bigBlockSetPartitions}
-Fix $k\geq2$ and weight each set partition by $t^{\operatorname{bb}_k(\pi)}$, where
-$\operatorname{bb}_k(\pi)$ is the number of blocks of size at least $k$.  Restricting which
-block sizes may occur gives polynomial families with exponential generating
-functions of the form
+Fix $k\geq2$ and let $\operatorname{bb}_k(\pi)$ count the blocks of $\pi$
+of size at least $k$. We give $\pi$ weight $t^{\operatorname{bb}_k(\pi)}$.
+To restrict the allowed block sizes, let $a_r$ indicate that size $r$ is
+allowed and $r<k$, and let $b_r$ indicate that size $r$ is allowed and
+$r\geq k$. The exponential generating function is
 \[
-  \exp\Bigl(\sum_{r\geq1}a_r\frac{z^r}{r!}+t\sum_{r\geq1}b_r\frac{z^r}{r!}\Bigr),
+  \exp\Bigl(\sum_{r\geq1}(a_r+tb_r)\frac{z^r}{r!}\Bigr).
 \]
-where $a_r=1$ if blocks of size $r$ are allowed but not counted, and $b_r=1$
-if they are counted.
 
-Let $S_{n,k}(t)$ count the set partitions of $[n]$ whose blocks have size $1$
-or at least $k$, so that
-$\sum_n S_{n,k}(t)z^n/n!=\exp\bigl(z+t(e^z-\sum_{r<k}z^r/r!)\bigr)$.  If
-$S_{n,k}(t)=\sum_r s_{n,k,r}t^r$, the \defin{ordered lift}
+For example, let $S_{n,k}(t)$ count partitions of $[n]$ whose blocks have
+size $1$ or at least $k$, with the weights above. Then
+\[
+  \sum_{n\geq0}S_{n,k}(t)\frac{z^n}{n!}
+  =\exp\Bigl(z+t\sum_{r\geq k}\frac{z^r}{r!}\Bigr).
+\]
+If $S_{n,k}(t)=\sum_r s_{n,k,r}t^r$, the \defin{ordered lift}
 $\widehat S_{n,k}(t)=\sum_r r!\,s_{n,k,r}t^r$ orders the large blocks.
-With $\mathcal{T}f=(tf)'$, it satisfies
+For $n\geq k$, writing $\mathcal{T}f=(tf)'$, we have
 \[
   \widehat S_{n,k}
   =\mathcal{T}\widehat S_{n-1,k}
@@ -115,11 +121,12 @@ lift and its Euler transform is preserved by
 removes the ordering.  For example,
 $S_{6,3}(t)=1+42t+10t^2$.
 
-Partitions all of whose blocks have size at least $k$ are covered as well:
-their block-counting polynomials, the $k$-associated Bell polynomials, are
-real-rooted, and any $k+1$ consecutive rows interlace pairwise
-(Alexandersson, 2026); the case $k=2$ is the previous example.  When all
-block sizes are allowed but only the large ones are counted, real-rootedness
+If every block has size at least $k$, the block-counting polynomials
+are the $k$-associated Bell polynomials. They are
+\hyperref[realRootedPolynomial]{real-rooted}, and any $k+1$ consecutive
+rows interlace pairwise (Alexandersson, 2026). The case $k=2$ gives the
+previous example. When all block sizes are allowed but only the large
+ones are counted, real-rootedness
 \hyperref[conjBigBlocks]{fails} for $k=9$.
 For ordered set partitions, the analogous
 \hyperref[conjOrderedBigBlocks]{conjecture} holds for $k=2,3,4$ and
@@ -155,8 +162,9 @@ study type $B$ set partitions without a zero block
 \cite{AlexanderssonBeyeneMantaci2026x}.  If $b_{n,k}$ counts the
 merging-free ones with $k$ blocks and
 $M_n(t)=\sum_k b_{n,k}t^k$, then
+for $n\geq2$ we have
 \[
- M_n(t)=2tM'_{n-1}(t)+2(n-2)tM_{n-2}(t),\qquad n\geq2,
+ M_n(t)=2tM'_{n-1}(t)+2(n-2)tM_{n-2}(t),
 \]
 with $M_0(t)=1$ and $M_1(t)=t$.
 The polynomials $M_n(t)$ are real-rooted and consecutive members interlace
@@ -176,7 +184,9 @@ Simion considers any multiset $M$ and the number $O(M,k)$ of compositions into
 exactly $k$ parts \cite{Simion1984}.  The polynomial
 $\sum_k O(M,k)x^k$ is real-rooted.
 
-In particular, this implies the real-rootedness of the Touchard polynomials.
+For a set of $n$ distinct elements, $O(M,k)=k!S(n,k)$. Applying the
+multiplier sequence $(1/k!)_{k\geq0}$ therefore recovers real-rootedness
+of the Touchard polynomials.
 \end{example*}
 
 
@@ -185,19 +195,24 @@ In particular, this implies the real-rootedness of the Touchard polynomials.
 
 \begin{example*}[Stirling permutations]
 
-The descent number of a \hyperref[permutationsStirling]{Stirling permutation}
-\(\pi \in Q_n\) is the cardinality of
+For a \hyperref[permutationsStirling]{Stirling permutation} $\pi\in Q_n$
+we count the final position as a descent. Thus $\des(\pi)$ is the size of
 \[
- \{ i : \pi_i \gt \pi_{i+1} \} \cup \{2n\}.
+ \{1\leq i<2n : \pi_i \gt \pi_{i+1} \} \cup \{2n\}.
 \]
 The \defin{Stirling permutation descent polynomials}
-\label{stirlingPermutationDescentPolynomial} satisfy the recurrence
+\label{stirlingPermutationDescentPolynomial}
+$P_n(t)=\sum_{\pi\in Q_n}t^{\des(\pi)}$ satisfy $P_1(t)=t$ and, for $n\geq2$,
 \begin{equation}
- P_n(t) = (2n+1)t \cdot P_{n-1}(t) + t(1-t) P'_{n-1}(t),
+ P_n(t) = (2n-1)tP_{n-1}(t) + t(1-t) P'_{n-1}(t),
 \end{equation}
 see \cite[Eq.~13]{Carlitz1965} and \cite[Thm.~2.1]{GesselStanley1978}.
-The coefficients can be found in \oeis{A008517}; the first few values are
-presented below.
+Indeed, we insert the adjacent pair $nn$ into one of $2n-1$ gaps.
+If the shorter word has $d$ descents, inserting after any of them
+preserves $d$. Every other insertion increases it by one.
+
+The rows below give the coefficients of $P_n(t)/t$ in increasing powers
+of $t$, starting at $n=1$ \oeis{A008517}.
 \[
 \begin{array}{rrrrrr}
 \toprule
@@ -211,13 +226,14 @@ presented below.
 \end{array}
 \]
 These numbers appear in the \hyperref[hilbertSeries]{Hilbert series} of the Whitehouse complex;
-see \cite{Readdy2005}.  These polynomials are the
+see \cite{Readdy2005}. The polynomials $P_n(t)/t$ are the
 \hyperref[hStarPolynomial]{$h^*$-polynomials} of the
 \hyperref[orderPolytope]{order polytope} defined by the inequalities
 \[
- y_1 \leq y_2 \leq \dotsb \leq y_n \qquad 0 \leq y_j \leq x_j \leq 1 \text{ for } j=1,\dotsc,n.
+ y_1 \leq y_2 \leq \dotsb \leq y_n,\qquad 0 \leq y_j \leq x_j \leq 1
 \]
-Its Ehrhart polynomial need not have positive coefficients: for $n=20$
+for $j=1,\dotsc,n$. Its Ehrhart polynomial need not have positive
+coefficients. For $n=20$
 the linear coefficient is $-22354369153/6983776800$.
 \name{Shi-Mei Ma}, \name{Jun Ma}, \name{Jean Yeh}, and
 \name{Yeong-Nan Yeh} prove $e$-positivity for multivariate $k$th-order
@@ -225,7 +241,7 @@ Eulerian polynomials attached to $k$-Stirling permutations
 \cite{MaMaYehYeh2021x}.  They also give tree interpretations for the
 coefficients in related gamma-type expansions.
 
-\name{Miklós Bóna} proved that these have only real zeros \cite{Bona2009}.
+\name{Miklós Bóna} proved that $P_n(t)$ has only real zeros \cite{Bona2009}.
 The recurrence above, together with the
 \hyperref[maWangDerivativeCriterion]{Ma--Wang criterion}, also gives
 real-rootedness and interlacing.
@@ -256,25 +272,26 @@ Then $F_{n-1}(x)\interl F_n(x)$ for all $n\geq k$.
 Dey applies this criterion to the type $A$ and type $B$ Eulerian
 polynomials, to the Stirling permutation polynomials above, and to
 \hyperref[restrictedEulerianPolynomial]{restricted Eulerian polynomials}.
-It upgrades a known real-rootedness result to consecutive interlacing
-whenever the recurrence has this form.
+Under its hypotheses the criterion upgrades real-rootedness to
+consecutive interlacing.
 
 
 \subsubsection[jacobiStirlingDescentRealRooted]{Jacobi--Stirling descent polynomials}
 
-For $k\geq1$, let
+For $k\geq1$, order the letters
+$\overline{1}<1<\overline{2}<2<\dotsb<\overline{k}<k$.
+Starting with the multiset
 \[
  M_k=\{\overline{1},1,1,\overline{2},2,2,\dotsc,\overline{k},k,k\},
- \qquad
- \overline{1}<1<\overline{2}<2<\dotsb<\overline{k}<k.
 \]
-For $S\subseteq[k]$, delete the barred letters $\overline{j}$ with $j\in S$.
+delete the barred letters $\overline{j}$ with $j\in S$, where $S\subseteq[k]$.
 A \defin{Jacobi--Stirling permutation} of the resulting multiset is a word
 in which every entry between the two unbarred copies of $j$ is larger than
 $j$.  Let $\operatorname{JSP}_{k,S}$ be the set of these words, and define
 \[
  A_{k,S}(t)\coloneqq\sum_{w\in\operatorname{JSP}_{k,S}}t^{\des(w)},
- \qquad
+\]
+\[
  A_{k,i}(t)\coloneqq
  \sum_{\substack{S\subseteq[k]\\|S|=i}}A_{k,S}(t).
 \]
@@ -333,8 +350,10 @@ $\widetilde{Q}_3(t)=t+13t^2+16t^3$; the coefficients form \oeis{A331998}.
 $\widetilde{Q}_n(t)$ has real, distinct, and nonpositive roots.
 More generally, for $1 \leq r \leq n$, let
 \[
- A_{n,r}(t) \coloneqq \sum_{\pi \in \symS_n} t^{\exc_r(\pi)}, \qquad
- J_{n,r}(t) \coloneqq \sum_{\pi \in \operatorname{Inj}([n-r],[n])} t^{\exc(\pi)},
+ \begin{aligned}
+   A_{n,r}(t)&\coloneqq\sum_{\pi \in \symS_n} t^{\exc_r(\pi)},\\
+   J_{n,r}(t)&\coloneqq\sum_{\pi \in \operatorname{Inj}([n-r],[n])} t^{\exc(\pi)},
+ \end{aligned}
 \]
 where $\exc_r(\pi) \coloneqq |\{i:\pi_i \geq i+r\}|$.
 Then $A_{n,r}(t)$ and $J_{n,r}(t)$ also have real, distinct, and nonpositive

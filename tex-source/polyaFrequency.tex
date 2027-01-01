@@ -5,14 +5,14 @@
 
 \section[polyaFrequency]{Pólya frequency sequences}
 
-Pólya frequency sequences give a coefficient-level way to recognize
-\hyperref[realRootedPolynomial]{real-rooted polynomials} with non-negative
-coefficients.  The basic idea is to put the coefficients into a Toeplitz
-matrix and ask for \hyperref[totallyNonnegative]{total non-negativity}.  This
-puts real-rootedness in the
-same framework as planar
-networks, \hyperref[interlacingPolynomials]{interlacing polynomials},
-\hyperref[stablePolynomial]{stable polynomials}, and
+To test whether a polynomial with non-negative coefficients has only
+real zeros, we can put its coefficients into a Toeplitz matrix.
+The \hyperref[aissenSchoenbergWhitney]{Aissen--Schoenberg--Whitney theorem}
+identifies \hyperref[realRootedPolynomial]{real-rootedness} with
+\hyperref[totallyNonnegative]{total non-negativity} of this matrix.
+We can then use planar networks and matrix operations to study
+\hyperref[interlacingPolynomials]{interlacing polynomials},
+\hyperref[stablePolynomial]{stable polynomials} and
 \hyperref[hadamardProduct]{Hadamard products}.
 
 \subsection[totallyNonnegative]{Totally non-negative matrices}
@@ -25,32 +25,31 @@ strictly positive.
 
 TNN matrices arise naturally from path-counting in directed graphs via the
 \hyperref[lgvLemma]{Lindström--Gessel--Viennot lemma} (LGV).  Planar networks
-with compatible source and sink orderings yield TNN matrices automatically.
+with compatible source and sink orderings and non-negative edge weights
+give TNN path matrices.
 As a standard example, Pascal's triangle \(M_{n,j}=\binom{n}{j}\) is TNN by
 the LGV lemma applied to a grid with West and North steps.
 See \cite{ChenFuRuan2025x} for more on this viewpoint.
 
 \begin{example*}[TNN for a matrix via LGV]
-The matrix \(M\) defined by
+Fix integers \(d\geq1\) and \(\ell\geq0\). For \(n,j\geq0\) put
 \[
-  M_{n,j} = \binom{d(n-j\ell)}{j}
+  M_{n,j}=\binom{d(n-j\ell)}{j},
 \]
-admits a lattice path interpretation.  The entry \(M_{n,j}\) counts
-West--North paths from \(A_n=(dn,0)\) to
-\[
-  B_j=((d\ell+1)j,j).
-\]
+taking the binomial coefficient to be zero when its upper index is less
+than \(j\). To go from \(A_n=(dn,0)\) to \(B_j=((d\ell+1)j,j)\), we
+need \(j\) north steps and \(d(n-j\ell)-j\) west steps. Choosing the
+positions of the north steps gives \(M_{n,j}\) paths.
 Since sources lie on the \(x\)-axis with spacing \(d\), and sinks lie on the
 line \(y=x/(d\ell+1)\), any non-identity matching forces a path crossing.
 By the \hyperref[lgvLemma]{LGV lemma}, the matrix \((M_{n,j})\) is TNN.
 \end{example*}
 
 The class of TNN matrices is closed under taking submatrices and under
-matrix multiplication.  The latter follows from the Binet--Cauchy formula:
-each minor of a product is a sum of products of minors.  These two closure
-properties are the engine behind many
-\hyperref[realRootedPreservers]{real-rootedness-preserving} constructions
-below.
+matrix multiplication. By the Cauchy--Binet formula, each minor of a
+product is a sum of products of minors. We use both closure properties
+below to construct \hyperref[realRootedPreservers]{maps that preserve
+real-rootedness}.
 
 \subsection[toeplitzTnnMatrix]{Toeplitz matrices and PF sequences}
 
@@ -76,11 +75,11 @@ A non-negative sequence is \(\mathrm{PF}_2\) if and only if it is
 log-concave and has no internal zeros.
 \end{proposition}
 
-Consequently every PF sequence is
-\hyperref[logConcavePolynomial]{log-concave} and
-\hyperref[unimodalPolynomial]{unimodal}.  The converse is false: PF is a much
-stronger condition than log-concavity, because it asks for all Toeplitz minors,
-not only the adjacent \(2\times 2\) minors.
+Thus every PF sequence is \hyperref[logConcavePolynomial]{log-concave},
+and a finite PF sequence is \hyperref[unimodalPolynomial]{unimodal}.
+Log-concavity alone does not imply the PF property. It controls the
+adjacent \(2\times2\) minors, whereas the PF property requires
+non-negativity of minors of every size.
 
 \begin{theorem}[Aissen--Schoenberg--Whitney, 1952]
 \label{aissenSchoenbergWhitney}
@@ -99,16 +98,16 @@ another TNN Toeplitz matrix, it automatically preserves real-rootedness of
 the corresponding polynomial.
 
 \begin{remark*}[PF sequences versus multiplier sequences]
-The PF condition should be compared with, but not confused with,
-\hyperref[multiplierSequences]{multiplier sequences}.  A PF sequence is a
-coefficient sequence: its ordinary generating function is tested by the
-\hyperref[aissenSchoenbergWhitney]{Aissen--Schoenberg--Whitney theorem} and
-its Toeplitz matrix is TNN.  A \hyperref[multiplierSequenceDefinition]{multiplier sequence} is an operator:
-the diagonal map \(T_\gamma(x^k)=\gamma_kx^k\) is tested by its exponential
-generating function, or equivalently by the
+For a finite PF sequence we test the ordinary generating polynomial
+by the \hyperref[aissenSchoenbergWhitney]{Aissen--Schoenberg--Whitney theorem}.
+For \hyperref[multiplierSequences]{multiplier sequences} the question is
+whether the diagonal operator \(T_\gamma(x^k)=\gamma_kx^k\) preserves
+real-rootedness. We can test the
+\hyperref[multiplierSequenceDefinition]{multiplier sequence} property
+using the exponential generating function or, equivalently, the
 \hyperref[borceaBrandenTranscendentalSymbol]{Borcea--Brändén
-transcendental symbol}.  The common background is the
-Laguerre--Pólya/Pólya--Schur theory of real zeros.
+transcendental symbol}. Both tests draw on the Laguerre--Pólya and
+Pólya--Schur theories of real zeros.
 \end{remark*}
 
 \begin{proposition}[Closure under convolution]
@@ -136,10 +135,9 @@ has only real non-positive zeros.
 \begin{theorem}[Wang--Yeh PF preserver, \cite[Cor.~2]{WangYeh2005}]
 \label{wangYehPfPreserver}
 Let \(x_0,x_1,\dotsc,x_{n-1}\) be a finite PF sequence, and set
-\(x_{-1}=x_n=0\).  For real \(a,b,c,d\), define
+\(x_{-1}=x_n=0\). For real \(a,b,c,d\) and \(0\leq k\leq n\), define
 \[
-  y_k=(a+c(k-1))x_{k-1}+(b+dk)x_k,
-  \qquad 0\leq k\leq n.
+  y_k=(a+c(k-1))x_{k-1}+(b+dk)x_k.
 \]
 If \(ad\geq bc\) and every \(y_k\) is non-negative, then
 \(y_0,y_1,\dotsc,y_n\) is a PF sequence.
@@ -148,7 +146,10 @@ If \(ad\geq bc\) and every \(y_k\) is non-negative, then
 This gives a direct row-recursion test.  Suppose a non-negative triangular
 array, with \(A(0,0)=1\), satisfies
 \[
- A(n,k)=(rn+sk+t)A(n-1,k-1)+(an+bk+c)A(n-1,k).
+  \begin{aligned}
+    A(n,k)={}&(rn+sk+t)A(n-1,k-1)\\
+    &+(an+bk+c)A(n-1,k).
+  \end{aligned}
 \]
 If
 \[
@@ -196,10 +197,8 @@ If \(M\) is totally non-negative, then
 for every real vector \(v\) for which the product is defined.
 \end{theorem}
 
-For a PF sequence, this says that convolution with the sequence cannot create
-new sign changes.  This is another way to understand why PF sequences are
-rigid: the Toeplitz matrix controls not only the roots of one generating
-polynomial, but also the sign pattern of every sequence it acts on.
+Convolution with a PF sequence amounts to multiplication by its Toeplitz
+matrix. Hence it cannot increase the number of sign changes.
 
 \subsection[veroneseSectionsPF]{Veronese sections}
 
@@ -307,9 +306,9 @@ to \((k,k)\).
 
 A lower unitriangular matrix \(R=(r_{n,k})_{n,k=0}^N\) is totally
 non-negative if and only if there exists such a weight array \(\lambda\) with
-\(R=R(\Gamma_N,\lambda)\).  The forward direction follows from the
-\hyperref[lgvLemma]{LGV lemma}; the converse is Whitney's reduction theorem,
-see \cite{FallatJohnson2011}.
+\(R=R(\Gamma_N,\lambda)\). The \hyperref[lgvLemma]{LGV lemma} gives
+total non-negativity of every such path matrix. Whitney's reduction
+theorem gives the converse, see \cite{FallatJohnson2011}.
 \end{theorem}
 
 \emph{Checking TNN.}
@@ -355,10 +354,9 @@ If the coefficient sequences of \(g(z)\) and \(f(z)\) are PF, then the
 Riordan array \(\mathcal R(g,f)\) is totally non-negative.
 \end{theorem}
 
-In the examples below, the PF criterion gives total non-negativity of the
-array, while real-rootedness of the rows comes from the Riordan description:
-a row recurrence, explicit zeros, or an interlacing comparison between row
-polynomials.
+This criterion tests total non-negativity of the array. To prove
+real-rootedness of the row polynomials \(\sum_k r_{n,k}x^k\) in the
+examples below, we use row recurrences, explicit zeros or interlacing.
 
 \begin{example*}[Delannoy and coordination triangles]
 \name{Huyile Liang}, \name{Yanni Pei}, and \name{Yi Wang}
@@ -372,10 +370,10 @@ Since both coefficient sequences are PF, the triangle is TNN by
 is lower-triangular strictly totally positive in the sense that every minor
 not forced to vanish by triangular support is positive.
 
-If \(d_n(x)\) is the \(n\)th row polynomial of this triangle, then
+The row polynomials start with \(d_0(x)=1\) and \(d_1(x)=1+x\).
+For \(n\geq2\) they satisfy
 \[
-  d_0(x)=1,\qquad d_1(x)=1+x,\qquad
-  d_n(x)=(1+x)d_{n-1}(x)+x d_{n-2}(x)\quad(n\geq 2).
+  d_n(x)=(1+x)d_{n-1}(x)+x d_{n-2}(x).
 \]
 The zeros of \(d_n(x)\) are explicit, real, and lie in
 \[
@@ -456,34 +454,33 @@ Equivalently,
 \]
 The square array \((\Delta(a,b))_{a,b\geq 0}\) is \oeis{A008288} when read
 by antidiagonals, and it forms a TNN matrix \cite[Cor.~5.15]{Brenti1995}.
-The finite antidiagonal row polynomials
+Reading the antidiagonals as rows gives precisely the Delannoy triangle
+above. Its \hyperref[delannoyRowPolynomials]{row polynomials}
 \[
-  P_n(t)=\sum_{k=0}^n \Delta(n-k,k)t^k
+  P_n(t)=\sum_{k=0}^n\Delta(n-k,k)t^k=d_n(t)
 \]
-begin
+start with \(P_0(t)=1\), \(P_1(t)=1+t\), \(P_2(t)=1+3t+t^2\) and
+\(P_3(t)=1+5t+5t^2+t^3\). Grouping paths by their last step gives
+the same recurrence for \(n\geq2\),
 \[
-  1,\qquad 1+t,\qquad 1+3t+t^2,\qquad 1+5t+5t^2+t^3,\dotsc
+  P_n(t)=(1+t)P_{n-1}(t)+tP_{n-2}(t).
 \]
-and satisfy
-\[
-  P_0(t)=1,\qquad P_1(t)=1+t,\qquad
-  P_n(t)=(1+t)P_{n-1}(t)+tP_{n-2}(t) \quad (n\geq 2).
-\]
-These are the \hyperref[delannoyRowPolynomials]{Delannoy row polynomials}
-that occur as \(h^*\)-polynomials of regular snake posets.
+These polynomials occur as \(h^*\)-polynomials of regular snake posets.
 \end{example*}
 
 \begin{theorem}[Brenti~\cite{Brenti1995}]\label{thm:brenti}
 Let \(D\) be a locally finite digraph on \(\setN\times\setN\) with
 non-negative edge weights.  Assume that \(D\) is planar and weakly
 \(y\)-invariant, meaning that the edges from \((m,k)\) are independent
-of \(m\).  Let
+of \(m\) up to translation. Assume the weighted path counts are finite.
+Let
 \[
   M_{n,j}\coloneqq P_D\bigl((0,0),(n,j)\bigr)
 \]
 be the weighted path count from \((0,0)\) to \((n,j)\).  Then
 \(M=(M_{n,j})\) is totally non-negative and every row is a Pólya frequency
-sequence.  In particular, every row polynomial \(\sum_j M_{n,j}t^j\)
+sequence.  In particular, if a row has finite support and is nonzero,
+its polynomial \(\sum_j M_{n,j}t^j\)
 has only real non-positive zeros.
 \end{theorem}
 
@@ -492,16 +489,16 @@ has only real non-positive zeros.
 For explicit row and column indices and spectral applications, see
 \hyperref[toeplitzSchurMinors]{Toeplitz determinants and minors}.
 
-There is also a direct symmetric-function viewpoint.  Let \(h_0=1\),
-let \(h_m=0\) for \(m<0\), and form the Toeplitz matrix
+Let \(h_m\) be the complete homogeneous symmetric function of degree \(m\),
+with \(h_0=1\) and \(h_m=0\) for \(m<0\). Form the Toeplitz matrix
 \[
   H=(h_{i-j})_{i,j\geq 0}.
 \]
 The \hyperref[skewJacobiTrudi]{skew Jacobi--Trudi identity} says that the
-minors of \(H\) are skew Schur functions, up to the harmless reversal of row
-and column order.  Thus, after specializing the variables to non-negative
-real numbers, every minor is non-negative.  Equivalently, the specialized
-sequence
+nonzero minors of \(H\) are skew Schur functions. Reversing both row
+and column orders leaves the determinant unchanged. After specializing
+to finitely many non-negative real variables, every minor is therefore
+non-negative. Equivalently, the specialized sequence
 \[
   h_0(\xvec), h_1(\xvec), h_2(\xvec),\dotsc
 \]

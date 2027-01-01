@@ -21,7 +21,7 @@ The \defin{$Z$-polynomial}\label{matroidZPolynomial} of $M$, introduced by
 \]
 It is palindromic of degree $n$, so there are unique numbers $\gamma_k$ with
 \[
-  Z_M(t)=\sum_{k\geq0}\gamma_k\, t^k(1+t)^{n-2k},
+  Z_M(t)=\sum_{0\leq 2k\leq n}\gamma_k\, t^k(1+t)^{n-2k},
 \]
 and we write $\Gamma_M(y)\coloneqq\sum_k\gamma_k y^k$ for the
 \hyperref[gammaPolynomial]{gamma polynomial}.  The $\gamma_k$ are nonnegative
@@ -29,26 +29,29 @@ for every matroid \cite[Thm.~1.8]{FerroniMatherneStevensVecchi2022x}.
 Since $Z_M$ depends only on the \hyperref[latticeOfFlats]{lattice of flats},
 we may remove parallel copies of an element. The polynomial is multiplicative
 on direct sums, so each coloop contributes a factor $1+t$. For the circuit $U_{n,n+1}$,
-the polynomial $Z_{U_{n,n+1}}(t)$ is the \hyperref[narayanaNumbers]{Narayana polynomial}
-\cite{ProudfootXuYoung2018}
+we obtain the \hyperref[narayanaNumbers]{Narayana polynomial}
+$Z_{U_{n,n+1}}(t)=N_{n+1}(t)$ \cite{ProudfootXuYoung2018}. With
+$\mathrm{Cat}_k$ denoting the $k$th Catalan number, its two expansions are
 \[
-  N_{n+1}(t)\coloneqq
-  \sum_{k=0}^{n}\frac{1}{n+1}\binom{n+1}{k}\binom{n+1}{k+1}t^k
-  =\sum_{k\geq0}\binom{n}{2k}\mathrm{Cat}_k\, t^k(1+t)^{n-2k}.
+  \begin{aligned}
+    N_{n+1}(t)&=\sum_{k=0}^{n}\frac{1}{n+1}\binom{n+1}{k}\binom{n+1}{k+1}t^k\\
+    &=\sum_{0\leq 2k\leq n}\binom{n}{2k}\mathrm{Cat}_k\, t^k(1+t)^{n-2k}.
+  \end{aligned}
 \]
 
 Real-rootedness of $Z_M(t)$ was conjectured for all matroids
 \cite{ProudfootXuYoung2018}.  It holds for \hyperref[sparsePavingMatroid]{sparse paving} matroids
 \cite{XieZhang2026SparsePaving} but fails for the extended binary Golay matroid
-\cite{Eberhardt2026x}.  For Schubert matroids the question is open; see the
-\hyperref[conjNestedMatroidZ]{nested-matroid conjecture}.  This page collects
-combinatorial descriptions of $Z_M$ and $\Gamma_M$ for Schubert matroids and,
-more generally, \hyperref[latticePathMatroidDefinition]{lattice path matroids}.  The central one is a
-\hyperref[schubertMatroidZMotzkin]{model} of Motzkin paths together with rook
-rook placements on a board of $2\times2$ squares, which works for all
-\hyperref[schubertMatroidZSkew]{skew shapes}; the other descriptions are
-reformulations of it.  Unless stated otherwise, the results
-are from unpublished work of \name{Per Alexandersson}
+\cite{Eberhardt2026x}. For Schubert matroids the question is open.
+See the \hyperref[conjNestedMatroidZ]{nested-matroid conjecture}.
+
+We describe $Z_M$ and $\Gamma_M$ for Schubert matroids and, more generally,
+\hyperref[latticePathMatroidDefinition]{lattice path matroids}. Our
+\hyperref[schubertMatroidZMotzkin]{model} pairs Motzkin paths with rook
+placements on a board of $2\times2$ squares. We extend it to
+\hyperref[schubertMatroidZSkew]{skew shapes} and give several equivalent
+descriptions. Unless stated otherwise, the results are from unpublished
+work of \name{Per Alexandersson}
 \cite{Alexandersson2026SchubertMatroidZ}.
 
 
@@ -61,25 +64,25 @@ all $a$.  This is the \hyperref[schubertMatroidDefinition]{Schubert matroid}
 of $I=\{a+\lambda_1-\lambda_a\}$, or equivalently the
 \hyperref[latticePathMatroids]{lattice path matroid} of the Ferrers shape
 $\lambda$.  It has rank $n$ and no loops or coloops.  Zero parts would add
-coloops, each multiplying $Z$ by $1+t$.  The elements
+coloops, each multiplying $Z$ by $1+t$. For $n\geq2$, the elements
 $1,\dotsc,1+\lambda_1-\lambda_2$ are parallel, so $Z_{M_\lambda}$ does not
 depend on $\lambda_1$.
 
 Let $B$\label{schubertMatroidZBoardOfSquares} be the set of boxes of
 $\lambda$ that are the top left box of a $2\times2$ square inside $\lambda$.
 It is again a Ferrers board, with $\lambda_{j+1}-1$ boxes in row $j$ for
-$1\leq j<n$.  All rook placements on $B$ on this page are
-\hyperref[nonNestingRookPlacement]{non-nesting}: they are sets of boxes
-$(j_1,c_1),\dotsc,(j_s,c_s)$ of $B$ with $j_1<\dotsb<j_s$ and
-$c_1>\dotsb>c_s$.  Give a rook in column $c$ the weight $x_c$, and for
+$1\leq j<n$. We use only
+\hyperref[nonNestingRookPlacement]{non-nesting} rook placements. In
+increasing row order, their rooks $(j_1,c_1),\dotsc,(j_s,c_s)$ satisfy
+$c_1>\dotsb>c_s$. Give a rook in column $c$ the weight $x_c$, and for
 $E\subseteq[n-1]$ let
 \[
   W_B(E)\coloneqq\sum_{\text{rooks in rows of } E}\ \prod_{i} x_{c_i},
 \]
-the sum over the rook placements on $B$ with all rooks in rows of $E$,
-including the empty placement of weight one.  The identities below hold with
-these column weights, and setting all $x_c=1$ gives $Z_{M_\lambda}(t)$ and
-$\Gamma_{M_\lambda}(y)$.
+where a placement may leave rows of $E$ empty. We include the empty
+placement with weight one. In the formulas below we use the same symbols
+$Z_{M_\lambda}(t)$ and $\Gamma_{M_\lambda}(y)$ for the weighted sums.
+Setting every $x_c=1$ recovers the matroid polynomials.
 
 Rook placements are the same as partitions inside $B$.  Given a rook placement, let
 $\eta_j$ be the column of the first rook in a row $i\geq j$, or zero if there
@@ -169,12 +172,13 @@ in rows of the set
 so their total weight is $W_B(E(P))$.
 
 \begin{theorem}[Alexandersson, 2026]\label{schubertMatroidZRookMotzkin}
-The gamma coefficient $\gamma_k$ of $Z_{M_\lambda}$ is the number of pairs
-$(P,R)$ as above in which $P$ has $k$ up-steps, each pair weighted by the
-columns of its rooks.  That is,
+The gamma coefficient $\gamma_k$ is the total weight of the pairs $(P,R)$
+in which $P$ has $k$ up-steps. Summing over all Motzkin paths of length
+$n$ gives
 \[
   \Gamma_{M_\lambda}(y)=\sum_{P} y^{k(P)}\,W_B(E(P)),
-  \qquad
+\]
+\[
   Z_{M_\lambda}(t)=\sum_{P} t^{k(P)}(1+t)^{n-2k(P)}\,W_B(E(P)).
 \]
 \end{theorem}
@@ -208,9 +212,9 @@ $y(1+x_1+x_2)$.
 When the board is empty, every $W_B(E)$ equals one, and the theorem says that
 $\gamma_k$ is the number of Motzkin paths of length $n$ with $k$ up-steps,
 which is $\binom{n}{2k}\mathrm{Cat}_k$.  This is the gamma expansion of the
-\hyperref[narayanaNumbers]{Narayana polynomial} above.  Each nonempty rook
-rook placement on $B$ adds further terms, but only together with the paths that
-are positive in all of its rows.
+\hyperref[narayanaNumbers]{Narayana polynomial} above. Each nonempty
+rook placement adds terms for the paths that are positive in all its
+occupied rows.
 
 \begin{example*}[The uniform matroid $U_{2,4}$ from the definition and from the theorem]
 Let $\lambda=(2,2)$.  Then every pair from $[4]$ is a basis, so $M_\lambda$ is
@@ -228,7 +232,10 @@ weight $x_1$.  There are two Motzkin paths of length two: $HH$, with no
 up-steps and height zero after step $1$, and $UD$, with one up-step and
 height one after step $1$.  Only $UD$ allows the rook, so the theorem gives
 \[
-  \Gamma_{M_\lambda}(y)=W_B(\emptyset)+y\,W_B(\{1\})=1+y(1+x_1),
+  \begin{aligned}
+    \Gamma_{M_\lambda}(y)&=W_B(\emptyset)+y\,W_B(\{1\})\\
+    &=1+y(1+x_1),
+  \end{aligned}
 \]
 which is $1+2y$ at $x_1=1$.  The two terms of $\gamma_1=2$ are the path $UD$
 alone and the path $UD$ with the rook.
@@ -236,11 +243,10 @@ alone and the path $UD$ with the rook.
 
 \begin{example*}[Motzkin paths for $\lambda=(3,3,2,1)$]\label{schubertMatroidZExample}
 Take $\lambda=(3,3,2,1)$, so that $B$ has rows of lengths $2,1,0$.  Group the
-rook placements by the set $J$ of rows that contain a rook.  The middle column
-is the total weight of the rook placements with this set $J$, and the last column
-counts, by
-up-steps, the Motzkin paths of length four that are positive after every step
-in $J$.  For instance, for $J=\{1\}$ the path must start with an up-step.
+rook placements by the set $J$ of rows that contain a rook. The middle
+column gives their total weight for each $J$. The last column counts
+Motzkin paths of length four by up-steps, requiring positive height after
+each step in $J$. For $J=\{1\}$ the path must start with an up-step.
 The paths $UDHH$, $UHDH$ and $UHHD$ have one up-step and $UDUD$ and $UUDD$
 have two, which gives $3y+2y^2$.
 
@@ -257,8 +263,10 @@ $\{1,2\}$ & $x_1x_2$ & $2y+y^2$ \\
 
 At unit weights,
 \[
-  \Gamma_{M_\lambda}(y)=1+18y+8y^2,\qquad
-  Z_{M_\lambda}(t)=1+22t+50t^2+22t^3+t^4.
+  \begin{aligned}
+    \Gamma_{M_\lambda}(y)&=1+18y+8y^2,\\
+    Z_{M_\lambda}(t)&=1+22t+50t^2+22t^3+t^4.
+  \end{aligned}
 \]
 This is also the $Z$-polynomial of the staircase $S_4$ in the
 \hyperref[conjNestedMatroidZ]{nested-matroid conjecture}, as the staircase
@@ -432,8 +440,8 @@ time $2j+1$, so that its $(j+2)$nd up-step is at position at most $2j+1$; this
 says $a_{j+1}\geq2$.
 \end{proof*}
 
-For example, for $n=2$ the board is empty, and the words $00,01,10,11,12$ give
-$Z=1+3t+t^2$.
+For example, take $n=2$ and an empty board, as for $\lambda=(2,1)$.
+The words $00,01,10,11,12$ give $Z=1+3t+t^2$.
 
 \begin{example*}[From a marked Motzkin path to a word]
 For $n=4$, the Motzkin path $UHD\bar{H}$, with its last step marked, doubles to
@@ -460,12 +468,13 @@ vanishing at $q=-1$ of the product $\prod_i[a_i+1]_q$, which counts \hyperref[ac
 orientations} of a \hyperref[unitIntervalGraph]{unit interval graph}; see
 \hyperref[dyckPathZPolynomials]{polynomials indexed by Dyck paths}.
 
-The same words also give the gamma polynomial.  Write $a_i=2b_i+\epsilon_i$
-with $\epsilon_i\in\{0,1\}$.  If $b_i\leq b_{i-1}$, both bits are possible, but
-if $b_i>b_{i-1}$ then $b_i=b_{i-1}+1$ and $(\epsilon_{i-1},\epsilon_i)=(1,0)$
-are forced.  Since $a_{j+1}\geq2$ precisely when $b_{j+1}>0$, the bits do not
-affect which rows may contain rooks, and summing over them gives the
-following.
+The same words also give the gamma polynomial. Write $a_i=2b_i+\epsilon_i$
+with $\epsilon_i\in\{0,1\}$. When $b_i\leq b_{i-1}$, the inequality
+$a_i\leq a_{i-1}+1$ places no restriction on the two bits. A rise instead
+forces $b_i=b_{i-1}+1$ and $(\epsilon_{i-1},\epsilon_i)=(1,0)$. Thus two
+rises cannot be consecutive. Each rise contributes $t$, and each free bit
+contributes $1+t$. Since $a_{j+1}\geq2$ precisely when $b_{j+1}>0$, the
+choice of bits leaves the allowed rows unchanged.
 
 \begin{corollary}[Alexandersson, 2026]
 Let $\mathcal{B}_n$ be the set of words $b_1\dotsm b_n$ of nonnegative integers
@@ -659,10 +668,11 @@ number of rows.  For $\lambda=(3,3,2,1)$ one has $Z_3=(1+t)(1+12t+t^2)$ and
 $Q_4=8(1+3t+t^2)$.  At the zeros of $1+12t+t^2$, $Q_4=-72t>0$, while
 $Q_4(-1)=-8$, so the zeros interlace.
 
-Grouping the words is essential.  For $n=3$ and the empty board, the words
-ending in $0$ and in $3$ give $1+3t+t^2$ and $t^2$, but $1+3t+3t^2$ is not
-real-rooted, so the polynomials by last letter do not form an interlacing
-family.
+Grouping the words is essential. For $n=3$ and the empty board, the
+words ending in $0$ contribute $1+3t+t^2$, and those ending in $3$
+contribute $t^2$. Adding twice the second polynomial to the first gives
+$1+3t+3t^2$, which has nonreal zeros. Thus the polynomials grouped by
+last letter do not form an interlacing family.
 
 The same unpublished work \cite{Alexandersson2026SchubertMatroidZ}
 proves strict \hyperref[logConcavePolynomial]{log-concavity} of the

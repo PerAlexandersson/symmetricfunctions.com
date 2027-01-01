@@ -22,15 +22,17 @@ Suppose \(L(m)\) is a polynomial of degree \(d\), and define the numerator
 \]
 Brenti's Worpitzky-transform criterion \cite[Thm.~4.6.1]{Brenti1989} gives
 conditions on the zeros of \(L(m)\) under which \(H(t)\) has only real
-roots.  In the examples below, \(L(m)\) is a product of linear factors, and
-the descent or \(h^*\)-polynomial in question is the numerator \(H(t)\).
+roots. In the straight-shape examples below, \(L(m)\) factors into
+linear terms and the descent or \(h^*\)-polynomial is the numerator
+\(H(t)\).
 
 \subsection[sytDescentRealRooted]{Descent polynomials of standard Young tableaux}
 
 \begin{example*}[Descents in standard Young tableaux]
 
-For a non-skew shape $\lambda$ with $n$ boxes, the descent-generating polynomial
-($i$ is a descent if $i+1$ appears in a strictly lower row)
+For a standard Young tableau $T$, we call $i$ a descent if $i+1$ lies
+in a strictly lower row. For a straight shape $\lambda$ with $n$ boxes,
+the descent polynomial
 \[
    W_\lambda(t) \coloneqq \sum_{T \in \SYT(\lambda)} t^{\des(T)}
 \]
@@ -53,22 +55,26 @@ where $c(u)$ is the content and $h(u)$ the \hyperref[hookLength]{hook length} of
 Brenti's theorem for column-strict labeled Ferrers posets applies to this
 order polynomial and gives real-rootedness of $W_\lambda(t)$.
 
-For example, the two tableaux of shape $(2,2)$ have \hyperref[descentSet]{descent sets} $\{2\}$ and
-$\{1,3\}$, so $W_{(2,2)}(t)=t+t^2$.  The cells have contents $0,1,-1,0$ and
-hook lengths $3,2,2,1$, so
+The two tableaux of shape $(2,2)$ have \hyperref[descentSet]{descent sets}
+$\{2\}$ and $\{1,3\}$, so $W_{(2,2)}(t)=t+t^2$. We can recover this
+numerator from the hook-content formula. The contents are $0,1,-1,0$
+and the hook lengths are $3,2,2,1$, giving
 \[
-  \schurS_{(2,2)}(1^{m+1})=\frac{m(m+1)^2(m+2)}{12},
-  \qquad
-  \sum_{m\geq0}\schurS_{(2,2)}(1^{m+1})z^m=z+6z^2+20z^3+\dotsb
-  =\frac{z+z^2}{(1-z)^5}.
+  L(m)=\schurS_{(2,2)}(1^{m+1})
+  =\frac{m(m+1)^2(m+2)}{12}.
+\]
+Thus
+\[
+  \begin{aligned}
+    \sum_{m\geq0}L(m)z^m &=z+6z^2+20z^3+\dotsb\\
+    &=\frac{z+z^2}{(1-z)^5}.
+  \end{aligned}
 \]
 
-This argument does not extend to skew shapes: the corresponding order
-polynomial need not be real-rooted, so Brenti's theorem does not apply
-(see the remark below).
-
-\cite{Branden2004operators} shows moreover that $W_\lambda(t)$ \hyperref[interlacingPolynomials]{interlaces}
-$W_{\lambda^+}(t)$ whenever $\lambda^+$ is obtained from $\lambda$ by adding a box.
+By \name{Petter Brändén}'s theorem on column-strict Ferrers posets,
+if we add one box to $\lambda$ to obtain $\lambda^+$, then $W_\lambda(t)$
+\hyperref[interlacingPolynomials]{interlaces} $W_{\lambda^+}(t)$
+\cite[Thm.~16 in the preprint]{Branden2004operators}.
 For $\lambda=(n,n)$, $W_\lambda(t)$ is the peak-counting
 \hyperref[realRootedCatalan]{Narayana polynomial} $P_n(t)$, whose
 coefficients form the Narayana triangle \oeis{A001263}.
@@ -86,22 +92,23 @@ as conjectured by \name{Robert A. Sulanke}.
 
 
 \begin{remark*}[Skew shapes]
-For skew shapes $\lambda/\mu$, the identity
-$\sum_{m\geq 0} \schurS_{\lambda/\mu}(1^{m+1})\,z^m
-=W_{\lambda/\mu}(z)/(1-z)^{n+1}$ still holds, but the shifted order polynomial
-$m \mapsto \schurS_{\lambda/\mu}(1^{m+1})$ need not be real-rooted,
-so Brenti's column-strict Ferrers-poset theorem does not apply.
-Real-rootedness for natural descents of straight shapes remains open. See
-\hyperref[conjSYTNaturalDescents]{the open problems page}.
+For a skew shape $\lambda/\mu$ with $n$ boxes we still have
+\[
+  \sum_{m\geq 0} \schurS_{\lambda/\mu}(1^{m+1})\,z^m
+  =\frac{W_{\lambda/\mu}(z)}{(1-z)^{n+1}}.
+\]
+The shifted order polynomial $m \mapsto \schurS_{\lambda/\mu}(1^{m+1})$
+can have nonreal zeros, so Brenti's column-strict Ferrers-poset theorem
+does not apply in general.
 \end{remark*}
 
 \begin{example*}[Nonreal zeros for a two-row skew shape]
 \label{twoRowSkewNonrealZeros}
-For $\lambda/\mu=(51,44)/(6)$, \name{Per Alexandersson}
-\cite[Thm.~1.1]{Alexandersson2026TwoRowZeros} proves that the ordinary descent
-polynomial $W_{\lambda/\mu}(t)$ and the natural-descent polynomial
-$N_{\lambda/\mu}(t)$ each have degree $44$ and one nonreal conjugate pair.
-A natural descent is an entry $i$ for which $i+1$ lies in a strictly higher row.
+A \emph{natural descent} is an entry $i$ for which $i+1$ lies in a
+strictly higher row. We write $N_{\lambda/\mu}(t)$ for the corresponding
+descent polynomial. For $\lambda/\mu=(51,44)/(6)$, \name{Per Alexandersson}
+\cite[Thm.~1.1]{Alexandersson2026TwoRowZeros} proves that $W_{\lambda/\mu}(t)$
+and $N_{\lambda/\mu}(t)$ each have degree $44$ and one nonreal conjugate pair.
 The remaining zeros are simple. For $N_{\lambda/\mu}(t)$ all $42$ are negative.
 For $W_{\lambda/\mu}(t)$ there are $41$ negative zeros and a zero at the origin.
 
@@ -122,35 +129,42 @@ $W_{(15,8)/(6)}(t)$ has a nonreal conjugate pair
 \name{Antoine Lavault} gives the same example rotated by $180^\circ$,
 $(15,9)/(7)$ \cite[Thm.~1]{Lavault2026Skew}.
 
+For natural descents of straight shapes, real-rootedness remains open.
+See \hyperref[conjSYTNaturalDescents]{the open problems page}.
+
 \subsection[schurEhrhartRealRooted]{Schur Ehrhart polynomials}
 
 \begin{example*}[Ehrhart polynomials from Schur functions]
 
-Let $k = \ell(\lambda)$ be the number of parts of $\lambda$.
-The map
+Let $k=\ell(\lambda)$ be the number of parts of $\lambda$. Write
+$P_\lambda(n)=|\SSYT(n\lambda,k)|$ for the number of semistandard
+Young tableaux of shape $n\lambda$ with entries in $\{1,\dotsc,k\}$.
+By the Weyl character formula,
 \[
- n \mapsto |\SSYT(n \lambda, k)|,
+  P_\lambda(n)=\prod_{1\leq i\lt j\leq k}
+  \frac{n(\lambda_i-\lambda_j)+j-i}{j-i}.
 \]
-counting semi-standard Young tableaux of shape $n\lambda$ with entries in $\{1,\dotsc,k\}$,
-is a polynomial in $n$. The Weyl character formula gives
-\[
-  P_\lambda(n) \coloneqq  \prod_{1 \leq i \lt j \leq k} \frac{n(\lambda_i - \lambda_j)+j-i}{j-i}.
-\]
-Since $\lambda_i \geq \lambda_j$ for $i < j$, each factor is linear in $n$ with a non-positive root,
-so $P_\lambda(n)$ is real-rooted as a product of such factors.
+If $\lambda_i=\lambda_j$, the factor is $1$. Every other factor is
+linear in $n$ with a negative root, so $P_\lambda(n)$ is real-rooted.
 By \hyperref[brentiEhrhartCriterion]{Brenti's Ehrhart criterion}, this implies
 that the corresponding $h^*$-polynomial is also real-rooted.
-Brändén \cite{Branden2004operators} showed moreover that $P_\lambda(n)$
-\hyperref[interlacingPolynomials]{interlaces} $P_\mu(n)$ whenever $\mu$ covers $\lambda$ in Young's lattice.
-The above map is the Ehrhart polynomial of the \hyperref[gtpatterns]{Gelfand--Tsetlin polytope} associated with $\lambda$ and $k$.
+The polynomial $P_\lambda(n)$ is the Ehrhart polynomial of the
+\hyperref[gtpatterns]{Gelfand--Tsetlin polytope} associated with $\lambda$ and $k$.
 
-
-The map
+The interlacing result for $W_\lambda$ above concerns the descent
+variable. It does not extend to the stretching variable $n$ here.
+For example, $(3,2,1)$ covers $(3,2)$ in Young's lattice, but with
+$k=\ell(\lambda)$ the product gives
 \[
- n \mapsto |\SSYT(n \lambda/ n\mu, k)|
+ P_{32}(n)=n+1,\qquad P_{321}(n)=(n+1)^3.
 \]
-for skew shapes is not real-rooted in general: $\lambda =(3,2)$, $\mu = (1)$ gives for $k=3$
-the polynomial $\frac{1}{4} (n+1)^2 \left(7 n^2+10 n+4\right)$ which has non-real roots.
+The degrees differ by two.
+
+For skew shapes the count $|\SSYT(n\lambda/n\mu,k)|$ can have nonreal
+zeros. For $\lambda=(3,2)$, $\mu=(1)$ and $k=3$, it is
+\[
+  \frac{1}{4}(n+1)^2(7n^2+10n+4).
+\]
 
 For skew shapes admitting a filling, \name{Elias Badalov} gives proofs of real-rootedness
 of the corresponding $h^*$-polynomials for $k=3,4$

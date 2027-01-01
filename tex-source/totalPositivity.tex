@@ -13,10 +13,11 @@ fixed sign.  A matrix is \hyperref[totallyNonnegative]{totally nonnegative}
 \hyperref[totallyPositiveMatrix]{totally positive} if all minors are
 positive.  See \cite{Karlin1968,FallatJohnson2011} for general background.
 
-This page is a navigation point for the versions that occur most often in
-algebraic combinatorics: planar networks,
-\hyperref[polyaFrequencySequenceDefinition]{Pólya frequency sequences}, real
-zeros, and totally nonnegative Grassmannians.
+We can study minors by counting disjoint paths in planar networks.
+For Toeplitz matrices, the signs of the minors connect
+\hyperref[polyaFrequencySequenceDefinition]{Pólya frequency sequences}
+to polynomials with real zeros. For Grassmannians, we focus on the
+maximal minors of a matrix.
 
 \begin{example}
 The matrix
@@ -26,29 +27,29 @@ The matrix
   1 & 2
   \end{pmatrix}
 \]
-is totally positive: all entries are positive, and its determinant is \(1\).
-For larger matrices, checking all minors is usually inefficient, so one uses
-structure such as planar networks, Toeplitz form, or factorization.
+is totally positive. Its four entries are positive and its determinant
+is \(1\). For larger matrices we often prove positivity for many minors
+at once by using a path model or a factorization.
 \end{example}
 
 \subsection[totalPositivityNetworks]{Planar networks}
 
-The \hyperref[lgvLemma]{Lindström--Gessel--Viennot lemma} explains why planar
-networks produce TNN matrices.  If a matrix entry counts weighted paths from
-a source to a sink in a compatible planar network, then each minor counts
-families of nonintersecting paths and is therefore nonnegative.
+Consider a finite acyclic planar network with nonnegative edge weights.
+Write \(M_{i,j}\) for the sum of the weights of paths from source \(s_i\)
+to sink \(t_j\). We assume the sources and sinks are ordered compatibly,
+so vertex-disjoint paths preserve their order.
 
-If \(M_{i,j}\) is the weighted path sum from source \(s_i\) to sink \(t_j\),
-then a \(2\times2\) minor has the form
+For \(i<j\) and \(a<b\), the corresponding minor is
 \[
   M_{i,a}M_{j,b}-M_{i,b}M_{j,a}.
 \]
-The LGV involution cancels the intersecting path pairs, leaving only
-nonintersecting pairs.  In a planar compatible network, the remaining weights
-are nonnegative.  This is the local mechanism behind total nonnegativity of
-the whole path matrix.
+By the \hyperref[lgvLemma]{Lindström--Gessel--Viennot lemma}, intersecting
+pairs of paths cancel. Compatibility rules out disjoint pairs connecting
+\(s_i\) to \(t_b\) and \(s_j\) to \(t_a\). The minor therefore counts
+disjoint pairs with nonnegative weights. The same argument applies to
+minors of every size, so the path matrix is TNN.
 
-This mechanism appears in:
+We use this argument in the following settings.
 \begin{itemize}
 \item \hyperref[tnnPathMatrix]{path matrices} for total positivity;
 \item Jacobi--Trudi and flagged Jacobi--Trudi determinants;
@@ -62,45 +63,36 @@ This mechanism appears in:
 
 A sequence \(a=(a_0,a_1,\dotsc)\) is a
 \hyperref[polyaFrequencySequenceDefinition]{Pólya frequency sequence} if its
-Toeplitz matrix \(T(a)_{i,j}=a_{i-j}\) is TNN.  The
+Toeplitz matrix \(T(a)_{i,j}=a_{i-j}\) is TNN, where \(a_k=0\) for \(k<0\).
+For a nonzero finite sequence of nonnegative numbers, the
 \hyperref[aissenSchoenbergWhitney]{Aissen--Schoenberg--Whitney theorem}
-identifies finite Pólya frequency sequences with polynomials whose zeros are
-real and nonpositive.
+says that this is equivalent to the generating polynomial
+\(\sum_k a_k x^k\) having only real, nonpositive zeros.
 
-Thus total positivity gives one of the main bridges between coefficient
-sequences and \hyperref[realRootedPolynomial]{real-rooted polynomials}.
-It also explains closure properties: products of TNN matrices are TNN, so
-convolutions of Pólya frequency sequences remain Pólya frequency sequences.
+This connection with \hyperref[realRootedPolynomial]{real-rooted polynomials}
+also explains a closure property. Since \(T(a*b)=T(a)T(b)\) and products
+of TNN matrices are TNN, the convolution \(a*b\) of two Pólya frequency
+sequences is again a Pólya frequency sequence.
 
 \subsection[totalPositivityGrassmannians]{Grassmannians and positroids}
 
-For a \(k\times n\) matrix \(A\), the maximal minors \(\Delta_I(A)\) are the
-\hyperref[pluckerCoordinate]{Plücker coordinates} of a point of the
-\hyperref[grassmannianVarieties]{Grassmannian} \(\mathrm{Gr}(k,n)\).
-The totally nonnegative Grassmannian consists of points with all Plücker
-coordinates nonnegative.  Its cells are indexed by
+Let \(A\) be a real \(k\times n\) matrix of rank \(k\). Its row span
+defines a point of the \hyperref[grassmannianVarieties]{Grassmannian}
+\(\mathrm{Gr}(k,n)\). The maximal minors \(\Delta_I(A)\) give its
+\hyperref[pluckerCoordinate]{Plücker coordinates} up to a common factor.
+The totally nonnegative Grassmannian consists of points for which we
+can choose all these coordinates nonnegative. Its cells are indexed by
 \hyperref[positroid]{positroids}, introduced by \name{Alexander Postnikov}
 \cite{Postnikov2006x}.
 
-This is a different but closely related face of total positivity: instead of
-asking all minors of a square matrix to be nonnegative, one fixes the maximal
-minors that define a Grassmannian point.
-
 \subsection[totalPositivityRealRootedness]{Real-rootedness}
 
-Total positivity frequently packages root-location statements.  The
-\hyperref[polyaFrequency]{Pólya frequency page} treats Toeplitz total
-positivity and real-rootedness of coefficient sequences.  The
-\hyperref[interlacingPolynomials]{interlacing page} uses total
-nonnegativity to encode pairs and families of interlacing polynomials.  The
-\hyperref[stablePolynomial]{stable-polynomial page} gives a multivariate
-framework that often implies the same univariate real-rootedness results
-after specialization.
-
-In practice, the useful question is often not "are all minors nonnegative?"
-but "which structured matrix has the desired minors?"  Once the matrix is
-identified as a path matrix, Toeplitz matrix, or product of elementary TNN
-matrices, the desired positivity follows from closure properties.
+The \hyperref[polyaFrequency]{Pólya frequency criterion} tests
+real-rootedness of a single generating polynomial using Toeplitz minors.
+Related total nonnegativity conditions describe
+\hyperref[interlacingPolynomials]{interlacing} for pairs and families
+of polynomials. We can also obtain real-rooted polynomials by specializing
+\hyperref[stablePolynomial]{stable multivariate polynomials}.
 
 \subsection[hankelTotalPositivityContinuedFractions]{Hankel matrices and continued fractions}
 

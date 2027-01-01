@@ -7,52 +7,50 @@ polynomials, and related real-rootedness results.}
 
 \section[realRootedMatching]{Matching and independence polynomials}
 
-The main tools for \hyperref[realRootedPolynomial]{real-rooted} graph polynomials are deletion and
-interlacing theorems, the
-\hyperref[compatiblePolynomials]{compatible-polynomial} viewpoint,
-\hyperref[stablePolynomial]{stable polynomials}, and matching-polynomial
-technology.
-
-Let $G = (V,E)$ be any graph.
-The \defin{matching polynomial}\label{matchingPolynomial} $\mu_G(x)$ is
-defined as
+A matching of a graph $G=(V,E)$ is a set of edges with no shared
+vertices. We count matchings by their size, including the empty matching.
+With this convention the \defin{matching polynomial}\label{matchingPolynomial}
+is
 \[
-\mu_G(x) \coloneqq \sum_{\substack{M \subseteq E(G) \\ \text{$M$ matching}}} x^{|M|}
+  \mu_G(x)\coloneqq\sum_{M} x^{|M|},
 \]
-where $|M|$ is the number of edges in the matching.
+where $M$ ranges over the matchings of $G$.
 
-In \cite[Thm.~4.2]{HeilmannLieb1972}, it was shown that $\mu_G(x)$
-is real-rooted. Moreover, $\mu_G(x)$ interlaces $\mu_{G'}(x)$, where $G'$
-is any graph obtained from $G$ by removing a vertex.
-This is a very powerful theorem, but it follows
-from the more general Chudnovsky--Seymour theorem on independence polynomials below.
+By \cite[Thm.~4.2]{HeilmannLieb1972}, $\mu_G(x)$ is
+\hyperref[realRootedPolynomial]{real-rooted}. If we delete a vertex
+to obtain $G'$, then $\mu_G(x)$ and $\mu_{G'}(x)$ have interlacing zeros.
+Real-rootedness also follows from the more general Chudnovsky--Seymour
+theorem below, since matchings are independent sets in the line graph.
+We discuss the roles of \hyperref[compatiblePolynomials]{compatible
+polynomials} and \hyperref[stablePolynomial]{stable polynomials} in
+the section on \hyperref[realRootedIndependence]{claw-free graphs}.
 
 A hypergraph generalization (including multigraphs)
 is considered by \name{Nima Amini} in \cite{Amini2019x}.
 
 
 \begin{example*}[Laplacian matching polynomial]
-Let $d_G(v)$ denote the degree of $v$ in $G$.
-The \defin{Laplacian matching polynomial}\label{laplacianMatchingPolynomial}
-is the matching-theoretic Laplacian analogue
+Let $d_G(v)$ denote the degree of $v$ and $V(M)$ the set of vertices
+covered by a matching $M$. The
+\defin{Laplacian matching polynomial}\label{laplacianMatchingPolynomial} is
 \[
  \operatorname{LM}(G,x) \coloneqq
- \sum_{\substack{M \subseteq E(G) \\ \text{$M$ matching}}}
+ \sum_{M}
  (-1)^{|M|}
  \prod_{v\in V(G)\setminus V(M)} (x-d_G(v)).
 \]
-It is real-rooted with nonnegative roots, see \cite{WanWangMohammadian2022}.
-One way to see why this belongs with matching polynomials is the subdivision identity
+It has only real nonnegative zeros \cite{WanWangMohammadian2022}.
+To relate it to ordinary matchings, subdivide every edge of $G$ once.
+The resulting graph $S(G)$ satisfies
 \[
  \mathsf{M}(S(G),x)=x^{|E(G)|-|V(G)|}\operatorname{LM}(G,x^2),
 \]
-where $S(G)$ is the subdivision graph and
+where we now use the Heilmann--Lieb normalization
 \[
- \mathsf{M}(H,x) \coloneqq
- \sum_{\substack{M \subseteq E(H) \\ \text{$M$ matching}}}
- (-1)^{|M|}x^{|V(H)\setminus V(M)|}
+ \mathsf{M}(H,x)\coloneqq\sum_M(-1)^{|M|}x^{|V(H)\setminus V(M)|}.
 \]
-is the usual Heilmann--Lieb normalization of the matching polynomial.
+Each matching of size $k$ covers $2k$ vertices, so
+$\mathsf{M}(H,x)=x^{|V(H)|}\mu_H(-x^{-2})$.
 
 For connected $G$, \name{Jiang-Chao Wan}, \name{Yi Wang}, and
 \name{Ali Mohammadian} also show that $0$ is a root of
@@ -65,20 +63,21 @@ that $\operatorname{LM}(G,x)$ and $\operatorname{LM}(G-e,x)$ have
 
 
 \begin{example*}[Fibonacci tilings via matchings]
-Recall that the number of ways to tile the one-row Young diagram $(n)$
-with tiles of shape $(1)$ and $(2)$ is the Fibonacci number $F_{n+1}$.
-If we then define
+There are $F_{n+1}$ ways to tile a row of $n$ cells by single cells
+and dominoes, where $F_{n+1}$ is a Fibonacci number. Let $F_n(x)$ count
+these tilings by number of dominoes. Considering the last tile gives
+$F_0(x)=F_1(x)=1$ and, for $n\geq2$,
 \[
- F_0(x) \coloneqq 1,\qquad
- F_1(x) \coloneqq 1,\qquad
- F_n(x) \coloneqq F_{n-1}(x) + x\cdot F_{n-2}(x)
+  F_n(x)=F_{n-1}(x)+xF_{n-2}(x).
 \]
-we see that $[x^k] F_n(x)=\binom{n-k}{k}$ is the number of ways to tile
-$(n)$ using exactly $k$ tiles of shape $(2)$; for example,
-$F_6(x)=1+5x+6x^2+x^3$.  These coefficients form \oeis{A011973}.
+A tiling with $k$ dominoes has $n-k$ tiles. Choosing the positions
+of the dominoes gives $[x^k]F_n(x)=\binom{n-k}{k}$ \oeis{A011973}.
+For example, $F_6(x)=1+5x+6x^2+x^3$.
 
-By the Heilmann--Lieb theorem, we can see that for all $n$, $F_n(x)$ is real-rooted,
-since we can see that $\mu_G(x) = F_n(x)$ for the path graph with $n$ vertices.
+Identify the cells with the vertices of a path $G$. Each domino covers
+the endpoints of an edge, so the dominoes form a matching. Conversely,
+the unmatched vertices determine the single cells. Thus $F_n(x)=\mu_G(x)$
+is real-rooted by the Heilmann--Lieb theorem.
 \end{example*}
 
 
@@ -93,19 +92,23 @@ T_n(x) \coloneqq
 = \sum_{k=1}^n S(n,k) x^k,
 \]
 where the Stirling numbers of the second kind $S(n,k)$ form \oeis{A008277}.
-\emph{The matching approach:} \cite[Lem.~5.1]{Godsil2017} states
-that the Stirling number $S(n,k)$ is equal to the number
-of size $n-k$ matchings in the bipartite graph $G_n$ on vertex set
-\[
- \{1,2,\dotsc,n\} \cup \{1',2',\dotsc,n'\}
-\]
-where $i$ has an edge with $j'$ if and only if $i \lt j$.
+To interpret this count using matchings, let $G_n$ be the bipartite graph
+with vertex sets $[n]$ and $\{1',\dotsc,n'\}$ and edges $\{i,j'\}$ for
+$i<j$. Write each block in increasing order and join each element $i$
+to the primed copy of its successor $j$. Every element has at most one
+successor and one predecessor, so the edges form a matching.
+Conversely, identifying the two copies of each vertex turns the matching
+into increasing chains, one per block. Thus $S(n,k)$ counts matchings
+of size $n-k$ \cite[Lem.~5.1]{Godsil2017}.
 
-For example, the graph
-$G_4 = \{ \{1,2'\}, \{1,3'\}, \{1,4'\}, \{2,3'\}, \{2,4'\}, \{3,4'\} \}$
-has $7=S(4,4-2)$ matchings of size $2$,
-and $6=S(4,4-1)$ matchings of size $1$.
-Hence $x^n T_n(x^{-1})=\sum_{j}m_j(G_n)x^j$, where $m_j(G_n)$ is the number
+For example, $G_4$ has the six edges
+$\{1,2'\},\{1,3'\},\{1,4'\},\{2,3'\},\{2,4'\},\{3,4'\}$.
+It has $S(4,2)=7$ matchings of size two and $S(4,3)=6$ of size one.
+In general,
+\[
+  x^n T_n(x^{-1})=\mu_{G_n}(x)=\sum_j m_j(G_n)x^j,
+\]
+where $m_j(G_n)$ is the number
 of matchings of size $j$.  By the Heilmann--Lieb theorem this polynomial has
 only real zeros.  Deleting the vertex $1$ from $G_n$ leaves a copy of
 $G_{n-1}$ and one more isolated vertex, and vertex deletion gives
@@ -113,10 +116,9 @@ interlacing matching polynomials.  This yields interlacing of consecutive
 \hyperref[touchardPolynomialDefinition]{Touchard polynomials}.
 
 
-\emph{The rook placement approach:}
-The matching generating polynomial of the bipartite graph above is the
-\hyperref[rookPolynomial]{rook polynomial} of the staircase board of size
-$n-1$.
+Equivalently, we can place rooks in the cells $(i,j)$ with $i<j$.
+The \hyperref[rookPolynomial]{rook polynomial} of this staircase board
+of size $n-1$ is $\mu_{G_n}(x)$.
 
 \end{example*}
 
@@ -131,20 +133,21 @@ matching polynomials is given in \cite{NyulRacz2021}.
 
 \subsection[rookPolynomials]{Rook polynomials}
 
-The \defin{rook polynomial}\label{rookPolynomial} of a board $B$ is defined as
+Let $B$ be a subset of an $n\times n$ board. Its
+\defin{rook polynomial}\label{rookPolynomial} is
 \[
-  R_B(z) \coloneqq \sum_k r_k(B) z^k
+  R_B(z)\coloneqq\sum_k r_k(B)z^k,
 \]
-where $r_k(B)$ is the number of ways to place $k$ non-attacking rooks on the
-board.
-Here, the board can be any subset of some $n {\times} n$-board.
-Note that $R_B(x)$ is exactly a matching polynomial, $\mu_G(x)$, for a
-bipartite graph $G$ on vertex set $\{v_1,\dotsc,v_n,v'_1,\dotsc,v'_n\}$
-where  $(v_i,v'_j)$ is an edge if and only if $(i,j)$ is a cell of the board $B$.
+where $r_k(B)$ counts placements of $k$ rooks in $B$ with no two in the
+same row or column. Form a bipartite graph $G$ with a vertex $v_i$ for
+each row and a vertex $v'_j$ for each column. Each cell $(i,j)$ of $B$
+gives an edge $(v_i,v'_j)$. Non-attacking rook placements correspond to
+matchings, so $R_B(z)=\mu_G(z)$.
 
-\name{Albert Nijenhuis} \cite{Nijenhuis1976} proved that the rook polynomials
-are always real-rooted.
-In fact, Nijenhuis shows a weighted result involving permanents.
+\name{Albert Nijenhuis} \cite{Nijenhuis1976} proved real-rootedness of
+rook polynomials in a weighted form involving permanents. His convention
+uses $-z$ for each rook. For the indicator matrix $A$ of $B$ this gives
+$R_A(z)=R_B(-z)$.
 \begin{theorem}[Nijenhuis, 1976]
 Let $A = (a_{ij})$ be a non-negative $m\times n$-matrix.
 Then
@@ -158,15 +161,16 @@ and $a(\rho_j)$ is the value of the matrix at position given by the $j$th rook.
 \end{theorem}
 
 
-The \defin{hit polynomial}\label{hitPolynomial} of a board can also be defined
-in terms of the $r_k(B)$.
-Let $B$ be a subset of the $n\times n$-board.
-The hit polynomial is then defined as
+The \defin{hit polynomial}\label{hitPolynomial} counts placements of
+$n$ non-attacking rooks on the full $n\times n$ board by the number of
+rooks that land in $B$. If $h_j(B)$ counts placements with exactly $j$
+such hits, then \cite{KaplanskyRiordan1946,Haglund2000} gives
 \[
- T_B(z) \coloneqq \sum_{k =0}^n k! r_{n-k}(B)(z-1)^{n-k} = \sum_{j=0}^n h_j(B) z^j.
+ \begin{aligned}
+   T_B(z)&\coloneqq\sum_{j=0}^n h_j(B)z^j\\
+   &=\sum_{k=0}^n k! r_{n-k}(B)(z-1)^{n-k}.
+ \end{aligned}
 \]
-Here, $h_j(B)$ is the number of ways to place $n$ rooks on the $n \times n$-board,
-with exactly $j$ rooks in $B$, see \cite{KaplanskyRiordan1946,Haglund2000}.
 
 A theorem by Haglund--Ono--Wagner \cite{HaglundOnoWagner1999}
 states that if $B$ is a Ferrers board (the same as a
@@ -316,13 +320,15 @@ with edges joining pairs that cannot occur together in a non-nesting
 placement. These are comparability graphs, and even straight Ferrers
 shapes can give graphs with induced claws.
 
-A graph is called \defin{claw-free}\label{clawFreeGraph} if no induced
-subgraph is isomorphic
-to the graph with edges $\{\{1,2\},\{1,3\},\{1,4\}\}$.
+A graph is \defin{claw-free}\label{clawFreeGraph} if it has no induced
+copy of $K_{1,3}$, the graph with edges $\{\{1,2\},\{1,3\},\{1,4\}\}$.
 
-If $G$ is any simple graph, its \defin{line graph}\label{lineGraph} $L(G)$ is
-also simple.
-Moreover, $L(G)$ is claw-free, and $I(L(G),x) = \mu_G(x)$.
+The \defin{line graph}\label{lineGraph} $L(G)$ of a simple graph $G$
+has a vertex for each edge of $G$. Two vertices are adjacent when
+the corresponding edges share an endpoint. Among three neighbors of
+an edge, two must meet the same endpoint, so $L(G)$ is claw-free.
+Its independent sets are precisely the matchings of $G$, giving
+$I(L(G),x)=\mu_G(x)$.
 
 \begin{theorem}[Chudnovsky--Seymour 2007, \cite{ChudnovskySeymour2007}]
 Suppose $G$ is claw-free. Then $I(G,x)$ is real-rooted.
@@ -335,25 +341,23 @@ It uses Christoffel--Darboux type identities for independence polynomials;
 this route is also useful for proving interlacing statements via Wronskian
 inequalities.
 
-\begin{proof*}
-This very briefly illustrates the ideas. Note that if $v \in V(G)$ and
-$\operatorname{nbh}(v)$ is the closed neighborhood consisting of $v$ and all
-vertices adjacent to $v$, then
+\begin{proof*}[Idea of the Chudnovsky--Seymour proof]
+For $v\in V(G)$ let $\operatorname{nbh}(v)$ be the closed neighborhood of
+$v$, consisting of $v$ and its neighbors. Separating independent sets
+according to whether they omit or contain $v$ gives
 \[
- I(G,x) = I(G \setminus \{v\} ,x)
- + x \cdot I(G \setminus \operatorname{nbh}(v),x).
+ I(G,x)=I(G\setminus\{v\},x)
+ +xI(G\setminus\operatorname{nbh}(v),x).
 \]
-Essentially, the above sum is broken down into the cases where $v \notin A$
-and where $v \in A$.
-Observe that if $G$ is claw-free, then any induced subgraph is also claw-free.
-Chudnovsky--Seymour then use the notion of \hyperref[compatiblePolynomials]{compatible polynomials}
-to obtain their result.
+Both induced subgraphs inherit the claw-free property.
+Chudnovsky and Seymour use \hyperref[compatiblePolynomials]{compatible
+polynomials} to control the zeros of the sum.
 \end{proof*}
 
-This result was conjectured by \name{Richard Stanley} in \cite{Stanley1998},
-a vertex-weighted version is given by \name{Alexander Engström} \cite{Engstrom2007}
-and an alternative (non-vertex-deletion-recursive)
-proof is given by \name{Bodo Lass} \cite{Lass2012}.
+\name{Richard Stanley} conjectured this result in \cite{Stanley1998}.
+\name{Alexander Engström} proved a vertex-weighted version
+\cite{Engstrom2007}, and \name{Bodo Lass} gave a proof that avoids
+recursion by vertex deletion \cite{Lass2012}.
 \name{Jonathan Leake} and \name{Nick Ryder}
 \cite[Thm.~3.5 and Cor.~3.6]{LeakeRyder2019} formulate the weighted theorem as
 \defin{same-phase stability}: specializing each vertex variable to a
@@ -362,8 +366,9 @@ They show that the \hyperref[multivariateIndependencePolynomial]{multivariate in
 if and only if the graph is claw-free. This is weaker than
 \hyperref[stablePolynomial]{multivariate real stability}.
 
-For general graphs, independence polynomials need not be real-rooted.
-Nevertheless, there are useful partial results.
+Independence polynomials of general graphs can have nonreal zeros.
+The next theorem gives bounds for well-covered graphs, in which all
+maximal independent sets have the same size $\beta(G)$.
 
 \begin{theorem}[Brown--Dilcher--Nowakowski, \cite{BrownDilcherNowakowski2000}]
 For any graph $G$, a zero of $I(G,x)$ of smallest modulus is real.
@@ -378,18 +383,15 @@ well-covered graph $H$ with $\beta(H)=\beta(G)$ such that $I(H,x)$ has
 only simple real zeros.
 \end{theorem}
 
-The last statement shows that real-rooted independence polynomials are
-plentiful among well-covered graph expansions, even though well-covered graphs
-themselves may have non-real zeros. For caterpillar trees, there are also
-broad \hyperref[unimodalPolynomial]{unimodality} results for independence
-polynomials, see
-\cite{BahlsEthridgeSzabo2018}; these are unimodality results rather than
-real-rootedness theorems.
-\name{Rohan Pandey} studies independence polynomials of generalized Petersen
-graphs $\mathrm{GP}(n,k)$ through transfer matrices, and conjectures that $I(\mathrm{GP}(n,k),x)$ is real-rooted if and only if
-$k$ is even \cite{Pandey2026x}.  This is false:
-$\mathrm{GP}(9,2)$ already gives a polynomial with non-real zeros; see the
-\hyperref[conjPetersenIndependence]{counterexamples}.
+For caterpillar trees, \cite{BahlsEthridgeSzabo2018} gives
+\hyperref[unimodalPolynomial]{unimodality} results for independence
+polynomials. Unimodality alone does not imply real-rootedness.
+\name{Rohan Pandey} studied independence polynomials of generalized
+Petersen graphs $\mathrm{GP}(n,k)$ through transfer matrices and
+conjectured that $I(\mathrm{GP}(n,k),x)$ is real-rooted if and only if
+$k$ is even \cite{Pandey2026x}. The
+\hyperref[conjPetersenIndependence]{counterexamples} include
+$\mathrm{GP}(9,2)$, whose independence polynomial has nonreal zeros.
 
 \name{Yan-Ting Xie} and \name{Shou-Jun Xu} study the complementary
 \defin{dependence polynomial}\label{dependencePolynomial}
@@ -425,15 +427,17 @@ A \defin{sink} of an orientation is a vertex with no outgoing edge.  For a
 graph $G$, the \defin{acyclic sink polynomial} and the \defin{sink
 polynomial}\label{sinkPolynomial} are
 \[
- S^a_G(t)\coloneqq\sum_{O\in\mathrm{AO}(G)}t^{\mathrm{sink}(O)},
- \qquad
- S_G(t)\coloneqq\sum_{O}t^{\mathrm{sink}(O)},
+  \begin{aligned}
+    S^a_G(t)&\coloneqq\sum_{O\in\mathrm{AO}(G)}t^{\mathrm{sink}(O)},\\
+    S_G(t)&\coloneqq\sum_O t^{\mathrm{sink}(O)},
+  \end{aligned}
 \]
 where the first sum is over \hyperref[acyclicOrientation]{acyclic
-orientations} and the second over all $2^{|E(G)|}$ orientations.  For
-example, $S^a_{K_3}(t)=6t$ and $S_{K_3}(t)=2+6t$.  The number of acyclic
-orientations is $S^a_G(1)=(-1)^{|V(G)|}\chi_G(-1)$, where $\chi_G$ is the
-\hyperref[chromaticPolynomial]{chromatic polynomial}.
+orientations} and the second over all $2^{|E(G)|}$ orientations.
+For $K_3$ the six acyclic orientations each have one sink, and the two
+directed cycles have none. Thus $S^a_{K_3}(t)=6t$ and $S_{K_3}(t)=2+6t$.
+In general, $S^a_G(1)=(-1)^{|V(G)|}\chi_G(-1)$, where $\chi_G$ is
+the \hyperref[chromaticPolynomial]{chromatic polynomial}.
 
 \begin{theorem}[Alexandersson--Leite, \cite[Thm.~3.1 and Thm.~4.3]{AlexanderssonLeite2026x}]
 If $G$ is chordal and claw-free, then $S^a_G(t)$ has only real nonpositive
@@ -479,15 +483,15 @@ distance four has a non-real-rooted acyclic sink polynomial
 $S^a_{C_n}(t)=2\sum_{k\geq1}\binom{n}{2k}t^k$ is real-rooted
 \cite[Prop.~3.21]{AlexanderssonLeite2026x}.
 
-Ladders are neither chordal nor claw-free.  Let $\mathrm{Lad}_n$ be the ladder
-with $n$ rungs, two paths on $n$ vertices with corresponding vertices
-joined, and let $S_n(t)=S^a_{\mathrm{Lad}_n}(t)$.
+Let $\mathrm{Lad}_n$ be the ladder obtained by joining corresponding
+vertices of two paths on $n$ vertices. For $n\geq3$ the ladder is
+neither chordal nor claw-free. Write $S_n(t)=S^a_{\mathrm{Lad}_n}(t)$.
 
 \begin{theorem}[Alexandersson, 2026]
 \label{ladderSinkPolynomials}
-We have $S_1=2t$, $S_2=12t+2t^2$, and
+We have $S_1=2t$, $S_2=12t+2t^2$, and for $n\geq3$,
 \[
- S_n(t)=(t+6)S_{n-1}(t)+9(t-1)S_{n-2}(t)\qquad(n\geq3).
+ S_n(t)=(t+6)S_{n-1}(t)+9(t-1)S_{n-2}(t).
 \]
 For every $n\geq1$, $S_n(t)$ has a simple zero at the origin and all other
 zeros are simple and negative.  For $n\geq2$, after removing the zero at the
@@ -497,21 +501,24 @@ origin, the zeros of $S_n$ and $S_{n+1}$ strictly interlace.
 \begin{proof*}
 Build the ladder rung by rung.  The frontier state records the direction of
 the last rung and whether its target already has an outgoing edge.  Attaching
-a rung orients three new edges; a new directed cycle can only be the new
-square, so exactly one of the eight choices is rejected.  By top-bottom
-symmetry the four states reduce to two, and
+a rung adds three edges. A directed cycle arises precisely when the new
+square is a directed cycle, so we reject one of the eight choices.
+By top-bottom symmetry the four states reduce to two. With
 \[
- S_n(t)=2\,(1,0)\,R(t)^{n-1}(t,1)^{\top},\qquad
- R(t)=\begin{pmatrix}t+3&3t\\4&3\end{pmatrix}.
+  R(t)=\begin{pmatrix}t+3&3t\\4&3\end{pmatrix}
+\]
+we obtain
+\[
+  S_n(t)=2\,(1,0)\,R(t)^{n-1}(t,1)^{\top}.
 \]
 Since $\operatorname{tr}R=t+6$ and $\det R=9(1-t)$, Cayley--Hamilton gives the
 recurrence.
 
 For the zeros, $Q_m=S_{m+1}/(2t)$ satisfies $Q_0=1$, $Q_1=t+6$ and
-$Q_m=(t+6)Q_{m-1}-9(1-t)Q_{m-2}$, so
+$Q_m=(t+6)Q_{m-1}-9(1-t)Q_{m-2}$. Put
+$\phi(t)=(t+6)/(6\sqrt{1-t})$. Then
 \[
- Q_m(t)=\bigl(3\sqrt{1-t}\bigr)^m\,U_m\bigl(\phi(t)\bigr),\qquad
- \phi(t)=\frac{t+6}{6\sqrt{1-t}},
+ Q_m(t)=\bigl(3\sqrt{1-t}\bigr)^m\,U_m\bigl(\phi(t)\bigr),
 \]
 where $U_m$ is the Chebyshev polynomial of the second kind.  The map $\phi$
 is increasing from $(-\infty,0)$ onto $(-\infty,1)$, so the $m$ zeros
@@ -539,10 +546,14 @@ The \defin{iterated $3$-prism} is the product of a triangle and a path on
 $n+1$ vertices.  Contracting one end triangle to a single vertex gives the
 \defin{iterated $3$-wheel}.  Let $W_n$ and $P_n$ be half the genus polynomials
 of the $n$th wheel and of the prism on $n+1$ triangles.  Then $W_1=1+7x$,
-$P_1=1+19x+12x^2$, and $W_2=1+139x+1120x^2+468x^3$.  With $W_0=1/27$,
+$P_1=1+19x+12x^2$ and $W_2=1+139x+1120x^2+468x^3$.
+With $W_0=1/27$, we have for $n\geq3$
 \[
- W_n=(1+144x)W_{n-1}+54x(2-29x+306x^2)W_{n-2}-5832x^3(1-11x)W_{n-3}
- \qquad(n\geq3).
+  \begin{aligned}
+    W_n={}&(1+144x)W_{n-1}\\
+    &+54x(2-29x+306x^2)W_{n-2}\\
+    &-5832x^3(1-11x)W_{n-3}.
+  \end{aligned}
 \]
 Gross, Mansour, Tucker and Wang conjectured that every $W_n$ is real-rooted,
 and verified this for $n\leq220$ \cite{GrossMansourTuckerWang2016I}.
@@ -596,11 +607,14 @@ $\ell=1$.
 \begin{theorem}[Ahlberg--Alexandersson, \cite[Prop.~2 and Thm.~14]{AhlbergAlexandersson2026}]
 For a rigid tile,
 \[
- \sum_{n\geq0}P_{\mu,d,n}(t)x^n=\frac{1}{1-x(1+tx^\ell)^d},
- \qquad
- P_{\mu,d,n}(t)=\sum_{j\geq0}\binom{d(n-j\ell)}{j}t^j,
+  \sum_{n\geq0}P_{\mu,d,n}(t)x^n=\frac{1}{1-x(1+tx^\ell)^d}.
 \]
-and every $P_{\mu,d,n}(t)$ has only real nonpositive zeros.
+The coefficient of $x^n$ is
+\[
+  P_{\mu,d,n}(t)=\sum_{j\geq0}\binom{d(n-j\ell)}{j}t^j,
+\]
+where the binomial coefficient vanishes for $d(n-j\ell)<j$.
+Every $P_{\mu,d,n}(t)$ has only real nonpositive zeros.
 \end{theorem}
 
 For example, $P_{(h,1),2,3}(t)=1+4t+t^2$; for L-shaped tiles with $d=2$

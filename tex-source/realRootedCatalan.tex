@@ -8,11 +8,11 @@ polynomials,Dyck paths,Sturm sequences}
 
 \section[realRootedCatalan]{Catalan families}
 
-Catalan combinatorics is a rich source of \hyperref[realRootedPolynomial]{real-rooted} families:
-\hyperref[qtCatalan]{Dyck paths}, ballot sequences, Motzkin paths, and
-related objects.  Many examples below are \hyperref[sturmSequence]{Sturm
-sequences}, so consecutive polynomials interlace and every polynomial in the
-sequence is real-rooted.
+We count \hyperref[qtCatalan]{Dyck paths} by peaks, refine the count by
+occurrences of $NNE$, and compare these statistics with peaks on Catalan
+words. Many of the resulting families form \hyperref[sturmSequence]{Sturm
+sequences}. Each polynomial is \hyperref[realRootedPolynomial]{real-rooted},
+and consecutive polynomials interlace.
 Other examples use \hyperref[hadamardProduct]{Hadamard products},
 \hyperref[stablePolynomial]{stable-polynomial} refinements, or
 \hyperref[polyaFrequency]{Pólya frequency and total-positivity} methods.
@@ -25,31 +25,37 @@ For the broader context, see
 
 \begin{example*}[Narayana polynomials]\label{ex:narayanaSturm}
 
-Let $P_n(t)\coloneqq \sum_{\pi \in Dyck(n)} t^{peaks(\pi)}$,
-where $Dyck(n)$ is the set of Dyck paths of size $n$, and $peaks(\pi)$
-counts the number of peaks.  Equivalently, this counts descents in binary
-words with $n$ zeros and $n$ ones such that, in each prefix, there are at
-least as many zeros as ones; see \oeis{A001263}.
-A closed-form formula is
+Let $\operatorname{Dyck}(n)$ be the set of paths from $(0,0)$ to $(n,n)$
+with north and east steps that stay weakly above the diagonal. A peak
+is an occurrence of $NE$. Encoding north by $0$ and east by $1$ gives
+binary words with $n$ zeros and $n$ ones and at least as many zeros as
+ones in every prefix. Peaks then correspond to $01$.
+The peak polynomial
+\[
+  P_n(t)=\sum_{\pi\in\operatorname{Dyck}(n)}t^{\mathrm{peaks}(\pi)}
+\]
+has coefficients \oeis{A001263}. For $n\geq1$,
 \[
 P_n(t) = \frac{1}{n} \sum_{k=1}^n \binom{n}{k} \binom{n}{k-1} t^k.
 \]
-These satisfy the recursion (see \cite[Eq.~(2)]{Sulanke2002} and
-\cite[Eq.~(3.3)]{LiuWang2007})
+Starting with $P_1(t)=t$ and $P_2(t)=t(1+t)$, we can compute successive
+rows by the recurrence \cite[Eq.~(2)]{Sulanke2002} and
+\cite[Eq.~(3.3)]{LiuWang2007}
 \[
-(n+1) P_n(t) = (2n-1)(1+t)P_{n-1}(t) - (n-2)(1-t)^2 P_{n-2}(t),
+  \begin{aligned}
+    (n+1)P_n(t)={}&(2n-1)(1+t)P_{n-1}(t)\\
+    &-(n-2)(1-t)^2 P_{n-2}(t).
+  \end{aligned}
 \]
-with initial conditions $P_1(t)=t$, $P_2(t)=t(1+t)$, which is used to prove
-the interlacing property.
-
-Real-rootedness and the interlacing property were first proved in
-\cite{Branden2006}.
-See also \cite[Eq.~(31)]{Agapito2014}, where a different recursive formula,
-involving derivatives, is listed:
+Real-rootedness and interlacing were first proved in \cite{Branden2006}.
+A differential recurrence appears in \cite[Eq.~(31)]{Agapito2014}.
+Suppressing the argument $t$, we have
 \[
- (n+1)(n+2) P_{n+1}
- = t\bigl((1-t)^2 P''_{n} + 2(1+2n)(1-t)P'_{n}
- + (1+2n)(2+2n)P_n\bigr).
+  \begin{aligned}
+    (n+1)(n+2)P_{n+1}={}&t(1-t)^2 P''_n\\
+    &+2t(1+2n)(1-t)P'_n\\
+    &+t(1+2n)(2+2n)P_n.
+  \end{aligned}
 \]
 Another approach is given in \cite{KostovFinkelshteinShapiro2009}.
 In \hyperref[narayanaMatchingProof]{Narayana polynomials and matchings},
@@ -67,13 +73,12 @@ NN[n_] := NN[n] = Expand[
 )/(n + 1)];
 \end{lstlisting}
 
-The recurrence above gives
-a \hyperref[sturmSequence]{Sturm-sequence} proof; the differential recurrence
-can be handled by interlacing criteria for derivative recurrences; stable
-multivariate refinements give a \hyperref[stablePolynomial]{stability}
-proof; and the \hyperref[narayanaTransformations]{Narayana transformation}
-explains why the type $A$ and type $B$ Narayana bases preserve real roots on
-nonnegative coefficient cones.
+The three-term recurrence gives a \hyperref[sturmSequence]{Sturm-sequence}
+proof of real-rootedness. Other proofs use interlacing criteria for
+derivative recurrences or \hyperref[stablePolynomial]{stability} of
+multivariate refinements. The \hyperref[narayanaTransformations]{Narayana
+transformation} explains why the type $A$ and type $B$ Narayana bases
+preserve real roots on nonnegative coefficient cones.
 
 One can also prove real-rootedness by observing that the Narayana polynomials
 are a simple transformation of Jacobi polynomials, or Gegenbauer polynomials
@@ -110,15 +115,15 @@ Poupard and Kreweras polynomials \cite{ChapotonHan2020}.
 
 
 \begin{example*}[Type $B$ Narayana polynomials]
-The type $B$ Narayana polynomials can be defined as
+Write $B_n(t)$ for the type $B$ Narayana polynomial
 \[
-P_n(t) = \sum_{k=0}^n \binom{n}{k}^2 t^k.
+  B_n(t)=\sum_{k=0}^n\binom{n}{k}^2 t^k.
 \]
-Their coefficients form \oeis{A008459}.
-Since these are produced by the \hyperref[hadamardProductDefinition]{Hadamard product} of $(1+t)^n$ with itself, it
-follows that the $P_n(t)$ are also real-rooted.
+The coefficients form \oeis{A008459}. We obtain $B_n(t)$ by taking the
+\hyperref[hadamardProductDefinition]{Hadamard product} of $(1+t)^n$ with
+itself, so $B_n(t)$ is real-rooted.
 See the \hyperref[hadamardProduct]{Hadamard product subsection} for a general statement.
-They also occur as the type $B$ endpoint of the
+These polynomials also occur as the type $B$ endpoint of the
 \hyperref[narayanaTransformations]{Narayana transformation} discussed on the
 main real-rootedness page.
 \end{example*}
@@ -134,25 +139,27 @@ are \hyperref[gammaPositivePolynomial]{gamma-positive} after palindromic normali
 The $t$-monotone Hurwitz numbers $H^t_{g,n}(\mu_1,\dotsc,\mu_n)$ of
 \name{Xavier Coulter}, \name{Norman Do} and \name{Ellena Moskovsky} are
 defined with the \hyperref[conjMonotoneHurwitz]{open problem}; for
-$(g,n)=(0,1)$ they are the classical Narayana polynomials.  Let
-$B_m(t)=\sum_{k=0}^m\binom{m}{k}^2t^k$ be the type $B$ Narayana polynomials
-above, with $B_0=1$.  For $\mu_1,\mu_2\geq1$,
+$(g,n)=(0,1)$ they are the classical Narayana polynomials.
+For $\mu_1,\mu_2\geq1$ let $s=\mu_1+\mu_2$ and $H=H^t_{0,2}(\mu_1,\mu_2)$.
+In terms of the type $B$ polynomials above, with $B_0=1$, we have
 \[
-  2(\mu_1+\mu_2)\,H^t_{0,2}(\mu_1,\mu_2)
-  = B_{\mu_1}(t)B_{\mu_2}(t)-(1-t)^2B_{\mu_1-1}(t)B_{\mu_2-1}(t).
+  \begin{aligned}
+    2sH={}&B_{\mu_1}(t)B_{\mu_2}(t)\\
+    &-(1-t)^2 B_{\mu_1-1}(t)B_{\mu_2-1}(t).
+  \end{aligned}
 \]
 For example, $H^t_{0,2}(1,1)=t$, $H^t_{0,2}(2,1)=t+t^2$ and
 $H^t_{0,2}(2,2)=t+\tfrac52t^2+t^3$.
-Since $B_m(t)=(1-t)^mP_m(x)$ with $x=(1+t)/(1-t)$ and $P_m$ the Legendre
-polynomial,
+Let $L_m$ be the Legendre polynomial of degree $m$ and put
+$x=(1+t)/(1-t)$. Substituting $B_m(t)=(1-t)^mL_m(x)$ gives
 \[
-  2(\mu_1+\mu_2)\,H^t_{0,2}(\mu_1,\mu_2)
-  =(1-t)^{\mu_1+\mu_2}\bigl(P_{\mu_1}(x)P_{\mu_2}(x)-P_{\mu_1-1}(x)P_{\mu_2-1}(x)\bigr).
+  \frac{2sH}{(1-t)^s}
+  =L_{\mu_1}(x)L_{\mu_2}(x)-L_{\mu_1-1}(x)L_{\mu_2-1}(x).
 \]
 
-\name{Khaled Abdelli} proved that $H^t_{0,2}(\mu_1,\mu_2)$ is a simple zero
-at $t=0$ times a polynomial with $\mu_1+\mu_2-2$ simple negative zeros, and
-that the negative zeros of $H^t_{0,2}(\mu_1,\mu_2)$ and
+\name{Khaled Abdelli} proved that $H$ has a simple zero at $t=0$ and
+$\mu_1+\mu_2-2$ simple negative zeros. The negative zeros of
+$H^t_{0,2}(\mu_1,\mu_2)$ and
 $H^t_{0,2}(\mu_1+1,\mu_2)$ strictly interlace
 \cite{Abdelli2026MonotoneHurwitz}.  By symmetry the same holds when $\mu_2$
 is increased, so both parts of the conjecture hold for $(g,n)=(0,2)$.
@@ -160,13 +167,13 @@ is increased, so both parts of the conjecture hold for $(g,n)=(0,2)$.
 The map $t\mapsto x$ sends $(-\infty,0)$ increasingly onto $(-1,1)$.  Let
 \[
   U_{\mu_1,\mu_2}(x)\coloneqq
-  \frac{P_{\mu_1-1}(x)P_{\mu_2-1}(x)-P_{\mu_1}(x)P_{\mu_2}(x)}{1-x^2},
+  \frac{L_{\mu_1-1}(x)L_{\mu_2-1}(x)-L_{\mu_1}(x)L_{\mu_2}(x)}{1-x^2},
 \]
 a polynomial of degree $\mu_1+\mu_2-2$.  The Christoffel--Darboux formula and Turán's inequality
-$P_{m+1}(x)^2>P_m(x)P_{m+2}(x)$ on $(-1,1)$ show that
+$L_{m+1}(x)^2>L_m(x)L_{m+2}(x)$ on $(-1,1)$ show that
 $U_{\mu_1+1,\mu_2}$ and the derivative $U'_{\mu_1,\mu_2}$ have opposite
 signs at every zero of $U_{\mu_1,\mu_2}$ in $(-1,1)$.  Induction on $\mu_1$,
-starting from $U_{1,\mu_2}=P'_{\mu_2}/\mu_2$, then places one zero of
+starting from $U_{1,\mu_2}=L'_{\mu_2}/\mu_2$, then places one zero of
 $U_{\mu_1+1,\mu_2}$ between consecutive zeros of $U_{\mu_1,\mu_2}$ and one
 beyond each end.  The closed form comes from the topological recursion for
 these numbers; the argument from the closed form onwards is
@@ -220,46 +227,34 @@ $P_n(1)=1,2,6,20,72,272,\dotsc$ are \oeis{A071356}.
 
 \begin{example*}[NNE instances in Dyck paths with fixed number of peaks]
 
-In \cite{WangZhang2024}, the authors consider the polynomials
+To refine the peak count, we also count occurrences of $NNE$,
+that is, peaks preceded by a north step. Write $w_{n,k,m}$ for the
+number of Dyck paths of semilength $n$ with $k$ peaks and $m$
+occurrences of $NNE$, and put
 \[
- W_{n,k}(t) \coloneqq
- [x^k] \sum_{\pi \in Dyck(n)}
- x^{\mathrm{peaks}(\pi)} t^{\mathrm{nne}(\pi)},
+  W_{n,k}(t)=\sum_{m\geq0}w_{n,k,m}t^m.
 \]
-where $\mathrm{nne}(\pi)$ counts the number of North-North-East instances in
-the path.
-The authors show that $\{ W_{n,k}(t) \}_{n \geq k}$ for fixed $k$ form a
-\hyperref[sturmSequence]{Sturm sequence}, and that
-$\{ W_{n,k}(t) \}_{1\leq k \leq n}$ is \hyperref[sturmSequence]{Sturm-unimodal}.
-
-The generalization to \hyperref[fussCatalanNNERealRooted]{Fuss--Catalan paths}
-is real-rooted as well, and has the same zeros.
-
-
-The following formula appears in
-\cite{BonaDimitrovLabelleLiPappeVindasMelendezZhuang2025}.
-
-Let $w_{n,k,m}$ be the number of Dyck paths of size $n$, with $k$
-instances of $NE$ and $m$ instances of $NNE$.  Then the polynomials defined via
+Thus $W_{n,k}(1)=[t^k]P_n(t)$ for the classical Narayana polynomial.
+For $1\leq k<n$, \cite{BonaDimitrovLabelleLiPappeVindasMelendezZhuang2025}
+gives the real-rooted polynomial
 \[
-W_{n,k}(t) =
-\sum_{m\geq 0} w_{n,k,m}t^m =
+W_{n,k}(t)=
 \frac{1}{k} \binom{n}{k-1}
 \sum_{m=1}^{\min(k,n-k)}
   \binom{n-k-1}{m-1}\binom{k}{m} t^m
 \]
-are real-rooted.  The formula above is valid for $n \gt k$, and for
-$n \leq k$ the polynomials are constant.
-The authors conjectured that for fixed $k$, $\{W_{n,k}\}_{n\geq k}$ form a
+and $W_{n,n}(t)=1$. For $k>n$ we have $W_{n,k}(t)=0$.
+Summing over $k$ gives the distribution of $NNE$
+on Dyck paths, the triangle \oeis{A091156}.
+
+The authors conjectured that for fixed $k$, $\{W_{n,k}\}_{n\geq k}$ is a
 \hyperref[sturmSequence]{Sturm sequence}, and that for fixed $n$,
-$\{W_{n,k}\}_{1 \leq k\leq n}$ is
-\hyperref[sturmSequence]{Sturm-unimodal}.
-These conjectures were later proved in \cite{WangZhang2024}.
-Summing over $k$ gives the distribution of $NNE$ on Dyck paths,
-the triangle \oeis{A091156}.
-They find a two-term recurrence involving \(W_{n-1,k}(t)\).  Alternatively,
-\(W_{n,k}(t)\) can be expressed in terms of \(W_{n,k-1}(t)\) and its
-derivative.
+$\{W_{n,k}\}_{1\leq k\leq n}$ is
+\hyperref[sturmSequence]{Sturm-unimodal}. Both conjectures were proved
+in \cite{WangZhang2024}. One recurrence uses $W_{n-1,k}(t)$. Another
+uses $W_{n,k-1}(t)$ and its derivative. The
+\hyperref[fussCatalanNNERealRooted]{Fuss--Catalan generalization} has
+the same zeros.
 \end{example*}
 
 
@@ -277,14 +272,18 @@ the polynomials for $k=1,\dotsc,5$ are $t$, $10t+10t^2$, $45t+45t^2$, $120t$
 and $42$.  Real-rootedness was conjectured by Alexandersson in 2023.
 
 \begin{theorem}[\name{Ryan Halper}, 2026, \cite{Halper2026FussCatalan}]
-For $m\geq1$ and $1\leq k\leq n$,
+For $1\leq k<n$ put
 \[
-  W^{(m)}_{n,k}(t)=\frac{1}{k}\binom{mn}{k-1}C_{n,k}(t)
-  =\binom{mn}{k-1}\binom{n}{k-1}^{-1}W_{n,k}(t),
-  \qquad
   C_{n,k}(t)\coloneqq\sum_{j\geq1}\binom{k}{j}\binom{n-k-1}{j-1}t^j,
 \]
-with $C_{n,n}(t)=1$.  In particular, every $W^{(m)}_{n,k}(t)$ is real-rooted.
+and put $C_{n,n}(t)=1$. For $m\geq1$ and $1\leq k\leq n$,
+\[
+  \begin{aligned}
+    W^{(m)}_{n,k}(t)&=\frac{1}{k}\binom{mn}{k-1}C_{n,k}(t)\\
+    &=\frac{\binom{mn}{k-1}}{\binom{n}{k-1}}W_{n,k}(t).
+  \end{aligned}
+\]
+In particular, every $W^{(m)}_{n,k}(t)$ is real-rooted.
 \end{theorem}
 
 \begin{proof}
@@ -364,9 +363,10 @@ real-rooted.
 \begin{example*}[Peaks on Catalan words]
 \label{catalanWordPeaksRealRooted}
 A \defin{Catalan word}\label{catalanWordDefinition} of length $n$ is a word
-$w$ with $w_1=0$ and $0\leq w_{i+1}\leq w_i+1$.  These are the area
-sequences of Dyck paths, that is, the increasing
-\hyperref[parkingFunctionDefinition]{parking functions} shifted down by one.
+$w$ with $w_1=0$ and $0\leq w_{i+1}\leq w_i+1$. These are the area
+sequences of Dyck paths. The corresponding weakly increasing
+\hyperref[parkingFunctionDefinition]{parking function} is given by
+$p_i=i-w_i$.
 A \defin{peak} of $w=w_1\dotsm w_n$ is an index $1\lt i\lt n$ with
 $w_{i-1}\lt w_i\gt w_{i+1}$, and $\operatorname{pk}(w)$ is the number of peaks.
 
@@ -418,11 +418,13 @@ n & C_n(t) \\
 \bottomrule
 \end{array}
 \]
-By contrast, descents on Catalan words give
-$\sum_k\binom{n-1}{2k}2^{n-1-2k}\mathrm{Cat}_kt^k$, a rescaled
-\hyperref[gammaPolynomial]{gamma-polynomial} of the
+Counting descents on Catalan words gives the polynomial
+\[
+  \sum_k\binom{n-1}{2k}2^{n-1-2k}\mathrm{Cat}_kt^k.
+\]
+It is a rescaled \hyperref[gammaPolynomial]{gamma polynomial} of the
 \hyperref[classicalNarayanaPolynomialsRealRooted]{Narayana polynomial},
-which is therefore real-rooted.
+so it too is real-rooted.
 \end{example*}
 
 
@@ -430,17 +432,19 @@ which is therefore real-rooted.
 
 \begin{example*}[Motzkin polynomials]
 
-The noncrossing \hyperref[matchingPolynomial]{matching polynomial} of the complete
-graph $K_n$ is the Motzkin polynomial, see \oeis{A055151}.
-These polynomials satisfy the recursion
+The Motzkin polynomial $M_n(x)$ counts noncrossing matchings of $K_n$
+by number of edges, including the empty matching. See
+\hyperref[matchingPolynomial]{matching polynomials} and \oeis{A055151}.
+Starting with $M_1(x)=1$ and $M_2(x)=x+1$, we have
 \[
- (n+2)M_n(x)
- = (2n+1)M_{n-1}(x) - (n-1)(1-4x)M_{n-2}(x),
- \qquad M_1(x)=1,\quad M_2(x)=x+1.
+  \begin{aligned}
+    (n+2)M_n(x)={}&(2n+1)M_{n-1}(x)\\
+    &-(n-1)(1-4x)M_{n-2}(x).
+  \end{aligned}
 \]
-Using the methods in \cite[Sec.~3]{Wagner1992},
-one can use induction to show that the roots of $M_{n-1}(x)$ interlace those
-of $M_{n}(x)$.  In particular, these polynomials are real-rooted.
+The methods of \cite[Sec.~3]{Wagner1992} give an inductive proof that
+$M_{n-1}(x)$ interlaces $M_n(x)$. In particular, these polynomials
+are real-rooted.
 
 % M[1] = 1;
 % M[2] = 1 + x;

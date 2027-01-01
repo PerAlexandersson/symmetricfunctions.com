@@ -16,34 +16,33 @@ For pentadiagonal and Hessenberg Toeplitz matrices we also ask when
 
 \subsection[recurrenceZeroLimitSets]{Limit sets and characteristic roots}
 
-For a sequence of nonzero polynomials $P_n(x)$, its \defin{zero limit set} is
+For a sequence of nonzero polynomials $P_n(x)$, a point $x\in\setC$
+belongs to the \defin{zero limit set} $\mathcal L(P)$ if there are
+indices $n_j$ and zeros $x_j$ such that
 \[
- \mathcal L(P)=\{x\in\setC:
-   x_j\to x,\ P_{n_j}(x_j)=0,\ n_j\to\infty
-   \text{ for some sequences }(x_j),(n_j)\}.
+  n_j\to\infty,\qquad P_{n_j}(x_j)=0,\qquad x_j\to x.
 \]
-A finite-order recurrence whose coefficients are independent of $n$
+A finite-order linear recurrence with coefficients independent of $n$
 has a generating function rational in the index variable $u$.
-After canceling common factors, suppose its poles are simple on a parameter
-domain. Partial fractions then give, for all sufficiently large $n$,
+After canceling common factors, suppose its poles are simple on a
+parameter domain. Partial fractions then give, for all sufficiently
+large $n$,
 \[
- P_n(x)=\sum_i a_i(x)\lambda_i(x)^n,
+  P_n(x)=\sum_i a_i(x)\lambda_i(x)^n,
 \]
-where $\lambda_i(x)$ are reciprocals of the poles.
-The amplitudes $a_i$ depend on the initial conditions, and zeros
-accumulate both where dominant moduli $|\lambda_i|$ tie and where a
-dominant amplitude vanishes.
+where the $\lambda_i(x)$ are reciprocals of the poles. The initial
+conditions determine the amplitudes $a_i$. Under the hypotheses below
+we look for ties among the largest moduli $|\lambda_i|$ and for zeros
+of the amplitude of a unique dominant term.
 For the algebraic construction, including repeated poles, see the
 \hyperref[recurrenceSpectralModel]{spectral expansion of a recurrence}.
 
 \section[toeplitzBkw]{Beraha--Kahane--Weiss and limiting zeros}
 
-The characteristic roots of a linear recurrence also control where zeros accumulate as
-$n\to\infty$. This is the content of the Beraha--Kahane--Weiss theorem
-\cite{Beraha75limits}, also used in the
-\hyperref[berahaKahaneWeiss]{transfer-matrix setting}.
-We now let $x$ be complex and work on a domain where the characteristic roots
-and amplitudes are single-valued analytic functions.
+The Beraha--Kahane--Weiss theorem \cite{Beraha75limits} also appears in
+the \hyperref[berahaKahaneWeiss]{transfer-matrix setting}. We use its
+analytic form and work on a domain where the characteristic roots and
+amplitudes are single-valued.
 
 \begin{theorem}[Beraha--Kahane--Weiss, analytic form]
 \label{toeplitzBkwTheorem}
@@ -71,8 +70,10 @@ unit-modulus ratios is imposed on branches that are dominant on a set
 with nonempty interior.
 
 \begin{example}
-For $P_n(x)=1+x^n+(x+1)^n$, all amplitudes equal $1$, so there are no
-isolated limits arising from amplitude zeros. The limiting set is
+Consider the \hyperref[recurrenceTradeoffExample]{recurrence example}
+$P_n(x)=1+x^n+(x+1)^n$. All three amplitudes equal $1$, so only ties
+for the largest of $1$, $|x|$ and $|x+1|$ contribute to $\mathcal L(P)$.
+The three possible ties give the union
 \begin{align*}
  &\{x:|x|=1,\ |x+1|\leq1\}\\
  {}\cup{}&\{x:|x+1|=1,\ |x|\leq1\}\\
@@ -83,9 +84,9 @@ The first two sets are circular arcs. The third consists of the two rays
  \operatorname{Re}x=-\tfrac12,\qquad
  |\operatorname{Im}x|\geq\tfrac{\sqrt3}{2}.
 \]
-All three branches meet at $(-1\pm i\sqrt3)/2$. These equations follow by
-comparing the moduli of $1,x,x+1$. In particular, the nonreal limiting points
-force nonreal zeros for all sufficiently large $n$.
+All three branches meet at $(-1\pm i\sqrt3)/2$. Taking a small
+neighborhood of a nonreal point of the limit set disjoint from the
+real axis shows that $P_n$ has nonreal zeros for all sufficiently large $n$.
 The figure shows the limiting set together with the $30$ zeros of $P_{30}$;
 the labels $1$, $x^n$ and $(x+1)^n$ name the dominant term in each region.
 \begin{figure}
@@ -93,9 +94,10 @@ the labels $1$, $x^n$ and $(x+1)^n$ name the dominant term in each region.
 \end{figure}
 \end{example}
 
-The \hyperref[firstDerivativeCriterion]{derivative-recurrence criterion} uses the values and logarithmic
-derivatives of the characteristic roots; BKW uses their relative moduli.
-Both depend on the amplitudes, which are determined by the initial polynomials.
+The \hyperref[firstDerivativeCriterion]{derivative-recurrence criterion}
+uses the values and logarithmic derivatives of the characteristic roots.
+The Beraha--Kahane--Weiss theorem (BKW) compares their moduli. Both
+criteria depend on the amplitudes.
 
 For repeated poles the amplitudes $a_i(n,x)$ depend polynomially on $n$,
 so the displayed theorem does not apply directly. A common scalar factor
@@ -210,14 +212,15 @@ coefficients require additional asymptotic hypotheses.
 
 \section[toeplitzMinors]{Toeplitz determinants and minors}
 
-For a Laurent polynomial $b(z)=\sum_{k=-r}^s b_kz^k$, where
-$r,s\geq1$ and $b_{-r}b_s\ne0$, the \defin{Toeplitz sections} are
+Let $b(z)=\sum_{k=-r}^s b_kz^k$ be a Laurent polynomial with
+$r,s\geq1$ and $b_{-r}b_s\ne0$. Taking $b_k=0$ outside this range,
+we form the \defin{Toeplitz sections}
 \[
- T_n(b)=(b_{i-j})_{i,j=1}^n,\qquad
- P_n(t)=\det(tI-T_n(b)),\qquad P_0=1.
+  T_n(b)=(b_{i-j})_{i,j=1}^n.
 \]
-The Laurent polynomial $b$ is the \defin{symbol}.
-A \defin{Toeplitz minor} is the determinant of a square submatrix obtained
+We call $b$ the \defin{symbol}. Write $P_n(t)=\det(tI-T_n(b))$
+for the characteristic polynomial and put $P_0=1$.
+A \defin{Toeplitz minor} is the determinant of a submatrix obtained
 by selecting equally many rows and columns.
 
 \subsection[toeplitzSchurMinors]{Schur functions as minors}
@@ -225,10 +228,12 @@ by selecting equally many rows and columns.
 Let $h_m=\completeH_m(\xvec)$ be the complete homogeneous symmetric function,
 with $h_0=1$ and $h_m=0$ for $m<0$.
 For increasing nonnegative row indices $i_1<\dotsb<i_k$ and column indices
-$j_1<\dotsb<j_k$ with $i_\ell\geq j_\ell$, put
+$j_1<\dotsb<j_k$ with $i_\ell\geq j_\ell$, define for $1\leq p\leq k$
 \[
- \lambda_p=i_{k+1-p}+p-k,\qquad
- \mu_p=j_{k+1-p}+p-k\qquad(1\leq p\leq k).
+  \begin{aligned}
+    \lambda_p&=i_{k+1-p}+p-k,\\
+    \mu_p&=j_{k+1-p}+p-k.
+  \end{aligned}
 \]
 These are partitions with $\mu\subseteq\lambda$, and the
 \hyperref[skewJacobiTrudi]{skew Jacobi--Trudi identity} gives
@@ -237,7 +242,8 @@ These are partitions with $\mu\subseteq\lambda$, and the
 \]
 Indeed, reversing both index orders gives the matrix
 $(h_{\lambda_p-\mu_q-p+q})$ and leaves its determinant unchanged.
-If some $i_\ell<j_\ell$, the lower-triangular zero pattern makes the minor zero.
+If $i_\ell<j_\ell$, the first $\ell$ rows have nonzero entries only
+in the first $\ell-1$ columns, so the minor vanishes.
 The dual identity gives analogous formulas with elementary symmetric functions.
 
 Nonnegative specializations therefore give
@@ -259,11 +265,13 @@ see \cite{Alexandersson2012Toeplitz}.
 
 \subsection[toeplitzSchmidtSpitzer]{The Schmidt--Spitzer theorem}
 
-The \defin{limiting spectrum} is
+A point $t\in\setC$ belongs to the \defin{limiting spectrum} $\Lambda(b)$
+if
 \[
- \Lambda(b)=\{t\in\setC:\lim_{n\to\infty}
- \operatorname{dist}(t,\operatorname{spec}T_n(b))=0\}.
+  \operatorname{dist}(t,\operatorname{spec}T_n(b))\to0
+  \qquad(n\to\infty).
 \]
+Here the distance must tend to zero along the full sequence of sections.
 \begin{theorem}[Schmidt--Spitzer, \cite{SchmidtSpitzer1960}]
 For the banded symbol $b(z)=\sum_{k=-r}^s b_kz^k$ with
 $r,s\geq1$ and $b_{-r}b_s\ne0$, order the $r+s$ roots of
@@ -285,11 +293,16 @@ for the balanced pentadiagonal case.
 \subsection[toeplitzRealLimitQuestion]{Real limiting spectra and finite spectra}
 
 For real coefficients, \name{Boris Shapiro} and \name{František Štampach}
-\cite{ShapiroStampach2019,ShapiroStampach2023Correction} considered three conditions:
-all finite spectra are real; $\Lambda(b)\subseteq\setR$; and
-$b^{-1}(\setR)$ contains a Jordan curve surrounding $0$.
+\cite{ShapiroStampach2019,ShapiroStampach2023Correction} considered the
+following conditions.
+\begin{enumerate}
+\item Every finite section has real spectrum.
+\item $\Lambda(b)\subseteq\setR$.
+\item $b^{-1}(\setR)$ contains a Jordan curve surrounding $0$.
+\end{enumerate}
 The first implies the second, and the second implies the third.
-The claimed converse involving the Jordan curve was withdrawn in the correction.
+The authors withdrew the claimed converse involving the Jordan curve
+in their correction.
 \name{Fabian Rohner} and \name{Clemens Thalhammer}
 \cite[Thm.~1.3]{RohnerThalhammer2026} disprove even the implication from
 the Jordan-curve condition to a real limiting spectrum, using the real symbol
@@ -328,13 +341,15 @@ For this symbol the following conditions are equivalent:
 \end{proposition}
 
 \begin{proof*}
-The first two implications follow from the definition of $\Lambda(b)$.
-If $A=B$, every section is real symmetric. Assume henceforth that $A\ne B$.
-We first show that a nonreal critical point $w$ gives a nonreal point
-$b(w)\in\Lambda(b)$. Put
+The implications from (1) to (2) and from (2) to (3) follow directly.
+If $A=B$, every section is real symmetric. Assume henceforth that
+$A\ne B$. To prove that (3) implies (4), we first show that a nonreal
+critical point $w$ gives a nonreal point $b(w)\in\Lambda(b)$. Put
 \[
- q_t(z)=z^4+Az^3-tz^2+Bz+1,\qquad
- g(z)=z^3b'(z)=2z^4+Az^3-Bz-2.
+  \begin{aligned}
+    q_t(z)&=z^4+Az^3-tz^2+Bz+1,\\
+    g(z)&=z^3b'(z)=2z^4+Az^3-Bz-2.
+  \end{aligned}
 \]
 If $t=b(w)$ were real, the double root $w$ of $q_t$ would imply
 $q_t(z)=(z-w)^2(z-\bar w)^2$. Its constant coefficient gives $|w|=1$,
@@ -435,8 +450,9 @@ Thus the amplitudes are nonzero away from collisions of the symbol roots.
 The characteristic polynomial is
 \begin{align*}
  D(u)&=\prod_{i<j}(u+z_i z_j)\\
- &=u^6-tu^5+(AB-1)u^4+(2t+A^2+B^2)u^3\\
- &\qquad +(AB-1)u^2-tu+1.
+ &=u^6-tu^5+(AB-1)u^4\\
+ &\quad +(2t+A^2+B^2)u^3\\
+ &\quad +(AB-1)u^2-tu+1.
 \end{align*}
 Equivalently, summing the expansion gives
 \[
@@ -447,7 +463,8 @@ In particular, $D$ specifies an order-six recurrence for $n\geq6$,
 with initial polynomials determined by this generating function;
 special parameters can reduce the minimal order.
 
-Since $z_1z_2z_3z_4=1$, complementary pairs of rates multiply to $1$.
+Since $z_1z_2z_3z_4=1$, the characteristic roots indexed by
+complementary pairs multiply to $1$.
 Writing $v=u+u^{-1}$ reduces $D(u)=0$ to
 \[
  (v^2-4)(v-t)+ABv+A^2+B^2=0.
@@ -472,20 +489,26 @@ shows that a real limiting spectrum forces every $P_n$ to be \hyperref[realRoote
 
 \section[toeplitzHessenberg]{Five-term Hessenberg recurrences}
 
-Consider
+Let $\alpha,\beta,\gamma\in\setR$ with $\gamma\ne0$. Set $P_0=1$
+and $P_{-1}=P_{-2}=P_{-3}=0$. For $n\geq1$, consider
 \[
- P_n(t)=tP_{n-1}(t)+\alpha P_{n-2}(t)+\beta P_{n-3}(t)+\gamma P_{n-4}(t),
- \qquad P_0=1,\quad P_{-1}=P_{-2}=P_{-3}=0,
+  \begin{aligned}
+    P_n(t)={}&tP_{n-1}(t)+\alpha P_{n-2}(t)\\
+    &+\beta P_{n-3}(t)+\gamma P_{n-4}(t).
+  \end{aligned}
 \]
-where $\alpha,\beta,\gamma\in\setR$ and $\gamma\ne0$.
 These are characteristic polynomials of the Toeplitz sections with symbol
 \[
- b(z)=-z^{-1}+\alpha z-\beta z^2+\gamma z^3,\qquad
- G(z)=z^2b'(z)=3\gamma z^4-2\beta z^3+\alpha z^2+1.
+  b(z)=-z^{-1}+\alpha z-\beta z^2+\gamma z^3.
 \]
-The matrix is \defin{lower Hessenberg}: entries above the first
-superdiagonal vanish. It has one upper and three lower diagonals, unlike the
+The matrix is \defin{lower Hessenberg}, meaning that all entries above
+the first superdiagonal vanish. Here we have one upper and three lower
+diagonals, compared with two of each in the
 \hyperref[toeplitzPentadiagonal]{balanced pentadiagonal case}.
+To study the critical points of $b$, put
+\[
+  G(z)=z^2b'(z)=3\gamma z^4-2\beta z^3+\alpha z^2+1.
+\]
 
 \begin{theorem}[Sufficiency in \cite[Thm.~5]{Ndikubwayo2022Toeplitz}]
 Every $P_n$ is \hyperref[realRootedPolynomial]{real-rooted} if either of the following holds:
@@ -494,8 +517,10 @@ Every $P_n$ is \hyperref[realRootedPolynomial]{real-rooted} if either of the fol
 \item[(b)] $G$ has two distinct real roots of opposite signs and a nonreal
 conjugate pair, and
 \[
- 24\alpha\gamma-5\beta^2\geq0,\qquad
- 64\gamma^3+(4\alpha\gamma-\beta^2)^2\geq0.
+  \begin{aligned}
+    24\alpha\gamma-5\beta^2&\geq0,\\
+    64\gamma^3+(4\alpha\gamma-\beta^2)^2&\geq0.
+  \end{aligned}
 \]
 \end{enumerate}
 \end{theorem}
@@ -508,9 +533,10 @@ earlier preprint states a different inequality.
 
 \subsection[toeplitzRealCriticalHessenberg]{Four real critical points}
 
-We first prove case (a). Replacing $z$ by $-z$ gives the equivalent symbol
+We first prove case (a). Put $a=-\alpha$ and $d=-\beta$.
+Replacing $z$ by $-z$ gives the equivalent symbol
 \[
- f(z)=z^{-1}+az+dz^2-\gamma z^3,\qquad a=-\alpha,\quad d=-\beta.
+  f(z)=z^{-1}+az+dz^2-\gamma z^3.
 \]
 
 \begin{proof*}[The case $\gamma<0$]
@@ -597,9 +623,10 @@ They have opposite signs. In fact both lie outside $[-r,r]$, since
 Write them as $s>r$ and $\ell<-r$, and put
 $\eta=r/s\in(0,1)$, $\zeta=r/\ell\in(-1,0)$.
 
-The map $\theta\mapsto t(\theta)$ is continuous and injective:
-the quartic at a fixed real $t$ has just one nonreal conjugate pair,
-which uniquely determines $\theta\in(0,\pi)$. Thus it is strictly monotone.
+The map $\theta\mapsto t(\theta)$ is continuous. Each value in its
+image determines a quartic with just one nonreal conjugate pair, hence
+a unique angle $\theta\in(0,\pi)$. Thus the map is injective and
+strictly monotone.
 
 It remains to count finite-size zeros. Define
 \[
@@ -724,11 +751,11 @@ For the error bound, the absolute product of the two cross-pair differences
 at $\rho e^{i\phi}$ equals $|A|$; its within-pair difference has
 absolute value $2\rho\sin\phi$. The last inequality uses $\sin\phi\geq\rho\sin\theta$.
 
-The function $\psi$ extends continuously to $[0,\pi]$, with
-$\psi(0)=0$ and $\psi(\pi)=\pi$. At the first endpoint its real
-part is $1+\rho^2-2\rho y>0$, and at the second it is
-$-1-\rho^2-2\rho y<0$. Hence the continuous phase
-$(n+2)\theta-\psi$ runs from $0$ to $(n+1)\pi$.
+The function $\psi$ extends continuously to $[0,\pi]$. The complex
+number whose argument defines $\psi$ has zero imaginary part at both
+endpoints. Its real part is $1+\rho^2-2\rho y>0$ at $0$ and
+$-1-\rho^2-2\rho y<0$ at $\pi$. Thus $\psi(0)=0$ and $\psi(\pi)=\pi$,
+so the continuous phase $(n+2)\theta-\psi$ runs from $0$ to $(n+1)\pi$.
 We can select successively ordered angles where it equals
 $(k+1/2)\pi$, for $k=0,\dotsc,n$. At these angles the residue estimate, with
 $\rho<1$, shows that $Q_n(t(\theta))$ has sign $(-1)^k$.
