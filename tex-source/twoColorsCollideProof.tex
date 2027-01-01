@@ -1,0 +1,121 @@
+\metatitle{Two colors collide — a short proof of Stanley--Stembridge}
+\metadescription{A divided difference gives a short proof of elementary positivity for unit interval graphs and hence, by Guay-Paquet's reduction, the Stanley--Stembridge theorem.}
+\metakeywords{Stanley--Stembridge conjecture,chromatic symmetric functions,unit interval graphs,elementary positivity}
+
+\section[twoColorsCollideProof]{Two colors collide}
+
+We give each color a parameter. When the parameters are one unit apart,
+we can read off the elementary coefficients. To see why this works,
+we let two parameters collide.
+
+\begin{theorem}
+Direct each edge of a finite simple graph $G$ in one or both directions.
+Suppose the in-neighbors of each vertex form a clique, and so do its
+out-neighbors. Then the \hyperref[chromaticSymmetricFunction]{chromatic
+symmetric function} $\chrom_G$ is
+\hyperref[chromaticEPositive]{$\elementaryE$-positive}.
+\end{theorem}
+
+The \hyperref[stanleyStembridgeConjecture]{Stanley--Stembridge conjecture}
+asserts this positivity for incomparability graphs of
+\hyperref[threePlusOneFreePoset]{$(3+1)$-free posets}.
+\name{Tatsuyuki Hikita} gave the first proof \cite{Hikita2024x}.
+For our proof we use the reduction of \name{Mathieu Guay-Paquet}
+\cite[Thm.~5.1]{GuayPaquet2013} to
+\hyperref[unitIntervalGraph]{unit interval graphs}.
+
+Order the unit intervals by left endpoint, breaking ties arbitrarily,
+and direct each edge from the earlier interval to the later one.
+The in-neighbors of an interval all contain its left endpoint,
+and the out-neighbors all contain its right endpoint.
+
+\subsection[twoColorsConsecutive]{One unit apart}
+
+Give colors $1,\dotsc,N$ parameters $t_1,\dotsc,t_N$, where $N\geq n=|V(G)|$.
+In the usual coloring sum, give each arc from color $i$ to color $j$
+the extra weight
+\[
+ f_{ij}=\frac{t_j-t_i}{t_j-t_i-s}.
+\]
+Call the sum $P_G$. Since $f_{ii}=0$, we may sum over all colorings.
+At $s=0$ we recover $\chrom_G$.
+
+For color multiplicities $a=(a_1,\dotsc,a_N)$ put
+\[
+ B_a(G)=\frac{[x^a]P_G}{\prod_{i\ne j} f_{ij}^{\min(a_i,a_j)}}.
+\]
+In a \hyperref[properColoring]{proper coloring}, the arcs from $i$ to $j$
+form a matching. Two heads sharing a tail must have different colors,
+as must two tails sharing a head. Thus if there are $r$ arcs from $i$ to $j$,
+the ordered pair contributes $\min(a_i,a_j)-r$ copies of $1/f_{ij}$ to
+the coloring's weight in $B_a$.
+
+For a \hyperref[partitionDefinition]{partition} $\lambda\vdash n$ padded
+with zeros, let $b_\lambda(G)$ be $B_\lambda(G)$ at $s=1$, $t_i=i$.
+After cancellation every factor is
+\[
+ \frac{1}{f_{ij}}=\frac{j-i-1}{j-i}\geq 0.
+\]
+At $j=i+1$ this factor vanishes. Since $\lambda_i\geq\lambda_{i+1}$,
+a coloring survives precisely when every vertex of color $i+1$ receives
+an arc from color $i$, for every $i$.
+
+Consider the disjoint union $K_\mu$ of cliques of sizes $\mu_1,\mu_2,\dotsc$,
+with every edge directed both ways. Each clique must use an initial
+segment of the colors. These segments are nested, so every matching is
+full and the color multiplicities form the
+\hyperref[conjugatePartition]{conjugate partition} $\mu'$.
+Permuting colors within each clique gives
+\[
+ \begin{aligned}
+ b_\lambda(K_\mu)&=\delta_{\lambda,\mu'}\prod_r\mu_r!,\\
+ \chrom_{K_\mu}&=\elementaryE_\mu\prod_r\mu_r!.
+ \end{aligned}
+\]
+
+\subsection[twoColorsCollision]{When two colors collide}
+
+We claim that the $b_\lambda$ determine $P$, even for rational linear
+combinations of such graphs on $n$ vertices. Suppose all $b_\lambda$
+vanish but $P\ne 0$. Among the monomials $x^a$ in $P$ choose one
+maximizing $\sum_k a_k^2$. Relabel colors and parameters together so
+that $a$ is weakly decreasing.
+
+The only possible poles of $B_a$ occur when two parameters meet.
+Put $d=t_j-t_i$ and change variables to $u=d x_i$ and $w=x_i+x_j$.
+We claim that $P$ is regular at $d=0$ in these variables.
+
+Start with the product of arc weights with a separate parameter at each
+vertex. Coloring a vertex with parameter $z$ replaces $h(z)$ by
+$\sum_k x_k h_k$, where $h_k=h(t_k)$. The two terms that could have
+poles give a divided difference,
+\[
+ x_i h_i+x_j h_j=w h_j-u\,\frac{h_j-h_i}{d}.
+\]
+This is regular at $d=0$. We may repeat the argument at every vertex
+since the shift $s$ keeps the arc denominators nonzero there.
+
+Fix the exponents outside $i,j$ and put $m=\min(a_i,a_j)$.
+Every term left contains $(x_i x_j)^m$, since a more unequal pair
+would increase the sum of squares. Thus the remaining polynomial in $u$
+is divisible by $u^m$ and by $(dw-u)^m$. These factors are coprime
+over the field of rational functions and monic up to sign in $u$,
+so division by their product preserves regularity. But their product is
+\[
+ u^m(dw-u)^m=d^{2m}(x_i x_j)^m.
+\]
+Substituting back, we see that $[x^a]P$ vanishes to order at least $2m$.
+This cancels the possible poles from both $(i,j)$ and $(j,i)$ in $B_a$.
+Hence $B_a$ is a polynomial, constant by homogeneity of degree zero
+in $s,t_1,\dotsc,t_N$. Its value is $b_a=0$, a contradiction.
+
+Now $P_G$ and $\sum_{\mu\vdash n} b_{\mu'}(G)P_{K_\mu}/\prod_r\mu_r!$
+agree on every $b_\lambda$, so they coincide. Setting $s=0$ gives
+\[
+ \boxed{\displaystyle
+ \chrom_G=\sum_{\lambda\vdash n} b_\lambda(G)\,\elementaryE_{\lambda'}.}
+\]
+Every $b_\lambda(G)$ is nonnegative. The
+\hyperref[elementaryE]{elementary basis} over $\setZ$ gives integrality.
+Setting unused variables to zero and using uniqueness in $n$ variables
+gives the same coefficients in every alphabet.
