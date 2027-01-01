@@ -8,7 +8,7 @@ import sys
 import unittest
 
 from check_examples import EXAMPLES, compare, indexed, parse, run
-from examples import deformations, dyck, schur, tableaux
+from examples import deformations, dyck, posets, schur, tableaux
 
 
 class PrintedExamples(unittest.TestCase):
@@ -172,6 +172,27 @@ class DeformationExamples(unittest.TestCase):
         pages[0] = pages[0].replace(r"[\monomial_{322}]\hallLittlewoodP", r"\hallLittlewoodP")
         with self.assertRaisesRegex(ValueError, "hall example"):
             deformations.extract(*pages)
+
+
+class PosetExamples(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.fixture = parse((EXAMPLES / "posets.json").read_text())
+        cls.page = (Path(os.environ["WWW_DIR"]) / cls.fixture["page"]).read_text()
+
+    def test_evaluation_point(self):
+        changed = self.page.replace("x=-4600", "x=-460")
+        with self.assertRaisesRegex(ValueError, "neggersStanleyConjecture"):
+            compare({"printed": posets.extract(changed), "reviewed": self.fixture["cases"]},
+                    self.fixture)
+
+    def test_omitted_level_or_wrong_bound(self):
+        for old, new in [(r"272\cdot288", r"27\cdot288"), ("5658000", "56580000"),
+                         ("252/125", "251/125")]:
+            with self.subTest(term=old):
+                self.assertIn(old, self.page)
+                with self.assertRaises(ValueError):
+                    posets.extract(self.page.replace(old, new))
 
 
 if __name__ == "__main__":

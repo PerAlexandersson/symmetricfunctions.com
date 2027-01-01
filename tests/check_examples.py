@@ -9,13 +9,13 @@ import subprocess
 import sys
 import tempfile
 
-from examples import deformations, dyck, schur, tableaux
+from examples import deformations, dyck, posets, schur, tableaux
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "tests" / "examples"
 SUITES = {
     "dyck": dyck, "schur": schur, "tableaux": tableaux,
-    "deformations": deformations,
+    "deformations": deformations, "posets": posets,
 }
 
 
@@ -115,6 +115,8 @@ def regenerate(name, args):
         '[package]', f'name = "symcat-example-{name}"', 'version = "0.1.0"',
         'edition = "2021"', '[workspace]', '[dependencies]', 'serde_json = "1"'
     ]
+    for package, version in getattr(SUITES[name], "DEPENDENCIES", {}).items():
+        manifest.append(f'{package} = {json.dumps(version)}')
     for package, crate in SUITES[name].CRATES.items():
         path = (workspace / crate).resolve(strict=True)
         manifest.append(f'{package} = {{ path = {json.dumps(str(path))} }}')
@@ -132,6 +134,8 @@ def regenerate(name, args):
     if log:
         print(log, file=sys.stderr)
     wolfram = parse((work / "wolfram.json").read_text())
+    if hasattr(SUITES[name], "check_extra"):
+        SUITES[name].check_extra(work)
     versions = {
         "site": revision(ROOT), "rust": revision(workspace), "packages": revision(packages),
         "cargo": run([args.cargo, "--version"], work),

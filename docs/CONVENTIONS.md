@@ -232,6 +232,16 @@ for the Schur coefficient at $(6,1)$. Each inner array holds a polynomial
 in $q$ and the outer index is the exponent of $t$. The seven single-2
 fillings are in French notation, starting at the bottom left.
 
+For the two poset examples, the exponent counts internal descents. Divide
+the Mathematica package's `PEulerianPolynomial` by its variable before
+comparing values. For large posets the two drivers avoid listing linear
+extensions. Rust counts strict order-preserving maps in both cases.
+Mathematica counts weak maps for the graded poset and divides extensions
+into three subwords for the unweighted example. We compare all coefficients
+during regeneration. The offline test reads the printed inequalities and
+the three counts in the expandable proof. Large integers in this fixture
+are decimal strings to preserve every digit.
+
 ## Code conventions
 
 - Naming: kebab-case for HTML/CSS; snake_case for Lua variables.

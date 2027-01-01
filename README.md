@@ -78,7 +78,8 @@ python3 -B tests/check_examples.py --www "$WWW_DIR" --regenerate \
 Use `--suite schur` for the tableaux of shape $(4,2,1)$ and `--suite tableaux`
 for promotion, evacuation and RSK. The `--suite deformations` option compares
 the same shape in the Hall–Littlewood, Jack and two Macdonald articles.
-Omit `--suite` to check all examples.
+Use `--suite posets` for the graded counterexample and the failure of
+ultra-log-concavity in the actual degree. Omit `--suite` to check all examples.
 
 The optional `--cargo`, `--rustc` and `--kernel` arguments select executables.
 The default kernel command is `math`. The two drivers run in sequence in a
