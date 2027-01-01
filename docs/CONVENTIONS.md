@@ -73,7 +73,10 @@ and link to the relevant definition.
   $Q'_\lambda[X;t]=Q_\lambda[X/(1-t);t]$ and its coefficient reversal
   $t^{n(\lambda)}Q'_\lambda[X;t^{-1}]$. Link `hallLittlewoodT` for the
   transform and `hallLittlewoodH` for the reversal. A source may use $H$
-  for either one.
+  for either one. In $k$-Schur expansions, $H_\lambda[X;q,t]$ at
+  `transformedMacdonaldPolynomial` uses the basis at $t$. Reversing
+  the grading changes the basis parameter to $t^{-1}$ as well as the
+  coefficients. See `kSchurMacdonaldTwoBoxes`.
 - For Jack functions $J=H_\lambda P$. The lower hook product $H_\lambda$
   uses $a\cdot\mathrm{arm}+\mathrm{leg}+1$. The upper hook product
   $H'_\lambda$ uses $a\cdot\mathrm{arm}+\mathrm{leg}+a$. Both appear in

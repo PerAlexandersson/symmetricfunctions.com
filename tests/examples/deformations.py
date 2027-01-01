@@ -88,7 +88,7 @@ def modified_case(html):
             "schur": qt, "atZero": [powers.count(i) for i in range(max(powers) + 1)]}
 
 
-def extract(hall, monic, jack, modified):
+def extract(hall, monic, jack, modified, kschur):
     cases = []
     for key, reader, html in [("hall", hall_case, hall), ("monic", monic_case, monic),
                               ("jack", jack_case, jack), ("modified", modified_case, modified)]:
@@ -108,4 +108,12 @@ def extract(hall, monic, jack, modified):
     require(one, r"\macdonaldP_{(1)}=G_{(1)}", r"\macdonaldJ_{(1)}=(1-t)G_{(1)}",
             r"\macdonaldJ_\lambda&=\sum_{\operatorname{sort}(\alpha)=\lambda}c_\lambdaG_\alpha")
     cases.append({"id": "one", "input": [[1]], "values": {"P": [1], "J": [1,-1]}})
+    graded = Page(kschur).after("kSchurMacdonaldTwoBoxes")
+    require(graded, r"H_{11}[X;0,t]&=\kSchur^{(1)}_{11}[X;t]\\&=\schurS_{11}+t\schurS_2,",
+            r"\macdonaldH_{11}[X;0,t]&=t\kSchur^{(1)}_{11}[X;t^{-1}]\\&=t\schurS_{11}+\schurS_2.")
+    reverse = Page(modified).after("macdonaldHPositiveExpansions", "macdonaldHModelFormulas")
+    require(reverse, r"C_{\mu,\lambda}(q,t)\,\kSchur^{(k)}_\mu[X;t^{-1}]",
+            r"C_{\mu,\lambda}(q,t)&=t^{n(\lambda)}K^{(k)}_{\mu,\lambda}(q,t^{-1})")
+    cases.append({"id": "graded", "input": [[1, 1], 1],
+                  "values": {"transformed": [[1], [0, 1]], "modified": [[0, 1], [1]]}})
     return cases

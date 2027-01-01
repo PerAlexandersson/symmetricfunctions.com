@@ -14,8 +14,8 @@
   Symbol   & $\macdonaldH_\lambda(\xvec;q,t)$ \\
   Category & Schur \\
   PositiveIn & LLT | HaglundHaimanLoehr2005 | semiring=NN[q,q^{-1},t]; scope=ribbon tuples in the inversion convention \\
-  PositiveIn & kSchur | Kato2025x | scope=$k$-bounded partitions of size at most $\max(2k,19)$, graded basis; proof=Cor. 10.12 \\
-  PositiveIn & kSchur | BaiGuoSuXiong2026x | scope=$k$-bounded partitions, graded basis; semiring=NN[q,t]; proof=Thm. C \\
+  PositiveIn & kSchur | Kato2025x | scope=$k$-bounded partitions of size at most $\max(2k,19)$, basis at $t^{-1}$; semiring=NN[q,t]; proof=Cor. 10.12 and grading reversal \\
+  PositiveIn & kSchur | BaiGuoSuXiong2026x | scope=$k$-bounded partitions, basis at $t^{-1}$; semiring=NN[q,t]; proof=Thm. C and Eq. (6.3) \\
   PositiveIn & schurS | Haiman2001 | semiring=NN[q,t] \\
   SpecializesTo & hallLittlewoodH | GarsiaHaiman1993,GarsiaProcesi1992 | map=q=0 \\
 \end{polydata}
@@ -278,12 +278,32 @@ arm correction, so the resulting powers of $q$ are nonnegative.
 \name{Syu Kato} constructs Chen--Haiman modules whose graded characters are
 $k$-Schur functions and proves an unconditional affine Demazure filtration
 for the Garsia--Haiman modules \cite[Thm.~4.12 and Cor.~10.10]{Kato2025x}.
-If $\lambda$ is a $k$-bounded partition, then $\macdonaldH_\lambda$ expands
-positively in the $t$-graded $k$-Schur functions, with coefficients in
-$\setN[q,t]$ \cite[Thm.~C]{BaiGuoSuXiong2026x}. Kato had earlier proved
-this for $m\leq\max\{2k,19\}$, where $m=|\lambda|$
-\cite[Thm.~10.1 and Cor.~10.12]{Kato2025x}. See the
-\hyperref[kSchurMacdonald]{discussion on the $k$-Schur page}.
+For a \hyperref[kBoundedPartition]{$k$-bounded partition} $\lambda$,
+the positivity theorem of \cite[Thm.~C]{BaiGuoSuXiong2026x} expands
+the \hyperref[transformedMacdonaldPolynomial]{transformed polynomial}
+$H_\lambda[X;q,t]$ in the basis $\kSchur^{(k)}_\mu[X;t]$.
+Kato had proved this for $|\lambda|\leq\max\{2k,19\}$
+\cite[Thm.~10.1 and Cor.~10.12]{Kato2025x}.
+
+For the modified polynomial we reverse the grading in both the
+coefficients and the basis. With the
+\hyperref[kSchurMacdonald]{same expansion coefficients} $K^{(k)}_{\mu,\lambda}$,
+we get
+\begin{align*}
+ \macdonaldH_\lambda[X;q,t]
+ &=\sum_\mu C_{\mu,\lambda}(q,t)\,\kSchur^{(k)}_\mu[X;t^{-1}],\\
+ C_{\mu,\lambda}(q,t)
+ &=t^{n(\lambda)}K^{(k)}_{\mu,\lambda}(q,t^{-1}).
+\end{align*}
+The sum runs over $k$-bounded partitions of $|\lambda|$.
+The coefficients $C_{\mu,\lambda}$ still belong to $\setN[q,t]$.
+Indeed, each basis element at $t^{-1}$ has a nonzero Schur expansion
+with coefficients in $\setN[t^{-1}]$ \cite{BlasiakMorsePun2020x}.
+A negative power of $t$ in a coefficient $C_{\mu,\lambda}$ would
+therefore survive in the Schur expansion of $\macdonaldH_\lambda$,
+contrary to \hyperref[macdonaldHPositivity]{Macdonald positivity}.
+The \hyperref[kSchurMacdonaldTwoBoxes]{two-box example} shows why
+we need $t^{-1}$ in the basis.
 
 \subsection[macdonaldHModelFormulas]{Lattice models and raising operators}
 

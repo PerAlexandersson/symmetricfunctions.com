@@ -177,6 +177,16 @@ class DeformationExamples(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     deformations.extract(*pages)
 
+    def test_graded_basis_parameter(self):
+        for i, index in [(3, r"^{(k)}_\mu"), (4, r"^{(1)}_{11}")]:
+            with self.subTest(page=i):
+                pages = self.pages.copy()
+                token = r"\kSchur" + index + "[X;t^{-1}]"
+                self.assertIn(token, pages[i])
+                pages[i] = pages[i].replace(token, token.replace("t^{-1}", "t"))
+                with self.assertRaises(ValueError):
+                    deformations.extract(*pages)
+
     def test_lost_coefficient_bracket(self):
         pages = self.pages.copy()
         pages[0] = pages[0].replace(r"[\monomial_{322}]\hallLittlewoodP", r"\hallLittlewoodP")

@@ -139,6 +139,26 @@ fn main() {
             .map(|p| p.coefficient(0))
             .collect(),
     );
+    // At q=0 the transform is Q'. In degree two for k=1 this is
+    // the unique k-Schur function, with just one allowed transfer.
+    let column = Partition::new(vec![1, 1]);
+    let targets = [&column, &Partition::new(vec![2])];
+    let graded = targets.map(|target| {
+        kostka_foulkes_polynomial::<i64>(target, &column)
+            .coefficients()
+            .to_vec()
+    });
+    let modified_column = targets.map(|target| {
+        let qt = modified_qt_kostka_polynomial::<i64>(target, &column);
+        assert!(qt
+            .coefficients()
+            .iter()
+            .all(|q| q.coefficients().len() <= 1));
+        qt.coefficients()
+            .iter()
+            .map(|q| q.coefficient(0))
+            .collect::<Vec<_>>()
+    });
     // At one box the monic coefficient is one. The sole arm and leg vanish.
     let one = Partition::new(vec![1]);
     let monic = hall_littlewood_p_symmetric_function::<i64>(&one)
@@ -158,6 +178,7 @@ fn main() {
              "cells":cells,"schur":qt,"atZero":at_zero}},
            {"id":"reversal","input":[[2,1],[3]],"values":{"transformed":transformed.coefficients(),
              "modified":reversed.coefficients()}},
+           {"id":"graded","input":[[1,1],1],"values":{"transformed":graded,"modified":modified_column}},
            {"id":"one","input":[[1]],"values":{"P":monic.coefficients(),"J":integral_one.coefficients()}}
         ])
     );

@@ -36,7 +36,14 @@ cells = Flatten[Table[If[r == 1, {shape[[r]] - c,0},
 check[Expand[Total[(q^First[#] t^Last[#]&) /@ cells] - 1 - h] === 0];
 small[f_] := coeff[Coefficient[ToSchurBasis[f],SchurSymbol[{3}]]];
 one[f_] := coeff[Coefficient[ToMonomialBasis[f],MonomialSymbol[{1}]]];
+graded = ToSchurBasis[kSchurSymmetric[{1,1},1,t]];
+column = ToSchurBasis[MacdonaldHSymmetric[{1,1},q,t]];
+check[Expand[graded - ToSchurBasis[HallLittlewoodTSymmetric[{1,1},t]]] === 0];
+check[Expand[column - t (graded /. t -> 1/t)] === 0];
+two[f_] := (coeff[Coefficient[f,SchurSymbol[#]]]& /@ {{1,1},{2}});
 cases = {
+  <|"id" -> "graded","input" -> {{1,1},1},"values" -> <|
+    "transformed" -> two[graded],"modified" -> two[column]|>|>,
   <|"id" -> "reversal","input" -> {{2,1},{3}},"values" -> <|
     "transformed" -> small[HallLittlewoodTSymmetric[{2,1},t]],
     "modified" -> small[HallLittlewoodMSymmetric[{2,1},t]]|>|>,

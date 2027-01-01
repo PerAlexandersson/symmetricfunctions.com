@@ -211,14 +211,14 @@ $K$-homology Schubert representatives of the affine Grassmannian
 
 The $k$-Schur functions were introduced in \cite{LapointeLascouxMorse2003}
 under a different name, using the notation $A_\mu^{(k)}[\xvec;t]$.
-The motivation was to provide a strong refinement of the Schur-positivity conjecture
-of the \hyperref[macdonaldH]{modified Macdonald polynomials}.
+The aim was to refine Schur positivity for
+\hyperref[kSchurMacdonald]{Macdonald polynomials}.
 Several alternative definitions of $k$-Schur functions have since surfaced,
 and not all have been proved to be equivalent.
 For a thorough reference, see the book \cite{LLMSSZ2014}.
 
 
-For each integer $k$, we have the family of $k$-Schur functions $\{ \kSchur^{(k)}_\lambda(\xvec) \}$
+For each positive integer $k$, we have the family of $k$-Schur functions $\{ \kSchur^{(k)}_\lambda(\xvec) \}$
 where the $\lambda$ are \defin{$k$-bounded partitions}\label{kBoundedPartition},
 meaning that $\lambda_1 \leq k$.
 At $t=1$ the $k$-Schur functions form a basis of the subring
@@ -308,11 +308,11 @@ follows; we follow the overview in \cite[Fig.~1]{BaiGuoSuXiong2026x}.
  \cite{ChenLiChungThesis}, $k$-shape paths for general $t$, and the
  $t$-analogue of the affine Kostka matrix.
 \end{itemize}
-The Catalan definition is the one for which all three properties asked by
-Lapointe, Lascoux and Morse are now known: a basis, Schur positivity
-\cite{BlasiakMorsePun2020x}, and positive expansions of \hyperref[modifiedMacdonaldPolynomial]{modified
-Macdonald polynomials} \cite{BaiGuoSuXiong2026x}; see
-\hyperref[kSchurMacdonald]{below}.
+The Catalan functions have the three properties that Lapointe, Lascoux
+and Morse asked for. They form a basis, are Schur positive
+\cite{BlasiakMorsePun2020x} and give positive expansions of
+\hyperref[kSchurMacdonald]{transformed Macdonald polynomials}
+\cite[Thm.~C]{BaiGuoSuXiong2026x}.
 
 \subsection[kKSchurPositivity]{$K$-$k$-Schur positivity}
 
@@ -444,7 +444,39 @@ explicit combinatorial expansion of $\kSchur^{(k)}_\lambda(\xvec)$ into
 \(\{ \kSchur^{(k+1)}_\mu(\xvec) \}_{\mu}\) is given.
 
 
-\subsection[kSchurMacdonald]{Relation to modified Macdonald polynomials}
+\subsection[kSchurMacdonald]{Macdonald positivity and the choice of grading}
+
+Let $\lambda$ be a $k$-bounded partition of size $m$. For the graded
+basis $\kSchur^{(k)}_\mu[X;t]$ we use the
+\defin{transformed Macdonald polynomial}\label{transformedMacdonaldPolynomial}
+\[
+ H_\lambda[X;q,t]=\macdonaldJ_\lambda[X/(1-t);q,t].
+\]
+Here $\macdonaldJ_\lambda$ is the \hyperref[macdonaldJ]{integral form}.
+At $q=0$ we obtain the \hyperref[hallLittlewoodT]{transformed
+Hall--Littlewood polynomial}. To pass to the
+\hyperref[macdonaldHDefinitionViaMacdonaldJ]{modified Macdonald polynomial},
+we reverse the grading. With $n(\lambda)=\sum_i(i-1)\lambda_i$,
+we have \cite[Eq.~(6.3)]{BaiGuoSuXiong2026x}
+\[
+ \macdonaldH_\lambda[X;q,t]
+ = t^{n(\lambda)}H_\lambda[X;q,t^{-1}].
+\]
+
+\begin{example}[The two gradings in degree two]
+\label{kSchurMacdonaldTwoBoxes}
+Take $k=1$ and $\lambda=(1,1)$. The
+\hyperref[kSchurBoundTwoBoxes]{single raising operator} gives
+\begin{align*}
+ H_{11}[X;0,t]&=\kSchur^{(1)}_{11}[X;t]\\
+ &=\schurS_{11}+t\schurS_2,\\
+ \macdonaldH_{11}[X;0,t]&=t\kSchur^{(1)}_{11}[X;t^{-1}]\\
+ &=t\schurS_{11}+\schurS_2.
+\end{align*}
+The only $1$-bounded partition of two is $(1,1)$. Comparing the two
+Schur coefficients shows that $\macdonaldH_{11}[X;0,t]$ lies outside
+the span of $\kSchur^{(1)}_{11}[X;t]$ over $\setQ(t)$.
+\end{example}
 
 \name{Syu Kato} constructs Chen--Haiman modules whose graded characters are
 $k$-Schur functions and proves their branching filtrations and
@@ -454,15 +486,15 @@ conjecture below, Garsia--Haiman modules indexed by $k$-bounded partitions
 admit filtrations by level-$k$ affine Demazure modules
 \cite[Cor.~10.10]{Kato2025x}.
 
-Let $\lambda$ be a $k$-bounded partition of size $m$.  Kato shows that a
-conjectural filtration of its Garsia--Haiman module by Chen--Haiman modules
+Kato shows that a conjectural filtration of the Garsia--Haiman module
+of $\lambda$ by Chen--Haiman modules
 \cite[Conj.~9.1 and Cor.~10.11]{Kato2025x} would give the expansion
 \[
-  \macdonaldH_\lambda(\xvec;q,t)
-  \in
-  \sum_{\substack{|\mu|=m \\ \mu_1\leq k}}
-  \setN[q,t]\,\kSchur^{(k)}_\mu.
+  H_\lambda[X;q,t]
+  =\sum_\mu K^{(k)}_{\mu,\lambda}(q,t)\,\kSchur^{(k)}_\mu[X;t],
 \]
+where $\mu$ ranges over the $k$-bounded partitions of $m$ and
+$K^{(k)}_{\mu,\lambda}(q,t)\in\setN[q,t]$.
 He proves the conjecture, and therefore this $k$-Schur positivity, whenever
 $m\leq\max\{2k,19\}$ \cite[Thm.~10.1 and Cor.~10.12]{Kato2025x}.  Here
 $k$-Schur functions are the Catalan functions defined above.
@@ -480,7 +512,7 @@ of explicit separating operators \cite[Thm.~A]{BaiGuoSuXiong2026x}.  Each
 $q$-degree slice of the Garsia--Haiman module of a $k$-bounded $\lambda$ is
 $k$-bounded, which gives the Macdonald expansion.  Thus the Catalan
 $k$-Schur functions are Schur positive and give positive expansions of all
-$\macdonaldH_\lambda$ with $\lambda_1\leq k$, as asked by
+$H_\lambda$ with $\lambda_1\leq k$, as asked by
 \name{Lapointe}, \name{Lascoux} and \name{Morse}
 \cite{LapointeLascouxMorse2003}.
 
@@ -493,7 +525,7 @@ $k$-Schur positive with coefficients in $\setN[t]$
 
 \begin{remark}
 Earlier versions of \cite{Kato2025x} claimed the $k$-Schur positivity for all
-$m$; the current version withdraws this claim.  A sufficient condition for
+$m$; version 3 withdraws this claim.  A sufficient condition for
 Conjecture~9.1 used there, Hypothesis~9.2, gives the range $m\leq2k$ but fails
 first at $m=20$ for $k=4,5$.
 \end{remark}
