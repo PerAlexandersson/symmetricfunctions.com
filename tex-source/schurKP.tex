@@ -44,8 +44,10 @@ $\schurKP_{\lambda}(\xvec|b)$ and $\schurKQ_{\lambda}(\xvec|b)$,
 where $b = (b_1,b_2,\dotsc)$ is a vector of factorial parameters.
 Here we set $b=0$.
 In their shifted set-valued tableau formula, boxes hold nonempty sets
-in the alphabet $1'<1<2'<2<\dotsb$, with the usual shifted row and
-column inequalities for every choice of one entry per box.
+in the alphabet $1'<1<2'<2<\dotsb$. Along a row or down a column,
+the largest entry of a box is at most the smallest entry of the next
+box. Each primed letter occurs at most once in a row and each unprimed
+letter at most once in a column.
 The $P$ version excludes primes on the main diagonal, while the
 $Q$ version allows them. A tableau with $N$ entries has weight
 $\beta^{N-|\lambda|}$ times the monomial of its entries, ignoring primes.
@@ -93,8 +95,10 @@ and verify an Ikeda--Naruse basis conjecture for the $GQ$-functions.
 \name{Yu-Cheng Chiu} and \name{Eric Marberg} prove identities expanding
 $K$-theoretic Schur $Q$-functions in terms of $K$-theoretic Schur
 $P$-functions \cite{ChiuMarberg2024}.  Their main formula is a signed finite
-expansion, and they characterize when its coefficients lie in
-$\setN[\beta]$; see \cite[Thm.~1.1 and Cor.~1.2]{ChiuMarberg2024}.  Their
+expansion. The coefficients in the expansion of $\schurKQ_\mu$
+belong to $\setN[\beta]$ precisely when consecutive positive parts
+of $\mu$ differ by at least two
+\cite[Thm.~1.1 and Cor.~1.2]{ChiuMarberg2024}. Their
 formulas extend to skew and dual versions, and they also prove a shifted skew
 \hyperref[cauchyIdentity]{Cauchy identity} for symmetric \hyperref[grothendieckPolynomialDefinition]{Grothendieck polynomials}.
 \name{Eric Marberg} proves that the $K$-Stanley symmetric functions of
@@ -107,6 +111,7 @@ $Q$-functions \cite{Marberg2025x}.
 To expand $\schurKQ_\mu$ in the $\schurKP$ basis, we sum over
 \hyperref[strictPartition]{strict partitions} $\lambda \supseteq \mu$ with $\ell(\lambda)=\ell(\mu)$ such that
 the shifted skew diagram $\lambda/\mu$ has at most one box in each row.
+Equal lengths mean that we add no box on the main diagonal.
 By \cite[Thm.~1.1]{ChiuMarberg2024}, the coefficient of
 $\schurKP_\lambda$ is
 \[
@@ -152,10 +157,18 @@ corresponding tableau counts.
 
 \subsection[schurKPQLRRule]{Littlewood--Richardson rule}
 
-The Littlewood--Richardson rule for $\schurKP_{\lambda}(\xvec)$ is due to 
-Clifford--Thomas--Yong \cite{CliffordThomasYong2014}.
-Their result is based on a Pieri rule due to \name{Anders Buch} and \name{Vijay Ravikumar}, \cite{BuchRavikumar2012}.
+For the $P$ family, the Littlewood--Richardson rule in
+\cite{CliffordThomasYong2014} uses a Pieri rule of \name{Anders Buch}
+and \name{Vijay Ravikumar} \cite{BuchRavikumar2012}.
+
+For strict partitions $\lambda$ and $\mu$, the product
+$\schurKQ_\lambda\schurKQ_\mu$ is a finite $\setN[\beta]$-linear
+combination of $\schurKQ_\nu$ \cite[Sec.~1.5]{LewisMarberg2024}.
+When one factor has a single row, \name{Joshua Arroyo} gives a Pieri
+rule using strict decomposition tableaux \cite[Thm.~1.1]{Arroyo2025x}.
 
 \begin{problem}[Littlewood--Richardson rule]
-Find a Littlewood--Richardson rule for $\schurKQ_{\lambda}(\xvec)$.
+Give a combinatorial rule for the coefficient of $\schurKQ_\nu$ in
+$\schurKQ_\lambda\schurKQ_\mu$ for arbitrary strict partitions
+$\lambda,\mu,\nu$.
 \end{problem}

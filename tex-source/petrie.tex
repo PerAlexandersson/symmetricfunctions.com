@@ -260,21 +260,30 @@ functions:
 
 \subsection[pieriPetrie]{Pieri rule}
 
-In \cite{JinJingLiu2024x}, the authors give a combinatorial proof of
-the Pieri-type rule for the expansion
+For $k\geq1$ and $m\geq0$, the Petrie Pieri rule
+\cite[Cor.~2.18]{Grinberg2020x} gives
 \[
  G(k,m) \schurS_\mu
  =
- \sum_\lambda \operatorname{Pet}_k(\lambda,\mu) \schurS_\lambda.
+ \sum_{\lambda\vdash|\mu|+m}
+ \operatorname{Pet}_k(\lambda,\mu) \schurS_\lambda.
 \]
-The coefficients $\operatorname{Pet}_k(\lambda,\mu)$ are in $\{-1,0,1\}$.
-\name{Yizhou Jin}, \name{Nan Jing}, and \name{Huilan Liu} give a
-combinatorial interpretation using ribbon tilings, similar to the
+The coefficient $\operatorname{Pet}_k(\lambda,\mu)$ is the determinant
+of the matrix with entries
+\[
+ \left[0\leq\lambda_i-\mu_j-i+j<k\right],
+\]
+where we pad the partitions with zeros to the same length.
+The brackets give $1$ when the inequality holds and $0$ otherwise.
+As in the \hyperref[petrieInSchur]{straight-shape expansion}, the
+determinant belongs to $\{-1,0,1\}$.
+
+\name{Emma Yu Jin}, \name{Naihuan Jing} and \name{Ning Liu} proposed
+a ribbon interpretation for connected shapes. They withdrew their
+preprint after finding a gap in the proof \cite{JinJingLiu2024x}.
+The ribbon rule in \cite[Thm.~1.5]{WuEuKuShih2025x} also covers
+disconnected \hyperref[skewShapeDefinition]{skew shapes}. Compare the
 \hyperref[murnaghanNakayamaRule]{Murnaghan--Nakayama rule}.
-
-
-Alternative proofs are given in \cite{WuEuKuShih2025x}, and the rule is
-extended to \hyperref[skewShapeDefinition]{skew shapes} there.
 
 
 \section[modularSchur]{Modular Schur functions}
@@ -307,7 +316,8 @@ For a partition $\lambda$ of length $r$, the resulting
  G(k,\lambda)\coloneqq
  \det\left[G(k,\lambda_i-i+j)\right]_{1\leq i,j\leq r}.
 \]
-The largest index in this determinant is $\lambda_1+r-1$.
+For a nonempty partition, the largest index in this determinant is
+$\lambda_1+r-1$, the length of the hook at $(1,1)$.
 If $k>\lambda_1+r-1$, every entry agrees with the corresponding
 complete homogeneous symmetric function, so $G(k,\lambda)=\schurS_\lambda$.
 
