@@ -1,4 +1,4 @@
-//! Exact strict order-map counts. Ferroni's two columns and three extra covers
+//! Exact strict order-map counts. Ferroni's two columns and three sets of cross covers
 //! come from https://hexagonmath.org/api/v1/works/2612.06502v1/source?path=main.tex
 use combinatoric_core::binomial_bigint as bin;
 use num_bigint::BigInt as Z;

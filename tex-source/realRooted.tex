@@ -698,6 +698,35 @@ polynomial $h$ violates Laguerre's inequality at $x=-4600$,
 He credits Claude with finding the example and reports checking it
 with his own SageMath implementation.
 
+\begin{example*}[Checking the inequality by counting order-preserving maps]
+\label{ferroniOrderMaps}
+We can check the inequality without enumerating the linear extensions.
+For each block we keep track of the largest value assigned to it.
+Suppose the largest value on its predecessors is $i$. To assign values
+weakly above $i$ to a block of $b$ elements with maximum $j\geq i$,
+we have
+\[
+ (j-i+1)^b-(j-i)^b
+\]
+choices. Three blocks in the second column have predecessors in both
+columns. For each of these we take the larger of the two preceding
+maxima. We start each column with $i=0$.
+
+Counting maps to $\{0,\dotsc,m\}$ gives the Ehrhart count of the
+\hyperref[orderPolytope]{order polytope} at $m$. We recover $h$ by
+multiplying the generating series by $(1-t)^{176}$.
+For strictly order-preserving maps we use the difference
+$(j-i)^b-(j-i-1)^b$ for $j>i$. The longest chain has $22$ elements,
+so we count strict maps to $[22+m]$ for $m\geq0$. Multiplying this
+series by $(1-t)^{176}$ gives the coefficients of $h$ in reverse
+order, as in the \hyperref[posetEulerianULC]{calculation below}.
+
+The \href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/5e7f43473ac07fcf7948e5d03a39447e51d5c1c3/tests/examples/posets.wls}{weak-map count}
+and the \href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/5e7f43473ac07fcf7948e5d03a39447e51d5c1c3/tests/examples/posets.rs}{strict-map count}
+agree on all $154$ coefficients. Both give
+$h(x)h''(x)-h'(x)^2>0$ at $x=-4600$.
+\end{example*}
+
 \subsection[posetSeriesParallelEulerian]{Eulerian polynomials of series-parallel posets}
 
 \begin{example*}[P-Eulerian polynomials for series-parallel posets]
@@ -796,6 +825,13 @@ In particular $w_{126}>0$, so the degree is $126$. Substitution gives
 $w_{125}<3377w_{126}$ and $w_{124}>5658000w_{126}$.
 The result follows from $125\cdot3377^2<252\cdot5658000$.
 \end{proof*}
+
+We also checked all $127$ coefficients by
+\href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/5e7f43473ac07fcf7948e5d03a39447e51d5c1c3/tests/examples/posets.rs}{counting strict maps}
+and independently by
+\href{https://github.com/PerAlexandersson/symmetricfunctions.com/blob/5e7f43473ac07fcf7948e5d03a39447e51d5c1c3/tests/examples/posets.wls}{shuffling the four blocks}.
+At order $126$ only the comparison at $k=125$ fails. At order
+$127$ every comparison holds.
 
 \subsection[generalizedSnakeRealRooted]{Generalized snake posets}
 

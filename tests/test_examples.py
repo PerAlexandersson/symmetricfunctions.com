@@ -181,7 +181,7 @@ class PosetExamples(unittest.TestCase):
         cls.page = (Path(os.environ["WWW_DIR"]) / cls.fixture["page"]).read_text()
 
     def test_evaluation_point(self):
-        changed = self.page.replace("x=-4600", "x=-460")
+        changed = self.page.replace("x=-4600,", "x=-460,")
         with self.assertRaisesRegex(ValueError, "neggersStanleyConjecture"):
             compare({"printed": posets.extract(changed), "reviewed": self.fixture["cases"]},
                     self.fixture)

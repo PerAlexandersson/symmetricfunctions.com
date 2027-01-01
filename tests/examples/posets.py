@@ -28,8 +28,12 @@ def extract(html):
     page = Page(html)
     graded = page.after("neggersStanleyConjecture", "posetSeriesParallelEulerian")
     size = int(match(r"gradedposeton\\\((\d+)\\\)elements", graded)[0])
-    x = int(match(r"at\\\(x=(-?\d+)", graded)[0])
+    x = int(match(r"at\\\(x=(-?\d+),", graded)[0])
     require(graded, r"h'(x)^2\lt{}h(x)h''(x)", "Ferroni")
+    verification = page.after("ferroniOrderMaps", "posetSeriesParallelEulerian")
+    require(verification, r"(j-i+1)^b-(j-i)^b", r"(j-i)^b-(j-i-1)^b",
+            r"(1-t)^{176}", r"[22+m]", r"\(154\)coefficients",
+            r"h(x)h''(x)-h'(x)^2\gt{}0", r"x=-4600.")
     if "2612.06502v1/source?path=main.tex" not in html:
         raise ValueError("unexpected graded poset source")
     text = page.after("posetEulerianULC", "generalizedSnakeRealRooted")
@@ -37,6 +41,8 @@ def extract(html):
             r"R\lt{}A,\qquadS\lt{}A,\qquadR\lt{}V,", r"\(158\)-elementposet",
             r"w_{125}^2\geq(252/125)w_{124}w_{126}", r"125w_{125}^2\lt{}252w_{124}w_{126}",
             r"w_{126}&=B_0,", r"w_{125}&=B_1-159B_0,", r"w_{124}&=B_2-159B_1+\binom{159}{2}B_0.")
+    require(text, r"\(127\)coefficients", r"Atorder\(126\)onlythecomparisonat\(k=125\)fails",
+            r"Atorder\(127\)everycomparisonholds")
     degree = int(match(r"Then\\\(d=(\d+)", text)[0])
     # Only parse sums of integer multiples of powers, never arbitrary TeX.
     powers = match(r"B_0&=(.*?),\\\\B_1&=(.*?),\\\\B_2&=(.*?)\.\\end", text)
