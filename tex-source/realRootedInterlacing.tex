@@ -899,6 +899,82 @@ Thus ordinary pairwise interlacing does not imply full interlacing.
 \end{example*}
 
 
+\subsection[uniformTriangulationInterlacing]{Interlacing for uniform triangulations}
+
+A triangulation of a simplex on $n$ vertices is \defin{uniform} if its
+restrictions to faces of the same dimension have the same face numbers.
+For a face on $m$ vertices, let $h_m$ and $b_m$ denote the $h$-polynomials
+of the induced triangulations of the face and its boundary, respectively.
+Put $\theta_m=h_m-b_m$.
+
+The triangulation has the \defin{strong interlacing property}\label{strongInterlacingTriangulation}
+if $h_m$ is real-rooted for $2\leq m<n$ and the following condition
+holds for $2\leq m\leq n$. Either $\theta_m=0$, or $\theta_m$ is
+real-rooted of degree $m-1$ with nonnegative coefficients and
+$h_{m-1}$ interlaces $\theta_m$.
+
+Full interlacing concerns a different sequence. Write $p_{n,j}(x)$ for
+the image of $x^j$ under the linear transformation of $h$-polynomials
+induced by the subdivision. When is the column
+$A=(p_{n,0},\dotsc,p_{n,n})^T$ fully interlacing?
+\name{Ruiyuan Liu} gives AI-assisted
+\href{https://github.com/harusol/interlacing-proofs/tree/dbbed34c6a5b08dcc904512ff29f4d7220a29cb1/subdivision}{answers}
+to Questions~6.3 and~6.4 in \cite[v2, Sec.~6]{AthanasiadisWagner2024x}.
+
+For $r$-colored barycentric subdivision, $A$ is fully interlacing for
+all $n,r\geq1$. For ordinary barycentric subdivision, reversing both
+index orders identifies the Lace matrix, up to a positive factor, with
+the matrix of Bernstein coefficients of translates of a cardinal
+B-spline. Knot insertion gives total nonnegativity. A second refinement
+of the knot sequence gives the result for $r$ colors.
+
+Liu's \href{https://github.com/harusol/interlacing-proofs/tree/dbbed34c6a5b08dcc904512ff29f4d7220a29cb1/finite-test}{preprint on the finite criterion}
+reduces the test for any uniform triangulation to a $2n$ by $n$ matrix.
+For $n\geq1$, let $W$ consist of rows $1$ through $2n$ and columns
+$1$ through $n$ of $\operatorname{Lace}(A)$. For every $d\geq1$, all
+minors of order at most $d$ are nonnegative in $\operatorname{Lace}(A)$
+if and only if they are nonnegative in $W$. Thus $W$ also detects the
+least order of a negative minor.
+
+\begin{example*}[Strong interlacing does not imply full interlacing]
+\label{laceTetrahedron}
+In Liu's triangulation of a tetrahedron, each original edge splits into
+three edges. Each original triangle subdivides into $13$ triangles with
+$12$ vertices and $24$ edges. The whole triangulation has face vector
+$(30,113,142,58)$. We obtain
+\[
+\begin{aligned}
+ h_1&=1,\\
+ h_2&=1+2x,\\
+ h_3&=1+9x+3x^2,\\
+ \theta_2&=x,\\
+ \theta_3&=2x+2x^2,\\
+ \theta_4&=x+4x^2+x^3.
+\end{aligned}
+\]
+The root of $h_2$ lies between $-1$ and $0$. At the two nonzero roots
+$-2\pm\sqrt{3}$ of $\theta_4$, we have $h_3(x)=-2-3x$. Thus $h_3$
+has signs $+,-,+$ at the three roots of $\theta_4$ in increasing order.
+This proves strong interlacing.
+
+In contrast, rows $3$ through $6$ and columns $1$ through $4$ of
+$\operatorname{Lace}(A)$ give the negative minor
+\[
+ \det\begin{pmatrix}
+ 5&35&18&0\\
+ 2&29&26&1\\
+ 1&26&29&2\\
+ 0&18&35&5
+ \end{pmatrix}=-232.
+\]
+These rows come from two consecutive translates of the coefficient
+matrix. All minors of $W$ of orders one through three are nonnegative,
+so the first failure occurs at order four. For tetrahedra,
+\href{https://github.com/harusol/interlacing-proofs/blob/dbbed34c6a5b08dcc904512ff29f4d7220a29cb1/subdivision/tetrahedron.md}{eight specified minors}
+suffice to test full interlacing.
+\end{example*}
+
+
 \section[interlacingDelayRecurrences]{Weighted recurrences with a variable delay}
 
 The following induction uses the two closure rules in
