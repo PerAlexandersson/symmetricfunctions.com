@@ -12,35 +12,15 @@ the three letters in this new alphabet, so
 \[
  \powerSum_2[\completeH_2[X]]=x^4+x^2y^2+y^4.
 \]
-We use the power-sum rules below to extend this calculation to
+The \hyperref[plethysmDefinition]{power-sum rules} extend this calculation to
 differences of alphabets and to formal parameters.
+They distinguish \hyperref[plethysmIdentities]{subtracting an alphabet
+from negating each letter}. The \hyperref[plethysmGLn]{character interpretation}
+identifies plethysm with composition of polynomial representations.
 For introductions, see \cite{qtCatalanBook,LoehrRemmel2010} and
 \name{Mike Zabrocki}'s notes \cite[Ch.~III]{Zabrocki2003}.
 
-\subsection[plethysmGLn]{Representation-theoretic interpretation}
-
-Let $U,V,W$ be finite-dimensional complex vector spaces. Consider
-\hyperref[polynomialRepresentation]{polynomial representations}
-\[
- \GL(U)\xrightarrow{\phi}\GL(V)\xrightarrow{\psi}\GL(W)
-\]
-with characters $f$ and $g$, respectively. The character of the
-composite $\psi\circ\phi$ is the \defin{plethysm}\label{plethysmOperation}
-$g[f]$. Indeed, for a diagonal matrix acting on $U$, the monomials
-of $f$, counted with multiplicity, give the eigenvalues on $V$.
-We evaluate $g$ on this list to obtain the trace on $W$.
-See the \hyperref[representationGln]{representation theory of $\GL_n$}
-for the character convention.
-
-\name{Rosa Orellana}, \name{Franco Saliola}, \name{Anne Schilling}, and
-\name{Mike Zabrocki} study plethysm through the uniform block permutation
-algebra, also called the
-\defin{party algebra}\label{partyAlgebra}
-\cite{OrellanaSaliolaSchillingZabrocki2022Party}.
-They define a Frobenius characteristic map whose character theory naturally
-produces plethysms of \hyperref[schurFunction]{Schur functions}.
-
-\subsection[plethysmDefinition]{Definition}
+\subsection[plethysmDefinition]{Substitution rules for power sums}
 
 We write brackets for \defin{plethystic substitutions}\label{plethysticSubstitution}.
 Over the rationals, the power sums freely generate the algebra of
@@ -139,7 +119,7 @@ quasisymmetric functions}, as well as monomial symmetric functions
 \cite{Loehr2026Plethysms}. On symmetric functions the result is
 independent of the order and agrees with plethysm defined via power sums.
 
-\subsection[plethysmIdentities]{Identities}
+\subsection[plethysmIdentities]{Signs, parameters and alphabet identities}
 
 There are two ways to introduce a minus sign. Subtracting the
 alphabet $X$ gives $\powerSum_k[-X]=-\powerSum_k[X]$ by additivity.
@@ -183,9 +163,74 @@ $(-1)^{n-\ell(\lambda)}$ and on $\powerSum_{k\lambda}$ by
 $(-1)^{kn-\ell(\lambda)}$. Their ratio is $(-1)^{n(k+1)}$.
 \end{proof*}
 
-\subsection[plethysmOther]{Other identities}
+\subsection[plethysmRationalLetters]{Substitution in each letter}
 
-\subsubsection[bosonicPlethysmCluster]{Bosonic plethysm and cluster algebras}
+For an indeterminate $c$, replace each letter $x_i$ by
+$x_i/(1-cx_i)$. We denote the resulting alphabet by $X_c$.
+For example,
+\[
+ \powerSum_1[X_c]=\sum_i\frac{x_i}{1-cx_i}
+ =\sum_{r\geq1}c^{r-1}\powerSum_r(\xvec).
+\]
+Here the geometric series uses a single letter at a time.
+Replacing $x_i$ by the sum of all the letters before expanding
+would introduce mixed monomials.
+
+\begin{proposition}[See \cite[Appendix~B]{BentoNovaes2021}]
+Let $\lambda$ have at most $n$ parts and take $n$ variables.
+Then
+\[
+ \schurS_\lambda[X_c]=
+ \sum_{\rho\supseteq\lambda} c^{|\rho|-|\lambda|}
+ A_{\lambda\rho}\schurS_\rho(\xvec),
+\]
+where $\rho$ has at most $n$ parts. Pad both partitions with zeros
+and put $k_{ij}=\rho_j-j-\lambda_i+i$. The coefficient is
+\[
+ A_{\lambda\rho}=
+ \det\left[\binom{\rho_j-j}{k_{ij}}\right]_{i,j=1}^n.
+\]
+We set the entry to zero for $k_{ij}<0$. For $k_{ij}\geq0$ we
+use the binomial series, allowing a negative upper index.
+\end{proposition}
+
+Indeed, the entry in row $i$ and column $j$ is the coefficient of
+$z^{k_{ij}}$ in $(1-z)^{-(\lambda_i-i+1)}$.
+For the lattice-path interpretation of binomial determinants, see
+\cite{GesselViennot1985}.
+\name{Damir Yeliussizov} identifies this substitution with a
+specialization of the \hyperref[grothendieckCanonical]{canonical stable
+Grothendieck polynomial} \cite{Yeliussizov2017},
+\[
+ \grothendieckStable^{(c,-c)}_\lambda(\xvec)=\schurS_\lambda[X_c].
+\]
+
+\subsection[plethysmGLn]{Representation-theoretic interpretation}
+
+Let $U,V,W$ be finite-dimensional complex vector spaces. Consider
+\hyperref[polynomialRepresentation]{polynomial representations}
+\[
+ \GL(U)\xrightarrow{\phi}\GL(V)\xrightarrow{\psi}\GL(W)
+\]
+with characters $f$ and $g$, respectively. The character of the
+composite $\psi\circ\phi$ is the \defin{plethysm}\label{plethysmOperation}
+$g[f]$. Indeed, for a diagonal matrix acting on $U$, the monomials
+of $f$, counted with multiplicity, give the eigenvalues on $V$.
+We evaluate $g$ on this list to obtain the trace on $W$.
+See the \hyperref[representationGln]{representation theory of $\GL_n$}
+for the character convention.
+
+\name{Rosa Orellana}, \name{Franco Saliola}, \name{Anne Schilling}, and
+\name{Mike Zabrocki} study plethysm through the uniform block permutation
+algebra, also called the
+\defin{party algebra}\label{partyAlgebra}
+\cite{OrellanaSaliolaSchillingZabrocki2022Party}.
+They define a Frobenius characteristic map whose character theory naturally
+produces plethysms of \hyperref[schurFunction]{Schur functions}.
+
+\section[plethysmOther]{Formulas for plethysm coefficients}
+
+\subsection[bosonicPlethysmCluster]{Symmetric-square plethysm and cluster algebras}
 
 The \defin{bosonic plethysm coefficients} are the multiplicities
 \[
@@ -254,6 +299,8 @@ $G^n\rtimes \symS_n$-representations inside highest-weight
 $\mathrm{GL}_{nm}(\setC)$ representations, extending the classical
 Littlewood rule for the embedded symmetric group.
 
+\subsection[plethysmSXP]{The SXP rule for Schur functions of power sums}
+
 The \defin{SXP rule}\label{sxpRule} gives a formula for the plethysm
 \cite{Wildon2018}:
 \[
@@ -273,6 +320,8 @@ $\powerSum_\mu[\schurS_{(a)}]$ using roots of unity and a major-index-like
 statistic on semistandard tableaux \cite{Doran1998}.
 \name{Ira M. Gessel} and \name{Yan Zhuang} give plethystic formulas for
 permutation enumeration \cite{GesselZhuang2020}.
+
+\subsection[plethysmCoefficientModels]{Tableau models, symmetries and multiplicities}
 
 \name[Florence Maas-Gariépy]{Florence Maas-Gariépy} and
 \name{Étienne Tétreault} develop a tableau approach to plethysms
@@ -307,50 +356,6 @@ $\langle \schurS_\mu[\schurS_\nu],\schurS_\lambda\rangle$ when $\lambda$ has
 at most two rows \cite{PakPanovaSwanson2025x}.  Their model counts explicit
 marked trees and, in the case $\mu=(n)$, also interprets corresponding
 rectangular \hyperref[kroneckerCoefficient]{Kronecker coefficients}.
-
-
-
-\subsection[plethysmRationalLetters]{Substitution in each letter}
-
-For an indeterminate $c$, replace each letter $x_i$ by
-$x_i/(1-cx_i)$. We denote the resulting alphabet by $X_c$.
-For example,
-\[
- \powerSum_1[X_c]=\sum_i\frac{x_i}{1-cx_i}
- =\sum_{r\geq1}c^{r-1}\powerSum_r(\xvec).
-\]
-Here the geometric series uses a single letter at a time.
-Replacing $x_i$ by the sum of all the letters before expanding
-would introduce mixed monomials.
-
-\begin{proposition}[See \cite[Appendix~B]{BentoNovaes2021}]
-Let $\lambda$ have at most $n$ parts and take $n$ variables.
-Then
-\[
- \schurS_\lambda[X_c]=
- \sum_{\rho\supseteq\lambda} c^{|\rho|-|\lambda|}
- A_{\lambda\rho}\schurS_\rho(\xvec),
-\]
-where $\rho$ has at most $n$ parts. Pad both partitions with zeros
-and put $k_{ij}=\rho_j-j-\lambda_i+i$. The coefficient is
-\[
- A_{\lambda\rho}=
- \det\left[\binom{\rho_j-j}{k_{ij}}\right]_{i,j=1}^n.
-\]
-We set the entry to zero for $k_{ij}<0$. For $k_{ij}\geq0$ we
-use the binomial series, allowing a negative upper index.
-\end{proposition}
-
-Indeed, the entry in row $i$ and column $j$ is the coefficient of
-$z^{k_{ij}}$ in $(1-z)^{-(\lambda_i-i+1)}$.
-For the lattice-path interpretation of binomial determinants, see
-\cite{GesselViennot1985}.
-\name{Damir Yeliussizov} identifies this substitution with a
-specialization of the \hyperref[grothendieckCanonical]{canonical stable
-Grothendieck polynomial} \cite{Yeliussizov2017},
-\[
- \grothendieckStable^{(c,-c)}_\lambda(\xvec)=\schurS_\lambda[X_c].
-\]
 
 \section[plethysmComputation]{The s-perp trick}
 

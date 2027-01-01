@@ -13,6 +13,13 @@ if every coefficient in its \hyperref[schurS]{Schur expansion} is nonnegative.
 One way to prove this is to partition its weighted objects into classes
 whose generating functions are single Schur functions. Each class then
 contributes one to the coefficient indexed by its shape.
+The \hyperref[schurPositivityRSK]{RSK},
+\hyperref[schurPositivityDualEquivalence]{dual-equivalence}, and
+\hyperref[schurPositivityCrystals]{crystal} methods organize such classes.
+\hyperref[schurPositivityRep]{Representation theory} instead identifies
+coefficients as multiplicities, while the
+\hyperref[schurPositivitySlinky]{slinky rule} starts from an expansion in
+fundamental quasisymmetric functions.
 
 \begin{example}[Counting the Schur coefficients of words]
 \label{schurPositivityWordsThree}
@@ -35,90 +42,6 @@ For example, $\monomial_{2}=\schurS_{2}-\schurS_{11}$. For the
 an ordinary Schur function directly. The
 \hyperref[flaggedSchurTwoOne]{same shape with a restrictive flag} can
 lose symmetry altogether.
-
-For a brief survey on Schur polynomials and the \enquote{probability} that a
-symmetric function is Schur-positive, see
-\cite{Patrias2019,PatriasWilligenburg2018}.
-
-For a $K$-theoretic extension of Schur join--meet positivity, see the
-\hyperref[grothendieckJoinMeet]{signed Grothendieck join--meet theorem}.
-
-For a polynomial $F(t)$, \name{Isaiah Siegl} studies Schur positivity of
-$\prod_{i\geq1}F(x_i)$ through total nonnegativity and directed networks.
-The Lindström--Gessel--Viennot lemma then gives positive path models, with
-applications to chromatic and Kirchhoff symmetric functions
-\cite{Siegl2026x}.
-
-\name{Rosa Orellana}, \name{Franco Saliola}, \name{Anne Schilling}, and
-\name{Mike Zabrocki} give a method for recovering the Schur expansion of a
-symmetric function from its \hyperref[gessel]{fundamental quasisymmetric}
-expansion using only the coefficients indexed by partitions
-\cite{OrellanaSaliolaSchillingZabrocki2024}.  The method is phrased in
-terms of the quasi-Kostka matrix and has applications to symmetric chain
-decompositions and \hyperref[plethysmOperation]{plethysm}.
-
-\name{R. M. Adin}, \name{A. Berenstein}, \name{J. Greenstein},
-\name{J.-R. Li}, \name{A. Marmor}, and \name{Y. Roichman} study Gallai and
-transitive colorings, including analogues for \hyperref[coxeterSystemDefinition]{Coxeter systems}, \hyperref[matroidDefinition]{matroids}, and
-commutative algebras \cite{AdinBerensteinGreensteinLiMarmorRoichman2023x}.
-For type $A$ root systems, the maximal-color transitive colorings carry a
-descent-set map whose quasisymmetric generating function is symmetric and
-Schur-positive.
-
-\name{Alina R. Mayorova} and \name{Ekaterina A. Vassilieva} give a
-$q$-deformed type $B$ \hyperref[cauchyIdentity]{Cauchy identity} connected to \name{Chak-On Chow}'s
-quasisymmetric functions, and use domino-tableau methods for type $B$
-Schur-positivity \cite{MayorovaVassilieva2022}.  This is a type $B$ analogue
-of the usual Schur-positive expansions obtained from tableaux.
-Their $q$-domino functions are related to \hyperref[lltPolynomialDefinition]{LLT polynomials}, but the possible
-zero labels in the domino tableaux give the variable $x_0$ a special role, so
-the resulting functions need not be symmetric.
-
-
-\subsection[lucasSymmetricPositivity]{Lucas binomial and multinomial differences}
-
-For an alphabet $X$, we define the \defin{Lucas symmetric functions} by
-\[
- U_0[X]=0,\qquad U_1[X]=1,\qquad
- U_{n+1}[X]=\elementaryE_1[X]U_n[X]+\elementaryE_2[X]U_{n-1}[X]
- \quad(n\geq1).
-\]
-Here $\elementaryE_i$ and $\completeH_i$ denote the
-\hyperref[elementaryE]{elementary} and
-\hyperref[completeH]{complete homogeneous} symmetric functions.
-Write $U_n![X]=\prod_{i=1}^n U_i[X]$, with $U_0![X]=1$.
-For integers $r,s\geq0$, the \defin{Lucas binomial coefficient}
-\[
- L_{r,s}[X]\coloneqq\frac{U_{r+s}![X]}{U_r![X]U_s![X]}
-\]
-is a polynomial in $\elementaryE_1[X]$ and $\elementaryE_2[X]$.
-
-\begin{theorem}[Dai--Qiu--Wang--Zhang, \cite[Thm.~1.2]{DaiQiuWangZhang2026x}]
-If $1\leq a\leq b\leq c\leq d$ and $ad=bc$, then
-\[
- (-1)^{a+1}(L_{b,c}[X]-L_{a,d}[X])
- \in\setN[\elementaryE_1[X],\elementaryE_2[X],\completeH_2[X]].
-\]
-In particular, this signed difference is Schur-positive.
-\end{theorem}
-
-Schur positivity follows from the \hyperref[schurPieriRule]{Pieri rule}.
-The two-variable specialization proves Bergeron's conjecture on Lucas
-binomial differences. The same semiring contains
-$L_{u,v}[X]-\elementaryE_1[X]^{uv-rs}L_{r,s}[X]$ whenever
-$r,s,u,v$ are positive integers with $rs<uv$
-\cite[Thm.~1.4]{DaiQiuWangZhang2026x}.
-
-For a partition $\alpha$ of $n$, define
-$L_\alpha[X]=U_n![X]/\prod_i U_{\alpha_i}![X]$ and
-$d(\alpha)=\sum_{i<j}\alpha_i\alpha_j$.
-If $\alpha$ \hyperref[dominanceOrder]{dominates} $\beta$, both partitions of $n$, then
-\cite[Thm.~1.5]{DaiQiuWangZhang2026x}
-\[
- L_\beta[X]-\elementaryE_1[X]^{d(\beta)-d(\alpha)}L_\alpha[X]
- \in\setN[\elementaryE_1[X],\elementaryE_2[X]].
-\]
-Thus these degree-adjusted multinomial differences are elementary-positive.
 
 \subsection[schurPositivityRSK]{Robinson--Schensted--Knuth (RSK)}
 
@@ -272,7 +195,7 @@ $Q$-coordinates.
 
 
 
-\subsection[schurPositivityEG]{Edelman--Greene}
+\subsection[schurPositivityEG]{Edelman--Greene insertion and Stanley functions}
 
 The Edelman--Greene bijection is used to show that the
 \hyperref[stanleySymAffineSchurExpansion]{Stanley symmetric functions} are Schur-positive,
@@ -281,7 +204,7 @@ see \cite{EdelmanGreene1987}.
 
 
 
-\subsection[schurPositivitySlinky]{The slinky rule}
+\subsection[schurPositivitySlinky]{The slinky rule from fundamental expansions}
 
 The \hyperref[gesselSlinkyRule]{slinky rule} converts the
 \hyperref[gessel]{fundamental expansion} of a symmetric function into a
@@ -315,3 +238,89 @@ Here, $\yvec_{S}  = y_{i_1} \dotsm y_{i_\ell}$ where $S = \{i_1,i_2,\dotsc,i_\el
 
 For results using cyclic \hyperref[descentSet]{descent sets}, see
 \cite{BloomElizaldeRoichman2020}.
+
+\section[schurPositivityApplications]{Applications and related positivity results}
+
+For a brief survey on Schur polynomials and the \enquote{probability} that a
+symmetric function is Schur-positive, see
+\cite{Patrias2019,PatriasWilligenburg2018}.
+
+For a $K$-theoretic extension of Schur join--meet positivity, see the
+\hyperref[grothendieckJoinMeet]{signed Grothendieck join--meet theorem}.
+
+For a polynomial $F(t)$, \name{Isaiah Siegl} studies Schur positivity of
+$\prod_{i\geq1}F(x_i)$ through total nonnegativity and directed networks.
+The Lindström--Gessel--Viennot lemma then gives positive path models, with
+applications to chromatic and Kirchhoff symmetric functions
+\cite{Siegl2026x}.
+
+\name{Rosa Orellana}, \name{Franco Saliola}, \name{Anne Schilling}, and
+\name{Mike Zabrocki} give a method for recovering the Schur expansion of a
+symmetric function from its \hyperref[gessel]{fundamental quasisymmetric}
+expansion using only the coefficients indexed by partitions
+\cite{OrellanaSaliolaSchillingZabrocki2024}.  The method is phrased in
+terms of the quasi-Kostka matrix and has applications to symmetric chain
+decompositions and \hyperref[plethysmOperation]{plethysm}.
+
+\name{R. M. Adin}, \name{A. Berenstein}, \name{J. Greenstein},
+\name{J.-R. Li}, \name{A. Marmor}, and \name{Y. Roichman} study Gallai and
+transitive colorings, including analogues for \hyperref[coxeterSystemDefinition]{Coxeter systems}, \hyperref[matroidDefinition]{matroids}, and
+commutative algebras \cite{AdinBerensteinGreensteinLiMarmorRoichman2023x}.
+For type $A$ root systems, the maximal-color transitive colorings carry a
+descent-set map whose quasisymmetric generating function is symmetric and
+Schur-positive.
+
+\name{Alina R. Mayorova} and \name{Ekaterina A. Vassilieva} give a
+$q$-deformed type $B$ \hyperref[cauchyIdentity]{Cauchy identity} connected to \name{Chak-On Chow}'s
+quasisymmetric functions, and use domino-tableau methods for type $B$
+Schur-positivity \cite{MayorovaVassilieva2022}.  This is a type $B$ analogue
+of the usual Schur-positive expansions obtained from tableaux.
+Their $q$-domino functions are related to \hyperref[lltPolynomialDefinition]{LLT polynomials}, but the possible
+zero labels in the domino tableaux give the variable $x_0$ a special role, so
+the resulting functions need not be symmetric.
+
+
+\subsection[lucasSymmetricPositivity]{Lucas binomial and multinomial differences}
+
+For an alphabet $X$, we define the \defin{Lucas symmetric functions} by
+\[
+ U_0[X]=0,\qquad U_1[X]=1,\qquad
+ U_{n+1}[X]=\elementaryE_1[X]U_n[X]+\elementaryE_2[X]U_{n-1}[X]
+ \quad(n\geq1).
+\]
+Here $\elementaryE_i$ and $\completeH_i$ denote the
+\hyperref[elementaryE]{elementary} and
+\hyperref[completeH]{complete homogeneous} symmetric functions.
+Write $U_n![X]=\prod_{i=1}^n U_i[X]$, with $U_0![X]=1$.
+For integers $r,s\geq0$, the \defin{Lucas binomial coefficient}
+\[
+ L_{r,s}[X]\coloneqq\frac{U_{r+s}![X]}{U_r![X]U_s![X]}
+\]
+is a polynomial in $\elementaryE_1[X]$ and $\elementaryE_2[X]$.
+
+\begin{theorem}[Dai--Qiu--Wang--Zhang, \cite[Thm.~1.2]{DaiQiuWangZhang2026x}]
+If $1\leq a\leq b\leq c\leq d$ and $ad=bc$, then
+\[
+ (-1)^{a+1}(L_{b,c}[X]-L_{a,d}[X])
+ \in\setN[\elementaryE_1[X],\elementaryE_2[X],\completeH_2[X]].
+\]
+In particular, this signed difference is Schur-positive.
+\end{theorem}
+
+Schur positivity follows from the \hyperref[schurPieriRule]{Pieri rule}.
+The two-variable specialization proves Bergeron's conjecture on Lucas
+binomial differences. The same semiring contains
+$L_{u,v}[X]-\elementaryE_1[X]^{uv-rs}L_{r,s}[X]$ whenever
+$r,s,u,v$ are positive integers with $rs<uv$
+\cite[Thm.~1.4]{DaiQiuWangZhang2026x}.
+
+For a partition $\alpha$ of $n$, define
+$L_\alpha[X]=U_n![X]/\prod_i U_{\alpha_i}![X]$ and
+$d(\alpha)=\sum_{i<j}\alpha_i\alpha_j$.
+If $\alpha$ \hyperref[dominanceOrder]{dominates} $\beta$, both partitions of $n$, then
+\cite[Thm.~1.5]{DaiQiuWangZhang2026x}
+\[
+ L_\beta[X]-\elementaryE_1[X]^{d(\beta)-d(\alpha)}L_\alpha[X]
+ \in\setN[\elementaryE_1[X],\elementaryE_2[X]].
+\]
+Thus these degree-adjusted multinomial differences are elementary-positive.
