@@ -31,10 +31,32 @@ def promotion(source):
             "values": {"K": k, "shift": shift, "fixed": fixed, "orbit": orbit}}
 
 
-def extract(tableaux, problems, partitions, csp):
+def recurrence(source):
+    page = Page(source)
+    statement = page.after("kostkaFoulkesRecursion", "kostkaFoulkesStripExample")
+    require(statement, r"1\lei\le\ell(\lambda)", r"r_i=\lambda_i-\mu_1-i+1",
+            r"(-1)^{i-1}q^{r_i}B_i(q)", r"K_{\tau,\mu^{[1]}}(q)")
+    text = page.after("kostkaFoulkesStripExample", "kostkaFoulkesParabolic")
+    shape = list(map(int, match(r"\\lambda=\(([\d,]+)\)", text)[0].split(",")))
+    size = int(match(r"\\mu=1\^(\d)", text)[0])
+    counts = list(map(int, match(r"(\d+)-(\d+)=(\d+)", text)))
+    rows = []
+    for i, count in enumerate(counts[:2], 1):
+        r = int(match(fr"r_{i}=(\d+)", text)[0])
+        parts = match(fr"S_{i}&=\\{{([\d,]+)\\}}", text)[0]
+        rows.append([r, [list(map(int, p)) for p in parts.split(",")], count])
+    require(text, r"K_{43,1^7}(q)=q^3B_1(q)-qB_2(q)")
+    expanded = text.replace(r"\\&\quad", "")
+    values = polynomial(match(r"&(q\^9[0-9+q^{}]+)\.", expanded)[0], "q")
+    if sum(values) != counts[2]:
+        raise ValueError("the hook count must equal the evaluation at one")
+    return {"id": "recurrence", "input": [shape, size], "values": {"K": values, "rows": rows}}
+
+
+def extract(tableaux, problems, partitions, csp, kostka):
     page = Page(tableaux)
     straight = page.after("sytDescentRealRooted", "skewAlphabetZeros")
-    cases = []
+    cases = [recurrence(kostka)]
     for shape in ("22", "32"):
         name = "W_{(" + ",".join(shape) + ")}"
         row = match(re.escape(name) + r"=([0-9+t^]+)", straight)[0]

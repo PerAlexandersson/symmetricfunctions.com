@@ -2,6 +2,7 @@
    In the stretch case use Jacobi--Trudi with the alphabet fixed. *)
 PacletDirectoryLoad[Environment["SYMCAT_PACKAGES"]];
 Needs["SymmetricFunctions`"];
+Needs["CombinatoricTools`"];
 Needs["NewTableaux`"];
 specialize[outer_, inner_] :=
     Expand[PrincipalSpecialization[SkewSchurSymmetric[{outer,inner}],1,r]];
@@ -32,7 +33,21 @@ sortedTabs = SemiStandardYoungTableaux[{shape,{}},ReverseSort[content]];
 kf = Total[q^SSYTCharge[#] & /@ sortedTabs];
 shift = (shape.shape - content.content)/2;
 If[(kf /. q -> 1) =!= Length[tabs], Exit[1]];
+(* Check the alternating sum by charge, generating strips by removal. *)
+chargeSum[la_] := Total[q^SSYTCharge[#]& /@
+    SemiStandardYoungTableaux[{la,{}},ConstantArray[1,Total[la]]]];
+lambda = {4,3};
+strips = Table[
+  size = lambda[[j]] - j;
+  inner = Delete[lambda,j] + (j-1);
+  outer = Select[IntegerPartitions[6],
+                 MemberQ[PartitionRemoveHorizontalStrip[#,size],inner]&];
+  {size,outer,Total[chargeSum /@ outer]}, {j,2}];
+rhs = Sum[(-1)^(j-1) q^strips[[j,1]] strips[[j,3]],{j,2}];
+If[Expand[rhs - chargeSum[lambda]] =!= 0, Exit[1]];
 cases = {
+  <|"id" -> "recurrence", "input" -> {lambda,7}, "values" -> <|
+    "K" -> CoefficientList[rhs,q], "rows" -> (strips /. q -> 1)|>|>,
   <|"id" -> "promotion", "input" -> {shape,content,2},
     "values" -> <|"K" -> CoefficientList[kf,q], "fixed" -> fixed, "shift" -> shift,
                   "orbit" -> orbit|>|>,

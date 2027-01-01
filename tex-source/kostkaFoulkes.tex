@@ -893,35 +893,76 @@ the Hilbert-scheme proof.
  
 \subsection[kostkaIdentities]{Identities}
 
-Using the \hyperref[rsk]{Robinson--Schensted--Knuth correspondence}, we have
+For partitions $\mu,\nu$ of $n$, let $N_{\mu\nu}$ count the matrices of
+nonnegative integers with row sums $\mu$ and column sums $\nu$.
+The \hyperref[rsk]{Robinson--Schensted--Knuth correspondence} gives
 \[
 \sum_{\lambda \vdash n}  K_{\lambda \mu} K_{\lambda \nu} = N_{\mu\nu},
 \]
-where $N_{\mu\nu}$ is the number of $n \times n$-matrices with entries in $\setN$,
-row sums are determined by $\mu$ and column-sums are determined by $\nu$.
-
-There is a $q$-analogue of this in the case $\nu=1^n$; see
+where $K_{\lambda\mu}$ is an ordinary Kostka coefficient.
+For $\nu=1^n$ we have the following $q$-analogue
 \cite[Corollary~1.3]{Kirillov2000}.
 \[
 \sum_{\lambda \vdash n}  K_{\lambda \mu} K_{\lambda, 1^n}(q) = q^{n(\mu')} \qbinom{n}{\mu_1,\dotsc,\mu_\ell}_q.
 \]
 
 
-\begin{theorem}[See \cite{BryanJing2016}]
-For a partition $\lambda$ let 
+\subsection[kostkaFoulkesRecursion]{A recursion by horizontal strips}
+
+We remove the first part of the content $\mu$ and one row of the
+shape $\lambda$. The row we remove determines both the sign and
+the power of $q$.
+
+\begin{theorem}[Bryan and Jing {\cite{BryanJing2016}}]
+Let $\lambda$ and $\mu$ be partitions of $n$ with $\lambda$ strictly
+above $\mu$ in \hyperref[dominanceOrder]{dominance order}.
+Put $\mu^{[1]}=(\mu_2,\mu_3,\dotsc)$. For $1\le i\le\ell(\lambda)$,
+form $\lambda^{(i)}$ by deleting row $i$ and adding one box to each
+row above it. Set
 \[
-\lambda^{(i)} \coloneqq (\lambda_1+1,\lambda_2+1,\dotsc,\lambda_{i-1}+1,\lambda_{i+1},\dotsc,\lambda_{\ell}).
+ r_i=\lambda_i-\mu_1-i+1.
 \]
-Furthermore, $\lambda^{[i]}\coloneqq (\lambda_{i+1},\dotsc,\lambda_\ell)$.
-With these definitions, we have the following recursion for Kostka--Foulkes polynomials:
+Let $S_i$ consist of the partitions $\tau$ for which
+$\tau/\lambda^{(i)}$ is a horizontal strip of size $r_i$.
+In the sum over $i$ we omit every row with $r_i<0$. Then
 \[
-K_{\lambda\mu}(q) = \sum_{i=1}^{\mu_1} (-1)^{i-1} q^{\lambda_1-\mu_1-i+1} \sum_{\tau^i} K_{\tau^i,\mu^{[1]}}(q)
+\begin{aligned}
+ K_{\lambda\mu}(q)
+ &=\sum_i(-1)^{i-1}q^{r_i} B_i(q),\\
+ B_i(q)&=\sum_{\tau\in S_i}K_{\tau,\mu^{[1]}}(q).
+\end{aligned}
 \]
-where the sum runs over all partitions $\tau^i$ such 
-that $\tau^i/\lambda^{(i)}$ are horizontal $(\lambda_1-\mu_1-i+1)$-strips.
 \end{theorem}
 
- 
+% Related Rust: sym-poly/sym/src/hall_littlewood.rs, kostka_foulkes_polynomial.
+\begin{example*}[Two rows contribute with opposite signs]
+\label{kostkaFoulkesStripExample}
+Take $\lambda=(4,3)$ and $\mu=1^7$. Deleting the first row leaves
+$(3)$, while deleting the second row turns $(4)$ into $(5)$.
+We get $r_1=3$ and $r_2=1$. Writing $51$ for $(5,1)$, we find
+\[
+\begin{aligned}
+ S_1&=\{6,51,42,33\},\\
+ S_2&=\{6,51\}.
+\end{aligned}
+\]
+Both sums use the content $1^6$. The recursion gives
+\[
+ K_{43,1^7}(q)=q^3 B_1(q)-q B_2(q).
+\]
+Expanding, we obtain
+\[
+\begin{aligned}
+ &q^9+q^{10}+q^{11}\\
+ &\quad+2q^{12}+2q^{13}+2q^{14}\\
+ &\quad+2q^{15}+q^{16}+q^{17}+q^{18}.
+\end{aligned}
+\]
+At $q=1$ the two sums count standard tableaux.
+We get $20-6=14$, in agreement with the
+\hyperref[hookFormula]{hook-length formula} for $(4,3)$.
+\end{example*}
+
 \section[kostkaFoulkesParabolic]{Parabolic Kostka polynomials}
 
 The parabolic Kostka polynomials $K_{\lambda,R}(q)$ 

@@ -232,7 +232,11 @@ class TableauSeries(unittest.TestCase):
                             (2, "190t^3+113t^4", "189t^3+113t^4"),
                             (2, "t^2 h^*(Q;t)", "t^3 h^*(Q;t)"),
                             (3, "q^5+2q^6", "q^5+3q^6"),
-                            (3, "(6,3,3)", "(6,0,0)")]:
+                            (3, "(6,3,3)", "(6,0,0)"),
+                            (4, r"r_i=\lambda_i", r"r_i=\lambda_1"),
+                            (4, r"i\le\ell(\lambda)", r"i\le\mu_1"),
+                            (4, "6,51,42,33", "6,51,42,32"),
+                            (4, "20-6=14", "20-7=13")]:
             with self.subTest(page=i, term=old):
                 changed = pages.copy()
                 self.assertIn(old, changed[i])

@@ -91,6 +91,42 @@ fn promotion() -> Value {
            "values":{"K":k.coefficients(),"shift":d,"fixed":fixed,"orbit":orbit}})
 }
 
+// In the (4,3) recursion both inner diagrams have just one row.
+fn recurrence() -> Value {
+    let shape = Partition::new(vec![4, 3]);
+    let ones = Partition::new(vec![1; 7]);
+    let tail = Partition::new(vec![1; 6]);
+    let lhs = kostka_foulkes_polynomial::<i64>(&shape, &ones);
+    let mut rhs = vec![0; 22];
+    let mut rows = vec![];
+    for (i, &length) in shape.parts().iter().enumerate() {
+        let r = length - 1 - i as u32;
+        let base = 6 - r;
+        let mut sum = 0;
+        let mut strips = vec![];
+        for p in Partition::all_of_size(6) {
+            let t = p.parts();
+            if t.len() > 2 || t[0] < base || t.get(1).copied().unwrap_or(0) > base {
+                continue;
+            }
+            strips.push(t.to_vec());
+            let k = kostka_foulkes_polynomial::<i64>(&p, &tail);
+            for (j, &c) in k.coefficients().iter().enumerate() {
+                rhs[j + r as usize] += if i == 0 { c } else { -c };
+                sum += c;
+            }
+        }
+        strips.sort_by(|x, y| y.cmp(x));
+        rows.push(json!([r, strips, sum]));
+    }
+    while rhs.last() == Some(&0) {
+        rhs.pop();
+    }
+    assert_eq!(lhs.coefficients(), rhs);
+    json!({"id":"recurrence","input":[shape.parts(),7],
+           "values":{"K":rhs,"rows":rows}})
+}
+
 fn main() {
     // Stretch zero gives the empty filling. The displayed polynomial
     // has degree four. Keep a sixth value as an independent check.
@@ -110,6 +146,7 @@ fn main() {
             alphabet("22", &[2,2], &[]),
             rectangle(&[4,4,4]),
             promotion(),
+            recurrence(),
             alphabet("32", &[3,2], &[]),
             alphabet("skew", &[5,3], &[2]),
             {"id":"stretch","input":[[3,2],[1],3],"values":{"counts":v,"h":h}},

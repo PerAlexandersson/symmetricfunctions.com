@@ -93,7 +93,10 @@ descent polynomials and a skew Ehrhart numerator. For the three-by-four
 grid, Rust counts both descent statistics on the 462 tableaux. Mathematica
 uses hook-content and MacMahon's formula for plane partitions. For promotion
 on a three-by-three square, the two drivers check an orbit, the fixed-point
-counts and the Kostka–Foulkes polynomial for the sorted content. Use `--suite rows` for
+counts and the Kostka–Foulkes polynomial for the sorted content.
+They also verify the horizontal strips, both signed contributions and
+the polynomial in the Bryan–Jing recurrence for $(4,3)$ and $(1^7)$.
+Use `--suite rows` for
 the recurrence in Research stories, the Stirling permutation table and the
 linear Ehrhart coefficient of the comb at $n=20$. This suite also checks
 how the row of a two-step path changes when a weight depends on the

@@ -596,29 +596,37 @@ K_{\lambda,\mu}(q,t) &=   K_{\lambda',\mu'}(t,q)\\
 
 \subsection[macdonaldHstretching]{Stretching and conjugation at $t=q^k$}
 
-The following identity follows from a result by \name{Adriano M. Garsia}
-and \name{Glenn Tesler} \cite[Thm.~I.1]{GarsiaTesler1996}. It was also
-stated as a conjecture in \cite{LeeOhRhoades2022x}.
-
-%
-% To be precise, they showed that the (q,t)-Kostka polynomial
-% K_{lambda,mu}(q,t) can be realized as a certain symmetric
-% function f_lambda(X;q,t) specialized at B_mu(q,t), where B_mu(q,t)
-% is the sum of monomials q^(i-1) t^(j-1) for (i,j)  a box in the diagram mu.
-% Their theorem implies that if we have
-% B_mu(q^a,q^b)=B_lambda(q^a,q^b), then we have
-% H_mu(X;q^a,q^b)=H_lambda(X;q^a,q^b), where H_mu(X;q,t)
-% is the modified Macdonald polynomial.
-
+Stretch each row of $\mu$ by a factor of $k$, so that
+$k\mu=(k\mu_1,k\mu_2,\dotsc)$. At $t=q^k$ we may conjugate $\mu$
+\emph{before} stretching without changing the modified Macdonald
+polynomial.
 
 \begin{proposition}
-Let $k$ be a positive integer. Then
+For every partition $\mu$ and positive integer $k$,
 \[
 \macdonaldH_{k \mu}(\xvec;q,q^k) = \macdonaldH_{k \mu'}(\xvec;q,q^k).
 \]
 \end{proposition}
 
+\name{Seung Jin Lee}, \name{Jaeseong Oh} and \name{Brendon Rhoades}
+first proposed this identity as a conjecture. As they explain in
+\cite{LeeOhRhoades2022x}, \name{Mark Haiman} pointed out that it
+follows from a theorem of \name{Adriano M. Garsia} and
+\name{Glenn Tesler} \cite[Thm.~I.1]{GarsiaTesler1996}.
 
+\begin{proof*}[Comparing the two alphabets]
+Number rows and columns from zero and set
+$B_\lambda(q,t)=\sum_{(i,j)\in\lambda}q^jt^i$.
+The Garsia--Tesler formula expresses each Schur coefficient in terms
+of this alphabet. A box $(i,j)$ of $\mu$ gives $k$ boxes of $k\mu$.
+Together they contribute
+\[
+ q^{k(i+j)}(1+q+\dotsb+q^{k-1})
+\]
+to $B_{k\mu}(q,q^k)$. Transposing the original box exchanges $i$ and
+$j$, so the contribution stays the same. Hence the two alphabets
+agree, as required.
+\end{proof*}
 
 \subsection[macdonaldHSkew]{Skew diagrams and $(1,n)$-Macdonald polynomials}
 
