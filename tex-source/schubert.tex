@@ -837,11 +837,72 @@ property for Schubert coefficients \cite{PakRobichaux2026x}.  They show that
 the failure occurs for a large family of instances, also refute saturation
 under bit scaling, and discuss consequences for computational complexity.
 
-The search for a positive rule is closely related to
+One approach to a positive rule uses the commuting Dunkl elements
+$\theta_i=\sum_{j\ne i}[ij]$ in the Fomin--Kirillov algebra $\mathcal E_n$,
+where $[ji]=-[ij]$. According to
 \defin{the Fomin--Kirillov conjecture}\label{fominKirillovConjecture},
-see \cite[Conjecture 8.1 and Problem 8.3]{FominKirillov1999}.
-It concerns the evaluation of Schubert polynomials at Dunkl elements.
+every $\schubert_\omega(\theta_1,\dotsc,\theta_n)$ should be a nonnegative
+integer linear combination of words in the generators $[ij]$ with $i<j$
+\cite[Conjecture 8.1 and Problem 8.3]{FominKirillov1999}.
 
+\name{Seung Jin Lee} gives a counterexample \cite[Thm.~1.1]{Lee2026FominKirillov}.
+For the \hyperref[grassmannianPermutation]{Grassmannian permutation}
+$\omega=16723458$ in $\symS_8$, we have
+\[
+ \schubert_\omega(\theta_1,\dotsc,\theta_8)
+ =\schurS_{(4,4)}(\theta_1,\theta_2,\theta_3).
+\]
+Lee shows that this element admits no such expansion even with
+nonnegative real coefficients.
+In a Hexagon preprint, \name{Byung-Hak Hwang} independently gives the same
+example and reports a family of counterexamples
+$\schurS_{(a,b)}(\theta_1,\dotsc,\theta_k)$ for $a\geq b\geq4$,
+$k\geq3$ and $n\geq a+b+k-3$
+\cite[Thms.~1.2--1.3]{Hwang2026FominKirillovHexagon}.
+The obstruction concerns the expansion in $\mathcal E_n$.
+There is a \hyperref[schubertTwoRowProduct]{positive rule for the corresponding
+products of Schubert polynomials}.
+
+\begin{example*}[Hwang's five permutations]
+\label{fominKirillovCertificate}
+For $i<j$, let $[ij]$ act on the right of a permutation $u$ by swapping
+positions $i,j$ if $u_i<u_j$ and returning zero otherwise.
+This action respects the defining relations of $\mathcal E_8$
+\cite[Lemma~2.3]{Hwang2026FominKirillovHexagon}.
+For each row of the table, let $\phi_r(z)$ be the coefficient of $v$
+in $u\cdot z$.
+\[
+ \begin{array}{c|cc}
+ r&u&v\\ \hline
+ 0&15276834&86752413\\
+ 1&15286734&76852413\\
+ 2&25176834&86751423\\
+ 3&15267834&87652413\\
+ 4&12374856&84723615
+ \end{array}
+\]
+Every word $m$ of length eight that takes $u$ to $v$ in row zero
+also does so in at least one other row. Hence
+\[
+ \phi_0(m)\leq\sum_{r=1}^4\phi_r(m).
+\]
+To check this, start with the column of five input permutations.
+At each step apply the same generator to all five entries, keeping
+each distinct column whose first entry survives. After eight steps,
+inspect the columns with first entry $86752413$.
+
+Write $\Phi=(\phi_0,\dotsc,\phi_4)$ and evaluate the complete homogeneous
+functions at $\theta_1,\theta_2,\theta_3$. Hwang obtains
+\[
+ \begin{aligned}
+ \Phi(\completeH_4^2)&=(2,1,1,0,0),\\
+ \Phi(\completeH_3\completeH_5)&=(1,1,1,0,0).
+ \end{aligned}
+\]
+By the \hyperref[schurJacobiTrudi]{Jacobi--Trudi identity}, their
+difference is $\Phi(\schurS_{(4,4)})=(1,0,0,0,0)$, which violates
+the inequality \cite[Props.~3.4 and 4.2]{Hwang2026FominKirillovHexagon}.
+\end{example*}
 
 \name{Daoji Huang} gives a rule for products indexed by permutations
 with separated descents \cite{Huang2022}.

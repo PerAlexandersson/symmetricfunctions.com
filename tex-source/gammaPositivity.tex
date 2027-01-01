@@ -108,6 +108,29 @@ path-counting argument.  The converse does not hold.
 
 \end{itemize}
 
+In the ultra-log-concavity implication above, can we weaken the hypothesis
+on the gamma coefficients? An AI-generated Hexagon preprint deposited by
+\name{Yufeng Liu} reports that order $n$ suffices, provided the gamma
+coefficients are nonnegative and have no internal zeros
+\cite[Thm.~1]{GammaULC2026Hexagon}.
+The accompanying
+\href{https://github.com/wray-lee/oeis-conjectures-lean/blob/f3402ea3d1a6674f14602935add79be9bfc7abaf/Proofs/GuMain.lean#L280-L325}{Lean formalization}
+includes the implication and the following example.
+
+\begin{example*}[Why order $n+1$ does not suffice]
+\label{gammaULCSharpness}
+Take $n=4$ and $\gamma_p(x)=1+50x+1000x^2$ as in
+\cite[p.~2]{GammaULC2026Hexagon}. The gamma coefficients are
+\hyperref[ultraLogConcavity]{ultra-log-concave} of order five, since
+$(50/5)^2=1000/10$. Writing $y=1+x$, we get
+\[
+ p(x)=y^4+50xy^2+1000x^2.
+\]
+Expanding gives the coefficient sequence $(1,54,1106,54,1)$.
+The first inequality for ultra-log-concavity of order four fails, since
+$(54/4)^2<1106/6$.
+\end{example*}
+
 \begin{theorem}[Eulerian transformation, \cite{Athanasiadis2025EulerianTransformation}]
 Let $\mathcal{P}_n[x]$ be the cone spanned by the polynomials
 $x^{n-k}(1+x)^k$, for $0\leq k\leq n$, with non-negative coefficients.

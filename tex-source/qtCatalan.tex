@@ -121,3 +121,64 @@ The proposed type-$B$ shuffle and labelled-path models give a conjectural
 description of this series. The labelled-path function is symmetric and
 \hyperref[schurPositiveDefinition]{Schur-positive}. It is conjectured to
 equal the corresponding Frobenius character.
+
+\subsection[qtCatalanNegut]{A negative coefficient for generalized $q,t$-Catalan numbers}
+
+\name{Eugene Gorsky}, \name{Graham Hawkes}, \name{Anne Schilling} and
+\name{Julianne Rainbolt} study polynomials $F(a_2,\dotsc,a_n)$ defined by
+a weighted sum over standard Young tableaux of size $n$. Equal positive
+exponents give the $q,t$-Fuss--Catalan polynomials.
+\name{Andrei Neguț} conjectured that the coefficients remain nonnegative
+for $a_2\geq\dotsb\geq a_n\geq0$. The conjecture holds for $n\leq4$
+\cite[Sec.~2 and Conj.~2.3]{GorskyHawkesSchillingRainbolt2020}.
+
+In a Hexagon preprint, \name{Eren Ercan} gives a counterexample for $n=7$
+\cite[Thm.~A and Sec.~3]{Ercan2026ConvexHexagon}. For
+$\mathbf a=(90,75,60,45,30,15)$, he obtains
+\[
+ [q^{241}t^{241}]F(\mathbf a)=-1860.
+\]
+Ercan also reports that for $n\geq7$ and fixed integers
+$a_2>\dotsb>a_n>0$, the polynomial $F(ra_2,\dotsc,ra_n)$ has a negative
+coefficient for every sufficiently large integer $r$.
+
+\begin{example*}[Computing the coefficient from tableaux]
+\label{qtCatalanNegativeCoefficient}
+For a standard Young tableau $T$, put $z_i=q^{x_i}t^{y_i}$, where $x_i$
+and $y_i$ are the column and row of $i$, numbered from zero.
+Since $z_1=1$, Ercan's extra exponent $a_1=105$ has no effect.
+The contribution of $T$ to $F(\mathbf a)$ is
+\[
+ \prod_{j=2}^n B_j \prod_{i<j} K(z_i/z_j),
+\]
+where
+\[
+ B_j=\frac{z_j^{a_j}}{(1-z_j^{-1})(1-qt\,\tfrac{z_{j-1}}{z_j})},
+\]
+\[
+ K(u)=\frac{(1-u)(1-qtu)}{(1-qu)(1-tu)}.
+\]
+Omit each identically zero factor $1-1$ in the numerator or denominator
+before multiplying \cite[Eq.~(1.1)]{Ercan2026ConvexHexagon}.
+
+Set $q=su$ and $t=s$. We seek the coefficient of $s^{482}u^{241}$.
+Expanding first in $s$ and then in $u$, we group the tableaux by the
+position of $7$. Only four positions contribute to the sum.
+\[
+ \begin{array}{c|r}
+ (x_7,y_7)&\text{Contribution}\\ \hline
+ (0,3)&711186\\
+ (1,2)&-925473\\
+ (2,1)&214314\\
+ (3,0)&-1887\\ \hline
+ \text{Total}&-1860
+ \end{array}
+\]
+\end{example*}
+
+For $b=(105,90,75,60,45,30,15)$, the same polynomial is the coefficient
+of the one-row Schur function $\schurS_{(420)}$ in $\omega(D_b\cdot1)$
+\cite[Sec.~7.2]{BlasiakHaimanMorsePunSeelinger2021x}.
+Thus the example also contradicts the proposed extension of the shuffle
+theorem from straight lines to convex curves
+\cite[Conj.~7.1.1]{BlasiakHaimanMorsePunSeelinger2021x}.
