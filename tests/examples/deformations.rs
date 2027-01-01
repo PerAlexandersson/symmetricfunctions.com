@@ -1,0 +1,143 @@
+//! Two horizontal-strip weights for the same tableaux as the classical example.
+use serde_json::json;
+use std::collections::BTreeMap;
+use sym_poly_core::{Partition, Tableau, UnivariatePolynomial};
+use sym_poly_sym::{
+    haglund_haiman_loehr_statistics, hall_littlewood_p_symmetric_function,
+    modified_qt_kostka_polynomial,
+};
+
+type Poly = UnivariatePolynomial<i64>;
+type BoxData = [usize; 2];
+type Weight = [Vec<BoxData>; 2];
+
+fn arm_leg(rows: &[usize], i: usize, j: usize) -> BoxData {
+    [
+        rows[i] - j - 1,
+        rows[i + 1..].iter().filter(|&&r| r > j).count(),
+    ]
+}
+
+// In each row meeting the strip, ignore the columns that meet it.
+// Record b_{arm,leg} upstairs for the old shape and downstairs for the new.
+fn factors(t: &Tableau) -> Weight {
+    let mut powers = BTreeMap::<BoxData, i32>::new();
+    let mut old = vec![0; t.rows().len()];
+    for entry in 1..=3 {
+        let new: Vec<_> = t
+            .rows()
+            .iter()
+            .map(|row| row.partition_point(|&x| x <= entry))
+            .collect();
+        for i in 0..old.len() {
+            if old[i] == new[i] {
+                continue;
+            }
+            for j in 0..old[i] {
+                if (0..old.len()).any(|r| (old[r]..new[r]).contains(&j)) {
+                    continue;
+                }
+                *powers.entry(arm_leg(&old, i, j)).or_default() += 1;
+                *powers.entry(arm_leg(&new, i, j)).or_default() -= 1;
+            }
+        }
+        old = new;
+    }
+    let mut result = [vec![], vec![]];
+    for (pair, n) in powers {
+        for _ in 0..n.unsigned_abs() {
+            result[usize::from(n < 0)].push(pair);
+        }
+    }
+    result
+}
+
+fn lower([i, j]: BoxData) -> Poly {
+    Poly::new(vec![j as i64 + 1, i as i64])
+}
+
+// Take the Jack limit factor by factor. We compare in Z[a] by clearing denominators.
+fn limit(weight: &Weight) -> (Poly, Poly) {
+    let mut pair = [Poly::constant(1), Poly::constant(1)];
+    for (side, factors) in weight.iter().enumerate() {
+        for &[i, j] in factors {
+            pair[side] = pair[side].clone() * lower([i, j]);
+            pair[1 - side] = pair[1 - side].clone() * Poly::new(vec![j as i64, i as i64 + 1]);
+        }
+    }
+    let [n, d] = pair;
+    (n, d)
+}
+
+fn main() {
+    let shape = Partition::new(vec![4, 2, 1]);
+    let mu = Partition::new(vec![3, 2, 2]);
+    let input = [shape.parts(), mu.parts()];
+    let mut weights: Vec<_> = Tableau::semistandard_tableaux_iter(&shape, 3)
+        .filter(|t| t.weight().parts() == mu.parts())
+        .map(|t| factors(&t))
+        .collect();
+    weights.sort();
+    assert_eq!(weights.len(), 2);
+    let hp = hall_littlewood_p_symmetric_function::<i64>(&shape)
+        .to_monomial_basis()
+        .coefficient(&mu);
+    let hq = shape
+        .parts()
+        .iter()
+        .enumerate()
+        .fold(hp.clone(), |p, (i, x)| {
+            let k = shape.parts()[..=i].iter().filter(|&y| y == x).count();
+            p * (Poly::constant(1) - Poly::monomial(k, 1))
+        });
+    let rows: Vec<_> = shape.parts().iter().map(|&x| x as usize).collect();
+    let mut hook = Poly::constant(1);
+    let mut filling: Vec<_> = rows.iter().map(|&r| vec![1; r]).collect();
+    let mut cells = Vec::new();
+    for (i, &r) in rows.iter().enumerate() {
+        for j in 0..r {
+            hook = hook * lower(arm_leg(&rows, i, j));
+            filling[i][j] = 2;
+            let stat = haglund_haiman_loehr_statistics(&shape, &filling);
+            cells.push([stat.inversion_statistic, stat.major_index]);
+            filling[i][j] = 1;
+        }
+    }
+    let (a, b) = limit(&weights[0]);
+    let (c, d) = limit(&weights[1]);
+    let num = a * d.clone() + c * b.clone();
+    let den = b * d;
+    let reduced = Poly::new(vec![1, 2, 1]);
+    let linear = Poly::new(vec![5, 3]);
+    assert_eq!(num * reduced.clone(), den * linear.clone());
+    let integral = Poly::new(vec![6, 6]) * Poly::new(vec![2, 1]) * linear.clone();
+    assert_eq!(
+        integral.clone() * reduced.clone(),
+        hook.clone() * linear.clone()
+    );
+
+    let target = Partition::new(vec![6, 1]);
+    let modified = modified_qt_kostka_polynomial::<i64>(&target, &shape);
+    let qt: Vec<_> = modified
+        .coefficients()
+        .iter()
+        .map(Poly::coefficients)
+        .collect();
+    let at_zero: Vec<_> = modified
+        .coefficients()
+        .iter()
+        .map(|p| p.coefficient(0))
+        .collect();
+    println!(
+        "{}",
+        json!([
+           {"id":"hall","input":input,"values":{"P":hp.coefficients(),"Q":hq.coefficients(),"schur":hp.evaluate(&0)}},
+           {"id":"monic","input":input,"values":{"factors":weights}},
+           {"id":"jack","input":input,"values":{"P":[linear.coefficients(),reduced.coefficients()],
+             "hook":hook.coefficients(),"J":integral.coefficients(),
+             "atOne":[linear.evaluate(&1)/reduced.evaluate(&1),hook.evaluate(&1),integral.evaluate(&1)]}},
+           {"id":"modified","input":[shape.parts(),target.parts()],"values":{"n":rows.iter().enumerate().map(|(i,r)|i*r).sum::<usize>(),
+             "cells":cells,"schur":qt,"atZero":at_zero}}
+        ])
+    );
+}

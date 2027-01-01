@@ -218,6 +218,20 @@ tableau. The Rust calculation predicts the dual pair by transposition and
 evacuation. The Wolfram calculation uses dual insertion. We also test the
 reverse-complement identity on permutations of sizes one through six.
 
+When a suite spans pages, list the additional filenames in `related` in
+reader argument order. Use `page.htm#fragment` for an anchor on a related
+page and a bare fragment on the primary page.
+
+For shape $(4,2,1)$ the monic Macdonald, Jack and Hall–Littlewood
+examples use the coefficient of $m_{322}$ in the same alphabet. The Rust
+driver computes the arm and leg pairs in both strip weights, cancels
+common factors and checks the Jack limit after clearing denominators.
+The Wolfram driver compares the sum of those products with the ordinary
+Macdonald coefficient. Both drivers use the modified Macdonald functions
+for the Schur coefficient at $(6,1)$. Each inner array holds a polynomial
+in $q$ and the outer index is the exponent of $t$. The seven single-2
+fillings are in French notation, starting at the bottom left.
+
 ## Code conventions
 
 - Naming: kebab-case for HTML/CSS; snake_case for Lua variables.

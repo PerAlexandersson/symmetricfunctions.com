@@ -9,11 +9,14 @@ import subprocess
 import sys
 import tempfile
 
-from examples import dyck, schur, tableaux
+from examples import deformations, dyck, schur, tableaux
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "tests" / "examples"
-SUITES = {"dyck": dyck, "schur": schur, "tableaux": tableaux}
+SUITES = {
+    "dyck": dyck, "schur": schur, "tableaux": tableaux,
+    "deformations": deformations,
+}
 
 
 def unique(pairs):
@@ -68,6 +71,10 @@ def difference(left, right, path):
     return f"{path} differs ({left!r} vs {right!r})"
 
 
+def location(fixture, anchor):
+    return anchor if "#" in anchor else f"{fixture['page']}#{anchor}"
+
+
 def compare(sources, fixture):
     indexed_sources = {name: indexed(rows) for name, rows in sources.items()}
     errors = []
@@ -80,7 +87,7 @@ def compare(sources, fixture):
                 problem = difference(left[key], right[key], key)
             if problem:
                 anchor = fixture["anchors"].get(key, fixture["anchors"]["default"])
-                link = f"{fixture['page']}#{anchor}"
+                link = location(fixture, anchor)
                 errors.append(f"{link} {key} input {case['input']} ({a} vs {b}) {problem}")
                 break
     if errors:
@@ -139,12 +146,13 @@ def check(name, args):
     fixture = parse((EXAMPLES / f"{name}.json").read_text())
     if fixture["format"] != 1 or fixture["family"] != name:
         raise ValueError(f"unsupported fixture for {name}")
-    page = (args.www / fixture["page"]).read_text()
+    pages = {file: (args.www / file).read_text()
+             for file in [fixture["page"], *fixture.get("related", [])]}
     for anchor in set(fixture["anchors"].values()):
-        if page.count(f'id="{anchor}"') != 1:
-            raise ValueError(f"{fixture['page']} missing or repeated #{anchor}")
-    other = [(args.www / file).read_text() for file in fixture.get("related", [])]
-    sources = {"reviewed": fixture["cases"], "printed": SUITES[name].extract(page, *other)}
+        file, fragment = location(fixture, anchor).split("#", 1)
+        if file not in pages or pages[file].count(f'id="{fragment}"') != 1:
+            raise ValueError(f"{file} missing or repeated #{fragment}")
+    sources = {"reviewed": fixture["cases"], "printed": SUITES[name].extract(*pages.values())}
     if args.regenerate:
         sources.update(regenerate(name, args))
     compare(sources, fixture)

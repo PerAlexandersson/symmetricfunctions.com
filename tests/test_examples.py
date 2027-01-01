@@ -8,7 +8,7 @@ import sys
 import unittest
 
 from check_examples import EXAMPLES, compare, indexed, parse, run
-from examples import dyck, schur, tableaux
+from examples import deformations, dyck, schur, tableaux
 
 
 class PrintedExamples(unittest.TestCase):
@@ -142,6 +142,36 @@ class TableauExamples(unittest.TestCase):
             self.assertIn(old, self.rsk)
             with self.assertRaisesRegex(ValueError, arrow):
                 tableaux.extract(self.page, self.rsk.replace(old, r"\pi " + "\\" + arrow))
+
+
+class DeformationExamples(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        site = Path(os.environ["WWW_DIR"])
+        cls.fixture = parse((EXAMPLES / "deformations.json").read_text())
+        cls.pages = [(site / name).read_text() for name in
+                     [cls.fixture["page"], *cls.fixture["related"]]]
+
+    def test_one_change_per_normalization(self):
+        for i, old, new, fragment in [
+            (0, "2(1-t)^4", "2(1-t)^3", "hallLittlewood.htm#hallLittlewood421"),
+            (1, "b_{21}b_{10}", "b_{21}b_{11}", "macdonaldP.htm#macdonaldP421"),
+            (2, "6(a+1)^3(a+2)", "6(a+1)^3(a+3)", "jack.htm#jack421"),
+            (3, "q+q^2+q^3+t+qt+t^2", "q+q^2+q^3+t+q^2t+t^2", "macdonaldH.htm#macdonaldH421"),
+        ]:
+            with self.subTest(page=fragment):
+                pages = self.pages.copy()
+                self.assertIn(old, pages[i])
+                pages[i] = pages[i].replace(old, new)
+                rows = deformations.extract(*pages)
+                with self.assertRaisesRegex(ValueError, fragment):
+                    compare({"printed": rows, "reviewed": self.fixture["cases"]}, self.fixture)
+
+    def test_lost_coefficient_bracket(self):
+        pages = self.pages.copy()
+        pages[0] = pages[0].replace(r"[\monomial_{322}]\hallLittlewoodP", r"\hallLittlewoodP")
+        with self.assertRaisesRegex(ValueError, "hall example"):
+            deformations.extract(*pages)
 
 
 if __name__ == "__main__":
