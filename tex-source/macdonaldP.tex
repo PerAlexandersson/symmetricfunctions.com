@@ -6,11 +6,23 @@ refinements, and wreath analogues.}
 polynomial, qt-Kostka polynomial, quasisymmetric Macdonald polynomial,
 wreath Macdonald polynomial, multiline queue}
 
+The \hyperref[macdonaldP]{monic Macdonald polynomial $P_\lambda$} has
+coefficient $1$ at $\monomial_\lambda$. The
+\hyperref[macdonaldJ]{integral form $J_\lambda$} multiplies it by a product
+over the boxes of $\lambda$. The \hyperref[macdonaldJTransformed]{transformed
+and modified forms} also change the alphabet, and the modified form
+inverts $t$ and supplies a power of $t$.
 
-\section[macdonaldP]{Macdonald P polynomials}
+The \hyperref[macdonaldPqq2]{finite-field specialization} sets $t=q^2$.
+The \hyperref[macdonaldJQuasi]{quasisymmetric integral form} refines $J$
+by compositions. The \hyperref[macdonaldPMulti]{multi-Macdonald} and
+\hyperref[macdonaldPWreath]{wreath Macdonald} families are indexed by
+tuples of partitions.
+
+\section[macdonaldP]{Macdonald $P$ polynomials}
 
 \begin{polydata}{macdonaldP}
-  Name   & Macdonald P polynomials \\
+  Name     & Macdonald P polynomials \\
   Space    & Sym \\
   Basis    & True \\
   Rating   & 4 \\
@@ -29,10 +41,7 @@ wreath Macdonald polynomial, multiline queue}
 
 \name{Ian Macdonald} introduced $\macdonaldP_\lambda(\xvec;q,t)$ as a
 two-parameter generalization of the \hyperref[schurFunction]{Schur functions}
-\cite{Macdonald1987}. In the monic normalization $\macdonaldP_\lambda$,
-the coefficient of $\monomial_\lambda$ is $1$. In the
-\hyperref[macdonaldJ]{integral form $\macdonaldJ_\lambda$}, it is a
-product with one factor for each box of $\lambda$.
+\cite{Macdonald1987}.
 The master's thesis by \name{Robin Langer} \cite{Langer2009} gives an overview.
 
 \subsection[macdonaldPUniqueDefinition]{Inner product and monic normalization}
@@ -183,7 +192,7 @@ At $t=0$ only the upper three diagrams remain, as in the
 \hyperref[ferrariMartinPairingAlgorithm]{Ferrari--Martin pairing}.
 \end{example}
 
-\subsection[macdonaldPProperties]{Specializations}
+\subsection[macdonaldPProperties]{Schur, Hall--Littlewood, Whittaker and Jack limits}
 
 We specialize both $\macdonaldP_\lambda$ and the coefficient $C(q,t)$
 of $x_1x_2x_3$ in $\macdonaldP_{(2,1)}$ \cite[Sec.~2]{Macdonald1987}.
@@ -203,6 +212,8 @@ arrows that do not wrap around contribute. Their factors are $1,1,t$, so
 \[
  C(0,t)=(1-t)(2+t)=2-t-t^2.
 \]
+At $t=0$ we obtain the monic \hyperref[qWhittaker]{$q$-Whittaker functions}
+$\qWhittaker_\lambda(\xvec;q)=\macdonaldP_\lambda(\xvec;q,0)$.
 
 For $a>0$, set $q=t^a$ and let $t\to1$. Each factor
 $(1-t^{aj})/(1-t^j)$ in the inner product tends to $a$.
@@ -217,6 +228,50 @@ tend to $1$. Since $(1-t^{a+2})/(1-t)\to a+2$, we get
 \]
 For the \hyperref[macdonaldJ]{integral form}, we also divide by
 $(1-t)^{|\lambda|}$ before taking the limit.
+
+\subsection[macdonaldPqq2]{The $(q,q^2)$ finite-field specialization}
+
+\begin{polydata}{macdonaldPqq2}
+  Name     & Macdonald P polynomials at $(q,q^2)$ \\
+  Space    & Sym \\
+  Basis    & True \\
+  Rating   & 1 \\
+  Bib      & He2020 \\
+  Year     & 2020 \\
+  Symbol   & $\macdonaldP_\lambda(\xvec;q,q^2)$ \\
+  Category & Schur \\
+  Keywords & finite-field,symplectic,macdonald \\
+  PositiveIn & schurS | He2020 | scope=skew coefficients after evaluation at odd prime powers \\
+\end{polydata}
+
+\name{Jimmy He} constructs a characteristic map for the symmetric space of
+symplectic forms over a finite field \cite{He2020}.  Under this map the
+spherical functions are sent to Macdonald polynomials with parameters
+$(q,q^2)$. If $q$ is an odd prime power, the Schur coefficient
+\[
+  \left\langle
+    \macdonaldP_{\lambda/\mu}(\xvec;q,q^2),\schurS_\nu
+  \right\rangle
+\]
+is nonnegative \cite[Thm.~0.1]{He2020}.
+
+For example, the degree-two polynomial is
+\[
+  \macdonaldP_{(2)}(\xvec;q,t)
+  =
+  \schurS_{(2)}(\xvec)
+  +
+  \frac{q-t}{1-qt}\schurS_{(1,1)}(\xvec),
+\]
+and hence
+\[
+  \macdonaldP_{(2)}(\xvec;q,q^2)
+  =
+  \schurS_{(2)}(\xvec)
+  +
+  \frac{q}{1+q+q^2}\schurS_{(1,1)}(\xvec),
+\]
+which is positive for positive real $q$, in particular for odd prime powers.
 
 \subsection[macdonaldPTableauFormula]{Tableau formula}
 
@@ -350,7 +405,10 @@ Let $\gamma$ run over the distinct rearrangements of $\lambda$ padded to
 length $n$, and let $\lambda^\circ$ be the weakly increasing rearrangement.
 In the column diagrams of \name{Jim Haglund},
 \name{Mark Haiman} and \name{Nicholas Loehr}, the parts give column
-heights. Their expansion \cite[Prop.~5.3.1]{HaglundHaimanLoehr2008} is
+heights. The \hyperref[macdonaldEIndexConvention]{row and column conventions}
+reverse the weak-composition index. In the following expansion, the
+$E$ index is given by the column heights
+\cite[Prop.~5.3.1]{HaglundHaimanLoehr2008}.
 \begin{equation*}
 \macdonaldP_\lambda(\xvec;q,t)
 =
@@ -429,50 +487,6 @@ eigenbasis indexed by partitions and addable corners, and derives a box-sum
 identity for Macdonald Littlewood--Richardson coefficients
 \cite{Mickler2026Lax}. A two-parameter strengthening, proved using Warnaar's
 product formula, gives weighted linear relations among these coefficients.
-
-\subsection[macdonaldPqq2]{The $(q,q^2)$ finite-field specialization}
-
-\begin{polydata}{macdonaldPqq2}
-  Name     & Macdonald P polynomials at $(q,q^2)$ \\
-  Space    & Sym \\
-  Basis    & True \\
-  Rating   & 1 \\
-  Bib      & He2020 \\
-  Year     & 2020 \\
-  Symbol   & $\macdonaldP_\lambda(\xvec;q,q^2)$ \\
-  Keywords & finite-field,symplectic,macdonald \\
-  Category & Schur \\
-  PositiveIn & schurS | He2020 | scope=skew coefficients after evaluation at odd prime powers \\
-\end{polydata}
-
-\name{Jimmy He} constructs a characteristic map for the symmetric space of
-symplectic forms over a finite field \cite{He2020}.  Under this map the
-spherical functions are sent to Macdonald polynomials with parameters
-$(q,q^2)$. If $q$ is an odd prime power, the Schur coefficient
-\[
-  \left\langle
-    \macdonaldP_{\lambda/\mu}(\xvec;q,q^2),\schurS_\nu
-  \right\rangle
-\]
-is nonnegative \cite[Thm.~0.1]{He2020}.
-
-For example, the degree-two polynomial is
-\[
-  \macdonaldP_{(2)}(\xvec;q,t)
-  =
-  \schurS_{(2)}(\xvec)
-  +
-  \frac{q-t}{1-qt}\schurS_{(1,1)}(\xvec),
-\]
-and hence
-\[
-  \macdonaldP_{(2)}(\xvec;q,q^2)
-  =
-  \schurS_{(2)}(\xvec)
-  +
-  \frac{q}{1+q+q^2}\schurS_{(1,1)}(\xvec),
-\]
-which is positive for positive real $q$, in particular for odd prime powers.
 
 \subsection[macdonaldPAsymptotics]{Macdonald processes and asymptotics}
 
@@ -616,7 +630,7 @@ formulas, are discussed on their own page
 \name{Michel Lassalle} formulates conjectures for Macdonald polynomials of
 types $B$, $C$, and $D$ \cite{Lassalle2005x}.
 
-\section[macdonaldJ]{Macdonald J polynomials}
+\section[macdonaldJ]{Macdonald $J$ polynomials}
 
 \begin{polydata}{macdonaldJ}
   Name     & Macdonald J polynomials \\
@@ -650,6 +664,8 @@ of the \hyperref[macdonaldPDegreeThree]{coefficient $C(q,t)$}, giving
   =(1-t)^3(2+q+t+2qt).
 \]
 
+\subsection[macdonaldJJackLimit]{Limit to the integral-form Jack polynomials}
+
 In the \hyperref[macdonaldPProperties]{Jack limit}, each factor of
 $c_\lambda(t^a,t)$ has the form $1-t^b$, where
 $b=a\arm(s)+1+\leg(s)$. Since $(1-t^b)/(1-t)\to b$, dividing by
@@ -663,16 +679,22 @@ one copy of $1-t$ per box gives the
 For $(2,1)$ the coefficient of $x_1x_2x_3$ becomes $6$, since
 $\jackJ_{(2,1)}=(a+2)\jackP_{(2,1)}$.
 
-In \hyperref[plethysm]{plethystic notation}, the transformed and
-\hyperref[macdonaldH]{modified Macdonald polynomials} are given by
+\subsection[macdonaldJTransformed]{Transformed and modified Macdonald polynomials}
+
+We denote the transformed form by $H_\lambda$ and the
+\hyperref[macdonaldHDefinitionViaMacdonaldJ]{modified form} by $\macdonaldH_\lambda$.
+In \hyperref[plethysm]{plethystic notation}, they are
 \begin{align*}
  H_\lambda(\xvec;q,t)
    &= \macdonaldJ_\lambda[\xvec/(1-t);q,t],\\
  \macdonaldH_\lambda(\xvec;q,t)
    &= t^{n(\lambda)}H_\lambda(\xvec;q,1/t).
 \end{align*}
+In the transformed form we divide each power sum $\powerSum_j$ by $1-t^j$.
+For the modified form we also invert $t$ and multiply by $t^{n(\lambda)}$,
+where $n(\lambda)=\sum_i(i-1)\lambda_i$.
 
-\subsection[macdonaldJqtKostka]{$qt$-Kostka polynomials}
+\subsection[macdonaldJqtKostka]{$qt$-Kostka coefficients and the transformed Schur basis}
 
 \name{Ian Macdonald} \cite[Eq.~6.9]{Macdonald1987} defines the
 \defin{$qt$-Kostka polynomials}\label{qtKostkaPolynomial}
@@ -743,7 +765,7 @@ Matchings--Jack conjecture and $b$-conjecture
 \cite[Conjs.~7--8]{DaliDAdderio2024x}. Setting $\gamma=0$ returns their Jack
 counterparts.
 
-\subsection[macdonaldJHaglundsConjecture]{Haglund's conjecture}
+\subsection[macdonaldJHaglundsConjecture]{Schur positivity conjecture at $t=q^k$}
 
 \name{Jim Haglund} conjectures that for each integer $k\geq0$,
 the normalized integral form is \hyperref[schurPositiveDefinition]{Schur-positive}
@@ -805,7 +827,7 @@ The paper also gives a product formula for the coefficient of
 $\elementaryE_{|\mu|}$ in $\macdonaldJ_\mu$ for arbitrary $\mu$
 \cite[Thm.~6.1]{HaglundKimOhYoo2026x}.
 
-\section[macdonaldJQuasi]{Quasisymmetric Macdonald J polynomials}
+\section[macdonaldJQuasi]{Quasisymmetric Macdonald $J$ polynomials}
 
 \begin{polydata}{macdonaldJQuasi}
   Name     & Quasisymmetric Macdonald J polynomials \\
@@ -819,12 +841,13 @@ $\elementaryE_{|\mu|}$ in $\macdonaldJ_\mu$ for arbitrary $\mu$
 \end{polydata}
 
 A \hyperref[quasiSymmetricFunctions]{quasisymmetric} refinement of
-$\macdonaldJ_\lambda(\xvec;q,t)$
-is introduced in \cite{CorteelMandelshtamMasonWilliams2022}.
-The \defin{quasisymmetric Macdonald polynomials}\label{quasisymmetricMacdonaldPolynomial}
-$G_{\alpha}(\xvec;q,t)$
-are defined as sums over certain nonsymmetric Macdonald polynomials,
-such that the following properties hold:
+$\macdonaldJ_\lambda(\xvec;q,t)$ appears in
+\cite{CorteelMandelshtamMasonWilliams2022}. Its
+\defin{quasisymmetric Macdonald polynomials}\label{quasisymmetricMacdonaldPolynomial}
+$G_\alpha(\xvec;q,t)$ are indexed by compositions $\alpha$ and are sums
+of certain \hyperref[macdonaldE]{nonsymmetric Macdonald polynomials}.
+Compare the \hyperref[macdonaldEQuasi]{quasisymmetric $E$ family}.
+The integral-form refinement has the following properties.
 \begin{itemize}
 \item $\macdonaldJ_\lambda(\xvec;q,t)$ is a positive sum of $G_{\alpha}(\xvec;q,t)$.
 \item $G_{\alpha}(\xvec;q,t)$ is quasisymmetric.
@@ -834,7 +857,7 @@ such that the following properties hold:
 
 
 
-\section[macdonaldPMulti]{Multi-Macdonald P polynomials}
+\section[macdonaldPMulti]{Multi-Macdonald $P$ polynomials}
 
 \begin{polydata}{macdonaldPMulti}
   Name     & Multi-Macdonald P polynomials \\
@@ -875,7 +898,7 @@ $\setN[q,t]$.
 
 
 
-\section[macdonaldPWreath]{Wreath Macdonald P polynomials}
+\section[macdonaldPWreath]{Wreath Macdonald $P$ polynomials}
 
 \begin{polydata}{macdonaldPWreath}
   Name     & Wreath Macdonald P polynomials \\
@@ -894,6 +917,8 @@ were conjectured to exist in \name{Mark Haiman's} seminal article
 \cite[Sec.~7.2.19]{Haiman2002hilbertSchemes}.
 This conjecture was later proved in \cite{BezrukavnikovFinkelbergVologodsky2014}.
 See \cite{OrrShimozono2023x} for a survey on wreath Macdonald P polynomials.
+
+\subsection[macdonaldPWreathOperators]{Wreath product operators and characters}
 
 \name{Joshua Jeishing Wen} realizes wreath Macdonald polynomials as
 eigenstates in the vertex representation of a quantum toroidal algebra
@@ -917,6 +942,8 @@ $P$-polynomials \cite{OrrShimozonoWen2025}.  Their eigenvalues are elementary
 symmetric polynomials of arbitrary degree, and the operators come from integral
 formulas in the vertex representation of the corresponding quantum toroidal
 algebra.
+
+\subsection[macdonaldPWreathTesler]{Tesler identities and interpolation}
 
 \name{Marino Romero} and \name{Joshua Jeishing Wen} prove Tesler identities
 for wreath Macdonald polynomials \cite{RomeroWen2025x}.  Their operator

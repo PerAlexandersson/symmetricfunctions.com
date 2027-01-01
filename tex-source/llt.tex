@@ -5,18 +5,27 @@ Murnaghan--Nakayama rule, Pieri rule, Cauchy identity, fundamental
 quasisymmetric expansion, Schur positivity, LLT cumulants, and the special case of
 unicellular LLT polynomials.}
 
+An LLT polynomial is indexed by a tuple of skew shapes. In the
+\hyperref[lltDefinitionTuples]{inversion model}, it weights the product of
+their tableau monomials by inversions between components. The
+\hyperref[lltDefinitionRibbons]{spin model} starts from a ribbon tableau
+and uses a \hyperref[lltSpinNormalization]{different parameter normalization}.
+The \hyperref[flaggedLLT]{flagged family} adds bounds on the tableau entries,
+while the \hyperref[unicellularLLT]{unicellular family} uses a single box
+in each component.
+
 \section[LLT]{LLT polynomials}
 
 \begin{polydata}{LLT}
-  Name   & LLT polynomials \\
+  Name     & LLT polynomials \\
   Space    & Sym \\
   Basis    & False \\
   Rating   & 5 \\
-  Bib      & Lascoux97ribbontableaux\\
-  Year     & 1997\\
+  Bib      & Lascoux97ribbontableaux \\
+  Year     & 1997 \\
   Symbol   & $\LLT_\nuvec(\xvec;q)$ \\
-  Keywords & fillings, schur-positive, murnaghan-nakayama \\
   Category & Schur \\
+  Keywords & fillings, schur-positive, murnaghan-nakayama \\
   Contains & hallLittlewoodH | Lascoux97ribbontableaux \\
   Contains & hallLittlewoodT | Lascoux97ribbontableaux \\
   Contains & schurSkew | Lascoux97ribbontableaux \\
@@ -28,108 +37,23 @@ unicellular LLT polynomials.}
 LLT polynomials were originally introduced by \name{Alain Lascoux},
 \name{Bernard Leclerc}, and \name[J.Y. Thibon]{Jean-Yves Thibon} in
 \cite{Lascoux97ribbontableaux}.
-They form a large family of symmetric functions, and can be seen as a
-$q$-deformation of products of \hyperref[schurSkew]{skew Schur functions}.
-This family contains the usual Schur polynomials, the skew Schur functions
-and the family of \hyperref[hallLittlewoodT]{transformed Hall--Littlewood polynomials}.
-Here this is recorded as a containment relation, since the Schur and skew
-Schur functions appear as special LLT data rather than as a uniform
-one-parameter specialization.
+The family includes the usual Schur polynomials,
+\hyperref[schurSkew]{skew Schur functions}, and
+\hyperref[hallLittlewoodT]{transformed Hall--Littlewood polynomials}.
 The original motivation for LLT polynomials was to study certain
 \hyperref[plethysm]{plethysm} coefficients and their relationship with the
 \hyperref[fockSpace]{Fock space} representation of the quantum affine algebra
 $U_q(\widehat{\mathfrak{sl}_n})$.
-There are generalizations to other types, for example by
-\name{Cédric Lecouvey} \cite{Lecouvey2009}, and by
-\name{Ian Grojnowski} and \name{Mark Haiman} \cite{GrojnowskiHaiman2006}.
-\name{Per Alexandersson} and \name{Joakim Uhlin} introduce skew specialized
-\hyperref[macdonaldE]{nonsymmetric Macdonald polynomials} and prove that
-they are symmetric and \hyperref[schurPositiveDefinition]{Schur-positive} \cite{AlexanderssonUhlin2020}.  In the
-case where the \hyperref[skewShapeDefinition]{skew shape} has no column with more than two boxes, these
-polynomials specialize to vertical-strip LLT polynomials, giving a
-combinatorial Schur expansion for this family of LLT polynomials.
-For an accessible entry point to the affine-Hecke and ribbon-tableau side of
-the subject, see \name{Thomas Lam}'s work on ribbon tableaux and \hyperref[affineStanleySymmetricFunction]{affine
-Stanley symmetric functions} \cite{Lam2005,Lam2006}, as well as his AIM notes
-\cite{Lam2005IntroLLT}.
-\name{Mark Haiman}'s CRM slides on general LLT polynomials
-\cite{Haiman2007GeneralLLTSlides} give an expository overview of the
-Grojnowski--Haiman approach to general LLT positivity.
+
+\subsection[lltDefinitionRibbons]{Ribbon tableaux and spin}
 
 The original definition expresses the LLT polynomials, called
 \defin{spin LLT polynomials}\label{spinLLTPolynomial}, as a sum over
 so-called \hyperref[borderStripTableauxDefinition]{ribbon tableaux}, weighted
 with a \emph{spin} statistic.
-The authors originally named them \defin{ribbon Schur functions}, but they are
-now referred to as LLT polynomials.
-\name{Ezgi Kantarc{\i} Oğuz} gives a type-$B$ analogue in terms of
-shifted $k$-ribbon tableaux \cite{Oguz2020}.  The paper constructs a
-bijection from shifted $k$-ribbon fillings to ordinary fillings of a
-$\lfloor k/2\rfloor$-tuple of shapes, called the $k$-quotient, and proves
-that the associated generating functions are symmetric, Schur-positive, and
-Schur $Q$-positive.
-A supersymmetric version of LLT polynomials, akin to
-\hyperref[hookSchur]{supersymmetric Schur functions}, has also been
-considered; see, for example, \cite{CurranFrechetteYostWolffZhangZhang2021x}
-for a \hyperref[latticeModel]{lattice model} generating such
-\defin{supersymmetric LLT polynomials}\label{supersymmetricLLTPolynomial}.
-\name{Andrew Gitlin} and \name{David Keating} give a Yang--Baxter integrable
-vertex model for supersymmetric LLT polynomials \cite{GitlinKeating2023}.
-Their partition functions are essentially \name{Thomas Lam}'s super ribbon
-functions and yield Cauchy-type identities for these polynomials.
-\name{David Keating} proves equivalences of LLT polynomials through
-lattice-path partition functions \cite{Keating2025LLTx}.  The result gives a
-path-model explanation for when different LLT data produce the same symmetric
-function.
-
-In \cite{LeclercThibon2000}, it is proved that the coefficients in the Schur
-basis of spin LLT polynomials are \emph{parabolic}
-\hyperref[kazhdanLusztigPolynomials]{Kazhdan--Lusztig polynomials}.
-For the connection with Kazhdan--Lusztig polynomials and the more
-representation-theoretic viewpoint, see \cite{LaniniRam2019}.
-
-LLT polynomials have a prominent role in the study of
-\hyperref[diagonalHarmonics]{diagonal harmonics}.
-See \cite{BlasiakHaimanMorsePunSeelinger2021x} for related results in this
-area.
-
-
-\subsection[flaggedLLT]{Flagged LLT polynomials}
-
-\begin{polydata}{flaggedLLT}
-  Name     & Flagged LLT polynomials \\
-  Space    & All \\
-  Basis    & False \\
-  Rating   & 1 \\
-  Bib      & BlasiakHaimanMorsePunSeelinger2025x \\
-  Year     & 2025 \\
-  Symbol   & $G_{\nu,\sigma}(\xvec;q)$ \\
-  Category & Schur \\
-  Generalizes & LLT | BlasiakHaimanMorsePunSeelinger2025x \\
-\end{polydata}
-
-\name{Jonah Blasiak}, \name{Mark Haiman}, \name{Jennifer Morse},
-\name{Anna Pun}, and \name{George H. Seelinger}
-\cite{BlasiakHaimanMorsePunSeelinger2025x} introduce
-\defin{flagged LLT polynomials}\label{flaggedLLTPolynomialDefinition}
-$G_{\nu,\sigma}$.  These generalize ordinary LLT polynomials in the same way
-that \hyperref[schurFlagged]{flagged Schur functions} generalize Schur
-functions, and they have both algebraic and tableau-sum definitions.
-
-One striking feature is that flagged LLT polynomials interact well with a
-nonsymmetric plethysm operator.  This gives positive expansions of modified
-$r$-nonsymmetric \hyperref[macdonaldPolynomialDefinition]{Macdonald polynomials} into flagged LLT polynomials.
-
-The conjecture that flagged LLT polynomials expand positively in
-\hyperref[atom]{Demazure atoms} \cite[Conj.~6.6.1]{BlasiakHaimanMorsePunSeelinger2025x}
-fails for fourteen single boxes of the same content with the standard flag.
-For $\alpha=(0,(0,1,2)^4,2)$ from the
-\hyperref[keyTAtomCounterexample]{key polynomial counterexample}, the coefficient
-of $\atom_{\rev(\alpha)}$ contains $-t^{81}$
-\cite[Cor.~2]{Alexandersson2026AtomCounterexamples}.
-
-
-\subsection[lltDefinitionRibbons]{Definition (ribbons)}
+The original paper uses the name \defin{ribbon Schur functions} for these
+spin generating functions. The same name is also used for
+\hyperref[schurRibbon]{skew Schur functions indexed by ribbons}.
 
 The original definition is given in \cite{LeclercThibon2000}.
 A modern reference is \cite{Iijima2013}.
@@ -144,7 +68,7 @@ Then the \defin{spin LLT polynomial} is defined as
 \]
 
 
-\subsection[lltDefinitionTuples]{Definition (tuples)}
+\subsection[lltDefinitionTuples]{Tuples of skew tableaux and inversions}
 
 \name{Mikael Bylund} and \name{Mark Haiman} discovered an alternative way to
 model LLT polynomials.
@@ -254,8 +178,8 @@ path with just two attacking pairs.
 \end{example}
 
 
-The original spin LLT polynomials and the modern LLT polynomials are related as
-follows.
+\subsection[lltSpinNormalization]{Conversion between spin and inversion weights}
+
 If $\nuvec$ is the $k$-tuple obtained as the $k$-quotient of $\lambda/\mu$,
 then there is some $e$, depending only on $\lambda/\mu$, such that
 \[
@@ -264,7 +188,7 @@ q^e \LLT_\nuvec(\xvec;q^{-2}) =  \LLTG^{(k)}_{\lambda/\mu}(\xvec;q).
 See \cite[Prop.~6.17]{GrojnowskiHaiman2006}.
 
 
-\subsection[lltVertexModel]{Vertex-model}
+\subsection[lltVertexModel]{Vertex-model formulas}
 
 It has been shown that LLT polynomials can be realized as the partition
 functions of certain colored fermionic vertex models; see
@@ -275,25 +199,82 @@ The same vertex-model framework also leads to colored corner processes from
 asymptotics of LLT polynomials \cite{AggarwalBorodinWheeler2024}.
 
 
-\section[lltProperties]{Properties}
+\subsection[lltRepresentationModels]{Representation models and variants}
 
-\subsection[lltMurnaghanNakayama]{Murnaghan--Nakayama rule}
+There are generalizations to other types, for example by
+\name{Cédric Lecouvey} \cite{Lecouvey2009}, and by
+\name{Ian Grojnowski} and \name{Mark Haiman} \cite{GrojnowskiHaiman2006}.
+\name{Per Alexandersson} and \name{Joakim Uhlin} introduce skew specialized
+\hyperref[macdonaldE]{nonsymmetric Macdonald polynomials} and prove that
+they are symmetric and \hyperref[schurPositiveDefinition]{Schur-positive} \cite{AlexanderssonUhlin2020}.  In the
+case where the \hyperref[skewShapeDefinition]{skew shape} has no column with more than two boxes, these
+polynomials specialize to vertical-strip LLT polynomials, giving a
+combinatorial Schur expansion for this family of LLT polynomials.
+For an accessible entry point to the affine-Hecke and ribbon-tableau side of
+the subject, see \name{Thomas Lam}'s work on ribbon tableaux and \hyperref[affineStanleySymmetricFunction]{affine
+Stanley symmetric functions} \cite{Lam2005,Lam2006}, as well as his AIM notes
+\cite{Lam2005IntroLLT}.
+\name{Mark Haiman}'s CRM slides on general LLT polynomials
+\cite{Haiman2007GeneralLLTSlides} give an expository overview of the
+Grojnowski--Haiman approach to general LLT positivity.
 
-\subsection[lltPieri]{Pieri rule}
+\name{Ezgi Kantarc{\i} Oğuz} gives a type-$B$ analogue in terms of
+shifted $k$-ribbon tableaux \cite{Oguz2020}.  The paper constructs a
+bijection from shifted $k$-ribbon fillings to ordinary fillings of a
+$\lfloor k/2\rfloor$-tuple of shapes, called the $k$-quotient, and proves
+that the associated generating functions are symmetric, Schur-positive, and
+Schur $Q$-positive.
 
-\subsection[lltCauchy]{Cauchy identity}
+\name{David Keating} proves equivalences of LLT polynomials through
+lattice-path partition functions \cite{Keating2025LLTx}.  The result gives a
+path-model explanation for when different LLT data produce the same symmetric
+function.
+
+In \cite{LeclercThibon2000}, it is proved that the coefficients in the Schur
+basis of spin LLT polynomials are \emph{parabolic}
+\hyperref[kazhdanLusztigPolynomials]{Kazhdan--Lusztig polynomials}.
+For the connection with Kazhdan--Lusztig polynomials and the more
+representation-theoretic viewpoint, see \cite{LaniniRam2019}.
+
+LLT polynomials have a prominent role in the study of
+\hyperref[diagonalHarmonics]{diagonal harmonics}.
+See \cite{BlasiakHaimanMorsePunSeelinger2021x} for related results in this
+area.
+
+\section[lltProperties]{Product identities and basis expansions}
+
+\subsection[lltMurnaghanNakayama]{Ribbon Murnaghan--Nakayama rule}
+
+For ribbons of size $k$, \name{Thomas Lam}'s rule expands the product of
+a \hyperref[lltDefinitionRibbons]{spin LLT polynomial} with the scaled
+power sum $(1+q^{2r}+\dotsb+q^{2r(k-1)})\powerSum_r$. The coefficients
+are signed spin enumerators of border ribbon strips
+\cite[Thm.~20]{Lam2005}.
+
+\subsection[lltPieri]{Ribbon Pieri rules}
+
+\name{Thomas Lam} gives two Pieri rules in the spin normalization.
+The complete homogeneous and elementary symmetric factors both use the
+alphabet $(1+q^2+\dotsb+q^{2k-2})X$ for ribbons of size $k$. Their
+coefficients weight horizontal and vertical ribbon strips, respectively,
+by spin \cite[Thm.~11]{Lam2005}.
+
+\subsection[lltCauchy]{Cauchy identities for spin and coinversion weights}
 
 A \hyperref[cauchyIdentity]{Cauchy identity} for the spin LLT polynomials was first given in \cite{Lam2005},
 and a combinatorial proof is given in \cite{Leeuwen2005}.
 
-In \cite{CorteelGitlinKeatingMeza2021}, the authors describe a
-Yang--Baxter integrable vertex model for LLT polynomials and prove a Cauchy
-identity.
-Here, the sum is taken over $k$-tuples of integer partitions,
+\name{Sylvie Corteel}, \name{Andrew Gitlin}, \name{David Keating}, and
+\name{Jeremy Meza} give a vertex-model Cauchy identity in their
+coinversion normalization $\mathcal{L}_{\nuvec}(X;t)$. In that convention
+$\mathcal{L}_{\nuvec}(X;t)=t^M\LLT_{\nuvec}(X;t^{-1})$, where $M$ counts
+all triples in the chosen skew partition data. The sum below runs over
+$k$-tuples of partitions with at most $n$ parts
+\cite[Secs.~2 and~6]{CorteelGitlinKeatingMeza2021}.
 \[
   \sum_{\nuvec}
-  \LLT_\nuvec(x_1,\dotsc,x_n;q)
-  \LLT_{\nuvec^{\mathrm{rot}}}(y_1,\dotsc,y_n;q)
+  \mathcal{L}_{\nuvec}(x_1,\dotsc,x_n;t)
+  \mathcal{L}_{\nuvec^{\mathrm{rot}}}(y_1,\dotsc,y_n;t)
   =
   \prod_{i=1}^n
   \prod_{j=1}^n
@@ -305,14 +286,14 @@ the order of the tuple.
 
 \subsection[lltFundamentalExpansion]{Fundamental quasisymmetric expansion}
 
-It is fairly straightforward from the tuples definition to recover the
-expansion in the \hyperref[gessel]{fundamental quasisymmetric basis}.
-Haglund, Haiman, and Loehr show in \cite{HaglundHaimanLoehr2005} that
+Standardizing the tuple of tableaux gives the expansion in the
+\hyperref[gessel]{fundamental quasisymmetric basis}
+\cite{HaglundHaimanLoehr2005}.
 \[
 \LLT_\nuvec(\xvec;q) = \sum_{T \in \SYT(\nuvec)} q^{\inv(T)} \gessel_{D(T)}(\xvec).
 \]
-The set $\SYT(\nuvec)$ consists of all fillings of $\nuvec$ using entries
-in $\setN$ so that each shape has increasing rows and columns.
+If the tuple $\nuvec$ has $d$ boxes in total, the fillings in $\SYT(\nuvec)$
+use $1,\dotsc,d$ once each and increase in rows and columns of every shape.
 The \hyperref[descentSet]{descent set} $D(T)$ is computed with respect to the reading word.
 That is, $i$ is a descent if $i+1$ appears before $i$ when reading the boxes of
 $\nuvec$ in the reading order.
@@ -435,7 +416,7 @@ reports a proof for arbitrary colored tuples
 $\symS_n$-module whose Frobenius characteristic is the cumulant,
 where $n$ is the total number of boxes.
 
-\subsubsection[lltCumulantShift]{What changes under the shift by one?}
+\subsection[lltCumulantShift]{Elementary expansion of inversion cumulants at $q+1$}
 
 Write $\kappa^{\mathrm{inv}}_{\nuvec,f}$ for the cumulant obtained by using
 the weight $q^{\inv(T)}$ in each $L_B$, without subtracting the minimum.
@@ -477,6 +458,47 @@ dominance differences with coefficients in $\setN[q,t]$.
 
 
 
+\section[flaggedLLT]{Flagged LLT polynomials}
+
+\begin{polydata}{flaggedLLT}
+  Name     & Flagged LLT polynomials \\
+  Space    & All \\
+  Basis    & False \\
+  Rating   & 1 \\
+  Bib      & BlasiakHaimanMorsePunSeelinger2025x \\
+  Year     & 2025 \\
+  Symbol   & $G_{\nu,\sigma}(\xvec;q)$ \\
+  Category & Schur \\
+  Generalizes & LLT | BlasiakHaimanMorsePunSeelinger2025x \\
+\end{polydata}
+
+\name{Jonah Blasiak}, \name{Mark Haiman}, \name{Jennifer Morse},
+\name{Anna Pun}, and \name{George H. Seelinger}
+\cite{BlasiakHaimanMorsePunSeelinger2025x} introduce
+\defin{flagged LLT polynomials}\label{flaggedLLTPolynomialDefinition}
+$G_{\nu,\sigma}$. These generalize ordinary LLT polynomials in the same way
+that \hyperref[schurFlagged]{flagged Schur functions} generalize Schur
+functions, and they have both algebraic and tableau-sum definitions.
+
+The diagram tuple $\nu$ may have ragged right edges, and the compatible
+permutation $\sigma$ gives flag numbers to the rows. For a positive alphabet,
+the entry in a box is bounded above by the flag bound of its row.
+A flag box below it in the same column also imposes a strict lower bound.
+The flag boxes affect the inversion statistic and carry no monomial weight
+\cite[Defs.~76, 78 and 83 and Cor.~86]{BlasiakHaimanMorsePunSeelinger2025x}.
+
+A nonsymmetric plethysm operator connects the versions with signed and
+unsigned alphabets. This gives positive expansions of modified
+$r$-nonsymmetric \hyperref[macdonaldPolynomialDefinition]{Macdonald polynomials} into flagged LLT polynomials.
+
+The conjecture that flagged LLT polynomials expand positively in
+\hyperref[atom]{Demazure atoms} \cite[Conj.~6.6.1]{BlasiakHaimanMorsePunSeelinger2025x}
+fails for fourteen single boxes of the same content with the standard flag.
+For $\alpha=(0,(0,1,2)^4,2)$ from the
+\hyperref[keyTAtomCounterexample]{key polynomial counterexample}, the coefficient
+of $\atom_{\rev(\alpha)}$ contains $-t^{81}$
+\cite[Cor.~2]{Alexandersson2026AtomCounterexamples}.
+
 \section[lltUnicellularPointer]{Unicellular LLT polynomials}
 
 When all shapes in the tuple consist of single boxes, one obtains the
@@ -489,8 +511,17 @@ representation-theoretic interpretation.
 
 \section[lltSuperSym]{Supersymmetric LLT polynomials}
 
-There is a notion of \hyperref[supersymmetricLLTPolynomial]{supersymmetric LLT
-polynomials} introduced by \name{Thomas Lam}.
+\name{Thomas Lam} defines super ribbon functions \cite[Sec.~16]{Lam2005}.
+Like the \hyperref[hookSchur]{supersymmetric Schur functions}, the
+\defin{supersymmetric LLT polynomials}\label{supersymmetricLLTPolynomial}
+use signed alphabets. A lattice model appears in
+\cite{CurranFrechetteYostWolffZhangZhang2021x}.
+
+\name{Andrew Gitlin} and \name{David Keating} give a Yang--Baxter integrable
+vertex model for these polynomials \cite{GitlinKeating2023}.
+Their partition functions are essentially \name{Thomas Lam}'s super ribbon
+functions and yield Cauchy-type identities.
+
 See also \cite{BrubakerBuciumasBumpGustafsson2020}, where
 \defin{metaplectic symmetric functions}\label{metaplecticSymmetricFunction}
 are introduced.

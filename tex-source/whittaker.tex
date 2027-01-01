@@ -3,24 +3,35 @@
 $q$-deformation, $q$-Whittaker functions, including definitions and
 connections to geometric RSK, crystals, and finite-field subspace profiles.}
 
+The \hyperref[whittaker]{classical Whittaker functions} arise in
+representation theory and have a
+\hyperref[geometricWhittaker]{geometric RSK interpretation}. The
+\hyperref[qWhittakerFunctionDefinition]{$q$-Whittaker functions}
+used here are symmetric polynomials indexed by partitions. They are the
+monic Macdonald polynomials at $t=0$ and are eigenfunctions of the
+quantum Toda lattice.
+
 \section[whittaker]{Whittaker functions}
 
 
 \begin{polydata}{whittaker}
-  Name     &  Whittaker functions \\
-  Space    &  Sym   \\
-  Basis    &  True   \\
-  Rating   &  1      \\
-  Bib      &  Jacquet1967\\
-  Year     &  1967 \\
-  Keywords & eigenfunction \\
+  Name     & Whittaker functions \\
+  Space    & Sym \\
+  Basis    & True \\
+  Rating   & 1 \\
+  Bib      & Jacquet1967 \\
+  Year     & 1967 \\
   Symbol   & $\whittaker_{\lambda}(\xvec)$ \\
   Category & Schur \\
+  Keywords & eigenfunction \\
 \end{polydata}
 
 The Whittaker functions were introduced by \name{Hervé Jacquet} in 1967
 \cite{Jacquet1967}.  For an introduction to Whittaker functions, geometric
 crystals, and quantum Schubert calculus, see \cite{Lam2013Whittaker}.
+
+\subsection[whittakerVertexModels]{Iwahori, metaplectic and double Whittaker models}
+
 \name{Ben Brubaker}, \name{Valentin Buciumas}, \name{Daniel Bump}, and
 \name{Henrik P. A. Gustafsson} study colored vertex models for Iwahori
 Whittaker functions \cite{BrubakerBuciumasBumpGustafsson2024}, as well as
@@ -29,15 +40,28 @@ vertex-operator models for metaplectic Whittaker functions
 \cite{BrubakerBumpLicata2015} for the relation between Whittaker functions and
 Demazure operators.
 
-Several deformations are useful in nearby combinatorics and representation
-theory.  \name{Matteo Mucciconi} and \name{Leonid Petrov} introduce spin
-$q$-Whittaker polynomials and a deformed quantum Toda system
-\cite{MucciconiPetrov2022}.  \name{G. Rahman}, \name{S. Mubeen},
-\name{K. S. Nisar}, and \name{J. Choi} define a $(p,q)$-Whittaker function and
-record its basic identities \cite{RahmanMubeenNisarChoi2017x}.
+\name{Ben Brubaker}, \name{Daniel Bump}, \name{Andrew Hardt}, and
+\name{Hunter Spink} introduce lattice models for double Whittaker polynomials
+and motivic Chern classes \cite{BrubakerBumpHardtSpink2025x}.  One boundary
+condition recovers motivic Chern classes and deformed Kazhdan--Lusztig
+$R$-polynomials, while another specialization recovers colored lattice models
+for Iwahori Whittaker functions.
 
+\name{G. Rahman}, \name{S. Mubeen}, \name{K. S. Nisar}, and \name{J. Choi}
+define a $(p,q)$-Whittaker function and record its basic identities
+\cite{RahmanMubeenNisarChoi2017x}.
 
+\subsection[geometricWhittaker]{Relation with geometric RSK and crystals}
 
+The Whittaker functions show up when
+considering a geometric lift of \hyperref[rsk]{RSK}.
+There is also a notion of \defin{geometric crystals}\label{geometricCrystal}.
+\name{Ivan Corwin}, \name{Neil O'Connell}, \name{Timo Seppäläinen}, and
+\name{Nikos Zygouras} relate tropical combinatorics, geometric RSK, and
+Whittaker functions \cite{CorwinOConnellSeppalainenZygouras2014}.
+\name{Reda Chhaibi} develops the Littelmann path model for geometric crystals
+and connects it with Whittaker functions and Brownian motion
+\cite{Chhaibi2013x}.
 
 \section[qWhittaker]{$q$-Whittaker functions}
 
@@ -47,23 +71,23 @@ record its basic identities \cite{RahmanMubeenNisarChoi2017x}.
   Space    & Sym \\
   Basis    & True \\
   Rating   & 2 \\
-  Bib      & Opdam1995\\
-  Year     & 1995\\
+  Bib      & Opdam1995 \\
+  Year     & 1995 \\
   Symbol   & $\qWhittaker_\mu(\xvec;q)$ \\
-  Keywords & fillings, key-positive, finite-fields \\
   Category & Schur \\
+  Keywords & fillings, key-positive, finite-fields \\
   SpecializesTo & schurS | Macdonald1987 | map=q=0 \\
   PositiveIn & schurS | Assaf2018Kostka,AssafGonzalez2018 | semiring=NN[q] \\
 \end{polydata}
 
-The $q$-Whittaker functions $\qWhittaker_\lambda(\xvec;q)$ are eigenfunctions
-of the quantum Toda lattice.
+\subsection[qWhittakerNormalization]{Macdonald specializations and monic normalization}
 
 We use the monic normalization of the
 \defin{$q$-Whittaker function}\label{qWhittakerFunctionDefinition}.
-For a partition $\mu$, setting $t=0$ in the
+For a partition $\mu$, we obtain this function by setting $t=0$ in the
 \hyperref[macdonaldP]{Macdonald $P$ polynomial} or in the
-\hyperref[macdonaldEspec]{non-symmetric Macdonald polynomial} gives
+\hyperref[macdonaldEspec]{nonsymmetric Macdonald polynomial} with the
+\hyperref[macdonaldEIndexConvention]{English row index} $\mu$.
 \[
  \qWhittaker_\mu(\xvec;q)
  =\macdonaldP_\mu(\xvec;q,0)
@@ -101,11 +125,27 @@ $\elementaryE_1^2$, as in the
 \hyperref[nonSymmetricElementaryPolynomial]{elementary specialization}.
 \end{example}
 
+In skyline column indexing the same $E$ specialization uses $\rev(\mu)$,
+after padding $\mu$ with zeros. This is the index convention used in the
+\hyperref[hallLittlewoodTRelations]{Hall--Littlewood comparison}.
+
 See \cite{Uhlin2019,AlexanderssonUhlin2020} and
 \hyperref[cspMacdonaldE]{the cyclic sieving page}
 for a cyclic sieving phenomenon on \hyperref[nonAttackingFilling]{non-attacking fillings} associated with
 $q$-Whittaker polynomials.
 
+\subsection[skewqWhittaker]{Skew $q$-Whittaker functions}
+
+In \cite{AlexanderssonUhlin2020}, a \defin{skew $q$-Whittaker function}
+\label{skewQWhittakerFunction} $\qWhittaker_{\lambda/\mu}(\xvec;q)$ is
+introduced.  It is symmetric and \hyperref[schurPositiveDefinition]{Schur-positive} for partitions
+$\mu \subseteq \lambda$.
+
+\subsection[qWhittakerSpin]{Spin $q$-Whittaker functions and lattice models}
+
+\name{Matteo Mucciconi} and \name{Leonid Petrov} introduce spin
+$q$-Whittaker polynomials and a deformed quantum Toda system
+\cite{MucciconiPetrov2022}.
 \name{Alexei Borodin} and \name{Sergei Korotkikh} introduce inhomogeneous
 spin $q$-Whittaker polynomials \cite{BorodinKorotkikh2021x}.  These symmetric
 functions generalize the $t=0$ \hyperref[macdonaldP]{Macdonald polynomials}
@@ -124,22 +164,6 @@ $q$-Whittaker and Hall--Littlewood processes via six-vertex partition
 functions \cite{HeWheeler2025x}.  Their formulas include free-boundary
 Cauchy-type identities and probabilistic specializations of the associated
 vertex models.
-\name{Ben Brubaker}, \name{Daniel Bump}, \name{Andrew Hardt}, and
-\name{Hunter Spink} introduce lattice models for double Whittaker polynomials
-and motivic Chern classes \cite{BrubakerBumpHardtSpink2025x}.  One boundary
-condition recovers motivic Chern classes and deformed Kazhdan--Lusztig
-$R$-polynomials, while another specialization recovers colored lattice models
-for Iwahori Whittaker functions.
-
-
-\subsection[skewqWhittaker]{Skew $q$-Whittaker functions}
-
-In \cite{AlexanderssonUhlin2020}, a \defin{skew $q$-Whittaker function}
-\label{skewQWhittakerFunction} $\qWhittaker_{\lambda/\mu}(\xvec;q)$ is
-introduced.  It is symmetric and \hyperref[schurPositiveDefinition]{Schur-positive} for partitions
-$\mu \subseteq \lambda$.
-
-
 \subsection[qWhittakerModels]{Cauchy identities and combinatorial models}
 
 The fermionic formula for the $m_{1^n}$-coefficient has a monomial-basis
@@ -312,16 +336,3 @@ f_i\in \mathbb{F}_q[x],\ \deg f_i<\ell
 formula involving dual $q$-Whittaker functions for the probability that a
 randomly chosen ordered set $S$ of size $k$ satisfies
 $\operatorname{Kry}(\Delta,S,\ell)=\mathbb{F}_q^n$.
-
-
-\subsection[geometricWhittaker]{Relation with geometric RSK and crystals}
-
-The Whittaker functions show up when
-considering a geometric lift of \hyperref[rsk]{RSK}.
-There is also a notion of \defin{geometric crystals}\label{geometricCrystal}.
-\name{Ivan Corwin}, \name{Neil O'Connell}, \name{Timo Seppäläinen}, and
-\name{Nikos Zygouras} relate tropical combinatorics, geometric RSK, and
-Whittaker functions \cite{CorwinOConnellSeppalainenZygouras2014}.
-\name{Reda Chhaibi} develops the Littelmann path model for geometric crystals
-and connects it with Whittaker functions and Brownian motion
-\cite{Chhaibi2013x}.

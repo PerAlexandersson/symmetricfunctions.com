@@ -6,19 +6,26 @@ identities, and Calogero--Sutherland operators.}
 Littlewood--Richardson coefficient, Jack character, Calogero--Sutherland
 operator}
 
-\section[jackP]{Jack P polynomials}
+For a partition $\lambda$ of $n$, the Jack family has two normalizations.
+The \hyperref[jackP]{monic polynomial $P_\lambda$} has coefficient $1$
+at $\monomial_\lambda$. The \hyperref[jackJ]{integral form $J_\lambda$}
+multiplies $P_\lambda$ by the product of the
+\hyperref[lowerHookLength]{lower hook lengths}. This makes its coefficient
+at $\monomial_{1^n}$ equal to $n!$. We write $a$ for the Jack parameter,
+also denoted $\alpha$ in some of the formulas below.
 
+\section[jackP]{Jack $P$ polynomials}
 
 \begin{polydata}{jackP}
-  Name   & Jack P polynomials \\
+  Name     & Jack P polynomials \\
   Space    & Sym \\
   Basis    & True \\
   Rating   & 5 \\
   Bib      & Jack1970 \\
   Year     & 1970 \\
   Symbol   & $\jackP_\lambda(\xvec)$ \\
-  Keywords & inner-product\\
   Category & Schur \\
+  Keywords & inner-product \\
   SpecializesTo & monomial | Jack1970 | map=alpha=infinity \\
   SpecializesTo & schurS | Jack1970 | map=alpha=1 \\
   SpecializesTo & zonal | Jack1970 | map=multiply by $H_\lambda(2)$ at $a=2$ \\
@@ -26,14 +33,14 @@ operator}
 \end{polydata}
 
 \name{Henry Jack} introduced the Jack polynomials \cite{Jack1970}.
-For each partition $\lambda$ of $n$, we use two normalizations.
-The monic $\jackP_\lambda$ has coefficient $1$ at $\monomial_\lambda$.
-The \hyperref[jackJ]{integral form $\jackJ_\lambda$} has coefficient $n!$
-at $\monomial_{1^n}$ \cite{Macdonald1995,Stanley1989}.
+The normalizations of $P_\lambda$ and $J_\lambda$ used here follow
+\cite{Macdonald1995,Stanley1989}.
+
+\subsection[jackMacdonaldLimit]{Macdonald limits of $P$ and $J$}
 
 We keep the alphabet $\xvec$ and the shape $\lambda$ fixed in the
-\hyperref[macdonaldPProperties]{Macdonald limit}. Our Jack parameter is
-$a$ (often written $\alpha$). For $a>0$, set $q=t^a$ and let $t\to1$.
+\hyperref[macdonaldPProperties]{Macdonald limit}. For $a>0$, set $q=t^a$
+and let $t\to1$.
 Then
 \begin{align*}
  \jackP_\lambda(\xvec;a)
@@ -88,7 +95,7 @@ These symmetric functions have coefficients which are rational functions in $a$.
 
 
 
-\subsection[jackTableauFormula]{RSSYT formula}
+\subsection[jackTableauFormula]{Reverse semistandard tableau formula}
 
 
 The Jack polynomial $\jackP_\mu(\xvec;a)$ in $n$ variables may be defined as
@@ -98,7 +105,8 @@ The Jack polynomial $\jackP_\mu(\xvec;a)$ in $n$ variables may be defined as
 \sum_{T \in \textrm{RSSYT}(\mu)} \psi_T(a)
 \prod_{s \in \mu} x_{T(s)},
 \]
-where $T$ ranges over reverse tableaux of shape $\mu$ with entries in $[n]$.
+where $T$ ranges over \hyperref[reverseSemistandardYoungTableau]{reverse
+semistandard Young tableaux} of shape $\mu$ with entries in $[n]$.
 Rows weakly decrease from left to right and columns strictly decrease
 from top to bottom. Let $\rho^i$ consist of the boxes with entry at least
 $i$, so $\rho^1=\mu$ and $\rho^{n+1}=\emptyset$. The weight is
@@ -124,23 +132,6 @@ Here, $R_{\lambda/\mu}$ denotes the set of boxes in a row that intersects the
 shape $\lambda/\mu$.
 The set of boxes $C_{\lambda/\mu}$ is defined in a similar manner for columns.
 
-This formula generalizes to the
-\defin{super Jack polynomials}\label{superJackPolynomial}, see
-\cite{SergeevVeselov2005}.
-
-\name{Houcine Ben Dali} studies the expansion of Jack polynomials in the
-power-sum basis through decorated bipartite maps \cite{Dali2023x}.  The paper
-proposes an injectively decorated variant of the Dołęga--Ben Dali map
-expansion and proves it for Jack polynomials indexed by two-column
-partitions.
-\name{Guillaume Chapuy} and \name{Maciej Dołęga} deform \hyperref[schurFunction]{Schur functions} to
-Jack functions inside the $2$-Toda tau-function for weighted Hurwitz numbers
-\cite{ChapuyDolega2022}.  They prove that the resulting coefficients are
-polynomials in the deformation parameter $b$ with nonnegative integer
-coefficients, interpreted through generalized branched coverings by
-orientable and non-orientable surfaces.
-
-
 \begin{example*}[Example of $\psi_{\lambda/\mu}(a)$ ]
 If $\lambda/\mu = (7,5,3,2)/(5,4,2,2)$, then the product for computing
 $\psi_{\lambda/\mu}(a)$ is
@@ -158,13 +149,7 @@ that $\jackP_\mu(\xvec;1)$ is the \hyperref[schurS]{Schur polynomial}
 $\schurS_\mu(\xvec)$.
 \end{example*}
 
-\name{Na Wang} and \name{Ke Wu} define 3-Jack polynomials attached to
-three-dimensional \hyperref[youngDiagram]{Young diagrams} \cite{WangWu2023}.  These depend on three
-axis parameters and generalize Schur and Jack polynomials to a three-dimensional
-setting; they can be described using vertex operators and Pieri formulas.
-
-
-\subsection[jackRecursive]{Recursive formula}
+\subsection[jackRecursive]{Recursion for the monomial coefficients}
 
 There is an \hyperref[kostkaRecursion]{efficient recursion for computing the
 Kostka coefficients} $K_{\lambda\mu}(\alpha)$, appearing in the expansion
@@ -178,7 +163,7 @@ Generalizations to other root systems can be found in
 
 
 
-\subsection[jackPCauchy]{Cauchy identity}
+\subsection[jackPCauchy]{Dual Cauchy identity for $P$}
 
 The (dual) \hyperref[cauchyIdentity]{Cauchy identity} for Jack $P$ polynomials states that
 \[
@@ -190,7 +175,7 @@ The (dual) \hyperref[cauchyIdentity]{Cauchy identity} for Jack $P$ polynomials s
 see \cite[Eq.~(2.6)]{Macdonald1992}.  There is also a generalization of the
 \hyperref[jackJCauchy]{Cauchy identity for the Jack J polynomials}.
 
-\section[jackJ]{Jack J polynomials}
+\section[jackJ]{Jack $J$ polynomials}
 
 \begin{polydata}{jackJ}
   Name     & Jack J polynomials \\
@@ -200,8 +185,8 @@ see \cite[Eq.~(2.6)]{Macdonald1992}.  There is also a generalization of the
   Bib      & Jack1970 \\
   Year     & 1970 \\
   Symbol   & $\jackJ_\lambda(\xvec)$ \\
-  Keywords & fillings, cauchy-identity \\
   Category & Schur \\
+  Keywords & fillings, cauchy-identity \\
   SpecializesTo & elementaryE | Jack1970 | map=divide by $H_\lambda(0)$ at $a=0$ and conjugate the index \\
   SpecializesTo & schurS | Jack1970 | map=divide by $H_\lambda(1)$ at $a=1$ \\
   SpecializesTo & zonal | Jack1970 | map=alpha=2 \\
@@ -233,8 +218,9 @@ u_\mu \coloneqq \prod_i m_i(\mu)!,
 then $u_\mu^{-1} v_{\lambda\mu}(a) \in \setN[a]$, by the
 \hyperref[jackCombinatorialFormula]{Knop--Sahi formula} \cite{KnopSahi1997}.
 
-It is convenient to introduce the following notation:
-Let $\lambda$ be a diagram, and $\square$ a box in $\lambda$, and define the
+\subsection[jackJHookProducts]{Hook lengths, normalization and inner products}
+
+For a box $\square$ of $\lambda$, we define the
 \defin{upper hook length}\label{upperHookLength} and
 \defin{lower hook length}\label{lowerHookLength} as
 \begin{align}
@@ -248,15 +234,16 @@ a \cdot \arm_\lambda(\square) + \leg_\lambda(\square) + 1.
 These are denoted $h^*_\lambda(s)$ and $h_*^\lambda(s)$, respectively, in
 \cite{Stanley1989}.
 
-Define the two $a$-deformations of the product of hook values in the diagram
-$\lambda$:
+We write $H_\lambda$ for the product of the lower hook lengths and
+$H'_\lambda$ for the product of the upper hook lengths,
 \[
 H_\lambda = \prod_{\square \in \lambda} h_\lambda(\square), \quad
 H'_\lambda = \prod_{\square \in \lambda} h'_\lambda(\square).
 \]
-The relationship between $\jackJ_\lambda$ and $\jackP_\lambda$ is
-then given by $\jackJ_\lambda(x;a) = H_\lambda \jackP_\lambda(x;a)$.
-Furthermore,
+Thus $\jackJ_\lambda(x;a) = H_\lambda \jackP_\lambda(x;a)$.
+The squared norm of $J_\lambda$ involves both products, while passing
+from $P$ to $J$ multiplies each factor in an inner product by its
+lower hook product,
 \[
 \langle \jackJ_\lambda, \jackJ_\lambda \rangle_a = H_\lambda H'_\lambda
 \quad
@@ -341,7 +328,7 @@ At $a=2$ the integral form gives the
 \]
 For instance, $\zonal_{21}=4\monomial_{21}+6\monomial_{111}$.
 
-\subsection[jackJCauchy]{Cauchy identity}
+\subsection[jackJCauchy]{Cauchy identity for $J$}
 
 Recall that
 $H_\lambda H'_\lambda = \langle \jackJ_\lambda, \jackJ_\lambda \rangle_a$.
@@ -533,7 +520,8 @@ h'_\lambda(\square) &\text{otherwise.}
 \end{cases}
 \end{align}
 \end{theorem}
-The middle product is simply $r!a^r$.
+The middle product is the lower hook product $H_{(r)}$.
+The upper hook product of the same row is $H'_{(r)}=r!a^r$.
 
 \name{Genki Shibukawa} gives raising-type Pieri formulas for Jack
 polynomials and applies them to interpolation Jack polynomials
@@ -558,7 +546,7 @@ conjugating all three shapes interchanges upper and lower hooks
 
 
 
-\subsection[jackChromaticPowerSumExpansion]{Jack in power-sum basis}
+\subsection[jackChromaticPowerSumExpansion]{Power-sum expansions}
 
 \name{Jim Haglund} and \name{Andrew T. Wilson} give a formula for
 $\jackJ_\lambda (x;a)$ in terms of power-sum symmetric functions
@@ -568,6 +556,18 @@ The same paper gives a Schur expansion formula, also not cancellation-free in
 general.
 
 
+
+\name{Houcine Ben Dali} studies the expansion of Jack polynomials in the
+power-sum basis through decorated bipartite maps \cite{Dali2023x}.  The paper
+proposes an injectively decorated variant of the Dołęga--Ben Dali map
+expansion and proves it for Jack polynomials indexed by two-column
+partitions.
+\name{Guillaume Chapuy} and \name{Maciej Dołęga} deform \hyperref[schurFunction]{Schur functions} to
+Jack functions inside the $2$-Toda tau-function for weighted Hurwitz numbers
+\cite{ChapuyDolega2022}.  They prove that the resulting coefficients are
+polynomials in the deformation parameter $b$ with nonnegative integer
+coefficients, interpreted through generalized branched coverings by
+orientable and non-orientable surfaces.
 
 \subsection[jackLittlewoodRichardsonConjecture]{Jack Littlewood--Richardson coefficients}
 
@@ -819,6 +819,14 @@ a^{|\lambda|}\jackJ_\lambda(x;1/a)
 \end{equation*}
 \end{conjecture}
 
+\section[jackVariants]{Extensions of Jack polynomials}
+
+\subsection[jackSuper]{Super Jack polynomials}
+
+The \hyperref[jackTableauFormula]{reverse semistandard tableau formula}
+extends to the \defin{super Jack polynomials}\label{superJackPolynomial}
+\cite{SergeevVeselov2005}.
+
 \subsection[jackDouble]{Double Jack polynomials}
 
 \name{Luc Lapointe} and \name{Pierre Mathieu} define
@@ -841,6 +849,13 @@ They construct these polynomials explicitly as traces of intertwiners for an
 affine Lie algebra.  Their $q$-analogue gives affine analogues of \hyperref[macdonaldPolynomialDefinition]{Macdonald
 polynomials}.
 
+
+\subsection[jackThreeDimensional]{Three-dimensional Jack polynomials}
+
+\name{Na Wang} and \name{Ke Wu} define 3-Jack polynomials attached to
+three-dimensional \hyperref[youngDiagram]{Young diagrams} \cite{WangWu2023}.  These depend on three
+axis parameters and generalize Schur and Jack polynomials to a three-dimensional
+setting; they can be described using vertex operators and Pieri formulas.
 
 \section[jackCharacters]{Jack characters}
 
@@ -876,6 +891,8 @@ for the permutation derangement graph and the perfect matching derangement
 graph, respectively.  The same work gives a Jack analogue of a hook-product
 formula for these derangement sums.
 
+
+\subsection[jackCharacterPositivity]{Positivity in multirectangular coordinates}
 
 \name{Michel Lassalle} conjectured that Jack characters satisfy a certain
 positivity property \cite{Lassalle2008}.  This was proved by

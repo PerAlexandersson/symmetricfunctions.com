@@ -3,18 +3,25 @@
 $q$-Whittaker specialization, including definitions, properties, and
 connections to fillings and key polynomials.}
 
-\section[macdonaldE]{Macdonald E polynomials}
+The Macdonald $E$ polynomials are indexed by weak compositions.
+In the English filling convention used here, their basement lists the
+indices of the variables in reverse order. Setting $t=0$ gives the
+\hyperref[macdonaldEspec]{nonsymmetric $q$-Whittaker polynomials}, and setting
+$q=1$ there gives the \hyperref[nonSymmetricElementary]{nonsymmetric elementary
+polynomials}. Both specializations keep the weak-composition index.
+
+\section[macdonaldE]{Nonsymmetric Macdonald $E$ polynomials}
 
 \begin{polydata}{macdonaldE}
   Name     & Macdonald E polynomials \\
   Space    & All \\
   Basis    & True \\
   Rating   & 2 \\
-  Bib      & Opdam1995\\
-  Year     & 1995\\
+  Bib      & Opdam1995 \\
+  Year     & 1995 \\
   Symbol   & $\macdonaldE_\mu(\xvec;q,t)$ \\
-  Keywords & fillings \\
   Category & Schur \\
+  Keywords & fillings \\
   SpecializesTo & macdonaldEspec | Opdam1995 | map=t=0 \\
   SpecializesTo & atom | Alexandersson2015gbMacdonald,Mason2009 | map=q,t -> infinity, x_i -> x_{n+1-i} \\
   SpecializesTo & macdonaldP | Macdonald1987 | scope=symmetric case \\
@@ -28,6 +35,8 @@ were introduced in \cite{Opdam1995}, \cite{Macdonald1996}, and
 \hyperref[rootSystem]{affine root systems} and the
 \hyperref[doubleAffineHeckeAlgebra]{double affine Hecke algebra}.
 
+\subsection[macdonaldEIndexConvention]{English rows and skyline columns}
+
 For type $A$, fix $\xvec=(x_1,\dotsc,x_n)$ and a
 \hyperref[weakCompositionDefinition]{weak composition} $\alpha$ with $n$ parts.
 Our $\macdonaldE_\alpha$ uses the English diagram with row lengths
@@ -39,9 +48,10 @@ In \cite{HaglundHaimanLoehr2008}, \name{James Haglund},
 \name{Mark Haiman}, and \name{Nicholas Loehr}
 found an explicit formula for the non-symmetric Macdonald polynomials in type $A$,
 as a sum over \hyperref[nonAttackingFillingMacdonald]{non-attacking fillings}.
-This model is the basis for the
-\hyperref[macdonaldEperm]{permuted basement Macdonald polynomials}, and we
-refer to that page for definitions.
+The \hyperref[permutedBasementMacdonaldFormula]{permuted-basement filling
+formula} gives this polynomial at the longest basement $\omega_0$.
+
+\subsection[macdonaldEKeySpecializations]{Key and Demazure atom specializations}
 
 Keeping the variables in order, at $q=t=0$ we obtain the
 \hyperref[key]{key polynomial} with reversed index. With the
@@ -89,9 +99,10 @@ in this key polynomial. The \hyperref[macdonaldPQueueExample]{symmetric
 polynomial of shape $(2,1)$} has coefficient $2$ at $q=t=0$.
 \end{example}
 
-Later, an alternative combinatorial formula using alcove walks was
-proved by \name{Arun Ram} and \name{Martha Yip} \cite{RamYip2011}, which
-works for all Lie types.
+\subsection[macdonaldEAlcoveModels]{Alcove walks and vertex models}
+
+\name{Arun Ram} and \name{Martha Yip} give an alcove-walk formula that
+works for all Lie types \cite{RamYip2011}.
 At $q=t=0$, their model reduces to the \emph{Littelmann path model}.
 
 In \cite{BorodinWheeler2019}, an integrable vertex model is used to
@@ -132,6 +143,8 @@ non-symmetric Macdonald polynomials.
 Further related work on non-symmetric Macdonald polynomials and their
 generalizations can be found in
 \cite{Alexandersson2015gbMacdonald,AlexanderssonSawhney2017,AlexanderssonSawhney2019}.
+
+\subsection[macdonaldEVariants]{Superpolynomials, stable limits and parasymmetric polynomials}
 
 \name{Charles F. Dunkl} evaluates families of nonsymmetric Macdonald
 superpolynomials at special points \cite{Dunkl2021SuperMacdonald}.  These
@@ -277,17 +290,16 @@ x_j^{-1} \macdonaldE_\mu, \qquad
 \]
 Halverson and Ram use a different method based on intertwiners.
 
-\subsection[macdonaldERecurrences]{Recurrence relations}
+\subsection[macdonaldERecurrences]{Knop--Sahi recurrences}
 
 The \defin{HHL filling formula}\label{hhlFillingFormula} is often proved by
 checking the \defin{Knop--Sahi recurrence}\label{knopSahiRecurrence}.
 There are two common indexing
 orientations.  Haglund--Haiman--Loehr, and the skyline convention used by
-Moura--Mandelshtam, index a composition by column heights.  This website
-follows Alexandersson's English-diagram convention; when $\sigma=\omega_0$,
-our index $\alpha$ corresponds to the HHL index $\rev(\alpha)$.
-Thus the cyclic recurrence is reversed compared with the HHL display.
-In the website convention, let $\alpha=(\alpha_1,\dotsc,\alpha_n)$ and
+Moura--Mandelshtam, index a composition by column heights. In Alexandersson's
+English-diagram convention with $\sigma=\omega_0$, the index $\alpha$
+corresponds to the HHL index $\rev(\alpha)$. For the cyclic recurrence in
+English notation, let $\alpha=(\alpha_1,\dotsc,\alpha_n)$ and
 \[
 \widehat{\alpha}\coloneqq(\alpha_2,\dotsc,\alpha_n,\alpha_1+1),\qquad
 \Psi f\coloneqq x_1f(x_2,\dotsc,x_n,q^{-1}x_1).
@@ -313,11 +325,13 @@ $u=(i,\mu_{i+1}+1)$ is the corresponding cell in the column diagram, then
   \macdonaldE_\mu(\xvec;q,t),
 \]
 where $T_i$ is the affine Hecke operator in the HHL convention.  Translating
-this adjacent-part recurrence to the website convention reverses the shape
+this adjacent-part recurrence to English notation reverses the shape
 positions.  Together with $\macdonaldE_{(0,\dotsc,0)}=1$, the cyclic
 recurrence and the special cases of the adjacent recurrence uniquely
 determine all non-symmetric Macdonald polynomials
 \cite[Sec.~2.1]{HaglundHaimanLoehr2008}.
+
+\subsection[macdonaldEBasementOperators]{Demazure--Lusztig basement operators}
 
 For \hyperref[macdonaldEperm]{permuted-basement Macdonald polynomials},
 Demazure--Lusztig operators give a second recursive viewpoint.  Let
@@ -375,18 +389,18 @@ Moura--Mandelshtam remove the adjacent-basement restriction and give a
 straightening rule in the full permuted-basement family.
 
 
-\section[macdonaldEspec]{Non-symmetric q-Whittaker polynomials}
+\section[macdonaldEspec]{Nonsymmetric $q$-Whittaker polynomials}
 
 \begin{polydata}{macdonaldEspec}
   Name     & Non-symmetric q-Whittaker polynomials \\
   Space    & All \\
   Basis    & True \\
   Rating   & 2 \\
-  Bib      & Opdam1995\\
-  Year     & 1995\\
+  Bib      & Opdam1995 \\
+  Year     & 1995 \\
   Symbol   & $\macdonaldE_\mu(\xvec;q,0)$ \\
-  Keywords & fillings, key-positive \\
   Category & Schur \\
+  Keywords & fillings, key-positive \\
   Contains & qWhittaker | Opdam1995 | scope=symmetric/partition case \\
   SpecializesTo & nonSymmetricElementary | AlexanderssonSawhney2019 | map=q=1 \\
   PositiveIn & key | AlexanderssonSawhney2017,Assaf2018Kostka,AssafGonzalez2018 | semiring=NN[q] \\
@@ -396,12 +410,15 @@ straightening rule in the full permuted-basement family.
 The \defin{non-symmetric $q$-Whittaker polynomials}
 \label{nonSymmetricQWhittakerPolynomial}
 are obtained by letting $t=0$ in $\macdonaldE_\mu(\xvec;q,t)$.
-For a partition $\mu$ we recover the symmetric
+For a partition $\mu$ written in the
+\hyperref[macdonaldEIndexConvention]{English indexing convention}, we recover the symmetric
 \hyperref[qWhittaker]{$q$-Whittaker function}
 $\qWhittaker_\mu(\xvec;q)=\omega\hallLittlewoodT_{\mu'}(\xvec;q)$.
 Here $\omega$ is the involution that conjugates Schur indices and
 $\hallLittlewoodT$ denotes a \hyperref[hallLittlewoodT]{transformed
 Hall--Littlewood polynomial}.
+In skyline indexing the same partition is entered as $\rev(\mu)$ with
+zero parts padded to the alphabet size before reversal.
 
 The \hyperref[hallLittlewoodH]{modified Hall--Littlewood polynomials}
 come from setting $q=0$ in the
@@ -436,8 +453,8 @@ Models using \emph{quantum alcove walks} and quantum
   Bib      & AlexanderssonSawhney2019 \\
   Year     & 2019 \\
   Symbol   & $\macdonaldE_\lambda(\xvec;1,0)$ \\
-  Keywords & fillings, key-positive \\
   Category & Elementary \\
+  Keywords & fillings, key-positive \\
   Generalizes & elementaryE | AlexanderssonSawhney2019 | scope=partition shapes \\
   PositiveIn & key | Assaf2018Kostka,AlexanderssonSawhney2019 | semiring=NN; note=coefficients refine Kostka numbers \\
 \end{polydata}

@@ -6,19 +6,33 @@ Hall polynomials, and transformed and modified variants.}
 Hall polynomial, transformed Hall--Littlewood polynomial, modified
 Hall--Littlewood polynomial}
 
-\section[hallLittlewoodP]{Hall--Littlewood P}
+For a partition $\lambda$, the \hyperref[hallLittlewoodP]{Hall--Littlewood
+$P$ polynomial} is monic in the monomial basis. It specializes to the
+Schur function at $t=0$ and to the monomial symmetric function at $t=1$.
+The \hyperref[hallLittlewoodQ]{$Q$ polynomial} multiplies $P$ by a factor
+from the multiplicities of the positive parts of $\lambda$.
 
+The \hyperref[hallLittlewoodT]{transformed polynomial} $Q'$ divides the
+power sum $\powerSum_j$ in $Q$ by $1-t^j$. Its Schur coefficients are
+the Kostka--Foulkes polynomials.
+The \hyperref[hallLittlewoodH]{modified polynomial} reverses those
+coefficients by inverting $t$ and multiplying by $t^{\partitionN(\lambda)}$,
+where $\partitionN(\lambda)=\sum_i(i-1)\lambda_i$.
+The \hyperref[hallLittlewoodSFunctions]{$S$-functions} use a separate
+Jacobi--Trudi construction from the one-row $Q$ polynomials.
+
+\section[hallLittlewoodP]{Hall--Littlewood $P$ polynomials}
 
 \begin{polydata}{hallLittlewoodP}
-  Name   & Hall--Littlewood P \\
+  Name     & Hall--Littlewood P \\
   Space    & Sym \\
   Basis    & True \\
   Rating   & 5 \\
   Bib      & Littlewood1961 \\
   Year     & 1961 \\
-  Keywords & cauchy-identity,skew \\
   Symbol   & $\hallLittlewoodP_\lambda(\xvec;t)$ \\
   Category & Schur \\
+  Keywords & cauchy-identity,skew \\
   SpecializesTo & monomial | Littlewood1961 | map=t=1 \\
   SpecializesTo & schurS | Littlewood1961 | map=t=0 \\
   SpecializesTo & schurP | Stembridge1989 | map=t=-1 \\
@@ -26,35 +40,9 @@ Hall--Littlewood polynomial}
   PositiveIn & permutedBasementTAtom | Alexandersson2015gbMacdonald | semiring=NN[t]; proof=Cor.~30 \\
 \end{polydata}
 
-\begin{polydata}{imathHallLittlewoodH}
-  Name     & Modified $\imath$ Hall--Littlewood functions \\
-  Space    & Sym \\
-  Basis    & True \\
-  Rating   & 1 \\
-  Bib      & LuRuanWang2025 \\
-  Year     & 2025 \\
-  Symbol   & $V^{\imath}_\lambda(\xvec;t,\theta)$ \\
-  Category & Schur \\
-  Generalizes & hallLittlewoodH | LuRuanWang2025 | scope=$\theta=0$ specialization \\
-  SpecializesTo & hallLittlewoodH | LuRuanWang2025 | map=$\theta=0$ \\
-  SpecializesTo & typeCUniversalCharacter | LuRuanWang2025 | map=$t=0,\theta=1$ \\
-\end{polydata}
-
-\begin{polydata}{typeCUniversalCharacter}
-  Name     & Type $C$ universal characters \\
-  Space    & Sym \\
-  Basis    & False \\
-  Rating   & 1 \\
-  Bib      & JinJingLiWang2022x \\
-  Year     & 2022 \\
-  Symbol   & $s^C_\lambda$ \\
-  Category & Schur \\
-\end{polydata}
-
-The Hall--Littlewood $P$ polynomials interpolate between
-the Schur polynomials and the monomial symmetric functions.
-They were introduced by \name{Philip Hall} (implicitly) and later by
-\name{Dudley Ernest Littlewood} in \cite{Littlewood1961}.
+\name{Philip Hall} used these polynomials implicitly, and
+\name{Dudley Ernest Littlewood} introduced them explicitly
+\cite{Littlewood1961}.
 
 Setting $q=0$ in the \hyperref[macdonaldPProperties]{monic Macdonald polynomial}
 leaves the alphabet $\xvec$ and the shape $\lambda$ unchanged.
@@ -83,7 +71,7 @@ Its two terms come from the \hyperref[kostkaChargeDegreeThree]{reading words
 of two tableaux}.
 \end{example}
 
-\subsection[hallLittleWoodPWeylformula]{Definition}
+\subsection[hallLittleWoodPWeylformula]{Symmetrization and orthogonality}
 
 For a partition $\lambda$ of length at most $n$, pad $\lambda$ with zeros
 to length $n$. Let $m_i=m_i(\lambda)$ count the parts equal to $i$,
@@ -128,8 +116,8 @@ The polynomial $\hallLittlewoodP_{221}(\xvec;t)$ is
 \end{example*}
 
 
-The (skew) Hall--Littlewood $\hallLittlewoodP$ functions can be computed via a
-branching rule as follows.
+\subsection[hallLittlewoodPBranching]{Branching rule for skew $P$ polynomials}
+
 For a horizontal strip $\lambda/\mu$ the one-variable specialization is
 $\hallLittlewoodP_{\lambda/\mu}(z;t)
 = z^{|\lambda/\mu|}\psi_{\lambda/\mu}(t)$,
@@ -157,7 +145,7 @@ $\langle \hallLittlewoodQ_\lambda, \hallLittlewoodP_\mu \rangle_t
 = \delta_{\lambda\mu}$.
 
 
-\subsection[hallLittlewoodCauchy]{Cauchy identity}
+\subsection[hallLittlewoodCauchy]{Cauchy identity for $P$ and $Q$}
 
 We have the Cauchy identity (see \cite[Ch.~III, Eq.~(4.4)]{Macdonald1995}),
 \[
@@ -176,205 +164,6 @@ evaluates to an Izergin-type determinant.
 for Hall--Littlewood polynomials indexed by rectangles
 \cite{Warnaar2025x}.  The identities are used to derive $q,t$-Rogers--Ramanujan
 identities and related affine Hall--Littlewood expansions.
-
-\subsection[hallLittlewoodModels]{Lattice models and related families}
-
-\name{Francois Descouens} and \name{Alain Lascoux} define nonsymmetric
-Hall--Littlewood polynomial bases using Yang--Baxter elements of the Hecke
-algebra \cite{DescouensLascoux2006x}.  The ordinary Hall--Littlewood
-polynomials occur as a subfamily of one basis, and the specialization $q=0$
-recovers the two classical families of key polynomials.
-\name{Michael Wheeler} and \name{Paul Zinn-Justin} study Hall polynomials
-and generalized inverse Kostka polynomials using integrable lattice models
-and puzzle-like tilings \cite{WheelerZinnJustin2018}.  Their formulas express
-Hall structure constants and the mixed coefficients in
-$\schurS_\mu\hallLittlewoodP_\nu$ through divided-difference operators and
-weighted puzzle sums; a related specialization recovers Knutson--Tao puzzles
-for \hyperref[littlewoodRichardsonCoefficient]{Littlewood--Richardson coefficients}.
-\name{Kohei Motegi} studies a related finite-lattice vertex-model
-construction based on the $U_q(\mathfrak{sl}_2)$ $R$-matrix
-\cite{Motegi2017}.  The resulting wavefunctions are symmetric polynomials
-that specialize to Grothendieck-type polynomials, and the Yang--Baxter
-formalism gives determinant pairing and branching formulas.
-\name{Alexei Borodin}'s published construction
-\cite{Borodin2017Rational} gives the spin Hall--Littlewood rational functions
-as \hyperref[latticeModelVertex]{higher-spin six-vertex partition functions}.
-For $\lambda_1\geq\dotsb\geq\lambda_n\geq0$, one normalization is
-\[
- F_\lambda(\mathbf{u};q,s)
- =(1-q)^n\sum_{\sigma\in S_n}\sigma\left(
- \prod_{i<j}\frac{u_i-qu_j}{u_i-u_j}
- \prod_{i=1}^n\frac{(u_i-s)^{\lambda_i}}
- {(1-su_i)^{\lambda_i+1}}\right),
-\]
-where $\sigma$ permutes the $u$-variables.
-The formula is an identity of rational functions; apparent poles
-at $u_i=u_j$ cancel. At $s=0$,
-\[
- F_\lambda(\mathbf{u};q,0)
- =\prod_{r\geq0}(q;q)_{m_r(\lambda)}
-   \hallLittlewoodP_\lambda(\mathbf{u};q),
-\]
-where $(q;q)_k=\prod_{j=1}^k(1-q^j)$ and $m_0$ counts zero parts
-in the length-$n$ signature. Borodin also proves skew Cauchy and
-Pieri identities and orthogonality relations.
-\name{Kailun Chen} and \name{Xiangmao Ding} give a combinatorial definition of
-\defin{stable spin Hall--Littlewood symmetric functions}\label{stableSpinHallLittlewoodFunction}
-\cite{ChenDing2021SpinHL}.  They prove skew Littlewood, refined Cauchy, and
-refined Littlewood identities, and use them to build a half-space
-Yang--Baxter random field.
-\name{Svetlana Gavrilova} and \name{Sergei Korotkikh} prove
-two-parameter Littlewood identities for inhomogeneous stable spin
-Hall--Littlewood functions \cite[Thm.~5.3]{GavrilovaKorotkikh2026x}.
-These extend Warnaar's Hall--Littlewood identity: the summation weights
-involve Al-Salam--Chihara polynomials in place of Rogers--Szegő polynomials.
-They also prove skew versions and corresponding identities for
-\hyperref[spinWhittakerLittlewood]{spin $q$-Whittaker functions}.
-The proofs use reflection equations for
-\hyperref[latticeModelVertex]{higher-spin six-vertex models}.
-\name{Leonid Petrov} proves a refined Cauchy identity for fully inhomogeneous
-\defin{spin Hall--Littlewood symmetric rational functions}\label{spinHallLittlewoodRationalFunction}
-\cite{Petrov2021SpinHLCauchy}.
-The identity expresses a weighted sum of products as an Izergin--Korepin
-determinant, links the functions to
-\hyperref[macdonaldPi]{interpolation Macdonald polynomials}, and has an ASEP
-specialization.
-\name{Ilse Fischer} and \name{Moritz Gangl} prove two Littlewood identities
-for fully inhomogeneous spin Hall--Littlewood symmetric rational functions
-\cite{FischerGangl2026x}.  One product side contains the Littlewood kernel and
-a simple correction factor, while the other contains the kernel and a
-\hyperref[pfaffianDefinition]{Pfaffian}.  A specialization gives a new classical Hall--Littlewood identity,
-and the underlying path model is bijective with modified Robbins-polynomial
-configurations.
-\name{Ming Lu}, \name{Shiquan Ruan}, and \name{Weiqiang Wang} construct
-\defin{$\imath$ Hall--Littlewood functions}\label{imathHallLittlewoodFunction}
-from the $\imath$-Hall algebra of the
-Jordan quiver \cite{LuRuanWang2025}.  The modified $\imath$
-Hall--Littlewood functions specialize to the modified Hall--Littlewood
-functions at $\theta=0$ and to deformed type $C$ universal characters at
-$\theta=1$.
-\name{Jiayi Chen}, \name{Ming Lu}, and \name{Shiquan Ruan} introduce
-\defin{double Hall--Littlewood symmetric polynomials}\label{doubleHallLittlewoodPolynomial}
-via the derived Hall algebra of the
-Jordan quiver \cite{ChenLuRuan2026x}.  These functions are indexed by
-bipartitions, reduce to ordinary Hall--Littlewood functions when one partition
-is empty, specialize to Schur Laurent symmetric functions at $t=0$, and satisfy
-Pieri rules.
-The Hall--Littlewood $P$ polynomials also have a positive expansion in
-\hyperref[tAtom]{Demazure $t$-atoms}:
-\[
-\hallLittlewoodP_\lambda(\xvec;t)
-  = \sum_{\alpha^+=\lambda} \atom_\alpha(\xvec;t),
-\]
-where $\alpha^+$ denotes the partition obtained by rearranging $\alpha$.
-Alexandersson's general-basement formula refines this to a positive expansion
-in \hyperref[permutedBasementTAtom]{permuted-basement $t$-atoms}
-\cite{Alexandersson2015gbMacdonald}.
-Multiplication of a Demazure $t$-atom by $\hallLittlewoodP_\lambda$
-is also atom-positive over $\setN[t,1-t]$; see the
-\hyperref[tAtomHallLittlewoodProduct]{refined Littlewood--Richardson rule}
-of Du, Jin, and Lin \cite{DuJinLin2026x}.
-
-% Related Rust:
-% sym-poly/sym/examples/imath_hall_littlewood_site_example.rs
-\begin{example*}[A small modified $\imath$ Hall--Littlewood example]
-Lu--Ruan--Wang first define Giambelli-type polynomials
-$V^{\imath}_\lambda$ in auxiliary generators $v_r$.  Their two-row formula
-\cite[Lem.~2.2]{LuRuanWang2025} gives, for instance,
-\[
-  V^{\imath}_{(2,1)}
-  = V_{(2,1)} + (t-1)\theta V_{(1)}.
-\]
-After specializing $v_r$ to the complete homogeneous function
-$\completeH_r$, this becomes the modified $\imath$ Hall--Littlewood identity
-\[
-  H^{\imath}_{(2,1)}(\xvec;t,\theta)
-  = \hallLittlewoodH_{(2,1)}(\xvec;t)
-    +(t-1)\theta\completeH_1(\xvec).
-\]
-Thus setting $\theta=0$ recovers the modified Hall--Littlewood function
-$\hallLittlewoodH_{(2,1)}$.  Setting $t=0$ gives the $\imath$ Schur
-specialization
-\[
-  H^{\imath}_{(2,1)}(\xvec;0,\theta)
-  =\schurS_{(2,1)}(\xvec)-\theta\completeH_1(\xvec),
-\]
-and the further specialization $\theta=1$ gives the corresponding type $C$
-universal character in the notation used here.
-\end{example*}
-
-
-\subsection[hallLittlewoodSchubertSeries]{Hall--Littlewood--Schubert series}
-
-\name{Joshua Maglione} and \name{Christopher Voll} introduce
-\defin{Hall--Littlewood--Schubert series}\label{hallLittlewoodSchubertSeriesDefinition},
-multivariate rational generating
-series built from Hall--Littlewood-type tableau weights
-\cite{MaglioneVoll2024x}.  These series specialize to affine Schubert series
-for lattice enumeration, symplectic Hecke series, generalized Igusa functions,
-and zeta functions of certain quiver representations.  They also satisfy a
-self-reciprocity theorem and give a Hall--Littlewood analogue of classical
-Littlewood identities.
-
-\name{Ron M. Adin} and \name{Tomer Bauer} introduce skew
-Hall--Littlewood--Schubert series, simultaneously refining generalized Igusa
-functions and Hall--Littlewood--Schubert series \cite{AdinBauer2026x}.  They
-give tableau formulations and prove a self-reciprocity functional equation by
-zeta and Möbius inversion on a poset of partitions.
-
-\subsection[deltaSpringerHallLittlewood]{$\Delta$-Springer varieties}
-
-\name{Sean T. Griffin} proves a positive Hall--Littlewood expansion formula
-for the graded Frobenius characteristic of the cohomology ring of a
-\defin{$\Delta$-Springer variety}\label{deltaSpringerVariety}
-\cite{Griffin2024}.  The proof counts points over
-finite fields and decomposes the varieties into pieces built from \hyperref[springerFiberDefinition]{Springer
-fibers} and affine spaces.  As a special case, this gives a geometric
-interpretation of the Hall--Littlewood expansion appearing in the
-\hyperref[dhDelta]{Delta Conjecture} at $t=0$.
-
-\subsection[hallLittlewoodSFunctions]{Hall--Littlewood $S$-functions}
-
-\begin{polydata}{hallLittlewoodS}
-  Name     & Hall--Littlewood $S$-functions \\
-  Space    & Sym \\
-  Basis    & False \\
-  Rating   & 1 \\
-  Bib      & GrinbergVassilieva2024x \\
-  Year     & 2024 \\
-  Symbol   & $S_{\lambda/\mu}(X;t)$ \\
-  Category & Schur \\
-  SpecializesTo & schurSkew | GrinbergVassilieva2024x | map=t=0 \\
-\end{polydata}
-
-A related Jacobi--Trudi family is obtained by replacing the complete
-homogeneous functions by the one-row Hall--Littlewood functions.  Let
-$q_n(X;t)$ be defined by
-\[
-\sum_{n\geq 0} q_n(X;t)u^n =
-\prod_i \frac{1-tx_i u}{1-x_i u},
-\]
-and let $\theta_t$ be the algebra homomorphism determined by
-$\theta_t(h_n)=q_n(X;t)$.  The
-\defin{Hall--Littlewood $S$-symmetric functions}\label{hallLittlewoodSFunction}
-are
-\[
-S_{\lambda/\mu}(X;t) \coloneqq \theta_t(s_{\lambda/\mu}).
-\]
-Thus $S_{\lambda/\mu}(X;0)=s_{\lambda/\mu}(X)$.
-
-\name{Darij Grinberg} and \name{Ekaterina Vassilieva}
-\cite{GrinbergVassilieva2024x} relate this family to
-\hyperref[enrichedPPartitions]{enriched $P$-partitions}.  If
-$P_{\lambda/\mu}$ is the poset of cells in the skew shape $\lambda/\mu$, then
-they prove that
-\[
-S_{\lambda/\mu}(X;-q)=\Gamma^{(q)}(P_{\lambda/\mu}),
-\]
-where the right-hand side is the $q$-deformed generating function for enriched
-$P$-partitions of $P_{\lambda/\mu}$.  They also give a
-$q$-fundamental quasisymmetric expansion indexed by \hyperref[standardYoungTableau]{standard Young tableaux} of
-shape $\lambda/\mu$.
 
 \subsection[hallLittlewoodGT]{Gelfand--Tsetlin patterns}
 
@@ -432,6 +221,22 @@ t^{\sum_{j} \binom{\lambda'_j - \mu'_j}{2} }
 \]
 \end{theorem}
 
+\subsection[hallLittlewoodAtomExpansion]{Expansion in Demazure $t$-atoms}
+
+The Hall--Littlewood $P$ polynomials also have a positive expansion in
+\hyperref[tAtom]{Demazure $t$-atoms}:
+\[
+\hallLittlewoodP_\lambda(\xvec;t)
+  = \sum_{\alpha^+=\lambda} \atom_\alpha(\xvec;t),
+\]
+where $\alpha^+$ denotes the partition obtained by rearranging $\alpha$.
+Alexandersson's general-basement formula refines this to a positive expansion
+in \hyperref[permutedBasementTAtom]{permuted-basement $t$-atoms}
+\cite{Alexandersson2015gbMacdonald}.
+Multiplication of a Demazure $t$-atom by $\hallLittlewoodP_\lambda$
+is also atom-positive over $\setN[t,1-t]$; see the
+\hyperref[tAtomHallLittlewoodProduct]{refined Littlewood--Richardson rule}
+of Du, Jin, and Lin \cite{DuJinLin2026x}.
 
 \subsection[kostkaFoulkesPolynomials]{Kostka--Foulkes polynomials}
 
@@ -463,9 +268,302 @@ introduced by \name{Anatoly Kirillov} and \name{Nicolai Reshetikhin}
 See the page on \hyperref[kostkaFoulkes]{Kostka--Foulkes polynomials} for
 more information.
 
+\section[hallLittlewoodQ]{Hall--Littlewood $Q$ polynomials}
 
 
-\section[hallLittlewoodProducts]{Products}
+\begin{polydata}{hallLittlewoodQ}
+  Name     & Hall--Littlewood Q \\
+  Space    & Sym \\
+  Basis    & True \\
+  Rating   & 4 \\
+  Bib      & Littlewood1961 \\
+  Year     & 1961 \\
+  Symbol   & $\hallLittlewoodQ_\lambda(\xvec;t)$ \\
+  Category & Schur \\
+  Keywords & cauchy-identity,skew \\
+  SpecializesTo & schurS | Littlewood1961 | map=t=0 \\
+\end{polydata}
+
+The \defin{Hall--Littlewood $Q$ polynomials}\label{hallLittlewoodQPolynomial}
+are scalar multiples of the \hyperref[hallLittlewoodP]{monic polynomials}
+\cite[Ch.~III, Sec.~2]{Macdonald1995}. With $m_i=m_i(\lambda)$ we have
+\begin{align*}
+ b_\lambda(t)&=\prod_{i\geq1}\prod_{j=1}^{m_i}(1-t^j),\\
+ \hallLittlewoodQ_\lambda(\xvec;t)&=b_\lambda(t)\hallLittlewoodP_\lambda(\xvec;t).
+\end{align*}
+Only positive parts enter $b_\lambda(t)$. In the
+\hyperref[hallLittleWoodPWeylformula]{symmetrization formula}, multiplication
+by $b_\lambda(t)$ therefore replaces the prefactor by
+\[
+ \frac{(1-t)^{\length(\lambda)}}{[n-\length(\lambda)]_t!}.
+\]
+In particular, $\hallLittlewoodQ_{(1)}=(1-t)\schurS_{(1)}$.
+Its Schur coefficient has a negative term, and at $t=1$ every $Q$ polynomial
+of positive degree vanishes. The \hyperref[hallLittlewoodT]{transformed}
+and \hyperref[hallLittlewoodH]{modified} Hall--Littlewood families have
+\hyperref[schurPositiveDefinition]{Schur-positive} expansions governed by
+Kostka--Foulkes polynomials.
+
+\subsection[hallLittlewoodQRaising]{Raising and vertex operators for $Q$}
+
+In the following operator formulas, $q$ names the Hall--Littlewood
+parameter $t$.
+
+\begin{theorem}[See \cite[Eq.~(17)]{DesarmenienLeclercThibon1994}]
+
+Littlewood proved that
+\[
+\hallLittlewoodQ_\lambda(\xvec;q)
+=
+\prod_{i \lt j} (1-qR_{ij})^{-1}\schurS_\lambda[(1-q)X]
+\]
+where we use \hyperref[schurRaisingFormula]{raising operators} and
+\hyperref[plethysm]{plethystic notation}.
+\end{theorem}
+
+See also \cite{Jing1991} for a similar way of creating Hall--Littlewood
+functions via a modification of the \hyperref[bernsteinOperator]{Bernstein
+operator}.
+
+\name{John Graf} constructs a $t$-analogue of the Bernstein operator which
+gives an explicit construction of Jing's Hall--Littlewood vertex operator
+\cite{Graf2025x}.  The construction emphasizes the role of the involution
+$\omega$ and is applied to stability of structure coefficients, including
+Hall polynomials.
+
+
+\section[hallLittlewoodT]{Transformed Hall--Littlewood polynomials}
+
+
+\begin{polydata}{hallLittlewoodT}
+  Name     & Transformed Hall--Littlewood \\
+  Space    & Sym \\
+  Basis    & True \\
+  Rating   & 5 \\
+  Bib      & Littlewood1961 \\
+  Year     & 1961 \\
+  Symbol   & $\hallLittlewoodT_\lambda(\xvec;t)$ \\
+  Category & Schur \\
+  Keywords & schur-positive, skew \\
+  PositiveIn & schurS | Macdonald1995 | semiring=NN[q] \\
+\end{polydata}
+
+
+The \defin{transformed Hall--Littlewood polynomials}\label{transformedHallLittlewoodPolynomial}
+use the \hyperref[kostkaFoulkesPolynomials]{Kostka--Foulkes polynomials}
+as Schur coefficients. We write $q$ for the Hall--Littlewood parameter in
+this section. For a partition $\mu$ we have
+\[
+\hallLittlewoodT_\mu(\xvec;q)
+\coloneqq
+\sum_{\lambda} K_{\lambda\mu}(q) \schurS_\lambda(\xvec).
+\]
+These are also denoted $Q'_\mu(\xvec;q)$ in
+\cite{DesarmenienLeclercThibon1994,TudoseZabrocki2003}.
+One has
+\[
+\hallLittlewoodT_\mu(\xvec;q)
+=
+\prod_{i \lt j} \frac{1-R_{ij}}{1-q R_{ij}} \completeH_{\mu}(\xvec)
+=
+\prod_{i \lt j} (1-q R_{ij})^{-1} \schurS_{\mu}(\xvec)
+\]
+where we use the same notation as in
+\hyperref[schurRaisingFormula]{the raising operator formula}
+for Schur polynomials. At $q=0$ the product of raising operators reduces
+to the identity, so $\hallLittlewoodT_\mu(\xvec;0)=\schurS_\mu(\xvec)$.
+
+The \hyperref[plethysm]{plethystic substitution} that multiplies each
+power sum $\powerSum_j$ by $1-q^j$ gives
+\[
+\hallLittlewoodQ_\mu(\xvec;q) = \hallLittlewoodT_\mu[(1-q)\xvec;q].
+\]
+
+
+\name{Gabriela Tudose} and \name{Mike Zabrocki} introduce a $q$-deformation of
+\hyperref[schurQ]{Schur's $Q$-functions} in a manner analogous to the
+construction above \cite{TudoseZabrocki2003}.
+
+\begin{example}
+The transformed Hall--Littlewood polynomials indexed by partitions of size four are
+given as
+\begin{align*}
+\hallLittlewoodT_{4}(\xvec;q) &= \schurS_{4} \\
+\hallLittlewoodT_{31}(\xvec;q) &= q \schurS_{4} + \schurS_{31} \\
+\hallLittlewoodT_{22}(\xvec;q) &=
+q^2 \schurS_{4}+\schurS_{22} + q\schurS_{31} \\
+\hallLittlewoodT_{211}(\xvec;q) &=
+q^3 \schurS_{4} + q \schurS_{22}
++ (q+q^2)\schurS_{31}+ \schurS_{211} \\
+\hallLittlewoodT_{1111}(\xvec;q) &=
+q^6 \schurS_{4} + (q^2+q^4)\schurS_{22}
++ (q^3+q^4+q^5)\schurS_{31}
++ (q+q^2+q^3)\schurS_{211} + \schurS_{1111}
+\end{align*}
+The coefficients are the \hyperref[kostkaFoulkes]{Kostka--Foulkes polynomials}.
+\end{example}
+
+\subsection[hallLittlewoodTRelations]{Catalan, Macdonald and LLT polynomials}
+
+The transformed Hall--Littlewood polynomials are
+special cases of the \hyperref[catalanSymmetric]{Catalan symmetric functions}.
+These also define
+\defin{compositional Hall--Littlewood polynomials}\label{compositionalHallLittlewoodPolynomial}
+$\hallLittlewoodT_{\gamma}(\xvec;q)$, where $\gamma$ is a composition.
+
+In the following relation with
+\hyperref[macdonaldEIndexConvention]{nonsymmetric Macdonald polynomials}, we
+use skyline column heights. The index $\rev(\lambda)$ means we pad
+$\lambda$ to length $n$ and then reverse it.
+\[
+\omega\hallLittlewoodT_{\lambda'}(x_1,\dotsc,x_n;q)
+=
+\macdonaldE_{\rev(\lambda)}(x_1,\dotsc,x_n;q,0).
+\]
+For the vertical-strip diagram $\Gamma_\lambda$ of
+\cite[Def.~37]{Alexandersson2019llt}, the corresponding
+\hyperref[lltPolynomialDefinition]{LLT polynomial} satisfies
+\cite[Prop.~38]{Alexandersson2019llt}
+\[
+\omega\LLT_{\Gamma_\lambda}(\xvec;q)
+=
+q^{\sum_{i\geq 2} \binom{\lambda_i}{2}}
+\hallLittlewoodT_{\lambda'}(\xvec;q).
+\]
+
+
+\subsection[hallLittlewoodTShift]{Complete homogeneous expansion after a parameter shift}
+
+\begin{theorem}[See proof of \cite[Cor.~40]{Alexandersson2019llt}]
+The function $\hallLittlewoodT_\mu(\xvec;q+1)$ expands in the
+complete homogeneous symmetric basis with coefficients in $\setN[q]$.
+
+An explicit combinatorial expansion is given in
+\cite{AlexanderssonSulzgruber2020x}:
+\[
+\hallLittlewoodT_{\mu'}(\xvec;q+1)
+=
+(q+1)^{-\sum_{i\geq 2} \binom{\mu_i}{2}}
+\sum_{\theta \in \mathcal{O}(P_\mu)}
+q^{\asc(\theta)} \completeH_{\lambda(\theta)}(\xvec).
+\]
+Here, $\lambda(\theta)$ is a certain statistic on orientations of a graph,
+indexed by a Schröder path $P_\mu$.
+\end{theorem}
+
+
+
+
+\section[hallLittlewoodH]{Modified Hall--Littlewood polynomials}
+
+\begin{polydata}{hallLittlewoodH}
+  Name     & Modified Hall--Littlewood polynomials \\
+  Space    & Sym \\
+  Basis    & True \\
+  Rating   & 5 \\
+  Bib      & Littlewood1961 \\
+  Year     & 1961 \\
+  Symbol   & $\hallLittlewoodH_\lambda(\xvec;t)$ \\
+  Category & Schur \\
+  Keywords & schur-positive, skew \\
+  PositiveIn & schurS | Littlewood1961 \\
+  SignedIn & grothendieckDualStable | BandlowMorse2010 | sign_rule=$(-1)^{|\mu|-|\lambda|}$; proof=Eq. (4) \\
+  TransformsTo & hallLittlewoodQ | Macdonald1995 | map=rescaling and plethystic transform \\
+\end{polydata}
+
+The \defin{modified Hall--Littlewood polynomials}\label{modifiedHallLittlewoodPolynomial}
+are related to
+the \hyperref[hallLittlewoodT]{transformed Hall--Littlewood polynomials} via
+\[
+\hallLittlewoodH_\lambda(\xvec;t)
+=
+t^{\partitionN(\lambda)} \hallLittlewoodT_\lambda(\xvec;t^{-1}).
+\]
+Equivalently,
+\[
+\hallLittlewoodH_\mu(\xvec;t)
+=
+\sum_{\lambda}\tilde{K}_{\lambda\mu}(t)\schurS_\lambda(\xvec).
+\]
+Since $K_{\mu\mu}(t)=1$, the coefficient of $\schurS_\mu$ is
+$t^{\partitionN(\mu)}$. The other terms have shapes strictly above $\mu$
+in \hyperref[dominanceOrder]{dominance order}. The
+\hyperref[modifiedKostkaFoulkesPolynomials]{cocharge formula} gives
+\hyperref[schurPositiveDefinition]{Schur positivity} over $\setN[t]$
+\cite{LascouxSchutzenberger78}. They are the
+\hyperref[macdonaldHProperties]{$q=0$ specialization} of the
+\hyperref[macdonaldH]{modified Macdonald polynomials},
+$\hallLittlewoodH_\mu(\xvec;t)=\macdonaldH_\mu(\xvec;0,t)$, so they are also
+\hyperref[frobeniusCharacteristic]{graded Frobenius characteristics}
+\cite{Haiman2001}.
+Their images under positive powers of the
+\hyperref[nablaOperator]{$\nabla$ operator} satisfy the
+\hyperref[nablaHallLittlewoodBGHT]{Bergeron--Garsia--Haiman--Tesler
+Schur-positivity and dominance statements} \cite{GuKangQiuZhang2026x}.
+
+
+\subsection[modifiedKostkaFoulkesPolynomials]{Modified Kostka--Foulkes polynomials}
+
+The \hyperref[modifiedKostkaFoulkesPolynomial]{modified Kostka--Foulkes polynomials} are defined as
+\[
+\tilde{K}_{\lambda\mu}(t)
+=
+t^{\partitionN(\mu)}K_{\lambda\mu}(1/t)
+=
+\sum_{T \in \mathrm{SSYT}(\lambda,\mu)} t^{\cocharge(T)},
+\]
+where the sum is over \hyperref[semistandardYoungTableau]{semistandard Young tableaux} and
+\hyperref[cochargeStatistic]{cocharge} is
+defined via the \hyperref[computingKostkaFoulkes]{charge statistic}.
+
+These are precisely the Schur expansion coefficients for
+$\hallLittlewoodH_\mu(\xvec;t)$ in the formula above.
+
+\section[hallLittlewoodSFunctions]{Hall--Littlewood $S$-functions}
+
+\begin{polydata}{hallLittlewoodS}
+  Name     & Hall--Littlewood $S$-functions \\
+  Space    & Sym \\
+  Basis    & False \\
+  Rating   & 1 \\
+  Bib      & GrinbergVassilieva2024x \\
+  Year     & 2024 \\
+  Symbol   & $S_{\lambda/\mu}(X;t)$ \\
+  Category & Schur \\
+  SpecializesTo & schurSkew | GrinbergVassilieva2024x | map=t=0 \\
+\end{polydata}
+
+A related Jacobi--Trudi family is obtained by replacing the complete
+homogeneous functions by the one-row
+\hyperref[hallLittlewoodQ]{Hall--Littlewood $Q$ polynomials}. Let
+$q_n(X;t)$ be defined by
+\[
+\sum_{n\geq 0} q_n(X;t)u^n =
+\prod_i \frac{1-tx_i u}{1-x_i u},
+\]
+and let $\theta_t$ be the algebra homomorphism determined by
+$\theta_t(h_n)=q_n(X;t)$.  The
+\defin{Hall--Littlewood $S$-symmetric functions}\label{hallLittlewoodSFunction}
+are
+\[
+S_{\lambda/\mu}(X;t) \coloneqq \theta_t(s_{\lambda/\mu}).
+\]
+Thus $S_{\lambda/\mu}(X;0)=s_{\lambda/\mu}(X)$.
+
+\name{Darij Grinberg} and \name{Ekaterina Vassilieva}
+\cite{GrinbergVassilieva2024x} relate this family to
+\hyperref[enrichedPPartitions]{enriched $P$-partitions}.  If
+$P_{\lambda/\mu}$ is the poset of cells in the skew shape $\lambda/\mu$, then
+they prove that
+\[
+S_{\lambda/\mu}(X;-q)=\Gamma^{(q)}(P_{\lambda/\mu}),
+\]
+where the right-hand side is the $q$-deformed generating function for enriched
+$P$-partitions of $P_{\lambda/\mu}$.  They also give a
+$q$-fundamental quasisymmetric expansion indexed by \hyperref[standardYoungTableau]{standard Young tableaux} of
+shape $\lambda/\mu$.
+
+\section[hallLittlewoodProducts]{Hall--Littlewood products}
 
 
 There are various products that lead to $t$-deformations of known structure
@@ -582,7 +680,7 @@ non-cyclic subgroup of order four.
 \end{example}
 
 
-\subsection[hallLittlewoodOtherCoeffs]{Other deformations}
+\subsection[hallLittlewoodOtherCoeffs]{Products with Schur functions}
 
 \name{Michael Wheeler} and \name{Paul Zinn-Justin} give a signed
 combinatorial formula for $\overline{K}^{\nu}_{\lambda\mu}(t)$ in the product
@@ -593,10 +691,10 @@ combinatorial formula for $\overline{K}^{\nu}_{\lambda\mu}(t)$ in the product
 \]
 
 
-\section[hallLittlewoodConjectures]{Conjectures}
+\section[hallLittlewoodConjectures]{Hall--Littlewood positivity conjectures}
 
 
-\subsection[hallLittlewoodNegativeT]{MathOverflow conjecture}
+\subsection[hallLittlewoodNegativeT]{Schur positivity at negative parameter}
 
 Let $\lambda = (\lambda_1,\dotsc,\lambda_\ell)$
 be a partition satisfying $\lambda_i \geq \lambda_{i+1}+2$ for all
@@ -609,7 +707,7 @@ positivity) and \name{Richard Stanley}
 (\hyperref[schurPositiveDefinition]{Schur positivity}).
 
 
-\subsection[hallLittlewoodBhattacharya]{Bhattacharya conjecture}
+\subsection[hallLittlewoodBhattacharya]{Transition coefficients under parameter shifts}
 
 \name{Aritra Bhattacharya} (personal communication, FPSAC 2022 Bangalore)
 suggests the following conjecture:
@@ -675,249 +773,186 @@ polynomials; a counterexample exists for $n=5$.  For the definition of
 \hyperref[qSchur]{quasisymmetric Schur functions}, see
 \cite{HaglundLuotoMasonWilligenburg2011}.
 
+\section[hallLittlewoodVariants]{Hall--Littlewood models and related families}
 
+\subsection[hallLittlewoodModels]{Lattice models and spin Hall--Littlewood functions}
 
-\section[hallLittlewoodQ]{Hall--Littlewood Q}
+\name{Francois Descouens} and \name{Alain Lascoux} define nonsymmetric
+Hall--Littlewood polynomial bases using Yang--Baxter elements of the Hecke
+algebra \cite{DescouensLascoux2006x}.  The ordinary Hall--Littlewood
+polynomials occur as a subfamily of one basis, and the specialization $q=0$
+recovers the two classical families of key polynomials.
+\name{Michael Wheeler} and \name{Paul Zinn-Justin} study Hall polynomials
+and generalized inverse Kostka polynomials using integrable lattice models
+and puzzle-like tilings \cite{WheelerZinnJustin2018}.  Their formulas express
+Hall structure constants and the mixed coefficients in
+$\schurS_\mu\hallLittlewoodP_\nu$ through divided-difference operators and
+weighted puzzle sums; a related specialization recovers Knutson--Tao puzzles
+for \hyperref[littlewoodRichardsonCoefficient]{Littlewood--Richardson coefficients}.
+\name{Kohei Motegi} studies a related finite-lattice vertex-model
+construction based on the $U_q(\mathfrak{sl}_2)$ $R$-matrix
+\cite{Motegi2017}.  The resulting wavefunctions are symmetric polynomials
+that specialize to Grothendieck-type polynomials, and the Yang--Baxter
+formalism gives determinant pairing and branching formulas.
+\name{Alexei Borodin}'s published construction
+\cite{Borodin2017Rational} gives the spin Hall--Littlewood rational functions
+as \hyperref[latticeModelVertex]{higher-spin six-vertex partition functions}.
+For $\lambda_1\geq\dotsb\geq\lambda_n\geq0$, one normalization is
+\[
+ F_\lambda(\mathbf{u};q,s)
+ =(1-q)^n\sum_{\sigma\in S_n}\sigma\left(
+ \prod_{i<j}\frac{u_i-qu_j}{u_i-u_j}
+ \prod_{i=1}^n\frac{(u_i-s)^{\lambda_i}}
+ {(1-su_i)^{\lambda_i+1}}\right),
+\]
+where $\sigma$ permutes the $u$-variables.
+The formula is an identity of rational functions; apparent poles
+at $u_i=u_j$ cancel. At $s=0$,
+\[
+ F_\lambda(\mathbf{u};q,0)
+ =\prod_{r\geq0}(q;q)_{m_r(\lambda)}
+   \hallLittlewoodP_\lambda(\mathbf{u};q),
+\]
+where $(q;q)_k=\prod_{j=1}^k(1-q^j)$ and $m_0$ counts zero parts
+in the length-$n$ signature. Borodin also proves skew Cauchy and
+Pieri identities and orthogonality relations.
+\name{Kailun Chen} and \name{Xiangmao Ding} give a combinatorial definition of
+\defin{stable spin Hall--Littlewood symmetric functions}\label{stableSpinHallLittlewoodFunction}
+\cite{ChenDing2021SpinHL}.  They prove skew Littlewood, refined Cauchy, and
+refined Littlewood identities, and use them to build a half-space
+Yang--Baxter random field.
+\name{Svetlana Gavrilova} and \name{Sergei Korotkikh} prove
+two-parameter Littlewood identities for inhomogeneous stable spin
+Hall--Littlewood functions \cite[Thm.~5.3]{GavrilovaKorotkikh2026x}.
+These extend Warnaar's Hall--Littlewood identity: the summation weights
+involve Al-Salam--Chihara polynomials in place of Rogers--Szegő polynomials.
+They also prove skew versions and corresponding identities for
+\hyperref[spinWhittakerLittlewood]{spin $q$-Whittaker functions}.
+The proofs use reflection equations for
+\hyperref[latticeModelVertex]{higher-spin six-vertex models}.
+\name{Leonid Petrov} proves a refined Cauchy identity for fully inhomogeneous
+\defin{spin Hall--Littlewood symmetric rational functions}\label{spinHallLittlewoodRationalFunction}
+\cite{Petrov2021SpinHLCauchy}.
+The identity expresses a weighted sum of products as an Izergin--Korepin
+determinant, links the functions to
+\hyperref[macdonaldPi]{interpolation Macdonald polynomials}, and has an ASEP
+specialization.
+\name{Ilse Fischer} and \name{Moritz Gangl} prove two Littlewood identities
+for fully inhomogeneous spin Hall--Littlewood symmetric rational functions
+\cite{FischerGangl2026x}.  One product side contains the Littlewood kernel and
+a simple correction factor, while the other contains the kernel and a
+\hyperref[pfaffianDefinition]{Pfaffian}.  A specialization gives a new classical Hall--Littlewood identity,
+and the underlying path model is bijective with modified Robbins-polynomial
+configurations.
 
+\subsection[imathHallLittlewoodH]{Modified $\imath$ Hall--Littlewood functions}
 
-\begin{polydata}{hallLittlewoodQ}
-  Name   & Hall--Littlewood Q \\
+\begin{polydata}{imathHallLittlewoodH}
+  Name     & Modified $\imath$ Hall--Littlewood functions \\
   Space    & Sym \\
   Basis    & True \\
-  Rating   & 4 \\
-  Bib      & Littlewood1961 \\
-  Year     & 1961 \\
-  Keywords & cauchy-identity,skew \\
-  Symbol   & $\hallLittlewoodQ_\lambda(\xvec;t)$ \\
+  Rating   & 1 \\
+  Bib      & LuRuanWang2025 \\
+  Year     & 2025 \\
+  Symbol   & $V^{\imath}_\lambda(\xvec;t,\theta)$ \\
   Category & Schur \\
-  SpecializesTo & schurS | Littlewood1961 | map=t=0 \\
+  Generalizes & hallLittlewoodH | LuRuanWang2025 | scope=$\theta=0$ specialization \\
+  SpecializesTo & hallLittlewoodH | LuRuanWang2025 | map=$\theta=0$ \\
+  SpecializesTo & typeCUniversalCharacter | LuRuanWang2025 | map=$t=0,\theta=1$ \\
 \end{polydata}
 
-The \defin{Hall--Littlewood $Q$ polynomials}\label{hallLittlewoodQPolynomial}
-are scalar multiples of the \hyperref[hallLittlewoodP]{monic polynomials}
-\cite[Ch.~III, Sec.~2]{Macdonald1995}. With $m_i=m_i(\lambda)$ we have
-\begin{align*}
- b_\lambda(t)&=\prod_{i\geq1}\prod_{j=1}^{m_i}(1-t^j),\\
- \hallLittlewoodQ_\lambda(\xvec;t)&=b_\lambda(t)\hallLittlewoodP_\lambda(\xvec;t).
-\end{align*}
-Only positive parts enter $b_\lambda(t)$. In the
-\hyperref[hallLittleWoodPWeylformula]{symmetrization formula}, multiplication
-by $b_\lambda(t)$ therefore replaces the prefactor by
-\[
- \frac{(1-t)^{\length(\lambda)}}{[n-\length(\lambda)]_t!}.
-\]
-In particular, $\hallLittlewoodQ_{(1)}=(1-t)\schurS_{(1)}$.
-Thus this $Q$-normalization is not
-\hyperref[schurPositiveDefinition]{Schur-positive} over $\setN[t]$, and
-the specialization $t=1$ is not the complete homogeneous basis.  The
-\hyperref[schurPositiveDefinition]{Schur-positive} Hall--Littlewood family governed by Kostka--Foulkes
-polynomials is instead the \hyperref[hallLittlewoodT]{transformed}
-or \hyperref[hallLittlewoodH]{modified} Hall--Littlewood family.
+\name{Ming Lu}, \name{Shiquan Ruan}, and \name{Weiqiang Wang} construct
+\defin{$\imath$ Hall--Littlewood functions}\label{imathHallLittlewoodFunction}
+from the $\imath$-Hall algebra of the
+Jordan quiver \cite{LuRuanWang2025}.  The modified $\imath$
+Hall--Littlewood functions specialize to the modified Hall--Littlewood
+functions at $\theta=0$ and to deformed type $C$ universal characters at
+$\theta=1$.
 
+\subsection[typeCUniversalCharacter]{Type $C$ universal characters}
 
-\begin{theorem}[See \cite[Eq.~(17)]{DesarmenienLeclercThibon1994}]
-
-Littlewood proved that
-\[
-\hallLittlewoodQ_\lambda(\xvec;q)
-=
-\prod_{i \lt j} (1-qR_{ij})^{-1}\schurS_\lambda[(1-q)X]
-\]
-where we use \hyperref[schurRaisingFormula]{raising operators} and
-\hyperref[plethysm]{plethystic notation}.
-\end{theorem}
-
-See also \cite{Jing1991} for a similar way of creating Hall--Littlewood
-functions via a modification of the \hyperref[bernsteinOperator]{Bernstein
-operator}.
-
-\name{John Graf} constructs a $t$-analogue of the Bernstein operator which
-gives an explicit construction of Jing's Hall--Littlewood vertex operator
-\cite{Graf2025x}.  The construction emphasizes the role of the involution
-$\omega$ and is applied to stability of structure coefficients, including
-Hall polynomials.
-
-
-\section[hallLittlewoodT]{Transformed Hall--Littlewood}
-
-
-\begin{polydata}{hallLittlewoodT}
-  Name   & Transformed Hall--Littlewood \\
+\begin{polydata}{typeCUniversalCharacter}
+  Name     & Type $C$ universal characters \\
   Space    & Sym \\
-  Basis    & True \\
-  Rating   & 5 \\
-  Bib      & Littlewood1961 \\
-  Year     & 1961 \\
-  Keywords & schur-positive, skew \\
-  Symbol   & $\hallLittlewoodT_\lambda(\xvec;t)$ \\
+  Basis    & False \\
+  Rating   & 1 \\
+  Bib      & JinJingLiWang2022x \\
+  Year     & 2022 \\
+  Symbol   & $s^C_\lambda$ \\
   Category & Schur \\
-  PositiveIn & schurS | Macdonald1995 | semiring=NN[q] \\
 \end{polydata}
 
+The specialization $t=0$ and $\theta=1$ of the modified $\imath$ Hall--Littlewood
+functions gives the type $C$ universal characters in this normalization.
 
-The \defin{transformed Hall--Littlewood polynomials}\label{transformedHallLittlewoodPolynomial}
-are defined via the Kostka--Foulkes polynomials as
+% Related Rust:
+% sym-poly/sym/examples/imath_hall_littlewood_site_example.rs
+\begin{example*}[A small modified $\imath$ Hall--Littlewood example]
+Lu--Ruan--Wang first define Giambelli-type polynomials
+$V^{\imath}_\lambda$ in auxiliary generators $v_r$.  Their two-row formula
+\cite[Lem.~2.2]{LuRuanWang2025} gives, for instance,
 \[
-\hallLittlewoodT_\mu(\xvec;q)
-\coloneqq
-\sum_{\lambda} K_{\lambda\mu}(q) \schurS_\lambda(\xvec).
+  V^{\imath}_{(2,1)}
+  = V_{(2,1)} + (t-1)\theta V_{(1)}.
 \]
-These are sometimes also denoted $Q'_\mu(\xvec;q)$; see
-\cite{DesarmenienLeclercThibon1994,TudoseZabrocki2003}.
-One has
+After specializing $v_r$ to the complete homogeneous function
+$\completeH_r$, this becomes the modified $\imath$ Hall--Littlewood identity
 \[
-\hallLittlewoodT_\mu(\xvec;q)
-=
-\prod_{i \lt j} \frac{1-R_{ij}}{1-q R_{ij}} \completeH_{\mu}(\xvec)
-=
-\prod_{i \lt j} (1-q R_{ij})^{-1} \schurS_{\mu}(\xvec)
+  H^{\imath}_{(2,1)}(\xvec;t,\theta)
+  = \hallLittlewoodH_{(2,1)}(\xvec;t)
+    +(t-1)\theta\completeH_1(\xvec).
 \]
-where we use the same notation as in
-\hyperref[schurRaisingFormula]{the raising operator formula}
-for Schur polynomials.  In particular, from this definition it is
-clear that $\hallLittlewoodT_\mu(\xvec;0) = \schurS_\mu(\xvec)$.
-
-The relationship between the classical and transformed Hall--Littlewood
-functions is given by the \hyperref[plethysm]{plethystic relationship}
+Thus setting $\theta=0$ recovers the modified Hall--Littlewood function
+$\hallLittlewoodH_{(2,1)}$.  Setting $t=0$ gives the $\imath$ Schur
+specialization
 \[
-\hallLittlewoodQ_\mu(\xvec;q) = \hallLittlewoodT_\mu[(1-q)\xvec;q].
+  H^{\imath}_{(2,1)}(\xvec;0,\theta)
+  =\schurS_{(2,1)}(\xvec)-\theta\completeH_1(\xvec),
 \]
+and the further specialization $\theta=1$ gives the corresponding type $C$
+universal character in the notation used here.
+\end{example*}
 
+\subsection[hallLittlewoodDouble]{Double Hall--Littlewood polynomials}
 
-\name{Gabriela Tudose} and \name{Mike Zabrocki} introduce a $q$-deformation of
-\hyperref[schurQ]{Schur's $Q$-functions} in a manner analogous to the
-construction above \cite{TudoseZabrocki2003}.
+\name{Jiayi Chen}, \name{Ming Lu}, and \name{Shiquan Ruan} introduce
+\defin{double Hall--Littlewood symmetric polynomials}\label{doubleHallLittlewoodPolynomial}
+via the derived Hall algebra of the
+Jordan quiver \cite{ChenLuRuan2026x}.  These functions are indexed by
+bipartitions, reduce to ordinary Hall--Littlewood functions when one partition
+is empty, specialize to Schur Laurent symmetric functions at $t=0$, and satisfy
+Pieri rules.
 
-\begin{example}
-The transformed Hall--Littlewood polynomials indexed by partitions of size four are
-given as
-\begin{align*}
-\hallLittlewoodT_{4}(\xvec;q) &= \schurS_{4} \\
-\hallLittlewoodT_{31}(\xvec;q) &= q \schurS_{4} + \schurS_{31} \\
-\hallLittlewoodT_{22}(\xvec;q) &=
-q^2 \schurS_{4}+\schurS_{22} + q\schurS_{31} \\
-\hallLittlewoodT_{211}(\xvec;q) &=
-q^3 \schurS_{4} + q \schurS_{22}
-+ (q+q^2)\schurS_{31}+ \schurS_{211} \\
-\hallLittlewoodT_{1111}(\xvec;q) &=
-q^6 \schurS_{4} + (q^2+q^4)\schurS_{22}
-+ (q^3+q^4+q^5)\schurS_{31}
-+ (q+q^2+q^3)\schurS_{211} + \schurS_{1111}
-\end{align*}
-The coefficients are the \hyperref[kostkaFoulkes]{Kostka--Foulkes polynomials}.
-\end{example}
+\subsection[hallLittlewoodSchubertSeries]{Hall--Littlewood--Schubert series}
 
-The transformed Hall--Littlewood polynomials are
-special cases of the \hyperref[catalanSymmetric]{Catalan symmetric functions}.
-These also define
-\defin{compositional Hall--Littlewood polynomials}\label{compositionalHallLittlewoodPolynomial}
-$\hallLittlewoodT_{\gamma}(\xvec;q)$, where $\gamma$ is a composition.
+\name{Joshua Maglione} and \name{Christopher Voll} introduce
+\defin{Hall--Littlewood--Schubert series}\label{hallLittlewoodSchubertSeriesDefinition},
+multivariate rational generating
+series built from Hall--Littlewood-type tableau weights
+\cite{MaglioneVoll2024x}.  These series specialize to affine Schubert series
+for lattice enumeration, symplectic Hecke series, generalized Igusa functions,
+and zeta functions of certain quiver representations.  They also satisfy a
+self-reciprocity theorem and give a Hall--Littlewood analogue of classical
+Littlewood identities.
 
-We also have the following relation with
-\hyperref[macdonaldE]{nonsymmetric Macdonald polynomials}:
-\[
-\omega\hallLittlewoodT_{\lambda'}(x_1,\dotsc,x_n;q)
-=
-\macdonaldE_{\rev(\lambda)}(x_1,\dotsc,x_n;q,0).
-\]
-A consequence of this relation is the following identity involving \hyperref[lltPolynomialDefinition]{LLT polynomials}:
-\[
-q^{\sum_{i\geq 2} \binom{\lambda_i}{2} }
-\omega \hallLittlewoodH_\lambda(\xvec;t)
-=
-\LLT_{\nuvec}(\xvec;q)
-\]
-where $\nuvec = (1^{\lambda_1}, 1^{\lambda_2},\dotsc,1^{\lambda_\ell})$.
+\name{Ron M. Adin} and \name{Tomer Bauer} introduce skew
+Hall--Littlewood--Schubert series, simultaneously refining generalized Igusa
+functions and Hall--Littlewood--Schubert series \cite{AdinBauer2026x}.  They
+give tableau formulations and prove a self-reciprocity functional equation by
+zeta and Möbius inversion on a poset of partitions.
 
+\subsection[deltaSpringerHallLittlewood]{$\Delta$-Springer varieties}
 
-\begin{theorem}[See proof of \cite[Cor.~40]{Alexandersson2019llt}]
-The function $\hallLittlewoodT_\mu(\xvec;q+1)$ expands in the
-complete homogeneous symmetric basis with coefficients in $\setN[q]$.
+\name{Sean T. Griffin} proves a positive Hall--Littlewood expansion formula
+for the graded Frobenius characteristic of the cohomology ring of a
+\defin{$\Delta$-Springer variety}\label{deltaSpringerVariety}
+\cite{Griffin2024}.  The proof counts points over
+finite fields and decomposes the varieties into pieces built from \hyperref[springerFiberDefinition]{Springer
+fibers} and affine spaces.  As a special case, this gives a geometric
+interpretation of the Hall--Littlewood expansion appearing in the
+\hyperref[dhDelta]{Delta Conjecture} at $t=0$.
 
-An explicit combinatorial expansion is given in
-\cite{AlexanderssonSulzgruber2020x}:
-\[
-\hallLittlewoodT_{\mu'}(\xvec;q+1)
-=
-(q+1)^{-\sum_{i\geq 2} \binom{\mu_i}{2}}
-\sum_{\theta \in \mathcal{O}(P_\mu)}
-q^{\asc(\theta)} \completeH_{\lambda(\theta)}(\xvec).
-\]
-Here, $\lambda(\theta)$ is a certain statistic on orientations of a graph,
-indexed by a Schröder path $P_\mu$.
-\end{theorem}
-
-
-
-
-\section[hallLittlewoodH]{Modified Hall--Littlewood polynomials}
-
-\begin{polydata}{hallLittlewoodH}
-  Name   & Modified Hall--Littlewood polynomials \\
-  Space    & Sym \\
-  Basis    & True \\
-  Rating   & 5 \\
-  Bib      & Littlewood1961 \\
-  Year     & 1961 \\
-  Keywords & schur-positive, skew \\
-  Symbol   & $\hallLittlewoodH_\lambda(\xvec;t)$ \\
-  Category & Schur \\
-  PositiveIn & schurS | Littlewood1961 \\
-  SignedIn & grothendieckDualStable | BandlowMorse2010 | sign_rule=$(-1)^{|\mu|-|\lambda|}$; proof=Eq. (4) \\
-  TransformsTo & hallLittlewoodQ | Macdonald1995 | map=rescaling and plethystic transform \\
-\end{polydata}
-
-The \defin{modified Hall--Littlewood polynomials}\label{modifiedHallLittlewoodPolynomial}
-are related to
-the \hyperref[hallLittlewoodT]{transformed Hall--Littlewood polynomials} via
-\[
-\hallLittlewoodH_\lambda(\xvec;t)
-=
-t^{\partitionN(\lambda)} \hallLittlewoodT_\lambda(\xvec;t^{-1}).
-\]
-Equivalently,
-\[
-\hallLittlewoodH_\mu(\xvec;t)
-=
-\sum_{\lambda}\tilde{K}_{\lambda\mu}(t)\schurS_\lambda(\xvec).
-\]
-Since $K_{\mu\mu}(t)=1$, the coefficient of $\schurS_\mu$ is
-$t^{\partitionN(\mu)}$. The other terms have shapes strictly above $\mu$
-in \hyperref[dominanceOrder]{dominance order}. The
-\hyperref[modifiedKostkaFoulkesPolynomials]{cocharge formula} gives
-\hyperref[schurPositiveDefinition]{Schur positivity} over $\setN[t]$
-\cite{LascouxSchutzenberger78}. They are the
-\hyperref[macdonaldHProperties]{$q=0$ specialization} of the
-\hyperref[macdonaldH]{modified Macdonald polynomials},
-$\hallLittlewoodH_\mu(\xvec;t)=\macdonaldH_\mu(\xvec;0,t)$, so they are also
-\hyperref[frobeniusCharacteristic]{graded Frobenius characteristics}
-\cite{Haiman2001}.
-Their images under positive powers of the
-\hyperref[nablaOperator]{$\nabla$ operator} satisfy the
-\hyperref[nablaHallLittlewoodBGHT]{Bergeron--Garsia--Haiman--Tesler
-Schur-positivity and dominance statements} \cite{GuKangQiuZhang2026x}.
-
-
-\subsection[modifiedKostkaFoulkesPolynomials]{Modified Kostka--Foulkes polynomials}
-
-The \hyperref[modifiedKostkaFoulkesPolynomial]{modified Kostka--Foulkes polynomials} are defined as
-\[
-\tilde{K}_{\lambda\mu}(t)
-=
-t^{\partitionN(\mu)}K_{\lambda\mu}(1/t)
-=
-\sum_{T \in \mathrm{SSYT}(\lambda,\mu)} t^{\cocharge(T)},
-\]
-where the sum is over \hyperref[semistandardYoungTableau]{semistandard Young tableaux} and
-\hyperref[cochargeStatistic]{cocharge} is
-defined via the \hyperref[computingKostkaFoulkes]{charge statistic}.
-
-These are precisely the Schur expansion coefficients for
-$\hallLittlewoodH_\mu(\xvec;t)$ in the formula above.
-
-
-
-\section[hallLittlewoodOtherRootSystems]{In other root systems}
+\section[hallLittlewoodOtherRootSystems]{Hall--Littlewood polynomials in other root systems}
 
 The Hall--Littlewood polynomials above correspond to type $A$. For other
 reduced root systems, dominant weights take the place of partitions, and
