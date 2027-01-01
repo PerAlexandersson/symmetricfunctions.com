@@ -7,8 +7,9 @@ import subprocess
 import sys
 import unittest
 
-from check_examples import EXAMPLES, compare, indexed, parse, run
-from examples import coefficients, deformations, dyck, nonsymmetric, posets, rows, schur, ssyt, statistics, tableaux
+from check_examples import EXAMPLES, SUITES, compare, indexed, parse, run
+from examples import (boundaries, chromatic, coefficients, deformations, dyck, nonsymmetric, posets,
+                      rows, schur, ssyt, statistics, tableaux)
 
 
 class PrintedExamples(unittest.TestCase):
@@ -289,6 +290,78 @@ class TriangleExamples(unittest.TestCase):
         self.assertNotEqual(wrong, self.stirling)
         with self.assertRaisesRegex(ValueError, "expected a single"):
             rows.extract(self.story, wrong, self.paths)
+
+
+class RelatedPages(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        site = Path(os.environ["WWW_DIR"])
+        cls.fixture = parse((EXAMPLES / f"{cls.suite}.json").read_text())
+        cls.pages = [(site / name).read_text()
+                     for name in [cls.fixture["page"], *cls.fixture["related"]]]
+
+    def check_changed(self, page, token, replacement, field):
+        with self.subTest(field=field):
+            pages = self.pages.copy()
+            pages[page] = pages[page].replace(token, replacement)
+            self.assertNotEqual(pages, self.pages)
+            actual = SUITES[self.suite].extract(*pages)
+            with self.assertRaisesRegex(ValueError, field):
+                compare({"printed": actual, "reviewed": self.fixture["cases"]}, self.fixture)
+
+
+class ChromaticExamples(RelatedPages):
+    suite = "chromatic"
+
+    def test_coloring_coefficients(self):
+        for page, token, replacement, field in [
+            (0, "q^2,", "q^3,", "fork.*M12"),
+            (1, "t+2t^2+t^3", "t+3t^2+t^3", "triangle.*e31"),
+            (1, r"\frac{t+t^2}{[3]_t}", r"\frac{t+t^3}{[3]_t}", "triangle.*p31"),
+            (2, r"2q\schurS_{21}+q^2", r"3q\schurS_{21}+q^2", "llt011.*s21"),
+        ]:
+            self.check_changed(page, token, replacement, field)
+
+    def test_ascent_and_factorial_conventions(self):
+        path, triangle, llt = self.pages
+        for token in [r"(4-r)t", r"[4]_t!", r"(0,1,2,1)"]:
+            with self.subTest(token=token), self.assertRaises(ValueError):
+                chromatic.extract(path, triangle.replace(token, ""), llt)
+
+
+class BoundaryExamples(RelatedPages):
+    suite = "boundaries"
+
+    def test_coefficients_and_support(self):
+        for page, token, replacement, field in [
+            (0, "q^3+2q", "q^3+3q", "domino.*spin"),
+            (1, "52954525", "52954524", "larson.*whitney"),
+            (2, r"-\key_{(1,0)}", r"+\key_{(1,0)}", "flag.*key"),
+            (3, "2q^4+q^5+q^6", "3q^4+q^5+q^6", "almkvist.*counts"),
+            (4, r"\schurS_{411}", r"\schurS_{33}", "skew.*support"),
+        ]:
+            self.check_changed(page, token, replacement, field)
+
+    def test_multiplicity_parameter(self):
+        pages = self.pages.copy()
+        pages[3] = pages[3].replace("is odd", "is even")
+        self.assertNotEqual(pages, self.pages)
+        with self.assertRaisesRegex(ValueError, "isodd"):
+            boundaries.extract(*pages)
+
+
+class ProofExamples(RelatedPages):
+    suite = "proofcases"
+
+    def test_graph_counts(self):
+        for page, token, replacement, field in [
+            (0, "87t+10", "88t+10", "balanced.*weights"),
+            (0, "3t-4", "3t-3", "balanced.*delta"),
+            (1, r"\frac1{4900}", r"\frac1{4901}", "rook.*cov"),
+            (2, "6t+6t^2", "6t+7t^2", "triangle.*coefficients"),
+            (3, r"-8\forgotten", r"+8\forgotten", "stars.*double"),
+        ]:
+            self.check_changed(page, token, replacement, field)
 
 
 class StatisticExamples(unittest.TestCase):

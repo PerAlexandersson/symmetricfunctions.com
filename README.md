@@ -98,6 +98,16 @@ Use `--suite nonsymmetric` for the lock and slide comparison, the key
 and Lascoux polynomials of index $(1,2)$, and the two Cauchy identities.
 Both engines sum all six terms for $n=3$. Rust quantizes elementary
 generators and Mathematica takes divided differences in the second alphabet.
+Use `--suite chromatic` to compare proper and unrestricted colorings of
+a path, the effect of relabeling, four Schur expansions of unicellular
+LLT polynomials and the normalized elementary coefficients of a triangle
+with a pendant edge. Use `--suite boundaries` to check the domino LLT
+weights, Larson’s Whitney numbers, the one-box lower flag, the multiplicity
+bound in Almkvist’s conjecture and the Schur support of $(4,2,1)/(1)$.
+Use `--suite proofcases` for the two positroid examples, the triangle
+with three leaves and the forgotten coefficients of two stars. Both
+drivers check all minor conditions for balancedness. These finite checks
+leave the general proof claims separate.
 Omit `--suite` to check all examples.
 
 The optional `--cargo`, `--rustc` and `--kernel` arguments select executables.
