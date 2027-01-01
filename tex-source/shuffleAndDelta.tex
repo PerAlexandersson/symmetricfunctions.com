@@ -476,13 +476,15 @@ The Delta conjecture generalizes the Shuffle theorem, and was stated by
 \name{James Haglund}, \name{Jeffrey Remmel}, \name{Andrew Wilson}
 \cite{HaglundRemmelWilson2018}.  It has two versions, the
 \defin{rise version}\label{riseDeltaConjecture} and the
-\defin{valley version}\label{valleyDeltaConjecture}.  The rise version is now
-a theorem. It follows
-from the compositional Delta theorem of \name{Michele D'Adderio} and
+\defin{valley version}\label{valleyDeltaConjecture}.  Both versions have now
+been proved. The rise version follows from the compositional Delta theorem of \name{Michele D'Adderio} and
 \name{Anton Mellit} \cite{DAdderioMellit2022}, and also from the extended Delta
 theorem of \name{Jonah Blasiak}, \name{Mark Haiman}, \name{Jennifer Morse},
 \name{Anna Pun}, and \name{George H. Seelinger}
-\cite{BlasiakHaimanMorsePunSeelinger2023}.
+\cite{BlasiakHaimanMorsePunSeelinger2023}. In their preprint on the
+\hyperref[dhThetaNegut]{Theta conjecture}, \name{Haojun Bai},
+\name{Feng Gu}, \name{Zhuowei Lin}, \name{Dun Qiu}, and \name{Minhao Zhang}
+prove the valley version \cite[Cor.~1.5(2)]{BaiGuLinQiuZhang2026x}.
 
 Take $0\leq k<n$. For a
 \hyperref[wordParkingFunctionDefinition]{word parking function} $w$,
@@ -530,6 +532,10 @@ reports a bijection between the rise- and valley-decorated models
 \]
 \end{conjecture}
 
+In the notation of \cite[Cor.~1.5(2)]{BaiGuLinQiuZhang2026x},
+we take $d=k+1$ and $\ell=n-k-1$. Thus $d+\ell=n$ is the number
+of labels and $\ell$ is the number of marked valleys.
+
 When $k=n-1$, there are no marks. The alphabet $B(\mu)-1$ has
 $n-1$ letters, and multiplying them gives the same eigenvalue as
 multiplying all letters of $B(\mu)$, since the omitted letter is $1$.
@@ -558,10 +564,6 @@ Delta theorem using flagged \hyperref[LLT]{LLT polynomials}
 use nonsymmetric analogues of $\nabla$ and $\tau^*$; Weyl symmetrization
 recovers the ordinary compositional Delta theorem.  They also formulate
 stable-atom positivity conjectures for the nonsymmetric identities.
-
-\name{Alessandro Iraci} and \name{Anna Vanden Wyngaerd} use a pushing
-operation to pass from the valley Delta conjecture to the generalized valley
-Delta conjecture \cite{IraciWyngaerd2022}.
 
 \name{Michele D'Adderio}, \name{Alessandro Iraci}, \name{Yvan Le Borgne},
 \name{Marino Romero}, and \name{Anna Vanden Wyngaerd} use Theta operators to
@@ -601,11 +603,19 @@ square version.
 $\Delta_{\completeH_m} \Delta'_{\elementaryE_{n-k-1}} \elementaryE_n$
 }
 
-The generalized valley Delta conjecture is equivalent to the original valley
-Delta conjecture, by work of \name{Alessandro Iraci} and
-\name{Anna Vanden Wyngaerd} \cite{IraciWyngaerd2022}.  Their work also relates
-the valley Delta conjecture to the corresponding valley Delta square
-conjectures.
+The generalized and \hyperref[dhExtendedDelta]{extended} valley
+formulas use the same zero labels. Here $m$ counts the zero labels
+and $k$ counts the marked valleys. In the next subsection we use
+$r$ for the number of zeros and $k$ for the index of the elementary
+symmetric function, so the number of marks there is $n-k-1$.
+
+\name{Alessandro Iraci} and \name{Anna Vanden Wyngaerd} use a pushing
+operation to derive the generalized valley formula from a refinement
+of the valley formula that counts unmarked north steps starting on
+the diagonal
+\cite[Thm.~5.2]{IraciWyngaerd2022}. Bai, Gu, Lin, Qiu, and Zhang prove
+this refinement as a special case of their Theta theorem
+\cite[Thm.~1.4]{BaiGuLinQiuZhang2026x}.
 
 \subsection[dhExtendedDelta]{The extended Delta conjecture, $\Delta'_{\elementaryE_k} \Delta_{\completeH_r} \elementaryE_n$}
 
@@ -641,8 +651,11 @@ valley version of the extended Delta conjecture.
  &\quad=[z^{n-k-1}]\sum_{w\in WPF(n,r)} W(w)V_w(z).
 \end{align*}
 \end{conjecture}
-The valley version has been proved true for $q=0$ or $t=0$
-\cite{QiuWilson2020}.
+Qiu and Wilson proved the specializations at $q=0$ and at $t=0$
+\cite{QiuWilson2020}. Bai, Gu, Lin, Qiu, and Zhang prove the full
+identity \cite[Cor.~1.5(3)]{BaiGuLinQiuZhang2026x}. Take $m=r$,
+$d=k+1$, and $\ell=n-k-1$ in their formula. The two Delta operators
+commute since both act diagonally on the modified Macdonald basis.
 
 See also \cite{Bergeron2024}.
 For consequences and related special cases, see \cite{DAdderioIraci2023}.
@@ -794,14 +807,20 @@ The dominance proof reduces to covers and uses a single-LLT identity. See the
 \name{Menghao Qu} previously proved the two-column cases and their extension
 to positive powers of $\nabla$ \cite{Qu2026xHallLittlewood}.
 
+\subsection[dhDeltaSchur]{Delta operators indexed by Schur functions}
 
+The following conjecture concerns the \hyperref[deltaOperator]{Delta operator}
+whose eigenvalue on $\macdonaldH_\mu$ is $\schurS_\nu[B(\mu)]$
+\cite{BergeronGarsiaHaimanTesler1999,Haiman2002}.
 
-In \cite{BergeronGarsiaHaimanTesler1999} and later \cite[Conj.~3.20]{Haiman2002},
-the following conjecture is stated:
-\begin{conjecture}[Bergeron--Garsia--Haiman--Tesler (1999)]
-The expression
-\[
-\nabla_{\schurS_\nu} \elementaryE_n
-\]
-is a $(q,t)$-Schur-positive polynomial for all $\nu$ and $n$.
+\begin{conjecture}[Bergeron--Garsia--Haiman--Tesler, see \cite[Conj.~3.20]{Haiman2002}]
+For every partition $\nu$ and every $n\geq 1$, the symmetric function
+$\Delta_{\schurS_\nu}\elementaryE_n$ is Schur-positive over $\setN[q,t]$.
 \end{conjecture}
+
+In a Hexagon preprint, \name{Eren Ercan} reports a proof for both
+$\Delta_{\schurS_\nu}\elementaryE_n$ and
+$\Delta'_{\schurS_\nu}\elementaryE_n$
+\cite[Thm.~B(i)]{Ercan2026VanishingHexagon}.
+The proposed proof uses
+\hyperref[diagonalSuperspaceSignComponent]{Haiman's vanishing conjecture}.
