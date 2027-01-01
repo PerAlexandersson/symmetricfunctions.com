@@ -236,6 +236,77 @@ has degree $61$, and its linear coefficient is
 By the Postnikov--Stanley character identity, this is also the stretched key coefficient
 $[\xvec^{k\nu}]\key_{k\alpha}$ with $\alpha=(0,1,2,32,31,\dotsc,3)$.
 
+\begin{proof*}[Computing the linear coefficient]
+\label{flaggedStaircaseCount}
+Write $L_i=(33-i)k$ for the length of row $i$ and $F(k)$ for the
+number of tableaux. We build a tableau by adding one horizontal strip
+for each letter. Let $\rho^{(i)}$ be the shape formed by the entries
+at most $i$. For $2\leq i\leq32$, the prescribed content gives
+\[
+ |\rho^{(i)}|=L_1+\dotsb+L_{i-1}.
+\]
+Rows $1$ through $i-3$ are full by the upper flags, and all rows
+below row $i$ are empty by column strictness. Thus for $3\leq i\leq32$
+let $z$ be the length of row $i$ and $r$ the number of boxes
+still missing from row $i-2$. Then $0\leq r\leq z$ and
+\[
+ \begin{aligned}
+ \rho^{(i)}_{i-2}&=L_{i-2}-r,\\
+ \rho^{(i)}_{i-1}&=L_{i-1}-(z-r),\\
+ \rho^{(i)}_i&=z.
+ \end{aligned}
+\]
+At $i=2$ the lengths are $L_1-z,z$. Since the first strip has
+$31k$ boxes, we have $0\leq z\leq k$. We start with $r=0$.
+
+Suppose $(z,r)$ is followed by $(s,u)$. The new boxes form a horizontal
+strip precisely when the two shapes interlace. Comparing the new row
+$i+1$ with the old row $i$ gives $s\leq z$. Comparing the two lengths
+of row $i-1$ gives $u\leq z-r$. The other inequalities follow from
+$L_j-L_{j+1}=k$ and $L_i\geq2k$ for $i\leq31$. Thus the choices are
+\[
+ 0\leq s\leq z,\qquad 0\leq u\leq\min(s,z-r).
+\]
+In particular $z$ never exceeds $k$. At $i=32$ the final strip is
+forced and interlaces since $L_{32}=k$.
+
+Let $D_m(z,r)$ count completions with $m$ choices of a pair still
+to make. Starting with $D_0(z,r)=1$, we sum over the pairs $(s,u)$
+allowed by the inequalities above,
+\[
+ D_{m+1}(z,r)=\sum_{(s,u)}D_m(s,u).
+\]
+From $i=2$ to $i=32$ we make $30$ choices, so
+\[
+ F(k)=\sum_{z=0}^k D_{30}(z,0).
+\]
+For each pair we sum first over $u\leq s\leq z$ and then over
+$0\leq u\leq z-r$. Each sum raises the total degree by at most one,
+so $F$ has degree at most $61$. With $\Delta F(k)=F(k+1)-F(k)$, Newton's formula
+gives
+\[
+ F'(0)=\sum_{j=1}^{61}\frac{(-1)^{j-1}}{j}\Delta^j F(0).
+\]
+% Related Rust: ehrcalc/crates/ehrcalc-kostka-engine/src/kostka_dp.rs,
+% try_flagged_skew_kostka with lower row max(1,i-3) for letter i.
+The two cumulative sums in the following calculation evaluate the
+recurrence for all $z\leq61$. The last nonzero difference has order
+$61$, and the sum gives the negative coefficient above.
+
+\begin{lstlisting}
+step[grid_] := Module[{sums, n = Length[grid]},
+  sums = Accumulate[Accumulate /@ grid];
+  Table[If[r <= z, sums[[z + 1, z - r + 1]], 0],
+        {z, 0, n - 1}, {r, 0, n - 1}]
+];
+grid = LowerTriangularize[ConstantArray[1, {62, 62}]];
+values = Accumulate[Nest[step, grid, 30][[All, 1]]];
+diffs = First /@ NestList[Differences, values, 61];
+{Max[Flatten[Position[diffs, _Integer?(# != 0 &), {1}]]] - 1,
+ Sum[(-1)^(j - 1) diffs[[j + 1]]/j, {j, 1, 61}]}
+\end{lstlisting}
+\end{proof*}
+
 \name{Katharina Jochemko} and \name{Krishna Menon} prove Ehrhart positivity
 for the corresponding \emph{unsliced} skew GT polytopes and certain flagged
 faces.  Precisely, in their indexing, the lower and upper flags
