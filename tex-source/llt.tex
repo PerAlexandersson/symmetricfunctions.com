@@ -49,39 +49,33 @@ $U_q(\widehat{\mathfrak{sl}_n})$.
 
 \subsection[lltDefinitionRibbons]{Ribbon tableaux and spin}
 
-The original definition expresses the LLT polynomials, called
-\defin{spin LLT polynomials}\label{spinLLTPolynomial}, as a sum over
-so-called \hyperref[borderStripTableauxDefinition]{ribbon tableaux}, weighted
-with a \emph{spin} statistic.
-The original paper uses the name \defin{ribbon Schur functions} for these
-spin generating functions. The same name is also used for
+The \defin{spin LLT polynomials}\label{spinLLTPolynomial}
+weight \hyperref[borderStripTableauxDefinition]{ribbon tableaux} by
+spin \cite{LeclercThibon2000,Iijima2013}. The original name
+\defin{ribbon Schur functions} also refers to
 \hyperref[schurRibbon]{skew Schur functions indexed by ribbons}.
 
-The original definition is given in \cite{LeclercThibon2000}.
-A modern reference is \cite{Iijima2013}.
-
+We use the spin convention of \cite{GrojnowskiHaiman2006,Lam2005}.
+A ribbon occupying $r$ rows has spin $r-1$. The spin
+$\operatorname{spin}(T)$ of a tableau is the sum of the spins of its ribbons.
 Let $\SSYT^{(k)}(\lambda/\mu)$ be the set of $k$-ribbon tableaux of shape
 $\lambda/\mu$.
 Then the \defin{spin LLT polynomial} is defined as
 \[
 \LLTG^{(k)}_{\lambda/\mu}(\xvec;q)
 \coloneqq
-\sum_{T \in \SSYT^{(k)}(\lambda/\mu)} \xvec_T q^{spin(T)}.
+\sum_{T \in \SSYT^{(k)}(\lambda/\mu)} \xvec_T q^{\operatorname{spin}(T)}.
 \]
 
 
 \subsection[lltDefinitionTuples]{Tuples of skew tableaux and inversions}
 
-\name{Mikael Bylund} and \name{Mark Haiman} discovered an alternative way to
-model LLT polynomials.
-These are indexed by $k$-tuples $\nuvec$ of skew Young diagrams. When $k=1$,
-we recover a single skew Schur function.
-The Bylund--Haiman model is described in \cite{HaglundHaimanLoehr2005}, where
-it is proved that the two models are equivalent.
-The proof uses a version of the \hyperref[littlewoodMap]{Littlewood map},
-which sends ribbon tableaux to tuples of
-\hyperref[prelimTableaux]{semistandard Young tableaux}.
-
+\name{Michelle Bylund} and \name{Mark Haiman} found an inversion
+statistic on tuples of tableaux that recovers the spin model after
+a \hyperref[lltSpinNormalization]{change of parameter}
+\cite[Sec.~5.2]{HaglundHaimanLoehrRemmelUlyanov2005}.
+We follow the tuple description in \cite{HaglundHaimanLoehr2005}.
+For $k=1$ it gives a single skew Schur function.
 
 Given a $k$-tuple of skew shapes $\nuvec$, let
 \[
@@ -182,12 +176,53 @@ path with just two attacking pairs.
 
 \subsection[lltSpinNormalization]{Conversion between spin and inversion weights}
 
-If $\nuvec$ is the $k$-tuple obtained as the $k$-quotient of $\lambda/\mu$,
-then there is some $e$, depending only on $\lambda/\mu$, such that
+Suppose that $\lambda/\mu$ admits a tiling by $k$-ribbons.
+Let $\nuvec$ be its $k$-quotient, retaining the content shifts determined
+by the common $k$-core of $\lambda$ and $\mu$.
+The \hyperref[littlewoodMap]{Littlewood map} sends a ribbon tableau
+$T$ to a tuple $Q(T)$ of the same weight. The sum
 \[
-q^e \LLT_\nuvec(\xvec;q^{-2}) =  \LLTG^{(k)}_{\lambda/\mu}(\xvec;q).
+  \operatorname{spin}(T) + 2\inv(Q(T)) = e
 \]
-See \cite[Prop.~6.17]{GrojnowskiHaiman2006}.
+depends only on the shape and $k$. Summing over $T$ gives
+\cite[Prop.~6.17]{GrojnowskiHaiman2006}
+\[
+  \LLTG^{(k)}_{\lambda/\mu}(\xvec;q)
+  = q^e \LLT_\nuvec(\xvec;q^{-2}).
+\]
+
+In \cite[Sec.~5.2]{HaglundHaimanLoehrRemmelUlyanov2005}, the authors
+subtract the minimum spin and divide by two. With this normalization
+the exponent of $q$ is $d-\inv(Q(T))$, where $d$ is the largest
+inversion number on the tuple. Thus the normalized generating function
+is $q^d\LLT_\nuvec(\xvec;q^{-1})$.
+
+
+\begin{example}
+\label{lltDominoSpin}
+Take $k=2$ and $\lambda=(3,3)$. The quotient has a row of length two
+and a single box. In order of increasing shifted content, write the
+entries as $a,b,c$. We need $a\leq c$, and the attacking pairs are
+$(a,b)$ and $(b,c)$. For content $(2,1)$, the words $112$ and $121$
+contribute $1$ and $q$. For content $(1,1,1)$, the words $123$, $132$
+and $213$ contribute $1$, $q$ and $q$.
+
+Three vertical dominoes have total spin $3$. Each of the two other
+tilings has one vertical domino and hence spin $1$. Since the maximum
+spin is $3$ and the minimum inversion number is zero, we have $e=3$.
+We obtain the following coefficients of $\monomial_\rho$ in the two
+models. To get the last column, replace $q$ by $q^{-2}$ in the middle
+column and multiply by $q^3$.
+\[
+\begin{array}{c|cc}
+  \rho & \inv & \operatorname{spin} \\
+  \hline
+  (3) & 1 & q^3 \\
+  (2,1) & 1+q & q^3+q \\
+  (1,1,1) & 1+2q & q^3+2q
+\end{array}
+\]
+\end{example}
 
 
 \subsection[lltVertexModel]{Vertex-model formulas}
