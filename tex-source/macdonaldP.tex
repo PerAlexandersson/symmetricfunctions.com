@@ -15,7 +15,7 @@ inverts $t$ and supplies a power of $t$.
 
 The \hyperref[macdonaldPqq2]{finite-field specialization} sets $t=q^2$.
 The \hyperref[macdonaldJQuasi]{quasisymmetric integral form} refines $J$
-by compositions. The \hyperref[macdonaldPMulti]{multi-Macdonald} and
+by rescaling the terms in the expansion of $P$. The \hyperref[macdonaldPMulti]{multi-Macdonald} and
 \hyperref[macdonaldPWreath]{wreath Macdonald} families are indexed by
 tuples of partitions.
 
@@ -27,15 +27,16 @@ tuples of partitions.
   Basis    & True \\
   Rating   & 4 \\
   Bib      & Macdonald1987 \\
-  Year     & 1987 \\
+  Year     & 1988 \\
   Symbol   & $\macdonaldP_\lambda(\xvec;q,t)$ \\
   Category & Schur \\
   Contains & elementaryE | Macdonald1987 | scope=column partitions \\
-  Contains & macdonaldPqq2 | He2020 | scope=$t=q^2$ specialization \\
+  SpecializesTo & macdonaldPqq2 | He2020 | map=$t=q^2$ \\
   SpecializesTo & hallLittlewoodP | Macdonald1987 | map=q=0 \\
   SpecializesTo & jackP | Macdonald1987 | map=Jack limit \\
   SpecializesTo & qWhittaker | Macdonald1987 | map=t=0 \\
   SpecializesTo & schurS | Macdonald1987 | map=q=t \\
+  PositiveIn & macdonaldEQuasi | CorteelMandelshtamMasonWilliams2022 | scope=distinct rearrangements of the partition; proof=Thm.~5.1 \\
   TransformsTo & macdonaldJ | Macdonald1987 | map=integral-form rescaling \\
 \end{polydata}
 
@@ -664,12 +665,12 @@ types $B$, $C$, and $D$ \cite{Lassalle2005x}.
   Basis    & True \\
   Rating   & 4 \\
   Bib      & Macdonald1987 \\
-  Year     & 1987 \\
+  Year     & 1988 \\
   Symbol   & $\macdonaldJ_\lambda(\xvec;q,t)$ \\
   Category & Schur \\
   SpecializesTo & jackJ | Macdonald1987 | map=Jack limit \\
-  TransformsTo & macdonaldH | Macdonald1987 | map=plethystic transform \\
-  PositiveIn & macdonaldJQuasi | CorteelMandelshtamMasonWilliams2022 \\
+  TransformsTo & macdonaldH | GarsiaHaiman1993 | map=plethystic substitution, inversion of $t$ and rescaling \\
+  PositiveIn & macdonaldJQuasi | CorteelMandelshtamMasonWilliams2022,Macdonald1987 | scope=distinct rearrangements with each term scaled by the integral factor \\
 \end{polydata}
 
 To obtain the
@@ -757,7 +758,8 @@ Thus
  K_{(2),(11)}&=t,& K_{(11),(11)}&=1.
 \end{align*}
 At $q=0$ these are the \hyperref[kostkaFoulkes]{Kostka--Foulkes polynomials}
-$K_{\lambda\mu}(t)$, and at $q=t=1$ they reduce to $f^\lambda=1$.
+$K_{\lambda\mu}(t)$. At $q=t=1$ all four entries equal $1$, since each
+shape of size two has just one standard tableau.
 \end{example}
 
 For the problem of interpreting $K_{\lambda\mu}(q,t)$ combinatorially,
@@ -853,35 +855,46 @@ The paper also gives a product formula for the coefficient of
 $\elementaryE_{|\mu|}$ in $\macdonaldJ_\mu$ for arbitrary $\mu$
 \cite[Thm.~6.1]{HaglundKimOhYoo2026x}.
 
-\section[macdonaldJQuasi]{Quasisymmetric Macdonald $J$ polynomials}
+\section[macdonaldJQuasi]{Quasisymmetric expansion of the integral form}
 
 \begin{polydata}{macdonaldJQuasi}
-  Name     & Quasisymmetric Macdonald J polynomials \\
+  Name     & Quasisymmetric summands of Macdonald J \\
   Space    & QSym \\
   Basis    & True \\
   Rating   & 1 \\
-  Bib      & CorteelMandelshtamMasonWilliams2022 \\
-  Year     & 2022 \\
-  Symbol   & $G_{\alpha}(\xvec;q,t)$ \\
+  Bib      & CorteelMandelshtamMasonWilliams2022,Macdonald1987 \\
+  Year     & ? \\
+  Symbol   & $c_{\operatorname{sort}(\alpha)}G_\alpha$ \\
   Category & Schur \\
+  SpecializesTo & qSchur | CorteelMandelshtamMasonWilliams2022,Macdonald1987 | map=$q=t=0$ \\
 \end{polydata}
 
-A \hyperref[quasiSymmetricFunctions]{quasisymmetric} refinement of
-$\macdonaldJ_\lambda(\xvec;q,t)$ appears in
-\cite{CorteelMandelshtamMasonWilliams2022}. Its
+For a composition $\alpha$, let $\operatorname{sort}(\alpha)$ be the
+partition obtained by sorting its parts in decreasing order. The
 \defin{quasisymmetric Macdonald polynomials}\label{quasisymmetricMacdonaldPolynomial}
-$G_\alpha(\xvec;q,t)$ are indexed by compositions $\alpha$ and are sums
-of certain \hyperref[macdonaldE]{nonsymmetric Macdonald polynomials}.
-Compare the \hyperref[macdonaldEQuasi]{quasisymmetric $E$ family}.
-The integral-form refinement has the following properties.
-\begin{itemize}
-\item $\macdonaldJ_\lambda(\xvec;q,t)$ is a positive sum of $G_{\alpha}(\xvec;q,t)$.
-\item $G_{\alpha}(\xvec;q,t)$ is quasisymmetric.
-\item $G_{\alpha}(\xvec;0,0)$ is a \hyperref[quasisymmetricSchurFunction]{quasisymmetric Schur function}.
-\item The $G_{\alpha}(\xvec;q,t)$ have a combinatorial HHL-type formula.
-\end{itemize}
+$G_\alpha$ of \cite[Thm.~5.1]{CorteelMandelshtamMasonWilliams2022}
+refine the monic polynomial. Multiplying by the
+\hyperref[integralFormMacdonaldPolynomial]{integral factor} $c_\lambda$
+gives a second expansion,
+\[
+\begin{aligned}
+ \macdonaldP_\lambda
+   &=\sum_{\operatorname{sort}(\alpha)=\lambda}G_\alpha,\\
+ \macdonaldJ_\lambda
+   &=\sum_{\operatorname{sort}(\alpha)=\lambda}c_\lambda G_\alpha.
+\end{aligned}
+\]
+For instance, $\macdonaldP_{(1)}=G_{(1)}$, while
+$\macdonaldJ_{(1)}=(1-t)G_{(1)}$.
+The two sums for $(2,1)$ have the same indices $(2,1)$ and $(1,2)$.
+In the second sum each term acquires the factor $(1-t)^2(1-qt^2)$.
 
-
+At $q=t=0$ the factor is $1$ and $G_\alpha$ becomes the
+\hyperref[quasisymmetricSchurFunction]{quasisymmetric Schur function}
+of shape $\alpha$. Since these specializations form a basis, both
+families of summands form bases over $\setQ(q,t)$. See the
+\hyperref[macdonaldEQuasi]{construction from nonsymmetric polynomials}
+for the expansion at $t=0$.
 
 \section[macdonaldPMulti]{Multi-Macdonald $P$ polynomials}
 
@@ -892,14 +905,14 @@ The integral-form refinement has the following properties.
   Rating   & 1 \\
   Bib      & GonzalesLapointe2019 \\
   Year     & 2019 \\
-  Symbol   & $\macdonaldP_{\lambdavec}(\xvec;q,t)$ \\
+  Symbol   & $\macdonaldP_{\lambdavec}(X^{(1)},\dotsc,X^{(r)};q,t)$ \\
   Category & Schur \\
 \end{polydata}
 
 \name{Camilo González} and \name{Luc Lapointe} introduce the
 \defin{multi-Macdonald polynomials}\label{multiMacdonaldPolynomial},
-which are indexed by $r$-tuples of
-partitions \cite{GonzalesLapointe2019}.
+which use $r$ separate alphabets $X^{(1)},\dotsc,X^{(r)}$ and are
+indexed by $r$-tuples of partitions \cite{GonzalesLapointe2019}.
 They are defined via triangularity relations, similar to the definition of
 \hyperref[macdonaldP]{Macdonald P polynomials}.
 When $r=1$, the usual Macdonald $P$ polynomials are recovered, and when
@@ -931,7 +944,7 @@ $\setN[q,t]$.
   Space    & Other \\
   Basis    & True \\
   Rating   & 1 \\
-  Bib      & Haiman2002hilbertSchemes \\
+  Bib      & Haiman2002hilbertSchemes,BezrukavnikovFinkelbergVologodsky2014 \\
   Year     & 2002 \\
   Symbol   & $\macdonaldP_{\lambdavec^\bullet}(\xvec;q,t)$ \\
   Category & Schur \\
@@ -939,7 +952,7 @@ $\setN[q,t]$.
 
 The \defin{wreath Macdonald $P$ polynomials}\label{wreathMacdonaldPolynomial},
 $\macdonaldP_{\lambdavec^\bullet}(\xvec;q,t)$,
-were conjectured to exist in \name{Mark Haiman's} seminal article
+were conjectured to exist by \name{Mark Haiman}
 \cite[Sec.~7.2.19]{Haiman2002hilbertSchemes}.
 This conjecture was later proved in \cite{BezrukavnikovFinkelbergVologodsky2014}.
 See \cite{OrrShimozono2023x} for a survey on wreath Macdonald P polynomials.

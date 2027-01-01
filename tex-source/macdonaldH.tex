@@ -9,15 +9,15 @@
   Space    & Sym \\
   Basis    & True \\
   Rating   & 5 \\
-  Bib      & Macdonald1987 \\
-  Year     & 1987 \\
+  Bib      & GarsiaHaiman1993 \\
+  Year     & 1993 \\
   Symbol   & $\macdonaldH_\lambda(\xvec;q,t)$ \\
   Category & Schur \\
-  PositiveIn & LLT | HaglundHaimanLoehr2005 | semiring=NN[t] \\
-  PositiveIn & kSchur | Kato2025x | scope=m<=max(2k,19); proof=Cor. 10.12 \\
-  PositiveIn & kSchur | BaiGuoSuXiong2026x | semiring=NN[q,t]; proof=Thm. C \\
+  PositiveIn & LLT | HaglundHaimanLoehr2005 | semiring=NN[q,q^{-1},t]; scope=ribbon tuples in the inversion convention \\
+  PositiveIn & kSchur | Kato2025x | scope=$k$-bounded partitions of size at most $\max(2k,19)$, graded basis; proof=Cor. 10.12 \\
+  PositiveIn & kSchur | BaiGuoSuXiong2026x | scope=$k$-bounded partitions, graded basis; semiring=NN[q,t]; proof=Thm. C \\
   PositiveIn & schurS | Haiman2001 | semiring=NN[q,t] \\
-  SpecializesTo & hallLittlewoodH | Macdonald1987 | map=q=0 \\
+  SpecializesTo & hallLittlewoodH | GarsiaHaiman1993,GarsiaProcesi1992 | map=q=0 \\
 \end{polydata}
 
 For each partition $\mu$, the modified
@@ -35,7 +35,7 @@ Write $X=x_1+x_2+\dotsb$ and
 $n(\mu)=\sum_i(i-1)\mu_i$. In
 \hyperref[plethysm]{plethystic notation}, the
 \defin{modified Macdonald polynomials}\label{modifiedMacdonaldPolynomial}
-are given by
+are given by \cite[Sec.~2]{GarsiaHaiman1993}
 \[
  \macdonaldH_\mu[X;q,t]
  = t^{n(\mu)}\macdonaldJ_\mu[X/(1-t^{-1});q,t^{-1}].
@@ -267,8 +267,13 @@ For background on modified Macdonald polynomials, see the book by
 
 \subsection[macdonaldHPositiveExpansions]{Positive expansions in LLT and $k$-Schur polynomials}
 
-The filling formula of \cite{HaglundHaimanLoehr2005} gives a positive
-expansion in \hyperref[LLT]{LLT polynomials}.
+Group the fillings by their descent set $D$. In the
+\hyperref[lltDefinitionTuples]{inversion convention} the contribution
+of each group is a ribbon-tuple LLT polynomial multiplied by
+$q^{-a(D)}t^{\maj(D)}$, where $a(D)$ is the sum of the arm lengths
+of the descent boxes \cite[Eq.~(23) and Prop.~3.4]{HaglundHaimanLoehr2005}.
+Every filling in the group has at least $a(D)$ inversions before the
+arm correction, so the resulting powers of $q$ are nonnegative.
 
 \name{Syu Kato} constructs Chen--Haiman modules whose graded characters are
 $k$-Schur functions and proves an unconditional affine Demazure filtration
