@@ -43,7 +43,11 @@ class Page(HTMLParser):
                 if self.column in self.cell:
                     raise ValueError("two cells in the same grid position")
                 tex = "".join(self.parts[self.start:])
-                self.cell[self.column] = match(r"^\$([^$]+)\$$", tex)[0] if tex else ""
+                if tex.startswith(r"\(") and tex.endswith(r"\)"):
+                    tex = tex[2:-2]
+                elif tex:
+                    tex = match(r"^\$([^$]+)\$$", tex)[0]
+                self.cell[self.column] = tex
             self.depth -= 1
 
     def handle_data(self, data):
@@ -61,3 +65,28 @@ def match(pattern, text):
     if len(hits) != 1:
         raise ValueError(f"expected one match for {pattern!r}, found {len(hits)}")
     return hits if isinstance(hits[0], str) else hits[0]
+
+
+def numeric_rows(grid):
+    rows = []
+    for _, row in sorted(grid.items()):
+        if sorted(row) != list(range(1, len(row)+1)):
+            raise ValueError(f"gap in row {row}")
+        rows.append([int(row[j]) for j in sorted(row)])
+    return rows
+
+
+def polynomial(tex, variable="t"):
+    """Read sums of distinct monomials with nonnegative integer coefficients."""
+    values = {}
+    power = re.escape(variable)
+    for term in tex.split("+"):
+        if term.isdigit():
+            degree, coefficient = 0, int(term)
+        else:
+            c, a, b = match(r"^(\d*)" + power + r"(?:\^(?:\{(\d{1,2})\}|(\d)))?$", term)
+            degree, coefficient = int(a or b or 1), int(c or 1)
+        if degree in values:
+            raise ValueError(f"duplicate term of degree {degree}")
+        values[degree] = coefficient
+    return [values.get(i, 0) for i in range(max(values)+1)]

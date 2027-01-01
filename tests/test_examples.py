@@ -8,7 +8,7 @@ import sys
 import unittest
 
 from check_examples import EXAMPLES, compare, indexed, parse, run
-from examples import deformations, dyck, posets, schur, tableaux
+from examples import deformations, dyck, posets, rows, schur, statistics, tableaux
 
 
 class PrintedExamples(unittest.TestCase):
@@ -193,6 +193,63 @@ class PosetExamples(unittest.TestCase):
                 self.assertIn(old, self.page)
                 with self.assertRaises(ValueError):
                     posets.extract(self.page.replace(old, new))
+
+
+class TriangleExamples(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        site = Path(os.environ["WWW_DIR"])
+        cls.fixture = parse((EXAMPLES / "rows.json").read_text())
+        cls.story = (site / cls.fixture["page"]).read_text()
+        cls.stirling = (site / cls.fixture["related"][0]).read_text()
+
+    def test_story_polynomial(self):
+        wrong = self.story.replace("351 q^5", "352 q^5", 1)
+        self.assertNotEqual(wrong, self.story)
+        with self.assertRaisesRegex(ValueError, "disagree"):
+            rows.extract(wrong, self.stirling)
+
+    def test_stirling_coefficient(self):
+        wrong = self.stirling.replace("4400", "4401", 1)
+        self.assertNotEqual(wrong, self.stirling)
+        actual = rows.extract(self.story, wrong)
+        with self.assertRaisesRegex(ValueError, "stirling6.*coefficients"):
+            compare({"printed": actual, "reviewed": self.fixture["cases"]}, self.fixture)
+
+    def test_final_descent(self):
+        wrong = self.stirling.replace("P_n(t)/t", "P_n(t)", 1)
+        self.assertNotEqual(wrong, self.stirling)
+        with self.assertRaisesRegex(ValueError, "expected a single"):
+            rows.extract(self.story, wrong)
+
+
+class StatisticExamples(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        site = Path(os.environ["WWW_DIR"])
+        cls.fixture = parse((EXAMPLES / "statistics.json").read_text())
+        cls.words = (site / cls.fixture["page"]).read_text()
+        cls.graphs = (site / cls.fixture["related"][0]).read_text()
+
+    def test_statistic_rows(self):
+        for old, new in [("674t^2", "673t^2"), ("211t^2", "210t^2"),
+                         ("933t^2", "933t^3"), ("D_{0,k}=1", "D_{0,k}=0")]:
+            with self.subTest(term=old):
+                wrong = self.words.replace(old, new, 1)
+                self.assertNotEqual(wrong, self.words)
+                with self.assertRaises(ValueError):
+                    actual = statistics.extract(wrong, self.graphs)
+                    compare({"printed": actual, "reviewed": self.fixture["cases"]}, self.fixture)
+
+    def test_graph_rows(self):
+        for old, new in [("1+5x+6x^2", "5x+6x^2"), ("S(4,2)=7", "S(4,2)=6"),
+                         ("216t+396t^2", "216+396t^2")]:
+            with self.subTest(term=old):
+                wrong = self.graphs.replace(old, new, 1)
+                self.assertNotEqual(wrong, self.graphs)
+                with self.assertRaises(ValueError):
+                    actual = statistics.extract(self.words, wrong)
+                    compare({"printed": actual, "reviewed": self.fixture["cases"]}, self.fixture)
 
 
 if __name__ == "__main__":

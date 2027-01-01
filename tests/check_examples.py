@@ -9,13 +9,14 @@ import subprocess
 import sys
 import tempfile
 
-from examples import deformations, dyck, posets, schur, tableaux
+from examples import deformations, dyck, posets, rows, schur, statistics, tableaux
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "tests" / "examples"
 SUITES = {
     "dyck": dyck, "schur": schur, "tableaux": tableaux,
-    "deformations": deformations, "posets": posets,
+    "deformations": deformations, "posets": posets, "rows": rows,
+    "statistics": statistics,
 }
 
 

@@ -250,6 +250,25 @@ during regeneration. The offline test reads the printed inequalities and
 the three counts in the expandable proof. Large integers in this fixture
 are decimal strings to preserve every digit.
 
+For Research stories, Rust iterates the recurrence and Mathematica expands
+the rational generating function. We compare these with both tables. This
+tests internal consistency only, since the graph family is unspecified.
+For Stirling permutations we count internal descents in both libraries.
+Adding the final descent multiplies the generating polynomial by $t$.
+The table gives the coefficients of $P_n(t)/t$, starting at degree zero.
+The Wolfram driver also recovers $P_n(t)$ from the differential recurrence.
+
+For the long-cycle rows we use one-line notation, count descents at
+$i<n$ and test excedances against the position $i$. With minimum cycle
+length three, the rows for $n=0,1,2$ are `[1]`, `[0]`, `[0]` respectively.
+The zero polynomial has one zero coefficient. Keep initial zeros in all
+coefficient arrays. The big-descent tests compare pattern avoidance
+with generating functions for the single patterns. For the excluded pair
+we also construct avoiders by choosing one of the two largest remaining
+letters at each step. The graph tests count matchings by edges and sinks
+in acyclic orientations of ladders by vertices. A ladder with $n$ rungs
+has $2n$ vertices.
+
 ## Code conventions
 
 - Naming: kebab-case for HTML/CSS; snake_case for Lua variables.
