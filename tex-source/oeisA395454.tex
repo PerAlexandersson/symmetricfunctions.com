@@ -11,8 +11,8 @@ Let $E(j,i)$ be the second-order Eulerian numbers in the indexing of
 \[
  E(j+1,i+1)=(i+2)E(j,i+1)+(2j-i)E(j,i).
 \]
-Put $\tilde E_j(t)=\sum_{i=0}^{j}E(j,j-i)t^i$, and for an integer $\lambda$
-define
+Reverse row $j$ to form $\tilde E_j(t)=\sum_{i=0}^jE(j,j-i)t^i$.
+For an integer $\lambda$, define the binomial transform
 \[
  P^{(\lambda)}_n(t)\coloneqq\sum_{j=0}^{n}\binom{n}{j}(\lambda t)^{n-j}\tilde E_j(t).
 \]
@@ -43,13 +43,13 @@ $j\binom{n}{j}=n\binom{n-1}{j-1}$; the terms collect into the stated
 recurrence.
 \end{proof}
 
-The formula recorded in \oeis{A395454},
+In terms of $P(n)=R_{n-1}$, the recurrence for $\lambda=-1$ becomes the
+formula recorded in \oeis{A395454},
 \[
  P(n)=(n-2t+nt-2)P(n-1)+(t-t^2)P'(n-1)+t(2n-4)P(n-2),
 \]
-is the case $\lambda=-1$ with the shifted index $P(n)=R_{n-1}$, for $n\geq3$.
-With the row labels of the examples it fails already at $n=3$, where the right
-side is $4t$ but $R_3=6t+2t^2$.  Evaluating at $t=1$ shows that the row sums
+for $n\geq3$. Using $P(n)=R_n$ instead yields $4t$ on the right
+at $n=3$, whereas $R_3=6t+2t^2$. Evaluating at $t=1$ shows that the row sums
 satisfy $a_n=2(n-1)(a_{n-1}+a_{n-2})$, the recurrence of \oeis{A053871}.
 
 Wang's proof is written in Lean, and a port is part of the

@@ -162,7 +162,8 @@ Suppose now that the initial polynomials and the $a_j$ in the
 \hyperref[recurrenceRealRootedLocus]{linear recurrence above} belong to
 $\setQ[t]$. Is there an algorithm that always terminates and decides
 whether every nonzero $F_n$ is real-rooted?
-If the answer is no, testing successive nonzero terms by
+For an input with a term that is neither zero nor real-rooted, testing
+successive nonzero terms by
 \hyperref[sturmRootCounting]{Sturm's theorem} will eventually reveal
 a nonreal zero. How can we recognize the cases where the answer is yes?
 
@@ -196,7 +197,8 @@ If the characteristic roots are distinct, the resulting sequences are
 again simple. After accounting separately for a possible zero root
 at $n=0$, we need only multiply exponential sums and collect terms with
 the same base. Multiplying by $CD^n$ for suitable positive integers $C,D$
-clears denominators. The decidability result for simple integer recurrences in
+clears denominators. The decidability theorem for simple integer recurrences
+in the preprint of \name{Kun He} and \name{Wenjie Jian}
 \cite[Thm.~1.1]{HeJian2026x} therefore applies to this case.
 
 \subsubsection[recurrenceEffectiveBKW]{A finite check from a dominant pair}
@@ -298,23 +300,23 @@ real-rooted exactly when the orbit satisfies every comparison.
 
 \subsection[qInequality]{A $q$-generalization of an inequality}
 
-In \cite{AlexanderssonAmini2018}, we used the following inequality,
-where $a,b\geq 0$ and $k \geq j \ge 0$.
+In \cite{AlexanderssonAmini2018}, we used the following inequality for
+nonnegative integers $a,b,j,k$ with $k\geq j$.
 \[
 \binom{ka+kb}{ka}^j \geq \binom{ja+jb}{ja}^k.
 \]
-This is not very hard to prove. I realized that there might be a $q$-analogue of this inequality.
+This suggests the following $q$-analogue.
 
 \begin{conjecture}[Alexandersson, 2019]
-Suppose $a,b\geq 0$ and $k \geq j \ge 0$. Then
+Suppose $a,b,j,k$ are nonnegative integers with $k\geq j$. Then
 \[
 q^{kab \binom{j}{2}} \qbinom{ka+kb}{ka}_q^j -  q^{jab \binom{k}{2}} \qbinom{ja+jb}{ja}_q^k
 \]
 is a polynomial in $\setN[q]$.
 \end{conjecture}
 
-This was posted on \href{https://mathoverflow.net/questions/330620/q-analogue-of-an-inequality}{MathOverflow},
-and there I sketched a proof that shows that this is true whenever $j$ divides $k$.
+The \href{https://mathoverflow.net/questions/330620/q-analogue-of-an-inequality}{MathOverflow discussion}
+includes my proof sketch for the case where $j$ divides $k$.
 
 
 \subsection[schurPositive]{A Schur-positive expansion?}
@@ -333,11 +335,11 @@ Note the close resemblance with the usual power-sum expansion of Schur polynomia
 
 \subsection[schubertCharge]{Schubert charge}
 
-The Schubert polynomials generalize the Schur polynomials,
-so for Grassmannian permutations there should be a bijection
-from \hyperref[pipeDream]{pipe dreams} to SSYT.
-What is the notion of (co)charge on pipe dreams?
-Does it generalize to arbitrary permutations?
+For a Grassmannian permutation, the Schubert polynomial is a Schur
+polynomial. How can we describe \hyperref[chargeStatistic]{charge or cocharge}
+on the corresponding \hyperref[pipeDream]{pipe dreams} using the
+tableau model? Does the statistic extend to pipe dreams for arbitrary
+permutations?
 
 
 
@@ -350,8 +352,8 @@ MathOverflow discussion}.
 
 \subsection[staircaseSchurRoots]{Roots of staircase Schur polynomials (solved)}
 
-I wrote down the following observation here,
-and \name{Vasu Tewari} pointed out the straightforward proof presented below.
+I observed the following factorization. \name{Vasu Tewari} pointed out
+that it follows from the alternant formula.
 \begin{proposition}
 Let $\delta_n$ be the staircase partition $(n,n-1,\dotsc,1,0)$.
 Consider the Schur polynomial indexed by the stretched staircase,

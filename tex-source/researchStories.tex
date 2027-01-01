@@ -4,10 +4,9 @@
 
 \section[researchStoryTable]{Big table of data}
 
-Boris Shapiro sent me an email with the following table of data --- it was actually a few lines longer.
-He of course wanted a formula for the entries.
-I first went to the \href{https://oeis.org/}{OEIS} but no luck there. 
-Boris had already tried this resource as well but one shall always do a double check.
+\name{Boris Shapiro} sent me a table beginning with the rows below
+and asked for a formula. We both looked for it in the
+\href{https://oeis.org/}{OEIS} without finding a match.
 
 \begin{array}{cccccc}
  1 & 1 \\
@@ -18,29 +17,25 @@ Boris had already tried this resource as well but one shall always do a double c
  1 & 7 & 23 & 33  \\
  1 & 8 & 31 & 61 & 27 \\
  1 & 9 & 40 & 98 & 108 \\
- 1 & 10 & 50 & 145 & 225 \\
+ 1 & 10 & 50 & 145 & 225 & 81 \\
  1 & 11 & 61 & 203 & 397 & 351
 \end{array}
 
-So the rows add up to powers of two, and Boris suggested 
-that this might be related to the celebrated Pascal's triangle.
-I tried to subtract various versions of Pascal's triangle from the entries, but not much luck.
+The row sums are powers of two, which suggested a connection with
+Pascal's triangle. Subtracting variants of Pascal's triangle gave no
+pattern I could use.
 
-Boris had already noted that the columns seemed to be (eventually) polynomial in the row-index,
-so I started to write these polynomials in different polynomial bases.
-There is a notion of binomial transforms of sequences, so I tried this on the columns.
-This did not lead anywhere either and I decided to give up.
+Boris had also noticed that each column seemed eventually polynomial
+in the row index. I tried expressing the polynomials in different
+bases and taking binomial transforms of the columns.
 
 
-About three weeks later, I met with Boris and we discussed different research topics.
-I got some more context on the table above --- 
-there is a more general story, and every family of graphs give rise to a table as above.
-It is natural to then think of the rows as a refinement of graph orientations,
-so I went through my favorite list of statistics 
-on graph orientations (which at the moment is very short).
-
-No luck, but I did the next natural thing and encoded the rows as $q$-analogs (of say binary words),
-and then check for statistics in FindStat. No hit there either.
+Three weeks later, Boris explained that the construction gave a table
+for every family of graphs. I looked for an orientation statistic
+with the observed distribution, then used the entries in each row
+as the coefficients of a polynomial in $q$, starting with the
+constant coefficient. Neither search, including one in FindStat,
+identified the distribution.
 
 \begin{array}{l}
  q+1 \\
@@ -55,15 +50,14 @@ and then check for statistics in FindStat. No hit there either.
  351 q^5+397 q^4+203 q^3+61 q^2+11 q+1 \\
 \end{array}
 
-Boris and I had for some reason talked about orthogonal polynomials and linear recursions,
-while discussing a different project. I figured I give this test a shot.
+Our discussions about orthogonal polynomials in another project
+suggested testing for a linear recurrence.
 
 \subsection[researchStoryLinrec]{Method}
 
-Given a sequence $p_n(q)$ as above, 
-there is a quick way to see if it is likely to satisfy a linear recursion.
-We simply compute a Toeplitz determinant. 
-I first computed the following simple $3\times 3$-determinant
+Index the polynomials by $p_n(q)$ starting at $n=0$.
+Toeplitz determinants can suggest the order of a linear recurrence.
+I first computed the following $3\times3$ determinant
 \[
 \begin{vmatrix}
 p_k(q) & p_{k+1}(q) & p_{k+2}(q) \\
@@ -71,8 +65,8 @@ p_{k-1}(q) & p_{k}(q) & p_{k+1}(q) \\
 p_{k-2}(q) & p_{k-1}(q) & p_{k}(q)
 \end{vmatrix}
 \]
-for $k=3,4,\dotsc,11$ and some surprisingly simple expressions.
-Increasing the dimension,
+for $k=3,4,\dotsc,11$ and found simple expressions.
+The $4\times4$ determinant
 \[
 \begin{vmatrix}
 p_k(q) & p_{k+1}(q) & p_{k+2}(q) & p_{k+3}(q) \\
@@ -81,11 +75,11 @@ p_{k-2}(q) & p_{k-1}(q) & p_{k}(q) & p_{k+1}(q) \\
 p_{k-3}(q) & p_{k-2}(q) & p_{k-1}(q) & p_{k}(q)
 \end{vmatrix}
 \]
-gave $0$ for every value of $k$. Bingo! 
+vanished for every $k$ tested.
 
-This means that the sequence of polynomials $\{p_k(q)\}_{k=1}^{\infty}$
-should satisfy a linear recursion involving $4$ terms (so they do not form an orthogonal family).
-In Mathematica, it looked something like this:
+This suggested a third-order recurrence. The repeated degrees
+already rule out an orthogonal polynomial sequence in degree order.
+The Mathematica calculation was as follows.
 
 \begin{lstlisting}
 eqns = Table[
@@ -97,20 +91,20 @@ Solve[And @@ eqns, {AA, BB, CC}]
 \end{lstlisting}
 
 
-Hence, the initial conditions $p_0(q) = 1+q$, $p_1(q) = 1+3q$, $p_2(q) = 1 + 4 q + 3 q^2$
-together with the recursion
+The coefficients from the calculation give the recurrence
 \[
-p_n(q) = p_{n-1} + 3q \cdot  p_{n-1} - 2q \cdot p_{n-2}
+ p_n(q)=p_{n-1}(q)+3q p_{n-2}(q)-2q p_{n-3}(q)
 \]
-should give the sequence of polynomials. This checks out!
+for $n\geq3$. With $p_0(q)=1+q$, $p_1(q)=1+3q$ and
+$p_2(q)=1+4q+3q^2$, it reproduces the tabulated polynomials.
 
-Finally, standard generating function trickery gives that
+The generating function determined by this recurrence is
 \[
 \sum_{k=0}^\infty p_{k}(q) t^k = 
 \frac{(1 + q) + 2 q t + (-2 q) t^2}{
  1 - t - 3 q t^2 + 2 q t^3}.
 \]
 
-From this, we can (with computer), see that the roots of $p_{k}(q)=0$ as $k \to \infty$
-accumulate on a curve between the two points $\frac{1}{24}(-1,\pm 5 \sqrt{5/3})$.
+The computations suggest that the zeros accumulate along a curve
+with endpoints $\frac{1}{24}(-1,\pm5\sqrt{5/3})$ as $k\to\infty$.
 

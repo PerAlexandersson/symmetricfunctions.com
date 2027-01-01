@@ -7,13 +7,13 @@ have only simple negative zeros which interlace.}
 
 This page is part of the \hyperref[oeisProofs]{OEIS proof collection}.
 
-The triangle \oeis{A321966} is defined by the recurrence
+For $n\geq3$, the row polynomials of \oeis{A321966} satisfy
 \[
  P_n(y)=(y+3n-2)P_{n-1}(y)-(n-1)(3n-4)P_{n-2}(y)+(n-1)(n-2)^2P_{n-3}(y)
 \]
-with $P_0=1$, $P_1=1+y$ and $P_2=2+5y+y^2$; the entry conjectures that $P_n$ has
-only simple negative zeros.  We give a matching interpretation and prove the
-conjecture.
+with $P_0=1$, $P_1=1+y$ and $P_2=2+5y+y^2$. The entry conjectures that
+$P_n$ has only simple negative zeros. We give a matching interpretation and
+prove the conjecture.
 
 Let $G_n$ be the complete split graph obtained by joining a clique
 $\{c_1,\dotsc,c_n\}$ to an independent set $\{i_1,\dotsc,i_n\}$, and let
@@ -40,9 +40,11 @@ $i_{a_k}$ uncovered by cross edges, while a cycle leaves nothing uncovered.
 The remaining edges of $M$ lie in the clique, so they pair up some of the
 uncovered vertices $c_{a_0}$ of distinct paths.  Hence $M$ corresponds to a
 set of cycles together with a set of blocks, each block being a single path
-or an unordered pair of paths joined by a clique edge.  A matching with $j$
-uncovered pairs of vertices has $n-j$ edges, and every block contributes one
-such pair.  Labelled cycles have exponential generating function
+or an unordered pair of paths joined by a clique edge. A matching with
+$n-j$ edges leaves $2j$ vertices uncovered. A single path leaves two
+vertices uncovered. Pairing two paths with a clique edge also leaves two
+vertices uncovered, both in the independent set. Thus each block
+contributes one factor of $y$. Labelled cycles have exponential generating function
 $-\log(1-z)$, nonempty linear orders have $L$, and blocks have
 $y(L+L^2/2)$, which gives the stated generating function.
 
@@ -71,5 +73,12 @@ $P_{n+1}(0)>0$, and one below $r_1$ by the sign at $-\infty$.  These are all
 $n+1$ zeros.  The induction starts with $P_1=1+y$.
 \end{proof}
 
-For example, $P_3(y)=6+27y+12y^2+y^3$: the graph $G_3$ has $6$ perfect
-matchings, $27$ matchings with two edges and $12$ edges.
+For example, $P_3(y)=6+27y+12y^2+y^3$. The graph $G_3$ has $6$ perfect
+matchings, $27$ two-edge matchings and $12$ edges. For $n=4$,
+\[
+ P_4(y)=24+168y+123y^2+22y^3+y^4.
+\]
+The coefficient $22$ counts the $6$ edges within the clique and the $16$
+edges between the two parts.
+
+% Related Rust: combinatoric-core/src/graph/matchings.rs, Graph::matching_polynomial.

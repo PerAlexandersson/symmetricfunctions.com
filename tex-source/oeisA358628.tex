@@ -12,6 +12,7 @@ A(i,j)\coloneqq
 \sum_{\substack{X,Y\in\setN^j\\ |X|,|Y|\leq i}}
 \prod_{k=1}^j(1+X_k+Y_k).
 \]
+Here $|X|$ and $|Y|$ are the respective sums of the coordinates.
 We prove the conjectured generating function for each column and the
 conjectured polynomial factorization in the first index.
 
@@ -77,8 +78,11 @@ $0\leq s_k\leq X_k+Y_k$.  Hence
 \[
 A(i,j)=\#(i\mathcal P_j\cap\setZ^{3j}).
 \]
-The defining matrix of $\mathcal P_j$ is totally unimodular: after changing
-row signs, its nontrivial columns form a directed node-edge incidence matrix.
+The defining matrix of $\mathcal P_j$ is totally unimodular.
+Writing the last inequalities as $s_k-x_k-y_k\leq0$, each column
+has at most one $+1$ and one $-1$. These columns form a directed
+incidence matrix with one row omitted. Adding the rows for
+nonnegativity preserves total unimodularity.
 Thus $\mathcal P_j$ is a $3j$-dimensional \hyperref[latticePolytope]{lattice polytope}, and its
 $h^*$-polynomial is
 \[
@@ -97,7 +101,9 @@ negative and simple.  Transporting the Legendre recurrence also gives
 (m+1)N_{m+1}(t)
 =(2m+1)(1+t)N_m(t)-m(1-t)^2N_{m-1}(t).
 \]
-Thus every column $h^*$-vector is \hyperref[realRootedPolynomial]{real-rooted}, \hyperref[logConcavePolynomial]{log-concave}, and unimodal.
+Thus each column $h^*$-polynomial is
+\hyperref[realRootedPolynomial]{real-rooted}, and its coefficients are
+\hyperref[logConcavePolynomial]{log-concave} and unimodal.
 
 \begin{corollary}
 For every $j\geq0$ there is a polynomial $p_j(i)$ of degree $j$ such that
@@ -131,8 +137,10 @@ $3j$, with leading coefficient $\binom{4j}{2j}/(3j)!$.  Dividing by the
 leading coefficient $1/j!^2$ of $\binom{i+j}{j}^2$ gives the stated degree
 and leading coefficient of $p_j$.
 
-Finally, $N_{2j}(t)$ is palindromic of degree $2j$.  Ehrhart reciprocity for
-the $3j$-dimensional polytope $\mathcal P_j$, whose codegree is $j+1$, gives
+Finally, $N_{2j}(t)$ is palindromic of degree $2j$. The numerator of
+the interior lattice-point series from Ehrhart reciprocity is therefore
+$t^{3j+1}N_{2j}(1/t)=t^{j+1}N_{2j}(t)$, with the same denominator.
+Thus the codegree is $j+1$. Comparing coefficients gives
 \[
 A(-i-j-1,j)=(-1)^{3j}A(i,j)=(-1)^jA(i,j).
 \]
