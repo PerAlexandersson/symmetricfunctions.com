@@ -110,33 +110,35 @@ at every length, and for every $r\geq2$ when $n\geq2^{64}(r+2)^{24}$
 
 \begin{conjecture}[Gessel--Zhuang, \cite[Conj.~7.1]{GesselZhuang2024TwoSided}]
 \label{conjInversePeaks}
-For every $n\geq1$, the following polynomials are real-rooted:
+Fix $n\geq 1$. Let $f(\pi)$ count peaks, left peaks or up-down runs
+in $\pi$. For each choice of $f$ and each possible value $k$, let
+$S=\{\pi\in\symS_n : f(\pi)=k\}$. Both polynomials
 \[
-  \sum_{\substack{\pi\in\symS_n\\ \operatorname{pk}(\pi)=k}}
-  t^{\operatorname{ipk}(\pi)+1},
-  \qquad
-  \sum_{\substack{\pi\in\symS_n\\ \operatorname{lpk}(\pi)=k}}
-  t^{\operatorname{ilpk}(\pi)},
-  \qquad
-  \sum_{\substack{\pi\in\symS_n\\ \operatorname{lpk}(\pi)=k}}
-  t^{\operatorname{ipk}(\pi)+1},
-  \qquad
-  \sum_{\substack{\pi\in\symS_n\\ \operatorname{pk}(\pi)=k}}
-  t^{\operatorname{ilpk}(\pi)}.
+  \sum_{\pi\in S} t^{\operatorname{ipk}(\pi)+1}
+  \;\text{and}\;
+  \sum_{\pi\in S} t^{\operatorname{ilpk}(\pi)}
 \]
+are real-rooted. If $f$ counts biruns, the conjecture asserts
+real-rootedness only for the first polynomial.
 \end{conjecture}
 
-Here $\operatorname{pk}$ counts peaks, $\operatorname{lpk}$ counts left
-peaks (a peak at position $1$ is allowed when $\pi(1)\gt\pi(2)$), and
-$\operatorname{ipk}(\pi)=\operatorname{pk}(\pi^{-1})$,
-$\operatorname{ilpk}(\pi)=\operatorname{lpk}(\pi^{-1})$.  The conjecture
-also covers the same inverse statistics over permutations with a fixed
-number of up-down runs or biruns.  Gessel and Zhuang give
-symmetric-function formulas for these two-sided distributions and verify the
-conjecture for $n\leq50$.  Summing over $k$ gives the real-rooted
-\hyperref[peakGeneratingPolynomial]{peak polynomials}, so the conjecture
-refines a known result.  Their companion gamma-positivity conjecture is on
-the \hyperref[gammaPositivityOpenProblems]{gamma-positivity page}.
+Here $\operatorname{ipk}(\pi)$ counts the peaks of $\pi^{-1}$ and
+$\operatorname{ilpk}(\pi)$ counts its left peaks. A left peak may occur
+at the first position of a permutation if its first two entries form
+a descent. Since inversion permutes $\symS_n$, summing the first
+polynomial over $k$ gives $tP_n(t)$, where $P_n(t)$ is the
+\hyperref[peakGeneratingPolynomial]{peak polynomial}. Summing the
+second gives the left peak polynomial.
+
+Gessel and Zhuang give symmetric-function formulas for these distributions
+and verify the conjecture for $n\leq 50$. In a Hexagon preprint,
+\name{Linh V. H. Le} reports a computer-assisted proof of all seven cases
+\cite[Thm.~1]{Le2026PeakSlicesHexagon}. Le credits language models with
+most of the proof and exposition and provides
+\href{https://doi.org/10.5281/zenodo.25203430}{verification scripts}.
+We have yet to check the computational certificates independently.
+See also the \hyperref[gammaPositivityOpenProblems]{companion conjectures
+on gamma-positivity}.
 
 
 \subsection[openProblemsBigDescents]{Big descents in pattern-avoiding permutations}
