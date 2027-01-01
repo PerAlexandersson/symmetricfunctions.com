@@ -36,14 +36,38 @@ Littlewood--Richardson rules.}
 In \cite{IkedaNaruse2013}, \name{Takeshi Ikeda} and \name{Hiroshi Naruse} introduce $K$-theoretic analogs of the \hyperref[schurP]{Schur $P$}
 and \hyperref[schurQ]{Schur $Q$} functions, as well as factorial versions of these.
 The factorial versions are denoted $\schurKP_{\lambda}(\xvec|b)$ and $\schurKQ_{\lambda}(\xvec|b)$,
-where $b = (b_1,b_2,\dotsc)$ is a vector of parameters.
-When all these are set to $0$, we obtain $\schurKP_{\lambda}(\xvec)$ and $\schurKQ_{\lambda}(\xvec)$. 
-These are $K$-theoretic analogs of $\schurP_{\lambda}(\xvec)$ and  $\schurQ_{\lambda}(\xvec)$.
+where $b = (b_1,b_2,\dotsc)$ is a vector of factorial parameters.
+Set $b=0$ for the functions on this page, indexed by
+\hyperref[strictPartition]{strict partitions} $\lambda$.
+In their shifted set-valued tableau formula, boxes hold nonempty sets
+in the alphabet $1'<1<2'<2<\dotsb$, with the usual shifted row and
+column inequalities for every choice of one entry per box.
+The $P$ version excludes primes on the main diagonal, while the
+$Q$ version allows them. A tableau with $N$ entries has weight
+$\beta^{N-|\lambda|}$ times the monomial of its entries, ignoring primes.
+Setting $\beta=0$ keeps one entry per box and gives the ordinary
+$\schurP_\lambda$ and $\schurQ_\lambda$.
 Ikeda and Naruse give several formulas for these functions, including a
 ratio-of-Pfaffians formula, a shifted set-valued tableau formula, and an
 excited \hyperref[youngDiagram]{Young diagram} formula.
 
-They give a presentation for equivariant $K$-theory classes of the orthogonal and Lagrangian Grassmannian.
+\begin{example}
+\label{schurKPQOneCell}
+For shape $(1)$ in the one-variable alphabet $x$, the $P$ version
+allows only the set $\{1\}$. The $Q$ version allows $\{1\}$, $\{1'\}$
+and $\{1',1\}$. Thus
+\[
+ \schurKP_{(1)}(x)=x,\quad
+ \schurKQ_{(1)}(x)=2x+\beta x^2.
+\]
+The two marks on the same value are distinct entries, so the two-entry
+set contributes $\beta x^2$. At $\beta=0$ this gives $Q_{(1)}=2P_{(1)}$.
+The \hyperref[weakPFirstBox]{weak \(P\)-Grothendieck example} uses a
+multiset in this same box.
+\end{example}
+
+Ikeda and Naruse identify the factorial functions with equivariant
+$K$-theory classes on the orthogonal and Lagrangian Grassmannians.
 
 \name{Eric Marberg} and \name{Brendan Pawlowski} give $K$-theory formulas
 for orthogonal and symplectic orbit closures \cite{MarbergPawlowski2020}.
@@ -76,11 +100,11 @@ $Q$-functions \cite{Marberg2025x}.
 % Related Rust:
 % sym-poly/sym/examples/k_schur_pq_site_example.rs
 \begin{example*}[A $Q$-to-$P$ expansion]
-In the notation of \cite[Thm.~1.1]{ChiuMarberg2024}, the coefficient of
-$\schurKP_\lambda$ in $\schurKQ_\mu$ is obtained by summing over \hyperref[strictPartition]{strict
-partitions} $\lambda \supseteq \mu$ with $\ell(\lambda)=\ell(\mu)$ such that
+To expand $\schurKQ_\mu$ in the $\schurKP$ basis, we sum over
+\hyperref[strictPartition]{strict partitions} $\lambda \supseteq \mu$ with $\ell(\lambda)=\ell(\mu)$ such that
 the shifted skew diagram $\lambda/\mu$ has at most one box in each row.
-The coefficient is
+By \cite[Thm.~1.1]{ChiuMarberg2024}, the coefficient of
+$\schurKP_\lambda$ is
 \[
   2^{\ell(\mu)}(-1)^{\operatorname{col}(\lambda/\mu)}
   \left(-\frac{\beta}{2}\right)^{|\lambda/\mu|},
@@ -88,23 +112,20 @@ The coefficient is
 where $\operatorname{col}(\lambda/\mu)$ is the number of occupied shifted
 columns.  For $\mu=(3,2)$, the only strict partitions which contribute are
 $(3,2)$, $(4,2)$, and $(4,3)$, so
-\[
-  \schurKQ_{(3,2)}
-  =4\schurKP_{(3,2)}
-   +2\beta\schurKP_{(4,2)}
-   -\beta^2\schurKP_{(4,3)}.
-\]
+\begin{align*}
+ \schurKQ_{(3,2)}
+ &=4\schurKP_{(3,2)}+2\beta\schurKP_{(4,2)}\\
+ &\quad-\beta^2\schurKP_{(4,3)}.
+\end{align*}
 The negative term occurs because the two boxes of the shifted skew diagram
-$(4,3)/(3,2)$ lie in the same shifted column.  In contrast, every part of
-$(4,2)$ differs from the next by at least two, and the same rule gives only
-nonnegative $\beta$-coefficients:
-\[
-  \schurKQ_{(4,2)}
-  =4\schurKP_{(4,2)}
-   +2\beta\schurKP_{(4,3)}
-   +2\beta\schurKP_{(5,2)}
-   +\beta^2\schurKP_{(5,3)}.
-\]
+$(4,3)/(3,2)$ lie in the same shifted column.  The parts of $(4,2)$ differ by
+two, so adding a box to each row puts the boxes in distinct columns.
+All coefficients are nonnegative in this case,
+\begin{align*}
+ \schurKQ_{(4,2)}
+ &=4\schurKP_{(4,2)}+2\beta\schurKP_{(4,3)}\\
+ &\quad+2\beta\schurKP_{(5,2)}+\beta^2\schurKP_{(5,3)}.
+\end{align*}
 \end{example*}
 
 \subsection[schurKPQProps]{Properties}
@@ -114,11 +135,13 @@ and $\schurKQ_{\lambda}(\xvec)$ can be found in \cite{HamakerKeilthyPatriasWebst
 
 \name{Takahiko Nobukawa} and \name{Tatsushi Shimazaki} compute special values
 of skew $K$-theoretic Schur $P$- and $Q$-functions
-\cite{NobukawaShimazaki2024x}.  For strict partitions $\lambda \supset \mu$,
-their main evaluation gives
-$\schurKP_{\lambda/\mu}(\beta,\dotsc,\beta\mid -\beta^{-1})
-= \schurKQ_{\lambda/\mu}(\beta,\dotsc,\beta\mid -\beta^{-1})
-= \beta^{|\lambda/\mu|}$ in their notation.  The proof uses sign-reversing
+\cite{NobukawaShimazaki2024x}. Their evaluation assumes a nonempty
+set of $P$-tableaux of the strict skew shape $\lambda/\mu$ in the
+chosen alphabet. Set every variable to the same invertible value $u$
+and the deformation parameter $\beta$ to $-u^{-1}$. Both the $P$
+and $Q$ evaluations equal $u^{|\lambda/\mu|}$. In the
+\hyperref[schurKPQOneCell]{one-box example}, the $Q$ sum is
+$2u-u=u$. The proof uses sign-reversing
 involutions on shifted set-valued tableaux and implies oddness results for the
 corresponding tableau counts.
 

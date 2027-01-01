@@ -1,5 +1,5 @@
 \metatitle{P-Grothendieck polynomials}
-\metadescription{An introduction to P-Grothendieck polynomials, their definition via shifted set-valued tableaux, and their relation to weak P-Grothendieck polynomials and Schur-P positivity.}
+\metadescription{Weak P-Grothendieck functions from shifted multiset tableaux, their diagonal weights and Schur-P positivity.}
 
 
 
@@ -17,12 +17,13 @@
   PositiveIn & schurP | Hawkes2023 | scope=weak P-Grothendieck polynomials \\
 \end{polydata}
 
-The $P$-Grothendieck polynomials are symmetric, non-homogeneous symmetric
-functions attached to \hyperref[strictPartition]{strict partitions}.  In \cite{Hawkes2023},
-\name{Graham Hawkes} introduces weak $P$-Grothendieck polynomials, which play
-the same role for \hyperref[schurP]{Schur $P$ functions} as
-\hyperref[grothendieckDualStable]{dual stable Grothendieck polynomials} play
-for \hyperref[schurFunction]{Schur functions}.  The combinatorial model uses \defin{shifted multiset
+In \cite{Hawkes2023}, \name{Graham Hawkes} deforms
+\hyperref[schurP]{Schur $P$ functions} using
+\hyperref[strictPartition]{strict partitions} as shapes. His weak
+$P$-Grothendieck functions are formal power series, even with finitely
+many variables, because entries can repeat within a box. This is the
+shifted analogue of the multiset model for weak stable Grothendieck
+functions. The combinatorial model uses \defin{shifted multiset
 tableaux}: shifted tableaux whose boxes contain nonempty multisets in the
 alphabet $1'\lt 1\lt 2'\lt 2\lt \dotsb$, with primed entries appearing with
 multiplicity at most one in each box and with shifted row and column
@@ -47,27 +48,44 @@ The combinatorial definition is
   \sum_{P\in \mathrm{SMT}_0(\mu)}
   \tvec^{\mathrm{dw}(P)}\xvec^{\mathrm{wt}(P)},
 \]
-where $\mathrm{wt}(P)$ counts the values in $P$, ignoring primes, and
-$\mathrm{dw}(P)$ records how many extra entries lie on each shifted diagonal;
-see \cite[Thm.~4.17]{Hawkes2023}.
+where $\mathrm{wt}(P)$ counts the values in $P$, ignoring primes.
+Number the shifted diagonals from left to right by
+$\mu_1,\mu_1-1,\dotsc,1$. Each entry beyond the first in a box of
+diagonal $j$ contributes one factor $t_j$ to the diagonal weight
+$\mathrm{dw}(P)$ \cite[Thm.~4.17]{Hawkes2023}. Setting all $t_j=1$
+gives the unrefined weak series. Setting all $t_j=0$ keeps one entry
+per box and gives $\schurP_\mu$.
+
+\begin{example}
+\label{weakPFirstBox}
+For shape $(1)$ in the one-variable alphabet $x$, the smallest
+entry must be unprimed. The box can therefore contain any positive
+number of copies of $1$, contributing $t_1^{a-1}x^a$ for $a$ copies.
+The sum is
+\[
+\grothendieckPDual_{(1)}(x;t_1)=\frac{x}{1-t_1x}.
+\]
+At $t_1=0$ this is $P_{(1)}(x)=x$. At $t_1=1$ it is the infinite
+series $x+x^2+\dotsb$. For the
+\hyperref[schurKPQOneCell]{set-valued \(P\)-function}, the same
+alphabet allows only one copy of $1$.
+\end{example}
 
 \begin{example*}[Shifted multiset tableaux for $\mu=21$]
 % Related Rust: sym-poly/sym/src/p_grothendieck.rs and
 % sym-poly/sym/examples/p_grothendieck_site_example.rs
 Consider Hawkes's $t$-deformation for $\mu=21$ in two variables
-$x_1,x_2$.  The first three homogeneous pieces are
+$x_1,x_2$. As a coefficient check, the filling with one $1$ in
+each top-row box and one $2$ below the right-hand box contributes
+$x_1^2x_2$. An extra unprimed $1$ in either top-row box changes this
+to $t_2x_1^3x_2$ in the left box or $t_1x_1^3x_2$ in the right box.
+Write $u=x_1+x_2$ and $v=x_1x_2$. Denote the degree-$d$ part of
+$\grothendieckPDual_{21}$ in $x_1,x_2$ by $B_d$. The first three
+nonzero terms are
 \begin{align*}
-\left[\deg_{\xvec}=3\right]\grothendieckPDual_{21}
-&= x_1^2x_2+x_1x_2^2, \\
-\left[\deg_{\xvec}=4\right]\grothendieckPDual_{21}
-&= (t_1+t_2)
-\left(x_1^3x_2+2x_1^2x_2^2+x_1x_2^3\right), \\
-\left[\deg_{\xvec}=5\right]\grothendieckPDual_{21}
-&= (t_1^2+t_2^2)
-\left(x_1^4x_2+2x_1^3x_2^2+2x_1^2x_2^3+x_1x_2^4\right) \\
-&\quad
-+ t_1t_2
-\left(x_1^4x_2+3x_1^3x_2^2+3x_1^2x_2^3+x_1x_2^4\right).
+ B_3&=vu,\\
+ B_4&=(t_1+t_2)vu^2,\\
+ B_5&=(t_1^2+t_2^2)vu(u^2-v)+t_1t_2vu^3.
 \end{align*}
 The degree-four part comes from the eight tableaux in $\mathrm{SMT}_0(21)$
 with exactly one extra entry beyond the three boxes of the shifted shape.
@@ -79,24 +97,22 @@ Suppose $\mu$ is a strict partition with $m$ parts.
 The \defin{weak symmetric $P$-Grothendieck polynomial} $\grothendieckPDual_\mu(\xvec)$
 in $n \geq m$ variables is defined as
 \[
-\grothendieckPDual_\mu(\xvec) =
-\prod_{i\lt j} (x_i-x_j)^{-1}
-\sum_{\sigma \in \symS_n / \symS_{n-m}}
-\sign(\sigma)
-\left(
-\prod_{i=1}^m
-\left(
-\frac{x_{\sigma_i}}{1-x_{\sigma_i}}
-\right)^{\mu_i}
-\right)
-\left(
-\prod_{i \lt j, i \leq m}
-x_{\sigma_i} + x_{\sigma_j}
-\right)
-\left(
-\prod_{m \lt i \lt j}
-x_{\sigma_i} - x_{\sigma_j}
-\right).
+\begin{aligned}
+V(\xvec)\grothendieckPDual_\mu(\xvec)
+ &=\sum_{\sigma\in\symS_n/\symS_{n-m}}\sign(\sigma)\,
+    A_\sigma B_\sigma,\\
+A_\sigma
+ &=\prod_{i=1}^m
+   \left(\frac{x_{\sigma_i}}{1-x_{\sigma_i}}\right)^{\mu_i},\\
+V(\xvec)&=\prod_{i<j}(x_i-x_j).
+\end{aligned}
+\]
+The remaining factor is
+\[
+ B_\sigma=\prod_{\substack{i<j\\i\leq m}}(x_{\sigma_i}+x_{\sigma_j})
+   \prod_{m<i<j}(x_{\sigma_i}-x_{\sigma_j}).
 \]
 Here, $\symS_n / \symS_{n-m}$ is the set of permutations in $\symS_n$
-with no descent after position $m$.
+with no descent after position $m$. In one variable and shape $(1)$,
+both products in $B_\sigma$ and the Vandermonde are empty, leaving
+the factor $x/(1-x)$ from the \hyperref[weakPFirstBox]{one-box sum}.

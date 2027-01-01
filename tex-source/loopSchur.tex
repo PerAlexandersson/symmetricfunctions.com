@@ -14,12 +14,14 @@
   Symbol   & $\schurS^{(r)}_{\lambda/\mu}(\xvec)$ \\
   Keywords & murnaghan-nakayama, fillings, jacobi-trudi\\
   Category & Schur \\
-  SpecializesTo & schurS | LamPylyavskyy2012 | map=r=1 \\
+  SpecializesTo & schurS | LamPylyavskyy2012 | map=n=1; scope=empty inner shape \\
 \end{polydata}
 
 
-The loop \hyperref[schurFunction]{Schur functions} were introduced in \cite{Lam2010,LamPylyavskyy2012}.
-To define them, we first need to define loop symmetric functions.
+The loop \hyperref[schurFunction]{Schur functions} of
+\cite{Lam2010,LamPylyavskyy2012} use ordinary semistandard tableaux.
+Each box has a color determined by its position, so its label and its
+color together select the variable in the weight.
 
 \subsection[loopSymmetricFunctions]{Loop symmetric functions}
 
@@ -34,15 +36,18 @@ and the \defin{loop homogeneous symmetric functions}
 are defined as
 \[
 \elementaryE_{k}^{(r)}(\xvec) \coloneqq \sum_{1\leq i_1 \lt i_2 \lt \dotsc \lt i_k \leq m}
-x_{i_1}^{(r)} x_{i_2}^{(r+1)} \dotsb x_{i_k}^{(r+k-1)}
+\prod_{a=1}^k x_{i_a}^{(r+a-1)},
 \]
 \[
 \completeH_{k}^{(r)}(\xvec) \coloneqq \sum_{1\leq i_1 \leq i_2 \leq \dotsc \leq i_k \leq m}
-x_{i_1}^{(r)} x_{i_2}^{(r-1)} \dotsb x_{i_k}^{(r-k+1)}
+\prod_{a=1}^k x_{i_a}^{(r-a+1)},
 \]
 where the upper indices are taken modulo $n$.
 The superscript is commonly referred to as the \defin{color}.
-Note that for $n=1$, we recover the usual symmetric functions.
+When $n=1$, there is only one color and the formulas are the usual
+elementary and complete homogeneous functions. For any $n$, we
+obtain the same specialization by identifying $x_i^{(r)}=x_i$
+for every color $r$.
 
 The loop elementary symmetric functions generate a ring ---
 this is the ring of loop symmetric functions, $LSym_n$.
@@ -63,7 +68,8 @@ The difference is in how the color indices progress.
 
 Given a square $(i,j)$, (row, column) in a (skew) \hyperref[youngDiagram]{Young diagram},
 define its content as $c(i,j)\coloneqq i-j$ mod $n$.
-If $T \in \SSYT(\lambda/\mu)$, let 
+For a \hyperref[semistandardYoungTableau]{semistandard tableau} $T$
+of shape $\lambda/\mu$ with labels in $[m]$, let
 \[
 \mathrm{wt}_r(T) \coloneqq
 \prod_{(i,j)\in \lambda/\mu} x_{T(i,j)}^{(r+c(i,j))}.
@@ -75,11 +81,18 @@ The \defin{loop Schur polynomial} is then defined as
 \]
 
 \begin{example}
-For $\lambda=(3,2)$, $n=3$ and $m=2$, we have 
-that
+\label{loopSchurColorExample}
+Take $\lambda=(3,2)$, three colors, and two labels. Since columns
+increase strictly, the two full columns each have a $1$ above a $2$.
+The remaining box can contain either label. With $r=2$, the colors
+in the top row are $2,1,3$, using $3$ for the residue $0$.
+The two fillings therefore give
 \[
-\schurS^{(2)}_{(3,2)}(x_1,x_2) = x_1^{(2)}x_1^{(1)}x_1^{(3)}x_2^{(3)}x_2^{(2)} + 
-x_1^{(2)}x_1^{(1)}x_2^{(3)}x_2^{(3)}x_2^{(2)}.
+\begin{aligned}
+\schurS^{(2)}_{(3,2)}
+ &= x_1^{(2)}x_1^{(1)}x_2^{(3)}x_2^{(2)}
+ \bigl(x_1^{(3)}+x_2^{(3)}\bigr).
+\end{aligned}
 \]
 The two tableaux are
 \begin{figure}
@@ -92,7 +105,8 @@ The two tableaux are
 2^{(3)} & 2^{(2)}
 \end{ytableau}
 \end{figure}
-where the superscripts indicate the colors.
+The superscripts indicate the colors. Identifying the colors gives
+$x_1^2x_2^2(x_1+x_2)=\schurS_{32}(x_1,x_2)$.
 \end{example}
 
 \begin{problem}
@@ -104,21 +118,22 @@ It is an open problem, see \cite{Lam2010}, to find an appropriate Schur-like bas
 
 \subsection[schurLoopWeylFormula]{Alternant quotient identity}
 
-As with the Schur polynomials, we can express loop Schur functions
-as a ratio of alternants. 
-Define the following $m\times m$-matrix:
+For a vector $\alpha$ of $m$ nonnegative integers, define the
+$m\times m$ matrix $A_\alpha^{(r)}$ by
 \[
-(A_\alpha^{(r)})_{ij} \coloneqq t_{j,m} (x_m^{(r+m-1)} x_m^{(r+m-2)}
-\dotsb x_m^{(r+m-\alpha_i)})
+ (A_\alpha^{(r)})_{ij}=t_{j,m}\left(
+ \prod_{a=1}^{\alpha_i}x_m^{(r+m-a)}\right).
 \]
-where $t_{j,m}$ is a certain transposition under a birational $S_m$-action
-on $\setQ( x_i^{(j)})$, see \cite{Frieden2020} for details.
+Here $t_{j,m}$ acts by the transposition of $j$ and $m$ in the
+birational $\symS_m$-action on $\setQ(x_i^{(r)})$ of
+\cite{Frieden2020}, with $t_{m,m}$ the identity.
 
 Then
 \[
 \schurS^{(r)}_{\lambda} = \frac{\left| A_{\lambda+\delta}^{(r)}  \right|}{ \left| A_{\delta}^{(r)}  \right| }
 \]
-where $\delta = (m-1,m-2,\dotsc,1,0)$.
+where $\lambda$ has at most $m$ parts, padded with zeros, and
+$\delta = (m-1,m-2,\dotsc,1,0)$.
 
 This also appears in \cite{Lam2010}, but as pointed out in 
 \cite{Frieden2020}, there is a typo in Lam's notes.
@@ -127,13 +142,17 @@ The idea of the proof is attributed to \name{Greg Anderson}.
 
 \subsection[schurLoopJacobiTrudi]{Jacobi--Trudi identity}
 
-In \cite{LamPylyavskyy2012}, it is proved that
-\[
-\schurS^{(r)}_{\lambda/\mu} = 
-\det\left( \completeH_{\lambda_i - \mu_j - i+j}^{(r-\mu_j+j-1)} \right)
-=
-\det\left( \elementaryE_{\lambda'_i - \mu'_j - i+j}^{(r-\mu'_j-j+1)} \right).
-\]
+The two determinant formulas of \cite{LamPylyavskyy2012} are
+\begin{align*}
+ \schurS^{(r)}_{\lambda/\mu}
+ &=\det\left(\completeH_{\lambda_i-\mu_j-i+j}^{(r-\mu_j+j-1)}\right)\\
+ &=\det\left(\elementaryE_{\lambda'_i-\mu'_j-i+j}^{(r+\mu'_j-j+1)}\right).
+\end{align*}
+Use subscript $0$ for the constant $1$ and negative subscripts for zero.
+The second determinant uses the starting color of each column. The first
+box of column $j$ lies in row $\mu'_j+1$, giving color $r+\mu'_j-j+1$
+\cite[Thm.~2.4]{Frieden2020}. For instance, for $\lambda=(1,1)$ and
+$\mu=(1)$ the sole box is $(2,1)$, giving $\elementaryE_1^{(r+1)}$.
 These identities generalize the classical 
 \hyperref[schurJacobiTrudi]{Jacobi--Trudi identities}
 for Schur polynomials.
@@ -154,13 +173,14 @@ Define the loop power-sum symmetric functions as
 Let $\lambda$ be a partition with at most $m$ parts and $k\geq 1$.
 Then
 \[
-\powerSum_k(x_1,\dotsc,x_m) \schurS^{(r)}_{\lambda}(x_1,\dotsc,x_m)
+\powerSum_k\schurS^{(r)}_{\lambda}
 =
 \sum (-1)^{\mathrm{ht}(\mu/\lambda)}
-\schurS^{(r)}_{\mu}(x_1,\dotsc,x_m)
+\schurS^{(r)}_{\mu},
 \]
 where the sum is over all partitions $\mu$ with at most $m$
-parts, such that $\mu/\lambda$ is a ribbon of size $kn$.
+parts for which $\mu/\lambda$ is a ribbon of size $kn$. Its height
+is the number of rows it meets minus one.
 \end{theorem}
 For notation and terminology, see 
 \hyperref[schurMurnaghanNakayama]{the Murnaghan--Nakayama rule for Schur functions}.

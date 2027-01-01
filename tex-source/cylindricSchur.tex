@@ -18,10 +18,11 @@ Schur-positivity,toric Schur polynomials,affine Schur functions}
   Contains & schurSkew | Postnikov2005 | scope=degree zero \\
 \end{polydata}
 
-The family of (skew) cylindric Schur functions was introduced by
-\name{Alexander Postnikov} in \cite{Postnikov2005}.
-This is motivated by the fact that the coefficients in the Schur expansion
-of such cylindric Schur functions are given by 3-point
+\name{Alexander Postnikov} introduced cylindric skew
+\hyperref[schurFunction]{Schur functions} in \cite{Postnikov2005}.
+Periodicity identifies boxes along a fixed translation. The
+\hyperref[schurToric]{toric specialization} uses a finite alphabet
+on this same shape. Its Schur coefficients are the three-point
 \hyperref[gromovWittenInvariant]{Gromov--Witten invariants} of the
 \hyperref[grassmannian]{Grassmannian}.
 See also \cite{McNamara2006} for an introduction to this family of symmetric
@@ -38,8 +39,8 @@ The cylindric Schur functions are a subset of
 \subsection[cylindricSchurDefinition]{Definition}
 
 A \defin{cylindric shape}\label{cylindricShape} $\lambda$ is an infinite
-lattice path in $\setZ^2$, invariant under shifts by $(n-m,m)$, where
-$m \in [1,n-1]$.
+boundary path invariant under shifting $n-m$ columns to the right
+and $m$ rows up, where $1\leq m<n$.
 Let $C^{n,m}$ be the set of such paths.
 Suppose $\lambda,\mu \in C^{n,m}$ and $\mu$ always lies weakly to the left of
 $\lambda$.
@@ -82,13 +83,13 @@ saturation and polynomiality of stretched cylindric Kostka coefficients
 
 
 \begin{example*}[Two cylindric semistandard tableaux]
+\label{cylindricTableauPeriodExample}
 In the following examples, $n=7$, $m=3$.
 This implies invariance when shifting $3$ steps up and $4$ steps to the right.
-We show two cylindric semistandard tableaux, of two different shapes,
-where exactly one representative of each orbit of boxes under the shift action
-has been assigned an integer.
-Note that the second example shows that the \hyperref[schurSkew]{skew Schur
-functions} are a proper subset of cylindric Schur functions.
+Each orbit of boxes has one numbered representative. A cross marks
+a translated copy carrying the same entry. For example, the two
+rightmost crosses in the highest numbered row of the first tableau
+are copies of the $3$ and $5$ in the bottom row.
 
 \begin{figure}
 \begin{ytableau}
@@ -111,14 +112,18 @@ functions} are a proper subset of cylindric Schur functions.
 \end{figure}
 
 The first tableau has weight $(3,3,2,1,1)$ and the second one $(2,3,1,1)$.
-The Schur expansion of the first shape gives
+The Schur expansion of the first shape has negative coefficients, so
+this function lies outside the family of ordinary
+\hyperref[schurSkew]{skew Schur functions}:
 \[
-\schurCylindric_{\lambda/\mu} = \schurS_{433} +
-\schurS_{4321} -
-\schurS_{33211} +
-\schurS_{2221111} -
-\schurS_{211111111}.
+\begin{aligned}
+\schurCylindric_{\lambda/\mu}
+ &= \schurS_{433}+\schurS_{4321}-\schurS_{33211}\\
+ &\quad +\schurS_{2221111}-\schurS_{211111111}.
+\end{aligned}
 \]
+The \hyperref[cylindricToricThreeVariables]{three-variable calculation}
+below uses this same shape.
 \end{example*}
 
 \name{Alexander Postnikov} uses the notation $\lambda/d/\mu$ to describe a
@@ -129,9 +134,14 @@ Draw the outline of the partition $\lambda$ in the plane, shifted $d$ steps
 right and $d$ steps down, then draw the outline of $\mu$ without shift, and
 extend both outlines periodically.
 
-In the example above, the first shape can be described as $(6,3,3)/1/(6,3,1)$
-and the second shape is just $(4,4,4)/0/(3,2,0)$, so that when $d=0$
-the shape is a regular \hyperref[skewShapeDefinition]{skew shape}.
+For $\lambda,\mu$ inside the $m$-row, $(n-m)$-column rectangle, the
+number of boxes per period is $|\lambda|-|\mu|+dn$. In the first
+example above, take the three rows starting with the highest numbered
+row. Their outer endpoints are $(7,4,4)$ and the inner boundary is
+$(3,1,1)$. Shifting the outer boundary back one step up and left
+gives $\lambda=(3,3,2)$, so the shape is $(3,3,2)/1/(3,1,1)$ with
+$8-5+7=10$ boxes per period. The second shape is
+$(4,4,4)/0/(3,2,0)$, an ordinary \hyperref[skewShapeDefinition]{skew shape}.
 
 \name{Peter McNamara}'s running example \cite[p.~12]{McNamara2006}
 illustrates another way to read off this notation.  For a cylindric shape on the
@@ -147,10 +157,9 @@ to \hyperref[rootSystem]{root systems} and the \hyperref[bruhatOrder]{Bruhat ord
 see \cite{NakadaSuzukiToyosawa2023x}.
 
 
-Every cylindric Schur polynomial can be obtained as a
-\hyperref[schurAffineSkew]{skew affine Schur function}.
-This implies, in particular, that the support of the monomials in a skew \hyperref[schurFunction]{Schur
-function} forms an \hyperref[MConvexity]{$M$-convex set}.
+The monomial support of a cylindric skew Schur polynomial is an
+\hyperref[MConvexity]{$M$-convex set}, by the corresponding result
+for affine Stanley symmetric polynomials \cite{WangZhangZhang2024x}.
 
 Note that cylindric Schur polynomials are not in general special cases of
 \hyperref[pPartitionDefinition]{$(P,w)$-partitions}; see
@@ -199,16 +208,14 @@ $D = L_1 \cup \dotsb \cup L_s \cup F$, where we stop when $F$ is a loop ribbon
 or the boxes along the inner boundary of $F$ do not form a loop ribbon.
 Then $D$ is a \defin{stacked ribbon}\label{cylindricStackedRibbon} if $F$ is a
 ribbon; it is \emph{pure} if $F$ is a loop ribbon and \emph{non-pure}
-otherwise.  The height and width of a stacked ribbon are
+otherwise. Its height is
 \[
- \mathrm{ht}(D) \coloneqq (m+1)s + \mathrm{ht}(F),
- \qquad
- \mathrm{wd}(D) \coloneqq
- \begin{cases}
-  \text{number of columns of the cylinder occupied by } D & \text{if $D$ is pure,}\\
-  1 & \text{if $D$ is non-pure.}
- \end{cases}
+ \mathrm{ht}(D)=(m+1)s+\mathrm{ht}(F).
 \]
+For a pure stacked ribbon, $\mathrm{wd}(D)$ counts the columns of the
+cylinder occupied by $D$. For a non-pure stacked ribbon we set
+$\mathrm{wd}(D)=1$.
+
 A \defin{cylindric ribbon tableau}\label{cylindricRibbonTableau} of shape $D$
 and content $\nu=(\nu_1,\dotsc,\nu_r)$ is a filling of $D$ in which, for each
 $j$, the boxes with entries at most $j$ form a cylindric shape with the same
@@ -218,13 +225,17 @@ tableaux.
 
 \begin{theorem}[Alexandersson--Kantarcı Oğuz {\cite[Thm.~16]{AlexanderssonOguz2023x}}]
 \label{cylindricMurnaghanNakayamaRule}
-For every cylindric skew shape $D$,
+For a cylindric skew shape $D$ and a partition $\nu$ of its size,
+give each tableau $f\in\mathrm{RT}(D,\nu)$ weight
 \[
-\schurCylindric_D(\xvec) = \sum_{\nu} \frac{\powerSum_\nu(\xvec)}{z_\nu}
-\sum_{f \in \mathrm{RT}(D,\nu)} \prod_{j=1}^{\length(\nu)}
-(-1)^{\mathrm{ht}(f_j)} \, \mathrm{wd}(f_j),
+ w(f)=\prod_{j=1}^{\length(\nu)}
+ (-1)^{\mathrm{ht}(f_j)} \, \mathrm{wd}(f_j).
 \]
-where $\nu$ ranges over partitions.
+Then
+\[
+ \schurCylindric_D(\xvec)=\sum_{\nu}\frac{\powerSum_\nu(\xvec)}{z_\nu}
+ \sum_{f\in\mathrm{RT}(D,\nu)}w(f).
+\]
 \end{theorem}
 
 When $D$ is an ordinary skew shape, no loop ribbons occur and the theorem is
@@ -278,15 +289,14 @@ form a $3$-ribbon of height $1$.
 \end{ytableau}
 \end{figure}
 There are no tableaux of content $(2,2,1)$ or $(2,1,1,1)$, and four of
-content $(1^5)$, namely the standard cylindric tableaux.  Hence
-\[
-\schurCylindric_D(\xvec) =
-- \frac{\powerSum_{5}(\xvec)}{z_{5}}
-+ 2\frac{\powerSum_{41}(\xvec)}{z_{41}}
-- 2\frac{\powerSum_{311}(\xvec)}{z_{311}}
-+ 4\frac{\powerSum_{11111}(\xvec)}{z_{11111}}
-= \monomial_{221}(\xvec) + 2\monomial_{2111}(\xvec) + 4\monomial_{11111}(\xvec).
-\]
+content $(1^5)$, namely the standard cylindric tableaux. Hence
+\begin{align*}
+ \schurCylindric_D
+ &=-\frac{\powerSum_{5}}{z_{5}}+2\frac{\powerSum_{41}}{z_{41}}
+ -2\frac{\powerSum_{311}}{z_{311}}\\
+ &\quad+4\frac{\powerSum_{11111}}{z_{11111}}\\
+ &=\monomial_{221}+2\monomial_{2111}+4\monomial_{11111}.
+\end{align*}
 This is \cite[Ex.~17]{AlexanderssonOguz2023x}, redrawn in English notation.
 \end{example*}
 
@@ -345,36 +355,56 @@ for the Grassmannian on cylindric shapes, see
 
 A shape $\lambda/\mu \in C^{n,m}$ is called \defin{toric}\label{toricShape} if
 every column contains at most $m$ boxes.
-Cylindric Schur functions indexed by such shapes
-are referred to as \defin{toric Schur polynomials}\label{toricSchurPolynomial}.
-All the usual \hyperref[skewShapeDefinition]{skew shapes} are toric.
+An ordinary skew shape inside the $m$-row, $(n-m)$-column rectangle
+is toric with shift $d=0$.
 
-The specialization
+Write $X_m=(x_1,\dotsc,x_m)$ and $D=\lambda/d/\mu$. Setting all
+variables after $x_m$ to zero gives
 \[
-\schurCylindric_{\lambda/d/\mu}(\xvec)(x_1,\dotsc,x_m) \coloneqq
-\schurCylindric_{\lambda/d/\mu}(x_1,\dotsc,x_m,0,\dotsc)
+ \schurCylindric_D(X_m)=\schurCylindric_D(x_1,\dotsc,x_m,0,\dotsc).
 \]
-is nonzero if and only if the shape $\lambda/d/\mu$ is toric.
-These polynomials, in a finite set of variables,
-are referred to as \hyperref[toricSchurPolynomial]{toric Schur polynomials}.
+This specialization is nonzero precisely when $D$ is toric
+\cite{Postnikov2005}. Indeed, a strictly increasing column with more
+than $m$ boxes cannot be filled with labels from $[m]$. For a toric
+shape we call the specialization a
+\defin{toric Schur polynomial}\label{toricSchurPolynomial}.
 
+\begin{example}
+\label{cylindricToricThreeVariables}
+Return to the first \hyperref[cylindricTableauPeriodExample]{periodic
+tableau}, with $m=3$. In the cut with row endpoints $(7,4,4)$, the
+three-box columns $2$, $3$, and $4$ force labels $1,2,3$ in order.
+The copies across the period force labels $3,3$ in columns $6,7$ of
+the top row. These constraints leave only the top-row box in column
+$5$ free. Any of the three labels fits between its neighbors $1$
+and $3$. For $D=(3,3,2)/1/(3,1,1)$ the three fillings give
+\[
+\schurCylindric_D(X_3)
+ =(x_1x_2x_3)^3(x_1+x_2+x_3).
+\]
+This is also $\schurS_{433}(x_1,x_2,x_3)$. In the displayed
+infinite-alphabet expansion, all the other Schur terms have more
+than three parts and vanish in this specialization.
+\end{example}
 
 
 \subsection[toricSchurIntoSchur]{Schur expansion}
 
 Postnikov proves that when $\lambda/d/\mu$ is a toric shape in $C^{n,m}$
-the coefficients $C_{\mu,\nu}^{\lambda,d}$ in the Schur expansion
+the coefficients $C_{\mu,\nu}^{\lambda,d}$ in the expansion of the
+\hyperref[toricSchurPolynomial]{toric Schur polynomial}
 \[
-\schurCylindric_{\lambda/d/\mu}(x_1,\dotsc,x_m) =
-\sum_\nu C_{\mu,\nu}^{\lambda,d} \schurS_\nu(x_1,\dotsc,x_m)
+\schurCylindric_{\lambda/d/\mu}(X_m) =
+\sum_{\nu\subseteq (n-m)^m}
+C_{\mu,\nu}^{\lambda,d} \schurS_\nu(X_m)
 \]
 are non-negative integers given by certain
 \defin{Gromov--Witten invariants}\label{gromovWittenInvariant}.
 
 
 \begin{problem}[Postnikov, \cite{Postnikov2005}]
-It is an open problem to find a (positive) combinatorial rule for $C_{\mu,\nu}^{\lambda,d}$.
-Note that such a rule would generalize the classical
+Find a positive combinatorial rule for $C_{\mu,\nu}^{\lambda,d}$.
+Such a rule would generalize the classical
 \hyperref[littlewoodRichardsonCoefficient]{Littlewood--Richardson rule}.
 \end{problem}
 
@@ -390,15 +420,15 @@ see \cite[Cor.~1.4]{Korff2009x}.
 
 Another formula uses an alternating sum of regular
 \hyperref[littlewoodRichardsonCoefficient]{Littlewood--Richardson
-coefficients}; see
+coefficients}, see
 \cite[Eq.~(21)]{BertramCiocanFontanineFulton1999}.
 They show that for $\lambda, \mu,\nu \subseteq \ell \times k$,
 $|\lambda|+|\mu| = |\nu|+mn$,
-\[
-C_{\lambda,\mu}^{\nu,m}
-= \sum_{\rho} \sign(\rho/\nu) c^{\rho}_{\lambda,\mu}, \qquad
-\sign(\rho/\nu) \coloneqq \prod_{j} (-1)^{k-\mathrm{width}(r_j)},
-\]
+\begin{align*}
+ C_{\lambda,\mu}^{\nu,m}
+ &=\sum_{\rho}\sign(\rho/\nu)c^{\rho}_{\lambda,\mu},\\
+ \sign(\rho/\nu)&=\prod_j(-1)^{k-\mathrm{width}(r_j)},
+\end{align*}
 where the sum is over all diagrams $\rho$ obtained from
 $\nu$ by adding $m$ ribbons, each ribbon $r_j$ containing $n$ boxes and
 starting from the first row.
