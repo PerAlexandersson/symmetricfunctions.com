@@ -172,8 +172,9 @@ end
 
 -- ===== Bibliography labels and DOI links ===================================
 
-local bib_ok, bib_out = run("REFS_JSON=tests/fixtures/bibliography.json " ..
-    "BIBTEX_JSON=tests/fixtures/bibtex-entries.json lua -e " .. shell_quote([[
+local fixture_bibliography = "REFS_JSON=tests/fixtures/bibliography.json " ..
+    "BIBTEX_JSON=tests/fixtures/bibtex-entries.json "
+local bib_ok, bib_out = run(fixture_bibliography .. "lua -e " .. shell_quote([[
 local bib = dofile("bibhandler.lua")
 for _, key in ipairs({ "BrandenA", "BrandenB", "Bjorner", "Many" }) do
   print("base " .. key .. "=" .. tostring(bib.get_bibliography_label(key)))
@@ -212,17 +213,59 @@ if render_ok or not contains(render_out, "id 'same' occurs 2 times") then
   fail("duplicate id was not rejected:\n" .. render_out)
 end
 
--- ===== Merge: relations need a bibliography key ============================
+-- ===== Merge: relation and family bibliography keys ========================
 
-local merge_ok, merge_out, merge_json = gather(polydata("  Contains & safeFamily \\\\"))
-if not merge_ok then fail("gather failed for the merge fixture:\n" .. merge_out) end
-local outputs = {}
+local outputs = { "TEMP_DIR=" .. shell_quote(scratch), "WWW_DIR=" .. shell_quote(scratch) }
 for _, name in ipairs({ "LABELS_JSON", "POLYDATA_JSON", "TODOS_JSON", "SITEMAP_XML",
     "RELATION_GRAPH_HTML", "RELATION_GRAPH_JSON" }) do
   outputs[#outputs + 1] = name .. "=" .. shell_quote(scratch .. "/out-" .. name:lower())
 end
-local merged_ok, merged_out = run(table.concat(outputs, " ") .. " WWW_DIR=" ..
-    shell_quote(scratch) .. " lua merge_meta.lua " .. shell_quote(merge_json))
-if merged_ok or not contains(merged_out, "has no bibliography key") then
-  fail("relation without a bibliography key was accepted:\n" .. merged_out)
+local merge_command = fixture_bibliography .. table.concat(outputs, " ") .. " lua merge_meta.lua "
+
+for _, case in ipairs({
+  { rows = [[  Bib & BrandenA \\]] },
+  { rows = [[  Bib & BrandenA ,   BrandenB \\]] },
+  { rows = [[  Basis & ? \\]] },
+  { rows = [[  Bib & BrandenA, BrandenTypo \\]],
+    error = "Bib field has unknown bibliography key 'BrandenTypo'" },
+  { rows = [[  Bib & BrandenA, , BrandenB \\]],
+    error = "Bib field has an empty bibliography key" },
+  { rows = [[  Contains & safeFamily \\]],
+    error = "relation #1 has no bibliography key" },
+}) do
+  local gather_ok, gather_out, merge_json = gather(polydata(case.rows))
+  if not gather_ok then fail("gather failed for the merge fixture:\n" .. gather_out) end
+  local merged_ok, merged_out = run(merge_command .. shell_quote(merge_json))
+  if case.error then
+    local page_id = merge_json:match("([^/]+)%.json$")
+    local diagnostic = "Polydata 'safeFamily' on page '" .. page_id .. "' " .. case.error
+    if merged_ok or not contains(merged_out, diagnostic) then
+      fail("expected merge error '" .. diagnostic .. "':\n" .. merged_out)
+    end
+  elseif not merged_ok then
+    fail("valid family metadata rejected (" .. case.rows .. "):\n" .. merged_out)
+  end
 end
+
+-- ===== Render: family basis status =========================================
+
+local basis_ok, basis_out = run(fixture_bibliography .. "lua -e " .. shell_quote([[
+local render_table = dofile("polydata_to_html.lua").render_polynomial_table
+for _, case in ipairs({
+  { value = true, status = "true" },
+  { value = " YES ", status = "true" },
+  { value = 1, status = "true" },
+  { value = false, status = "false" },
+  { value = " No ", status = "false" },
+  { value = 0, status = "false" },
+  { value = "?", status = "unknown" },
+  { value = " Unknown ", status = "unknown" },
+  { status = "unknown" },
+}) do
+  local html = render_table({ safeFamily = { Basis = case.value } })
+  local actual = html:match('data%-basis="([^"]*)"')
+  assert(actual == case.status,
+    ("Basis %s rendered as %s, expected %s"):format(tostring(case.value), tostring(actual), case.status))
+end
+]]))
+if not basis_ok then fail("family basis status fixture failed:\n" .. basis_out) end

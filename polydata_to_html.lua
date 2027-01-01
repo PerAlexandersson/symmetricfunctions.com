@@ -15,11 +15,11 @@ local family_href = relation_registry.family_href
 -- Helpers
 ----------------------------------------------------------------------
 
-local function normalize_boolean(value)
-  if value == true then return true end
-  if value == false or value == nil then return false end
+local function normalize_basis(value)
   local text = trim(tostring(value)):lower()
-  return text == "yes" or text == "true" or text == "1"
+  if text == "yes" or text == "true" or text == "1" then return "true" end
+  if text == "no" or text == "false" or text == "0" then return "false" end
+  return "unknown"
 end
 
 local function normalize_rating(value)
@@ -141,7 +141,7 @@ end
 local function render_row(key, entry, families, labels)
   local name     = entry.Name or key
   local space    = entry.Space or ""
-  local is_basis = normalize_boolean(entry.Basis)
+  local basis    = normalize_basis(entry.Basis)
   local category = entry.Category or ""
   local year     = entry.Year or ""
   local rating   = normalize_rating(entry.Rating)
@@ -157,7 +157,7 @@ local function render_row(key, entry, families, labels)
     html_escape(category),
     html_escape(tostring(year)),
     html_escape(tostring(rating)),
-    is_basis and "true" or "false",
+    basis,
     html_escape(relation_text(entry.Relations)),
     pct
   )

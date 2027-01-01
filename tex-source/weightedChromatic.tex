@@ -1,4 +1,3 @@
-
 \metatitle{Extended chromatic symmetric functions}
 \metadescription{Extended chromatic symmetric functions and connections with Tutte symmetric functions.}
 
@@ -7,25 +6,14 @@
 
 
 \begin{polydata}{extendedChromatic}
-  Name   & Extended chromatic symmetric functions \\
-  Space  & Sym \\
-  Basis  & False \\
-  Rating & 2 \\
-  Bib    & CrewSpirkl2019 \\
-  Year   & 2019 \\
-\end{polydata}
-
-\begin{polydata}{completeMultipartite}
-  Name     & Complete multipartite basis \\
+  Name     & Extended chromatic symmetric functions \\
   Space    & Sym \\
-  Basis    & True \\
-  Rating   & 1 \\
-  Bib      & CrewSpirkl2020x \\
-  Year     & 2021 \\
-  Symbol   & $r_\lambda$ \\
-  Category & Other \\
+  Basis    & False \\
+  Rating   & 2 \\
+  Bib      & CrewSpirkl2019x \\
+  Year     & 2019 \\
+  Symbol   & $\chrom_{(G,w)}(\xvec)$ \\
 \end{polydata}
-
 
 \name{Logan Crew} and \name{Sophie Spirkl} \cite[Sec.~3]{CrewSpirkl2019x}
 extend the \hyperref[chromaticSymmetricFunction]{chromatic symmetric
@@ -37,7 +25,11 @@ color variable and sum over proper colorings,
   \chrom_{(G,w)}(\xvec)
   =\sum_{\kappa\text{ proper}}\prod_{v\in V(G)}x_{\kappa(v)}^{w(v)}.
 \]
-Taking all weights equal to \(1\) gives \(\chrom_G\).
+Taking all weights equal to \(1\) gives \(\chrom_G\). On complete
+multipartite graphs these unweighted functions give the
+\hyperref[completeMultipartite]{complete multipartite basis}.
+
+\subsection[weightedChromaticDeletion]{Deletion and contraction}
 
 For an edge \(e=uv\), a proper coloring of \(G\setminus e\) either gives
 distinct colors to \(u,v\) or gives them a common color. The first case
@@ -76,12 +68,25 @@ Crew--Spirkl invariant and gives a deletion--contraction long exact sequence
 lifting the deletion--contraction relation for vertex-weighted \hyperref[chromaticSymmetricFunction]{chromatic
 symmetric functions}.
 
-In \cite{CrewSpirkl2020x}, the authors examine a new basis, the
-\defin{complete multipartite basis}, whose elements are chromatic symmetric
-functions of complete multipartite graphs.  They give combinatorial
-interpretations for the change-of-basis coefficients with the monomial basis,
-and for chromatic and Tutte symmetric functions expanded in this basis.
-More explicitly, if $G_\lambda$ is the complete multipartite graph with
+\subsection[completeMultipartite]{The complete multipartite basis}
+
+\begin{polydata}{completeMultipartite}
+  Name     & Complete multipartite basis \\
+  Space    & Sym \\
+  Basis    & True \\
+  Rating   & 1 \\
+  Bib      & CrewSpirkl2020x \\
+  Year     & 2021 \\
+  Symbol   & $r_\lambda$ \\
+  Category & Other \\
+\end{polydata}
+
+Crew and Spirkl study the \defin{complete multipartite basis}
+\cite{CrewSpirkl2020x}. They give combinatorial interpretations of the
+transition coefficients between this basis and the monomial basis, and
+of the coefficients of chromatic and Tutte symmetric functions in this basis.
+
+If $G_\lambda$ is the complete multipartite graph with
 stable-set sizes $\lambda$, then
 \[
   r_\lambda \coloneqq X_{G_\lambda}.
@@ -109,6 +114,8 @@ In degree $3$, direct enumeration of \hyperref[properColoring]{proper colorings}
 These triangular expansions are the first instances of the fact that the
 $r_\lambda$ form a basis.
 \end{example*}
+
+\subsection[weightedChromaticExtensions]{Ascents and related graph invariants}
 
 With an ascent weight \(q\), deleting an oriented edge can change the
 weights of proper colorings with distinct endpoint colors. Crew and

@@ -462,6 +462,30 @@ local function validate_basis(poly_id, page_id, value)
   return false
 end
 
+local function validate_family_bib(poly_id, page_id, value)
+  if type(value) ~= "string" then
+    print_error("Polydata '%s' on page '%s' has malformed Bib data",
+                poly_id, page_id)
+    return false
+  end
+
+  local is_valid = true
+  -- Keep empty items so a missing key in a supplied list is diagnosed.
+  for item in (value .. ","):gmatch("(.-),") do
+    local ref = trim(item)
+    if ref == "" then
+      print_error("Polydata '%s' on page '%s' Bib field has an empty bibliography key in '%s'",
+                  poly_id, page_id, value)
+      is_valid = false
+    elseif not bibhandler.get_bibliography_label(ref) then
+      print_error("Polydata '%s' on page '%s' Bib field has unknown bibliography key '%s'",
+                  poly_id, page_id, ref)
+      is_valid = false
+    end
+  end
+  return is_valid
+end
+
 --- Validates that polydata entries have required fields and matching labels.
 -- @param data SiteData Site data to validate
 -- @return boolean True if all validation passes
@@ -494,6 +518,11 @@ local function validate_polydata(data)
 
     if poly_entry.Basis ~= nil
         and not validate_basis(poly_id, page_id, poly_entry.Basis) then
+      is_valid = false
+    end
+
+    if poly_entry.Bib ~= nil
+        and not validate_family_bib(poly_id, page_id, poly_entry.Bib) then
       is_valid = false
     end
 
