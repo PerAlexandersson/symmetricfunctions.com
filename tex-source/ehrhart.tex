@@ -112,15 +112,11 @@ collection of pieces, then cancels those pieces.
 Ehrhart and magic positivity, coefficient properties of $h^*$-polynomials,
 and lattice-geometric properties \cite[Table~1]{Liu2026EhrhartOperations}.
 
-Integral dilation preserves several of these properties.  If $P$ is a
-$d$-dimensional lattice polytope and $r$ is a positive integer, then
-
+For a $d$-dimensional lattice polytope $P$ and a positive integer $r$,
+we have $E_{rP}(n)=E_P(rn)$. To find the numerator of the Ehrhart
+series, put $A_r(z)=1+z+\dotsb+z^{r-1}$. Then
 \[
-  E_{rP}(n)=E_P(rn),
-  \qquad
-  h^*_{rP}(t)
-  =\sum_{n\geq 0}[z^{rn}]
-  \left((1+z+\dotsb+z^{r-1})^{d+1}h^*_P(z)\right)t^n.
+  h^*_{rP}(t)=\sum_{n\geq0} [z^{rn}]\bigl(A_r(z)^{d+1}h^*_P(z)\bigr)t^n.
 \]
 
 Thus dilation preserves Ehrhart positivity.  It also preserves magic
@@ -182,12 +178,9 @@ This gives the elementary inequality
 \]
 
 There are also less immediate inequalities.  \name{Takayuki Hibi} proved
-\cite{Hibi1994LowerBound} that
+\cite{Hibi1994LowerBound} that for $1\leq i\leq d-1$,
 \[
-  h^*_{d-1}+h^*_{d-2}+\dotsb+h^*_{d-i}
-  \leq
-  h^*_2+h^*_3+\dotsb+h^*_{i+1},
-  \qquad 1\leq i\leq d-1.
+  \sum_{j=1}^i h^*_{d-j} \leq \sum_{j=1}^i h^*_{j+1}.
 \]
 If \(P\) has an interior lattice point, equivalently \(h^*_d>0\), then Hibi
 also proved
@@ -195,41 +188,29 @@ also proved
   h^*_1\leq h^*_i,\qquad 1\leq i\leq d-1.
 \]
 Another family, due to \name{Richard P. Stanley}
-\cite{Stanley1991HilbertFunction}, says that if \(s=\deg h^*_P(t)\), then
+\cite{Stanley1991HilbertFunction}, compares the two ends of the vector.
+For $s=\deg h^*_P(t)$ and $0\leq i\leq s$,
 \[
-  h^*_0+h^*_1+\dotsb+h^*_i
-  \leq
-  h^*_s+h^*_{s-1}+\dotsb+h^*_{s-i},
-  \qquad 0\leq i\leq s.
+  \sum_{j=0}^i h^*_j \leq \sum_{j=0}^i h^*_{s-j}.
 \]
 
-The two-dimensional case has a particularly concrete form.  Scott's theorem
-\cite{Scott1976ConvexLatticePolygons} characterizes the possible
-\(h^*\)-polynomials \(1+h^*_1t+h^*_2t^2\) of lattice polygons by the
-following alternatives:
-\[
-  h^*_2=0,\qquad
-  h^*_2\leq h^*_1\leq 3h^*_2+3,\qquad
-  \text{or}\qquad (h^*_1,h^*_2)=(7,1).
-\]
+Scott's theorem \cite{Scott1976ConvexLatticePolygons} characterizes the
+$h^*$-polynomials $1+h^*_1t+h^*_2t^2$ of lattice polygons. The possible
+pairs of non-negative integers $(h^*_1,h^*_2)$ are those satisfying
+at least one of the following conditions.
+\begin{itemize}
+\item $h^*_2=0$.
+\item $h^*_2\leq h^*_1\leq 3h^*_2+3$.
+\item $(h^*_1,h^*_2)=(7,1)$.
+\end{itemize}
 \name{Jaron Treutlein} extended the necessary part of this statement to
 lattice polytopes of degree at most two \cite{Treutlein2010DegreeTwo}.
 
 Finally, \name{Gabriele Balletti} and \name{Akihiro Higashitani}
 \cite{BallettiHigashitani2018Universal} proved a universal version of Scott's
-inequality.  If \(P\) is any lattice polytope, in any
-dimension and of any degree, and
-\[
-  h^*_P(t)=1+h^*_1t+h^*_2t^2+\dotsb
-  \qquad\text{satisfies}\qquad h^*_3=0,
-\]
-then one of the following holds:
-\[
-  h^*_2=0,\qquad
-  h^*_1\leq 3h^*_2+3,\qquad
-  \text{or}\qquad (h^*_1,h^*_2)=(7,1).
-\]
-The hypothesis \(h^*_3=0\) is essential: their paper gives a
+inequality. For any lattice polytope with $h^*_3=0$ and $h^*_2>0$,
+we have $h^*_1\leq 3h^*_2+3$ or $(h^*_1,h^*_2)=(7,1)$.
+The hypothesis $h^*_3=0$ is essential. Their paper gives a
 five-dimensional example with \(h^*_P(t)=1+8t+t^2+8t^3\), which violates
 Scott's inequality once the \(h^*_3\)-term is present.  Stapledon's work
 \cite{Stapledon2009Inequalities,Stapledon2016Additive} gives further
@@ -317,7 +298,10 @@ Let \(P\) be the fence \(z_1<z_2<z_3>z_4\).  For the labelling
 \(\operatorname{bl}_P(\sigma)=3\).  The only labellings with a single block are
 \((3,1,2,4)\) and \((3,2,1,4)\).  Summing over all \(24\) labellings gives
 \[
-  24\,\Omega_P(t)=3t^4+10t^3+9t^2+2t=t(t+1)(t+2)(3t+1),
+  \begin{aligned}
+    24\,\Omega_P(t)&=3t^4+10t^3+9t^2+2t\\
+                   &=t(t+1)(t+2)(3t+1),
+  \end{aligned}
 \]
 and
 \(E_{\mathcal O(P)}(t)=\tfrac18t^4+\tfrac{11}{12}t^3+\tfrac{19}{8}t^2+\tfrac{31}{12}t+1\).
@@ -357,9 +341,12 @@ of these \(\nu\): the empty poset, one element, a two-element chain (twice),
 the three-element poset with a unique minimum, and the three-element poset
 with a unique maximum.  Hence
 \[
-  E_{\Delta_{2,4}}(t)
-  =1+t+2\binom{t+1}{2}+2\cdot\frac{t(t+1)(2t+1)}{6}
-  =\frac23t^3+2t^2+\frac73t+1.
+  \begin{aligned}
+    E_{\Delta_{2,4}}(t)
+    &=1+t+2\binom{t+1}{2}\\
+    &\quad{}+2\cdot\frac{t(t+1)(2t+1)}{6}\\
+    &=\frac23t^3+2t^2+\frac73t+1.
+  \end{aligned}
 \]
 \end{example}
 % Checked: lattice-point counts of t*Delta_{2,4} and of all connected skew
@@ -432,10 +419,42 @@ of $t^{n-4}$ is negative for all sufficiently large $a$
 \cite[Thm.~3.5 and Cor.~4.16]{CaicedoJuhnkePoullot2025x}.
 
 \name{Peter Graham} gives a counterexample to Solus's conjecture that
-base-$r$ simplices are Ehrhart positive. The base-$14$ simplex
-$\operatorname{conv}\{e_1,\dotsc,e_5,-13(1,14,14^2,14^3,14^4)\}$ has
-linear Ehrhart coefficient $-268/15$. The preprint reports a Lean
+base-$r$ simplices are Ehrhart positive. Put $v=(1,14,14^2,14^3,14^4)$.
+The base-$14$ simplex
+\[
+ P=\operatorname{conv}\{e_1,\dotsc,e_5,-13v\}
+\]
+has linear Ehrhart coefficient $-268/15$. The preprint reports a Lean
 verification \cite{Graham2026BaseSimplexHexagon}.
+
+\begin{proof*}[Computing the linear coefficient]
+\label{ehrhartBaseFourteen}
+Lift each vertex to height one. In the half-open fundamental
+parallelepiped of these six vectors, write $s\in[0,1)$ for the
+coefficient of $(-13v,1)$. For the first five coordinates to be
+integers, the coefficient of $(e_i,1)$ must be the fractional part
+of $13v_i s$. The height is therefore
+\[
+  (1+13\textstyle\sum_i v_i)s-\sum_i\lfloor13v_i s\rfloor.
+\]
+Since $1+13\sum_i v_i=14^5$, the integral heights correspond exactly
+to $s=k/14^5$ for $0\leq k<14^5$. Count each such $k$ at height
+\[
+  k-\sum_{j=1}^5\left\lfloor\frac{13k}{14^j}\right\rfloor.
+\]
+These counts are the $h^*$-coefficients, since adding non-negative
+integer multiples of the six lifted vertices supplies the denominator
+$(1-t)^6$ of the Ehrhart series. In order of increasing height we get
+\[
+\begin{aligned}
+ h^*_0&=1,      &h^*_3&=278187,\\
+ h^*_1&=8567,   &h^*_4&=114478,\\
+ h^*_2&=130403, &h^*_5&=6188.
+\end{aligned}
+\]
+Extracting the coefficient of $n$ from
+$\sum_{j=0}^5 h^*_j\binom{n+5-j}{5}$ gives $-268/15$.
+\end{proof*}
 
 \name{Luis Ferroni} and \name{Daniel McGinnis} prove Ehrhart positivity for
 \(\{x\in[0,c_1]\times\dotsb\times[0,c_n]:x_1+\dotsb+x_n=k\}\),
