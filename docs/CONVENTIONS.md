@@ -285,6 +285,13 @@ variables on the page. Put the deformation parameter last. For the Cauchy
 summands the order is $x_1,x_2,y_1,y_2,q_1$. Both drivers compare the sum
 of all six products with the longest-element polynomial.
 
+For the tableau series in `ssyt`, $r$ is the alphabet size and $n$ is
+the stretch factor. In the first series use $r=m+1$ and exponent $m$.
+In the second fix $r=3$ and start with the empty shape at $n=0$.
+Rust enumerates flagged fillings and takes differences. Mathematica
+specializes the skew Schur function and uses Jacobi–Trudi for stretching.
+Check the repeated $h^*$-polynomial in `conjSkewSchurHStar` as well.
+
 For posets the exponent in $W$ counts internal descents. Divide
 the Mathematica package's `PEulerianPolynomial` by its variable before
 comparing values. For ordinal sums and disjoint unions the Rust check

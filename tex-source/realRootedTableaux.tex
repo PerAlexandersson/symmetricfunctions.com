@@ -8,7 +8,7 @@
 We study the zeros of two kinds of tableau polynomials. For
 \hyperref[standardYoungTableau]{standard Young tableaux}, the variable
 counts \hyperref[sytDescentRealRooted]{descents}. We use
-\hyperref[interlacingPolynomials]{interlacing} to compare descent
+\hyperref[interleavesPolynomial]{interleaving} to compare descent
 polynomials on straight shapes that differ by one box. For semistandard
 tableaux we stretch the shape with the alphabet fixed. The resulting
 \hyperref[schurEhrhartRealRooted]{Schur Ehrhart polynomial} and its
@@ -24,11 +24,22 @@ Suppose \(L(m)\) is a polynomial of degree \(d\), and define the numerator
 \[
   \sum_{m\geq 0} L(m)t^m = \frac{H(t)}{(1-t)^{d+1}}.
 \]
-Brenti's Worpitzky-transform criterion \cite[Thm.~4.6.1]{Brenti1989} gives
-conditions on the zeros of \(L(m)\) under which \(H(t)\) has only real
-roots. In the straight-shape examples below, \(L(m)\) factors into
-linear terms and the descent or \(h^*\)-polynomial is the numerator
-\(H(t)\).
+Suppose that $L$ has positive leading coefficient and only real zeros,
+with smallest zero $a$ and largest zero $b$. If every integer in
+\[
+ [a,-1]\cup[0,b]
+\]
+is a zero of $L$, then $H$ has only real nonpositive zeros
+\cite[Thms.~4.4.1 and 2.3.3]{Brenti1988Thesis}.
+An interval whose left endpoint exceeds its right endpoint is empty.
+If $L$ is constant, then $H=L$.
+
+The interval condition matters. For example, $L(m)=m+2$ has a
+negative root, but $L(-1)=1$ and $H(t)=2-t$ has a positive root.
+Brenti's characterization of
+\hyperref[polyaFrequencySequenceDefinition]{Pólya frequency sequences}
+\cite[Thm.~4.6.1]{Brenti1988Thesis} concerns the zeros of $H$.
+The sufficient condition above lets us work directly with the zeros of $L$.
 
 \subsection[sytDescentRealRooted]{Descent polynomials of standard Young tableaux}
 
@@ -48,16 +59,20 @@ First, \cite[Eq. (7.96)]{StanleyEC2} gives the identity
   = \frac{W_\lambda(z)}{(1-z)^{n+1}},
 \]
 which identifies $W_\lambda(z)$ as the numerator of the rational generating
-function for the shifted column-strict \hyperref[orderPolynomial]{order polynomial}
-$m \mapsto \schurS_\lambda(1^{m+1})$.
+function for the shifted count
+$m \mapsto \schurS_\lambda(1^{m+1})$ of
+\hyperref[pPartition]{$P$-partitions} with the column-strict labeling.
 Second, the hook-content formula gives
 \[
   \schurS_\lambda(1^{m+1})
   = \prod_{u \in \lambda} \frac{m+1+c(u)}{h(u)},
 \]
 where $c(u)$ is the content and $h(u)$ the \hyperref[hookLength]{hook length} of cell $u$.
-Brenti's theorem for column-strict labeled Ferrers posets applies to this
-order polynomial and gives real-rootedness of $W_\lambda(t)$.
+The first row and first column supply all integer contents from
+$1-\ell(\lambda)$ to $\lambda_1-1$. Thus the zeros of the product
+include every integer from $-\lambda_1$ to $\ell(\lambda)-2$.
+This verifies \hyperref[brentiEhrhartCriterion]{Brenti's criterion}
+for $W_\lambda$. The empty tableau gives $W_{\varnothing}=1$.
 
 The two tableaux of shape $(2,2)$ have \hyperref[descentSet]{descent sets}
 $\{2\}$ and $\{1,3\}$, so $W_{(2,2)}(t)=t+t^2$. We can recover this
@@ -77,10 +92,30 @@ Thus
   \end{aligned}
 \]
 
-By \name{Petter Brändén}'s theorem on column-strict Ferrers posets,
-if we add one box to $\lambda$ to obtain $\lambda^+$, then $W_\lambda(t)$
-\hyperref[interlacingPolynomials]{interlaces} $W_{\lambda^+}(t)$
-\cite[Thm.~16 in the preprint]{Branden2004operators}.
+If we add one box to $\lambda$ to obtain $\lambda^+$, then $W_\lambda$
+\hyperref[interleavesPolynomial]{interleaves} $W_{\lambda^+}$.
+\name{Petter Brändén} proves this for the
+\hyperref[posetSeriesParallelEulerian]{surjection polynomials}
+of column-strict labeled Ferrers posets
+\cite[Thm.~17]{Branden2004operators}.
+
+To see the direction for descent polynomials, suppose $n\geq1$.
+For the column-strict labeling we have
+\[
+ E_\lambda(x)=x(1+x)^{n-1}W_\lambda\bigl(x/(1+x)\bigr).
+\]
+Each descent ends below the first row. Filling the columns from
+top to bottom, starting at the left, attains the bound
+$\deg W_\lambda=n-\lambda_1$. Thus $E_\lambda$ has $\lambda_1-1$
+zeros at $-1$. Remove the common factors at $-1$ and one common
+factor $x$ from the two $E$-polynomials. If we added a box to the
+first row, $E_{\lambda^+}$ has one more zero at $-1$. Removing it
+leaves the smaller shape first in the alternating list of zeros.
+Otherwise the larger shape supplies both ends. The increasing map
+$x\mapsto x/(1+x)$ on $(-1,0]$ preserves these orders.
+
+For example, $W_{(2,2)}=t+t^2$ and $W_{(3,2)}=2t+3t^2$ have equal
+degree. Their zeros occur in the order $-1\lt-2/3\lt0=0$.
 For $\lambda=(n,n)$, $W_\lambda(t)$ is the peak-counting
 \hyperref[realRootedCatalan]{Narayana polynomial} $P_n(t)$, whose
 coefficients form the Narayana triangle \oeis{A001263}.
@@ -98,14 +133,34 @@ as conjectured by \name{Robert A. Sulanke}.
 
 
 \begin{remark*}[Skew shapes]
+\label{skewAlphabetZeros}
 For a skew shape $\lambda/\mu$ with $n$ boxes we still have
 \[
   \sum_{m\geq 0} \schurS_{\lambda/\mu}(1^{m+1})\,z^m
   =\frac{W_{\lambda/\mu}(z)}{(1-z)^{n+1}}.
 \]
-The shifted order polynomial $m \mapsto \schurS_{\lambda/\mu}(1^{m+1})$
-can have nonreal zeros, so Brenti's column-strict Ferrers-poset theorem
-does not apply in general.
+The order polynomial can have nonreal zeros even when the numerator
+is real-rooted. For example, take $\lambda/\mu=(5,3)/(2)$ and let
+$F(r)=\schurS_{(5,3)/(2)}(1^r)$. The
+\hyperref[skewJacobiTrudi]{Jacobi--Trudi identity} gives
+\begin{align*}
+ F(r)&=\completeH_3(1^r)^2-\completeH_6(1^r)\\
+ &=\binom{r+2}{3}^2-\binom{r+5}{6}\\
+ &=\binom{r+2}{4}\frac{19r^2+67r+60}{30}.
+\end{align*}
+The quadratic has discriminant $-71$.
+% Related Rust: sym-poly/multipoly/src/flagged_schur.rs, flagged_skew_tableaux.
+% See tests/examples/ssyt.rs for the numerator calculation.
+To find the numerator, multiply the series for $F(m+1)$ by $(1-z)^7$.
+The values at $r=1,\dotsc,7$ are
+\[
+ 0,9,72,316,1015,2674,6132.
+\]
+Since $F$ has degree six, these seven terms suffice. We obtain
+\[
+ W_{(5,3)/(2)}(z)=9z+9z^2+z^3.
+\]
+After removing the factor $z$, the quadratic has discriminant $45$.
 \end{remark*}
 
 \begin{example*}[Nonreal zeros for a two-row skew shape]
@@ -142,7 +197,8 @@ See \hyperref[conjSYTNaturalDescents]{the open problems page}.
 
 \begin{example*}[Ehrhart polynomials from Schur functions]
 
-Let $k=\ell(\lambda)$ be the number of parts of $\lambda$. Write
+Fix $k\geq\ell(\lambda)$ and pad $\lambda$ with zeros to length $k$.
+Write
 $P_\lambda(n)=|\SSYT(n\lambda,k)|$ for the number of semistandard
 Young tableaux of shape $n\lambda$ with entries in $\{1,\dotsc,k\}$.
 By the Weyl character formula,
@@ -152,13 +208,27 @@ By the Weyl character formula,
 \]
 If $\lambda_i=\lambda_j$, the factor is $1$. Every other factor is
 linear in $n$ with a negative root, so $P_\lambda(n)$ is real-rooted.
-By \hyperref[brentiEhrhartCriterion]{Brenti's Ehrhart criterion}, this implies
-that the corresponding $h^*$-polynomial is also real-rooted.
+To apply \hyperref[brentiEhrhartCriterion]{Brenti's criterion}, we
+still need to check the integers between the smallest root and $-1$.
+
+Let $s$ be a positive integer such that some root is at most $-s$.
+Put $a_i=i+s\lambda_i$. By the product formula, some $i\lt j$ with
+$\lambda_i\gt\lambda_j$ satisfy $a_i\leq a_j$.
+On each block of equal parts the $a_i$ form an interval of consecutive
+integers in increasing order. At a block boundary we have
+$a_{i+1}-a_i\leq 1-s\leq0$. If all the intervals were disjoint, each
+block would therefore lie strictly below the preceding block, contrary
+to $a_i\leq a_j$ for our chosen pair. Thus two blocks share a value.
+The corresponding factor vanishes at $-s$.
+
+It follows that the $h^*$-polynomial has only real zeros. If all $k$
+parts are equal, the count and its numerator are both $1$.
 The polynomial $P_\lambda(n)$ is the Ehrhart polynomial of the
 \hyperref[gtpatterns]{Gelfand--Tsetlin polytope} associated with $\lambda$ and $k$.
 
-The interlacing result for $W_\lambda$ above concerns the descent
-variable. It does not extend to the stretching variable $n$ here.
+The interleaving result for $W_\lambda$ above concerns the descent
+variable. It need not hold for the stretching polynomials when the
+alphabet size varies with the shape.
 For example, $(3,2,1)$ covers $(3,2)$ in Young's lattice, but with
 $k=\ell(\lambda)$ the product gives
 \[
@@ -167,17 +237,25 @@ $k=\ell(\lambda)$ the product gives
     P_{321}(n)&=(n+1)^3.
   \end{aligned}
 \]
-The degrees differ by two.
+The degrees differ by two. Even if we keep $k=3$ fixed, interleaving
+fails. For $(3,2,0)$ the product becomes
+\[
+ P_{320}(n)=\frac{(n+1)(3n+2)(2n+1)}{2}.
+\]
+It has just one root at $-1$, whereas all three roots of $P_{321}$
+equal $-1$. Neither polynomial alternates left of the other.
 
 For skew shapes the count $|\SSYT(n\lambda/n\mu,k)|$ can have nonreal
 zeros. For $\lambda=(3,2)$, $\mu=(1)$ and $k=3$, it is
 \[
   \frac{1}{4}(n+1)^2(7n^2+10n+4).
 \]
+Its $h^*$-polynomial is $1+16t+22t^2+3t^3$.
 
 For skew shapes admitting a filling, \name{Elias Badalov} gives proofs of real-rootedness
 of the corresponding $h^*$-polynomials for $k=3,4$
 \cite[Thms.~1 and 11]{Badalov2026SkewSchur}. See the
 \hyperref[conjSkewSchurHStar]{general conjecture}.
-For non-skew shapes, this is proved by \name{Francesco Brenti} \cite{Brenti1989}.
+The argument above for straight shapes uses the criterion of
+\name{Francesco Brenti} \cite{Brenti1989}.
 \end{example*}

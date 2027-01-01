@@ -8,7 +8,7 @@ import sys
 import unittest
 
 from check_examples import EXAMPLES, compare, indexed, parse, run
-from examples import coefficients, deformations, dyck, nonsymmetric, posets, rows, schur, statistics, tableaux
+from examples import coefficients, deformations, dyck, nonsymmetric, posets, rows, schur, ssyt, statistics, tableaux
 
 
 class PrintedExamples(unittest.TestCase):
@@ -192,6 +192,25 @@ class DeformationExamples(unittest.TestCase):
         pages[0] = pages[0].replace(r"[\monomial_{322}]\hallLittlewoodP", r"\hallLittlewoodP")
         with self.assertRaisesRegex(ValueError, "hall example"):
             deformations.extract(*pages)
+
+
+class TableauSeries(unittest.TestCase):
+    def test_change_in_alphabet_or_stretch(self):
+        fixture = parse((EXAMPLES / "ssyt.json").read_text())
+        pages = [(Path(os.environ["WWW_DIR"]) / page).read_text()
+                 for page in [fixture["page"], *fixture["related"]]]
+        for i, old, new in [(0, "2t+3t^2", "3t+2t^2"),
+                            (0, "9z+9z^2", "9z+8z^2"),
+                            (0, "19r^2+67r", "19r^2+68r"),
+                            (0, "7n^2+10n", "7n^2+11n"),
+                            (1, "1+16t+22t^2", "1+16t+21t^2")]:
+            with self.subTest(page=i, term=old):
+                changed = pages.copy()
+                self.assertIn(old, changed[i])
+                changed[i] = changed[i].replace(old, new)
+                with self.assertRaises(ValueError):
+                    actual = ssyt.extract(*changed)
+                    compare({"printed": actual, "reviewed": fixture["cases"]}, fixture)
 
 
 class PosetExamples(unittest.TestCase):
