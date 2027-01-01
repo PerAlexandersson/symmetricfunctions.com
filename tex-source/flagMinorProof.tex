@@ -98,8 +98,8 @@ of $X$. We prove this description \hyperref[flagMinorColumns]{below}.
 
 To test the rank condition on $T$, we move the letters in $R$ to the
 end of the alphabet, preserving the relative order within each of the
-two groups. We move the selected letters one at a time, from largest
-to smallest. At each adjacent switch, interchange
+two groups. We call the letters in $R$ selected and move them one at a
+time, from largest to smallest. At each adjacent switch, interchange
 the two letters in every column containing both, then sort each row in the
 new order. This is the \hyperref[benderKnuth]{Bender--Knuth involution}
 \cite{BenderKnuth1972} if we relabel the letters by their ranks.
@@ -221,9 +221,10 @@ $-\Delta_3\Delta_{12}$, so the lines are distinct and intersect in zero.
 \subsection[flagMinorRecursion]{Counting the sequences without switching}
 
 To prove the leading tableau theorem, we first give a recurrence for
-the maximum number of disjoint sequences. The same recurrence bounds the order
-of every polynomial with leading monomial $M_T$. We then use paths to
-construct enough linearly independent polynomials attaining the bound.
+the maximum number of disjoint sequences in the tableau test. The same
+recurrence bounds the order of every polynomial with leading monomial
+$M_T$. We then use paths to construct a product attaining the bound
+for each allowed leading monomial in the initial interval case.
 
 Let $L_h(v)$ be the number of entries at most $v$ in row $h$ of $T$,
 with missing rows empty. These numbers form the
@@ -676,9 +677,11 @@ record the largest $i$ for which the column starts with $[r_i]$ and the
 final height $p$ of its path. Omit columns with no such $i$.
 
 Count these pairs in a matrix $B$ with rows in \emph{decreasing} order
-of $i$ and columns in increasing order of $p$. Its northwest sums are
-$c_{[r_j],q}(T)\ge e_{j,q}$, the latter being the northwest sums of
-$D=(a_{i,p})$. Both sums vanish when $q\lt r_j$.
+of $i$ and columns in increasing order of $p$. The northwest sum
+through row $j$ and column $q$ counts all paths starting with $[r_j]$
+and ending at height at most $q$. It equals $c_{[r_j],q}(T)$ and is at
+least the corresponding northwest sum $e_{j,q}$ of $D=(a_{i,p})$.
+Both sums vanish when $q\lt r_j$.
 As we pass from $B$ to $D$ by the lemma, we keep a separate path for
 each unit. Deleting a unit frees its path. Moving a unit down or to the
 right weakens one requirement, so we can keep its path.

@@ -43,7 +43,8 @@ works for the \hyperref[boundedDepthTableaux]{major index on two-row skew tablea
 
 \subsection[boundedDepthAction]{The action}
 
-Match each one to the nearest still available zero on its left.
+Read from left to right and match each one to the nearest unused zero
+on its left, if there is one.
 On a Dyck path, number the ones from $1$ to $n$. The ones matched to
 the same run of zeroes form a block of a non-crossing partition.
 Conversely, insert $|B|$ zeroes immediately before the least member of
@@ -143,7 +144,8 @@ peak. If the record has period $d$, the chosen cut thus rotates with
 it for $d$ readings starting at $H_0$.
 
 Finally match the active letters from the last cut and
-\emph{change the first unmatched zero to a one}. Read all $2n$
+\emph{change the first unmatched zero to a one}. In the unmatched
+subword this changes $1^a0^a$ to $1^{a+1}0^{a-1}$. Read all $2n$
 positions in their original order to get $F(w)$.
 
 \begin{example}
@@ -193,8 +195,9 @@ peaks. Inserting $01$ into a gap precludes a peak at either end of
 the inserted pair. Thus reinserting one round at a time restores
 exactly the peaks marked in that round.
 
-The survivors have two more ones than zeroes. From the final cut
-change the last unmatched one to zero, obtaining a balanced word of
+Read the survivors from the final cut. They have two more ones than
+zeroes, so we undo the final change by turning the last unmatched one
+back to zero. This gives a balanced word of
 positive depth. Now reinsert the pairs in reverse order of the rounds.
 The preceding record gives the incoming cut. The first marked peak
 that is ordinary from this cut is precisely the one used in step one,

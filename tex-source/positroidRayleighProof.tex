@@ -35,8 +35,9 @@ columns $10,11,12$ in rows $1,2,3,4$. Conversely, match the occupied columns fro
 right to left with the nonempty rows from top to bottom. The two
 bounds suffice since column $9$ meets every row.
 
-Let $N_{ij}$ count the bases with indicators $i,j$. Summing over
-$h=|B\cap Q|$ gives
+Let $N_{ij}$ count the bases with indicators $i,j$. If $h=|B\cap Q|$,
+then $|B\cap S|=6-i-j-h$. The two basis bounds give
+$2-j\le h\le 3-i$, so
 \[
  N_{ij}=\sum_{h=2-j}^{3-i}\binom4h\binom6{6-i-j-h},
  \qquad (N_{ij})_{i,j=0}^1=\begin{pmatrix}170&240\\120&170\end{pmatrix}.
@@ -138,9 +139,10 @@ Make a graph on the cuts, identifying $0$ and $n$. Join $u,v$ whenever
 Along each edge the two values have the same strict sign. Hence the
 component of $|J|$ omits $n-|I|$.
 
-Negate $D$ on this component. Within a component the absolute difference
-is unchanged. Between components even the sum of absolute values satisfies
-the rank bound. The new prefix counts
+Negate $D$ on the component of $|J|$. For two cuts within the same
+component the absolute difference is unchanged. For cuts in different
+components, even the sum of their absolute values satisfies the rank
+bound. The new prefix counts
 $(m([t])\pm D(t))/2$ remain integral with unchanged endpoints. Each step
 is at most one by the singleton rank bound and at least zero by the bound
 on its complement. Thus we obtain two bases by the
