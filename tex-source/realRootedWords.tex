@@ -931,10 +931,16 @@ analogous statement is \hyperref[conjLongCycleExcedances]{also true}.
 
 For $k\geq 1$, let $\symS_n^{(k)}$ denote the permutations in $\symS_n$
 all of whose cycles have length at least $k$.  Thus $\symS_n^{(1)}=\symS_n$
-and $\symS_n^{(2)}$ is the set of derangements.  Define
+and $\symS_n^{(2)}$ is the set of derangements. We count an
+\hyperref[permutationExcedanceSet]{excedance} at each position $i$ with $\pi_i>i$.
+For comparison, a \hyperref[descentSet]{descent} at $i$ requires
+$i<n$ and $\pi_i>\pi_{i+1}$. Define
 \[
   E_{n,k}(t)\coloneqq\sum_{\pi\in\symS_n^{(k)}}t^{\exc(\pi)}.
 \]
+
+The empty permutation gives $E_{0,k}=1$. We have $E_{n,k}=0$ for
+$0<n<k$, since even one cycle would require at least $k$ letters.
 
 \begin{theorem}[Zuo; ProgramComputer, 2026, \cite{ProgramComputer2026LongCycleExcedances}]
 \label{conjLongCycleExcedances}
@@ -1011,19 +1017,29 @@ all of whose cycles have length at least $k$, and let
 \[
   D_{n,k}(t)\coloneqq\sum_{\pi\in\symS_n^{(k)}}t^{\des(\pi)}.
 \]
-Thus $D_{n,1}=A_n$ is the \hyperref[eulerianPolynomial]{Eulerian
-polynomial} and $D_{n,2}=D_n^{\des}$ counts derangements.
+As for excedances, $D_{0,k}=1$ and $D_{n,k}=0$ for $0<n<k$.
+For example, the two $3$-cycles have one descent each, but $231$ has
+two excedances and $312$ has one. Hence $D_{3,3}(t)=2t$ and
+$E_{3,3}(t)=t+t^2$.
+
+For $k=1$ we have $D_{n,1}=A_n$, the \hyperref[eulerianPolynomial]{Eulerian
+polynomial}. For $k=2$ we recover the descent polynomial
+$D_{n,2}=D_n^{\des}$ of derangements.
 
 \begin{theorem}[Zuo, 2026, {\cite[Thms.~1 and~2]{Zuo2026LongCycleDescents}}]
 \label{conjLongCycleDescents}
-For $3\leq k\leq n$, the polynomial $D_{n,k}(t)$ is real-rooted.  More
-generally, for every $n\geq1$ and all $w_1,\dotsc,w_n\geq0$, not all zero,
-the polynomial $\sum_{k=1}^nw_kD_{n,k}(t)$ has only real nonpositive zeros.
-These zeros are simple except in two cases: if $n=4$ and only $w_2$ is
-positive, then $D_{4,2}(t)=t(t+2)^2$; if $n=5$ and $w_1=w_2=0$, then every
-row $D_{5,k}$ with $k\geq3$ equals $6t(1+t)^2$.  For $n\neq5$ there are
-$n-3$ disjoint open intervals in $(-\infty,0)$, independent of $k\geq3$,
-each containing exactly one zero of every $D_{n,k}$.
+For $3\leq k\leq n$, the polynomial $D_{n,k}(t)$ has degree $n-2$,
+a simple zero at the origin and only real zeros. If $n\neq5$, there
+are $n-3$ disjoint open intervals in $(-\infty,0)$, independent of $k$,
+each containing one simple zero of every $D_{n,k}$ with $3\leq k\leq n$.
+For $n=5$ all three polynomials equal $6t(1+t)^2$.
+
+More generally, let $n\geq1$ and let $w_1,\dotsc,w_n$ be nonnegative
+and not all zero. The zeros of $\sum_{k=1}^n w_kD_{n,k}(t)$ are real
+and nonpositive. They are simple with two exceptions. If $n=4$ and
+only $w_2$ is positive, then $-2$ is a double zero, since
+$D_{4,2}(t)=t(t+2)^2$. If $n=5$ and $w_1=w_2=0$, then $-1$ is a
+double zero.
 \end{theorem}
 
 Real-rootedness for $k\geq3$ was conjectured by Alexandersson in 2026.
