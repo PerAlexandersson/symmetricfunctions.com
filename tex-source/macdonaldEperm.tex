@@ -377,24 +377,52 @@ $\lvert\mathrm{Stab}(\mu)\rvert\,\macdonaldP_\mu(\xvec;q,t)$.
 \end{proposition}
 
 
-\begin{conjecture}[Olya Mandelshtam, 2019 personal communication]
-For any fixed \emph{composition} $\mu$, we can find
-coefficients $R_{\mu}(q,t) \in \setQ(q,t)$ and some subset
-$M \subseteq \symS_n$ such that
-\[
-R_{\mu}(q,t) \macdonaldP_{\lambda(\mu)}(\xvec;q,t)
-= \sum_{\sigma \in M} \macdonaldE^{\sigma}_{\mu}(\xvec;q,t).
-\]
-\end{conjecture}
-Combining \cite[Prop.~1.1]{GuoRam2021xSupp} with
-\cite[Eq.~1.10]{GuoRam2021xSupp}, one obtains an expansion
-\[
-\macdonaldP_{\lambda(\mu)}(\xvec;q,t)
-= \sum_{\sigma \in \symS_n}
-R'_{\mu,\alpha}(q,t) \macdonaldE^{\sigma}_\mu(\xvec;q,t),
-\]
-see also \cite[Eq.~5.7.8]{Macdonald1996}.
+The proposition fixes a weakly increasing shape and varies the basement.
+What if we prescribe the shape in advance? Write $\lambda(\mu)$ for
+the decreasing rearrangement of $\mu$.
 
+\begin{problem}[Olya Mandelshtam, 2019 personal communication]
+For each weak composition $\mu$ of length $n$, can we find a nonempty
+subset $M\subseteq\symS_n$ and a nonzero scalar
+$R_\mu(q,t)\in\setQ(q,t)$ such that
+\[
+ R_{\mu}(q,t) \macdonaldP_{\lambda(\mu)}(\xvec;q,t)
+ = \sum_{\sigma \in M} \macdonaldE^{\sigma}_{\mu}(\xvec;q,t)?
+\]
+\end{problem}
+
+% Related Rust: sym-poly/multipoly/src/nonsymmetric_macdonald.rs,
+% permuted_basement_macdonald_filling_formula.
+\begin{example}[Two basements]
+\label{macdonaldEpermTwoBasements}
+The answer is negative already for $\mu=(1,0)$. Put
+$A=(1-t)/(1-qt)$. The single box can contain either $1$ or $2$.
+The \hyperref[permutedBasementMacdonaldFormula]{filling formula} gives
+\begin{align*}
+ \macdonaldE^{(1,2)}_{(1,0)}&=x_1+qA x_2,\\
+ \macdonaldE^{(2,1)}_{(1,0)}&=x_2+A x_1.
+\end{align*}
+Equivalently, take $n=j=2$ in \cite[Prop.~7.3]{GuoRam2021xSupp},
+reversing both the shape and the basement.
+Neither polynomial is symmetric in $x_1,x_2$. In their sum, the
+coefficient of $x_1$ minus that of $x_2$ is $(1-q)A\neq0$.
+This exhausts the three nonempty subsets of $\symS_2$.
+
+For a counterexample with positive parts, take $\mu=(2,1)$.
+The first column to the right of the basement must repeat the
+basement entries. The last box has the same two choices and weights
+as before, so both polynomials acquire the factor $x_1x_2$.
+\end{example}
+
+Allowing the coefficient to depend on the basement gives an expansion
+for every shape. Combining \cite[Prop.~1.1 and Eq.~(1.10)]{GuoRam2021xSupp}
+gives
+\[
+ \macdonaldP_{\lambda(\mu)}(\xvec;q,t)
+ = \sum_{\sigma \in \symS_n}
+ R'_{\mu,\sigma}(q,t) \macdonaldE^{\sigma}_\mu(\xvec;q,t).
+\]
+See also the symmetrization in \cite{Macdonald1996}.
 
 \subsection[macdonaldEPermShape]{Row and basement swaps}
 
