@@ -147,9 +147,8 @@ For the path \(P_n\), this family recovers the
   =\sum_{\pi\in NC_{n-1}}\elementaryE_{\lambda(\pi)}.
 \]
 
-For a chordal graph with \(n\) vertices and \(k\) connected components,
-\((-1)^{n-k}M_G\) is elementary-positive.  The corresponding statement for
-arbitrary graphs remains open.
+González D'León and Wachs prove the following conjecture for chordal
+graphs \cite[Cor.~6.19 and Conj.~6.21]{DLeonWachs2026x}.
 
 \begin{conjecture}[González D'León--Wachs]
 For every graph \(G\) with \(n\) vertices and \(k\) connected components,
@@ -157,6 +156,11 @@ For every graph \(G\) with \(n\) vertices and \(k\) connected components,
 \hyperref[elementaryE]{elementary-positive}.
 \end{conjecture}
 
+In a preprint, \name{Scott Schubr} gives a proof for all finite
+simple graphs \cite[Thm.~1.1]{Schubr2026WeightedBond}.
+He also shows that if $H$ is a spanning subgraph of $G$ with the
+same number of connected components, then
+$(-1)^{n-k}(M_G-M_H)$ is elementary-positive.
 
 \subsection[weightedBondChromaticSymmetric]{The weighted-bond chromatic symmetric function}
 
@@ -239,16 +243,27 @@ Write \(f|_d\) for the homogeneous component of degree \(d\).  The function
   (f|_d)^2-(f|_{d-1})(f|_{d+1})
 \]
 
-is \hyperref[schurPositiveDefinition]{Schur-positive} for every \(d\).  Chordal graphs give alternating
-elementary-positive \(\Psi_G\); both of the following extensions are open.
+is \hyperref[schurPositiveDefinition]{Schur-positive} for every \(d\).
+González D'León and Wachs prove alternating elementary positivity
+for chordal graphs and ask about both properties for general graphs
+\cite[Conj.~6.21(1), Thm.~7.2 and Conj.~7.3]{DLeonWachs2026x}.
 
 \begin{conjecture}[González D'León--Wachs]
 For every graph \(G\), the symmetric function \(\Psi_G\) is alternating
 elementary-positive and Schur-log-concave.
 \end{conjecture}
 
-The Schur-log-concavity conjecture has been checked for connected graphs with
-at most seven vertices.  For example, the degree-one inequality for \(P_3\)
+The two assertions have different answers. Alternating elementary
+positivity follows from Schubr's result on
+\hyperref[mobiusSymmetricFunction]{the top component}. Indeed, to form
+$\Psi_G|_d$ we sum $M_{G|_\pi}$ over bond partitions $\pi$ with $n-d$
+blocks, where $G|_\pi$ retains exactly the edges within blocks.
+Each such graph has $n-d$ components, so the sign in every term is
+$(-1)^d$ \cite[Eq.~(7.1)]{DLeonWachs2026x}.
+
+Schur log-concavity holds in the computations of González D'León and
+Wachs for connected graphs on at most seven vertices. For example,
+the degree-one inequality for $P_3$
 is
 
 \[
@@ -256,6 +271,53 @@ is
   -(\elementaryE_{11}+\elementaryE_2)
   =3\schurS_{11}+2\schurS_2.
 \]
+
+% Related Rust: sym-poly/sym/src/weighted_bond.rs, graph_mobius_symmetric_function.
+\begin{example}[Failure of Schur log-concavity on a star]
+\label{weightedBondStar}
+\name{Zhipeng Chen}, \name{Zhidong Cheng}, \name{Jingyi Zhan},
+\name{Qisheng Wang}, and \name{Haolun Tang} give a counterexample at
+$d=3$ \cite{ChenChengZhanWangTang2026WeightedBond}.
+Let $S_m=K_{1,m}$ be the star with $m$ leaves. For $m=78$ the
+coefficient of $\schurS_{33}$ in
+\[
+ (\Psi_{S_m}|_3)^2-(\Psi_{S_m}|_2)(\Psi_{S_m}|_4)
+\]
+is $-38076038$.
+\end{example}
+
+\begin{proof*}
+Put $B_r=(-1)^r M_{S_r}$, so $B_0=1$.
+Every nonsingleton connected block contains the center. Choosing the
+$d$ leaves in that block gives
+\[
+ (-1)^d\Psi_{S_m}|_d=\binom{m}{d} B_d.
+\]
+The same choice in the first
+\hyperref[mobiusSymmetricFunction]{recurrence for $M_G$} gives
+\[
+ B_r=\sum_{j=0}^{r-1}(-1)^{r-j+1}\binom rj B_j\completeH_{r-j}.
+\]
+In two variables we obtain
+\begin{align*}
+ B_2&=x^2+3xy+y^2,\\
+ B_3&=x^3+7x^2y+7xy^2+y^3,\\
+ B_4&=x^4+15x^3y+33x^2y^2\\
+    &\quad+15xy^3+y^4.
+\end{align*}
+In degree six, subtract the coefficient of $x^4y^2$ from that of
+$x^3y^3$ to obtain the coefficient of $\schurS_{33}$.
+Indeed, $\schurS_6$, $\schurS_{51}$, and $\schurS_{42}$ contain
+both monomials once, and $\schurS_{33}$ contains only $x^3y^3$.
+The differences for $B_3^2$ and $B_2B_4$ are $37$ and $50$,
+respectively. The required coefficient is therefore
+\begin{align*}
+ &37\binom m3^{\!2}-50\binom m2\binom m4\\
+ &\qquad=\frac{m^2(m-1)^2(m-2)(77-m)}{72},
+\end{align*}
+which is negative for every $m\geq78$.
+\end{proof*}
+
 
 Setting all variables after \(x_r\) to zero keeps the terms from
 \(\Pi_G^r\). The interval below each surviving partition already lies

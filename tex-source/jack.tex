@@ -748,21 +748,25 @@ of a fixed standard Young tableau of shape $\lambda$.
 
 \subsection[jackSchurExpansionConjecture]{Schur expansion conjecture}
 
-Expanding Jack polynomials in terms of \hyperref[schurFunction]{Schur functions} seems to have a strong
-connection with \hyperref[realRootedMatching]{rook polynomials}.  This is
-explored in \cite{AlexanderssonHaglundWang2018}.
-We pose the following conjecture in that paper.
+Alexandersson, Haglund, and Wang expand a Jack coefficient in two
+binomial bases \cite{AlexanderssonHaglundWang2018}. The change of basis
+is the same as the one relating the
+\hyperref[rookPolynomial]{rook} and \hyperref[hitPolynomial]{hit}
+polynomials of a board. We use the Hall scalar product, in which
+the Schur functions are orthonormal.
 
 \begin{conjecture}[Alexandersson--Haglund--Wang, 2018]
-Define the coefficients $b_{n-k}(\mu,\lambda)$ and $c_k(\mu,\lambda)$ via
-the expansions
-\begin{equation*}
-\langle a^{|\lambda|}\jackJ_\mu(x;1/a) , \schurS_\lambda(x) \rangle
-=
-\sum_{k=0}^{n} c_k(\mu,\lambda) \binom{a+k}{n}
-=
-\sum_{k=0}^{n} b_{n-k}(\mu,\lambda) \binom{a}{k} k!.
-\end{equation*}
+Let $\mu,\lambda\vdash n$ with $n\geq1$. Define
+\[
+ F_{\mu,\lambda}(a)=
+ \langle a^n\jackJ_\mu(\xvec;1/a),\schurS_\lambda(\xvec)\rangle.
+\]
+Write
+\begin{align*}
+ F_{\mu,\lambda}(a)
+ &=\sum_{k=0}^{n} c_k(\mu,\lambda) \binom{a+k}{n}\\
+ &=\sum_{k=0}^{n} b_{n-k}(\mu,\lambda) \binom{a}{k} k!.
+\end{align*}
 Then $b_{n-k}(\mu,\lambda)$ and $c_k(\mu,\lambda)$ are nonnegative integers.
 Moreover, the roots of the polynomials
 \[
@@ -772,9 +776,13 @@ Moreover, the roots of the polynomials
 \]
 are all real.
 \end{conjecture}
-This conjecture has a rich interplay with \hyperref[rookPolynomial]{rook polynomials}, and the
-relationship between the $c_k(\mu,\lambda)$ and $b_{n-k}(\mu,\lambda)$ is
-similar to that of rook \hyperref[hitPolynomial]{hit polynomials} and rook polynomials.
+
+Integrality follows from the monomial expansion of the integral Jack
+polynomial \cite{KnopSahi1997} and the integral change of basis to Schur
+functions. Indeed, $F_{\mu,\lambda}(a)\in\setZ[a]$. The falling factorials
+are monic of successive degrees, so the $b_j$ are integers.
+Evaluating at $a=0,1,\dotsc,n$ gives the $c_j$ in reverse order by a
+triangular system with diagonal entries $1$.
 
 The real-rootedness of the polynomials $\sum_k c_k(\mu,\lambda)z^k$ fails.
 \name{Michael Han} \cite{Han2026JackCounterexample} found the counterexample
@@ -786,31 +794,22 @@ $\sum_k b_k(\mu,\lambda)z^k$ is \hyperref[realRootedPolynomial]{real-rooted}.  \
 independently reported a counterexample to \name{Jim Haglund}.
 The rook polynomial $\sum_k b_k(\mu,\lambda)z^k$ need not be real-rooted
 either: \name{Prajit Chennupati} \cite{Chennupati2026JackRook} found the
-counterexample $n=28$, $\mu=(14,14)$, $\lambda=(2^{14})$, with no failure
-for $n\le 21$.  The nonnegativity of the $b_k$ and $c_k$ remains open.
+counterexample $n=28$, $\mu=(14,14)$, $\lambda=(2^{14})$.
+He reports no failure for $n\leq21$.  The nonnegativity of the $b_k$ and $c_k$ remains open.
 
 
 \begin{example*}[Table of coefficients]
 
-Consider the expansions
-\[
-a^{|\lambda|}\jackJ_\mu(x;1/a)
-=
-\sum_{k=0}^{n} c_k(\mu,\lambda) \binom{a+k}{n}
-=
-\sum_{k=0}^{n} b_{n-k}(\mu,\lambda) \binom{a}{k} k!
-\]
-and define the \defin{Jack rook polynomial}\label{jackRookPolynomial}
-$R_{\lambda,\mu}(z)$ and the
-\defin{Jack hit polynomial}\label{jackHitPolynomial} $H_{\lambda,\mu}(z)$ as
-\[
-R_{\lambda,\mu}(z) = \sum_{k=0}^{n} b_k(\mu,\lambda) z^k
-\qquad
-H_{\lambda,\mu}(z) = \sum_{k=0}^{n} c_k(\mu,\lambda) z^k,
-\]
-respectively.  For small $(\lambda,\mu)$ we get the following table.
-Missing combinations of $\lambda$ and $\mu$ means that the
-corresponding polynomial vanishes.
+Using the coefficients of $F_{\mu,\lambda}$ above, define the
+\defin{Jack rook polynomial}\label{jackRookPolynomial} and the
+\defin{Jack hit polynomial}\label{jackHitPolynomial} by
+\begin{align*}
+ R_{\lambda,\mu}(z)&=\sum_{k=0}^{n} b_k(\mu,\lambda) z^k,\\
+ H_{\lambda,\mu}(z)&=\sum_{k=0}^{n} c_k(\mu,\lambda) z^k.
+\end{align*}
+For $1\leq n\leq4$ the nonzero pairs are as follows.
+The first column gives the Jack index $\mu$ and the second gives
+the Schur index $\lambda$.
 
 \begin{array}{rrrr}
 \toprule
@@ -859,26 +858,42 @@ Hence $H_{(n),(n)}(z)=n!\,z^{n-1}$, and the coefficients of
 $R_{(n),(n)}(z)$ are the Lah numbers \oeis{A105278}, which expand rising
 factorials in \hyperref[fallingFactorialDefinition]{falling factorials}.
 
-We conjecture that each polynomial above is real-rooted; see also the other
-\hyperref[realrootedOpenProblems]{open problems on real-rootedness}.
-If the Jack hit polynomials are real-rooted, then so are the Jack rook
-polynomials.
-
+For a fixed pair, real-rootedness of the hit polynomial implies
+real-rootedness of the rook polynomial. In fact, the binomial
+convolution gives
+\[
+ H_{\lambda,\mu}(1+z)
+ =\sum_{j=0}^n(n-j)!\,b_j(\mu,\lambda)z^j.
+\]
+Reverse the coefficients in degree $n$, divide the coefficient of
+$z^k$ by $k!$, and reverse again. The middle step preserves
+real-rootedness by Laguerre's theorem on
+\hyperref[multiplierSequences]{multiplier sequences}
+\cite[Thm.~12]{Branden2004operators}.
 \end{example*}
 
+See also the \hyperref[realrootedOpenProblems]{open problems on
+real-rootedness}.
 
 \subsection[jackGesselExpansionConjecture]{Gessel expansion conjecture}
 
-\begin{conjecture}[See \cite{AlexanderssonHaglundWang2018}]
-We conjecture that a statistic $\sigma$ exists such that
-\begin{equation*}
-a^{|\lambda|}\jackJ_\lambda(x;1/a)
-=
-\sum_{\pi,\tau \in \symS_n}
-\binom{a+n-1-\des(\pi)}{n}
-\gessel_{\sigma(\mu,\pi,\tau)}(x).
-\end{equation*}
+\begin{conjecture}[See \cite[Conj.~3.10]{AlexanderssonHaglundWang2018}]
+For every $\mu\vdash n$, $n\geq1$, there is a function assigning a
+subset $S_\mu(\pi,\tau)\subseteq[n-1]$ to each pair of permutations
+$\pi,\tau\in\symS_n$ such that
+\begin{align*}
+ &a^n\jackJ_\mu(\xvec;1/a)\\
+ &\quad=\sum_{\pi,\tau\in\symS_n}
+ \binom{a+n-1-\des(\pi)}{n}
+ \gessel_{n,S_\mu(\pi,\tau)}(\xvec).
+\end{align*}
+Here $\des(\pi)$ is the number of descents of $\pi$, and the second
+index of the \hyperref[gessel]{fundamental quasisymmetric function}
+is its cut set.
 \end{conjecture}
+
+The single-row and single-column cases follow from
+\cite[Cor.~3.9 and Prop.~3.1]{AlexanderssonHaglundWang2018}.
 
 \section[jackVariants]{Extensions of Jack polynomials}
 
