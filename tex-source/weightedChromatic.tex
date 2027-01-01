@@ -31,11 +31,19 @@ multipartite graphs these unweighted functions give the
 
 \subsection[weightedChromaticDeletion]{Deletion and contraction}
 
-For an edge \(e=uv\), a proper coloring of \(G\setminus e\) either gives
-distinct colors to \(u,v\) or gives them a common color. The first case
-counts toward \(\chrom_{(G,w)}\). The second case gives a proper coloring
-of \(G/e\), where the merged vertex has weight \(w(u)+w(v)\). Subtracting
-the second case gives deletion--contraction.
+Let \(e=uv\) be an edge with \(u\ne v\). A proper coloring of
+\(G\setminus e\) either gives distinct colors to \(u,v\) or gives
+them a common color. The first case counts toward \(\chrom_{(G,w)}\).
+The second gives a proper coloring of \(G/e\), where the merged
+vertex has weight \(w(u)+w(v)\) and all other weights stay the same.
+Thus \cite[Lem.~2]{CrewSpirkl2019x}
+\[
+  \chrom_{(G,w)}
+  =\chrom_{(G\setminus e,w)}-\chrom_{(G/e,w/e)}.
+\]
+Contraction retains parallel edges and any loops it creates. If \(e\)
+is itself a loop, we take \(G/e=G\setminus e\) and \(w/e=w\). The
+terms cancel, as they must since a loop forbids every proper coloring.
 
 \begin{example}
 \label{weightedChromaticSingleEdge}

@@ -19,11 +19,11 @@ We say that $\chrom_G(\xvec)$ is
 \defin{$\elementaryE$-positive}\label{chromaticEPositive} if all
 $c_\lambda$ are non-negative integers. If $G$ is naturally labeled and
 $\chrom_G(\xvec;q)$ is symmetric, then the stronger $q$-refined question asks
-whether
+whether the coefficients $c_\lambda(q)$ in
 \[
-\chrom_G(\xvec;q) = \sum_{\lambda} c_\lambda(q) \elementaryE_\lambda(\xvec)
-\qquad\text{with}\qquad c_\lambda(q) \in \setN[q].
+  \chrom_G(\xvec;q)=\sum_\lambda c_\lambda(q)\elementaryE_\lambda(\xvec)
 \]
+belong to $\setN[q]$.
 
 The $q$-refined question is only available in families where
 $\chrom_G(\xvec;q)$ is symmetric, most importantly for
@@ -35,9 +35,10 @@ integer. The ordinary problem asks only for $c_\lambda(1)\geq0$.
 \begin{example}
 \label{chromaticEPath011}
 For the \hyperref[chromaticPath011]{path in vertex order $1,2,3$} with
-area sequence $(0,1,1)$, the proper-coloring sum gives
+area sequence $(0,1,1)$, the elementary expansion of the
+proper-coloring sum $\chrom_G(\xvec;q)$ is
 \[
-\chrom_G(\xvec;q)=(1+q+q^2)\,\elementaryE_3(\xvec)+q\,\elementaryE_{21}(\xvec),
+  (1+q+q^2)\,\elementaryE_3(\xvec)+q\,\elementaryE_{21}(\xvec).
 \]
 Both coefficients belong to $\setN[q]$. At $q=1$ they give
 $\chrom_G(\xvec)=3\elementaryE_3+\elementaryE_{21}$.
@@ -81,14 +82,67 @@ $q$-chromatic refinement, and this formula specializes positively at $q=1$.
 Thus the theorem settles the Stanley--Stembridge conjecture at $q=1$.
 
 Hikita later introduced \defin{$(q,t)$-chromatic symmetric functions}
-\label{qtChromaticSymmetricFunction} for
-unit interval graphs using level-one \hyperref[polynomialRepresentation]{polynomial representations} of affine
-Hecke algebras of type $A$ \cite{Hikita2025x}.  These functions refine the
-\hyperref[chromaticQuasisymmetricFunction]{chromatic quasisymmetric functions} in the sense that Hikita recovers the
-Shareshian--Wachs function from the $(q,t)$-theory
-\cite[Thm.~6.1]{Hikita2025x}.  The specialization at $q=\infty$ gives the
-probabilistic interpretation of the elementary coefficients used in Hikita's
-proof of the Stanley--Stembridge conjecture.
+\label{qtChromaticSymmetricFunction} for naturally labeled unit interval
+graphs via level-one \hyperref[polynomialRepresentation]{polynomial
+representations} of affine Hecke algebras of type $A$ \cite{Hikita2025x}.
+Here $t$ counts ascents in the Shareshian--Wachs function and $q$ is
+the new parameter. At $q=1$ the two functions are related by an algebra
+automorphism $N$ \cite[Thm.~A(iii)]{Hikita2025x},
+\begin{align*}
+ \chrom_G(\xvec;1,t)&=N\bigl(\chrom_G(\xvec;t)\bigr),\\
+ N(\elementaryE_r)&=t^{\binom{r}{2}}\elementaryE_r.
+\end{align*}
+
+For a graph on $n$ vertices, write $c_\lambda(t)$ for the coefficient of $\elementaryE_\lambda$
+in $\chrom_G(\xvec;t)$. Hikita's limit as $q\to\infty$ gives a
+normalization identity \cite[Cor.~6.5]{Hikita2025x}. Replacing $t$
+by $1/t$ in that identity gives
+\[
+  \sum_{\lambda\vdash n}
+  \frac{c_\lambda(t)}{\prod_i[\lambda_i]_t!}=1.
+\]
+Indeed, \hyperref[chromaticQuasisymmetricSymmetric]{palindromicity}
+reverses $c_\lambda$ with exponent $|E(G)|$, while each
+\hyperref[qFactorial]{factorial} $[r]_t!$ reverses with exponent
+$\binom{r}{2}$. These powers cancel the factor
+$t^{\sum_i\binom{\lambda_i}{2}-|E(G)|}$ in the limit formula.
+For real $t>0$, Hikita constructs a stochastic process on tableaux
+for which the summand is the probability of shape $\lambda$
+\cite[Sec.~1.1]{Hikita2024x}.
+
+\begin{example*}[A triangle with a pendant edge]
+\label{chromaticETriangleLeaf}
+Let $G$ have area sequence $(0,1,2,1)$. The vertices $1,2,3$ form
+a triangle, and the remaining edge joins $3$ to $4$. Direct every
+edge toward its larger endpoint.
+
+The triangle needs three colors. To find the coefficient of
+$x_1^2x_2x_3$, put color $1$ at vertex $4$ and at either $1$ or $2$.
+The four colorings have $1,2,2,3$ ascents. With four distinct colors,
+let $r$ be the rank of the color at vertex $3$ among the triangle
+colors, starting at $1$ for the least. There are $r-1$ ascents into
+vertex $3$, and the edge $1\to2$ gives a factor $1+t$. Of the four
+positions for the fourth color in increasing order, $4-r$ give an
+ascent on $3\to4$. Thus the coefficient of $x_1x_2x_3x_4$ is
+\[
+  (1+t)\sum_{r=1}^3 t^{r-1}\bigl(r+(4-r)t\bigr).
+\]
+
+Since $\elementaryE_{31}=\monomial_{211}+4\monomial_{1111}$
+and $\elementaryE_4=\monomial_{1111}$, the only nonzero elementary
+coefficients are
+\begin{align*}
+ c_{31}(t)&=t+2t^2+t^3,\\
+ c_4(t)&=(1+t)[4]_t.
+\end{align*}
+Dividing by the corresponding factorials gives
+\begin{align*}
+ \frac{c_{31}(t)}{[3]_t!}&=\frac{t+t^2}{[3]_t},\\
+ \frac{c_4(t)}{[4]_t!}&=\frac{1}{[3]_t}.
+\end{align*}
+The two probabilities sum to $1$ since $[3]_t=1+t+t^2$.
+\end{example*}
+
 \name{JiSun Huh}, \name{Byung-Hak Hwang}, \name{Donghyun Kim},
 \name{Jang Soo Kim}, and \name{Jaeseong Oh} refine Hikita's theorem using
 the $g_{\mathfrak{m},k}(\xvec;q)$-functions of
