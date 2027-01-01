@@ -56,8 +56,10 @@ dreams for $2143$} illustrate the change of weights.
 
 \subsection[schubertOperatorformula]{Divided-difference definition}
 
-Consider the ring $\setR[x_1,\dotsc,x_n]$ and let $s_i$ act by permuting
-$x_i$ and $x_{i+1}$.
+We write $\omega$ in \hyperref[permutationOneLineNotation]{one-line notation}.
+Right multiplication by the \hyperref[simpleTranspositionDefinition]{simple
+transposition} $s_i$ interchanges positions $i$ and $i+1$. On
+$\setR[x_1,\dotsc,x_n]$, the same $s_i$ interchanges $x_i$ and $x_{i+1}$.
 Define
 \[
   \partial_i(f)=\frac{f-s_i(f)}{x_i-x_{i+1}},
@@ -88,7 +90,9 @@ Starting with $x_1^3x_2^2x_3$, we get
  \partial_1(x_1^3x_2)&=x_1^2x_2+x_1x_2^2,\\
  \partial_2(x_1^2x_2+x_1x_2^2)&=x_1^2+x_1x_2+x_1x_3.
 \end{align*}
-The last line gives $\schubert_{2143}$.
+The last line gives $\schubert_{2143}$. Compare the
+\hyperref[schubertReducedwordFormula]{compatible sequences} below.
+There we use a reduced word of $\omega$ itself.
 \end{example}
 
 \subsection[schubertReducedwordFormula]{Reduced word formula}
@@ -210,7 +214,10 @@ This formula can be lifted to a formula for the
 In a bumpless pipe dream for $\omega \in \symS_n$, there are $n$ pipes in the
 $n \times n$ grid, with rows and columns indexed from the upper-left corner.
 The pipe that enters at the bottom of column $\omega(i)$ travels only north
-and east, and leaves the grid at the right end of row $i$.  Each tile is
+and east, and leaves the grid at the right end of row $i$.
+Here row $i$ records a position. In our
+\hyperref[permutationMatrixDefinition]{permutation matrix} the same position
+indexes a column. Each tile is
 empty, a cross, a horizontal or vertical segment, or an elbow joining the
 south and east edges or the west and north edges.  No tile contains two
 elbows, which is why there are no bumps.  The bumpless pipe dream is
@@ -771,13 +778,35 @@ positive and is controlled by chains in the \hyperref[bruhatOrder]{$k$-Bruhat or
 
 \subsection[schubertCauchyFormula]{Cauchy identity}
 
-Setting $w=\omega_0$ in the
-\hyperref[schubertDoubleGiambelliFormula]{Giambelli formula} for double
-Schubert polynomials gives the following
-\defin{Cauchy identity} for Schubert polynomials:
+In the \hyperref[schubertDoubleGiambelliFormula]{splitting formula} for
+$\schubert_{\omega_0}(\xvec;\yvec)$, the condition $v^{-1}\omega=\omega_0$
+gives $v=\omega\omega_0$. Every $\omega\in\symS_n$ occurs, since
+$\length(\omega\omega_0)=\length(\omega_0)-\length(\omega)$.
+By homogeneity, replacing $\yvec$ by $-\yvec$ absorbs the sign in the
+second factor. This gives the \defin{Cauchy identity}
 \[
-\prod_{i+j \leq n} (x_i - y_j) = \sum_{\omega} \schubert_{\omega}(\xvec) \schubert_{\omega_0 \omega}(-\yvec).
+\begin{aligned}
+ &\prod_{i+j \leq n} (x_i-y_j)\\
+ &\quad = \sum_{\omega\in\symS_n}
+ \schubert_\omega(\xvec)\schubert_{\omega\omega_0}(-\yvec).
+\end{aligned}
 \]
+
+\begin{example}[The second index for $231$]
+\label{schubertCauchy231}
+% Related Rust: sym-poly/multipoly/src/schubert_polynomial.rs, schubert_polynomial.
+For $\omega=231$, right multiplication by $\omega_0=321$ reverses the word,
+giving $\omega\omega_0=132$. The corresponding summand is
+\[
+\begin{aligned}
+ &\schubert_{231}(\xvec)\schubert_{132}(-\yvec)\\
+ &\quad = -x_1x_2(y_1+y_2).
+\end{aligned}
+\]
+Left multiplication would give $213$ and omit the term $-x_1x_2y_2$.
+Compare the \hyperref[schubertQuantumDoubleCauchyIdentity]{quantum identity},
+where the sign convention for the second alphabet changes.
+\end{example}
 
 
 \subsection[schubertLittlewoodRichardson]{Products of two Schubert polynomials}
