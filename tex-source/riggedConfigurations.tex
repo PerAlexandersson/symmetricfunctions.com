@@ -1,60 +1,68 @@
 \metatitle{Rigged configurations}
-\metadescription{Description of rigged configurations}
-
-
+\metadescription{How vacancy numbers and riggings give the charge formula for Kostka--Foulkes polynomials.}
 
 \section[riggedConfigurations]{Rigged configurations}
 
-Rigged configurations were introduced by \name{Anatoly Kirillov} and
-\name{Nicolai Reshetikhin} \cite{KirillovReshetikhin1988thebethe}.
-One of the main applications is to compute
-\hyperref[kostkaFoulkes]{Kostka--Foulkes polynomials} efficiently.
+\name{Anatoly Kirillov} and \name{Nicolai Reshetikhin} introduced rigged
+configurations \cite{KirillovReshetikhin1988thebethe}. We use them to
+compute \hyperref[kostkaFoulkes]{Kostka--Foulkes polynomials}. Once
+we fix a configuration, we can choose its riggings independently in
+a collection of rectangles. Each rectangle contributes one
+\hyperref[qBinomialCoefficient]{$q$-binomial coefficient}.
 
-We introduce the terminology following
-\cite{DesarmenienLeclercThibon1994}.
-
-Let $\lambda$ and $\mu$ be partitions of $n$.  A \emph{matrix of type}
-$(\lambda,\mu)$ is a matrix $M=(m_{ij})$ with finitely many nonzero integer
-entries such that
- \[
- \sum_{j\geq 1} m_{ij} = \lambda_j \qquad \sum_{i\geq 1} m_{ij} = \mu'_j.
- \]
-We also associate matrices $P$ and $Q$ with $M$ by
- \[
-  P_{ij} = \sum_{k \leq j } \left( m_{i,k} - m_{i+1,k} \right) \qquad
-  Q_{ij} = \sum_{k \geq i+1 } \left( m_{k,j} - m_{k,j+1} \right).
- \]
-The matrix $M$ is \emph{admissible} if and only if the entries in $P$ and $Q$
-are nonnegative.
-The numbers $P_{ij}$ for which $Q_{ij}\gt 0$ are called the
-\defin{vacancy numbers} of $M$.
+We follow \cite[Sec.~8]{DesarmenienLeclercThibon1994}. Let $\lambda$
+and $\mu$ be partitions of $n$. A matrix $M=(m_{ij})$ of type
+$(\lambda,\mu)$ has integer entries, only finitely many of which are
+nonzero. Its row sums are the parts of $\lambda$ and its column sums
+are the parts of the conjugate partition $\mu'$,
+\[
+ \sum_{j\geq1}m_{ij}=\lambda_i,
+ \qquad
+ \sum_{i\geq1}m_{ij}=\mu'_j.
+\]
+We allow negative entries in $M$. To test admissibility we form
+two more matrices,
+\begin{align*}
+ P_{ij}&=\sum_{k=1}^j(m_{ik}-m_{i+1,k}),\\
+ Q_{ij}&=\sum_{k>i}(m_{kj}-m_{k,j+1}).
+\end{align*}
+We call $M$ \emph{admissible} if all entries of $P$ and $Q$
+are nonnegative. The $P_{ij}$ for which $Q_{ij}>0$ are the
+\defin{vacancy numbers}\label{riggedVacancyNumbers} of $M$.
 
 \subsection[configurations]{Configurations}
 
-An admissible matrix can be represented via a sequence of partitions,
-$\nuvec = (\nu^0,\nu^1,\dotsc)$, such that
- \[
- (\nu^i)'_j = \sum_{k \geq i+1} m_{kj}.
- \]
-Note that $\nu^0 = \mu$ and that $\lambda_i = |\nu^i|-|\nu^{i-1}|$ for
-$i \geq 1$.
-Each entry $Q_{ij}$ gives the multiplicity of occurrence of the value $j$ as a
-part of the partition $\nu^i$.
+An admissible matrix determines a sequence of partitions
+$\nuvec=(\nu^0,\nu^1,\dotsc)$ by
+\[
+ (\nu^i)'_j=\sum_{k>i}m_{kj}.
+\]
+The column sums give $\nu^0=\mu$. For $i\geq1$, the difference
+$(\nu^i)'_j-(\nu^i)'_{j+1}=Q_{ij}$ counts the parts of size $j$
+in $\nu^i$. This also explains why the column tails define a partition.
+They decrease weakly with $j$ and eventually vanish.
 
+Subtracting consecutive tails recovers $M$. Summing the differences
+over $j$ gives the sizes,
+\begin{align*}
+ m_{ij}&=(\nu^{i-1})'_j-(\nu^i)'_j,\\
+ \lambda_i&=|\nu^{i-1}|-|\nu^i|.
+\end{align*}
 
-A \defin{rigging} of a configuration is defined as follows.
-For each $i$ and each part size $j$ appearing in $\nu^i$,
-an \emph{integer partition} $I^i_j$ is assigned,
-in such a way that the largest part of $I^i_j$ does not exceed $P_{ij}$,
-and the length of $I^i_j$ does not exceed $Q_{ij}$,
-which is also the number of parts of size $j$ in $\nu^i$.
-
-The parts in the partitions $I^i_j$ are traditionally written in the
-leftmost box of the part in the \hyperref[youngDiagram]{Young diagram} associated with $\nu^i$.
+For each $i\geq1$ and each part size $j$ in $\nu^i$, we choose a
+partition $I^i_j$ with at most $Q_{ij}$ parts, each at most $P_{ij}$.
+The collection $I$ of these partitions is a
+\defin{rigging}\label{configurationRigging}, and the pair $(\nuvec,I)$
+is a \defin{rigged configuration}\label{riggedConfigurationDefinition}.
+In the \hyperref[youngDiagram]{Young diagram} of $\nu^i$, we write
+the parts of $I^i_j$ in the leftmost cells of the rows of length $j$,
+in weakly decreasing order from top to bottom. We pad with zeros
+if necessary.
 
  \begin{example*}[Rigged configuration]
- Consider the following matrix $M$, and the associated $P$ and $Q$.
- The vacancy numbers in $P$ have been marked in bold.
+ The first row of $M$ has sum $7$ even though $m_{14}=-1$.
+ We display the corresponding matrices $P$ and $Q$ below, with the
+ vacancy numbers in bold.
  \[
  M=
  \begin{pmatrix}
@@ -74,7 +82,8 @@ leftmost box of the part in the \hyperref[youngDiagram]{Young diagram} associate
  0 & 0 & \mathbf{0} & 1 & 2 & 2 \\
  1 & 2 & 3 & 3 & 3 & 3 \\
  \end{pmatrix}
- \;
+ \]
+ \[
  Q=
  \begin{pmatrix}
  2 & 0 & 1 & 2 & 0 & 1 \\
@@ -84,14 +93,22 @@ leftmost box of the part in the \hyperref[youngDiagram]{Young diagram} associate
  0 & 0 & 0 & 0 & 0 & 0 \\
  \end{pmatrix}
  \]
-The type $(\lambda,\mu)$ of $M$ is
-$(7 6 5 5 3, 6 6 3 3 3 2 1 1 1)$, and the associated $(\nu^i)_{i=0}^4$ is
-given by
- \[
- \nu^0= 663332111,\quad \nu^1 = 6 4 4 3 1 1 ,\quad \nu^2 = 5 4 3 1 ,\quad \nu^3= 53 ,\quad \nu^4 = 3.
- \]
-A rigged configuration for this $\nuvec$ is given by the following decorated
-sequence of Young diagrams.
+The row and column sums give
+\begin{align*}
+ \lambda&=(7,6,5,5,3),\\
+ \mu&=(6,6,3,3,3,2,1,1,1).
+\end{align*}
+Starting with $\nu^0=\mu$, we obtain
+\begin{align*}
+ \nu^1&=(6,4,4,3,1,1),\\
+ \nu^2&=(5,4,3,1),\\
+ \nu^3&=(5,3),\\
+ \nu^4&=(3).
+\end{align*}
+The sizes decrease from $26$ to $19,13,8,3$ and finally to zero.
+For example, $Q_{11}=2$ and $P_{11}=1$, so the two rows of length
+one in $\nu^1$ admit the labels $(0,0)$, $(1,0)$ or $(1,1)$.
+Here we choose $(1,0)$.
  \begin{figure}
  \begin{ytableau}
   & & & & & \\
@@ -126,44 +143,58 @@ sequence of Young diagrams.
  *(lightblue) 0 & &  & \none 0
 \end{ytableau}
  \end{figure}
-The vacancy numbers have been written to the right of the parts (parts of the same size have the same
-vacancy). The shaded boxes are an example of a rigged configuration. Each such entry must not exceed
-the vacancy of that part. Furthermore, in diagram $i$,
-for sequence of block of parts of the same size $j$, the numbers in the shaded
-boxes are weakly decreasing, so that they form an integer partition $I^i_j$.
+The numbers to the right of each diagram give the vacancy numbers.
+The shaded cells contain the rigging.
 \end{example*}
 
+Rigged configurations of type $(\lambda,\mu)$ are in bijection with
+the semistandard tableaux in $\SSYT(\lambda,\mu)$. For a fixed
+configuration $\nuvec$, the number of riggings is
+\[
+ \prod_{i,j\geq1}\binom{P_{ij}+Q_{ij}}{Q_{ij}},
+\]
+since the boundary of $I^i_j$ is a lattice path across a rectangle
+with $Q_{ij}$ rows and $P_{ij}$ columns.
 
- The pair $(\nuvec, I)$ is called a \defin{rigged configuration}.
- The set of rigged configurations of type $(\lambda,\mu)$
- are in bijection with $\SSYT(\lambda,\mu)$.
-Given a configuration $\nuvec$, there are $\prod_{i,j \geq 1} \binom{P_{ij} + Q_{ij}}{Q_{ij}}$
-different rigged configurations.
+\subsection[configurationCharge]{Charge}
 
+We define the \defin{charge} of the configuration and of its rigging by
+\begin{align*}
+ \charge(\nuvec)&=\sum_{i,j\geq1}\binom{m_{ij}}{2},\\
+ \charge(\nuvec,I)&=\charge(\nuvec)+\sum_{i,j\geq1}|I^i_j|.
+\end{align*}
+Here we use $\binom{a}{2}=a(a-1)/2$ even for negative $a$.
+For instance, the entry $-1$ in the example contributes $1$.
+We take $I^i_j=\varnothing$ when $Q_{ij}=0$.
 
+\begin{theorem}[Kirillov--Reshetikhin, see \cite{DesarmenienLeclercThibon1994}]
+The \hyperref[kostkaFoulkesPolynomial]{Kostka--Foulkes polynomial} is
+\[
+ K_{\lambda\mu}(q)=
+ \sum_{\nuvec}q^{\charge(\nuvec)}
+ \prod_{i,j\geq1}\qbinom{P_{ij}+Q_{ij}}{Q_{ij}}_q,
+\]
+where the sum runs over the configurations of type $(\lambda,\mu)$.
+\end{theorem}
 
+Each configuration contributes its charge once. The $q$-binomial
+coefficient for $(i,j)$ sums $q^{|I^i_j|}$ over the partitions
+in the corresponding \hyperref[planePartitionsOneRow]{rectangle}.
 
- \subsection[configurationCharge]{Charge}
-
- The \defin{charge} of a configuration $\nuvec$ is
- \[
- \charge(\nuvec) = \sum_{i,j} \binom{ m_{ij} }{2},
- \]
- and the charge of a rigged configuration is defined as
- \[
- \charge(\nuvec,I) =  \charge(\nuvec) + \sum_{i,j} I^i_j.
- \]
-
-
- \begin{theorem}[See \cite{DesarmenienLeclercThibon1994}]
- The \hyperref[kostkaFoulkesPolynomial]{Kostka--Foulkes polynomial} $K_{\lambda\mu}(q)$ is equal to
- \[
- K_{\lambda\mu}(q) = \sum_{\nu} \prod_{i,j \geq 1} q^{\charge(\nu)} \qbinom{P_{ij} + Q_{ij}}{Q_{ij}}_q.
- \]
- \end{theorem}
-
-
-
+\begin{example}
+\label{riggedDegreeThree}
+Take $\lambda=(2,1)$ and $\mu=(1,1,1)$. The sizes force
+$\nu^1=(1)$ and $\nu^2=\varnothing$. The only nonzero column of
+$M$ has entries $2,1$, so $\charge(\nuvec)=1$.
+Since $P_{11}=Q_{11}=1$, the single label is either $0$ or $1$.
+The two charges are $1$ and $2$, giving
+\[
+ K_{(2,1),(1,1,1)}(q)=q\qbinom{2}{1}_q=q+q^2.
+\]
+We obtain the same polynomial from the
+\hyperref[kostkaChargeDegreeThree]{two tableau reading words} or
+the \hyperref[qHookThree]{$q$-hook formula}.
+\end{example}
 
 Further references include \name{Anne Schilling}'s review of the $X=M$ theorem
 and fermionic formulas \cite{Schilling2007XM}, her account of rigged

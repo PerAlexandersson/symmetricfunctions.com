@@ -1,28 +1,32 @@
 \metatitle{Touchard--Riordan polynomials}
-\metadescription{Touchard--Riordan polynomials and Catalan objects.}
+\metadescription{Crossings in perfect matchings, their Dyck paths and the Touchard--Riordan polynomials, with applications to rook placements and acyclic orientations.}
 \metakeywords{Touchard--Riordan polynomials,Dyck paths,perfect matchings,
 Pfaffians,rook placements,Macdonald polynomials}
 
 
 \section[unitIntervalAO]{A weighted Dyck path enumeration}
 
-In the \hyperref[chromaticQuasisymmetricGesselExpansion]{expansion of
-chromatic quasisymmetric functions} in the \hyperref[gessel]{Gessel
-quasisymmetric fundamental basis}, the following expression shows up, where
-$\avec$ is the \hyperref[areaSequence]{area sequence} of a
-\hyperref[chromaticQuasisymmetricUnitIntervalGraph]{unit interval graph}.
-The number of area sequences of length $n$ is the $n$th Catalan
-number \oeis{A000108}, and there is a natural correspondence between area sequences and
-\hyperref[qtCatalan]{Dyck paths} in $\DP(n)$.
+Draw a perfect matching as chords of a circle and count the pairs
+of chords that cross. We can group the matchings by their
+\hyperref[aoMaps]{Dyck paths}. Within each group the generating
+polynomial for crossings factors into $q$-integers.
 
-Let $\avec$ be an area sequence of length $n$ and let
-$X_{\avec}(q) \coloneqq \prod_{i=1}^n [a_i+1]_q$,
-where we use the $q$-analogue $[n]_q = 1+q+q^2+\dotsb+q^{n-1}$.
-Notice that $X_{\avec}(q)$ defines a weight on the corresponding Dyck path.
-This weight is quite remarkable.
+For a \hyperref[qtCatalan]{Dyck path} of semilength $n$, let $a_i$
+be its height just before the $i$th up-step. These heights form its
+\hyperref[areaSequence]{area sequence} $\avec$. We write $\DP(n)$ for
+the set of such sequences, counted by the Catalan numbers \oeis{A000108}.
+We give the path weight
+\[
+ X_{\avec}(q)=\prod_{i=1}^n[a_i+1]_q,
+ \qquad [h]_q=\sum_{j=0}^{h-1}q^j.
+\]
+The same product occurs when we
+\hyperref[chromaticQuasisymmetricGesselExpansion]{expand} the chromatic
+quasisymmetric function of the corresponding
+\hyperref[chromaticQuasisymmetricUnitIntervalGraph]{unit interval graph}
+in the \hyperref[gessel]{fundamental basis}.
 
-By using \cite[Thm.~1]{Flajolet2006}, we immediately get the following
-continued fraction:
+Flajolet's continued fraction \cite[Thm.~1]{Flajolet2006} gives
 \[
 \sum_{n\geq 0} z^n \sum_{\avec \in \DP(n) } X_{\avec}(q) =
 \cfrac{1}{
@@ -30,31 +34,42 @@ continued fraction:
 1 - \cfrac{z[2]_q}{
 1 - \cfrac{z[3]_q}{
 \cdots
-}}}}
+}}}}.
 \]
 
 \subsection[aoPerfectMatchings]{Perfect matchings}
 
-Let $\setPM(n)$ be the set of perfect matchings on $[2n]$, placed in a circle.
-Let $cr(M)$ denote the number of crossings.  Let the
-\defin{Touchard--Riordan polynomials}\label{touchardRiordanPolynomialDefinition},
-see \oeis{A067311}, be defined as
+Place $1,\dotsc,2n$ in order around a circle. Let $\setPM(n)$ be
+the set of perfect matchings on these vertices. Two edges $(i,j)$
+and $(k,\ell)$, written with $i<j$, $k<\ell$ and $i<k$, cross
+precisely when $i<k<j<\ell$. Write $cr(M)$ for the number of such
+pairs in $M$. The \defin{Touchard--Riordan polynomials}\label{touchardRiordanPolynomialDefinition}
+enumerate matchings by crossings \oeis{A067311},
 \[
-T_n(q) = \sum_{M \in \setPM(n)} q^{cr(M)}.
+ T_n(q)=\sum_{M\in\setPM(n)}q^{cr(M)}.
 \]
-Then
+
+\begin{example}
+\label{touchardFour}
+On four vertices, only $(1,3),(2,4)$ cross. The two other
+matchings, $(1,2),(3,4)$ and $(1,4),(2,3)$, contribute one each.
+Thus $T_2(q)=2+q$.
+\end{example}
+
+Read \cite{Read1979} obtained the continued fraction above for
+$\sum_{n\geq0}z^nT_n(q)$. Comparing coefficients gives
 \[
-T_n(q) = \sum_{\avec \in \catalan_n} X_{\avec}(q).
+ T_n(q)=\sum_{\avec\in\DP(n)} X_{\avec}(q).
 \]
-This follows from \cite{Read1979} who shows that $\sum_{n \geq 0} z^n T_n(q)$
-is given by the continued fraction expression above.
-
-
+We give a \hyperref[matchingCrossingProduct]{direct count} below.
 Another formula is
 \[
- (q-1)^m T_m(q) = \sum_{j=0}^{2m} (-1)^j \binom{2m}{j} q^{\binom{m-j+1}{2}},
+ (q-1)^m T_m(q)=
+ \sum_{j=0}^{2m}(-1)^j\binom{2m}{j}q^{\binom{m-j+1}{2}}.
 \]
-see \cite{PrasadRam2022x} for a connection with certain sets of subspaces of $F_q^{2m}$.
+Here $\binom{r}{2}=r(r-1)/2$ for all integers $r$. See
+\cite{PrasadRam2022x} for a connection with subspaces of
+$\mathbb{F}_q^{2m}$.
 
 \begin{example*}[Table of $T_n(q)$]
 
@@ -75,19 +90,17 @@ n & T_n(q) \\
 \end{example*}
 
 
-A perfect matching $M \in \setPM(n)$ may be described as a list of $n$ tuples,
-which we represent as an array.
+We write each edge $(i,j)$ with $i<j$. We call $i$ its
+\defin{opener}\label{matchingOpener} and $j$ its closer. Ordering
+the columns by their openers gives an array
 \[
-M=
-\begin{bmatrix}
-m_1 & m_3 &  m_5 & \dotsc & m_{2n-1} \\
-m_2 & m_4 &  m_6 &\dotsc & m_{2n},
-\end{bmatrix}
+ M=\begin{bmatrix}
+ o_1&o_2&\dotsc&o_n\\
+ c_1&c_2&\dotsc&c_n
+ \end{bmatrix},
 \]
-where $m_{2i-1} \lt m_{2i}$ for $i\in [n]$ and $m_{2i-1} \lt m_{2i+1}$
-for all $i \in [n-1]$.  That is, the top row is strictly increasing, and the
-smallest entry in each column appears at the top.
-We write $(i,j) \in M$ whenever $\binom{i}{j}$ appears as a column in $M$.
+where $o_1<\dotsb<o_n$ and $o_i<c_i$. Thus $(o_i,c_i)$ is an
+edge of $M$.
 
 \name{Renan Gross} and \name{Anđela Šarković} study a related Markov chain
 on chord diagrams where the chords match the sides of a $2n$-gon, rather than
@@ -98,11 +111,11 @@ maximal-genus Bolza diagram, and its mixing time is polynomial in $n$.
 
 \subsection[fixedOpeningMatchingPositivity]{Fixed opening sets and chromatic positivity}
 
-For an edge $\{a,b\}$ with $a<b$, call $a$ its \defin{opener}.  The
-\defin{opening set} of a matching $M$ is the set $\operatorname{Open}(M)$ of
-its openers.  The edges of $M$ form an \hyperref[intervalOrder]{interval order} $P_M$ by setting
+The \defin{opening set}\label{matchingOpeningSet} of a matching $M$ is the set $\operatorname{Open}(M)$ of
+its openers. We regard an edge $(a,b)$ as the interval $[a,b]$.
+The resulting \hyperref[intervalOrder]{interval order} $P_M$ satisfies
 \[
-\{a,b\}<_{P_M}\{c,d\}\quad\Longleftrightarrow\quad b<c.
+(a,b)<_{P_M}(c,d)\quad\Longleftrightarrow\quad b<c.
 \]
 For an opening set $O$ that occurs for some matching, set
 \[
@@ -110,9 +123,9 @@ S_O(\xvec)
 \coloneqq
 \sum_{\substack{M\in\setPM(n)\\\operatorname{Open}(M)=O}}
 \chrom_{\operatorname{Inc}(P_M)}(\xvec),
-\qquad
-H_O(\xvec)\coloneqq\omega S_O(\xvec).
 \]
+where $\operatorname{Inc}(P_M)$ is the incomparability graph of $P_M$.
+Write $H_O(\xvec)=\omega S_O(\xvec)$.
 
 \begin{theorem}[Chae, \cite[Thms.~4.7 and 6.1]{Chae2026Opening}]
 For every such opening set $O$, the function $S_O$ is
@@ -133,35 +146,45 @@ partitions.
 
 \subsection[pfaffian]{The Pfaffian}
 
-Perfect matchings are closely related to Pfaffians.
-Let $A$ be a $2n \times 2n$ skew-symmetric matrix.
-The \defin{Pfaffian}\label{pfaffianDefinition} of $A$ is defined as
+For a $2n\times 2n$ skew-symmetric matrix $A$, the
+\defin{Pfaffian}\label{pfaffianDefinition} is
 \[
-\pfaff(A) \coloneqq \sum_{M \in \setPM(n)} (-1)^{cr(M)} \prod_{(i,j) \in M} a_{ij}.
+ \pfaff(A)=\sum_{M\in\setPM(n)}(-1)^{cr(M)}
+ \prod_{(i,j)\in M}a_{ij},
 \]
-Then $\pfaff(A)^2 = |A|$.
-See \cite{Stembridge1990} for combinatorial applications of the Pfaffian.
-
-
+where we take $i<j$ in every factor. For example, the
+\hyperref[touchardFour]{three matchings on four vertices} give
+\[
+ \pfaff(A)=a_{12}a_{34}-a_{13}a_{24}+a_{14}a_{23}.
+\]
+Only the crossing pair has a minus sign. In general
+$\pfaff(A)^2=\det(A)$. See \cite{Stembridge1990} for
+combinatorial applications.
 
 \subsection[aoMaps]{Projection to Dyck paths}
 
-There is a natural projection $\psi$ from perfect matchings to Dyck paths.
+Read the vertices of $M$ in order. Write an up-step $0$ at each
+opener and a down-step $1$ at each closer. The height counts openers
+whose partners we have yet to reach. It stays nonnegative and ends
+at zero, so we obtain a Dyck path $\psi(M)$.
 
-Let $a_i \coloneqq (2i-1) - m_{2i-1}$ be the
-\defin{area sequence}\label{touchardRiordanAreaSequence} of the matching $M$.
-This defines a map from $\setPM(n)$ to $\DP(n)$.
-One can show $\psi$ is surjective and that $\psi: \setPM(n) \to \DP(n)$
-restricted to \emph{noncrossing} perfect matchings is a bijection.
+Before the $i$th opener $o_i$, we have seen $i-1$ openers and
+$o_i-i$ closers. Thus the
+\defin{area sequence}\label{touchardRiordanAreaSequence} of $M$ is given by
+\[
+ a_i=(i-1)-(o_i-i)=2i-1-o_i.
+\]
 
 \begin{example}
-
-The perfect matching
+For the matching in the figure the array is
 \[
-\{ \{1, 6\}, \{2, 4\}, \{3, 11\}, \{5, 7\}, \{8, 9\}, \{10, 12\}\}
+ M=\begin{bmatrix}
+ 1&2&3&5&8&10\\
+ 6&4&11&7&9&12
+ \end{bmatrix}.
 \]
-is mapped to the area sequence $0 1 2 2 1 1$
-which is the Dyck path $0 0 0 1 0 1 1 0 1 0 1 1$.
+The top row gives the positions of the zeros in $\mathtt{000101101011}$.
+The heights before these steps are $(0,1,2,2,1,1)$.
 
 \begin{figure}
 \svgimg[width=0.25\textwidth]{svg-images/perfectMatching.svg}{Perfect matching on 12 vertices.}
@@ -175,6 +198,27 @@ which is the Dyck path $0 0 0 1 0 1 1 0 1 0 1 1$.
 \end{ytableau}
 \end{figure}
 
+\end{example}
+
+\label{matchingCrossingProduct}
+Fix a Dyck path. At a down-step from height $h$, we can pair the
+closer with any of the $h$ openers still available. If we choose
+the $r$th most recent opener, the $r-1$ more recent openers must
+close later. Each of their edges crosses the one we just closed.
+We count each crossing exactly once, at its first closer, so this
+step contributes $1+q+\dotsb+q^{h-1}=[h]_q$.
+
+The number of choices at each step depends only on the height.
+For each $h$, as many down-steps leave height $h$ as up-steps
+reach it. Multiplying the factors gives $X_{\avec}(q)$. In
+particular, $\psi$ is surjective. Always choosing the most recent
+opener gives the unique \hyperref[nonCrossingMatchingCSP]{noncrossing
+matching} above the path.
+
+\begin{example}
+The word $\mathtt{0011}$ gives two choices at its first closer,
+so its weight is $1+q$. For $\mathtt{0101}$ both pairs are forced,
+giving weight $1$. Their sum recovers $T_2(q)$.
 \end{example}
 
 \subsection[aoOnUnitIntervalGraphs]{Acyclic orientations of unit interval graphs}
@@ -192,10 +236,18 @@ Then
 
 \subsection[aoRooks]{Rook placements}
 
-Given an area sequence $\avec$ of length $n$, we can complete the Dyck path to a Ferrers board.
-Let $RP(\avec)$ be the set of non-attacking rook placements on this board, using $n$ rooks.
-An \defin{inversion} of a rook placement $\pi$ is a square on the board with no rook above it,
-and no rook to its left. Let $\inv(\pi)$ denote the number of such inversions.
+Make a Ferrers board with the openers in decreasing order from
+top to bottom and the closers in increasing order from left to right.
+Include a cell if its opener precedes its closer. Thus each row is
+right-justified. Placing a rook at each matched pair gives a placement
+of $n$ nonattacking rooks, and each such placement gives a matching.
+Write $RP(\avec)$ for the set of placements.
+
+An \defin{inversion} of a placement $\pi$ is an empty cell of the
+board with no rook above it in its column and no rook to its left
+in its row. Such a cell $(i,j)$ corresponds to two rooks $(i,\ell)$
+and $(k,j)$ with $k<i<j<\ell$. Hence the number $\inv(\pi)$ of
+inversions equals the number of crossings.
 
 \begin{theorem}[See, for example, \cite[Sec.~9]{AlexanderssonPanova2018}]
 \[
@@ -203,8 +255,7 @@ X_\avec(q) = \sum_{\pi \in RP(\avec)} q^{\inv(\pi)}.
 \]
 \end{theorem}
 
-The fact that the number of rook placements factors
-nicely was first proved in \cite{GoldmanJoichiWhite1975}.
+The product formula at $q=1$ goes back to \cite{GoldmanJoichiWhite1975}.
 For the same product as the length generating function of a lower Bruhat
 interval of a $312$-avoiding permutation, with ascents and peaks as further
 statistics, see \hyperref[dyckPathBruhatPolynomials]{polynomials indexed by
@@ -301,7 +352,7 @@ It is also the coefficient of the highest power of $t$ in the corresponding
 $\macdonaldH_\lambda(\xvec;q,t)$
 \cite[Sec.~2.8]{AlexanderssonUhlin2020}.  The cyclic-sieving statement for these specialized
 \hyperref[macdonaldE]{nonsymmetric Macdonald polynomials} also has a fixed-content
-refinement: the coefficient
+refinement. The coefficient
 $[\monomial_\nu]\macdonaldE_{n\lambda}(\xvec;q,0)$ is itself a
 cyclic-sieving polynomial for coinversion-free fillings of shape $n\lambda$
 and content $\nu$ \cite[Thm.~4.3]{AlexanderssonUhlin2020}.
@@ -316,10 +367,11 @@ basis for the positive part of $U_q(\widehat{\mathfrak{sl}}_2)$
 
 \section[aoOther]{Other references}
 
-See \cite{CiglerZeng2011} for connection with Hermite polynomials and $q$-Fibonacci numbers.
+See \cite{CiglerZeng2011} for a connection with Hermite polynomials and $q$-Fibonacci numbers.
 
 \name{Eli Bagno} and \name{David Garber} define symmetric functions that
 enumerate set partitions by positions $i$ for which $i$ and $i+1$ lie in the
-same block \cite{BagnoGarber2026x}.  They prove hook-Schur positivity, with
-the hook coefficients given by Touchard--Riordan polynomials; in the
-noncrossing case the coefficients form the Motzkin triangle.
+same block \cite{BagnoGarber2026x}.  They prove hook-Schur positivity. The hook coefficients count
+partial matchings with a prescribed number of chords by crossings,
+generalizing the Touchard--Riordan polynomials above. In the
+noncrossing case these coefficients form the Motzkin triangle.

@@ -4,8 +4,8 @@
 
 \section[posets]{Posets}
 
-A \defin{poset}\label{poset} is a set $P$ with a partial order $\leq_P$:
-the relation is reflexive, antisymmetric, and transitive.  We write
+A \defin{poset}\label{poset} is a set $P$ with a partial order $\leq_P$.
+The relation is reflexive, antisymmetric, and transitive.  We write
 $x\lt_P y$ if $x\leq_P y$ and $x\neq y$.  A
 \defin{cover relation}\label{coverRelation} is a relation
 $x\lessdot_P y$ such that $x\lt_P y$ and there is no $z$ with
@@ -15,11 +15,9 @@ relations.
 
 Two basic examples are the \defin{chain}\label{chainPoset}
 $1\lt 2\lt \dotsb \lt n$ and the \defin{antichain}\label{antichain} on $n$
-elements, in which no two distinct elements are comparable.  Posets are useful
-because many combinatorial objects are naturally sets with precedence
-constraints: boxes in a \hyperref[youngDiagram]{Young diagram}, roots in a
-root poset, subsets ordered by inclusion, or independent sets ordered by
-inclusion.
+elements, in which no two distinct elements are comparable. We can
+also order the boxes in a \hyperref[youngDiagram]{Young diagram}
+by their coordinates, or the independent sets of a graph by inclusion.
 
 \section[linearExtensions]{Linear extensions}
 
@@ -29,7 +27,8 @@ $(p_1,p_2,\dotsc,p_n)$ of the elements of $P$ such that
 \[
   p_i\lt_P p_j \quad\Longrightarrow\quad i\lt j.
 \]
-Equivalently, it is an order-preserving bijection $P\to [n]$.
+Equivalently, assigning position $i$ to $p_i$ gives an
+order-preserving bijection $P\to [n]$.
 We write $e(P)$ for the number of linear extensions of $P$.
 
 \begin{example*}[Three small posets]
@@ -38,21 +37,22 @@ $c$, so that $a\lt c$ and $b\lt c$.  Its linear extensions are
 \[
   (a,b,c),\qquad (b,a,c).
 \]
-For the chain $a\lt b\lt c$, there is exactly one linear extension:
+For the chain $a\lt b\lt c$, there is exactly one linear extension,
 $(a,b,c)$.  For the antichain on $\{a,b,c\}$, every ordering is allowed, so
 there are $3!=6$ linear extensions.
 \end{example*}
 
 \begin{example*}[A four-element poset]
-Let $P$ be the poset on $\{a,b,c,d\}$ with cover relations $a\lessdot c$,
-$b\lessdot c$, and $b\lessdot d$; its Hasse diagram is drawn below.
-A linear extension must place $a$ before $c$, and $b$ before both $c$ and $d$.
-Hence $P$ has exactly the five linear extensions
+\label{posetFourExtensions}
+Let $P$ have cover relations $a\lessdot c$, $b\lessdot c$ and
+$b\lessdot d$. We write $abcd$ for the ordering $(a,b,c,d)$.
+If we start with $a$, we must take $b$ next. If we start with $b$,
+we can take either $a$ or $d$ next. In the latter case the last
+two elements must be $a,c$ in that order. This gives
 \[
-  (a,b,c,d),\quad (a,b,d,c),\quad (b,a,c,d),\quad (b,a,d,c),\quad (b,d,a,c),
+  abcd,\quad abdc,\quad bacd,\quad badc,\quad bdac,
 \]
-so that $e(P)=5$.  The other $19$ orderings of $\{a,b,c,d\}$ each violate at
-least one of the three cover relations.
+so $e(P)=5$.
 
 \begin{figure}
 \svgimg[width=0.25\textwidth]{svg-images/posetsNPoset.svg}{Hasse diagram of the four-element poset with covers a<c, b<c and b<d: a and b on the bottom row, c and d on the top row, and edges a-c, b-c, b-d.}
@@ -61,29 +61,25 @@ The figure shows the Hasse diagram of $P$, with smaller elements lower.
 \end{example*}
 
 
-Counting linear extensions is difficult in general: \name{Graham Brightwell}
-and \name{Peter Winkler} prove that this counting problem is
-\#P-complete \cite{BrightwellWinkler1991}.  This is one reason why product
-formulas, recurrences, and special poset classes are valuable.
+\name{Graham Brightwell} and \name{Peter Winkler} prove that counting
+linear extensions is \#P-complete \cite{BrightwellWinkler1991}.
+For some classes of posets we can compute $e(P)$ by a
+\hyperref[posetHookFormulas]{hook formula}.
 
 \section[jordanHolderSet]{Jordan--Hölder sets}
 
-A linear extension is usually a word in the \emph{elements} of $P$.  A
-\defin{Jordan--Hölder set} records instead the
-\emph{labels} that appear along a linear extension.
-
-More precisely, let $w:P\to [n]$ be a bijective labeling.  The
-\defin{labeled poset}\label{labeledPoset} is the pair $(P,w)$.  A labeling is
+Given a linear extension $(p_1,\dotsc,p_n)$, we can read off the
+labels in that order. Formally, a \defin{labeled poset}\label{labeledPoset}
+is a pair $(P,w)$ where $w:P\to[n]$ is a bijection. The labeling is
 \defin{natural}\label{naturalLabeling} if $x\lt_P y$ implies
-$w(x)\lt w(y)$.  The Jordan--Hölder set of the labeled poset $(P,w)$ is
-\[
-  \mathcal{L}(P,w)
-  \coloneqq
-  \{\sigma\in\symS_n : \sigma^{-1}\circ w \text{ is order-preserving}\}.
-\]
-Thus $\sigma$ is the word of labels seen in some linear extension of $P$.
-The poset determines the possible element orders; the labeling translates
-those orders into permutations.
+$w(x)\lt w(y)$.
+
+The \defin{Jordan--Hölder set} $\mathcal{L}(P,w)$ consists of the
+permutations $w(p_1)\dotsm w(p_n)$ as $(p_1,\dotsc,p_n)$ runs over
+all linear extensions of $P$. Equivalently, a permutation
+$\sigma\in\symS_n$ belongs to $\mathcal{L}(P,w)$ precisely when
+$\sigma^{-1}\circ w$ is order-preserving. Indeed, $\sigma^{-1}(w(x))$
+is the position of $x$ in the extension.
 
 \begin{example*}[Same poset, different labels]
 Let $P$ be the poset $a,b\lt c$.  With the natural labeling
@@ -97,8 +93,8 @@ Jordan--Hölder set becomes
 \[
   \mathcal{L}(P,w)=\{231,321\}.
 \]
-This distinction is important in the theory of
-\hyperref[pPartition]{$P$-partitions}, where \hyperref[descentSet]{descent sets} of the label words
+In the theory of
+\hyperref[pPartition]{$P$-partitions}, the \hyperref[descentSet]{descent sets} of the label words
 control the expansion in the \hyperref[gessel]{fundamental quasisymmetric}
 basis.
 \end{example*}
@@ -107,7 +103,7 @@ basis.
 
 Let $(P,w)$ be a labeled poset.  The
 \defin{$P$-Eulerian polynomial} is the descent
-generating polynomial of the Jordan--Hölder set:
+generating polynomial of the Jordan--Hölder set,
 \[
   W_{P,w}(t)
   \coloneqq
@@ -127,18 +123,29 @@ from the previous example, the Jordan--Hölder set is $\{231,321\}$, so the
 corresponding labeled-poset Eulerian polynomial is $t+t^2$.
 \end{example*}
 
-The $P$-Eulerian polynomial appears in the \hyperref[ehrhartTheory]{Ehrhart theory} of
-\hyperref[orderPolytope]{order polytopes}: the $h^*$-polynomial of
-$\mathcal{O}(P)$ is the $P$-Eulerian polynomial for a natural labeling.  This
-is the bridge between \hyperref[linearExtension]{linear extensions},
-\hyperref[descentSet]{descent statistics}, and \hyperref[posetRealRooted]{real-rootedness
-questions for posets}.  A famous question in this direction was the
-\hyperref[neggersStanleyConjecture]{Neggers--Stanley conjecture}, which asked
-for real-rootedness of these polynomials in broad generality.
+\begin{example}
+\label{posetFourDescent}
+Label $a,b,c,d$ in the \hyperref[posetFourExtensions]{four-element
+example} by $1,2,3,4$, respectively. The five extensions give
+\[
+ 1234,\quad1243,\quad2134,\quad2143,\quad2413.
+\]
+Only $2143$ has two descents. The word $1234$ has none and the
+other three words have one each. In particular,
+\hyperref[permutation2413]{$2413$} has a descent at position $2$.
+Thus $W_P(t)=1+3t+t^2$.
+\end{example}
+
+For a natural labeling, $W_P(t)$ is the $h^*$-polynomial of the
+\hyperref[orderPolytope]{order polytope} of $P$. We give the
+\hyperref[posetPolytopes]{generating function} below. For
+\hyperref[posetRealRooted]{real-rootedness questions} about
+descent polynomials, see the
+\hyperref[neggersStanleyConjecture]{Neggers--Stanley conjecture}.
 
 \begin{example*}[Small naturally labeled posets]
-The polynomial \(W_P(t)\) records the descent distribution of the linear
-extensions; it is not the same data as the poset itself.
+For the antichain, every permutation contributes, so $W_P(t)$ is the
+ordinary \hyperref[eulerianPolynomial]{Eulerian polynomial}.
 
 \begin{tabular}{lll}
 \toprule
@@ -158,7 +165,8 @@ The \defin{chain polynomial}\label{chainPolynomial} of a finite poset $P$ is
 \[
  f_P(t)=\sum_{i\geq0}c_i(P)t^i,
 \]
-where $c_i(P)$ is the number of $i$-element chains in $P$; equivalently,
+where $c_i(P)$ is the number of $i$-element chains in $P$, including the empty chain for $i=0$.
+Equivalently,
 $f_P$ is the $f$-polynomial of the order complex $\Delta(P)$.
 
 \begin{theorem}[Athanasiadis--Douvropoulos--Kalampogia-Evangelinou]
@@ -194,20 +202,35 @@ $I\subseteq P$ such that $x\in I$ and $y\leq_P x$ imply $y\in I$.  Dually, an
 \defin{order filter}\label{orderFilter} is an upward-closed subset.  An
 \defin{antichain} is a subset whose elements are pairwise incomparable.
 
-Order ideals and antichains are equivalent data: an ideal is determined by
-its maximal elements, and those maximal elements form an antichain.  This is
-the starting point for many actions such as rowmotion and promotion, and it is
-also why the lattice of ideals of a poset appears throughout algebraic
-combinatorics.
+An ideal is determined by the antichain of its maximal elements.
+Conversely, an antichain $A$ determines the ideal of all elements
+that lie below or equal to some member of $A$.
+
+The order ideals form a lattice $J(P)$ under inclusion, with union
+as join and intersection as meet. Each \hyperref[linearExtension]{linear extension} gives a
+maximal chain of ideals by taking its initial segments. Conversely,
+each cover in $J(P)$ adds one element, so we recover the extension
+by reading these elements along the chain.
+
+\begin{example}
+\label{posetFourIdeals}
+The extension $bdac$ of the \hyperref[posetFourExtensions]{four-element
+poset} gives the chain
+\[
+ \emptyset\subset\{b\}\subset\{b,d\}\subset\{a,b,d\}\subset P.
+\]
+The remaining ideals are $\{a\}$, $\{a,b\}$ and $\{a,b,c\}$.
+Thus $J(P)$ has eight elements and five maximal chains.
+\end{example}
 
 \begin{example*}[Ideals in a three-element poset]
 For the poset $a,b\lt c$, the order ideals are
 \[
-  \emptyset,\qquad \{a\},\qquad \{b\},\qquad \{a,b\},\qquad \{a,b,c\}.
+  \emptyset,\quad \{a\},\quad \{b\},\quad \{a,b\},\quad \{a,b,c\}.
 \]
 The maximal elements of these ideals are respectively
 \[
-  \emptyset,\qquad \{a\},\qquad \{b\},\qquad \{a,b\},\qquad \{c\},
+  \emptyset,\quad \{a\},\quad \{b\},\quad \{a,b\},\quad \{c\},
 \]
 which are precisely the antichains of the poset.
 \end{example*}
@@ -226,27 +249,22 @@ Their union $\{a,b\}$ covers both and is itself covered by $\{a,b,c\}$.
 
 Independent sets of a graph or \hyperref[matroidDefinition]{matroid} can also be ordered by inclusion.  For
 a graph $G$, the independent sets form a down-set in the
-\hyperref[booleanLattice]{Boolean lattice} $2^{V(G)}$.  This poset is usually
-not a lattice under union, but it is a natural way to turn graph-theoretic
-independence into an ordered object.
+\hyperref[booleanLattice]{Boolean lattice} $2^{V(G)}$.  If $u,v$ are adjacent, the independent sets $\{u\}$ and
+$\{v\}$ have no common upper bound among independent sets.
 
 \section[posetHookFormulas]{Hook formulas}
 
-Many important posets have unexpectedly simple formulas for $e(P)$.
-
-For a partition $\lambda$, the boxes of its \hyperref[youngDiagram]{Young
-diagram} form a poset by declaring a box to be less than the boxes weakly
-southeast of it.  A \hyperref[standardYoungTableau]{standard Young tableau}
-of shape $\lambda$ is the same thing as a linear extension of this
-Young-diagram poset.  The classical
-\hyperref[partitionCores]{hook formula} says
+Order the boxes of a \hyperref[youngDiagram]{Young diagram} of shape
+$\lambda$ by $(i,j)\leq(k,\ell)$ if $i\leq k$ and $j\leq\ell$.
+Numbering the boxes in the order of a linear extension gives a
+\hyperref[standardYoungTableau]{standard Young tableau}.
+The Frame--Robinson--Thrall \hyperref[partitionCores]{hook-length formula}
+\cite{FrameRobinsonThrall} gives
 \[
-  e(\lambda)=|\SYT(\lambda)|
-  = \frac{|\lambda|!}{\prod_{\square\in\lambda} h(\square)}.
+ e(\lambda)=|\SYT(\lambda)|
+ =\frac{|\lambda|!}{\prod_{\square\in\lambda}h(\square)}.
 \]
-Equivalently, this is the Frame--Robinson--Thrall hook-length formula
-\cite{FrameRobinsonThrall}.  See also the
-\hyperref[prelimQHook]{$q$-hook formula}.
+See also the \hyperref[prelimQHook]{$q$-hook formula}.
 
 \begin{example*}[The Young-diagram poset of $(3,2)$]
 Write $(i,j)$ for the box in row $i$ and column $j$.  The boxes of the shape
@@ -255,9 +273,11 @@ $(1,1)\lessdot(1,2)$, $(1,1)\lessdot(2,1)$, $(1,2)\lessdot(1,3)$,
 $(1,2)\lessdot(2,2)$, and $(2,1)\lessdot(2,2)$.
 The \hyperref[hookLength]{hook lengths} are $4,3,1$ in the first row and $2,1$ in the second, so
 \[
-  e(\lambda)=\frac{5!}{4\cdot3\cdot1\cdot2\cdot1}=\frac{120}{24}=5,
+  e(\lambda)=\frac{5!}{4\cdot3\cdot1\cdot2\cdot1}=\frac{120}{24}=5.
 \]
-which agrees with a direct count of the linear extensions of the poset below.
+We can also count directly. The first box must be $(1,1)$.
+Removing it leaves the \hyperref[posetFourExtensions]{four-element
+poset} above, with $a=(2,1)$, $b=(1,2)$, $c=(2,2)$ and $d=(1,3)$.
 
 \begin{figure}
 \svgimg[width=0.7\textwidth]{svg-images/posetsYoungDiagramPoset.svg}{The Young diagram of the partition (3,2) next to the Hasse diagram of its box poset, with minimum box (1,1), boxes (1,2) and (2,1) above it, and above those the boxes (1,3) and (2,2); (1,2) lies below both (1,3) and (2,2), and (2,1) lies below (2,2).}
@@ -276,14 +296,12 @@ where $T_v$ is the rooted subtree consisting of $v$ and all its descendants.
 This formula is discussed, for example, by \name{Donald E. Knuth}
 \cite{Knuth1998ArtOfProgramming}.
 
-Hook formulas also exist for shifted shapes, $d$-complete posets, and several
-other structured families.  The important contrast is that such formulas are
-special: for an arbitrary poset, counting linear extensions is computationally
-hard \cite{BrightwellWinkler1991}.
+There are also hook formulas for shifted shapes and $d$-complete posets.
 
 \section[posetPolytopes]{Order and chain polytopes}
 
-Finite posets have a direct polyhedral avatar.  The
+Stanley introduced two polytopes associated with a finite poset $P$
+\cite{Stanley86TwoPosetPolytopes}. The
 \hyperref[orderPolytope]{order polytope} $\mathcal{O}(P)$ is the set of
 functions $f:P\to [0,1]$ such that $x\leq_P y$ implies $f(x)\leq f(y)$.
 The \hyperref[chainPolytope]{chain polytope} $\mathcal{C}(P)$ is cut out by
@@ -291,20 +309,34 @@ nonnegativity and the inequalities
 \[
   f(x_1)+f(x_2)+\dotsb+f(x_k)\leq 1
 \]
-for every chain $x_1<_P x_2<_P\dotsb<_P x_k$.  Stanley introduced these two
-poset polytopes in \cite{Stanley86TwoPosetPolytopes}.
+for every chain $x_1<_P x_2<_P\dotsb<_P x_k$.
 
-The normalized volume of $\mathcal{O}(P)$ is $e(P)$, and the
-\hyperref[ehrhart]{$h^*$-polynomial} of $\mathcal{O}(P)$ is the descent
-generating polynomial of the linear extensions of $P$.  Thus \hyperref[orderPolytopeDefinition]{order polytopes}
-connect linear extensions to \hyperref[ehrhartTheory]{Ehrhart theory} and to real-rootedness questions
-for descent polynomials.
+The normalized volume of $\mathcal{O}(P)$ is $e(P)$. To compute its
+\hyperref[ehrhart]{Ehrhart series}, consider a lattice point of
+$m\mathcal{O}(P)$. Its coordinates form an order-preserving map
+from $P$ to $\{0,\dotsc,m\}$. Adding one to every value gives a
+map to $[m+1]$, so the \hyperref[orderPolynomials]{order polynomial}
+counts these points as $\Omega_P(m+1)$.
 
-The same story appears in the theory of
-\hyperref[pPartition]{$P$-partitions}: the
-\hyperref[orderPolynomials]{order polynomial} $\Omega_P(m)$ counts
-order-preserving maps $P\to [m]$, and its generating function has numerator
-the $P$-Eulerian polynomial.
+For a natural labeling of $P$ with $n$ elements, the
+\hyperref[pPartition]{$P$-partition} formula gives
+\[
+ \sum_{m\geq0}\Omega_P(m+1)t^m=
+ \frac{W_P(t)}{(1-t)^{n+1}}.
+\]
+Thus the $h^*$-polynomial of the
+\hyperref[orderPolytopeDefinition]{order polytope} is $W_P(t)$.
+See also the \hyperref[ehrhartTheory]{Ehrhart theory} of polytopes.
+
+\begin{example}
+For our \hyperref[posetFourDescent]{four-element poset}, the coefficient
+of $t$ in $(1+3t+t^2)/(1-t)^5$ is $5+3=8$. Indeed, an order-preserving
+map to $\{0,1\}$ is determined by the ideal on which it takes the
+value zero. We found \hyperref[posetFourIdeals]{eight such ideals}.
+For the poset of boxes of a diagram, this is the same construction
+as for \hyperref[planePartitionsBinary]{binary plane partitions},
+with zeros and ones interchanged.
+\end{example}
 
 \section[posetStableTamari]{Tamari lattices}
 
@@ -332,16 +364,22 @@ maximum is $U^nD^n$.
 
 \begin{example*}[The Tamari lattice $T_4$]
 The lattice $T_4$ has $14$ elements and $21$ cover relations, and every
-element takes part in exactly three cover relations.  Unlike the Boolean
-lattice, $T_4$ is not graded: its maximal chains have lengths $3$, $4$, $5$
-and $6$.  A shortest one is
-\[
-  UDUDUDUD \lessdot UDUDUUDD \lessdot UDUUUDDD \lessdot UUUUDDDD,
-\]
-and a longest one is
+element takes part in exactly three cover relations.  The maximal chains have lengths $3$, $4$, $5$
+and $6$, so $T_4$ is not graded. Starting at $UDUDUDUD$, we can
+reach $UUUUDDDD$ in three covers,
 \begin{align*}
-  UDUDUDUD &\lessdot UUDDUDUD \lessdot UUDUDDUD \lessdot UUDUDUDD\\
-  &\lessdot UUUDDUDD \lessdot UUUDUDDD \lessdot UUUUDDDD.
+ UDUDUDUD&\lessdot UDUDUUDD\\
+ &\lessdot UDUUUDDD\\
+ &\lessdot UUUUDDDD,
+\end{align*}
+or in six covers,
+\begin{align*}
+ UDUDUDUD&\lessdot UUDDUDUD\\
+ &\lessdot UUDUDDUD\\
+ &\lessdot UUDUDUDD\\
+ &\lessdot UUUDDUDD\\
+ &\lessdot UUUDUDDD\\
+ &\lessdot UUUUDDDD.
 \end{align*}
 
 \begin{figure}
@@ -380,16 +418,19 @@ of the standard cyclic actions behind \hyperref[cyclicSieving]{CSPs} for
 \section[posetClasses]{Some classes of posets}
 
 The \defin{width}\label{posetWidth} of a poset is the largest size of an
-\hyperref[antichain]{antichain}.  Width-one posets are chains; width-two
-posets already contain rich examples such as the posets attached to skew
-Ferrers diagrams and \hyperref[latticePathMatroids]{lattice path matroids}.
+\hyperref[antichain]{antichain}.  Width-one posets are chains. Examples of width-two posets
+arise from skew Ferrers diagrams and
+\hyperref[latticePathMatroids]{lattice path matroids}.
 
-A \defin{ranked poset}\label{rankedPoset} is a poset with a \hyperref[rankFunction]{rank function}
-\(\rho:P\to\setN\) such that \(x\lessdot_P y\) implies
-\(\rho(y)=\rho(x)+1\).  A poset is
-\defin{graded}\label{gradedPoset} if every maximal chain in every interval has
-the same length; finite graded posets are ranked after choosing the rank of
-each minimal element.
+A \defin{ranked poset}\label{rankedPoset} has a rank function
+$\rho:P\to\setN$ such that $x\lessdot_P y$ implies
+$\rho(y)=\rho(x)+1$. We use \defin{graded}\label{gradedPoset}
+for the condition that in each interval $[x,y]$, all maximal
+chains from $x$ to $y$ have the same length. A ranked poset
+satisfies this condition since each such chain has length
+$\rho(y)-\rho(x)$. Conversely, if a finite graded poset has a
+minimum, we can take $\rho(y)$ to be the length of a maximal
+chain from the minimum to $y$.
 
 A \defin{lattice}\label{latticePoset} is a poset in which every two elements
 have a meet and a join, usually written $x\wedge y$ and $x\vee y$.  A basic

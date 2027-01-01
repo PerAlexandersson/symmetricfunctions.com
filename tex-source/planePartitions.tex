@@ -1,66 +1,91 @@
 \metatitle{Plane partitions}
-\metadescription{Plane partitions.}
-
+\metadescription{MacMahon's volume formula for plane partitions in a box and Kreweras's determinant for skew shapes, with examples.}
 
 \section[planePartitions]{Plane partitions}
 
-A \defin{plane partition} is an array $\pi_{ij}$ of non-negative 
-integers with weakly decreasing rows and columns.
-We let $|\pi|$ denote the total sum of the entries.
+A \defin{plane partition}\label{planePartitionDefinition} is a filling
+of a diagram by nonnegative integers that decrease weakly along each
+row from left to right and down each column. We can think of the entry
+$\pi_{ij}$ as the height of a stack of cubes in cell $(i,j)$.
+The volume $|\pi|=\sum_{i,j}\pi_{ij}$ counts all the cubes.
 
-See \href{http://www-math.mit.edu/~rstan/pubs/pubfiles/75.pdf}{Stanley's survey}
-for a bit more background.
+\subsection[planePartitionsBox]{Plane partitions in a box}
+
+A plane partition fits in an $a\times b\times m$ box if it has at most
+$a$ rows, at most $b$ columns and no entry greater than $m$. We fill
+unused cells of the $a\times b$ rectangle with zeros.
 
 \begin{theorem}[MacMahon, \cite{MacMahon1960}]
-We have
+Summing over plane partitions in an $a\times b\times m$ box gives
 \[
-\sum_{\pi} q^{|\pi|} = 
-\prod_{i=1}^a \prod_{j=1}^b \prod_{k=1}^m
-\frac{1-q^{i+j+k-1}}{1-q^{i+j+k-2}}
+ \sum_{\pi} q^{|\pi|} =
+ \prod_{i=1}^a \prod_{j=1}^b \prod_{k=1}^m
+ \frac{1-q^{i+j+k-1}}{1-q^{i+j+k-2}}.
 \]
-where the sum is over all plane partitions 
-with $\leq a$ rows, $\leq b$ columns and largest entry $\leq m$.
 \end{theorem}
 
 \begin{example}
-For \(a=1\), \(b=2\), and \(m=2\), the plane partitions are weakly
-decreasing rows \((u,v)\) with \(2\geq u\geq v\geq 0\).  They are
+\label{planePartitionsOneRow}
+For $a=1$ and $b=m=2$, we choose a row $(u,v)$ with
+$2\geq u\geq v\geq 0$. The six choices are
 \[
-  (0,0),\quad (1,0),\quad (1,1),\quad
-  (2,0),\quad (2,1),\quad (2,2),
+\begin{array}{ccc}
+ (0,0)&(1,0)&(1,1)\\
+ (2,0)&(2,1)&(2,2).
+\end{array}
 \]
-so the generating polynomial is
-\[
-  1+q+2q^2+q^3+q^4.
-\]
-The product formula gives the same value:
-\[
-  \frac{1-q^2}{1-q}
-  \frac{1-q^3}{1-q^2}
-  \frac{1-q^3}{1-q^2}
-  \frac{1-q^4}{1-q^3}
-  =
-  \frac{(1-q^3)(1-q^4)}{(1-q)(1-q^2)}
-  =
-  1+q+2q^2+q^3+q^4.
-\]
+Both $(1,1)$ and $(2,0)$ have volume two. Each other volume occurs
+once. In MacMahon's product the factors for consecutive $k$ cancel,
+and we obtain the \hyperref[qBinomialCoefficient]{$q$-binomial coefficient}
+\begin{align*}
+ \qbinom{4}{2}_q
+ &=\frac{(1-q^3)(1-q^4)}{(1-q)(1-q^2)}\\
+ &=1+q+2q^2+q^3+q^4.
+\end{align*}
+Indeed, the two heights are the row lengths of a partition in a
+$2\times2$ square, and its area is $u+v$.
 \end{example}
 
+\subsection[planePartitionsSkew]{Plane partitions of skew shape}
+
+We now fix a \hyperref[skewShapeDefinition]{skew shape} $\lambda/\mu$
+and allow zeros in its cells. We pad $\mu$ with zeros to length
+$\ell=\length(\lambda)$.
 
 \begin{theorem}[Kreweras, \cite{Kreweras1965}]
-The number of plane partitions of shape $\lambda/\mu$
-with maximal entry at most $m$, is given by
+The number of plane partitions of shape $\lambda/\mu$ with entries
+at most $m$ is
 \[
-\det\left(
-\binom{\lambda_i-\mu_j + m}{i-j+m}
-\right)_{i,j=1,\dotsc,\ell}
+ \det\left[
+ \binom{\lambda_i-\mu_j+m}{i-j+m}
+ \right]_{1\leq i,j\leq\ell}.
 \]
-where $\ell = \length(\lambda)$.
+We set $\binom{a}{b}=0$ unless $0\leq b\leq a$.
 \end{theorem}
-Note that this allows us to efficiently compute the
-\hyperref[ehrhartPolynomialDefinition]{Ehrhart polynomial} of
-\hyperref[orderPolytopeDefinition]{order polytopes} associated with Ferrers
-diagrams.
+
+\begin{example}
+\label{planePartitionsBinary}
+Take $\lambda=(2,1)$, $\mu=\varnothing$ and $m=1$. The determinant is
+\[
+ \det\begin{pmatrix}3&1\\1&2\end{pmatrix}=5.
+\]
+The cells containing ones form an \hyperref[posetIdeals]{order ideal}
+in the diagram, ordered coordinatewise. We can choose
+$\varnothing$, $(1)$, $(2)$, $(1,1)$ or $(2,1)$. Their boundaries
+give the five \hyperref[lgvNorthSteps]{lattice paths} counted by
+the same determinant.
+\end{example}
+
+More generally, replacing each entry $\pi_{ij}$ by $m-\pi_{ij}$
+gives an order-preserving map from the cells to $\{0,\dotsc,m\}$.
+These maps are the lattice points in the $m$th dilate of the
+\hyperref[orderPolytopeDefinition]{order polytope}. Thus the
+determinant gives its \hyperref[ehrhartPolynomialDefinition]{Ehrhart polynomial}.
+
+\subsection[planePartitionsRelated]{Symmetry classes and related enumerations}
+
+For background, see
+\href{https://www-math.mit.edu/~rstan/pubs/pubfiles/75.pdf}{Stanley's survey}.
 
 \name{Ilse Fischer} and \name{Florian Schreier-Aigner} introduce a family of
 \hyperref[schurPositiveDefinition]{Schur-positive} symmetric functions defined as sums over totally symmetric
@@ -89,4 +114,4 @@ distribution of the numbers of minima and maxima on $(m,n,k)$-Gog
 trapezoids agrees with that of maxima and minima on $(m,n,k)$-Magog
 trapezoids.
 
-\name{Sam Hopkins}: \href{https://mathoverflow.net/questions/350445/determinantal-formula-for-plane-partitions-of-shifted-shape}{Is there a similar formula for shifted shapes?}
+\name{Sam Hopkins} asks \href{https://mathoverflow.net/questions/350445/determinantal-formula-for-plane-partitions-of-shifted-shape}{whether a similar determinant exists for shifted shapes}.
