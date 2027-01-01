@@ -195,28 +195,61 @@ by mapping promotion to toggles.
 
 \subsection[cspRectangularSSYTContent]{Rectangular tableaux with prescribed content}
 
-\name{Bruce Fontaine} and \name{Joel Kamnitzer} refine
-\name{Brendon Rhoades}' result in the following manner
-\cite{FontaineKamnitzer2013}.
-Let $\gamma$ be a composition of $ab$, such that $\gamma$ is invariant
-under $\ell$-th cyclic shift,
-and let $\partial$ denote the \hyperref[kpromotion]{$k$-promotion} operator.
-Then
-\[
-\left( \SSYT(a^b,\gamma), \langle \partial^\ell \rangle,
-q^{\frac12(a^2 b- (i_1^2+i_2^2+\dotsb + i_m^2) } K_{a^b,\gamma}(q)
-\right)
-\]
-is a CSP-triple.
-Here $K_{\lambda,\nu}(q)$ is a \hyperref[kostkaFoulkes]{Kostka--Foulkes polynomial}.
+Fix the number of occurrences of each letter in a rectangle
+$\lambda=(a^b)$. Write $\gamma=(i_1,\dotsc,i_k)$ for the content,
+where $1\leq i_j\leq a$ and $\sum_j i_j=ab$. Let $\ell$ be a
+positive divisor of $k$ such that cyclically shifting $\gamma$ by
+$\ell$ places leaves it unchanged. Then $\partial^\ell$ preserves
+$\SSYT(\lambda,\gamma)$, where $\partial$ denotes
+\hyperref[kpromotion]{$k$-promotion}.
 
+Let $\gamma^+$ be the decreasing rearrangement of $\gamma$.
+We keep the prescribed order of the multiplicities in the tableaux
+and use $\gamma^+$ in the
+\hyperref[kostkaFoulkes]{Kostka--Foulkes polynomial}
+\cite{AlexanderssonKantarciLinusson2021}.
+Set
+\begin{align*}
+ d&=\frac{a^2b-\sum_{j=1}^k i_j^2}{2},\\
+ X(q)&=q^d K_{\lambda,\gamma^+}(q).
+\end{align*}
+\name{Bruce Fontaine} and \name{Joel Kamnitzer} prove that
+$(\SSYT(\lambda,\gamma),\grpc_{k/\ell},X(q))$ exhibits cyclic sieving,
+where a generator acts by $\partial^\ell$
+\cite[Thm.~5.2]{FontaineKamnitzer2013}.
+We have transposed their row-strict tableaux to use strict columns.
+
+% Related Rust: sym-poly/core/src/crystal.rs, bender_knuth_involution.
+\begin{example*}[One orbit of length three and three fixed tableaux]
+\label{cspPromotionPeriodTwo}
+Take $\lambda=(3,3,3)$, $\gamma=(2,1,2,1,2,1)$ and $\ell=2$.
+A single promotion shifts the content to $(1,2,1,2,1,2)$.
+Two promotions restore the content and cycle the following tableaux
+in the order shown.
+\begin{figure}
+\ytableaushort{114,235,356}
+\ytableaushort{112,335,456}
+\ytableaushort{113,234,556}
+\end{figure}
+The other three tableaux are fixed by $\partial^2$.
+For the polynomial we use $\gamma^+=(2,2,2,1,1,1)$ and $d=6$.
+The Kostka--Foulkes polynomial is
+\begin{align*}
+ K_{\lambda,\gamma^+}(q)&=q^3+q^5+2q^6\\
+                      &\quad+q^7+q^9.
+\end{align*}
+Let $\zeta$ be a primitive cube root of unity.
+Since $\zeta+\zeta^2=-1$, the values of $X(q)$ at
+$1,\zeta,\zeta^2$ are $(6,3,3)$, the fixed-point counts for
+the identity, $\partial^2$ and $\partial^4$.
+\end{example*}
 
 \subsection[cspHookSSYT]{Promotion on hook tableaux of fixed content}
 
 \name{Max Bennett}, \name{Blake Madill}, and \name{Anna Stokke} prove the
 following results \cite{BennettMadillStokke2014}.
 Let $\alpha$ be a \hyperref[weakCompositionDefinition]{weak composition}
-with $k$ parts
+of $n$ with $k$ parts
 and let $\lambda = (n-m,1^m)$ be a hook shape with $n$ boxes.
 Then
 \[
@@ -226,7 +259,7 @@ where $nz(\alpha)$ is the number of nonzero parts in $\alpha$.
 
 The \emph{cyclic symmetry} of a weak composition $\alpha$ is defined as
 the smallest positive integer $p$ such that $\alpha$ is expressible as the concatenation
-$(\beta,\beta,\dotsc,\beta)$ where $\beta$ is a composition with $p$ parts.
+$(\beta,\beta,\dotsc,\beta)$ where $\beta$ is a weak composition with $p$ parts.
 
 \begin{theorem}
 Let $\lambda = (n-m,1^m)$, and suppose $\alpha$ is a weak composition of $n$

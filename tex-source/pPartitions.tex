@@ -301,24 +301,60 @@ tableaux} with bounded entries. The \hyperref[linearExtension]{linear extensions
 of the cell poset correspond to \hyperref[standardYoungTableau]{standard
 Young tableaux}.
 
-\begin{proposition}[See \cite[Ch.~7.19]{StanleyEC2}]
-We have
- \[
- \sum_{n\geq 0} |\schurS_{\lambda/\mu}(1^{n+1})| t^n =
-  \frac{ \sum_{T \in \SYT(\lambda/\mu)} t^{\des(T)} }
-  {(1-t)^{1+|\lambda/\mu|}}.
- \]
+\begin{proposition}[See \cite[Sec.~7.19]{StanleyEC2}]
+Write $W_{\lambda/\mu}(t)=\sum_T t^{\des(T)}$, summing over the standard
+tableaux of shape $\lambda/\mu$. Here a \hyperref[tableauDescentSet]{descent}
+is an entry $i$ for which $i+1$ lies in a lower row. Then
+\[
+ \sum_{m\geq0}\schurS_{\lambda/\mu}(1^{m+1})t^m
+ =\frac{W_{\lambda/\mu}(t)}{(1-t)^{1+|\lambda/\mu|}}.
+\]
 \end{proposition}
 
 \begin{remark}
-\hyperref[hStarPolynomial]{$h^*$-polynomial} of $\gtp_{a^b}$ is the
-\hyperref[descentSet]{descent-generating polynomial} of rectangular
-\hyperref[standardYoungTableau]{standard Young tableaux},
-$\sum_{T \in \SYT(a^b)} z^{\des(T)}$.
-This follows from \cite[Eqs.~(7.96), (7.108)]{StanleyEC2}, together with the
-standard bijection between GT-patterns for rectangular
-\hyperref[semistandardYoungTableau]{SSYTs} and rectangular plane partitions.
+\label{rectangularTableauShift}
+For a rectangle $(a^b)$ with $b$ rows of length $a$, let
+$Q=\mathcal O([b]\times[a])$. This is the
+\hyperref[gtGridOrderPolytopes]{Gelfand--Tsetlin polytope}
+with top row $(1^b,0^a)$, up to lattice equivalence.
+The \hyperref[hStarPolynomial]{$h^*$-polynomial} of $Q$ is the
+\hyperref[gammaPositivePathsTableaux]{rectangular Narayana polynomial}
+\[
+ h^*(Q;t)=t^{1-b}W_{(a^b)}(t).
+\]
+Indeed, subtracting $i$ from every entry of row $i$ sends a semistandard
+tableau with entries in $[m+b]$ to an array with entries in
+$\{0,\dotsc,m\}$ that increase weakly along rows and columns.
+Adding $i$ back to row $i$ gives the inverse. Thus
+$E_Q(m)=\schurS_{(a^b)}(1^{m+b})$.
+A column of height $b$ needs at least $b$ distinct entries, so the first
+$b-1$ terms of the series in the proposition vanish. Dividing the series
+by $t^{b-1}$ gives the stated shift
+\cite[Eqs.~(7.96), (7.108)]{StanleyEC2}.
+
+Alternatively, label the grid in row order from top to bottom,
+reading each row from left to right. A descent in a linear extension
+now means that $i+1$ lies in a higher row than $i$. These are the
+\hyperref[twoRowSkewNonrealZeros]{natural descents} of the tableau.
+The shift relates the two distributions
+\cite[Eq.~(5)]{Elizalde2025Canon}.
 \end{remark}
+
+% Related Rust: sym-poly/core/src/tableau/straight.rs, standard_tableaux_iter.
+\begin{example*}[The three-by-four grid]
+\label{rectangularTableauGrid}
+For $Q=\mathcal O([3]\times[4])$ the $462$ standard tableaux give
+$W_{(4,4,4)}(t)=t^2 h^*(Q;t)$, where
+\begin{align*}
+ h^*(Q;t)&=1+22t+113t^2\\
+         &\quad+190t^3+113t^4\\
+         &\quad+22t^5+t^6.
+\end{align*}
+The difference between the two statistics need not be two on each
+tableau. Fill the columns from top to bottom, starting at the left.
+Each of the four columns gives two ordinary descents, and the three
+moves to the top of the next column give three natural descents.
+\end{example*}
 
 \begin{example*}[Connected posets with the same generating function]
 \name{Robert Barritz} gives two nonisomorphic connected posets $P$ and $Q$
@@ -380,13 +416,13 @@ The analogues of \hyperref[gessel]{fundamental quasisymmetric functions} are the
 
 
 \name{Per Alexandersson} and \name{Robin Sulzgruber}
-\cite{AlexanderssonSulzgruber2019}
-show that $\pPartition_P(\xvec)$ is positive
-in the \hyperref[qPsi]{quasisymmetric powersum basis}. 
+show that the generating function of a
+\hyperref[naturalLabeling]{naturally labeled} poset is nonnegative
+in the \hyperref[qPsi]{quasisymmetric power-sum basis}
+\cite[Thm.~5.4]{AlexanderssonSulzgruber2019}.
 
-\begin{theorem}[Alexandersson and Sulzgruber (2019), \cite{AlexanderssonSulzgruber2019}]
-
-Let $P$ be a poset on $n$ elements.
+\begin{theorem}
+Let $P$ be a naturally labeled poset on $n$ elements.
 A surjection $f:P \to [k]$ has type $\alpha \vDash n$
 if the cardinality of $f^{-1}(j)$ is $\alpha_j$, for $j=1,\dotsc,k$.
 Let $\mathcal{O}_{\alpha}^{\ast}(P)$ be the set of 
@@ -403,6 +439,13 @@ Then
 \]
 \end{theorem}
 
+If a symmetric function is a nonnegative linear combination of these
+$\pPartition_P$, it has nonnegative coefficients in the
+\hyperref[powerSum]{ordinary power-sum basis}.
+The labeling condition matters. On a two-element chain, reversing the
+natural labeling makes the inequality strict. The generating function
+is then $\elementaryE_2=(\powerSum_1^2-\powerSum_2)/2$.
+
 \name{Farid Aliniaeifard}, \name{Victor Wang}, and
 \name{Stephanie van Willigenburg} \cite{AliniaeifardWangWilligenburg2023}
 take a related point of view in their work on $P$-partition power sums.  They
@@ -412,16 +455,7 @@ refine the ordinary \hyperref[powerSum]{power sum symmetric functions}, have
 nonnegative monomial expansions, and satisfy shuffle-product and
 deconcatenation-coproduct rules.
 
-As a consequence, whenever the symmetric function $f$ can be expressed as 
-a non-negative linear combination of $\pPartition_P(\xvec)$,
-it is necessarily positive in the \hyperref[powerSum]{power-sum basis}.
-In hindsight, it is rather remarkable that this property was not discovered
-earlier.
-
-Thus ordinary $P$-partition generating functions are one bridge between
-\hyperref[gessel]{fundamental-positive quasisymmetric functions} and
-\hyperref[qPsi]{quasisymmetric powersum positivity}.  The same definition has
-two useful nearby variants on this site: \hyperref[enrichedPPartitions]{enriched
+Two variants are \hyperref[enrichedPPartitions]{enriched
 $P$-partitions}, where descents are replaced by peak data, and
 \hyperref[pPartitionsFlagged]{flagged $(P,w)$-partitions}, which refine the
 ordinary family and expand positively in the \hyperref[slideF]{fundamental

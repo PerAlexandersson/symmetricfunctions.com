@@ -228,7 +228,11 @@ class TableauSeries(unittest.TestCase):
                             (0, "9z+9z^2", "9z+8z^2"),
                             (0, "19r^2+67r", "19r^2+68r"),
                             (0, "7n^2+10n", "7n^2+11n"),
-                            (1, "1+16t+22t^2", "1+16t+21t^2")]:
+                            (1, "1+16t+22t^2", "1+16t+21t^2"),
+                            (2, "190t^3+113t^4", "189t^3+113t^4"),
+                            (2, "t^2 h^*(Q;t)", "t^3 h^*(Q;t)"),
+                            (3, "q^5+2q^6", "q^5+3q^6"),
+                            (3, "(6,3,3)", "(6,0,0)")]:
             with self.subTest(page=i, term=old):
                 changed = pages.copy()
                 self.assertIn(old, changed[i])

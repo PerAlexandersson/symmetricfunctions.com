@@ -89,7 +89,11 @@ of the modified Macdonald cumulant before and after normalization.
 Use `--suite posets` for the graded counterexample and the failure of
 ultra-log-concavity in the actual degree, as well as products for disjoint
 unions and ordinal sums. Use `--suite ssyt` for principal specializations,
-descent polynomials and a skew Ehrhart numerator. Use `--suite rows` for
+descent polynomials and a skew Ehrhart numerator. For the three-by-four
+grid, Rust counts both descent statistics on the 462 tableaux. Mathematica
+uses hook-content and MacMahon's formula for plane partitions. For promotion
+on a three-by-three square, the two drivers check an orbit, the fixed-point
+counts and the Kostka–Foulkes polynomial for the sorted content. Use `--suite rows` for
 the recurrence in Research stories, the Stirling permutation table and the
 linear Ehrhart coefficient of the comb at $n=20$. This suite also checks
 how the row of a two-step path changes when a weight depends on the

@@ -307,6 +307,7 @@ with $n$ boxes whose entries are at most $d$.
 
 
 \begin{example}
+\label{readingWord421}
 Consider the following tableau $T$.
 \begin{figure}
 \begin{ytableau}
@@ -344,14 +345,21 @@ the lower right box of the skew drawing to make a
 \hyperref[setValuedTableauReadingWeight]{set-valued tableau}.
 \end{example}
 
-Given $T \in \SYT(\lambda)$, the
-\defin{tableau descent set}\label{tableauDescentSet} is
-\[
-\DES(T) \coloneqq \{i \in [n-1] : i+1 \text{ appears in a lower row than } i \}.
-\]
+For a straight or skew standard tableau $T$ with $n$ boxes, the
+\defin{tableau descent set}\label{tableauDescentSet} $\DES(T)$ consists of the entries $i<n$ for which $i+1$ appears
+in a lower row than $i$.
 The \defin{tableau major index}\label{tableauMajorIndex} is
 $\maj(T)  \coloneqq \sum_{i \in \DES(T)} i$.
-Thus, $\maj(T) = \maj(\rw(T)^{-1})$.
+Since we read lower rows first and each row from left to right,
+$i+1$ precedes $i$ in the reading word precisely when $i\in\DES(T)$.
+Thus
+\begin{align*}
+ \DES(T)&=\DES(\rw(T)^{-1}),\\
+ \maj(T)&=\maj(\rw(T)^{-1}).
+\end{align*}
+In the \hyperref[readingWord421]{example of shape $(4,2,1)$},
+the descents of $6341257$ occur at the row breaks $1$ and $3$.
+The tableau descents are $2$ and $5$, so $\maj(T)=7$.
 
 
 \subsection[rectangularTableauMean]{An entry statistic in rectangular tableaux}

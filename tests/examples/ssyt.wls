@@ -2,6 +2,7 @@
    In the stretch case use Jacobi--Trudi with the alphabet fixed. *)
 PacletDirectoryLoad[Environment["SYMCAT_PACKAGES"]];
 Needs["SymmetricFunctions`"];
+Needs["NewTableaux`"];
 specialize[outer_, inner_] :=
     Expand[PrincipalSpecialization[SkewSchurSymmetric[{outer,inner}],1,r]];
 numerator[f_, x_] := Module[{d = Exponent[f,x]},
@@ -17,7 +18,26 @@ h[a_] := (a+1) (a+2)/2;
 stretch = Expand[Det[{{h[2n],h[3n+1]},{h[n-1],h[2n]}}]];
 If[!And @@ Table[(specialize[{3j,2j},{j}] /. r -> 3) === (stretch /. n -> j),{j,1,2}],
    Exit[1]];
+(* Hook-content for the strict columns and MacMahon for weak arrays. *)
+rect = Expand[Product[(m+1+j-i)/(8-i-j), {i,3}, {j,4}]];
+grid = Expand[Product[(m+i+j-1)/(i+j-1), {i,3}, {j,4}]];
+shape = {3,3,3};
+content = {2,1,2,1,2,1};
+tabs = SemiStandardYoungTableaux[{shape,{}},content];
+step[t_] := Nest[SSYTKPromotion[#,Length[content]]&, t, 2];
+fixed = Table[Length[Select[tabs,Nest[step,#,j] === # &]],{j,0,2}];
+start = SelectFirst[tabs, First[#][[1]] === {1,1,4} &];
+orbit = First /@ NestList[step,start,2];
+sortedTabs = SemiStandardYoungTableaux[{shape,{}},ReverseSort[content]];
+kf = Total[q^SSYTCharge[#] & /@ sortedTabs];
+shift = (shape.shape - content.content)/2;
+If[(kf /. q -> 1) =!= Length[tabs], Exit[1]];
 cases = {
+  <|"id" -> "promotion", "input" -> {shape,content,2},
+    "values" -> <|"K" -> CoefficientList[kf,q], "fixed" -> fixed, "shift" -> shift,
+                  "orbit" -> orbit|>|>,
+  <|"id" -> "rectangle", "input" -> {{4,4,4},{}},
+    "values" -> <|"W" -> numerator[rect,m], "h" -> numerator[grid,m]|>|>,
   alphabet["22",{2,2},{}], alphabet["32",{3,2},{}], alphabet["skew",{5,3},{2}],
   <|"id" -> "stretch", "input" -> {{3,2},{1},3},
     "values" -> <|"counts" -> Table[stretch,{n,0,5}], "h" -> numerator[stretch,n]|>|>

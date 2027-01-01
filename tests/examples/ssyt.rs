@@ -1,6 +1,11 @@
 //! Count semistandard fillings with the same upper flag in every row.
 use serde_json::{json, Value};
+use sym_poly_core::{
+    crystal::{bender_knuth_involution, tableau_as_skew},
+    Partition, Tableau,
+};
 use sym_poly_multipoly::flagged_skew_tableaux;
+use sym_poly_sym::hall_littlewood::kostka_foulkes_polynomial;
 
 fn count(outer: &[u32], inner: &[u32], bound: u32) -> i64 {
     let flags = vec![bound; outer.len()];
@@ -30,6 +35,62 @@ fn alphabet(id: &str, outer: &[u32], inner: &[u32]) -> Value {
     json!({"id": id, "input":[outer,inner], "values":values})
 }
 
+// Compare the two statistics directly, without using the shift between them.
+fn rectangle(shape: &[u32]) -> Value {
+    let partition = Partition::new(shape.to_vec());
+    let mut lower = vec![0; partition.size() as usize];
+    let mut higher = lower.clone();
+    for tableau in Tableau::standard_tableaux_iter(&partition) {
+        lower[tableau.descent_set().len()] += 1;
+        let mut row = vec![0; lower.len()];
+        for (i, entries) in tableau.rows().iter().enumerate() {
+            for &entry in entries {
+                row[entry as usize - 1] = i;
+            }
+        }
+        higher[row.windows(2).filter(|pair| pair[0] > pair[1]).count()] += 1;
+    }
+    for counts in [&mut lower, &mut higher] {
+        while counts.last() == Some(&0) {
+            counts.pop();
+        }
+    }
+    json!({"id":"rectangle", "input":[shape,[]], "values":{"W":lower,"h":higher}})
+}
+
+fn promotion() -> Value {
+    let shape = Partition::new(vec![3, 3, 3]);
+    let content = [2, 1, 2, 1, 2, 1];
+    let mut sorted = content;
+    sorted.sort_unstable_by(|a, b| b.cmp(a));
+    let k = kostka_foulkes_polynomial::<i64>(&shape, &Partition::new(sorted.to_vec()));
+    let mut fixed = [0; 3];
+    let mut orbit = Vec::new();
+    for tableau in
+        Tableau::semistandard_tableaux_iter(&shape, 6).filter(|t| t.weight().parts() == content)
+    {
+        let start = tableau_as_skew(&tableau);
+        let mut current = start.clone();
+        for count in &mut fixed {
+            if tableau.rows()[0] == [1, 1, 4] {
+                orbit.push(current.rows().to_vec());
+            }
+            if current == start {
+                *count += 1;
+            }
+            for _ in 0..2 {
+                for i in 1..6 {
+                    current = bender_knuth_involution(&current, i);
+                }
+            }
+        }
+        assert_eq!(current, start);
+    }
+    let d = (3 * 3 * 3 - content.iter().map(|i| i * i).sum::<u32>()) / 2;
+    json!({"id":"promotion","input":[shape.parts(),content,2],
+           "values":{"K":k.coefficients(),"shift":d,"fixed":fixed,"orbit":orbit}})
+}
+
 fn main() {
     // Stretch zero gives the empty filling. The displayed polynomial
     // has degree four. Keep a sixth value as an independent check.
@@ -47,6 +108,8 @@ fn main() {
         "{}",
         json!([
             alphabet("22", &[2,2], &[]),
+            rectangle(&[4,4,4]),
+            promotion(),
             alphabet("32", &[3,2], &[]),
             alphabet("skew", &[5,3], &[2]),
             {"id":"stretch","input":[[3,2],[1],3],"values":{"counts":v,"h":h}},
