@@ -137,10 +137,10 @@ elliptic Hall algebra operators.
 
 The operators $Q_{m,n}$ are defined recursively via the
 Bergeron--Garsia operators \defin{$D_k$}\label{bergeronGarsiaOperator}
-(acting on $F \in \spaceSym$)
+(acting on $F \in \spaceSym$). Set $M=(1-q)(1-t)$.
 \[
-D_k F[X] \coloneqq [z^k] F\left[ X + \frac{(1-q)(1-t)}{z} \right] \sum_{j \geq 0}
-(-z)^j \elementaryE_j[X].
+ D_k F[X] \coloneqq [z^k] F[X+M/z]
+ \sum_{j\geq0}(-z)^j\elementaryE_j[X].
 \]
 
 Here $Q_{1,n}=D_n$, so
@@ -249,7 +249,7 @@ $(-1)^{n-1}\powerSum_n$. The paths can now go below the main diagonal.
 
 A \hyperref[preferenceFunctionDefinition]{preference function}\label{preferenceFunction} is a map
 $f:[n] \to [n]$.
-A \hyperref[parkingFunctions]{parking function} is any preference function such
+A \hyperref[parkingFunctionDefinition]{parking function} is a preference function such
 that $|f^{-1}([k])| \geq k$ for all $k \in [n]$.
 With the parking language, we think of $f(i)$ as the
 \defin{preference}\label{parkingPreference} of car $i$.
@@ -293,10 +293,11 @@ but one must add the number of cars strictly below the $x=y$ diagonal.
 \name{Emily Sergel} gave a proof of the square path conjecture \cite{Sergel2017}.
 \begin{theorem}[Sergel (2017)]
 For a preference function $w$ of size $n$, let $D(w)$ be the inverse
-descent set of its reading word. In the
+descent set of its reading word. Since
+$\omega(\powerSum_n)=(-1)^{n-1}\powerSum_n$, in the
 \hyperref[gessel]{fundamental basis} we have
 \[
- (-1)^{n-1} \nabla \powerSum_n =
+ \nabla\omega(\powerSum_n)=
  \sum_w t^{\area(w)}q^{\dinv(w)}\gessel_{n,D(w)},
 \]
 where the sum runs over all $n^n$ preference functions of size $n$.
@@ -315,8 +316,7 @@ square-path formula gives $\schurS_2+(q+t+qt)\schurS_{11}$.
 
 \subsection[squarePathSpecializations]{Narayana coefficients and specializations}
 
-Since \(\omega(\powerSum_n)=(-1)^{n-1}\powerSum_n\), the left-hand side is
-\(\nabla\omega(\powerSum_n)\).  At \(q=t=1\) the coefficients below are the
+At \(q=t=1\) the coefficients below are the
 type \(B\) \hyperref[narayanaNumberCSP]{Narayana numbers} \(\binom{n}{k}^2\), \oeis{A008459}.  The
 resemblance is numerical: the type \(B\) Catalan combinatorics of
 reflection groups uses different objects, such as shifted or
@@ -384,12 +384,10 @@ q^{-\binom{n}{2}}\elementaryE_n[X[n]_q].
 The coefficient dual to \(\completeH_k\completeH_{n-k}\) is the coefficient of
 the monomial \(x_1^kx_2^{n-k}\).  Choosing the \(k\) \(q\)-weights attached to
 \(x_1\) and the \(n-k\) \(q\)-weights attached to \(x_2\) gives
-\[
-\left[x_1^kx_2^{n-k}\right]
-q^{-\binom{n}{2}}\elementaryE_n[X[n]_q]
-=
-q^{-k(n-k)}\qbinom{n}{k}_q^2.
-\]
+\begin{align*}
+ &[x_1^kx_2^{n-k}]q^{-\binom{n}{2}}\elementaryE_n[X[n]_q]\\
+ &\qquad=q^{-k(n-k)}\qbinom{n}{k}_q^2.
+\end{align*}
 \end{proof*}
 
 The same result of D'Adderio--Iraci--Vanden Wyngaerd gives the sign-character
@@ -409,16 +407,16 @@ This expression can also be written as a sum over vertical-strip
 \hyperref[lltDefinitionTuples]{LLT polynomials}.
 A path arising from a preference function of size $n$ can be described using a \hyperref[weakCompositionDefinition]{weak
 composition} $\alpha$, such that $\alpha_i \coloneqq |f^{-1}(i)|$.
-The path determines $\area(\alpha)$
-and $\mathrm{carsBelow}(\alpha)$, the number of cars below the main diagonal.
+The path determines its area $\area(\alpha)$ and the number $b(\alpha)$
+of cars below the main diagonal.
 Finally, we can associate an $n$-tuple of \hyperref[skewShapeDefinition]{skew shapes}, $\nuvec$,
 determined by the positions of the cars. This gives the following:
 \begin{proposition}
-\begin{equation*}
-(-1)^{n-1} \nabla \powerSum_n
-= \sum_{\alpha} t^{\area(\alpha)} q^{\mathrm{carsBelow}(\alpha)}
-\LLT_{\nuvec(\alpha)}(\xvec;q)
-\end{equation*}
+\begin{align*}
+ &(-1)^{n-1}\nabla\powerSum_n\\
+ &\qquad=\sum_\alpha t^{\area(\alpha)}q^{b(\alpha)}
+ \LLT_{\nuvec(\alpha)}(\xvec;q)
+\end{align*}
 where the sum ranges over all \hyperref[weakCompositions]{weak compositions} of length $n$ and size $n$.
 \end{proposition}
 
@@ -443,21 +441,17 @@ reads the diagonals from highest to lowest, sorting the labels
 increasingly within each diagonal. Its increasing runs have lengths
 $\rho_k,\dotsc,\rho_0$. Here $l$ counts the nonempty diagonals below
 the main diagonal, and $w^{(l)}(c)$ is the $l$-schedule number of
-car $c$. The product formula \cite[Thm.~2.1]{Sergel2017} is
-\[
-\sum_{\substack{\operatorname{diagword}(Pr)=\tau\\ l(Pr)=l}}
-  t^{\area(Pr)}q^{\dinv(Pr)}
-= t^{\operatorname{maj}(\tau)}
-  q^{\rho_0+\dotsb+\rho_{l-1}}\prod_{c=1}^n [w^{(l)}(c)]_q.
-\]
-The key shift step is that the multiset of $l$-schedule numbers differs from
-the ordinary parking-function schedule by replacing one run length:
-\[
-  \{w^{(l)}(c):1\leq c\leq n\}
-  =
-  \{w_i:1\leq i\leq n\}\cup\{\rho_l\}\setminus\{\rho_0\}.
-\]
-This is \cite[Thm.~3.1]{Sergel2017}, and its proof uses
+car $c$. Sum over preference functions $Pr$ with diagonal word $\tau$
+and $l$ nonempty diagonals below the main diagonal. Then
+\cite[Thm.~2.1]{Sergel2017} gives
+\begin{align*}
+ &\sum_{Pr}t^{\area(Pr)}q^{\dinv(Pr)}\\
+ &\qquad=t^{\operatorname{maj}(\tau)}
+ q^{\rho_0+\dotsb+\rho_{l-1}}\prod_{c=1}^n [w^{(l)}(c)]_q.
+\end{align*}
+To obtain the multiset of $l$-schedule numbers from the ordinary
+parking-function schedule $w_1,\dotsc,w_n$, replace one occurrence of
+$\rho_0$ with $\rho_l$. This is \cite[Thm.~3.1]{Sergel2017}, and its proof uses
 \cite[Lem.~3.1]{Sergel2017}, a conjugate-partition multiset identity.
 
 
@@ -760,7 +754,11 @@ and extend all three statements to every positive power of $\nabla$.
 
 \begin{theorem}[Gu--Kang--Qiu--Zhang,
 \cite[Cor.~18, Thm.~8, and Cor.~9]{GuKangQiuZhang2026x}]
-For partitions $\mu,\nu,\lambda\vdash n$ and every integer $r\geq1$, we have
+For partitions $\mu,\nu,\lambda\vdash n$ and every integer $r\geq1$, put
+\[
+ G_\mu=\nabla^r\omega\macdonaldH_\mu(\xvec;0,t^{-1}).
+\]
+Then
 \[
 (-1)^{n-\length(\mu)}
 \left\langle \nabla^r\macdonaldH_\mu(\xvec;0,t),
@@ -769,19 +767,12 @@ For partitions $\mu,\nu,\lambda\vdash n$ and every integer $r\geq1$, we have
 \]
 and
 \[
-\left\langle \nabla^r\omega
-\macdonaldH_\mu(\xvec;0,t^{-1}),\schurS_\lambda\right\rangle
-\in\setN[q,t].
+ \langle G_\mu,\schurS_\lambda\rangle\in\setN[q,t].
 \]
 If $\mu\trianglerighteq\nu$ in
 \hyperref[dominanceOrder]{dominance order}, then
 \[
-\left\langle
-\nabla^r\omega\macdonaldH_\mu(\xvec;0,t^{-1})
--\nabla^r\omega\macdonaldH_\nu(\xvec;0,t^{-1}),
-\schurS_\lambda
-\right\rangle
-\in\setN[q,t].
+ \langle G_\mu-G_\nu,\schurS_\lambda\rangle\in\setN[q,t].
 \]
 \end{theorem}
 
