@@ -185,27 +185,37 @@ for chordal graphs}.
 
 \subsection[gesselSlinkyRule]{Schur expansion and the slinky rule}
 
-In \cite{EggeLoehrWarrington2010}, the following lifting from fundamental
-quasisymmetric functions to \hyperref[schurFunction]{Schur functions} was given.
-An alternative interpretation of this rule is proved in \cite{GarsiaRemmel2018}.
-A short proof by \name{Ira Gessel} is given in \cite{Gessel2018OnTheSchurFunction}.
+Suppose that a symmetric function $X$ has a known expansion in
+fundamental quasisymmetric functions. How can we find its
+\hyperref[schurFunction]{Schur expansion}?
+\name{Eric Egge}, \name{Nicholas A. Loehr} and \name{Gregory S. Warrington}
+gave a formula using a modified inverse Kostka matrix
+\cite{EggeLoehrWarrington2010}. \name{Adriano M. Garsia}
+and \name{Jeffrey B. Remmel} reformulated it as the following
+replacement rule \cite[Thm.~1]{GarsiaRemmel2018}. \name{Ira M. Gessel}
+gave a short proof by a sign-reversing involution
+\cite{Gessel2018OnTheSchurFunction}.
 
-Suppose $X(\xvec)$ is a symmetric function with fundamental quasisymmetric
-expansion
+If
 \[
- X(\xvec) = \sum_\alpha c_\alpha \gessel_\alpha(\xvec)
+ X(\xvec)=\sum_\alpha c_\alpha\gessel_\alpha(\xvec),
 \]
-Then
+then
 \[
- X(\xvec) = \sum_\alpha c_\alpha \schurS_\alpha(\xvec).
+ X(\xvec)=\sum_\alpha c_\alpha\schurS_\alpha(\xvec).
 \]
-The composition indices in $\schurS_\alpha(\xvec)$ should be 
-computed via the \hyperref[schurJacobiTrudi]{Jacobi--Trudi identity}
-using the \hyperref[completeH]{complete homogeneous symmetric functions}.
-By using determinant formulas, the compositions can be straightened into
-partitions.  This can be done using the \defin{slinky rule}: pictorially, the
-parts of the compositions fall down when $\alpha$ is illustrated in French
-notation.  See \cite{EggeLoehrWarrington2010}.
+Here the index $\alpha$ can be any composition. For $\alpha$ of
+length $\ell$, we use the \hyperref[schurJacobiTrudi]{Jacobi--Trudi
+determinant}
+\[
+ \schurS_\alpha=\det\bigl(\completeH_{\alpha_i-i+j}\bigr)_{i,j=1}^\ell.
+\]
+If two of the integers $\alpha_i-i$ agree, the determinant has two
+equal rows and vanishes. Otherwise, order these integers from largest
+to smallest. The same row permutation puts the determinant in
+Jacobi--Trudi form for a partition, with the sign of the permutation.
+The \defin{slinky rule} illustrates this straightening by moving ribbons
+in the French diagram of $\alpha$ \cite{EggeLoehrWarrington2010}.
 
 \begin{example*}[The slinky rule]
 
@@ -231,11 +241,12 @@ We use the slinky rule on the composition $(4,3,8)$.
 \end{ytableau}
 \end{figure}
 
-The resulting shape is $(6,5,4)$ and the sign is $(-1)^2$ as the height 
-of the ribbon of size $8$ ends two levels below its starting row.
-That is, the height of a ribbon is computed in the same 
-manner as in the \hyperref[schurMurnaghanNakayama]{Murnaghan--Nakayama rule}.
-Hence, $\schurS_{438}=\schurS_{654}$.
+The ribbon of size $8$ ends two levels below its starting row,
+so its height gives the sign $(-1)^2$ as in the
+\hyperref[schurMurnaghanNakayama]{Murnaghan--Nakayama rule}.
+Equivalently, sorting $(3,1,5)$ into $(5,3,1)$ takes two adjacent
+swaps. Adding back the row numbers gives $(6,5,4)$, so
+$\schurS_{438}=\schurS_{654}$.
 
 
 As a second example, $\schurS_{25115} = -\schurS_{43322}$ according to the
@@ -261,9 +272,9 @@ slinky rule.
 
 Note that the sign is $(-1)^{2}(-1)^{1} = -1$.
 
-Finally, $\schurS_{12} = 0$, since there are not enough boxes to perform a
-slinky move.
-Similarly, $\schurS_{2115} = 0$, since the slinky rule does not give a partition.
+Finally, $\schurS_{12}=0$ since both shifted indices are $0$.
+For $(2,1,1,5)$ the first and fourth shifted indices are both $1$.
+Thus $\schurS_{2115}=0$ as well.
 \begin{figure}
 \begin{ytableau}
 *(lightblue) & *(lightblue) & *(lightblue) & *(lightblue) & *(lightblue) \\

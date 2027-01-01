@@ -16,7 +16,7 @@
   Keywords & key-positive \\
   Contains & schurS | LascouxSchutzenberger1982 | scope=unrestricted flag \\
   Contains & schurSkew | GesselViennot1989,Wachs1985 | scope=unrestricted row intervals \\
-  PositiveIn & key | ReinerShimozono1995 \\
+  PositiveIn & key | ReinerShimozono1995 | scope=weakly increasing upper flag with every lower bound equal to 1 \\
 \end{polydata}
 
 
@@ -62,8 +62,10 @@ $\schurS_{21}(x_1,x_2)=x_1^2x_2+x_1x_2^2$. The same diagram is a
 \hyperref[schurRibbonTwoOne]{three-box ribbon}.
 \end{example}
 
-Every flagged Schur polynomial $\schurS_{\lambda,b}(\xvec)$ with $b_i \geq i$ for all $i$ is a \hyperref[key]{key polynomial} (otherwise it is $0$),
-see \cite[Thm.~23]{ReinerShimozono1995}.
+If $b_i\geq i$ for each row, then $\schurS_{\lambda,b}(\xvec)$ is a
+\hyperref[key]{key polynomial} \cite[Thm.~23]{ReinerShimozono1995}.
+Otherwise the first column cannot increase strictly, so the polynomial
+vanishes.
 A Schubert polynomial $\schubert_w(\xvec)$ is a flagged Schur function
 if and only if $w$ is a \hyperref[vexillary]{vexillary permutation} (avoids 2143).
 \name{Sam Armon}, \name{Sami Assaf}, \name{Grant Bowling}, and
@@ -259,8 +261,24 @@ flagged face with the affine weight subspace, producing a generally rational
 \subsection[flaggedSchurKeyExpansion]{Key expansion}
 
 
-The flagged skew Schur polynomials expand positively into \hyperref[key]{key polynomials},
-see \cite{ReinerShimozono1995}.
+Suppose that $a_i=1$ in every row and that the upper bounds $b_i$
+increase weakly. Then the flagged skew Schur polynomial is a
+nonnegative integer combination of \hyperref[key]{key polynomials}
+\cite[Thm.~20]{ReinerShimozono1995}.
+
+\begin{example}[A lower bound can destroy key positivity]
+\label{flaggedSchurLowerBound}
+Take the one-box skew shape $(2)/(1)$ in two variables. With upper
+bound $2$, the two possible entries give
+$\key_{(0,1)}=x_1+x_2$. Raising the lower bound to $2$ leaves only
+the entry $2$. Since $\key_{(1,0)}=x_1$, the new polynomial is
+\[
+  x_2=\key_{(0,1)}-\key_{(1,0)}.
+\]
+Thus a general \hyperref[flaggedSchurSkew]{row interval} need not
+give a key-positive polynomial.
+\end{example}
+
 \name{Robert A. Proctor} and \name{Matthew J. Willis} also note that key
 polynomials indexed by $312$-avoiding permutations admit related determinant
 expressions \cite{ProctorWillis2021}.
