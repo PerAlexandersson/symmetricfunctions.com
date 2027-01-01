@@ -535,18 +535,51 @@ $\mathbf{b}$-parking-function polytope $\mathfrak{X}_n(\mathbf{b})$ is \hyperref
 positive}.  In particular, its $h^*$-polynomial is real-rooted.
 \end{conjecture}
 
-The polytope $\mathfrak{X}_n(\mathbf{b})$ is the convex hull of the
-$\mathbf{b}$-parking functions of length $n$.  A \hyperref[latticePolytope]{lattice polytope} of
-dimension $d$ is magic positive if its Ehrhart polynomial is
-$\sum_i\mu_it^i(t+1)^{d-i}$ with all $\mu_i\geq0$; by a theorem of
-\name{Petter Brändén}, this implies that the $h^*$-polynomial is
-real-rooted.  The conjecture is proved for $\mathbf{b}=(a,b,\dotsc,b)$,
-the only exception being $\mathbf{b}=(1,1)$
-\cite[Thm.~7.2 and Cor.~7.12]{HillLuoTrinhVindasMelendez2026x}.  For
-example, the $h^*$-polynomial of $\mathfrak{X}_3(3,2,2)$ is
-$1+268t+661t^2+102t^3$.  The conjecture holds for
-$n\leq6$ \cite{Abdelli2026BParkingMagic}.
+The magic positivity assertion fails in dimension $14$. The question
+about real roots of $h^*$ remains open in general.
 
+Here $\mathfrak{X}_n(\mathbf{b})$ is the convex hull of positive integer
+vectors whose $i$th smallest entry is at most $b_1+\dotsb+b_i$.
+Subtracting $1$ from every coordinate gives the
+\hyperref[parkingFunctionPolytope]{parking function polytope}
+with bounds $u_i=b_1+\dotsb+b_i-1$.
+
+Write the Ehrhart polynomial in the magic basis as
+\[
+ E(t)=\sum_{i=0}^n\mu_i t^i(1+t)^{n-i}.
+\]
+If all $\mu_i$ are nonnegative, a theorem of \name{Petter Brändén}
+implies that $h^*$ is real-rooted. For $\mathbf{b}=(a,b,\dotsc,b)$
+and $n\geq3$, magic positivity follows from
+\cite[Thm.~7.2 and Cor.~7.12]{HillLuoTrinhVindasMelendez2026x}.
+For example, the $h^*$-polynomial of $\mathfrak{X}_3(3,2,2)$ is
+$1+268t+661t^2+102t^3$.
+For general $\mathbf{b}$, see \cite{Abdelli2026BParkingMagic}
+for $3\leq n\leq6$.
+
+% Related Rust: tests/examples/boundaries.rs, parking_magic.
+\begin{example}[A negative magic coefficient]
+\label{parkingMagicFourteen}
+Let $n=14$ and take $b_i=1$ except at positions $6$ and $10$.
+In an AI-generated preprint, \name{Edwin Chan} gives the example
+$b_6=b_{10}=287$ \cite[Thm.~1.1(a)]{Chan2026Parking}. Here
+\[
+ \mu_2=-\frac{8337823}{11025}.
+\]
+Independently, \name{Scott Schubr} takes $b_6=188$ and $b_{10}=228$
+and obtains
+\[
+ \mu_2=-\frac{15899536567}{50450400}.
+\]
+His AI-assisted preprint also reports magic positivity for every
+$\mathbf{b}$ when $3\leq n\leq13$
+\cite[Thm.~1.1]{Schubr2026ParkingMagic}.
+\end{example}
+
+The two examples still have real-rooted $h^*$-polynomials according
+to a computer-assisted result of \name{Vlad Podoliako}. He reports
+real-rootedness for all $\mathbf{b}$ when $3\leq n\leq17$
+\cite[Thm.~1.4]{Podoliako2026Parking}.
 
 \subsection[openProblemsPolymatroid]{Ehrhart numerators of integral polymatroids}
 
@@ -704,11 +737,28 @@ the Poincaré polynomial of $\overline{\mathcal{M}}_{0,n+1}$ and $B_0=1$,
   1,\quad 1+x,\quad 1+8x+x^2,\quad 1+35x+35x^2+x^3,\quad
   1+122x+482x^2+122x^3+x^4.
 \]
-Every $B_n$ is palindromic and \hyperref[gammaPositivePolynomial]{gamma-positive}, and $B_n$ is real-rooted
-for $n\leq340$ according to Podoliako's computations
-\cite[Prop.~V3.4]{Podoliako2026Skew}. This is the type $B$ analogue of the conjecture
-of \name{Paolo Aluffi}, \name{Stephanie Chen} and \name{Matilde Marcolli}
-that the polynomials $A_n(x)$ are real-rooted.
+Every $B_n$ is palindromic and \hyperref[gammaPositivePolynomial]{gamma-positive}.
+\name{Vlad Podoliako} checked real-rootedness through $n=340$
+\cite[Prop.~V3.4]{Podoliako2026Skew}.
+
+For type $A$, \name[Gergely Berczi]{Gergely Bérczi} and
+\name{Young-Hoon Kiem} give an AI-assisted proof of the conjecture
+of \name{Paolo Aluffi}, \name{Stephanie Chen}, and \name{Matilde Marcolli}.
+They prove that $A_n(x)$ has $n-2$ simple negative zeros for $n\geq3$
+and that consecutive polynomials strictly interlace
+\cite[Thms.~1.1--1.2]{BercziKiem2026x}. Their $P_{n+1}$ is our $A_n$.
+
+For type $B$, \name{Cinna Davis}'s Solved Conjectures project reports
+that $B_n(x)$ has $n-1$ simple negative zeros for every $n\geq1$ and
+that consecutive polynomials strictly interlace \cite{Davis2026TypeB}.
+The project credits its AI assistant Lyra with the written proof.
+A separate
+\href{https://github.com/prove2me/formalpedia/blob/9486ba4ce0ddd840ee9b40d13080bb2d2ff1913e/envs/0df444a/Solutions/hex_79/hex_ec/Sol_Prove2MeTypeB_negative_simple_roots.lean#L2369-L2377}{Lean proof}
+by the Prove2Me contributor Louis uses the recurrence above.
+See the project's
+\href{https://itsdavis.com/solved-conjectures/docs/verification/shared-lean-20261218/#typebinterlacing}{verification record}.
+% Related Lean: formalpedia, Sol_Prove2MeTypeB_negative_simple_roots.lean, solution.
+% The replay uses Prove2MeTypeB.negative_simple_roots.
 
 \subsection[openProblemsMonotoneHurwitz]{Monotone Hurwitz polynomials}
 
