@@ -403,57 +403,49 @@
     var table = document.getElementById("family-index");
     if (!table) return;
 
-    var headers = table.querySelectorAll('th');
+    var headers = table.querySelectorAll('thead th[data-field]');
     var tableBody = table.querySelector('tbody');
-    
-    // Map column index to data-attribute. 
-    // We use null for index 0 because we will special-case it to use textContent.
-    var columnDataMap = [null, 'space', 'category', 'year', 'rating', 'relations'];
-    var directions = [1, 1, 1, 1, 1, 1];
+    var rows = Array.from(tableBody.rows);
 
-    var rows = Array.prototype.slice.call(tableBody.querySelectorAll('tr'));
-
-    // 1. Sorting Logic
-    for (var i = 0; i < headers.length; i++) {
-      (function(index) {
-        headers[index].addEventListener('click', function() {
-          var direction = directions[index];
-
-          rows.sort(function(rowA, rowB) {
-            var valA, valB;
-
-            // If it's the first column (Name), sort by visible text
-            if (index === 0) {
-              valA = rowA.cells[0].textContent.replace(/\$/g, '').trim();
-              valB = rowB.cells[0].textContent.replace(/\$/g, '').trim();
-            } else {
-              // Otherwise sort by the data attribute
-              var attr = columnDataMap[index];
-              valA = rowA.getAttribute('data-' + attr);
-              valB = rowB.getAttribute('data-' + attr);
-            }
-
-            var numA = parseFloat(valA);
-            var numB = parseFloat(valB);
-
-            // Numeric Sort (if both are numbers)
-            if (!isNaN(numA) && !isNaN(numB)) {
-              return (numA - numB) * direction;
-            }
-            
-            // Text Sort
-            return valA.localeCompare(valB) * direction;
-          });
-
-            // Re-append sorted rows
-          for (var j = 0; j < rows.length; j++) {
-            tableBody.appendChild(rows[j]);
-          }
-
-          directions[index] = -direction;
-        });
-      })(i);
+    // Keep the unrendered name as the sort key. KaTeX contributes both
+    // visual and accessible text to a typeset name.
+    function sortBy(header) {
+      var field = header.dataset.field;
+      var numeric = field === 'year' || field === 'rating';
+      var reverse = header.getAttribute('aria-sort') === 'ascending';
+      var direction = reverse ? -1 : 1;
+      rows.sort(function (a, b) {
+        var left = a.dataset[field];
+        var right = b.dataset[field];
+        if (numeric) {
+          // Uncertain dates stay below documented ones in both directions.
+          var unknownA = !left || !Number.isFinite(Number(left));
+          var unknownB = !right || !Number.isFinite(Number(right));
+          if (unknownA || unknownB) return Number(unknownA) - Number(unknownB);
+          return direction * (Number(left) - Number(right));
+        }
+        if (field === 'name') {
+          left = left.replace(/\$/g, '').trim();
+          right = right.replace(/\$/g, '').trim();
+        }
+        return direction * left.localeCompare(right);
+      });
+      rows.forEach(function (row) { tableBody.appendChild(row); });
+      headers.forEach(function (cell) { cell.removeAttribute('aria-sort'); });
+      header.setAttribute('aria-sort', reverse ? 'descending' : 'ascending');
     }
+
+    headers.forEach(function (header) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = header.textContent;
+      var indicator = document.createElement('span');
+      indicator.setAttribute('aria-hidden', 'true');
+      button.appendChild(indicator);
+      button.addEventListener('click', function () { sortBy(header); });
+      header.replaceChildren(button);
+    });
+    if (headers.length) sortBy(headers[0]);
 
     // Row Click Logic (Delegation)
     tableBody.addEventListener('click', function(e) {
@@ -471,11 +463,6 @@
         link.click();
       }
     });
-
-    // Sort table initially
-    if (headers.length > 0) {
-        headers[0].click();
-    }
   }
 
   // Index sorting: keep the same API as before

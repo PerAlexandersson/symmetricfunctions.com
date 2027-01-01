@@ -251,6 +251,23 @@ end
 
 local basis_ok, basis_out = run(fixture_bibliography .. "lua -e " .. shell_quote([[
 local render_table = dofile("polydata_to_html.lua").render_polynomial_table
+local sample = render_table({ safeFamily = { Name = "A & B", Year = "?", Rating = 7 } })
+assert(sample:find('data-name="A &amp; B"', 1, true))
+assert(sample:find('data-year="?"', 1, true))
+assert(sample:find('aria-label="Coverage 7 out of 10"', 1, true))
+local relations = render_table({
+  first = { Name = "A--B", Relations = {
+    { type = "positive_in", target = "other", label = "PositiveIn" },
+    { type = "stable_limit", target = "other", status = "conjecture" }
+  } },
+  other = { Name = "C--D" }
+})
+assert(relations:find(">A–B</a>", 1, true))
+assert(relations:find(">Expands positively in</span>", 1, true))
+assert(relations:find(">Has stable limit (conjecture)</span>", 1, true))
+for _, field in ipairs({"name", "space", "category", "year", "rating", "relations"}) do
+  assert(sample:find('data-field="' .. field .. '"', 1, true), "missing column " .. field)
+end
 for _, case in ipairs({
   { value = true, status = "true" },
   { value = " YES ", status = "true" },

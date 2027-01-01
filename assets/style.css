@@ -926,15 +926,41 @@
   li > ul, li > ol { margin-top: 0.25rem; margin-bottom: 0; }
 
   /* Rating & Table */
-  .fam-rating {
+  .fam-rating span {
+    display: inline-block;
     background: linear-gradient(to right, var(--c-rating-from) var(--percent), var(--c-rating-to) var(--percent));
     -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent; color: transparent;
   }
+  .family-index-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+  }
   .family-index {
-      width: 90%; margin: 20px auto; border-collapse: collapse; font-family: sans-serif;
+    display: table;
+    width: 100%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    font-family: sans-serif;
   }
   .family-index th, .family-index td { text-align: left; padding: 10px 15px; }
+  .family-index th:has(button) { padding: 0; }
+  .family-index th button {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    width: 100%;
+    padding: 10px 15px;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+  }
+  .family-index th button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -3px;
+  }
   .family-index thead { border-bottom: 3px solid var(--c-rule); }
   .family-index th:first-child, .family-index td:first-child { width: auto; }
   .family-index th:not(:first-child), 
@@ -947,7 +973,6 @@
     min-width: 16rem;
     white-space: normal;
   }
-  .family-index th { cursor: pointer; user-select: none; }
   .family-index th:hover { background-color: var(--c-bg-surface); }
   
   .family-index tbody tr:hover {
@@ -963,6 +988,8 @@
   }
   .fam-relation {
     display: inline-flex;
+    flex-wrap: wrap;
+    max-width: 100%;
     align-items: baseline;
     gap: 0.3rem;
     padding: 0.15rem 0.4rem;
@@ -984,25 +1011,9 @@
     font-size: 0.85em;
   }
 
-  .family-index th::after {
-    content: "    \21C5"; /* ⇅ */
-    display: inline-block;
-    width: 1.2em;
-    height: 1.2em;
-    margin-left: 0.5em;
-    vertical-align: -0.15em; /* Fine-tune vertical position */
-    
-    /*  Set the color (uses your variables) */
-    color: var(--c-text-muted);
-    
-    /* Animation */
-    transition: background-color 0.2s ease;
-  }
-
-  /* Optional: Make the arrows light up when hovering the header */
-  .family-index th:hover::after {
-     color: var(--c-brand);
-  }
+  .family-index th button span::after { content: "⇅"; color: var(--c-text-muted); }
+  .family-index th[aria-sort="ascending"] span::after { content: "↑"; color: inherit; }
+  .family-index th[aria-sort="descending"] span::after { content: "↓"; color: inherit; }
 
   /* Relation explorer (polynomial-relations.htm, assets/relation-graph.js).
      Relation colours are the validated categorical palette in fixed order;

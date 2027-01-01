@@ -47,6 +47,33 @@ local function make_family_list(families)
   return list
 end
 
+-- Match the outgoing directions in assets/relation-graph.js (PHRASES).
+-- Keep the registry and JSON labels stable for other consumers.
+local outgoing = {
+  positive_in = "Expands positively in",
+  refined_by = "Refined by",
+  specializes_to = "Specializes to",
+  contains = "Contains",
+  generalizes = "Generalizes",
+  degenerates_to = "Degenerates to",
+  stable_limit = "Has stable limit",
+  k_theoretic_analogue_of = "K-theoretic analogue of",
+  transforms_to = "Transforms to",
+  signed_in = "Expands with signs in",
+  dual_to = "Dual to",
+  nsym_qsym_dual = "NSym/QSym dual to",
+}
+
+local function relation_phrase(relation)
+  local phrase = outgoing[relation.type] or relation.label or relation.type or "Relation"
+  if relation.status == "conjecture" then return phrase .. " (conjecture)" end
+  return phrase
+end
+
+local function display_name(name)
+  return (name:gsub("%-%-", "–"))
+end
+
 local function relation_text(relations)
   if type(relations) ~= "table" then return "" end
 
@@ -58,7 +85,7 @@ local function relation_text(relations)
         refs = table.concat(relation.refs, " ")
       end
       parts[#parts + 1] = table.concat({
-        relation.label or relation.type or "",
+        relation_phrase(relation),
         relation.target or "",
         refs,
         relation.status or ""
@@ -97,7 +124,7 @@ local function render_relation_cell(entry, families, labels)
   local parts = {}
   for _, relation in ipairs(relations) do
     if relation_is_visible(relation) then
-      local label = relation.label or relation.type or "Relation"
+      local label = relation_phrase(relation)
       local target = relation.target or ""
       local target_entry = families[target]
       local target_name = (target_entry and target_entry.Name) or target
@@ -108,7 +135,7 @@ local function render_relation_cell(entry, families, labels)
         target_html = string.format(
           '<a href="%s">%s</a>',
           html_escape(family_href(target, target_entry)),
-          html_escape(target_name)
+          html_escape(display_name(target_name))
         )
       else
         target_html = '<span class="fam-relation-missing">?</span>'
@@ -139,7 +166,7 @@ end
 ----------------------------------------------------------------------
 
 local function render_row(key, entry, families, labels)
-  local name     = entry.Name or key
+  local name     = display_name(entry.Name or key)
   local space    = entry.Space or ""
   local basis    = normalize_basis(entry.Basis)
   local category = entry.Category or ""
@@ -151,8 +178,9 @@ local function render_row(key, entry, families, labels)
   local pct = (tonumber(rating) or 0) * 10
 
   local data_attrs = string.format(
-    'data-key="%s" data-space="%s" data-category="%s" data-year="%s" data-rating="%s" data-basis="%s" data-relations="%s" style="--percent: %g%%;"',
+    'data-key="%s" data-name="%s" data-space="%s" data-category="%s" data-year="%s" data-rating="%s" data-basis="%s" data-relations="%s" style="--percent: %g%%;"',
     html_escape(key),
+    html_escape(name),
     html_escape(space),
     html_escape(category),
     html_escape(tostring(year)),
@@ -184,8 +212,8 @@ local function render_row(key, entry, families, labels)
   )
 
   local rating_cell = string.format(
-    '<td class="fam-rating" data-rating="%s">★★★★★</td>',
-    html_escape(tostring(rating))
+    '<td class="fam-rating" data-rating="%s"><span role="img" aria-label="Coverage %g out of 10">★★★★★</span></td>',
+    html_escape(tostring(rating)), rating
   )
 
   local relations_cell = render_relation_cell(entry, families, labels)
@@ -221,14 +249,14 @@ local function render_polynomial_table(polydata)
   local labels = bibhandler.page_labels(keys)
 
   local out = {}
-  out[#out+1] = '<table id="family-index" class="family-index">'
+  out[#out+1] = '<div class="family-index-scroll">'
+  out[#out+1] = '<table id="family-index" class="family-index" aria-label="Polynomial families">'
   out[#out+1] = '<thead><tr>'
-  out[#out+1] = '<th class="fi-name">Name</th>'
-  out[#out+1] = '<th class="fi-space">Space</th>'
-  out[#out+1] = '<th class="fi-category">Category</th>'
-  out[#out+1] = '<th class="fi-year">Year</th>'
-  out[#out+1] = '<th class="fi-rating">Rating</th>'
-  out[#out+1] = '<th class="fi-relations">Relations</th>'
+  for _, label in ipairs({"Name", "Space", "Category", "Year", "Rating", "Relations"}) do
+    local field = label:lower()
+    out[#out+1] = string.format(
+      '<th scope="col" class="fi-%s" data-field="%s">%s</th>', field, field, label)
+  end
   out[#out+1] = '</tr></thead>'
   out[#out+1] = '<tbody>'
 
@@ -236,7 +264,7 @@ local function render_polynomial_table(polydata)
     out[#out+1] = render_row(item.key, item.data, polydata, labels)
   end
 
-  out[#out+1] = '</tbody></table>'
+  out[#out+1] = '</tbody></table></div>'
 
   return table.concat(out, "\n")
 end
