@@ -1,51 +1,42 @@
 \metatitle{Parking function symmetric functions}
-\metadescription{Definition of the parking function symmetric functions and related concepts.}
+\metadescription{The Frobenius characteristic of the permutation action
+on parking functions, its basis expansions and the sign twist relating
+it to diagonal harmonics.}
 
 
 \section[parking]{Parking function symmetric functions}
 
 \begin{polydata}{parking}
-  Name   & Parking function symmetric functions \\
+  Name     & Parking function symmetric functions \\
   Space    & Sym \\
   Basis    & False \\
   Rating   & 2 \\
   Bib      & Haiman1994  \\
   Year     & 1994  \\
   Symbol   & $\parking_n$ \\
-  Keywords & monomial-positive, schur-positive, h-positive \\
   Category & Other \\
+  Keywords & monomial-positive, schur-positive, h-positive \\
   PositiveIn & powerSum | StanleyEC2 | semiring=QQ_nonnegative \\
   PositiveIn & schurS | StanleyEC2 \\
   PositiveIn & completeH | StanleyEC2 \\
 \end{polydata}
 
 
-The symmetric group $\symS_n$ acts on
-\hyperref[parkingFunctionDefinition]{parking functions}
-$(a_1,\ldots,a_n)$ by permuting the car labels. This action preserves
-the sorted preferences $b_1\leq\cdots\leq b_n$, hence the inequalities
-$b_i\leq i$ that characterize parking functions \cite{Yan2015}.
-
 The \defin{parking function symmetric function} $\parking_n(\xvec)$
 is the \hyperref[frobeniusCharacteristic]{Frobenius characteristic}
-of this permutation representation. It arose in the study of
+of the action of $\symS_n$ on
+\hyperref[parkingFunctionDefinition]{parking functions} of length $n$,
+with permutations acting by relabeling the cars. It arose in the study of
 \hyperref[diagonalHarmonics]{diagonal invariants} \cite{Haiman1994}.
 
-An orbit is determined by the sorted list of preferences. If the
+Permuting the car labels preserves the sorted preferences
+$b_1\leq\dotsb\leq b_n$ and hence the inequalities $b_i\leq i$
+\cite{Yan2015}. These sorted preferences determine the orbit. If the
 nonempty columns of its \hyperref[parkingFunctionsLabeledDyck]{Dyck path}
-have heights $b_1,\dotsc,b_\ell$, the stabilizer permutes the cars within
-each column. The characteristic of this orbit is
-$\completeH_{b_1}\cdots\completeH_{b_\ell}$.
-Write $\ell=\ell(\lambda)$ and let $m_i(\lambda)$ count the parts
-of size $i$. The three expansions in \cite[Ex.~7.48(f)]{StanleyEC2} are
-\begin{align*}
- \parking_n(\xvec)
- &=\sum_{\lambda\vdash n}\frac{(n+1)^{\ell-1}}{z_\lambda}\powerSum_\lambda\\
- &=\sum_{\lambda\vdash n}\frac{\schurS_\lambda(1^{n+1})}{n+1}\schurS_\lambda\\
- &=\sum_{\lambda\vdash n}
- \frac{n!}{(n-\ell+1)!\prod_{i\geq1}m_i(\lambda)!}\completeH_\lambda.
-\end{align*}
-For the generalization to $(r,k)$-parking functions, see \cite{StanleyWang2018}.
+have heights $h_1,\dotsc,h_\ell$, the stabilizer permutes the cars within
+each column. The characteristic of this orbit is the product
+$\completeH_{h_1}\dotsm\completeH_{h_\ell}$ of
+\hyperref[completeH]{complete homogeneous symmetric functions}.
 
 \begin{example}
 \label{parkingFrobeniusLengthTwo}
@@ -64,6 +55,22 @@ two Schur functions \cite{Haiman2002}. In general,
 $\left.\nabla\elementaryE_n\right|_{q=t=1}=\omega\parking_n$.
 \end{example}
 
+\subsection[parkingBasisExpansions]{Power-sum, Schur and complete homogeneous expansions}
+
+Write $\ell=\ell(\lambda)$, let $m_i(\lambda)$ count the parts of size
+$i$, and put $z_\lambda=\prod_{i\geq1}i^{m_i(\lambda)}m_i(\lambda)!$.
+The three expansions in \cite[Ex.~7.48(f)]{StanleyEC2} are
+\begin{align*}
+ \parking_n(\xvec)
+ &=\sum_{\lambda\vdash n}\frac{(n+1)^{\ell-1}}{z_\lambda}\powerSum_\lambda\\
+ &=\sum_{\lambda\vdash n}\frac{\schurS_\lambda(1^{n+1})}{n+1}\schurS_\lambda\\
+ &=\sum_{\lambda\vdash n}
+ \frac{n!}{(n-\ell+1)!\prod_{i\geq1}m_i(\lambda)!}\completeH_\lambda.
+\end{align*}
+For the generalization to $(r,k)$-parking functions, see \cite{StanleyWang2018}.
+
+\subsection[parkingMobiusPath]{Möbius symmetric functions of paths}
+
 The parking function symmetric functions also occur as the path case of the
 \hyperref[mobiusSymmetricFunction]{Möbius symmetric function of a graph}.
 \name{Rafael S. González D'León} and \name{Michelle L. Wachs} prove
@@ -72,6 +79,8 @@ The parking function symmetric functions also occur as the path case of the
 \]
 in \cite{DLeonWachs2026x}.
 
+
+\subsection[parkingShifted]{Shifted parking function symmetric functions}
 
 In \cite{Stanley2024x}, \name{Richard Stanley} introduces a shifted analog of $\parking_n(\xvec)$.
 These can be obtained from $\parking_n(\xvec)$ by applying the maps

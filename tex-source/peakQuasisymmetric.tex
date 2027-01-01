@@ -1,12 +1,13 @@
 \metatitle{Peak quasisymmetric functions}
-\metadescription{Definition of the peak quasisymmetric functions and related theorems.}
+\metadescription{Peak quasisymmetric functions record the interior peaks of
+a permutation through enriched P-partitions and a fundamental expansion.}
 
 
 
 \section[peakQSym]{Peak quasisymmetric functions}
 
 \begin{polydata}{peakQSym}
-  Name   & Peak quasisymmetric functions \\
+  Name     & Peak quasisymmetric functions \\
   Space    & PQSym \\
   Basis    & True \\
   Rating   & 2 \\
@@ -18,9 +19,15 @@
 \end{polydata}
 
 
-The \emph{peak quasisymmetric functions} were introduced by \name{John Stembridge} in 1997 \cite{Stembridge1997}.
-They constitute a basis for a graded subring of the quasisymmetric functions.
-They arise by counting \hyperref[enrichedPPartitions]{enriched $P$-partitions}.
+For a permutation with interior peak set $\Lambda$, the
+\hyperref[peakQSymExpansion]{peak quasisymmetric function} indexed by
+$\Lambda$ enumerates its
+\hyperref[enrichedPPartitions]{enriched $P$-partitions}. In the fundamental
+expansion each contributing term has coefficient $2^{|\Lambda|+1}$.
+These functions form a basis for a graded subring of the quasisymmetric
+functions.
+
+\subsection[peakSetsAndCompositions]{Interior peaks and peak compositions}
 
 An \defin{interior peak} of a permutation word $w=w_1\dotsm w_n$ occurs at
 a position $j$ with $2\leq j\leq n-1$ and $w_{j-1}\lt w_j\gt w_{j+1}$.
@@ -55,18 +62,21 @@ i.e., the Fibonacci numbers. The following Mathematica
 code produces the set $\mathcal{P}_n$.
 \begin{lstlisting}
 Select[Subsets[Range[2, n - 1]], Length[Intersection[#, # - 1]] == 0 &]
-\end{lstlisting} 
+\end{lstlisting}
 
-The \defin{peak quasisymmetric function} 
-$\peakQSym_\Lambda(x)$, $\Lambda\in \mathcal{P}_n $ is defined as 
+\subsection[peakQSymExpansion]{Fundamental expansion}
+
+\name{John Stembridge} introduced the peak quasisymmetric functions in
+1997 \cite{Stembridge1997}. For $\Lambda\in\mathcal{P}_n$, the
+\defin{peak quasisymmetric function} is
 \[
   \peakQSym_{\Lambda}(\xvec) = 2^{|\Lambda|+1} \sum_{\substack{ \alpha \vDash n \\ \Lambda \subseteq S_{\alpha} \triangle (S_{\alpha}+1) }}
   \gessel_{\alpha}(\xvec).
 \]
 Here, $S_\alpha+1=\{i+1:i\in S_\alpha\}$ and $\triangle$ denotes symmetric
 difference. In particular, at each peak position $j$, the cut set of a
-contributing fundamental function contains exactly one of $j-1$ and $j$.
-The definition of $\peakQSym_\Lambda(\xvec)$ is also given in \cite[Prop. 3.5]{Stembridge1997}.
+contributing fundamental function contains exactly one of $j-1$ and $j$
+\cite[Prop.~3.5]{Stembridge1997}.
 
 % Related Rust:
 % sym-poly/qsym/examples/peak_quasisymmetric_degree4.rs
@@ -90,6 +100,37 @@ The corresponding peak functions expand in the
 \]
 
 See also \cite{GesselZhuang2018}.
+
+\subsection[enrichedPPartitions]{Enriched P-partitions}
+
+\name{John Stembridge} introduced \defin{enriched $P$-partitions}
+\cite{Stembridge1997}. We use the order-preserving convention for a
+labeled poset $(P,w)$, as for \hyperref[pPartition]{ordinary $P$-partitions}.
+An enriched $P$-partition takes values in the signed alphabet
+\[
+ -1\prec 1\prec -2\prec 2\prec -3\prec 3\prec\dotsb.
+\]
+If $x\lt_P y$, the assigned values are weakly increasing in this alphabet.
+Equal positive values are allowed when $w(x)\lt w(y)$, and equal negative
+values when $w(x)\gt w(y)$. The weight of an assignment $f$ is
+$\prod_{y\in P}x_{|f(y)|}$.
+
+Sorting by assigned value, with ties ordered by increasing label for a
+positive value and decreasing label for a negative value, gives a
+\hyperref[linearExtension]{linear extension}. For an individual extension
+word $\pi$, summing the weights of its assignments gives
+$\peakQSym_{\Peak(\pi)}$ by \cite[Prop.~3.5]{Stembridge1997}. The
+enriched generating function for $(P,w)$ is therefore the sum of these peak
+functions over its extension words. The ordinary generating function instead
+sums the fundamental functions indexed by their descent sets.
+
+For the word $\mathtt{3421}$, the weight $x_1^2x_2^2$ uses absolute values
+$1,1,2,2$. The first two signed values can be $(-1,1)$ or $(1,1)$
+because the labels increase. The last two can be $(-2,-2)$ or $(-2,2)$
+because the labels decrease. These four assignments give coefficient $4$
+in $\peakQSym_{\{2\}}$.
+
+\subsection[peakFunctionVariants]{Extended peaks and pattern avoidance}
 
 \name{Darij Grinberg} and \name{Ekaterina A. Vassilieva} introduce algebras
 of extended peaks, building on their work on $q$-deformed
@@ -142,32 +183,3 @@ R_4(\{123\})
    +5\peakQSym_{\{3\}}.
 \]
 \end{example*}
-
-\subsection[enrichedPPartitions]{Enriched P-partitions}
-
-\name{John Stembridge} introduced \defin{enriched $P$-partitions}
-\cite{Stembridge1997}. We use the order-preserving convention for a
-labeled poset $(P,w)$, as for \hyperref[pPartition]{ordinary $P$-partitions}.
-An enriched $P$-partition takes values in the signed alphabet
-\[
- -1\prec 1\prec -2\prec 2\prec -3\prec 3\prec\dotsb.
-\]
-If $x\lt_P y$, the assigned values are weakly increasing in this alphabet.
-Equal positive values are allowed when $w(x)\lt w(y)$, and equal negative
-values when $w(x)\gt w(y)$. The weight of an assignment $f$ is
-$\prod_{y\in P}x_{|f(y)|}$.
-
-Sorting by assigned value, with ties ordered by increasing label for a
-positive value and decreasing label for a negative value, gives a
-\hyperref[linearExtension]{linear extension}. For an individual extension
-word $\pi$, summing the weights of its assignments gives
-$\peakQSym_{\Peak(\pi)}$ by \cite[Prop.~3.5]{Stembridge1997}. The
-enriched generating function for $(P,w)$ is therefore the sum of these peak
-functions over its extension words. The ordinary generating function instead
-sums the fundamental functions indexed by their descent sets.
-
-For the word $\mathtt{3421}$, the weight $x_1^2x_2^2$ uses absolute values
-$1,1,2,2$. The first two signed values can be $(-1,1)$ or $(1,1)$
-because the labels increase. The last two can be $(-2,-2)$ or $(-2,2)$
-because the labels decrease. These four assignments give coefficient $4$
-in $\peakQSym_{\{2\}}$.

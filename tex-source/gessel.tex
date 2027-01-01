@@ -9,7 +9,7 @@ power-sum basis,0-Hecke algebra}
 \section[gessel]{Gessel quasisymmetric functions}
 
 \begin{polydata}{gessel}
-  Name   & Gessel quasisymmetric functions \\
+  Name     & Gessel quasisymmetric functions \\
   Space    & QSym \\
   Basis    & True \\
   Rating   & 4 \\
@@ -24,11 +24,14 @@ power-sum basis,0-Hecke algebra}
 The \defin{Gessel quasisymmetric functions} $\gessel_\alpha(\xvec)$,
 also called the \defin{fundamental quasisymmetric functions},
 were introduced by \name{Ira Gessel} in \cite{Gessel1984}.
-They are indexed by integer compositions and constitute 
-a basis for the space of \hyperref[quasiSymmetricFunctions]{quasisymmetric functions}. 
+For a composition $\alpha$ of $n$, $\gessel_\alpha$ enumerates weakly
+increasing sequences of $n$ positive integers with a
+\hyperref[gesselDefinitionSubsets]{strict increase at each cut} between
+parts of $\alpha$. These functions form a basis of the
+\hyperref[quasiSymmetricFunctions]{quasisymmetric functions}.
 
 
-\subsection[gesselDefinitionCompositions]{Definition (compositions)}
+\subsection[gesselDefinitionCompositions]{Definition by composition refinement}
 
 For $\alpha \vDash n$, we define
 \[
@@ -38,7 +41,7 @@ where $\qmonom_\beta$ is a \hyperref[qmonom]{monomial quasisymmetric function}.
 In the \hyperref[compositionRefinementOrder]{refinement order},
 $\beta\leq\alpha$ means that we obtain $\beta$ by splitting parts of $\alpha$.
 
-\subsection[gesselDefinitionSubsets]{Definition (subsets)}
+\subsection[gesselDefinitionSubsets]{Weakly increasing sequences and cut sets}
 
 Let $S \subseteq [n-1]$.
 Then we define $\gessel_{n,S}(\xvec)$ as
@@ -72,15 +75,7 @@ The four possibilities give
 \end{align*}
 \end{example}
 
-\section[gesselProperties]{Properties}
-
-See \hyperref[standardQuasiInvolution]{the page on quasisymmetric functions}
-for how the \hyperref[standardInvolution]{standard involution on symmetric functions}
-that sends $\schurS_\lambda$ to $\schurS_{\lambda'}$ 
-can be extended to quasisymmetric functions.
-
-
-\subsection[gesselProduct]{Product rule}
+\subsection[gesselProduct]{Product rule by shuffling permutations}
 
 The product $\gessel_{m,S} \gessel_{n,T}$ has the following positive rule.
 Choose $\sigma \in \symS_m$ and $\tau \in \symS_n$ such that the
@@ -103,7 +98,7 @@ We then have
 \]
 
 
-\subsection[gesselSpecializations]{Specializations}
+\subsection[gesselSpecializations]{Finite principal specializations}
 
 Let $d=|S|$ and use $m$ variables, setting all other variables to zero.
 If $m\leq d$ and $n\geq1$, the specialization vanishes because a sequence
@@ -188,7 +183,7 @@ $w$-polynomial}, which is \hyperref[realRootedChromaticW]{real-rooted
 for chordal graphs}.
 
 
-\subsection[gesselSlinkyRule]{Egge--Loehr--Warrington and the slinky rule}
+\subsection[gesselSlinkyRule]{Schur expansion and the slinky rule}
 
 In \cite{EggeLoehrWarrington2010}, the following lifting from fundamental
 quasisymmetric functions to \hyperref[schurFunction]{Schur functions} was given.
@@ -287,7 +282,7 @@ Similarly, $\schurS_{2115} = 0$, since the slinky rule does not give a partition
 \end{example*}
 
 
-\subsection[gesselPowerSum]{Relationship with the power-sum basis}
+\subsection[gesselPowerSum]{Symmetric power-sum expansions}
 
 
 \name{Christos A. Athanasiadis} \cite{Athanasiadis2015}, also implicitly in
@@ -304,16 +299,18 @@ X(\xvec) =
 \end{equation*}
 where $U_\lambda$ is the set of
 \defin{$\lambda$-unimodal subsets}\label{lambdaUnimodalSubset} of $[n-1]$
-and $S_\lambda \coloneqq \{ s_1,s_2,\dotsc,s_{\ell-1} \}$.
+and $S_\lambda$ is the set of interior partial sums of $\lambda$.
 
-Here, $s_i$ is defined as $\lambda_1+\dotsb + \lambda_{i}$
-and a set $A \subseteq [n-1]$ is $\lambda$-unimodal if for $0\leq i \lt \ell$
-the intersection of $A$ with the intervals
-$\{s_i+1,s_i+2,\dotsc,s_{i+1}-1\}$
-is a prefix of the latter.
+More precisely, let $\ell=\length(\lambda)$ and put $s_0=0$ and
+$s_i=\lambda_1+\dotsb+\lambda_i$ for $1\leq i\leq\ell$. Then
+$s_\ell=n$ and $S_\lambda=\{s_1,\dotsc,s_{\ell-1}\}$.
+A set $A\subseteq[n-1]$ is $\lambda$-unimodal if, for every
+$0\leq i\lt\ell$, its intersection with
+$\{s_i+1,\dotsc,s_{i+1}-1\}$ is an initial segment of this interval,
+possibly empty.
 
 
-\subsection[gesselQuasiPowerSum]{Relationship with a quasisymmetric power-sum basis}
+\subsection[gesselQuasiPowerSum]{Quasisymmetric power-sum expansions}
 
 In \cite{BallantineDaughertyHicksMason2020}, two versions of quasisymmetric
 power-sum bases are given.
@@ -332,6 +329,7 @@ where the sum is taken over all compositions $\alpha$ such that the set $S$ is
 \hyperref[lambdaUnimodalSubset]{$\alpha$-unimodal}.
 This formula implies Athanasiadis's formula above.
 
+\subsection[gesselSchurAndSuper]{Schur positivity and the super analogue}
 
 \name{Austin Roberts} gives a criterion for promoting symmetric
 \hyperref[gessel]{fundamental-positive} expansions to
@@ -345,7 +343,14 @@ of the fundamental quasisymmetric basis in their study of
 positively in this super Gessel fundamental basis.
 
 
-\section[gesselZeroHeckeAlgebra]{The 0-Hecke algebra}
+\subsection[gesselProperties]{Involution on quasisymmetric functions}
+
+See \hyperref[standardQuasiInvolution]{the page on quasisymmetric functions}
+for extensions of the
+\hyperref[standardInvolution]{standard involution on symmetric functions}
+that sends $\schurS_\lambda$ to $\schurS_{\lambda'}$.
+
+\subsection[gesselZeroHeckeAlgebra]{Simple modules of the 0-Hecke algebra}
 
 The \hyperref[zeroHeckeAlgebra]{0-Hecke algebra} gives a representation-theoretic
 source of the fundamental quasisymmetric functions.  Under the

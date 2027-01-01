@@ -9,12 +9,13 @@ variety}
 \section[chromaticQuasisymmetric]{Chromatic quasisymmetric functions}
 
 \begin{polydata}{chromaticQuasisymmetric}
-  Name   & Chromatic quasisymmetric functions \\
-  Space  & Sym \\
-  Basis  & False \\
-  Rating & 7 \\
-  Bib    & ShareshianWachs2012 \\
-  Year   & 2012 \\
+  Name     & Chromatic quasisymmetric functions \\
+  Space    & QSym \\
+  Basis    & False \\
+  Rating   & 7 \\
+  Bib      & ShareshianWachs2012 \\
+  Year     & 2012 \\
+  Symbol   & $\chrom_G(\xvec;q)$ \\
   PositiveIn & gessel | ShareshianWachs2012 | semiring=NN[q] \\
   PositiveIn & qPsi | AlexanderssonSulzgruber2019 | scope=after applying omega \\
   PositiveIn & powerSum | AlexanderssonSulzgruber2019,Ellzey2017,Athanasiadis2015 | scope=after applying omega, when symmetric \\
@@ -25,32 +26,21 @@ variety}
 \end{polydata}
 
 
-Chromatic quasisymmetric functions enumerate proper graph colorings by their
-colors and ascents.
+The \hyperref[chromaticQuasisymmetricFunction]{chromatic quasisymmetric
+function} of an oriented graph sums over colorings with distinct colors
+at adjacent vertices. Each vertex contributes its color variable, and each
+edge directed from a smaller to a larger color contributes a factor $q$.
+At $q=1$ we recover the \hyperref[chromaticSymmetricFunction]{chromatic
+symmetric function} of the underlying graph. The refinement is
+\hyperref[chromaticQuasisymmetricSymmetric]{symmetric for naturally labeled
+unit interval graphs}.
 
 For elementary positivity, see the separate
 \hyperref[chromaticEexpansion]{results and methods page}, especially its
 \hyperref[chromaticEExpansionChronology]{chronological guide}.
 
 
-\subsection[chromaticQuasisymmetricHistory]{Historical overview}
-
-\name{Richard Stanley} introduced the \defin{chromatic symmetric function}\label{chromaticSymmetricFunction}
-of a graph $G$ in \cite{Stanley1995}.
-This definition was later refined by \name{John Shareshian}
-and \name{Michelle Wachs} in \cite{ShareshianWachs2012} and \cite{ShareshianWachs2016},
-where the graph $G$ is labeled and a parameter $q$ is introduced.
-
-In 2016, \name{Brittney Ellzey} \cite{Ellzey2017} presented a generalization
-where labeled graphs are replaced with \emph{oriented graphs}.
-This model is equivalent to the Shareshian--Wachs model when the orientation
-of the edges has no directed cycle.
-See also \name{Per Alexandersson} and \name{Greta Panova}
-\cite{AlexanderssonPanova2018}, who considered the same model from a different
-perspective.
-
-
-\subsection[chromaticQuasisymmetricDefinition]{Definition}
+\subsection[chromaticQuasisymmetricDefinition]{Proper colorings and ascents}
 
 Let $G$ be an \defin{oriented graph}\label{orientedGraph} on $[n]$.
 A \defin{proper coloring}\label{properColoring} is a map
@@ -66,17 +56,19 @@ of $G$ is defined as
 x_{\kappa(1)}\dotsm x_{\kappa(n)} q^{\asc(\kappa)}.
 \]
 This function is quasisymmetric in $\xvec$.
+In the labeled-graph definition of \name{John Shareshian} and
+\name{Michelle Wachs}, each edge points toward the vertex with the larger
+label \cite{ShareshianWachs2012,ShareshianWachs2016}.
 
-Setting $q=1$ gives Stanley's chromatic symmetric function, which is
-independent of the edge orientations. Specializing further to $k$ variables
-all equal to $1$ counts proper colorings with $k$ colors. Thus the classical
+Setting $q=1$ gives the
+\defin{chromatic symmetric function}\label{chromaticSymmetricFunction}
+of the underlying graph, introduced by \name{Richard Stanley} in
+\cite{Stanley1995}. Specializing further to $k$ variables all equal to $1$
+counts proper colorings with $k$ colors. Thus the classical
 \defin{chromatic polynomial}\label{chromaticPolynomial}
 $\chi_G(k)$ is given by the specialization $\chrom_G(1^k;1)$.
 See \cite{SaganVatter2021} for bijective proofs of
 properties of $\chi_G(k)$.
-Note that every labeling induces an orientation, by orienting edges toward the
-larger label.
-This labeled model is what was introduced in \cite{ShareshianWachs2012,ShareshianWachs2016}.
 
 \begin{example}
 \label{chromaticPath011}
@@ -99,6 +91,15 @@ At $q=1$ this is $\monomial_{21}+6\monomial_{111}$, and
 $\chrom_G(1^k;1)=k(k-1)^2$ is the chromatic polynomial of the path.
 See the \hyperref[chromaticEPath011]{elementary expansion} for this graph.
 \end{example}
+
+
+\subsection[chromaticQuasisymmetricHistory]{Labeled and oriented graphs}
+
+In 2016, \name{Brittney Ellzey} extended the labeled-graph construction
+to oriented graphs \cite{Ellzey2017}. When the orientation is acyclic,
+any topological order supplies labels that reproduce the orientation.
+\name{Per Alexandersson} and \name{Greta Panova} use the oriented model for
+circular unit arc digraphs \cite{AlexanderssonPanova2018}.
 
 
 \subsection[chromaticQuasisymmetricUnitIntervalGraph]{Unit interval graphs and circular digraphs}
@@ -124,15 +125,17 @@ Whenever $a_1=0$, $\Gamma_\avec$ is a \defin{unit interval graph}\label{unitInte
 The sequence $\avec = (a_1,a_2,\dotsc,a_n)$ is called the
 \defin{area sequence}\label{areaSequence} of the graph.
 
-There are $\frac{1}{n+1}\binom{2n}{n}$ unit interval graphs on $n$ vertices,
-the Catalan numbers \oeis{A000108},
-and a total of
+With the vertex order fixed as above, the unit interval graphs
+are indexed by Dyck paths. There are
+$\frac{1}{n+1}\binom{2n}{n}$ such paths, counted by the
+Catalan numbers \oeis{A000108}. If we allow $a_1$ to be nonzero,
+the number of circular unit arc digraphs in this labeling is
 \[
 (n+2)\binom{2n-1}{n-1} - 2^{2n-1}
 \]
-circular unit arc digraphs on $n$ vertices, see \cite{AlexanderssonLinussonPotka2019} for a proof.
-This sequence appears as \oeis{A194460} in the OEIS.
-The same Dyck path also indexes a Ferrers board, a lower Bruhat interval of a
+by \cite{AlexanderssonLinussonPotka2019}. This is \oeis{A194460}.
+
+When $a_1=0$, the Dyck path also indexes a Ferrers board, a lower Bruhat interval of a
 $312$-avoiding permutation, a \hyperref[skewShapeDefinition]{skew shape} and a \hyperref[latticePathMatroidDefinition]{lattice path matroid}; see
 \hyperref[dyckPathPolynomials]{polynomials indexed by Dyck paths} for these
 correspondences and the polynomials attached to them.

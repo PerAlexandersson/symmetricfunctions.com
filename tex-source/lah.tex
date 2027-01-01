@@ -5,23 +5,31 @@
 \section[lah]{Lah symmetric functions}
 
 \begin{polydata}{lah}
-  Name   & Lah symmetric functions \\
+  Name     & Lah symmetric functions \\
   Space    & Sym \\
   Basis    & False \\
   Rating   & 1 \\
   Bib      & PetreolleSokal2019x \\
   Year     & 2019 \\
   Symbol   & $\lah_{n,k}(\xvec)$ \\
-  Keywords & monomial-positive, e-positive \\
   Category & Other \\
+  Keywords & monomial-positive, e-positive \\
   PositiveIn & elementaryE | PetreolleSokal2019x \\
 \end{polydata}
 
 
 
-The Lah symmetric functions of \cite{PetreolleSokal2019x} record
-the numbers of children of the vertices in a forest. We order the
-children of each vertex and leave the components unordered.
+The \hyperref[lahDefinition]{Lah symmetric function} $\lah_{n,k}$ sums
+over forests with $k$ increasing ordered trees and a total of $n$ vertices
+labeled by $[n]$. A vertex with $d$ children contributes the
+\hyperref[elementaryE]{elementary symmetric function} $\elementaryE_d$.
+The order of the children is part of the tree, and the components form
+an unordered set.
+
+\subsection[lahForestDefinition]{Increasing ordered forests}
+
+\name{Mathias Pétréolle} and \name{Alan D. Sokal} introduce these functions
+in \cite{PetreolleSokal2019x}.
 
 An \emph{increasing ordered tree} has distinct integer labels that
 increase along every path away from the root. The root therefore has
@@ -31,27 +39,8 @@ trees for $n=1,2,\dotsc$ are $1,1,3,15,105,\dotsc$ \oeis{A001147}.
 
 Let $\mathrm{Forests}(n,k)$ be the set of unordered forests of $k$
 increasing ordered trees with vertex sets partitioning $[n]$.
-For $1\leq k\leq n$ the counts begin as follows \oeis{A001497}.
-\begin{array}{lllll}
-\toprule
- n \backslash k & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\
-\midrule
-\textbf{1}& 1 \\
-\textbf{2}& 1 & 1 \\
-\textbf{3}& 3 & 3 & 1\\
-\textbf{4}& 15 & 15 & 6 & 1  \\
-\textbf{5}& 105 & 105 & 45 & 10 & 1 \\
-\bottomrule
-\end{array}
-In general, \cite[Eq.~7.11]{PetreolleSokal2019x} gives
-\[
- |\mathrm{Forests}(n,k)|=
- \frac{(2n-k-1)!}{2^{n-k}(n-k)!(k-1)!}.
-\]
-
 For each vertex $j$ of a forest $F$, let $c_F(j)$ be its number of
-children. We assign the \hyperref[elementaryE]{elementary symmetric
-function} $\elementaryE_{c_F(j)}$ to $j$, so a leaf contributes
+children. We assign $\elementaryE_{c_F(j)}$ to $j$, so a leaf contributes
 $\elementaryE_0=1$. The \defin{Lah symmetric function}\label{lahDefinition} is
 \[
  \lah_{n,k}(\xvec)=\sum_{F\in\mathrm{Forests}(n,k)}
@@ -105,6 +94,26 @@ this way.
 \svgimg[width=0.75\textwidth]{./svg-images/lah-trees-four.svg}{The fifteen increasing ordered trees on four vertices with root 1, grouped into six trees whose root has three children, eight trees with child counts 2 and 1, and the single path.}
 \end{figure}
 \end{example*}
+
+\subsection[lahForestCounts]{Counting increasing ordered forests}
+
+For $1\leq k\leq n$ the counts begin as follows \oeis{A001497}.
+\begin{array}{lllll}
+\toprule
+ n \backslash k & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\
+\midrule
+\textbf{1}& 1 \\
+\textbf{2}& 1 & 1 \\
+\textbf{3}& 3 & 3 & 1\\
+\textbf{4}& 15 & 15 & 6 & 1  \\
+\textbf{5}& 105 & 105 & 45 & 10 & 1 \\
+\bottomrule
+\end{array}
+In general, \cite[Eq.~7.11]{PetreolleSokal2019x} gives
+\[
+ |\mathrm{Forests}(n,k)|=
+ \frac{(2n-k-1)!}{2^{n-k}(n-k)!(k-1)!}.
+\]
 
 \subsection[lahForestBasis]{The connected Lah forest basis}
 
