@@ -209,6 +209,15 @@ matroid. Read the cliques in reverse order for the rows of the skew shape,
 retaining zero lengths. At area sequence 0000 the shape is empty. The
 empty tableau and empty rook placement each contribute the constant 1.
 
+For promotion and evacuation we compose maps from right to left. On a
+standard tableau the alphabet size equals the number of cells. In a biword
+we specify the alphabet separately. For instance, reversing and complementing
+11223 on the alphabet 1, 2, 3 gives 12233. In the tableau fixture we list
+rows from top to bottom and give the insertion tableau before the recording
+tableau. The Rust calculation predicts the dual pair by transposition and
+evacuation. The Wolfram calculation uses dual insertion. We also test the
+reverse-complement identity on permutations of sizes one through six.
+
 ## Code conventions
 
 - Naming: kebab-case for HTML/CSS; snake_case for Lua variables.

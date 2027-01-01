@@ -8,7 +8,7 @@ import sys
 import unittest
 
 from check_examples import EXAMPLES, compare, indexed, parse, run
-from examples import dyck, schur
+from examples import dyck, schur, tableaux
 
 
 class PrintedExamples(unittest.TestCase):
@@ -112,6 +112,36 @@ class SchurExample(unittest.TestCase):
         self.assertNotEqual(wrong, section)
         with self.assertRaisesRegex(ValueError, "different indices"):
             schur.extract(prefix + 'id="schur421Determinants"' + wrong, self.other)
+
+
+class TableauExamples(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        site = Path(os.environ["WWW_DIR"])
+        cls.fixture = parse((EXAMPLES / "tableaux.json").read_text())
+        cls.page = (site / cls.fixture["page"]).read_text()
+        cls.rsk = (site / cls.fixture["related"][0]).read_text()
+
+    def test_changed_operator_or_biword(self):
+        for old, new, field in [("(2,4,3)", "(2,3,4)", "promotion"),
+                                ("u=11223", "u=11233", "input")]:
+            with self.subTest(field=field):
+                self.assertIn(old, self.page)
+                rows = tableaux.extract(self.page.replace(old, new, 1), self.rsk)
+                with self.assertRaisesRegex(ValueError, field):
+                    compare({"printed": rows, "reviewed": self.fixture["cases"]}, self.fixture)
+
+    def test_reverse_composition(self):
+        other = self.page.replace(r"\evac^* \circ \evac", r"\evac \circ \evac^*")
+        with self.assertRaisesRegex(ValueError, "order"):
+            tableaux.extract(other, self.rsk)
+
+    def test_rsk_reverse_complement(self):
+        for arrow in ("rskArrow", "rskDualArrow"):
+            old = r"\revCompl(\pi) " + "\\" + arrow
+            self.assertIn(old, self.rsk)
+            with self.assertRaisesRegex(ValueError, arrow):
+                tableaux.extract(self.page, self.rsk.replace(old, r"\pi " + "\\" + arrow))
 
 
 if __name__ == "__main__":

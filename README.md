@@ -75,8 +75,8 @@ python3 -B tests/check_examples.py --www "$WWW_DIR" --regenerate \
   --scratch "$SCRATCH" --suite dyck
 ```
 
-Use `--suite schur` for the tableaux of shape $(4,2,1)$, or omit `--suite`
-to check all examples.
+Use `--suite schur` for the tableaux of shape $(4,2,1)$ and `--suite tableaux`
+for promotion, evacuation and RSK. Omit `--suite` to check all examples.
 
 The optional `--cargo`, `--rustc` and `--kernel` arguments select executables.
 The default kernel command is `math`. The two drivers run in sequence in a

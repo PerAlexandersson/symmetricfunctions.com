@@ -9,11 +9,11 @@ import subprocess
 import sys
 import tempfile
 
-from examples import dyck, schur
+from examples import dyck, schur, tableaux
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "tests" / "examples"
-SUITES = {"dyck": dyck, "schur": schur}
+SUITES = {"dyck": dyck, "schur": schur, "tableaux": tableaux}
 
 
 def unique(pairs):
