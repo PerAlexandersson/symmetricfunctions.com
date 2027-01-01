@@ -63,10 +63,16 @@ conditions for positivity of \hyperref[kroneckerCoefficient]{Kronecker coefficie
 \name{Nicholas Coleman} and \name{Dmitrii V. Pasechnik} give a counterexample
 to this conjecture \cite[Thm.~1.1]{ColemanPasechnik2026Hexagon}. Take
 $\lambda=(17,15,13,11,9,7)$ and $\mu=(6^5,5^4,4^2,3^2,2^2,1^4)$.
-In the four-variable specialization of $\schurS_\lambda * \schurS_\mu$,
-the monomials with exponent vectors $(32,29,7,4)$ and $(34,25,11,2)$
-both have coefficient $1$. Their integral midpoint $(33,27,9,3)$ is in
-the Newton polytope and has coefficient $0$.
+We form $\schurS_\lambda * \schurS_\mu$ in the ring of symmetric
+functions and then specialize to four variables. The order matters,
+since each factor vanishes in four variables. The monomials with
+exponent vectors $(32,29,7,4)$ and $(34,25,11,2)$ both have coefficient
+$1$. Their integral midpoint $(33,27,9,3)$ lies in the Newton polytope
+and has coefficient $0$. The authors give a combinatorial proof in
+Section~3 and a separate
+\href{https://github.com/dimpase/kronsat/tree/632bfcbee2efc9f3ba1afb0531015f34963996c7/verification}{GAP calculation}
+in Appendix~B. The saturation question concerns the monomial coefficients
+in their output.
 
 The same phenomenon occurs for \hyperref[plethysmWithSchur]{Schur plethysms}.
 \label{plethysmNewtonHole}
@@ -78,8 +84,14 @@ The monomials with exponent vectors
  (41,24,14,8,5) \quad\text{and}\quad (43,22,10,10,7)
 \]
 each occur once. Their midpoint $(42,23,12,9,6)$ is missing.
-The same two partitions occur in the Schur expansion, while their
-midpoint again has coefficient zero.
+The three Schur coefficients are also $1,1,0$, respectively.
+Indeed, the three partitions maximize the same
+linear functional on the Newton polytope, and its coefficients decrease
+strictly. Since this plethysm is
+Schur-positive, \cite[Lemma~3.1]{Kumbham2026PlethysmHexagon} identifies
+their Schur coefficients with their monomial coefficients.
+Kumbham's \href{https://github.com/CacheCarti/Manish-s-Proofs/blob/5f16c67e7b6caaf17dbc44f986b3b8dd6d42f612/plethysm-snp-disproof/PlethysmSNPDisproof.lean#L359-L501}{Lean proof}
+checks the finite subset calculations used for the monomial coefficients.
 
 \begin{proof*}[The three monomial coefficients]
 \label{plethysmNewtonHoleProof}
