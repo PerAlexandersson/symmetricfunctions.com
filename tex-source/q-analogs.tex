@@ -147,9 +147,10 @@ word.  Write \(\operatorname{Sh}(\alpha,\beta)\) for the set of such
 shuffles.
 
 \begin{theorem}[Garsia--Gessel shuffle formula]
-If \(\alpha\) and \(\beta\) have lengths \(m\) and \(n\), respectively, then
+Let $\alpha$ and $\beta$ have lengths $m$ and $n$, respectively.
+Summing over their shuffles gives
 \[
-  \sum_{\gamma \in \operatorname{Sh}(\alpha,\beta)} q^{\maj(\gamma)}
+  \sum_{\gamma} q^{\maj(\gamma)}
   =
   q^{\maj(\alpha)+\maj(\beta)}
   \qbinom{m+n}{m}_q.
@@ -233,12 +234,13 @@ For $a,b\geq0$ and $0\leq c\leq a+b$, we have
 
 
 \begin{theorem}[See \cite{PanSun2019x}]
-Let $Cyc(n) \subseteq \symS_n$ be the set of permutations consisting of a long cycle.
+Let $C_{n+1}$ consist of the $(n+1)$-cycles in $\symS_{n+1}$.
 Then
 \[
-\sum_{\sigma \in Cyc(n+1)} q^{\maj(\sigma)} \equiv \mu(n) \qquad \mod \Phi_n(q)
+ \sum_{\sigma\in C_{n+1}}q^{\maj(\sigma)}
+ \equiv\mu(n)\pmod{\Phi_n(q)},
 \]
-where $\mu$ is the number-theoretical Möbius function.
+where $\mu$ is the number-theoretic Möbius function.
 \end{theorem}
 
 
@@ -346,10 +348,10 @@ $n=ad$. Write $k=bd+r$ with $0\leq r<d$. Then
 \end{lemma}
 \begin{proof*}
 To avoid division by $[n]_\xi=0$, we first rewrite the product
-formula as a difference,
+formula as a difference of two products,
 \begin{align*}
- q^{n-k(k-1)}N(n,k;q)
- &= \qbinom{n+1}{k}_q\qbinom{n-1}{k-1}_q\\
+ &q^{n-k(k-1)}N(n,k;q)\\
+ &\quad= \qbinom{n+1}{k}_q\qbinom{n-1}{k-1}_q\\
  &\qquad-\qbinom{n}{k}_q\qbinom{n}{k-1}_q.
 \end{align*}
 At $q=\xi$ the second product vanishes by the
@@ -369,21 +371,28 @@ $\binom{a}{b}$ and $\binom{a-1}{b}$.
 
 \begin{theorem}[See \cite{StanleyEC2,Macdonald1995}]
 
-If $\lambda \vdash n$, then
+For $\lambda\vdash n$ the major index and cocharge have the same
+distribution on standard tableaux of shape $\lambda$,
 \begin{align*}
-f^\lambda(q) \coloneqq \sum_{T \in \SYT(\lambda)} q^{\maj(T)} &=\sum_{T \in \SYT(\lambda)} q^{\cocharge(T)} \\
-&=q^{n(\lambda)} \frac{[n]_q!}{\prod_{\square \in \lambda} [h(\square)]_q} \\
-&=q^{n(\lambda)} \frac{\prod_{i=1}^n (1-q^i)}{\prod_{\square \in \lambda} (1-q^{h(\square)})}.
+ f^\lambda(q)&\coloneqq\sum_{T\in\SYT(\lambda)}q^{\maj(T)}\\
+ &=\sum_{T\in\SYT(\lambda)}q^{\cocharge(T)}.
+\end{align*}
+The $q$-hook formula gives
+\begin{align*}
+ f^\lambda(q)&=q^{n(\lambda)}
+ \frac{[n]_q!}{\prod_{s\in\lambda}[h(s)]_q}\\
+ &=q^{n(\lambda)}
+ \frac{\prod_{i=1}^n(1-q^i)}{\prod_{s\in\lambda}(1-q^{h(s)})}.
 \end{align*}
 Here $n(\lambda)=\sum_i(i-1)\lambda_i$ and $h(s)$ is the
 \hyperref[hookLength]{hook length} of $s$.
 For the cocharge identity, see \cite[p.~199]{Bergeron2009}.
 The formula on page 44 of that reference contains an error.
 
-A $q$-analog in the skew case can be found in \cite[Prop. 3.3]{MoralesPakPanova2018}.
+For the skew $q$-hook formula, see \cite[Prop.~3.3]{MoralesPakPanova2018}.
 \end{theorem}
 
-We have the following symmetry under conjugation:
+Conjugating a standard tableau complements its descent set, so
 \[
 f^{\lambda}(q) = q^{\binom{n}{2}} f^{\lambda'}(1/q).
 \]
@@ -414,11 +423,12 @@ For a short proof, see \cite{BandlowDAdderio2009}.
 
 
 \begin{theorem}[From \cite[p. 363]{StanleyEC2}]
-Let $\lambda/\mu$ be a \hyperref[skewShapeDefinition]{skew shape} with $n$ boxes. Then
-\begin{align*}
-\schurS_{\lambda/\mu}(1,q,q^2,\dotsc)  &=
-\frac{ \sum_{T \in \SYT(\lambda/\mu)} q^{\maj(T)} }{(1-q)(1-q^2) \dotsm (1-q^{n})}.
-\end{align*}
+Let $\lambda/\mu$ be a \hyperref[skewShapeDefinition]{skew shape} with
+$n$ boxes. With $(q;q)_n=\prod_{i=1}^n(1-q^i)$ we have
+\[
+ \schurS_{\lambda/\mu}(1,q,q^2,\dotsc)=
+ \frac{\sum_{T\in\SYT(\lambda/\mu)}q^{\maj(T)}}{(q;q)_n}.
+\]
 \end{theorem}
 
 
@@ -435,25 +445,20 @@ $(1-q)(1-q^2)(1-q^3)$ and obtain $q/((1-q)^2(1-q^3))$.
 
 Under \hyperref[rsk]{RSK}, the recording tableau $Q$ records the
 descents of $\sigma$ and the insertion tableau $P$ records those
-of $\sigma^{-1}$. Hence
-\begin{equation}
-  \sum_{\sigma \in \symS_n} t^{\maj(\sigma)} q^{\maj(\sigma^{-1})}
-  =
-  \sum_{\lambda \vdash n} \sum_{P,Q \in \SYT(\lambda)} t^{\maj(Q)} q^{\maj(P)}.
-\end{equation}
-
-The \hyperref[schurCauchyFormula]{Cauchy identity} then gives that
-\begin{equation}
- \sum_{n \geq 0} \frac{z^n}{(q)_n (t)_n}
- \sum_{\pi \in \symS_n} t^{\maj(\pi)} q^{\maj(\pi^{-1})}
- =
- \prod_{i,j \geq 0} \frac{1}{1-z q^i t^j}.
-\end{equation}
-Here, $(q)_n = (1-q)(1-q^2)\dotsb (1-q^n)$.
-This identity appears in \cite[Eq. (7.117)]{StanleyEC2}.
-Note that Stanley uses a different definition for $[n]_q!$.
-
-
+of $\sigma^{-1}$. For a fixed shape $\lambda$, we can choose $P$
+and $Q$ independently. Thus the joint generating polynomial is
+\begin{align*}
+ A_n(t,q)&=\sum_{\sigma\in\symS_n}t^{\maj(\sigma)}q^{\maj(\sigma^{-1})}\\
+ &=\sum_{\lambda\vdash n}f^\lambda(t)f^\lambda(q).
+\end{align*}
+Applying the stable principal specialization in both alphabets of the
+\hyperref[schurCauchyFormula]{Cauchy identity} gives
+\[
+ \sum_{n\geq0}\frac{z^n A_n(t,q)}{(q;q)_n(t;t)_n}
+ =\prod_{i,j\geq0}\frac{1}{1-zq^it^j}.
+\]
+See \cite[Eq.~(7.117)]{StanleyEC2}, where Stanley uses a different
+normalization of $[n]_q!$.
 
 \begin{theorem}[K. Killpatrick, \cite{Killpatrick2005}]
 Let $\lambda=(\lambda_1,\ldots,\lambda_r)$ be a composition of $n$.
@@ -545,22 +550,19 @@ For $n=3$ and $D=\{2\}$, requiring the descent excludes $123$ from
 the preceding example. We get $q+q^2$, which also follows by
 subtracting $1$ from $\qbinom{3}{2}_q$.
 
-Using properties of the \hyperref[rsk]{Robinson--Schensted--Knuth correspondence}
-or \hyperref[jeuDeTaquin]{jeu de taquin}, one can show that for any
-$D\subseteq [n-1]$,
-\begin{equation*}
- \sum_{\substack{T \in \SYT(\lambda/\mu) \\ \DES(T) = D}} q^{\maj(T)}
- =
- \sum_{\nu \vdash n} \sum_{\substack{T \in \SYT(\nu)\\ \DES(T) = D}}
- c^{\lambda}_{\mu\nu} q^{\maj(T)}.
-\end{equation*}
-and
-\begin{equation*}
- \sum_{\substack{T \in \SYT(\lambda/\mu) \\ \DES(T) = D}} q^{\cocharge(T)}
- =
- \sum_{\nu \vdash n} \sum_{\substack{T \in \SYT(\nu)\\ \DES(T) = D}}
- c^{\lambda}_{\mu\nu} q^{\cocharge(T)}.
-\end{equation*}
+We can also fix the entire descent set $D\subseteq[n-1]$.
+For a shape $\theta$ with $n$ boxes and a statistic $s$, put
+\[
+ F_{\theta,D}^s(q)=
+ \sum_{\substack{T\in\SYT(\theta)\\\DES(T)=D}}q^{s(T)}.
+\]
+For $s=\maj$ or $s=\cocharge$, we have
+\[
+ F_{\lambda/\mu,D}^s(q)=
+ \sum_{\nu\vdash n}c^\lambda_{\mu\nu}F_{\nu,D}^s(q).
+\]
+This follows from the \hyperref[rsk]{Robinson--Schensted--Knuth
+correspondence} or \hyperref[jeuDeTaquin]{jeu de taquin}.
 
 See also \name{Stephan Pfannerer}'s descent refinement of the
 \hyperref[murnaghanNakayamaRuleDefinition]{Murnaghan--Nakayama rule} \cite{Pfannerer2021RefinedMN} for evaluations of
@@ -640,15 +642,16 @@ Let $\xi$ be a primitive $n^\thsup$ root of unity. Then $f(\xi^d) = \chi^F_{m^d}
 
 
 \begin{theorem}[From \cite[Thm.~9.14]{DesarmenienLeclercThibon1994}]
-Let $\lambda \vdash nm$. Then
+Let $\lambda\vdash nm$ and $X_m=(1,q,\dotsc,q^{m-1})$.
+Modulo the cyclotomic polynomial $\Phi_m(q)$ we have
 \[
-(-1)^{(m-1)n} \schurS_\lambda(1,q,q^2,\dotsc,q^{m-1}) \equiv K_{\lambda,n^m}(q) \text{ mod } \Phi_m(q).
+ (-1)^{(m-1)n}\schurS_\lambda(X_m)\equiv K_{\lambda,n^m}(q).
 \]
 \end{theorem}
 The paper \cite{DesarmenienLeclercThibon1994} contains several evaluations of
 the \hyperref[transformedHallLittlewoodPolynomial]{transformed Hall--Littlewood polynomials} at roots of unity.
 In particular, $K_{\lambda/\nu,\mu^k}(\xi)$ is up to some sign
-equal to $K^{(k)}_{\lambda/\nu,\mu}$, the number $k$-ribbon tableaux of shape $\lambda/\nu$
+equal to $K^{(k)}_{\lambda/\nu,\mu}$, the number of $k$-ribbon tableaux of shape $\lambda/\nu$
 and weight $\mu$.
 
 See also \cite{AyyerKumari2022,Albion2023}, where Lie group characters of
@@ -688,13 +691,12 @@ The above theorem by Lee--Oh can then be lifted to the symmetric functions level
 
 \section[basicHypergeometric]{$q$-Pochhammer and basic hypergeometric series}
 
-When working with $q$-analogs, it is convenient to introduce some additional notation.
-
-Recall that the $q$-Pochhammer symbol is
+The $q$-Pochhammer symbol, also called the
+\defin{$q$-shifted factorial}\label{qShiftedFactorial}, is
 \[
-(a;q)_n \coloneqq (1-a)(1-aq)\dotsm (1-aq^{n-1}), \qquad (a;q)_0 \coloneqq 1.
+ (a;q)_n=\prod_{j=0}^{n-1}(1-aq^j).
 \]
-This is also known as the \defin{$q$-shifted factorial}\label{qShiftedFactorial}.
+In particular, $(a;q)_0=1$ by the empty product convention.
 Using this notation, \name{Sam Formichella} and \name{Armin Straub} extend
 Gaussian binomial coefficients to negative integer arguments and prove
 corresponding negation, symmetry, and Lucas-type congruence identities
@@ -718,12 +720,13 @@ One can then prove that
 (a q^{-n};q)_{n} = q^{-\binom{n}{2}} \left( -\frac{a}{q} \right)^n (q/a;q)_{n}.
 \end{equation*}
 
-We have the following identities:
+For $m\geq1$ and $0\leq r\leq m$, we obtain
 \begin{align*}
-[m]_q &= \frac{ (q;q)_m}{(1-q)(q;q)_{m-1}} =  \frac{(q^{m};q)_\infty}{(1-q)(q^{m+1};q)_\infty} \\
+[m]_q &= \frac{ (q;q)_m}{(1-q)(q;q)_{m-1}}\\
+ &=\frac{(q^{m};q)_\infty}{(1-q)(q^{m+1};q)_\infty} \\
 [m]_q! &= \frac{ (q;q)_m}{(1-q)^m} \\
-\qbinom{m}{r}_q &= \frac{(q^{m-r+1};q)_r}{(q;q)_r}
- = \frac{(q^{r+1};q)_\infty (q^{m-r+1};q)_\infty }{  (q^{m+1};q)_\infty (q;q)_\infty }.
+\qbinom{m}{r}_q &= \frac{(q^{m-r+1};q)_r}{(q;q)_r}\\
+ &=\frac{(q^{r+1};q)_\infty (q^{m-r+1};q)_\infty }{  (q^{m+1};q)_\infty (q;q)_\infty }.
 \end{align*}
 
 See the appendix of \cite{GasperRahman2004} for many more identities.

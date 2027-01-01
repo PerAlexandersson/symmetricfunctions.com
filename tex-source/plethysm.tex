@@ -211,16 +211,17 @@ skew-symmetrizable and admits a reddening sequence, so theta functions
 extending across the frozen boundary form a basis indexed by lattice points
 in a rational polyhedral cone \(C_{\ell,m}\).
 
-For a \hyperref[weakCompositionDefinition]{weak composition} \(\alpha=(\alpha_1,\dotsc,\alpha_m)\), put
+For a \hyperref[weakCompositionDefinition]{weak composition}
+$\alpha=(\alpha_1,\dotsc,\alpha_m)$, form the tensor product
 \[
-  b^\lambda_{\alpha,(2)}
-  =
-  \dim\operatorname{Hom}_{\GL(V)}
-  \left(
-    \mathbb{S}_\lambda V,
-    \bigotimes_{r=1}^m
-    \operatorname{Sym}^{\alpha_r}(\operatorname{Sym}^2V)
-  \right).
+ V_\alpha=\bigotimes_{r=1}^m
+ \operatorname{Sym}^{\alpha_r}(\operatorname{Sym}^2V).
+\]
+Write $b^\lambda_{\alpha,(2)}$ for the multiplicity of
+$\mathbb{S}_\lambda V$ in $V_\alpha$, so
+\[
+ b^\lambda_{\alpha,(2)}=
+ \dim\operatorname{Hom}_{\GL(V)}(\mathbb{S}_\lambda V,V_\alpha).
 \]
 These nonnegative multiplicities are lattice-point counts in weight fibers of
 \(C_{\ell,m}\).  For \(\ell(\mu)\leq m\), pad \(\mu\) with zeros and put
@@ -309,22 +310,47 @@ rectangular \hyperref[kroneckerCoefficient]{Kronecker coefficients}.
 
 
 
-\begin{proposition}[See \cite[Appendix~B]{BentoNovaes2021}]
-For an indeterminate $c$,
-\[
-\schurS_\lambda\left[ \frac{\xvec}{1- c \xvec} \right] = \sum_{\rho} c^{|\rho|-|\lambda|}
-\det\left[  \binom{ \rho_j-j }{\lambda_i-i}   \right] \cdot \schurS_\rho(\xvec).
-\]
-The determinant of binomial coefficients has a combinatorial interpretation, see \cite{GesselViennot1985}.
-\end{proposition}
-Moreover, \name{Damir Yeliussizov} shows that the plethysm is in fact a
-specialization of the \hyperref[grothendieckCanonical]{canonical stable
-Grothendieck polynomial} \cite{Yeliussizov2017}:
-\[
-   \grothendieckStable^{(c,-c)}_\lambda(\xvec)
-   = \schurS_\lambda\left[ \frac{\xvec}{1- c \xvec} \right].
-\]
+\subsection[plethysmRationalLetters]{Substitution in each letter}
 
+For an indeterminate $c$, replace each letter $x_i$ by
+$x_i/(1-cx_i)$. We denote the resulting alphabet by $X_c$.
+For example,
+\[
+ \powerSum_1[X_c]=\sum_i\frac{x_i}{1-cx_i}
+ =\sum_{r\geq1}c^{r-1}\powerSum_r(\xvec).
+\]
+Here the geometric series uses a single letter at a time.
+Replacing $x_i$ by the sum of all the letters before expanding
+would introduce mixed monomials.
+
+\begin{proposition}[See \cite[Appendix~B]{BentoNovaes2021}]
+Let $\lambda$ have at most $n$ parts and take $n$ variables.
+Then
+\[
+ \schurS_\lambda[X_c]=
+ \sum_{\rho\supseteq\lambda} c^{|\rho|-|\lambda|}
+ A_{\lambda\rho}\schurS_\rho(\xvec),
+\]
+where $\rho$ has at most $n$ parts. Pad both partitions with zeros
+and put $k_{ij}=\rho_j-j-\lambda_i+i$. The coefficient is
+\[
+ A_{\lambda\rho}=
+ \det\left[\binom{\rho_j-j}{k_{ij}}\right]_{i,j=1}^n.
+\]
+We set the entry to zero for $k_{ij}<0$. For $k_{ij}\geq0$ we
+use the binomial series, allowing a negative upper index.
+\end{proposition}
+
+Indeed, the entry in row $i$ and column $j$ is the coefficient of
+$z^{k_{ij}}$ in $(1-z)^{-(\lambda_i-i+1)}$.
+For the lattice-path interpretation of binomial determinants, see
+\cite{GesselViennot1985}.
+\name{Damir Yeliussizov} identifies this substitution with a
+specialization of the \hyperref[grothendieckCanonical]{canonical stable
+Grothendieck polynomial} \cite{Yeliussizov2017},
+\[
+ \grothendieckStable^{(c,-c)}_\lambda(\xvec)=\schurS_\lambda[X_c].
+\]
 
 \section[plethysmComputation]{The s-perp trick}
 
