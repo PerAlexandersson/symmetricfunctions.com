@@ -25,10 +25,12 @@ svg-tex/src/*.tex
 ```
 
 The CSL-JSON bibliography build converts BibLaTeX `eprint` fields holding
-arXiv identifiers to arXiv URLs; `temp/bibtex-entries.json` keeps the source
-entries for the inline BibTeX copy/download controls. Citation labels follow
-BibTeX alpha style; a page that cites two references with the same label
-shows them as, e.g., `MT25a` and `MT25b`.
+arXiv identifiers to arXiv URLs. When a reference has both a DOI and an
+arXiv identifier, the title links to the published article and a separate
+arXiv link opens the preprint. The inline BibTeX copy and download controls
+use the source entries in `temp/bibtex-entries.json`. Citation labels follow
+BibTeX alpha style. A page that cites two references with the same label
+shows them as, for example, `MT25a` and `MT25b`.
 
 ```bash
 make              # full build (8 parallel jobs)

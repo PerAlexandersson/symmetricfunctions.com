@@ -251,12 +251,13 @@ local function format_venue_info(item)
   local month = extract_month(item)
   local arxivid = find_arxiv_id(item)
 
-  -- Use arXiv as the venue only for actual preprints.  Published articles may
-  -- still carry an arXiv URL/eprint, but their journal data should be shown.
+  -- When the title points to a DOI, give the preprint its own link.
+  -- Otherwise the title already links to arXiv and the ID is the venue.
+  local link_preprint = arxivid and normalize_doi(item.DOI) ~= ""
   if arxivid and (container_title == "" or is_arxiv_container_title(container_title)) then
-    container_title = "arXiv:" .. arxivid
+    container_title = link_preprint and "" or "arXiv:" .. arxivid
   end
-  
+
   if container_title ~= "" then
     -- Journal
     table.insert(parts, '<span class="citeJournal">' .. html_escape(container_title) .. '</span>')
@@ -284,6 +285,11 @@ local function format_venue_info(item)
     table.insert(parts, ' <span class="citeYear">' .. html_escape(year) .. '. </span>')
   end
 
+  if link_preprint then
+    local id = html_escape(arxivid)
+    table.insert(parts, ' <a class="citeArxiv" href="https://arxiv.org/abs/' ..
+        id .. '">arXiv:' .. id .. '</a>')
+  end
   return table.concat(parts)
 end
 

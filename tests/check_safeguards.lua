@@ -182,13 +182,17 @@ end
 print("alone BrandenA=" .. bib.page_labels({ "BrandenA", "Many" }).BrandenA)
 local both = bib.page_labels({ "BrandenB", "BrandenA" })
 print("both BrandenA=" .. both.BrandenA .. " BrandenB=" .. both.BrandenB)
-print(bib.build_bibliography_HTML(nil, { "BrandenA", "BrandenB", "Many" }))
+print(bib.build_bibliography_HTML(nil, { "BrandenA", "BrandenB", "Many", "Bjorner" }))
 ]]))
 if not bib_ok then fail("bibliography fixture failed:\n" .. bib_out) end
 for _, expected in ipairs({
   "base BrandenA=Bra04", "base BrandenB=Bra04", "base Bjorner=Bjo05", "base Many=ABCD+99",
   "alone BrandenA=Bra04", "both BrandenA=Bra04a BrandenB=Bra04b",
   "[Bra04a]", "[Bra04b]",
+  'href="https://doi.org/10.1000/alpha">Alpha</a>',
+  '<span class="citeJournal">Journal A</span>',
+  '<a class="citeArxiv" href="https://arxiv.org/abs/math/0401001v2">arXiv:math/0401001v2</a>',
+  'href="https://arxiv.org/abs/2101.12345">Gamma</a>',
 }) do
   if not contains(bib_out, expected) then fail("expected " .. expected .. ":\n" .. bib_out) end
 end
@@ -196,6 +200,12 @@ for _, doi in ipairs({ "10.1000/alpha", "10.1000/beta", "10.1000/delta" }) do
   if not contains(bib_out, 'href="https://doi.org/' .. doi .. '"') then
     fail("DOI link not normalized for " .. doi)
   end
+end
+local _, preprint_links = bib_out:gsub('class="citeArxiv"', "")
+local _, beta_ids = bib_out:gsub("arXiv:2101%.12346", "")
+if beta_ids ~= 1 then fail("the arXiv identifier should appear only once") end
+if preprint_links ~= 2 then
+  fail("only a reference with both a DOI and an arXiv identifier needs a second link")
 end
 if contains(bib_out, "doi.org/http") or contains(bib_out, "doi.org/doi:") then
   fail("DOI resolver prefix was doubled")
