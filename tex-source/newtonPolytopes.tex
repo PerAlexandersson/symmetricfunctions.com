@@ -15,9 +15,11 @@ with $\alpha\in\setN^n$, the \defin{support} of $f$ is
 The \defin{Newton polytope}\label{newtonPolytope} of $f$ is the convex hull
 of the support.  We denote it by $\operatorname{Newton}(f)$.
 
-Newton polytopes turn questions about monomial supports into questions about
-lattice points and convex geometry.  In algebraic combinatorics, this is useful
-for Schur, key, Schubert, Grothendieck, chromatic, and related polynomials.
+For example, the \hyperref[schurFunction]{Schur polynomial}
+$\schurS_{21}(x_1,x_2,x_3)$ has six monomials whose exponent
+vectors are permutations of $(2,1,0)$. They give the vertices of a
+hexagon. The remaining monomial $x_1x_2x_3$ has coefficient two
+and gives the center of the hexagon.
 The same language also appears naturally in
 \hyperref[lorentzianPolynomial]{Lorentzian polynomials}, where the support is
 controlled by \hyperref[MConvexity]{$M$-convexity}.
@@ -31,15 +33,17 @@ A polynomial has a \defin{saturated Newton polytope} (SNP) if
 \]
 Equivalently, every lattice point in the Newton polytope occurs as the exponent
 vector of a monomial with nonzero coefficient.
+In the hexagon above, deleting the term $2x_1x_2x_3$ leaves the Newton
+polytope unchanged but removes its central lattice point from the support.
 
 Several classical polynomials, such as \hyperref[schurS]{Schur polynomials} and
 \hyperref[stanleySym]{Stanley symmetric functions}, have saturated Newton
-polytopes.  A foundational source for this circle of questions is the paper of
+polytopes.  Many early conjectures on saturation appear in the work of
 \name{Cara Monical}, \name{Neriman Tokcan}, and \name{Alexander Yong}
-\cite{MonicalTokcanYong2019}, where many conjectures were formulated.
+\cite{MonicalTokcanYong2019}.
 
 Key polynomials and Schubert polynomials have SNP
-\cite{FinkMeszarosDizier2018}.  Key polynomials in other types
+\cite{FinkMeszarosDizier2018}.  Key polynomials in types
 ($A_r$, $B_r$, $C_r$, $F_4$, $G_2$) also have SNP; see
 \cite{BessonJeraldsKiers2023}.
 \name{Greta Panova} and \name{Chenchen Zhao} prove special cases of the
@@ -68,6 +72,27 @@ The monomials with exponent vectors
 each occur once. Their midpoint $(42,23,12,9,6)$ is missing.
 The same two partitions occur in the Schur expansion, while their
 midpoint again has coefficient zero.
+
+\begin{proof*}[The three monomial coefficients]
+\label{plethysmNewtonHoleProof}
+% Related Rust: combinatoric-core/src/composition.rs, WeakComposition::all_weak_compositions.
+Each term of $\elementaryE_{23}[\completeH_4]$ comes from choosing
+$23$ distinct monomials of degree four in five variables.
+Give $x_1,\dotsc,x_5$ weights $9,5,3,2,0$, respectively.
+Of the $70$ monomials, $21$ have weight greater than $18$.
+Their product has exponent vector $(40,21,10,8,5)$.
+Exactly four monomials have weight $18$, namely
+\[
+ x_2^3x_3,\quad x_1x_3^3,\quad x_1x_2x_4^2,\quad x_1^2x_5^2.
+\]
+Each of the three target vectors has the maximum possible weight,
+so we must take the $21$ heavier monomials and two of these four.
+Only the first two omit both $x_4$ and $x_5$, giving
+$(41,24,14,8,5)$. Only the last two supply both variables, giving
+$(43,22,10,10,7)$. For the midpoint we need the extra exponents
+$(2,2,2,1,1)$. This is impossible since the exponents of $x_4$ and
+$x_5$ in each of the four choices are even.
+\end{proof*}
 
 \name{Mario Sanchez} studies when \hyperref[matroidDefinition]{matroid} polytopes, flag matroid polytopes,
 Bruhat interval polytopes, and Schubitopes are Mirković--Vilonen polytopes
@@ -110,7 +135,8 @@ $\alpha_i>\beta_i$, there is some index $j$ with $\alpha_j<\beta_j$ and
 \[
   \alpha-e_i+e_j\in J.
 \]
-Here $e_i$ is the $i^\thsup$ unit vector.  This is the integer-lattice version
+Here $e_i$ is the $i^\thsup$ unit vector. We call a polynomial
+$M$-convex if its support is $M$-convex.  This is the integer-lattice version
 of the exchange axiom: for a \hyperref[matroid]{matroid}, the indicator
 vectors of the bases form an $M$-convex subset of $\{0,1\}^n$.
 

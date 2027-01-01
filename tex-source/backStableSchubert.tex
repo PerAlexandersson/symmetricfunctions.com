@@ -20,7 +20,7 @@ Stanley symmetric function, Dynkin reversal, reduced pipe dream}
   SpecializesTo & schubert | LamLeeShimozono2018x | map=positive-variable projection \\
 \end{polydata}
 
-Let $\symS_{\setZ}$ be the permutations of $\setZ$ with finite support, and
+Let $\symS_{\setZ}$ be the group of permutations of $\setZ$ with finite support, and
 let $\gamma(s_i)=s_{i+1}$ and $\gamma(x_i)=x_{i+1}$.  For
 $w\in\symS_\infty$, the \defin{back stable Schubert polynomial}
 \label{backStableSchubertPolynomial} is
@@ -42,7 +42,7 @@ $\dotsc,x_{-1},x_0$.  The back stable Schubert polynomials form a basis of
   =
   \Lambda^-\otimes_{\setQ}\setQ[x_i:i\in\setZ]
 \]
-\cite[Thm.~3.5]{LamLeeShimozono2018x}.  Killing the nonpositive variables
+\cite[Thm.~3.5]{LamLeeShimozono2018x}.  For $w\in\symS_\infty$, setting $x_i=0$ for $i\leq0$
 recovers the ordinary \hyperref[schubert]{Schubert polynomial}.  Back stable
 Schubert polynomials also have
 \hyperref[bumplessPipeDream]{bumpless pipe-dream} formulas; double and
@@ -61,7 +61,7 @@ are the \defin{standard elementary monomials}
 \label{standardElementaryMonomial}; they form a basis of the ordinary
 polynomial ring \cite{FominGelfandPostnikov1997,Winkel1998}.
 
-For a finitely supported tuple $\alpha=(\alpha_i)_{i\in\setZ}$, Rodriguez
+For a finitely supported tuple $\alpha=(\alpha_i)_{i\in\setZ}$ of nonnegative integers, Rodriguez
 defines the \defin{back stable standard elementary monomial}
 \label{backStableSEM} and its complete homogeneous analogue
 \label{backStableCHM} by
@@ -139,3 +139,22 @@ satisfies
 \]
 so it counts reduced \hyperref[pipeDream]{pipe dreams} after adjoining $t$
 fixed points \cite[Def.~6.1 and Prop.~6.3]{Rodriguez2026x}.
+
+\begin{example}
+\label{backStable2143}
+% Related Rust: sym-poly/multipoly/src/schubert_polynomial.rs, schubert_polynomial.
+For $w=2143=s_1s_3$, the two simple reflections commute. The
+\hyperref[schubertOperators2143]{ordinary Schubert polynomial} is
+$x_1(x_1+x_2+x_3)$. After adjoining $t$ fixed points, the two
+reflections are $s_{t+1}$ and $s_{t+3}$. The
+\hyperref[pipeDream]{pipe dreams} have one cross on each of two
+nonadjacent antidiagonals, so we may choose their rows independently.
+Thus
+\[
+ \schubert_{1^t\times w}
+ = (x_1+\dotsb+x_{t+1})(x_1+\dotsb+x_{t+3}).
+\]
+In particular, $\mathcal T_w(t)=(t+1)(t+3)$.
+For $t=2$, the coefficient of $x_1x_2$ is two, since either cross
+can lie in the first row.
+\end{example}

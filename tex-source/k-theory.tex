@@ -9,14 +9,12 @@ generally sheaves, on that space.  The basic construction is a
 differences, and impose the relation that a middle object is the sum of its
 subobject and quotient.
 
-For algebraic combinatorics, the main reason to care is that K-theory is the
-natural home for \hyperref[grothendieck]{Grothendieck polynomials}.  Ordinary
-\hyperref[schubertCalculus]{Schubert calculus} multiplies fundamental classes
-of \hyperref[schubertVarietyDefinition]{Schubert varieties} in cohomology.
-K-theoretic \hyperref[schubertCalculusDefinition]{Schubert calculus} instead multiplies the classes of their
-structure sheaves, and the resulting polynomial representatives are
-\hyperref[grothendieckPolynomialDefinition]{Grothendieck polynomials} rather than
-\hyperref[schubert]{Schubert polynomials}.
+In \hyperref[schubertCalculus]{Schubert calculus}, the fundamental classes
+of \hyperref[schubertVarietyDefinition]{Schubert varieties} in cohomology
+are represented by \hyperref[schubert]{Schubert polynomials}.
+In K-theoretic \hyperref[schubertCalculusDefinition]{Schubert calculus}
+we multiply the classes of their structure sheaves. Their polynomial
+representatives are \hyperref[grothendieckPolynomialDefinition]{Grothendieck polynomials}.
 
 
 \section[grothendieckGroup]{The Grothendieck group idea}
@@ -51,11 +49,9 @@ vector space.  Hence
 where a vector space is sent to its dimension.
 \end{example*}
 
-This should be compared with cohomology.  Cohomology remembers cycle classes
-and intersection numbers.  K-theory remembers bundle and sheaf classes.  There
-are maps from K-theory to cohomology, such as the Chern character, but the
-multiplication in K-theory keeps information which is invisible if we only
-look at fundamental cohomology classes.
+The Chern character maps K-theory to rational cohomology.
+In the divisor example below, we can see how a sheaf class records
+terms of several cohomological degrees.
 
 
 \section[kTheoryCoherentSheaves]{Coherent sheaves}
@@ -73,7 +69,7 @@ we impose
 \]
 
 \begin{example*}[A divisor]
-Let $D\subset X$ be a divisor.  The standard exact sequence
+Let $D\subset X$ be an effective Cartier divisor on a smooth variety.  The standard exact sequence
 \[
   0\longrightarrow \mathcal O_X(-D)\longrightarrow \mathcal O_X
   \longrightarrow \mathcal O_D\longrightarrow 0
@@ -81,11 +77,14 @@ Let $D\subset X$ be a divisor.  The standard exact sequence
 gives
 \[
   [\mathcal O_D]=[\mathcal O_X]-[\mathcal O_X(-D)]
-  \qquad\text{in } K_0(X).
+  \quad\text{in } K_0(X).
 \]
-Thus subvarieties naturally appear through structure sheaves, but the
-relations involve subtraction.  This is one source of the signs that appear in
-K-theoretic Schubert calculus.
+Writing $d=c_1(\mathcal O_X(D))$ and applying the Chern character gives
+\[
+ \operatorname{ch}(\mathcal O_D)
+ =1-e^{-d}=d-\frac{d^2}{2}+\frac{d^3}{6}-\dotsb.
+\]
+The first term is the cohomology class of the divisor.
 \end{example*}
 
 
@@ -125,7 +124,6 @@ For a general entry point to topological K-theory, see \name{M. F. Atiyah}'s
 book \cite{Atiyah1967KTheory}.  For Schubert calculus and the Grassmannian
 side, \name{William Fulton}'s book on Young tableaux \cite{Fulton1997} and
 \name{Maria Gillespie}'s introduction \cite{Gillespie2019} are good first
-reads.  For the K-theoretic Grassmannian story and set-valued tableaux, see
-Buch's paper \cite{Buch2002}.  For the polynomial representatives used
-throughout this site, continue with
+reads.  For the K-theory of Grassmannians and set-valued tableaux, see
+Buch's paper \cite{Buch2002}.  For examples, see the
 \hyperref[grothendieck]{Grothendieck polynomials}.

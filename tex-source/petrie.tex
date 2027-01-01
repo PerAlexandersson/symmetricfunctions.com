@@ -19,7 +19,7 @@
 
 
 The \defin{Petrie symmetric functions}\label{petrieSymmetricFunctionDefinition}
-are a family of symmetric functions indexed by two nonnegative integers.
+are a family of symmetric functions indexed by integers $k\geq 1$ and $m\geq 0$.
 This family is the main topic in the work of \name{Darij Grinberg}
 \cite{Grinberg2020x,Grinberg2020}.
 They are also studied independently by \name{Houshan Fu} and
@@ -40,43 +40,31 @@ The Petrie symmetric functions are special cases of the \hyperref[modularSchur]{
 
 
 
-The Petrie symmetric function $G(k,m)$ is defined as
+To obtain $G(k,m)$, we keep the monomials of degree $m$ in which
+each exponent is less than $k$. Thus
 \[
-G(k,m) \coloneqq \sum_{\alpha : |\alpha|=m, \max(\alpha) \lt k} \xvec^{\alpha}
-= \sum_{\lambda \vdash m, \lambda_1 \lt k}
-\monomial_\lambda(\xvec)
+\begin{aligned}
+ G(k,m)&\coloneqq\sum_{\substack{|\alpha|=m\\ \alpha_i<k\text{ for all }i}}
+ \xvec^\alpha\\
+ &=\sum_{\substack{\lambda\vdash m\\\lambda_1<k}}\monomial_\lambda(\xvec),
+\end{aligned}
 \]
-where the first sum is over
-\hyperref[weakCompositionDefinition]{weak compositions} $\alpha$ of $m$ whose
-entries are all less than $k$.
-Note that for $k=2$, we have $G(2,m)=\elementaryE_m$.
-Hence, the alternative notation $E^{(k)}_m(\xvec)$ used in
-\cite{BazeniarAhmiaBelbachir2018,AhmiaMerca2020x} is natural.  There is a
-shift in indexing: in their notation the elementary symmetric functions are
-recovered at $k=1$.
-
-
-Note that $G(k,m)$ is homogeneous of degree $m$.
-The nonhomogeneous version is defined as
+where $\alpha$ ranges over \hyperref[weakCompositionDefinition]{weak compositions}.
+We take $G(k,0)=1$ and $G(k,m)=0$ for $m<0$.
+In particular, $G(2,m)=\elementaryE_m$, while $G(k,m)=\completeH_m$
+for $k>m$. Summing over all degrees gives the formal series
 \[
-G(k) \coloneqq \sum_{m \geq 0} G(k,m) = \sum_{\lambda : \lambda_1 \lt k} \monomial_\lambda(\xvec),
+ G(k)\coloneqq\sum_{m\geq0}G(k,m)
+ =\prod_{i\geq1}(1+x_i+\dotsb+x_i^{k-1}).
 \]
-where the second sum is over all integer partitions with all parts less than
-$k$.
 
-
-The Petrie symmetric functions also appear in \cite{Numata2007} as a special
-case of \defin{weighted complete homogeneous symmetric polynomials},
-$\completeH^{(a)}_i(x_1,\dotsc,x_n)$ indexed by an integer $i\geq 0$ and a
-vector $a$.
-We then let $a(t)\coloneqq \sum_{i\geq 0} a_i t^i$ and set
+In \cite{Numata2007}, the \defin{weighted complete homogeneous symmetric polynomials}
+are defined using a series $a(t)=\sum_{j\geq0}a_jt^j$. We set
 \[
-\completeH^{\{a\}}_i(x_1,\dotsc,x_n) \coloneqq
-[t^i] a(t x_1) a(t x_2)\dotsm a(t x_n).
+ \completeH^{\{a\}}_m(\xvec_n)
+ \coloneqq[t^m]\prod_{i=1}^n a(tx_i).
 \]
-This is a symmetric polynomial.
-Now we can see that $G(k,m)=\completeH^{\{a\}}_m(\xvec)$ for the sequence
-$a_i=1$ if $i \lt k$ and $0$ otherwise.
+Taking $a(t)=1+t+\dotsb+t^{k-1}$ gives $G(k,m)$ in $n$ variables.
 
 
 \subsection[petrieRecursion]{Recurrence relations and identities}
@@ -92,28 +80,29 @@ and
   \sum_{k=0}^\infty E^{(s)}_k(x_1,\dotsc,x_n) t^k =
   \prod_{i=1}^n \left(  1 + x_i t + \dotsb + (x_i t)^s  \right).
 \]
-Note that $E^{(s)}_k(\xvec)$ is equal to $G(s+1,k)$.
-
+Thus $E^{(s)}_k=G(s+1,k)$, so $s=1$ gives the ordinary elementary
+symmetric functions. To obtain the recurrences, separate the last factor
+in each product. For $E^{(s)}_k$ this gives
 \[
-E^{(s)}_k(x_1,\dotsc,x_n)
-=
-\sum_{j=0}^s x_n^j E^{(s)}_{k-j}(x_1,\dotsc,x_{n-1})
+ E^{(s)}_k(\xvec_n)
+ =\sum_{j=0}^{\min(s,k)} x_n^j E^{(s)}_{k-j}(\xvec_{n-1}).
 \]
-A similar recursion is given for
+For $H^{(s)}_k$ we first multiply the series by
+$1-x_nt+\dotsb+(-x_nt)^s$ to cancel the last factor. Hence
 \[
-H^{(s)}_k(x_1,\dotsc,x_n)
-=
-\sum_{j=0}^s (-1)^j x_n^j H^{(s)}_{k-j}(x_1,\dotsc,x_{n-1}).
+ H^{(s)}_k(\xvec_{n-1})
+ =\sum_{j=0}^{\min(s,k)}(-x_n)^j H^{(s)}_{k-j}(\xvec_n).
 \]
+For example, at $s=1$ this becomes
+$\completeH_k(\xvec_{n-1})=\completeH_k(\xvec_n)-x_n\completeH_{k-1}(\xvec_n)$
+for $k\geq1$.
 
-
-In \cite{AhmiaMerca2020x} the following generalized Newton identity is proved,
-where $s,k$ and $n$ are positive integers:
+Replacing $t$ by $-t$ in the series for $E^{(s)}_k$ and multiplying by
+the series for $H^{(s)}_k$ gives the generalized Newton identity
+\cite{AhmiaMerca2020x}. For $k\geq0$,
 \[
-   \sum_{j=0}^k (-1)^j
-   E^{(s)}_j(x_1,\dotsc,x_n) H^{(s)}_{k-j}(x_1,\dotsc,x_n)
-   =
-   \delta_{k,0}.
+ \sum_{j=0}^k(-1)^j E^{(s)}_j(\xvec_n)H^{(s)}_{k-j}(\xvec_n)
+ =\delta_{k,0}.
 \]
 
 \name{Moussa Ahmia} and \name{Mircea Merca} also give relations involving
@@ -122,12 +111,16 @@ evaluations of monomial symmetric functions at roots of unity
 
 \subsection[petrieCombinatorial]{Combinatorial interpretation}
 
-There is a combinatorial interpretation of the $E^{(s)}_j(x_1,\dotsc,x_n)$
-in terms of lattice paths.
+Consider lattice paths from $(0,0)$ to $(n,k)$ with unit north and
+east steps, ending in an east step. Before the $i$th east step, take
+$j_i$ consecutive north steps, where $0\leq j_i\leq s$. Giving each of
+these north steps weight $x_i$ makes the weight of the path
+$x_1^{j_1}\dotsm x_n^{j_n}$. The sum of the weights is $E^{(s)}_k(\xvec_n)$.
+Grouping the paths by $j_n$ gives the first recurrence above.
 
 \subsection[petriePrincipal]{Principal specialization}
 
-We have \cite[Cor.~4.1]{AhmiaMerca2020x} that
+At $x_i=q^{i-1}$, the product formula gives \cite[Cor.~4.1]{AhmiaMerca2020x}
 \[
 E^{(s-1)}_k(1,q,q^2,\dotsc,q^{n-1})
 =
@@ -159,22 +152,22 @@ a Petrie matrix, which always has value $\pm 1$ or $0$; see
 \cite{GordonWilkinson1974} for background.
 
 \begin{example*}[Schur expansion of $G(4,8)$]
-The Schur expansion of $G(4,8)$ is
+% Related Rust: sym-poly/sym/src/petrie.rs, petrie_symmetric_function.
+The partitions of $8$ with largest part at most $3$ give
 \[
 \begin{aligned}
-G(4,8)
-= {}&
-\monomial_{332}+\monomial_{2222}+\monomial_{3221}
-+\monomial_{3311}+\monomial_{22211}\\
-&+\monomial_{32111}+\monomial_{221111}
-+\monomial_{311111}+\monomial_{2111111}
-+\monomial_{11111111}
+ G(4,8)={}&\monomial_{332}+\monomial_{3311}+\monomial_{3221}\\
+ &+\monomial_{32111}+\monomial_{311111}+\monomial_{2222}\\
+ &+\monomial_{22211}+\monomial_{221111}\\
+ &+\monomial_{2111111}+\monomial_{11111111}.
 \end{aligned}
 \]
-and this has Schur expansion
+Changing to the Schur basis gives
 \[
-\schurS_{332}+\schurS_{2222}-\schurS_{3221}
-+\schurS_{311111}-\schurS_{2111111}+\schurS_{11111111}.
+\begin{aligned}
+ G(4,8)={}&\schurS_{332}+\schurS_{2222}-\schurS_{3221}\\
+ &+\schurS_{311111}-\schurS_{2111111}+\schurS_{11111111}.
+\end{aligned}
 \]
 \end{example*}
 
@@ -224,13 +217,12 @@ $\nabla^r G(3,5)$ is Schur-positive.
 \end{example*}
 
 
-The Petrie symmetric functions have the following property:
-For every $\lambda$, consider the expansion
+By the \hyperref[pieriPetrie]{Pieri rule below}, for every partition
+$\lambda$ we have
 \[
-\schurS_\lambda \cdot G(k) = \sum_\mu \epsilon(\lambda,k,\mu) \schurS_\mu.
+ \schurS_\lambda G(k)=\sum_\mu\epsilon(\lambda,k,\mu)\schurS_\mu,
 \]
-The coefficients $\epsilon(\lambda,k,\mu)$
-then have the property that they lie in $\{-1,0,1\}$.
+where $\epsilon(\lambda,k,\mu)\in\{-1,0,1\}$.
 
 \begin{problem}[D.~Grinberg (2020), Institute Mittag--Leffler]
 Classify all symmetric functions $F$ such that,
@@ -281,31 +273,48 @@ extended to \hyperref[skewShapeDefinition]{skew shapes} there.
 
 \subsection[petrieDeterminant]{Generalization}
 
-The following definition appears in \cite[Eq.~(3.20)]{DotyWalker1992}.
-
-It is natural to extend the definition of Petrie symmetric functions as follows.
-Let
+Following \cite[Eq.~(3.20)]{DotyWalker1992}, we replace each
+$\completeH_j$ in the Jacobi--Trudi determinant by $G(k,j)$.
+For a partition $\lambda$ of length $r$, the resulting
+\hyperref[modularSchur]{modular Schur function} is
 \[
-G(k,\lambda)
-\coloneqq
-\det\left[ G(k, \lambda_i-i+j) \right]_{1\leq i,j \leq \length(\lambda)}.
+ G(k,\lambda)\coloneqq
+ \det\left[G(k,\lambda_i-i+j)\right]_{1\leq i,j\leq r}.
 \]
-Then $G(k,\lambda) = \schurS_\lambda$ whenever $k > \lambda_1$,
-and $G(k,\lambda)$ are the so-called \hyperref[modularSchur]{modular Schur functions}.
+The largest index in this determinant is $\lambda_1+r-1$.
+If $k>\lambda_1+r-1$, every entry agrees with the corresponding
+complete homogeneous symmetric function, so $G(k,\lambda)=\schurS_\lambda$.
 
-The $G(k,\lambda)$ are not Schur-positive in general.
-For example,
+\begin{example}
+\label{petrieModularBoundary}
+Take $\lambda=(3,2,1)$ and $k=5$. Only the upper right entry changes.
+Since $G(5,5)=\completeH_5-\powerSum_5$, we obtain
 \[
-G(4,44)
-=
-\schurS_{44} + \schurS_{332} - \schurS_{431} + \schurS_{611}
-+ 2 \schurS_{2222} - \schurS_{3221} + \schurS_{4211}
-- \schurS_{5111} - \schurS_{2111111} + \schurS_{11111111}.
+\begin{aligned}
+ G(5,321)
+ &=\det\begin{pmatrix}
+ \completeH_3&\completeH_4&\completeH_5-\powerSum_5\\
+ \completeH_1&\completeH_2&\completeH_3\\
+ 0&1&\completeH_1
+ \end{pmatrix}\\
+ &=\schurS_{321}-\powerSum_5\completeH_1.
+\end{aligned}
 \]
-In fact, $G(5,321)$ is not even monomial-positive.
+Both $\monomial_6$ and $\monomial_{51}$ have coefficient $-1$.
+Thus even when $k>\lambda_1$, the function can fail to be
+monomial-positive.
+\end{example}
 
-
-
+For a two-row example with both signs in the Schur expansion, we have
+\[
+\begin{aligned}
+ G(4,44)
+ &=G(4,4)^2-G(4,5)G(4,3)\\
+ &=\schurS_{44}+\schurS_{332}-\schurS_{431}+\schurS_{611}\\
+ &\quad+2\schurS_{2222}-\schurS_{3221}+\schurS_{4211}\\
+ &\quad-\schurS_{5111}-\schurS_{2111111}+\schurS_{11111111}.
+\end{aligned}
+\]
 
 \section[modularSchur]{Modular Schur functions}
 
@@ -318,7 +327,7 @@ In fact, $G(5,321)$ is not even monomial-positive.
   Year   & 1992 \\
   Category & Schur \\
   Contains & petrie | DotyWalker1992 | scope=one-row partitions \\
-  SpecializesTo & schurS | DotyWalker1992 | parameter=k greater than largest part \\
+  SpecializesTo & schurS | DotyWalker1992 | parameter=k greater than the largest hook length \\
 \end{polydata}
 
 The \defin{modular Schur functions}\label{modularSchurDefinition} were introduced
@@ -327,5 +336,11 @@ and further studied by \name{Grant Walker} \cite{Walker1994}.
 
 They are indexed by two parameters, a partition $\lambda$ and a positive
 integer $k$.
-When $k$ is prime, the modular Schur function is a character of $\GL_n(K)$,
+For prime $k$, the one-row function $G(k,m)$ in $n$ variables is the
+character of the degree-$m$ part of the truncated polynomial ring
+$K[x_1,\dotsc,x_n]/(x_1^k,\dotsc,x_n^k)$,
 where $K$ has characteristic $k$.
+Indeed, the ideal is stable under linear substitutions since
+$(\sum_i a_i x_i)^k=\sum_i a_i^k x_i^k$ in characteristic $k$.
+The determinant gives a virtual character of $\GL_n(K)$ for general
+$\lambda$, as the \hyperref[petrieModularBoundary]{example above} illustrates.

@@ -25,23 +25,32 @@ $Q$-functions and their generalizations appear on the
 The bottom Schur functions were introduced by \name{Peter Clifford} and
 \name{Richard Stanley} in \cite{CliffordStanley2004}.
 
-Let the degree of the \hyperref[powerSum]{power-sum symmetric functions} be
-$1$, so that $\deg(\powerSum_i)=1$ and
-$\deg(\powerSum_\nu) = \length(\nu)$.  The
-\hyperref[schurMurnaghanNakayama]{Murnaghan--Nakayama rule} states that
+Give every \hyperref[powerSum]{power sum} $\powerSum_i$ degree one,
+so that $\deg(\powerSum_\mu)=\length(\mu)$. For $\lambda\vdash n$,
+consider the character expansion
 \[
-\schurS_\lambda = \sum_{\mu} \frac{\chi^\lambda(\mu)}{z_\mu} \powerSum_\mu
+ \schurS_\lambda
+ =\sum_{\mu\vdash n}\frac{\chi^\lambda(\mu)}{z_\mu}\powerSum_\mu.
 \]
 The \defin{bottom Schur function}\label{bottomSchurFunction}
-$\hat{\schurS}_\lambda$ is defined as
+$\hat{\schurS}_\lambda$ is the homogeneous component of least degree
+that occurs in this expansion.
+
+\begin{example}
+\label{bottomSchur332}
+% Related Rust: sym-poly/sym/src/kostka.rs, sn_character.
+For $\lambda=(3,3,2)$ the character vanishes on an $8$-cycle.
+Among the cycle types with two parts, only $(5,3)$ and $(4,4)$
+contribute. The \hyperref[schurMurnaghanNakayama]{Murnaghan--Nakayama rule}
+gives character values $-1$ and $2$, respectively. Thus
 \[
-\hat{\schurS}_\lambda
-=
-\sum_{\mu : \length(\mu)=\text{lowest}}
-\frac{\chi^\lambda(\mu)}{z_\mu} \powerSum_\mu,
+ \hat{\schurS}_{332}
+ =-\frac{\powerSum_5\powerSum_3}{15}
+  +\frac{\powerSum_4^2}{16}.
 \]
-where the sum is over partitions contributing to the lowest-degree part in
-the power-sum expansion.
+In the second term we divide by $z_{44}=2!\,4^2$, since the two
+cycles have the same length.
+\end{example}
 
 The bottom Schur functions can be expressed as the lowest-degree term in a
 \hyperref[schurJacobiTrudi]{Jacobi--Trudi} type determinant of power-sum
@@ -50,7 +59,7 @@ symmetric functions.
 from the Jacobi--Trudi matrix every row and column containing a $1$, and then
 replacing each $\completeH_i$ by $\powerSum_i/i$
 \cite[Sec.~3]{CliffordStanley2004}.
-They also prove that the span of the bottom Schur functions of degree $n$ has
+They also prove that the span of the bottom Schur functions with $|\lambda|=n$ has
 a basis indexed by partitions $\lambda \vdash n$ with
 $\length(\lambda)=\mathrm{rank}(\lambda)$ \cite[Thm.~4.3]{CliffordStanley2004}.
 Consequently its dimension is the number of partitions of $n$ into parts
@@ -74,17 +83,12 @@ increases.  The initial values are
 \[
 1,1,1,2,2,3,4,5,7,9,11,15,19,24,\dotsc
 \]
-They did not guess any combinatorial interpretation of these coefficients.
-
-In 2019, an OEIS search suggested that the sequence $a(n)$ given by
-\oeis{A129528} matches.
-The sequence $a(n)$ is defined as follows:
-Consider all Dyck paths, consisting of steps $(1,1)$ and $(1,-1)$.
-The \defin{peak-abscissa-sum}\label{peakAbscissaSum} of a path is the sum of
-the $x$-coordinates of all peaks.
-Then $a(n)$ counts Dyck paths of \emph{any length} with
-peak-abscissa-sum $n$.
-
+An OEIS search in 2019 suggested \oeis{A129528}.
+Draw a Dyck path
+with steps $(1,1)$ and $(1,-1)$, starting at the origin.
+Its \defin{peak-abscissa-sum}\label{peakAbscissaSum} is the sum of the
+$x$-coordinates of its peaks. We conjecture that the nullity is $a(n)$,
+the number of Dyck paths of any length with peak-abscissa-sum $n$.
 \end{conjecture}
 
 \begin{theorem}[\name{Prajit Chennupati}, 2026, \cite{Chennupati2026CliffordStanley}]
@@ -135,18 +139,15 @@ tableaux}, and identify the count with a coefficient in a
 \hyperref[schurS]{Schur expansion} of
 $\schurS_\lambda(m+y_1,\dotsc,m+y_n)$.
 
-A \defin{lecture hall tableau}\label{lectureHallTableau} of type $(n,\geq,>)$
+Let $n\geq\length(\lambda)$. A \defin{lecture hall tableau}\label{lectureHallTableau} of type $(n,\geq,>)$
 and shape $\lambda/\mu$
 is a filling $T$ of the cells of $\lambda/\mu$ with nonnegative integers such
 that
 \[
-  \frac{T(i,j)}{n+j-i}
-  \geq
-  \frac{T(i,j+1)}{n+j+1-i}
-  \qquad\text{and}\qquad
-  \frac{T(i,j)}{n+j-i}
-  >
-  \frac{T(i+1,j)}{n+j-i-1}
+\begin{aligned}
+  \frac{T(i,j)}{n+j-i}&\geq\frac{T(i,j+1)}{n+j+1-i},\\
+  \frac{T(i,j)}{n+j-i}&>\frac{T(i+1,j)}{n+j-i-1}
+\end{aligned}
 \]
 whenever the cells involved are present.
 

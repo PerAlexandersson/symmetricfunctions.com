@@ -3,30 +3,31 @@
 
 \section[latticeModel]{Introduction}
 
-From \cite{Karhadkar2022x}: A \defin{lattice model} is based on an edge-labeled graph 
-(usually a rectangular grid) with some local constraints. 
-Each vertex is assigned a weight, depending on its adjacent edges. 
-If every vertex satisfies the constraints, we say that this assignment is an \defin{admissible state}.
-The goal is to conclude some sort of global behavior.
+In a \defin{lattice model}, we label the edges of a graph
+\cite{Karhadkar2022x}. At each vertex $v$, a local rule specifies which
+labelings of the incident edges are allowed and assigns a weight to
+each allowed labeling. An \defin{admissible state} is a labeling of the
+whole graph that satisfies the rule at every vertex.
 
-The \defin{partition function} of a lattice model, is the sum over all admissible states:
+To compute the \defin{partition function}\label{latticePartitionFunction},
+we multiply the vertex weights in each admissible state $S$ and sum over
+all such states,
 \[
- Z = \sum_{S \in \mathrm{ states}} \prod_{v \in V} \mathrm{weight}_S(v).
+ Z=\sum_{S}\prod_{v\in V}\mathrm{wt}_S(v).
 \]
-
-Depending on the conditions, various functions and identities may be recovered.
-For example, we can obtain the \hyperref[schurS]{Schur functions},
-the \hyperref[schurCauchyFormula]{dual Cauchy identity}, etc.
-
-From now on, we assume that we are in the rectangular grid 
-setting (each vertex has four adjacent neighbors) unless stated otherwise.
+For suitable weights and boundary labels, this sum gives a
+\hyperref[schurS]{Schur polynomial}. Comparing two expressions for a
+partition function can also give identities such as the
+\hyperref[schurCauchyFormula]{dual Cauchy identity}.
 
 \subsection[latticeModelVertex]{Vertex models}
 
 
-The terms \defin{five-vertex model}, \defin{six-vertex model} or \defin{eight-vertex model},
-refer to the number of admissible local labelings around a vertex.
-For example, the figure below illustrates the six labelings in the six-vertex model.
+On a rectangular grid, four edges meet at each vertex, counting the
+edges that extend beyond the boundary. The names
+\defin{five-vertex model}, \defin{six-vertex model} and
+\defin{eight-vertex model} count the allowed local labelings.
+The six-vertex model has the following possibilities.
 \begin{figure}
     \svgimg[width=0.12\textwidth]{svg-images/6-vertex-model-1.svg}{An admissible local labeling for the 6-vertex model.}
     \svgimg[width=0.12\textwidth]{svg-images/6-vertex-model-2.svg}{An admissible local labeling for the 6-vertex model.}
@@ -36,27 +37,21 @@ For example, the figure below illustrates the six labelings in the six-vertex mo
     \svgimg[width=0.12\textwidth]{svg-images/6-vertex-model-6.svg}{An admissible local labeling for the 6-vertex model.}
 \end{figure}
 
-Each such state is then assigned a weight, so in the $n$-vertex model, 
-there are $n$ possible weights associated with a vertex.
-This weight is sometimes referred to as the \defin{Boltzmann weight},
-and the matrix which records the weights is called the \defin{R-matrix}.
-
-It is usually interesting to compute the partition function 
-with some fixed \defin{boundary condition} or \defin{wall condition}
-that is, labels on the edges \enquote{exiting} the rectangular grid.
+The weight of a local labeling is its \defin{Boltzmann weight}.
+The \defin{R-matrix}\label{vertexRMatrix} records these weights.
+A \defin{boundary condition}, or \defin{wall condition}, fixes the labels
+on the edges extending beyond the grid.
 
 
 \subsection[latticeModelYangBaxter]{The Yang--Baxter equation}
 
-In order to discuss the Yang--Baxter equation,
-the edges in the graph can be seen as forming strands, or braidings.
-
-The \hyperref[yangBaxter]{Yang--Baxter equation} is a relation that describes how
-certain quantities are preserved as strands are permuted.
-This is useful for proving symmetries.
-
-Models which satisfy the Yang--Baxter equation are 
-called \defin{integrable} or \defin{exactly solvable}. 
+Regard a vertex as the crossing of two strands.
+For three strands, the \hyperref[yangBaxter]{Yang--Baxter equation}
+equates the partition functions for two orders of the crossings,
+with the same external labels. Moving a crossing past a row of vertices
+can then exchange two parameters in the partition function.
+Models satisfying the Yang--Baxter equation are called
+\defin{integrable} or \defin{exactly solvable}.
 
 For the Schur vertex model, \name{Leonid Petrov} shows that each local
 Yang--Baxter identity has a unique weight-preserving matching of its summands
@@ -74,8 +69,10 @@ randomized insertion dynamics and interacting particle systems.
 In \cite{CurranFrechetteYostWolffZhangZhang2021x},
 the authors construct a 6-vertex model for (supersymmetric) \hyperref[LLT]{LLT polynomials}
 and they prove a \hyperref[cauchyIdentity]{Cauchy identity} for the \hyperref[spinLLTPolynomial]{spin LLT polynomials} $\LLTG^{(k)}_{\lambda/\mu}(\xvec;q)$.
-The same model is considered in \cite{Hardt2021x}, and it is shown 
-that the partition function is more or less unique in a certain sense.
+For the charged six-vertex model, \name{Andrew Hardt} shows that the
+generalized free-fermion condition on the weights gives a supersymmetric
+LLT polynomial as the partition function, up to a prefactor
+\cite[Sec.~11]{Hardt2021x}.
 
 For metaplectic \hyperref[whittaker]{Whittaker functions}, see
 \cite{BrubakerBuciumasBumpGustafsson2020}.
@@ -85,8 +82,8 @@ combinatorics, see \cite{ZinnJustin2024x}.
 For lattice models for \hyperref[grothendieck]{Grothendieck polynomials}, see
 \cite{BrubakerFrechetteHardtTiborWeber2020x,BuciumasScrimshaw2020x}.
 
-For colored five-vertex realizations of keys and atoms, see
-\hyperref[latticeModelDemazure]{the subsection below}.
+For colored five-vertex models, see
+\hyperref[latticeModelDemazure]{key polynomials and Demazure atoms}.
 
 \name{Konstantin Matveev} constructs positivity-preserving operators from the
 stochastic six-vertex model and applies them to Hall--Littlewood positivity
@@ -137,7 +134,7 @@ see \hyperref[spinHallLittlewoodRationalFunction]{spin Hall--Littlewood rational
 \subsection[latticeModelDemazure]{Keys, atoms, and colored five-vertex models}
 
 Let $\lambda$ be a partition with at most $r$ parts, $w\in\symS_r$,
-and $z=(z_1,\ldots,z_r)$.
+and $z=(z_1,\dotsc,z_r)$.
 Write $\pi_w$ for the
 \hyperref[keyDefinitionOperators]{isobaric divided-difference operator}
 and $\bar\pi_w$ for the product of $\pi_i-1$ along a \hyperref[reducedWordDefinition]{reduced word} for $w$.
@@ -187,7 +184,8 @@ The \defin{Bessenrodt--Stanley polynomials} are
 where $\mu$ ranges over Young subdiagrams anchored at $(a,b)$,
 including the empty and full diagrams
 \cite[Eq.~(4.5)]{DiFrancesco2015}.
-These are box-weighted polynomials, not generally symmetric functions.
+The variables record individual boxes, so the polynomials need
+not be symmetric.
 
 \name{Philippe Di Francesco} realizes them as specializations of
 solutions of the \defin{octahedron recurrence}

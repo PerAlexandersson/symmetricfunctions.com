@@ -4,60 +4,55 @@
 \section[yangBaxter]{The Yang--Baxter equations}
 
 
-Let $V$ be a vector space. A linear operator $R$ on $V\otimes V$
-is said to be a solution to the \defin{Yang--Baxter equation} if
-\[
-R^{12} \circ R^{23} \circ R^{12} = R^{23} \circ R^{12} \circ R^{23} 
-\]
-when acting on $V \times V \times V$,
-where $R^{ij}$ means that we act on components $i$ and $j$.
-Stated differently, we wish that
-\[
-(R \times Id)\circ 
-(Id \times R)\circ (R \times Id) =
-(Id \times R) \circ (R \times Id) \circ (Id \times R).
-\]
+Let $V$ be a vector space and let $R$ be a linear operator on
+$V\otimes V$. Write $R^{ij}$ for the operator on $V^{\otimes 3}$
+that applies $R$ to factors $i$ and $j$ and leaves the third factor
+unchanged. For instance, $R^{12}=R\otimes\mathrm{id}_V$.
 
-Another form is to have some operators, $h_i$, so that
-\[
-h_i(x)h_{i+1}(x+y)h_i(y) = h_{i+1}(y) h_{i}(x+y) h_{i+1}(x) 
-\]
-See \cite{FominKirillov1996YangBaxter} for the connection with Schubert
-polynomials.
-
-Yet another reference state the Yang--Baxter relation as
-\[
-R^{12} \circ R^{13} \circ R^{23} = R^{23} \circ R^{13} \circ R^{12}.
-\]
+In the convention of
 \href{https://lapth.cnrs.fr/conferences/RAQIS/RAQIS12/pdfRAQIS12/fonseca.pdf}{Fonseca's
-RAQIS 2012 notes} use this convention.
+RAQIS 2012 notes}, the \defin{Yang--Baxter equation} is
+\[
+ R^{12}R^{13}R^{23}=R^{23}R^{13}R^{12}.
+\]
+Let $\tau(u\otimes v)=v\otimes u$ and set $\check R=\tau\circ R$.
+Then the equation is equivalent to the braid relation
+\[
+ \check R^{12}\check R^{23}\check R^{12}
+ =\check R^{23}\check R^{12}\check R^{23}.
+\]
+For example, taking $R$ to be the identity gives $\check R=\tau$.
+Both sides reverse the order of the three tensor factors.
+
+The following version with parameters occurs in the construction of
+\hyperref[schubert]{Schubert polynomials} \cite{FominKirillov1996YangBaxter}.
+\[
+\begin{aligned}
+ &h_i(x)h_{i+1}(x+y)h_i(y)\\
+ &\qquad=h_{i+1}(y)h_i(x+y)h_{i+1}(x).
+\end{aligned}
+\]
+For \hyperref[latticeModelVertex]{vertex models}, the entries of the
+\hyperref[vertexRMatrix]{$R$-matrix} give the local weights.
+The \hyperref[latticeModelYangBaxter]{Yang--Baxter equation} lets us
+change the order of three crossings without changing the sum of weights
+for fixed boundary labels. We can use this to prove symmetry of a
+\hyperref[latticePartitionFunction]{partition function}.
 
 
-Notions close to the Yang--Baxter equation are
-\hyperref[latticeModelYangBaxter]{(integrable) vertex models},
-\defin{R-matrix}, \defin{5-vertex model}, \defin{partition function}.
-
-It is interesting to show that symmetric functions are partition functions for 
-some particular choice of a vertex model.
-This is closely related to Jacobi--Trudi identities.
-
-
-\section[6vertexModel]{The 6 vertex model}
+\section[6vertexModel]{The six-vertex model}
 
 
 \name{Ben Brubaker}, \name{Daniel Bump}, and \name{Solomon Friedberg}
 construct a parametrized Yang--Baxter equation for six- and eight-vertex
 models and use it to prove a Hamel--King partition-function formula for
-Schur polynomials \cite{BrubakerBumpFriedberg2011}.  Their model gives a
-direct bridge between \hyperref[strictGTPattern]{strict Gelfand--Tsetlin patterns}, Tokuyama's formula,
+Schur polynomials \cite{BrubakerBumpFriedberg2011}.  Their model relates \hyperref[strictGTPattern]{strict Gelfand--Tsetlin patterns}, Tokuyama's formula,
 and six-vertex partition functions.
 
-There is also a set-theoretic Yang--Baxter viewpoint on Young tableaux.
 \name{Victoria Lebed} shows that the plactic product on tableaux is
 determined by a braiding on columns, where the braiding is a
 set-theoretic solution to the Yang--Baxter equation
-\cite{Lebed2020Plactic}.  This gives another route from Yang--Baxter
-structures to the Schensted/plactic side of symmetric-function combinatorics.
+\cite{Lebed2020Plactic}.
 
 For general background on the Yang--Baxter equation and quantum enveloping
 algebras, see \cite{Ma1993YangBaxter}.

@@ -33,6 +33,19 @@ cohomological degree $2d$; see \cite{Fulton1997}.
 The \hyperref[diagonalCoinvariantRing]{diagonal coinvariant ring} uses two
 sets of variables and the diagonal symmetric-group action instead.
 
+\begin{example}
+\label{coinvariantFour}
+% Related Rust: sym-poly/multipoly/src/schubert_polynomial.rs, schubert_polynomial.
+For $n=4$, sorting the $24$ Schubert basis elements by degree gives
+\[
+ \operatorname{Hilb}(R_4;t)
+ =1+3t+5t^2+6t^3+5t^4+3t^5+t^6.
+\]
+The permutation $2143$ has two inversions, so
+\hyperref[schubertOperators2143]{$\schubert_{2143}$} represents one of
+the five basis elements in degree two.
+\end{example}
+
 \subsection[nilCoxeterAlgebra]{NilCoxeter and nilHecke algebras}
 
 For a \hyperref[coxeterGroups]{Coxeter system} $(W,S)$, the
@@ -94,8 +107,7 @@ takes the insertion tableau of the resulting word; see
 
 \subsection[heckeAlgebra]{The Hecke algebra}
 
-Let $(W,S)$ be a \hyperref[coxeterGroups]{Coxeter system}, with length
-function $\ell$ and identity element $e$.  The \defin{Iwahori--Hecke algebra}
+Let $(W,S)$ be a \hyperref[coxeterGroups]{Coxeter system}, with length function $\ell$.  The \defin{Iwahori--Hecke algebra}
 $\mathcal{H}_W$ is a deformation of the group algebra $\setZ[W]$.  One
 common normalization defines $\mathcal{H}_W$ over $\setZ[v,v^{-1}]$ with
 generators $H_s$, $s\in S$, satisfying the braid relations of $W$ and the
@@ -103,7 +115,8 @@ quadratic relation
 \[
   (H_s-v)(H_s+v^{-1})=0.
 \]
-For each $w\in W$, the products along reduced words define a \hyperref[standardBasis]{standard basis}
+Multiplying the generators along a reduced word for $w$ gives
+$H_w$. These elements form the \hyperref[standardBasis]{standard basis}
 $\{H_w : w\in W\}$.  At $v=1$, this specializes back to the group algebra.
 
 \name{Jonathan Gruber} introduces pseudo-centralizer subalgebras of affine
@@ -111,7 +124,7 @@ Hecke algebras \cite{Gruber2026x}.  The construction starts inside the double
 affine Hecke algebra and gives a subalgebra $\mathcal{B}$ of the affine Hecke
 algebra which can be viewed as a $v$-deformation of Lam's affine
 Fomin--Stanley subalgebra, a combinatorial model for the
-\hyperref[schurAffine]{affine Grassmannian Schur-basis story}.  In type $A$
+\hyperref[schurAffine]{affine Schur functions}.  In type $A$
 and in types $B_2$ and $G_2$, Gruber constructs a standard basis indexed by
 minimal finite-Weyl-group coset representatives in the affine Weyl group, and
 then a canonical basis defined using the Kazhdan--Lusztig basis.  The paper
@@ -141,8 +154,7 @@ $P_{u,w}(q)$ indexed by pairs $u,w\in W$, with $P_{u,w}(q)=0$ unless
 $u\leq w$ in \hyperref[bruhatOrder]{Bruhat order} and $P_{w,w}(q)=1$.
 
 The polynomials arise as transition coefficients between the standard basis of
-$\mathcal{H}_W$ and the self-dual Kazhdan--Lusztig basis.  They encode deep
-geometric and representation-theoretic information; for Weyl groups they are
+$\mathcal{H}_W$ and the self-dual Kazhdan--Lusztig basis.  For Weyl groups, these polynomials are
 closely related to intersection cohomology of Schubert varieties and to
 characters in category $\mathcal{O}$.
 

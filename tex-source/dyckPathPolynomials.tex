@@ -15,9 +15,9 @@ polynomials,peaks,acyclic orientations,natural descents,Z-polynomials}
 A single Dyck path determines a Ferrers board inside a staircase,
 a $312$-avoiding permutation, a unit interval graph and a
 \hyperref[skewShapeDefinition]{skew shape}. We use these correspondences
-to compare several families of \hyperref[realRootedPolynomial]{real-rooted}
-polynomials. For example, the same polynomial counts permutations by
-inversions and acyclic orientations by ascents.
+to compare the associated generating polynomials and their
+\hyperref[realRootedPolynomial]{real-rootedness} properties. For example, the inversion polynomial of the lower Bruhat interval
+also counts acyclic orientations of the graph by ascents.
 
 
 \subsection[dyckPathObjects]{One Dyck path, several objects}
@@ -76,6 +76,7 @@ Let $a=(0,1,2,2,3)$, so $D=UUUDUUDDDD$.  The figure at the start of this
 subsection shows, from left to right, the board, the graph and the skew shape
 of $D$.
 
+% Related Rust: combpoly/src/catalan.rs, peak_cliques and area_sequence_to_hessenberg_function.
 The board is $\lambda_D=(3,5,5,5,5)$, and its upper right boundary, drawn
 thick, is the path $D$.  The diagonal boxes are grey, and the boxes above the
 diagonal are the eight edges $12$, $13$, $23$, $24$, $25$, $34$, $35$ and $45$
@@ -200,7 +201,7 @@ the two comparisons. If $\sigma$ has $p$ peaks, this leaves $n-1-2p$
 entries deciding one comparison each and $p+1$ entries deciding none.
 Thus for fixed $\sigma$ we get
 \[
-  \sum_{w:\,|w_i|=\sigma_i} x^{\operatorname{des}(w)}
+  \sum_{|w_i|=\sigma_i} x^{\operatorname{des}(w)}
   =2^{p+1}(2x)^p(1+x)^{n-1-2p}.
 \]
 See \cite[Lemma~2.1]{KantarciOguz2024} and
@@ -303,12 +304,15 @@ $0123$ & $1+11t+11t^2+t^3$ & $8+16t$ \\
 \bottomrule
 \end{tabular}
 
-The Bruhat interval is not symmetric under reversing the path.  For $0001$ and
+Reversing the path need not preserve peak counts.  For $0001$ and
 $0100$, the rook-Eulerian polynomials agree but the peak polynomials differ.
 For the \hyperref[dyckPathRunningExample]{example} $a=01223$ above, the
 $72$ permutations below $\pi_D=35421$ give
 \[
-  Q_D(t)=7t+41t^2+23t^3+t^4,\qquad P_D(t)=4+54t+14t^2.
+  \begin{aligned}
+  Q_D(t)&=7t+41t^2+23t^3+t^4,\\
+  P_D(t)&=4+54t+14t^2.
+  \end{aligned}
 \]
 \end{example*}
 
@@ -330,14 +334,14 @@ positivity follows from \name{Tatsuyuki Hikita}'s proof of the
 \hyperref[stanleyStembridgeConjecture]{Stanley--Stembridge conjecture}
 \cite{Hikita2024x}. The function also occurs in the cohomology of regular
 semisimple \hyperref[chromaticQuasisymmetricHessenberg]{Hessenberg varieties}.
-Several polynomials on this page are specializations of this function.
+The sink polynomial below is one specialization.
 
 A sink of an orientation is a vertex with no outgoing edge.  Let
 \[
   S_D(t;q)\coloneqq\sum_{O}q^{\operatorname{asc}(O)}t^{\operatorname{sink}(O)},
-  \qquad S_D(t)\coloneqq S_D(t;1),
 \]
-summed over the acyclic orientations $O$ of $G_D$.  By the Shareshian--Wachs
+where $O$ ranges over the acyclic orientations of $G_D$.
+Write $S_D(t)=S_D(t;1)$. By the Shareshian--Wachs
 sink identity, $S_D(t;q)=\sum_\lambda c_\lambda(q)t^{\ell(\lambda)}$
 \cite[Thm.~5.3]{ShareshianWachs2016}, and setting $t=1$ gives $X_D(q)$.  This
 \hyperref[chromaticSinkRealRooted]{sink specialization} is real-rooted in $t$
@@ -347,20 +351,22 @@ If instead $s(O)$ counts the vertices with no outgoing edge to a larger
 label, inserting the vertices in decreasing order gives the product
 \[
   \sum_{O}q^{\operatorname{asc}(O)}t^{s(O)}
-  =\prod_{i=1}^{n}\bigl(t+q+q^2+\dotsb+q^{\lambda_i-i}\bigr),
+  =\prod_{i=1}^{n}\bigl(t+q[\lambda_i-i]_q\bigr),
 \]
-over acyclic orientations, read off from the rows of the board
+where $[0]_q=0$. Each factor comes from a row of the board
 \cite[Prop.~40]{AlexanderssonLeite2026x}.
 
 The \hyperref[gesselLengthSpecialization]{fundamental-length
 specialization} gives \name{Francesco Brenti}'s
 \hyperref[chromaticWPolynomial]{$w$-polynomial}
 \[
-  w_D(t)=(1-t)^{n+1}\sum_{m\geq0}\chi_{G_D}(m)\,t^m,\qquad
-  \chi_{G_D}(m)=\prod_{j=1}^{n}(m-a_j),
+  \begin{aligned}
+  w_D(t)&=(1-t)^{n+1}\sum_{m\geq0}\chi_{G_D}(m)\,t^m,\\
+  \chi_{G_D}(m)&=\prod_{j=1}^{n}(m-a_j),
+  \end{aligned}
 \]
 where the \hyperref[chromaticPolynomial]{chromatic polynomial} factors since the earlier neighbors of each
-vertex form a clique.  It is real-rooted since $G_D$ is chordal
+vertex form a clique.  The polynomial $w_D(t)$ is real-rooted since $G_D$ is chordal
 \cite[Thms.~4.11 and~4.15]{Brenti1992}.
 
 \begin{example*}[Sinks for the area sequence $01223$]
@@ -410,7 +416,7 @@ Two polynomials are attached to the skew shape $F_D$.  For a
 \defin{natural descent} is an entry $j$ such that $j+1$ lies in a strictly
 higher row.  Let
 \[
-  N_D(t)\coloneqq\sum_{T}t^{\operatorname{ndes}(T)},\qquad
+  N_D(t)\coloneqq\sum_{T}t^{\operatorname{ndes}(T)},\quad
   R_D(t)\coloneqq\sum_{k}r_k\,t^k,
 \]
 where $r_k$ is the number of
@@ -428,17 +434,19 @@ rook placement.  Hence $R_D(1)$ is the number of bases of $M_D$.
 
 Two further descriptions of $N_D$ follow.  Since the cell poset has dimension
 two, label the cells row by row and read the labels column by column, from the
-top, to get a permutation $w_D$.  The tableaux of shape $F_D$, written as words
-in these labels, are exactly the permutations below $w_D$ in the right
+top, to get a permutation $v_D$.  The tableaux of shape $F_D$, written as words
+in these labels, are exactly the permutations below $v_D$ in the right
 \hyperref[weakOrder]{weak order}, with natural descents as ordinary descents.
 This is a weak-order interval, in contrast to the Bruhat interval behind
-$Q_D$ and $P_D$.  Moreover, $N_D$ is the $h$-polynomial of the order complex
+$Q_D$ and $P_D$.  When $F_D$ has $m\geq1$ cells, $N_D$ is the $h$-polynomial of the order complex
 of the bases of $M_D$ in Gale order, with the smallest and largest basis
 removed:
 \[
   N_D(t)=(1-t)^{m-1}f\Bigl(\frac{t}{1-t}\Bigr),
 \]
-where $f(z)$ counts the chains of these bases by size, and $m=|F_D|$.
+where $f(z)$ counts chains in the remaining poset by size, including
+the empty chain. If $F_D$ is empty, the unique empty tableau gives
+$N_D(t)=1$.
 
 \begin{proposition}
 If $F_D$ has $m$ cells, then
@@ -554,8 +562,9 @@ right of the particle that moved at time $3$.
 \end{example*}
 
 For a straight shape $\lambda$, the particles start at $1,\dotsc,r$, and the
-word recording which particle moves is a ballot sequence.  The natural descents
-are then the descents of the ballot sequence, with rows numbered from the top.
+word of particle moves determines a ballot sequence.  To read it in the usual ballot convention, replace each particle
+number $k$ by the row number $r+1-k$ from the top. Natural descents
+of the tableau are ordinary descents of this row word.
 For the two-row shape $(m,m)$ these are the valleys of a Dyck path of
 semilength $m$, which have the \hyperref[narayanaNumbers]{Narayana}
 distribution.
@@ -571,18 +580,20 @@ connected components of $F_D$, with a factor $1+t$ for each coloop, and for stra
 of a \hyperref[schubertMatroidZ]{Schubert matroid}.
 
 Dyck paths enter a second time, through the
-\hyperref[schubertMatroidZWordFormula]{word formula}.  The words
-$a_1\dotsm a_n$ there are exactly the area sequences $(0,a_1,\dotsc,a_n)$ of the
-Dyck paths $E$ of semilength $n+1$.  Since $[k]_q$ vanishes at $q=-1$ precisely
-when $k$ is even, the number of odd letters is the order of vanishing of $X_E$
-at $q=-1$.  For a Schubert matroid of rank $n$ with
-\hyperref[schubertMatroidZBoard]{board} $B$,
+\hyperref[schubertMatroidZWordFormula]{word formula}.  Write the area sequence of a Dyck path $E$ of semilength $n+1$
+as $(0,b_1,\dotsc,b_n)$. Dropping the initial zero gives precisely
+the words in that formula. Since $[k]_q$ has a simple zero at $q=-1$
+for even $k$ and is nonzero there for odd $k$, the number of odd
+letters is the order of vanishing of $X_E$ at $q=-1$.
+For a Schubert matroid of rank $n$ with
+\hyperref[schubertMatroidZBoard]{board} $B$, put
+$I(E)=\{j\in[n-1]:b_{j+1}\geq2\}$. Then
 \[
-  Z(t)=\sum_{E}t^{\operatorname{ord}_{q=-1}X_E(q)}\,
-  W_B\bigl(\{j\in[n-1]: a_{j+1}(E)\geq2\}\bigr),
+  Z(t)=\sum_E t^{\operatorname{ord}_{q=-1}X_E(q)}W_B(I(E)),
 \]
-summed over Dyck paths $E$ of semilength $n+1$, where $a_{j+1}(E)$ is the
-height of $E$ before its $(j+2)$nd up-step.  When the board $B$ is empty,
+where $E$ ranges over Dyck paths of semilength $n+1$.
+Here $b_{j+1}$ is the height just before up-step $j+2$.
+When the board $B$ is empty,
 for instance for the \hyperref[uniformMatroid]{uniform matroid} $U_{n,n+1}$, every $W_B$ equals one, and
 \[
   N_{n+1}(t)=\sum_{E}t^{\operatorname{ord}_{q=-1}X_E(q)}
@@ -590,14 +601,27 @@ for instance for the \hyperref[uniformMatroid]{uniform matroid} $U_{n,n+1}$, eve
 is the \hyperref[narayanaNumbers]{Narayana polynomial}.  For $n=2$, the five
 area sequences $000$, $001$, $010$, $011$ and $012$ give $1+3t+t^2$.
 
-The maximal cliques of the unit interval graph $G_E$ give a second formula of
-this kind:
+For a second formula, let $J(E)$ consist of those $j\in[n-1]$
+for which vertex $j+1$ lies in at least two maximal cliques of $G_E$.
+Then
 \[
-  Z(t)=\sum_{E}t^{\operatorname{pk}(E)-1}\,
-  W_B\bigl(\{j\in[n-1]: j+1\text{ lies in at least two maximal cliques of }G_E\}\bigr),
+  Z(t)=\sum_E t^{\operatorname{pk}(E)-1}W_B(J(E)),
 \]
-again over Dyck paths $E$ of semilength $n+1$.  Here $\operatorname{pk}(E)-1$
-is the number of maximal cliques of $G_E$ minus one.
+where $\operatorname{pk}(E)$ counts the maximal cliques of $G_E$.
+
+\begin{example}
+\label{dyckPathZFive}
+% Related Rust: combinatoric-core/src/matroid/polynomials.rs, Matroid::z_polynomial.
+For the \hyperref[dyckPathRunningExample]{area sequence $01223$},
+the only dependent pair is $\{4,5\}$. The rank-one flats are therefore
+$\{1\},\{2\},\{3\}$ and $\{4,5\}$. The Kazhdan--Lusztig polynomials
+of the matroid and all its contractions by flats are $1$, since the
+rank is at most two. Counting the flats by rank gives
+\[
+  Z_D(t)=1+4t+t^2.
+\]
+Compare this with $R_D(t)=1+5t+3t^2$ for the same path.
+\end{example}
 
 \begin{example*}[$Z$-polynomials for semilength four]
 For the fourteen Dyck paths of

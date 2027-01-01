@@ -15,10 +15,12 @@
 \end{polydata}
 
 
-The \defin{boolean product polynomials} are a family of polynomials defined as follows:
+For $1\leq k\leq n$, we form the \defin{boolean product polynomials}
+by taking one linear factor for each $k$-element subset of $[n]$.
+Writing $x_I=\sum_{i\in I}x_i$, we have
 \[
-\booleanProduct_{k}(\xvec_n) \coloneqq 
-\prod_{ 1 \leq i_1 \lt i_2 \lt \dotsb \lt i_k \leq n } (x_{i_1} + x_{i_2}+\dotsb + x_{i_k}).
+ \booleanProduct_k(\xvec_n)\coloneqq
+ \prod_{I\in\binom{[n]}{k}}x_I.
 \]
 These were introduced by \name{Louis J. Billera}, \name{Sara Billey}, and
 \name{Vasu Tewari} in an FPSAC abstract \cite{BilleraBilleyTewari2018},
@@ -46,9 +48,29 @@ and $\booleanProduct_n(\xvec_n)=\schurS_{1}(\xvec_n)$, while
 
 \subsection[booleanProductSchurPositivity]{Schur positivity}
 
-In \cite{BilleyRhoadesTewari2019} it is proved that the 
-functions $\booleanProduct_{k}(\xvec_n)$ are Schur-positive.
-The authors use a new method for proving \hyperref[schurPositivity]{Schur positivity}, called \emph{Chern plethysm}.
+Using a method called \emph{Chern plethysm}, the authors of
+\cite{BilleyRhoadesTewari2019} prove
+\hyperref[schurPositivity]{Schur positivity} for every $k$ and $n$.
+
+\begin{example}
+\label{booleanProductFiveVariables}
+% Related Rust: sym-poly/multipoly/src/multipoly.rs and sym-poly/sym/src/symmetric_function.rs.
+For $k=4$ and $n=5$, each factor omits one variable. Put
+$X=x_1+\dotsb+x_5$. In five variables we obtain
+\[
+\begin{aligned}
+ \booleanProduct_4(\xvec_5)
+ &=\prod_{i=1}^5 (X-x_i) \\
+ &=\schurS_{41}+2\schurS_{32}+2\schurS_{311}\\
+ &\quad+2\schurS_{221}+2\schurS_{2111}.
+\end{aligned}
+\]
+We can see why the coefficient of $\schurS_{41}$ is one.
+The monomial $x_1^5$ cannot occur, and to obtain $x_1^4x_2$ we must
+choose $x_2$ from $X-x_1$ and $x_1$ from every other factor.
+Thus $(4,1)$ is the largest weight in dominance order, and its
+multiplicity is one.
+\end{example}
 
 \begin{problem}
 Find a combinatorial interpretation for the coefficients in the expansion
@@ -67,22 +89,19 @@ analogues.
 
 \subsection[booleanProductBivariate]{Bivariate extension}
 
-There is a bivariate extension,
+For a second alphabet $\yvec_m$, put $y_J=\sum_{j\in J}y_j$.
+The bivariate extension is
 \[
-\booleanProduct_{k,\ell}(\xvec_n;\yvec_m) 
- \coloneqq 
-\prod_{ \substack{ 1 \leq i_1 \lt i_2 \lt \dotsb \lt i_k \leq n 
-\\
-1 \leq j_1 \lt j_2 \lt \dotsb \lt j_\ell \leq m
-}}
-(x_{i_1} + x_{i_2}+\dotsb + x_{i_k} + 
- y_{j_1} + y_{j_2}+\dotsb + y_{j_\ell}
-).
+ \booleanProduct_{k,\ell}(\xvec_n;\yvec_m)
+ \coloneqq \prod_{\substack{I\in\binom{[n]}{k}\\ J\in\binom{[m]}{\ell}}}
+ (x_I+y_J).
 \]
-One can show using representation theory (see \cite{BilleyRhoadesTewari2019}) 
-that the $a_{\lambda,\mu}$ in 
+By a representation-theoretic argument \cite{BilleyRhoadesTewari2019},
+all the coefficients $a_{\lambda,\mu}$ in
 \[
-\booleanProduct_{k,\ell}(\xvec_n;\yvec_m) = \sum_{\lambda,\mu} a_{\lambda,\mu} \schurS_\lambda(\xvec_n)\schurS_\mu(\yvec_m).
+ \booleanProduct_{k,\ell}(\xvec_n;\yvec_m)
+ =\sum_{\lambda,\mu}a_{\lambda,\mu}
+ \schurS_\lambda(\xvec_n)\schurS_\mu(\yvec_m)
 \]
-are non-negative integers. When $k=\ell = 1$, this reduces 
+are nonnegative integers. For $k=\ell=1$, the expansion reduces
 to the \hyperref[schurCauchyFormula]{dual Cauchy identity}.

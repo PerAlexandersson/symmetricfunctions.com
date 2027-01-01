@@ -3,11 +3,10 @@
 
 \section[varieties]{Varieties in algebraic combinatorics}
 
-Many constructions in algebraic combinatorics are shadows of geometric
-objects.  A polynomial may be the character of a representation, the class of
-a subvariety, the \hyperref[hilbertSeries]{Hilbert series} of a coordinate ring, or the point-counting
-shadow of a variety over a finite field.  This page gives a short map of the
-varieties that occur most often on this site.
+A polynomial can represent a subvariety in cohomology, record the
+dimensions of the graded pieces of a coordinate ring in a
+\hyperref[hilbertSeries]{Hilbert series}, or count points over finite fields.
+We describe the varieties that give rise to these polynomials.
 
 The main examples are \hyperref[grassmannianVarieties]{Grassmannians},
 \hyperref[flagVarieties]{flag varieties},
@@ -24,14 +23,14 @@ polynomials}, \hyperref[positroid]{positroids}, and
 
 \section[affineProjectiveVarieties]{Affine and projective varieties}
 
-An \defin{affine variety}\label{affineVarietyDefinition} is, roughly, the set
+An \defin{affine variety}\label{affineVarietyDefinition} is the set
 of common zeros of polynomial equations in affine space:
 \[
   X=\{x\in\setC^n:f_1(x)=\dotsb=f_r(x)=0\}.
 \]
 A \defin{projective variety}\label{projectiveVarietyDefinition} is the
-corresponding notion in projective space, where points are lines through the
-origin:
+common zero set of homogeneous polynomials in projective space.
+The points of projective space are lines through the origin,
 \[
   \mathbb P^{n-1}
   =
@@ -70,10 +69,12 @@ If a $k$-plane is represented by a full-rank $k\times n$ matrix, its maximal
 minors are the \defin{Plücker coordinates}\label{pluckerCoordinate}.  These
 coordinates satisfy quadratic Plücker relations.
 
-This is where matroids enter.  Given a point of $\operatorname{Gr}(k,n)$, the
-sets $I\subseteq[n]$ with nonzero Plücker coordinate $p_I$ form the
-\hyperref[matroidBasis]{bases} of a rank $k$ representable
-\hyperref[matroidDefinition]{matroid}.  The totally nonnegative part of the
+Changing the row basis multiplies each maximal minor by the same
+nonzero determinant, so the set of vanishing minors depends only on
+the point of $\operatorname{Gr}(k,n)$. The sets $I\subseteq[n]$
+with $p_I\ne0$ form the \hyperref[matroidBasis]{bases} of a rank $k$
+representable \hyperref[matroidDefinition]{matroid}.
+The totally nonnegative part of the
 Grassmannian gives \hyperref[positroid]{positroids}, introduced by
 \name{Alexander Postnikov} \cite{Postnikov2006x}.  Schubert matroids and
 \hyperref[latticePathMatroidDefinition]{lattice path matroids} are important
@@ -82,10 +83,9 @@ Grassmannian gives \hyperref[positroid]{positroids}, introduced by
 
 \section[flagVarieties]{Flag varieties}
 
-A \defin{complete flag}\label{completeFlagDefinition} in $\setC^n$ is a chain
+A \defin{complete flag}\label{completeFlagDefinition} in $\setC^n$ is a chain of subspaces with $\dim F_i=i$,
 \[
-  0=F_0\subset F_1\subset F_2\subset\dotsb\subset F_n=\setC^n,
-  \qquad \dim F_i=i.
+  0=F_0\subset F_1\subset F_2\subset\dotsb\subset F_n=\setC^n.
 \]
 The \defin{flag variety}\label{flagVarietyDefinition} $\operatorname{Fl}_n$ is
 the variety of all complete flags.  A
@@ -110,23 +110,30 @@ subvarieties of a Grassmannian or flag variety defined by incidence conditions
 with respect to $F_\bullet$.  In the Grassmannian, they are indexed by
 partitions in a rectangle, or equivalently by $k$-element subsets of $[n]$.
 
-For $I=\{i_1<\dotsb<i_k\}\subseteq[n]$, the corresponding
-\defin{Schubert matroid}\label{schubertMatroidDefinition} has bases
-\[
-  \mathcal B_I
-  =
-  \{J=\{j_1<\dotsb<j_k\}: i_a\leq j_a\text{ for all }a\}.
-\]
-For example, if $I=\{1,3\}\subseteq[4]$, then
-\[
-  \mathcal B_I=\{13,14,23,24,34\}.
-\]
-Thus Schubert matroids are the matroid-theoretic shadow of Schubert cells in
-the Grassmannian.  They are positroids, and Suho Oh showed that positroids
-can be characterized using Schubert matroids \cite{Oh2011}.
+Let $I=\{i_1<\dotsb<i_k\}\subseteq[n]$. The
+\defin{Schubert matroid}\label{schubertMatroidDefinition} indexed by $I$
+has as bases the sets $J=\{j_1<\dotsb<j_k\}\subseteq[n]$ satisfying
+$i_a\leq j_a$ for each $a$.
 
-This viewpoint helps explain why matroid polytopes, \hyperref[positroidPolytopeDefinition]{positroid polytopes},
-\hyperref[schubertCalculusDefinition]{Schubert calculus}, and Grassmannian coordinates often appear together.
+\begin{example}
+\label{schubertMatroidPluckerExample}
+For $I=\{1,3\}\subseteq[4]$, consider the point of
+$\operatorname{Gr}(2,4)$ given by the row space of
+\[
+ \begin{pmatrix}1&2&1&1\\0&0&1&3\end{pmatrix}.
+\]
+The first two columns are proportional. In the order
+$12,13,14,23,24,34$ the maximal minors are $0,1,3,2,6,2$, so
+\[
+ \mathcal B_I=\{13,14,23,24,34\}.
+\]
+The Plücker relation $p_{12}p_{34}-p_{13}p_{24}+p_{14}p_{23}=0$
+reduces to $0-6+6=0$.
+\end{example}
+
+Schubert matroids are positroids. \name{Suho Oh} characterizes
+positroids using Schubert matroids \cite{Oh2011}. See also
+\hyperref[positroidPolytopeDefinition]{positroid polytopes}.
 
 
 \section[richardsonVarieties]{Richardson varieties}
@@ -158,7 +165,8 @@ $i\leq m_i\leq n$ and considers flags satisfying
 \[
   T F_i\subseteq F_{m_i}.
 \]
-The precise behavior depends on the choice of the operator $T$.
+For $m_i=i$ the flags are $T$-invariant, whereas for $m_i=n$
+every flag satisfies the condition.
 
 They were introduced by \name{F. De Mari}, \name{C. Procesi}, and
 \name{M. A. Shayman} \cite{MariProcesiShayman1992}.  Regular semisimple
@@ -184,7 +192,7 @@ flag variety attached to a nilpotent linear operator $N$.  In type $A$, it is
   \{F_\bullet\in\operatorname{Fl}_n:N F_i\subseteq F_i
   \text{ for all }i\}.
 \]
-The cohomology of Springer fibers carries deep Weyl-group representations;
+The cohomology of Springer fibers carries Weyl-group representations;
 this is the starting point of Springer theory \cite{Springer1978}.  Springer
 fibers also interact with tableaux, Hall--Littlewood theory, and the
 \hyperref[deltaSpringerHallLittlewood]{$\Delta$-Springer varieties} appearing
@@ -200,9 +208,8 @@ Thus its flags satisfy
 \[
   N F_i\subseteq F_{i+1}\qquad\text{for }1\leq i<n.
 \]
-It sits between the ordinary Springer-fiber world and the broader Hessenberg
-world, and it is important in the Schubert-calculus literature because of its
-relationship with quantum cohomology of flag varieties.
+For the same $N$, the Springer fiber requires $NF_i\subseteq F_i$
+and hence lies in the Peterson variety.
 
 
 \section[varietiesForKeys]{Demazure characters, keys, and flagged Schur polynomials}
