@@ -11,13 +11,20 @@ correspondence, geometric RSK}
 
 \section[rsk]{The Robinson--Schensted--Knuth correspondence}
 
-The \defin{Robinson--Schensted--Knuth correspondence}\label{rskCorrespondence} (RSK)
-is a bijection between matrices with nonnegative integer entries and pairs of
-\hyperref[prelimTableaux]{semistandard Young tableaux} of the same shape.
-Let $M(\mu,\nu)$ denote the set of matrices with entries in $\setN$,
-whose row sums are $\mu$ and whose column sums are $\nu$.
-The RSK correspondence provides the following bijections,
-where $\lambda$, $\mu$ are integer partitions of $n$:
+The \defin{Robinson--Schensted--Knuth correspondence}\label{rskCorrespondence}
+(RSK) sends a matrix of nonnegative integers to two
+\hyperref[semistandardYoungTableau]{semistandard Young tableaux}
+of the same shape. Each matrix entry $A_{ij}$ tells us how many times
+to \hyperref[rowInsertion]{insert} $j$ in the first tableau and record $i$
+in the second. The pair determines the matrix.
+
+Let $\mu$ and $\nu$ be weak compositions of $n$. Write $M(\mu,\nu)$
+for the set of such matrices with row sums $\mu$ and column sums $\nu$.
+The \hyperref[insertionTableau]{insertion tableau} has weight $\nu$ and the
+\hyperref[recordingTableau]{recording tableau} has weight $\mu$.
+For a word of length $n$ on the alphabet $[d]$, we record the positions
+$1,\dotsc,n$. In that case $\SSYT(\lambda,d)$ allows any weight on $[d]$.
+Here are the bijections for matrices, words, permutations and involutions.
 
 \begin{align}
 M(\mu,\nu) & \qquad \rskArrow \qquad \bigcup_{\lambda \vdash n} \SSYT(\lambda,\nu) \times \SSYT(\lambda,\mu) \\
@@ -32,30 +39,26 @@ In particular, the first bijection proves
 \hyperref[schurCauchyFormula]{second Cauchy identity} from the same section.
 
 
-For an excellent overview on the different variants of RSK, see
-\name{Christian Krattenthaler}'s survey \cite{Krattenthaler2006}.
-We follow his numbering for the ordinary, dual, and Burge variants discussed
-below.  See also \cite[App.~A.4.3]{Fulton1997} and \cite{Sagan2001} for more
-resources on RSK.
+For a binary matrix there are two useful variants.
+\hyperref[rskDual]{Dual RSK} changes the bumping rule.
+\hyperref[rskBurge]{Variant III} keeps row insertion and changes the
+order of the letters within each group of equal recording labels.
+We follow \name{Christian Krattenthaler}'s numbering
+\cite[Sec.~4]{Krattenthaler2006}. See also \cite[App.~A.4.3]{Fulton1997}
+and \cite{Sagan2001}.
 
-This page first gives the insertion algorithms and the basic matrix
-correspondence, then records the standard dual and Burge variants, Knuth
-relations, and the most frequently used symmetry properties.  The later
-sections are a guide to important extensions of RSK rather than complete
-constructions of every variant.
-
-See the \hyperref[evacuation]{evacuation} section for how RSK interacts with
-evacuation.
-The standard transpose, inverse, and reversal symmetries are collected in the
-\hyperref[rskProperties]{properties section} below.
+Transposing a matrix exchanges the two tableaux. The
+\hyperref[rskProperties]{symmetry rules} describe what happens when we
+invert a permutation or reverse its word. Reversal involves
+\hyperref[evacuation]{evacuation}.
 
 \subsection[rowInsertion]{Row insertion}
 
-In order to describe RSK, we need the notion of row insertion.
-Given a SSYT $T$ and $k \in \setN$, the \defin{row insertion}
-$T \leftarrow k$ is defined recursively as follows,
-where $T_1$ is the first row of $T$ and $T_{2\sim}$ denotes the SSYT with the first row of $T$
-removed.
+To insert a positive integer $k$ into a semistandard tableau $T$,
+we start in the first row and bump the first entry strictly larger
+than $k$, if there is one. We write $T\leftarrow k$ for the result of
+\defin{row insertion}\label{rowInsertionRule}. With $T_1$ the first row
+and $T_{2\sim}$ the remaining rows, the recursion is as follows.
 \begin{enumerate}
 \item If $T = \emptyset$, then $T \leftarrow k$ is just the tableau \ytableaushort{k}.
 \item If $k$ is not smaller than the largest entry in $T_1$,
@@ -85,6 +88,8 @@ gives the following sequence of tableaux, where $\ins(w)$ is the last.
 \end{figure}
 
 \end{example}
+
+\subsection[rskGreene]{Greene's theorem and increasing subsequences}
 
 \begin{theorem}[Greene's theorem, \cite{Greene1974,Sagan2001}]
 Let $\pi$ be a permutation and let $I_k(\pi)$
@@ -124,10 +129,9 @@ Application of Greene's theorem finishes the proof.
 
 
 
-\subsection[rskOne]{RSK (variant I)}
+\subsection[rskOne]{Ordinary RSK for matrices (variant I)}
 
-The RSK correspondence is done in two steps.
-A matrix $A \in M(\lambda,\mu)$ is first turned into a
+We first turn a matrix $A\in M(\mu,\nu)$ into a
 \defin{biword}\label{biword} $W$ of length $n$ as follows.
 For each entry $A_{ij}$, the biword $W$ has $A_{ij}$ columns equal to
 $\binom{i}{j}$.
@@ -145,6 +149,12 @@ The resulting $(P,Q)$ is a pair of
 $W$ corresponds to a matrix $A$.
 We refer to $P = \ins(W)$ as the insertion tableau
 and $Q=\rec(W)$ as the \defin{recording tableau}\label{recordingTableau}.
+
+\label{rskPermutationMatrix}
+For a permutation word $\pi_1\cdots\pi_n$ we insert $\pi_i$ and record
+$i$. The corresponding matrix has a $1$ in position $(i,\pi_i)$.
+It is the transpose of the \hyperref[permutationMatrixDefinition]{permutation
+matrix} $P_\pi$ that acts on column vectors.
 
 \begin{example}
 \label{rskInsertionRecording211}
@@ -214,7 +224,7 @@ traditionally indicated with a right-pointing arrow.
 We now insert into dual SSYT.
 A \defin{dual SSYT}\label{dualSSYT} is a filling that is the transpose of an SSYT.
 
-Given a \emph{dual SSYT} $T$ and $k \in \setN$, the
+Given a \emph{dual SSYT} $T$ and a positive integer $k$, the
 \defin{dual insertion}\label{dualInsertion}
 $k \to T$ is defined recursively as follows, where $T_1$ is the first
 row of $T$ and $T_{2\sim}$ denotes the dual SSYT with the first row of $T$
@@ -269,8 +279,10 @@ gives the following sequence of tableaux, where $P$ is the last.
 Dual RSK is defined on biwords such that there are no duplicate columns.
 We denote the dual RSK map as $W \rskDualArrow (P,Q)$,
 and we obtain a pair of tableaux such that $P$ is dual semistandard and $Q$ is semistandard.
-Let $B(\mu,\nu)$ denote the set of \emph{binary} matrices with given row and column sums.
-Dual RSK provides the following bijections:
+The pair $(P,Q)$ has the same shape $\lambda$ in both components.
+To express the output in terms of ordinary semistandard tableaux, we
+list $(P^t,Q)$ in the first three lines below. The matrices in $B(\mu,\nu)$
+are binary with row sums $\mu$ and column sums $\nu$.
 
 \begin{align}
 B(\mu,\nu) & \qquad \rskDualArrow \qquad \bigcup_{\lambda \vdash n} \SSYT(\lambda',\nu) \times \SSYT(\lambda,\mu) \\
@@ -311,9 +323,14 @@ The following conditions are equivalent \cite[Thm.~4.1.1]{Leeuwen1996}:
 \item $\pi \rskArrow (P,Q)$
 \item $n+1-\pi \rskDualArrow (\evac(P^t),Q^t)$
 \item $\rev(\pi) \rskDualArrow (P^t,\evac(Q^t))$
-\item $\revCompl(\pi) \rskArrow (\evac(P^t),\evac(Q^t))$
+\item $\revCompl(\pi) \rskArrow (\evac(P),\evac(Q))$
 \item $\revCompl(\pi) \rskDualArrow (\evac(P),\evac(Q))$
 \end{itemize}
+
+The last two statements agree because a permutation has no repeated
+letters. The tests $>k$ and $\geq k$ bump the same entry at every step.
+For example, the reverse-complement fixes $12$, whose two tableaux
+both have shape $(2)$.
 
 The following extension is proved in \cite[Prop.~2.3.14]{Butler1994}.
 Let $w \in [d]^n$ be a word. Then
@@ -326,7 +343,7 @@ This property generalizes to biwords, see the
 
 
 
-\subsection[rskBurge]{RSK (variant III)}
+\subsection[rskBurge]{Row insertion of Burge words (variant III)}
 
 
 In the usual RSK we require that the biword $W$ is sorted in lexicographic
@@ -335,14 +352,6 @@ $i$, and in case of equality are sorted \emph{decreasingly} with respect to
 $j$.  Furthermore, we impose the same condition as in dual RSK that two
 columns may not be identical.  We call such biwords \defin{Burge words}\label{burgeWords}
 because this ordering was studied in Burge insertion.
-
-For a broader \hyperref[borderStripTableauxDefinition]{ribbon-tableau} setting,
-\name{Marc A. A. van Leeuwen}
-constructs spin-preserving Knuth correspondences
-\cite{Leeuwen2005Ribbon}.  These extend the Stanton--White correspondence
-from colored permutations to matrices with entries in $\setN^r$, producing
-pairs of semistandard $r$-ribbon tableaux on a fixed $r$-core, and also give
-an asymmetric version for matrices with entries in $\{0,1\}^r$.
 
 Each binary matrix $B$ gives rise to a Burge word by recording the row and
 column coordinates of the ones.
@@ -368,14 +377,20 @@ In this setting, we write $W \rskbArrow (P,Q)$ if the biword $W$ is
 first sorted in the Burge fashion and the entries are inserted using row
 insertion.
 
-For this map, $W \rskbArrow (P,Q)$ has $P$ and $Q^t$ semistandard tableaux
-of the same shape, giving another set of bijections.
-We let $B(\mu,\nu)$ denote the
-set of binary matrices with row sums $\mu$ and column sums $\nu$.
+The insertion tableau $P$ and recording tableau $Q$ have the same
+shape $\lambda$. The semistandard pair $(P,Q^t)$ therefore has shapes
+$\lambda$ and $\lambda'$ \cite[Sec.~4.3]{Krattenthaler2006}.
+Here we use the binary version. Krattenthaler's fourth variant, also
+called the Burge correspondence, allows arbitrary nonnegative entries.
+
+For the word case below, place one $1$ in each of the $n$ columns of a
+$d$-row matrix. Its row positions, read from left to right, form the word.
+We insert each column index once, so $P$ is standard and $Q^t$ has
+entries in $[d]$.
 
 \begin{align}
 B(\mu,\nu) & \qquad \rskbArrow \qquad \bigcup_{\lambda \vdash n} \SSYT(\lambda,\nu) \times \SSYT(\lambda',\mu) \\
-[n]^n & \qquad \rskbArrow \qquad \bigcup_{\lambda \vdash n} \SYT(\lambda) \times \SSYT(\lambda') \\
+[d]^n & \qquad \rskbArrow \qquad \bigcup_{\lambda \vdash n} \SYT(\lambda) \times \SSYT(\lambda',d) \\
 \symS_n  & \qquad \rskbArrow \qquad \bigcup_{\lambda \vdash n} \SYT(\lambda) \times \SYT(\lambda')
 \end{align}
 
@@ -410,7 +425,8 @@ Then
 \[
 B \rskbArrow (P,Q) \iff B^T \rskDualArrow (Q,P).
 \]
-Using biwords, this can be phrased as
+For biwords, we interchange the two rows and sort the columns into the
+order required by dual RSK. With this reordering understood,
 \[
 \binom{w_1}{w_2} \rskbArrow (P,Q) \iff \binom{w_2}{w_1} \rskDualArrow (Q,P).
 \]
@@ -496,7 +512,8 @@ For a permutation $\pi \in \symS_n$, the following statements are equivalent, se
 \rev(\pi) \quad &\rskArrow \quad (P^t, \evac(Q)^t)
 \end{align}
 
-For dual RSK, we have the same properties:
+Since all letters are distinct, \hyperref[rskDual]{dual insertion}
+gives the same pair on permutation words. Thus
 \begin{align}
 \pi \quad &\rskDualArrow \quad (P,Q) \\
 \pi^{-1} \quad &\rskDualArrow \quad (Q,P) \\
@@ -931,6 +948,14 @@ insertion algorithms and growth rules.
 
 
 \section[otherRSK]{Further RSK variants and applications}
+
+For a broader \hyperref[borderStripTableauxDefinition]{ribbon-tableau} setting,
+\name{Marc A. A. van Leeuwen}
+constructs spin-preserving Knuth correspondences
+\cite{Leeuwen2005Ribbon}.  These extend the Stanton--White correspondence
+from colored permutations to matrices with entries in $\setN^r$, producing
+pairs of semistandard $r$-ribbon tableaux on a fixed $r$-core, and also give
+an asymmetric version for matrices with entries in $\{0,1\}^r$.
 
 \begin{itemize}
 \item \name{Ilse Fischer} and \name{Markus Reibnegger} introduce

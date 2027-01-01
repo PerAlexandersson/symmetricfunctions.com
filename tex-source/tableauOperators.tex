@@ -7,12 +7,18 @@ Young tableau operation, tableau crystal operator}
 \section[tableauOperations]{Operations on Young tableaux}
 
 
-We collect several standard operations on tableaux.
-The reader is encouraged to read about
-the \hyperref[rsk]{Robinson--Schensted--Knuth correspondence} first.
+A \hyperref[benderKnuth]{Bender--Knuth involution} exchanges the
+multiplicities of two adjacent letters in a semistandard tableau.
+On standard tableaux, applying these involutions in order, starting with
+$BK_1$, gives \hyperref[promotion]{promotion}. We also use
+\hyperref[jeuDeTaquin]{jeu de taquin} to compute inverse promotion and
+\hyperref[evacuation]{evacuation}.
 
+For a word $w\in[m]^n$, $n$ counts the letters and $m$ bounds their
+values. In particular, we complement each letter $j$ by $m+1-j$,
+even when the largest letter of $w$ is smaller than $m$.
+We compose operators from right to left.
 
-Here is an overview of the notation:
 \begin{itemize}
 \item $\revCompl : \symS_n \to \symS_n$ via $\pi \to n+1 - \rev(\pi)$,
   the \defin{reverse-complement operator}\label{reverseComplementOperator}.
@@ -222,7 +228,7 @@ Littlewood--Richardson rule for the \hyperref[hookSchur]{super Schur functions}
 
 \subsection[promotion]{Promotion}
 
-We compose operators from right to left. On a skew or straight standard
+On a skew or straight standard
 Young tableau with $n$ boxes, we define
 \defin{promotion}\label{tableauPromotion} by
 \[
@@ -253,7 +259,7 @@ and perform jeu-de-taquin slides until $\bullet$ is in the $(1,1)$ corner.
 Add $1$ to all entries in the tableau and finally replace the $\bullet$ with a $1$.
 The result is $\promotion^{-1}(T)$.
 
-\begin{example*}[Promotion via jeu-de-taquin]
+\begin{example*}[Inverse promotion by jeu de taquin]
 Let $T$ be the following tableau.
 \begin{figure}
 \ytableaushort{1345,268,79}
@@ -342,12 +348,11 @@ and is an involution $\evac : \SYT(\lambda) \to \SYT(\lambda)$.
 It is a special case of the Lusztig involution on crystals, see e.g.
 \cite{MonicalPechenikScrimshaw2018}.
 
-It can be defined in several ways, the following is from \cite{Butler1994}.
-
-Place $T \in \SYT(\lambda)$ in a tight rectangle, and replace entry $j$ with $n+1-j$.
-Rotate the rectangle $180^\circ$ and perform jeu-de-taquin slides on the resulting (skew)
-shape until a standard Young tableau is obtained.
-In other words, $\evac(T) = \jdt \circ \revCompl(T)$.
+We use the description in \cite{Butler1994}. Place a standard tableau
+$T$ with $n$ boxes in its smallest enclosing rectangle. Replace every
+entry $j$ by $n+1-j$, rotate the rectangle by $180^\circ$ and rectify
+the resulting skew tableau by jeu de taquin. Thus
+$\evac(T)=(\jdt\circ\revCompl)(T)$.
 
 \begin{example*}[Evacuation]
 Evacuation $\evac$ is computed step by step as described above.
@@ -467,7 +472,7 @@ $w\rskDualArrow(P,Q)$, then
 study promotion on oscillating and alternating tableaux, relating it to
 rotation of matchings and permutations \cite{PfannererRubeyWestbury2020}.
 
-\subsection[RSKvsDualRSK]{RSK vs. dual RSK}
+\subsection[RSKvsDualRSK]{Evacuation for ordinary and dual RSK}
 
 \todo{Find a published reference for the RSK, dual RSK, and evacuation
 proposition for biwords.  The permutation case is van Leeuwen 1996,
@@ -602,7 +607,7 @@ The biword is then re-sorted according to the top row:
 \end{example*}
 
 
-\subsection[crystalsAndRSKI]{Relationship with the RSK I}
+\subsection[crystalsAndRSKI]{Crystal operators and ordinary RSK}
 
 For proofs of the following statements, see \cite[Thm.~5.5.1]{Lothaire2002}.
 
@@ -612,7 +617,8 @@ word changes only the insertion tableau. Whenever $\cryse_i(w)$ is defined,
   \cryse_i(w) \rskArrow (\cryse_i(P),Q).
 \]
 This is a special case of the biword rule.
-Let $W = (w_1,w_2)^T$ be a biword. Then the following are equivalent.
+Let $W = (w_1,w_2)^T$ be a biword. Whenever the indicated operators are
+defined, they act on the two tableaux as follows.
 \begin{align}
 \begin{pmatrix} w_1 \\ w_2 \end{pmatrix} & \rskArrow (P,Q)  \\
 \begin{pmatrix} \cryse_i \circ w_1 \\ w_2 \end{pmatrix} & \rskArrow (P, \cryse_i \circ Q) \\
@@ -647,7 +653,7 @@ Write $\equiv$ for Knuth equivalence. When the displayed operators are defined, 
 \]
 
 
-\subsection[crystalsAndRSKII]{Relationship with the dual RSK}
+\subsection[crystalsAndRSKII]{Crystal operators and dual RSK}
 
 
 \name[Marc A. A. van Leeuwen]{Marc van Leeuwen}'s double-crystal
@@ -669,8 +675,9 @@ This is the row-word form of applying the corresponding matrix crystal
 operator in the horizontal direction.
 
 To apply $\cryse_i$ on the bottom row of $W$, sort the biword primarily in a decreasing fashion
-according to the top row, and secondarily in a decreasing fashion in the bottom row.
-Then the following are equivalent.
+according to the top row, breaking ties by decreasing bottom entry.
+In either case, apply the operator and restore the order for dual RSK.
+Whenever the indicated operators are defined, we have
 \begin{align}
 \begin{pmatrix} w_1 \\ w_2 \end{pmatrix} & \rskDualArrow (P,Q)  \\
 \begin{pmatrix} \cryse_i \circ w_1 \\ w_2 \end{pmatrix} & \rskDualArrow (P, \cryse_i \circ Q) \\
@@ -679,27 +686,25 @@ Then the following are equivalent.
 
 
 
-\subsection[crystalsAndRSKIII]{Relationship with the RSK III}
+\subsection[crystalsAndRSKIII]{Crystal operators and binary RSK of type III}
 
-The Burge case is covered by the same double-crystal framework.  In
-\cite[Prop.~3.3.2]{VanLeeuwen2006}, the integral matrix decomposition is
-identified with the Burge correspondence, so the statement below is the
-Burge specialization of the horizontal/vertical crystal compatibility.
-
-\bigskip
-
-We now examine the \hyperref[rskBurge]{third class of RSK} where we use Burge biwords,
-where the biword entries are primarily sorted according to the top entry,
-but secondarily in a \emph{decreasing fashion} on the bottom entry.
-We still perform the usual RSK bumping algorithm on Burge biwords.
+For \hyperref[rskBurge]{variant III} we sort a binary biword by
+increasing top entry, breaking ties by decreasing bottom entry.
+We then use ordinary row insertion. Transposing the binary matrix
+exchanges this correspondence with \hyperref[rskDual]{dual RSK}
+\cite[Sec.~4.3]{Krattenthaler2006}, so we can exchange the roles of the
+two rows in the preceding crystal rules. The Burge correspondence for
+integral matrices in \cite[Prop.~3.3.2]{VanLeeuwen2006} uses a different
+insertion rule.
 
 To perform $\cryse_i$ on the bottom row of a \hyperref[burgeWords]{Burge word} we simply apply the operator.
 To apply $\cryse_i$ on the top row, sort the biword primarily in a decreasing fashion
 according to the bottom row, and secondarily in a decreasing fashion in the top row as well.
 Then apply $\cryse_i$ to the top row and rearrange columns into Burge order again.
 
-Let $W = (w_1,w_2)^T$ be a Burge biword corresponding to a \emph{binary matrix}.
-Then the following are equivalent.
+Let $W = (w_1,w_2)^T$ be a Burge biword corresponding to a binary matrix.
+The following identities describe the effect on $(P,Q)$ whenever the
+indicated operator is defined.
 \begin{align}
 \begin{pmatrix} w_1 \\ w_2 \end{pmatrix} & \rskbArrow (P,Q)  \\
 \begin{pmatrix}  w_1 \\ \cryse_i \circ w_2 \end{pmatrix} & \rskbArrow (\cryse_i \circ P, Q) \\
