@@ -466,21 +466,52 @@ the same recurrence for \(n\geq2\),
 These polynomials occur as \(h^*\)-polynomials of regular snake posets.
 \end{example*}
 
-\begin{theorem}[Brenti~\cite{Brenti1995}]\label{thm:brenti}
-Let \(D\) be a locally finite digraph on \(\setN\times\setN\) with
-non-negative edge weights.  Assume that \(D\) is planar and weakly
-\(y\)-invariant, meaning that the edges from \((m,k)\) are independent
-of \(m\) up to translation. Assume the weighted path counts are finite.
-Let
-\[
-  M_{n,j}\coloneqq P_D\bigl((0,0),(n,j)\bigr)
-\]
-be the weighted path count from \((0,0)\) to \((n,j)\).  Then
-\(M=(M_{n,j})\) is totally non-negative and every row is a Pólya frequency
-sequence.  In particular, if a row has finite support and is nonzero,
-its polynomial \(\sum_j M_{n,j}t^j\)
-has only real non-positive zeros.
+The Delannoy network illustrates a useful distinction. To study the path
+matrix we translate paths horizontally. To study the Toeplitz matrix
+of a single row we translate them vertically. Here is a sufficient
+condition for both applications of the
+\hyperref[brentiTnnPathMatrix]{path-matrix criterion} of Brenti
+\cite{Brenti1995}.
+
+\begin{theorem}[Translation-invariant planar paths]\label{thm:brenti}
+Fix a finite set of nonzero steps with non-negative integer coordinates.
+At each lattice point in the first quadrant, including the axes, draw
+each step as a directed line segment. Suppose that the segments meet
+only at common endpoints and that each step has a non-negative weight
+independent of its starting point.
+
+Let \(M_{n,j}\) be the total weight of paths from \((0,0)\) to \((n,j)\).
+Then \(M\) is totally non-negative and every row is a Pólya frequency
+sequence. If a row has finite support and is nonzero, its polynomial
+\(\sum_j M_{n,j}t^j\) has only real non-positive zeros.
 \end{theorem}
+
+\begin{proof*}[Two choices of starting points]
+For a minor of \(M\), let \(N\) be the largest row index.
+Horizontal translation identifies \(M_{n,j}\) with the path sum
+from \((N-n,0)\) to \((N,j)\). As \(n\) increases the sources run
+from right to left along the bottom edge, while the sinks run upwards
+along the right edge. Any inversion in the matching forces two paths
+to meet. The \hyperref[lgvLemma]{LGV lemma} gives a non-negative minor.
+
+Now fix \(n\). The path sum from \((0,i)\) to \((n,j)\) is
+\(M_{n,j-i}\) by vertical translation, with value zero for \(j<i\).
+This gives the transpose of the Toeplitz matrix of row \(n\).
+Both sets of endpoints run upwards, so the same argument applies.
+The claim about zeros follows from the
+\hyperref[aissenSchoenbergWhitney]{Aissen--Schoenberg--Whitney theorem}.
+\end{proof*}
+
+\begin{example*}[Why the height matters]
+Give each east step weight \(1\). Give a northeast step weight \(5\)
+if it starts at height \(1\), and weight \(1\) otherwise. Horizontal
+translation still preserves weights. The four paths of two steps give
+the row \((1,2,5,0,\dotsc)\). Its Toeplitz matrix has the minor
+\[
+  \begin{vmatrix}2&1\\5&2\end{vmatrix}=-1,
+\]
+so the row fails even to be log-concave.
+\end{example*}
 
 \subsection[pfSchurJacobiTrudi]{Schur functions and Toeplitz minors}
 
