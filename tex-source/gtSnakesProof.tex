@@ -56,16 +56,33 @@ that is proved differently is the main one, that a snake move gives a new
 pattern: here it follows by counting entries above a threshold, instead of by
 exchanging snakes inside tiles as in \cite{Alexandersson2015KSaturation}.
 
-Saturation alone is much easier, and the same is true without flags. For
-straight shapes, $K_{\lambda,\nu}>0$ if and only if $\nu$ is dominated by
-$\lambda$, and dominance is invariant under multiplying both partitions by $k$.
-For a skew shape $\lambda/\mu$, let $\mathrm{rows}(\lambda/\mu)$ be the partition
-formed by the row lengths. Every partition $\rho$ with
-$c^{\lambda}_{\mu\rho}>0$ is dominated by $\mathrm{rows}(\lambda/\mu)$, and
-$\rho=\mathrm{rows}(\lambda/\mu)$ occurs \cite[Prop.~3.1]{McNamara2008Necessary}.
-Hence $K_{\lambda/\mu,\nu}>0$ if and only if the partition obtained by sorting
-$\nu$ is dominated by $\mathrm{rows}(\lambda/\mu)$, and since
-$\mathrm{rows}(k\lambda/k\mu)=k\,\mathrm{rows}(\lambda/\mu)$, saturation follows.
+Without flags, saturation follows from dominance. Write $\nu^+$ for
+the partition obtained by sorting $\nu$ in weakly decreasing order.
+For a straight shape, $K_{\lambda,\nu}>0$ if and only if $\lambda$
+dominates $\nu^+$.
+
+For a skew shape $D=\lambda/\mu$, let $\gamma_i(D)$ count the columns
+of $D$ of height at least $i$. Thus $\gamma(D)$ is the conjugate of
+the partition of column lengths. By \cite[Prop.~3.1]{McNamara2008Necessary},
+$\gamma(D)$ is the greatest partition in dominance order among the
+$\rho$ with $c^\lambda_{\mu\rho}>0$. The sorted row lengths give the
+least partition. For instance, removing a corner by the Pieri rule gives
+\[
+  \schurS_{(4,2,1)/(1)}
+  = \schurS_{321}+\schurS_{411}+\schurS_{42}.
+\]
+The row lengths are $(3,2,1)$, but the four columns have heights
+$2,2,1,1$, so $\gamma(D)=(4,2)$.
+
+Expanding the skew Schur function in the Schur basis gives
+\[
+  K_{\lambda/\mu,\nu}=\sum_\rho c^\lambda_{\mu\rho}K_{\rho,\nu}.
+\]
+All summands are nonnegative. Hence $K_{\lambda/\mu,\nu}>0$ if and
+only if $\gamma(D)$ dominates $\nu^+$. Stretching by a positive integer
+$k$ repeats each column $k$ times, so
+$\gamma(k\lambda/k\mu)=k\gamma(D)$. Multiplication by $k$ preserves
+and reflects dominance, proving saturation.
 
 With flags, saturation alone can be obtained from
 \hyperref[newtonPolytopes]{saturated Newton polytopes}.
