@@ -141,7 +141,11 @@ in the stated normalization.
   explicitly in the definition when unbounded degrees are allowed. For
   bases, give the coefficient field or ring and the indexing set in the
   article. A symbol for a basis should use the basis index, even when
-  the page also defines skew versions.
+  the page also defines skew versions. The space is a broad category.
+  Use a positive basis flag for a basis of a specified ring, module or
+  quotient, and name it next to the definition. For instance, Schur
+  $P$ and $Q$ each give a basis of the odd-power-sum subring over the
+  rationals. A basis of an unspecified linear span is insufficient.
 - Use `Basis` with `True`, `False` or `?`. The forms `yes`, `no`, `1`, `0`
   and `unknown` are also accepted, ignoring case. The family index emits
   `data-basis` as `true`, `false` or `unknown`. An omitted basis is unknown.
