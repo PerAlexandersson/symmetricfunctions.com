@@ -57,7 +57,19 @@ class Page(HTMLParser):
         for anchor in (start, end):
             if anchor and anchor not in self.anchors:
                 raise ValueError(f"missing #{anchor}")
-        return "".join(self.parts[self.anchors[start]:self.anchors.get(end)])
+        text = "".join(self.parts[self.anchors[start]:self.anchors.get(end)])
+        # Join the braced parts of a responsive display. The empty group at
+        # the start of a continuation preserves binary operator spacing.
+        if r"\allowbreak" not in text:
+            return text
+
+        def join_display(match):
+            body = match[1]
+            if not (body.startswith("{") and body.endswith("}") and r"}\allowbreak{" in body):
+                return match[0]
+            return r"\[" + re.sub(r"\}\\allowbreak\{(?:\{\})?", "", body[1:-1]) + r"\]"
+
+        return re.sub(r"\\\[(.*?)\\\]", join_display, text)
 
 
 def match(pattern, text):

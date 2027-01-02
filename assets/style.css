@@ -650,6 +650,13 @@
     line-height: 1;
     border-collapse: collapse;
   }
+  /* The sidebar can leave less room on a small laptop than on a tablet. */
+  .array {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .array > span:has(.katex) { min-width: min-content; }
+
   .ytableau.inline { 
     display: inline-grid; 
     margin: 0.3em 0.5em; 
@@ -1931,3 +1938,13 @@
   }
 
 } /* End base */
+
+/* Keep each braced part of an optional-break display on one line.
+   KaTeX puts a top-level \allowbreak at the end of a .base span. */
+.katex-display > .katex > .katex-html:has(> .base:first-child > .allowbreak:last-child) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: safe center;
+  align-items: baseline;
+  row-gap: 0.4em;
+}

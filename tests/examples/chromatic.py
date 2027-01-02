@@ -82,8 +82,8 @@ def extract(chromatic, expansion, llt, bond, proof):
                   "values": {"M21": polynomial(a, "q"), "M12": polynomial(b, "q")}})
 
     model = all_colors.after("unicellularLLTPath011", "unicellularLLTLengthThree")
-    a, b = match(r"\\LLT_\{011\}\(\\xvec;q\)&=\\monomial_3\+"
-                 r"\(([^)]+)\)\\monomial_\{21\}\\\\&\\quad\+"
+    a, b = match(r"\\LLT_\{011\}\(\\xvec;q\)=\\monomial_3\+"
+                 r"\(([^)]+)\)\\monomial_\{21\}\+"
                  r"\(([^)]+)\)\\monomial_\{111\}\.", model)
     cases.append({"id": "all", "input": [0, 1, 1],
                   "values": {"m3": [1], "m21": polynomial(a, "q"), "m111": polynomial(b, "q")}})
@@ -102,7 +102,7 @@ def extract(chromatic, expansion, llt, bond, proof):
     require(text, r"m=78", r"(\Psi_{S_m}|_3)^2-(\Psi_{S_m}|_2)(\Psi_{S_m}|_4)",
             r"B_r=(-1)^rM_{S_r}", r"\schurS_{33}\)in",
             r"\frac{m^2(m-1)^2(m-2)(77-m)}{72}")
-    a, b = match(r"&(\d+)\\binomm3\^\{\\!2\}-(\d+)\\binomm2\\binomm4", text)
+    a, b = match(r"\\\[(\d+)\\binomm3\^\{\\!2\}-(\d+)\\binomm2\\binomm4", text)
     defect, = match(r"\\\]is\\\((-?\d+)\.\\\)", text)
     cases.append({"id": "star", "input": [78, 3],
                   "values": {"products": [int(a), int(b)], "s33": int(defect)}})

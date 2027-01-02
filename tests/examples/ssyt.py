@@ -23,8 +23,7 @@ def promotion(source):
     if ordered != sorted(content, reverse=True):
         raise ValueError("the Kostka index must be the sorted content")
     step = int(match(r"\\ell=(\d+)", text)[0])
-    text = text.replace(r"\\&\quad", "")
-    k = polynomial(match(r"K_\{\\lambda,\\gamma\^\+\}\(q\)&=([0-9+q^]+)", text)[0], "q")
+    k = polynomial(match(r"K_\{\\lambda,\\gamma\^\+\}\(q\)=([0-9+q^]+)", text)[0], "q")
     shift = int(match(r"\\\(d=(\d+)", text)[0])
     fixed = list(map(int, match(r"are\\\(\(([\d,]+)\)", text)[0].split(",")))
     return {"id": "promotion", "input": [shape, content, step],
@@ -46,8 +45,7 @@ def recurrence(source):
         parts = match(fr"S_{i}&=\\{{([\d,]+)\\}}", text)[0]
         rows.append([r, [list(map(int, p)) for p in parts.split(",")], count])
     require(text, r"K_{43,1^7}(q)=q^3B_1(q)-qB_2(q)")
-    expanded = text.replace(r"\\&\quad", "")
-    values = polynomial(match(r"&(q\^9[0-9+q^{}]+)\.", expanded)[0], "q")
+    values = polynomial(match(r"\\\[(q\^9[0-9+q^{}]+)\.", text)[0], "q")
     if sum(values) != counts[2]:
         raise ValueError("the hook count must equal the evaluation at one")
     return {"id": "recurrence", "input": [shape, size], "values": {"K": values, "rows": rows}}
@@ -102,7 +100,7 @@ def sieving(source):
     text = Page(source).after("cspStretchedProofFour", "cspStretchedProofRows")
     require(text, r"\lambda=(1,1)", r"\mu=\varnothing", "n=4", r"\pmod{q^4-1}")
     counts = [int(match(fr"a_{d}=(\d+)\.", text)[0]) for d in (1, 2, 4)]
-    row, = match(r"F_\{\(4,4\)\}\(q\)&\\equiv([\dq+^]+)\\\\", text)
+    row, = match(r"F_\{\(4,4\)\}\(q\)\\equiv([\dq+^]+)\\pmod", text)
     return {"id": "sieving", "input": [[1, 1], 4],
             "values": {"cycles": counts, "residues": polynomial(row, "q")}}
 
@@ -120,8 +118,7 @@ def extract(tableaux, problems, partitions, csp, kostka, swap_page, numerator_pa
 
     grid = Page(partitions).after("rectangularTableauGrid", "pPartitionPsiExp")
     height, width = map(int, match(r"Q=\\mathcalO\(\[(\d+)\]\\times\[(\d+)\]\)", grid))
-    grid = grid.replace(r"\\&\quad", "")
-    h = polynomial(match(r"h\^\*\(Q;t\)&=([0-9+t^]+)\.", grid)[0])
+    h = polynomial(match(r"h\^\*\(Q;t\)=([0-9+t^]+)\.", grid)[0])
     shape, shift = match(r"W_\{\(([\d,]+)\)\}\(t\)=t\^(\d+)h\^\*\(Q;t\)", grid)
     if list(map(int, shape.split(","))) != [width] * height:
         raise ValueError("tableau shape does not match the grid")

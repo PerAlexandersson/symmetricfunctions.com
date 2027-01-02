@@ -242,6 +242,26 @@ in [`POSETS.md`](POSETS.md).
   KaTeX defines some symbols as argument-taking macros that cannot be
   unbraced super- or subscripts.
 
+### Display width
+
+Write a short equation on one line. For a long sum or identity, put
+each part in braces and add `\allowbreak` where the equation may wrap.
+For example,
+
+```tex
+\[
+ {P_{n+1}(t)=(1+nt)P_n(t)}
+ \allowbreak{{}+t(1-t)P'_n(t).}
+\]
+```
+
+The empty group before the plus sign preserves its spacing. The stylesheet
+keeps as many parts together as fit in the reading column. Check the result
+at laptop and tablet widths first. Keep natural units together, even if a
+very narrow screen needs horizontal scrolling. Use `aligned` for systems,
+comparisons and derivations whose lines have distinct roles. Refer to a
+term by its meaning or its position in the sum.
+
 ## Computed examples
 
 Start with the exact displayed formula or table cell and give the example

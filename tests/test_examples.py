@@ -363,6 +363,18 @@ class ChromaticExamples(RelatedPages):
         ]:
             self.check_changed(page, token, replacement, field)
 
+    def test_optional_breaks(self):
+        # Moving a break leaves the coefficients unchanged, even if a
+        # macro argument ends the first part of the sum.
+        pages = self.pages.copy()
+        marker = r"}\allowbreak{"
+        pages[2] = pages[2].replace(r"\monomial_3+", r"\monomial_3" + marker + "{}+", 1)
+        self.assertNotEqual(pages, self.pages)
+        compare({"printed": chromatic.extract(*pages), "reviewed": self.fixture["cases"]},
+                self.fixture)
+        self.check_changed(2, r"(1+4q+q^2)\monomial_{111}", r"(1+5q+q^2)\monomial_{111}",
+                           "all.*m111")
+
     def test_ascent_and_factorial_conventions(self):
         path, triangle, llt, bond, proof = self.pages
         for token in [r"(4-r)t", r"[4]_t!", r"(0,1,2,1)"]:
