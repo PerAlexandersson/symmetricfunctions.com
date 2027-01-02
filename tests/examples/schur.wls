@@ -40,5 +40,30 @@ cases = Join[cases, {
       "values" -> <|"h" -> matrix[ToCompleteHBasis, CompleteHSymbol],
                     "e" -> matrix[ToElementaryEBasis, ElementaryESymbol]|>|>
 }];
+g[k_, m_] := ToSchurBasis[PetrieSymmetric[k, m]];
+coefficients[f_, basis_, n_] := Select[
+    {#, Coefficient[f, basis[#]]} & /@ Reverse[IntegerPartitions[n]], Last[#] != 0 &];
+modular[k_, lambda_] := ToSchurBasis[Expand[Det[Table[
+    If[j < i - lambda[[i]], 0, g[k, lambda[[i]] - i + j]],
+    {i, Length[lambda]}, {j, Length[lambda]}]]]];
+target = {2, 2, 2, 1};
+product = ToSchurBasis[Expand[g[3, 4] ToSchurBasis[PowerSumSymbol[{3}]]]];
+boundary = modular[5, {3, 2, 1}];
+If[Expand[boundary - SchurSymbol[{3, 2, 1}] +
+    ToSchurBasis[PowerSumSymbol[{5}] CompleteHSymbol[{1}]]] =!= 0, Exit[1]];
+mono = ToMonomialBasis[boundary];
+cases = Join[cases, {
+    <|"id" -> "petrie8", "input" -> {4, 8},
+      "values" -> <|"monomial" -> coefficients[PetrieSymmetric[4, 8], MonomialSymbol, 8],
+                    "schur" -> coefficients[g[4, 8], SchurSymbol, 8]|>|>,
+    <|"id" -> "power3", "input" -> {3, 4, 3, target},
+      "values" -> <|"schur" -> coefficients[g[3, 4], SchurSymbol, 4],
+                    "product" -> Coefficient[product, SchurSymbol[target]]|>|>,
+    <|"id" -> "boundary", "input" -> {5, {3, 2, 1}},
+      "values" -> <|"monomial" -> ({#, Coefficient[mono, MonomialSymbol[#]]} & /@
+                                   {{5, 1}, {6}})|>|>,
+    <|"id" -> "modular", "input" -> {4, {4, 4}},
+      "values" -> <|"schur" -> coefficients[modular[4, {4, 4}], SchurSymbol, 8]|>|>
+}];
 If[Export["wolfram.json", <|"version" -> $Version, "cases" -> cases|>, "RawJSON"] === $Failed, Exit[1]];
 Exit[0];

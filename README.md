@@ -80,8 +80,11 @@ python3 -B tests/check_examples.py --www "$WWW_DIR" --regenerate \
 ```
 
 Use `--suite schur` for the tableaux of shape $(4,2,1)$, the Heaton–Shankar
-normalization factors, the five specializations at $(4,4,1)$ and both
-degree-four Schur transition matrices. Use `--suite tableaux` for
+normalization factors, the five specializations at $(4,4,1)$, both
+degree-four Schur transition matrices and the Petrie examples. These check
+both expansions of $G(4,8)$, the coefficient of $s_{2221}$ in $G(3,4)p_3$
+and the modular Schur determinants for $(3,2,1)$ and $(4,4)$.
+Use `--suite tableaux` for
 promotion, evacuation and RSK. The `--suite deformations` option compares
 the same shape in the Hall–Littlewood, Jack and two Macdonald articles.
 It also distinguishes the two Hall–Littlewood normalizations at $(2,1)$

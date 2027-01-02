@@ -6,9 +6,13 @@
     "default": "schur421",
     "normalization": "standardSymmetricFunctions.htm#completeNormalizedInequality",
     "repeated": "standardSymmetricFunctions.htm#standardSpecialization441",
-    "degree4": "standardSymmetricFunctions.htm#standardTransitionFour"
+    "degree4": "standardSymmetricFunctions.htm#standardTransitionFour",
+    "petrie8": "petrie.htm#petrieInSchur",
+    "power3": "petrie.htm#petriePowerSumExample",
+    "boundary": "petrie.htm#petrieModularBoundary",
+    "modular": "petrie.htm#petrieModularBoundary"
   },
-  "normalization": "English tableaux. Shape and weight in that order. Kostka entries for shape and transpose. Hall products in the order h/shape, e/transpose, e/shape. Determinant indices -1 and 0 represent zero and one. Complete functions at three ones for the inequality. The repeated-part values are m,f,p,h,e at four ones. Degree-four rows expand Schur functions in h and e, with the same index order on both axes.",
+  "normalization": "English tableaux. Shape and weight in that order. Kostka entries for shape and transpose. Hall products in the order h/shape, e/transpose, e/shape. Determinant indices -1 and 0 represent zero and one. Complete functions at three ones for the inequality. The repeated-part values are m,f,p,h,e at four ones. Degree-four rows expand Schur functions in h and e, with the same index order on both axes. Petrie expansions list all nonzero terms as [partition, coefficient] pairs in increasing lexicographic order, in the stable bases. The product records only the indicated Schur coefficient. The boundary case records the two stated monomial coefficients.",
   "variables": [
     "x1",
     "x2",
@@ -16,7 +20,7 @@
     "x4"
   ],
   "provenance": {
-    "site": "77a3420a716c1ce80c60ad2434ed0cda2af24f87",
+    "site": "4c7dd6bddd6ec74fa0290500d09e99888f2c1835",
     "rust": "b98d3338246a3e3d9c13ef1585700f302da110eb",
     "packages": "9091b5e3aaf31ce0255c24ecf74cad30d4c1e940",
     "cargo": "cargo 1.99.0 (5f94df478 2026-08-27)",
@@ -134,9 +138,75 @@
           [1, 0, 0, 0, 0]
         ]
       }
+    },
+    {
+      "id": "petrie8",
+      "input": [4, 8],
+      "values": {
+        "monomial": [
+          [[1, 1, 1, 1, 1, 1, 1, 1], 1],
+          [[2, 1, 1, 1, 1, 1, 1], 1],
+          [[2, 2, 1, 1, 1, 1], 1],
+          [[2, 2, 2, 1, 1], 1],
+          [[2, 2, 2, 2], 1],
+          [[3, 1, 1, 1, 1, 1], 1],
+          [[3, 2, 1, 1, 1], 1],
+          [[3, 2, 2, 1], 1],
+          [[3, 3, 1, 1], 1],
+          [[3, 3, 2], 1]
+        ],
+        "schur": [
+          [[1, 1, 1, 1, 1, 1, 1, 1], 1],
+          [[2, 1, 1, 1, 1, 1, 1], -1],
+          [[2, 2, 2, 2], 1],
+          [[3, 1, 1, 1, 1, 1], 1],
+          [[3, 2, 2, 1], -1],
+          [[3, 3, 2], 1]
+        ]
+      }
+    },
+    {
+      "id": "power3",
+      "input": [3, 4, 3, [2, 2, 2, 1]],
+      "values": {
+        "schur": [
+          [[1, 1, 1, 1], -1],
+          [[2, 2], 1]
+        ],
+        "product": -2
+      }
+    },
+    {
+      "id": "boundary",
+      "input": [5, [3, 2, 1]],
+      "values": {
+        "monomial": [
+          [[5, 1], -1],
+          [[6], -1]
+        ]
+      }
+    },
+    {
+      "id": "modular",
+      "input": [4, [4, 4]],
+      "values": {
+        "schur": [
+          [[1, 1, 1, 1, 1, 1, 1, 1], 1],
+          [[2, 1, 1, 1, 1, 1, 1], -1],
+          [[2, 2, 2, 2], 2],
+          [[3, 2, 2, 1], -1],
+          [[3, 3, 2], 1],
+          [[4, 2, 1, 1], 1],
+          [[4, 3, 1], -1],
+          [[4, 4], 1],
+          [[5, 1, 1, 1], -1],
+          [[6, 1, 1], 1]
+        ]
+      }
     }
   ],
   "related": [
-    "standardSymmetricFunctions.htm"
+    "standardSymmetricFunctions.htm",
+    "petrie.htm"
   ]
 }

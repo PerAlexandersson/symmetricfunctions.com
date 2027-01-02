@@ -1,7 +1,15 @@
-//! The shared shape example in the Schur and classical-basis articles.
+//! Schur, classical basis and Petrie examples.
 use serde_json::json;
 use sym_poly_core::{Partition, Tableau};
-use sym_poly_sym::{kostka::kostka_coefficient, SymmetricFunction as Sym};
+use sym_poly_sym::{
+    kostka::kostka_coefficient, petrie_symmetric_function, SymmetricFunction as Sym,
+};
+
+fn coefficients(f: &Sym<i64>) -> Vec<(&[u32], i64)> {
+    let mut terms: Vec<_> = f.terms().iter().map(|(p, &c)| (p.parts(), c)).collect();
+    terms.sort_unstable();
+    terms
+}
 
 fn main() {
     let shape = Partition::new(vec![4, 2, 1]);
@@ -71,6 +79,20 @@ fn main() {
             })
             .collect::<Vec<_>>()
     };
+    let g = |k, m| petrie_symmetric_function::<i64>(k, m).to_schur_basis();
+    let eight = petrie_symmetric_function::<i64>(4, 8);
+    let p3 = Sym::<i64>::power_sum(Partition::new(vec![3])).to_schur_basis();
+    let target = Partition::new(vec![2, 2, 2, 1]);
+    let modular = g(4, 4).multiply(&g(4, 4)) - g(4, 5).multiply(&g(4, 3));
+    let boundary = g(5, 3).multiply(&(g(5, 2).multiply(&g(5, 1)) - g(5, 3)))
+        - g(5, 4).multiply(&g(5, 1)).multiply(&g(5, 1))
+        + g(5, 5).multiply(&g(5, 1));
+    let p5 = Sym::<i64>::power_sum(Partition::new(vec![5])).to_schur_basis();
+    assert_eq!(
+        boundary,
+        Sym::schur(Partition::new(vec![3, 2, 1])) - p5.multiply(&g(5, 1))
+    );
+    let mono = boundary.to_monomial_basis();
     println!(
         "{}",
         json!([{
@@ -87,6 +109,18 @@ fn main() {
             "id": "degree4", "input": parts.iter().map(Partition::parts).collect::<Vec<_>>(),
             "values": {"h": matrix(Sym::to_complete_homogeneous_basis),
                        "e": matrix(Sym::to_elementary_basis)}
+        }, {
+            "id": "petrie8", "input": [4,8],
+            "values": {"monomial": coefficients(&eight), "schur": coefficients(&eight.to_schur_basis())}
+        }, {
+            "id": "power3", "input": [3,4,3,target.parts()],
+            "values": {"schur": coefficients(&g(3,4)), "product": g(3,4).multiply(&p3).coefficient(&target)}
+        }, {
+            "id": "boundary", "input": [5,[3,2,1]],
+            "values": {"monomial": coefficients(&mono).into_iter()
+                       .filter(|(p, _)| *p == [6] || *p == [5,1]).collect::<Vec<_>>()}
+        }, {
+            "id": "modular", "input": [4,[4,4]], "values": {"schur": coefficients(&modular)}
         }])
     );
 }

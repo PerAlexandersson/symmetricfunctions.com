@@ -91,13 +91,33 @@ class SchurExample(unittest.TestCase):
         cls.fixture = parse((EXAMPLES / "schur.json").read_text())
         cls.page = (site / cls.fixture["page"]).read_text()
         cls.other = (site / cls.fixture["related"][0]).read_text()
+        cls.petrie = (site / cls.fixture["related"][1]).read_text()
+
+    def test_petrie_coefficients(self):
+        for old, new, detail in [
+                (r"+\monomial_{2111111}", "", "petrie8.*monomial"),
+                (r"\powerSum_3=-2", r"\powerSum_3=2", "power3.*product"),
+                (r"[\schurS_{2221}]", r"[\schurS_{322}]", "power3.*input"),
+                (r"have coefficient \(-1.", r"have coefficient \(1.", "boundary.*values.monomial"),
+                (r"2\schurS_{2222}", r"3\schurS_{2222}", "modular.*schur")]:
+            with self.subTest(old=old):
+                wrong = self.petrie.replace(old, new, 1)
+                self.assertNotEqual(wrong, self.petrie)
+                rows = schur.extract(self.page, self.other, wrong)
+                with self.assertRaisesRegex(ValueError, detail):
+                    compare({"printed": rows, "reviewed": self.fixture["cases"]}, self.fixture)
+
+    def test_petrie_invalid_terms(self):
+        for term in [r"+\schurS_{332}", r"-\schurS_{332}", r"+x", r"\schurS_{44}"]:
+            with self.subTest(term=term), self.assertRaises(ValueError):
+                schur.coefficients(r"\schurS_{332}" + term, "schurS")
 
     def test_conjugate_one_index(self):
         wrong = self.other.replace(r"\elementaryE_{322},\schurS_{3211}",
                                    r"\elementaryE_{322},\schurS_{421}", 1)
         self.assertNotEqual(wrong, self.other)
         with self.assertRaises(ValueError):
-            schur.extract(self.page, wrong)
+            schur.extract(self.page, wrong, self.petrie)
 
     def test_standard_specializations_and_transitions(self):
         for old, new, detail in [
@@ -108,7 +128,7 @@ class SchurExample(unittest.TestCase):
             with self.subTest(old=old):
                 wrong = self.other.replace(old, new, 1)
                 self.assertNotEqual(wrong, self.other)
-                rows = schur.extract(self.page, wrong)
+                rows = schur.extract(self.page, wrong, self.petrie)
                 with self.assertRaisesRegex(ValueError, detail):
                     compare({"printed": rows, "reviewed": self.fixture["cases"]}, self.fixture)
 
@@ -116,7 +136,7 @@ class SchurExample(unittest.TestCase):
         prefix, section = self.page.split('id="schur421"', 1)
         wrong = section.replace("$1 $", "$2 $", 1)
         self.assertNotEqual(wrong, section)
-        rows = schur.extract(prefix + 'id="schur421"' + wrong, self.other)
+        rows = schur.extract(prefix + 'id="schur421"' + wrong, self.other, self.petrie)
         with self.assertRaisesRegex(ValueError, "tableaux"):
             compare({"printed": rows, "reviewed": self.fixture["cases"]}, self.fixture)
 
@@ -125,7 +145,7 @@ class SchurExample(unittest.TestCase):
         wrong = section.replace(r"\elementaryE_6", r"\elementaryE_5", 1)
         self.assertNotEqual(wrong, section)
         with self.assertRaisesRegex(ValueError, "different indices"):
-            schur.extract(prefix + 'id="schur421Determinants"' + wrong, self.other)
+            schur.extract(prefix + 'id="schur421Determinants"' + wrong, self.other, self.petrie)
 
 
 class TableauExamples(unittest.TestCase):

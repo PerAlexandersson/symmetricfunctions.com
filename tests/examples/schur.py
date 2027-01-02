@@ -1,4 +1,4 @@
-"""Read the paired shapes, tableaux and basis coefficients from two pages."""
+"""Read the paired shapes, tableaux and basis coefficients from the rendered pages."""
 
 
 import re
@@ -48,7 +48,51 @@ def specializations(page):
     return {"id": "repeated", "input": [shape, size], "values": {"specializations": values}}
 
 
-def extract(source, standard):
+def coefficients(text, symbol):
+    """Read an entire signed expansion with single-digit partition parts."""
+    values = {}
+    term = re.compile(r"([+-]?)(\d*)\\" + symbol + r"_\{([1-9]+)\}")
+    pos = 0
+    while pos < len(text):
+        hit = term.match(text, pos)
+        if not hit or (pos and not hit[1]) or hit[3] in values:
+            raise ValueError(f"invalid or repeated {symbol} term at {text[pos:]}")
+        values[hit[3]] = int(hit[2] or 1) * (-1 if hit[1] == "-" else 1)
+        pos = hit.end()
+    return [[list(map(int, key)), values[key]] for key in sorted(values)]
+
+
+def petrie_cases(page):
+    straight = page.after("petrieInSchur", "petrieNabla")
+    sums = re.findall(r"\\\[G\(4,8\)=(.*?)\.\\\]", straight)
+    if len(sums) != 2:
+        raise ValueError("expected both expansions of G(4,8)")
+    product = page.after("petriePowerSumExample", "petrieHopf")
+    terms, target, n, value = match(
+        r"G\(3,4\)=(.*?),\\qquad\[\\schurS_\{([1-9]+)\}\]\\,"
+        r"G\(3,4\)\\powerSum_(\d+)=(-?\d+)\.", product)
+    modular = page.after("petrieModularBoundary", "modularSchurCharacters")
+    match(r"\\lambda=\(3,2,1\).*?k=5\..*?G\(5,\\lambda\)&=\\det\\begin\{pmatrix\}"
+          r"\\completeH_3&\\completeH_4&\\completeH_5-\\powerSum_5\\\\"
+          r"\\completeH_1&\\completeH_2&\\completeH_3\\\\0&1&\\completeH_1"
+          r"\\end\{pmatrix\}\\\\&=\\schurS_\{321\}-\\powerSum_5\\completeH_1\.", modular)
+    negative = int(match(r"\\monomial_6\\\)and\\\(\\monomial_\{51\}\\\)"
+                         r"havecoefficient\\\((-?\d+)\.", modular)[0])
+    expansion = match(r"G\(4,\(4,4\)\)&=G\(4,4\)\^2-G\(4,5\)G\(4,3\)\\\\&="
+                      r"(.*?)\.\\end\{aligned\}", modular)[0]
+    return [
+        {"id": "petrie8", "input": [4, 8],
+         "values": {"monomial": coefficients(sums[0], "monomial"),
+                    "schur": coefficients(sums[1], "schurS")}},
+        {"id": "power3", "input": [3, 4, int(n), list(map(int, target))],
+         "values": {"schur": coefficients(terms, "schurS"), "product": int(value)}},
+        {"id": "boundary", "input": [5, [3, 2, 1]], "values": {"monomial": [[[5, 1], negative], [[6], negative]]}},
+        {"id": "modular", "input": [4, [4, 4]],
+         "values": {"schur": coefficients(expansion.replace(r"\\&\quad", ""), "schurS")}},
+    ]
+
+
+def extract(source, standard, petrie):
     page = Page(source)
     intro = page.after("schur421", "schur421Determinants")
     formulas = page.after("schur421Determinants", "schurSpecializations")
@@ -87,4 +131,4 @@ def extract(source, standard):
                         "kostka": kostka, "hall": hall, "indices": matrix}},
             {"id": "normalization", "input": [[4, 4], [5, 2, 1], 3],
              "values": {"denominators": list(map(int, denominators))}},
-            specializations(bases), degree_four(bases)]
+            specializations(bases), degree_four(bases), *petrie_cases(Page(petrie, None))]
