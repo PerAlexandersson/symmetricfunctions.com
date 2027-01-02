@@ -11,7 +11,7 @@ local M = {}
 
 local GRAPH_HTML = "polynomial-relations.htm"
 local GRAPH_JSON = "polynomial-relations.json"
-local GRAPH_JS = "relation-graph.js?v=13"
+local GRAPH_JS = "relation-graph.js?v=14"
 
 local relation_is_visible = relation_registry.is_visible
 local family_href = relation_registry.family_href

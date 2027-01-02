@@ -53,7 +53,7 @@ local SEARCH_BOX_HTML = [[
 <link href="./_pagefind/pagefind-ui.css" rel="stylesheet">
 <div id="search"></div>
 <script src="./_pagefind/pagefind-ui.js"></script>
-<script src="./search.js?v=20261028-math"></script>]]
+<script src="./search.js?v=20270102-definitions"></script>]]
 
 
 -- ========== UTILITY FUNCTIONS ==========

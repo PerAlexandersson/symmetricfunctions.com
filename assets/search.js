@@ -22,11 +22,11 @@
   function typeset(tex) {
     if (!window.katex) return null;
     try {
-      return window.katex.renderToString(decodeEntities(tex), {
+      return window.katex.renderToString(decodeEntities(tex), Object.assign({}, window.KATEX_OPTIONS, {
         throwOnError: false,
         displayMode: false,
         macros: Object.assign({}, window.KATEX_MACROS || {})
-      });
+      }));
     } catch (e) {
       return null;
     }
@@ -109,15 +109,14 @@
     root.querySelectorAll('.pagefind-ui__result-title').forEach(function (el) {
       if (el.querySelector('.katex') || el.textContent.indexOf('\\') < 0) return;
       try {
-        renderMathInElement(el, {
+        renderMathInElement(el, Object.assign({}, window.KATEX_OPTIONS, {
           delimiters: [
             { left: '\\(', right: '\\)', display: false },
             { left: '\\[', right: '\\]', display: false }
           ],
           output: 'html',
-          throwOnError: false,
-          macros: window.KATEX_MACROS || {}
-        });
+          throwOnError: false
+        }));
       } catch (e) {}
     });
   }

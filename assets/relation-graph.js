@@ -114,7 +114,7 @@
   function typeset(node) {
     if (typeof renderMathInElement !== 'function') return;
     try {
-      renderMathInElement(node, {
+      renderMathInElement(node, Object.assign({}, window.KATEX_OPTIONS, {
         delimiters: [
           { left: '$$', right: '$$', display: true },
           { left: '\\[', right: '\\]', display: true },
@@ -122,9 +122,8 @@
           { left: '\\(', right: '\\)', display: false }
         ],
         output: 'html',
-        throwOnError: false,
-        macros: window.KATEX_MACROS || {}
-      });
+        throwOnError: false
+      }));
     } catch (error) {
       console.warn('KaTeX render failed for relation graph labels:', error);
     }

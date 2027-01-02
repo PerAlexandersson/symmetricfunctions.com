@@ -35,8 +35,7 @@ if (katex.version !== expectedVersion) {
 const splitAtDelimiters = (await import(pathToFileURL(
   path.join(katexDir, 'contrib', 'auto-render', 'splitAtDelimiters.js')).href)).default;
 
-// Evaluate tex-init.js exactly as the browser does: it assigns
-// window.KATEX_MACROS.
+// Load the same macros and rendering options as the browser.
 const sandbox = { window: {} };
 vm.runInNewContext(fs.readFileSync(texInitPath, 'utf8'), sandbox, { filename: texInitPath });
 const siteMacros = sandbox.window.KATEX_MACROS;
@@ -73,7 +72,9 @@ function describe(e, tex) {
 
 function parseError(tex, displayMode, macros) {
   try {
-    katex.renderToString(tex, { displayMode, output: 'html', throwOnError: true, macros });
+    katex.renderToString(tex, {
+      ...sandbox.window.KATEX_OPTIONS, displayMode, output: 'html', throwOnError: true, macros
+    });
     return null;
   } catch (e) {
     return describe(e, tex);

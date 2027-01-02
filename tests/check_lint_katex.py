@@ -123,6 +123,28 @@ class LintKatexTests(unittest.TestCase):
         self.assertGreaterEqual(report["macro_count"], 180)
         self.assertNotIn("undefinedIn", result.stderr)
 
+    def test_math_definitions_preserve_typefaces(self):
+        script = r"""
+const assert = require('node:assert/strict');
+const katex = require(process.argv[1]);
+global.window = {};
+require(process.argv[2]);
+const options = window.KATEX_OPTIONS;
+const render = tex => katex.renderToString(tex, {...options, output: 'html'});
+for (const symbol of ['n', 'N_D^-(v)', '\\mathcal{P}', '\\mathbf{a}']) {
+    const marked = render('\\defin{' + symbol + '}');
+    assert.ok(marked.includes('class="enclosing math-defin"'));
+    assert.equal(marked, render('\\htmlClass{math-defin}{' + symbol + '}'));
+}
+assert.equal(options.trust({command: '\\htmlClass', class: 'other'}), false);
+assert.equal(options.trust({command: '\\htmlStyle', style: 'font-weight:bold'}), false);
+"""
+        package = os.path.abspath(KATEX_DIR)
+        if not os.path.isfile(os.path.join(package, "dist", "katex.js")):
+            package = os.path.join(package, "node_modules", "katex")
+        subprocess.run([os.environ.get("NODE", "node"), "-e", script, package, TEX_INIT],
+                       check=True, cwd=self.tmp)
+
     def test_malformed_formulas_fail_with_location_formula_and_message(self):
         self.write("bad.tex", "Undefined: \\(\\notAMacro x\\).\n", self.src)
         bad = self.write("bad.htm", BAD)

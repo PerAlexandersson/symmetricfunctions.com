@@ -13,7 +13,7 @@ window.KATEX_MACROS = {
         "\\rskDualArrow": "{\\;\\xrightarrow{\\scriptstyle{RSK'}}\\;}",
         "\\rskbArrow": "{\\;\\xrightarrow{\\scriptstyle{bRSK}}\\;}",
         "\\rskbDualArrow": "{\\;\\xrightarrow{\\scriptstyle{bRSK'}}\\;}",
-        "\\defin": "{\\boldsymbol{#1}}",
+        "\\defin": "\\htmlClass{math-defin}{#1}",
         "\\revCompl": "{\\mathrm{RC}}",
         "\\promotion": "{\\partial}",
         "\\evac": "{\\epsilon}",
@@ -190,4 +190,14 @@ window.KATEX_MACROS = {
         "\\yqSchur": "{\\mathcal{YS}}",
         "\\zonal": "{\\mathrm{Z}}"
 };
-    
+
+// Only \defin's fixed class is needed to apply the theme color in math.
+window.KATEX_OPTIONS = {
+  macros: window.KATEX_MACROS,
+  trust: function (context) {
+    return context.command === '\\htmlClass' && context.class === 'math-defin';
+  },
+  strict: function (code) {
+    return code === 'htmlExtension' ? 'ignore' : 'warn';
+  }
+};

@@ -115,7 +115,7 @@ formalization and its assumptions when shortening an argument.
 
 | Macro | Purpose |
 |-------|---------|
-| `\defin{term}` | Mark a term being defined (renders styled) |
+| `\defin{term}` | In prose, defined words are bold and blue. In math, defined symbols are blue and retain their original typeface and weight. |
 | `\name{Full Name}` | Mathematician name (auto-links to Google Scholar) |
 | `\cite{Key}` | Bibliography citation (looks up in bibliography.bib) |
 | `\hyperref[label]{text}` | Cross-page link (resolves via site-labels.json) |

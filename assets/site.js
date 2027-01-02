@@ -16,12 +16,11 @@
     return Promise.reject(new Error('Clipboard API unavailable'));
   }
 
-  // KaTeX initialization (macros expected from katex-macros.js in window.KATEX_MACROS)
+  // KaTeX initialization with the shared options from tex-init.js.
   function initKatex() {
     if (typeof renderMathInElement !== 'function') return;
-    var macros = window.KATEX_MACROS || {};
     try {
-      renderMathInElement(document.body, {
+      renderMathInElement(document.body, Object.assign({}, window.KATEX_OPTIONS, {
         delimiters: [
           {left: "$$", right: "$$", display: true},
           {left: "\\[", right: "\\]", display: true},
@@ -29,9 +28,8 @@
           {left: "\\(", right: "\\)", display: false}
         ],
         output: "html",
-        throwOnError: false,
-        macros: macros
-      });
+        throwOnError: false
+      }));
     } catch (e) {
       // Fail gracefully in older browsers
       console.warn('KaTeX render failed:', e);
