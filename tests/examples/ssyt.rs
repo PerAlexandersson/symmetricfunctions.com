@@ -2,7 +2,7 @@
 use serde_json::{json, Value};
 use sym_poly_core::{
     crystal::{bender_knuth_involution, tableau_as_skew},
-    Partition, Tableau,
+    Partition, SkewTableau, Tableau,
 };
 use sym_poly_multipoly::flagged_skew_tableaux;
 use sym_poly_sym::hall_littlewood::kostka_foulkes_polynomial;
@@ -127,6 +127,78 @@ fn recurrence() -> Value {
            "values":{"K":rhs,"rows":rows}})
 }
 
+fn fillings(outer: &[u32], inner: &[u32], content: &[u32]) -> Vec<Vec<Vec<u32>>> {
+    let flags = vec![content.len() as u32; outer.len()];
+    let mut rows = Vec::new();
+    for tableau in flagged_skew_tableaux(outer, inner, &flags) {
+        let mut weight = vec![0; content.len()];
+        for &entry in tableau.rows().iter().flatten() {
+            weight[entry as usize - 1] += 1;
+        }
+        if weight == content {
+            rows.push(tableau.rows().to_vec());
+        }
+    }
+    rows.sort();
+    rows
+}
+
+fn swaps(id: &str, outer: &[u32], inner: &[u32], content: &[u32]) -> Value {
+    let rows = fillings(outer, inner, content);
+    json!({"id":id, "input":[outer,inner,content], "values":{"tableaux":rows}})
+}
+
+fn stretched_kostka() -> Value {
+    let mut counts = vec![1];
+    for k in 1..=4 {
+        let shape = Partition::new(vec![2 * k; 3]);
+        let weight = Partition::new(vec![k; 6]);
+        counts.push(sym_poly_sym::kostka::kostka_coefficient(&shape, &weight));
+    }
+    let h = numerator(counts.clone());
+    // Add GT patterns by taking the multiset union in each row.
+    let ones = fillings(&[2; 3], &[], &[1; 6]);
+    let mut twos = fillings(&[4; 3], &[], &[2; 6]);
+    for (i, a) in ones.iter().enumerate() {
+        for b in &ones[i..] {
+            let sum: Vec<_> = a
+                .iter()
+                .zip(b)
+                .map(|(x, y)| {
+                    let mut row = x.clone();
+                    row.extend(y);
+                    row.sort();
+                    row
+                })
+                .collect();
+            twos.retain(|t| t != &sum);
+        }
+    }
+    json!({"id":"hstar","input":[[2,2,2],[1,1,1,1,1,1]],
+           "values":{"counts":counts,"h":h,"ones":ones,"exceptions":twos}})
+}
+
+fn sieving() -> Value {
+    let mut cycles = vec![];
+    let mut residues = vec![];
+    for d in [1, 2, 4] {
+        let (outer, inner) = if d == 4 {
+            (vec![4, 4], vec![])
+        } else {
+            (vec![2 * d, d], vec![d])
+        };
+        residues = vec![0; d as usize];
+        let shape = Partition::new(outer);
+        let hole = Partition::new(inner);
+        for t in SkewTableau::standard_tableaux_iter(&shape, &hole) {
+            let major = t.descent_set().iter().sum::<u32>();
+            residues[(major % d) as usize] += 1;
+        }
+        cycles.push(residues[(1 % d) as usize]);
+    }
+    json!({"id":"sieving","input":[[1,1],4],"values":{"cycles":cycles,"residues":residues}})
+}
+
 fn main() {
     // Stretch zero gives the empty filling. The displayed polynomial
     // has degree four. Keep a sixth value as an independent check.
@@ -147,6 +219,11 @@ fn main() {
             rectangle(&[4,4,4]),
             promotion(),
             recurrence(),
+            swaps("straightSwap", &[2,2,1], &[], &[1,1,2,1]),
+            swaps("skewSwap", &[3,3,2], &[2], &[2,3,1]),
+            swaps("sortedSwap", &[3,3,2], &[2], &[3,2,1]),
+            stretched_kostka(),
+            sieving(),
             alphabet("32", &[3,2], &[]),
             alphabet("skew", &[5,3], &[2]),
             {"id":"stretch","input":[[3,2],[1],3],"values":{"counts":v,"h":h}},

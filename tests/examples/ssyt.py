@@ -53,7 +53,61 @@ def recurrence(source):
     return {"id": "recurrence", "input": [shape, size], "values": {"K": values, "rows": rows}}
 
 
-def extract(tableaux, problems, partitions, csp, kostka):
+def swaps(source):
+    text = Page(source).after("ssytSwapContent", "ssytSwapMatrices")
+    require(text, r"\lambda=(2,2,1)", r"\mu=(1,1,2,1)", "(3,3,2)/(2)", "(2,3,1)", "(3,2,1)")
+    section = source.split('id="ssytSwapContent"', 1)[1].split('id="ssytSwapMatrices"', 1)[0]
+    grids = Page(section, "ytableau").tables
+    if len(grids) != 6:
+        raise ValueError("expected three pairs of tableaux")
+    cases = []
+    for i, (name, outer, inner, weight) in enumerate([
+        ("straightSwap", [2, 2, 1], [], [1, 1, 2, 1]),
+        ("skewSwap", [3, 3, 2], [2], [2, 3, 1]),
+        ("sortedSwap", [3, 3, 2], [2], [3, 2, 1]),
+    ]):
+        pair = []
+        for grid in grids[2*i:2*i+2]:
+            rows = []
+            if sorted(grid) != [1, 2, 3]:
+                raise ValueError("unexpected rows in the swap example")
+            for j, width in enumerate(outer):
+                start = inner[j] if j < len(inner) else 0
+                row = grid[j+1]
+                if sorted(row) != list(range(start+1, width+1)):
+                    raise ValueError("unexpected skew shape in the swap example")
+                rows.append([int(row[c]) for c in sorted(row)])
+            pair.append(rows)
+        cases.append({"id": name, "input": [outer, inner, weight],
+                      "values": {"tableaux": sorted(pair)}})
+    return cases
+
+
+def stretched_kostka(source):
+    text = Page(source).after("hstarFlaggedKostkaExample", "hstarFlaggedKostkaLean")
+    require(text, r"\lambda=(2,2,2)", r"\mu=\emptyset", r"\nu=(1,1,1,1,1,1)",
+            r"f(k)=\binom{k+4}{4}+\binom{k+2}{4}", "d=4")
+    counts, = match(r"f\(0\),\\dotsc,f\(4\)=([\d,]+)\.\\\)", text)
+    h, = match(r"h\^\*\(t\)=([\dt+^]+)\.\\\)", text)
+    section = source.split('id="hstarFlaggedKostkaExample"', 1)[1].split('id="hstarFlaggedKostkaLean"', 1)[0]
+    pairs = re.findall(r"\((\d{3}),(\d{3})\)", text)
+    ones = [[[int(a), int(b)] for a, b in zip(left, right)] for left, right in pairs]
+    exceptions = [numeric_rows(grid) for grid in Page(section, "ytableau").tables]
+    return {"id": "hstar", "input": [[2, 2, 2], [1]*6],
+            "values": {"counts": list(map(int, counts.split(","))), "h": polynomial(h),
+                       "ones": ones, "exceptions": exceptions}}
+
+
+def sieving(source):
+    text = Page(source).after("cspStretchedProofFour", "cspStretchedProofRows")
+    require(text, r"\lambda=(1,1)", r"\mu=\varnothing", "n=4", r"\pmod{q^4-1}")
+    counts = [int(match(fr"a_{d}=(\d+)\.", text)[0]) for d in (1, 2, 4)]
+    row, = match(r"F_\{\(4,4\)\}\(q\)&\\equiv([\dq+^]+)\\\\", text)
+    return {"id": "sieving", "input": [[1, 1], 4],
+            "values": {"cycles": counts, "residues": polynomial(row, "q")}}
+
+
+def extract(tableaux, problems, partitions, csp, kostka, swap_page, numerator_page, stretched):
     page = Page(tableaux)
     straight = page.after("sytDescentRealRooted", "skewAlphabetZeros")
     cases = [recurrence(kostka)]
@@ -76,6 +130,9 @@ def extract(tableaux, problems, partitions, csp, kostka):
     cases.append({"id": "rectangle", "input": [[width] * height, []],
                   "values": {"h": h, "W": [0] * int(shift) + h}})
     cases.append(promotion(csp))
+    cases.extend(swaps(swap_page))
+    cases.append(stretched_kostka(numerator_page))
+    cases.append(sieving(stretched))
 
     skew = page.after("skewAlphabetZeros", "twoRowSkewNonrealZeros")
     require(skew, r"F(r)=\schurS_{(5,3)/(2)}(1^r)", r"(1-z)^7",

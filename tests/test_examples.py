@@ -236,7 +236,14 @@ class TableauSeries(unittest.TestCase):
                             (4, r"r_i=\lambda_i", r"r_i=\lambda_1"),
                             (4, r"i\le\ell(\lambda)", r"i\le\mu_1"),
                             (4, "6,51,42,33", "6,51,42,32"),
-                            (4, "20-6=14", "20-7=13")]:
+                            (4, "20-6=14", "20-7=13"),
+                            (5, "grid-column: 3\">$2$", "grid-column: 3\">$3$"),
+                            (7, "6+2q+4q^2+2q^3", "6+3q+3q^2+2q^3"),
+                            (7, "a_2=2.", "a_2=3."),
+                            (6, "grid-column: 4\">$4$", "grid-column: 4\">$3$"),
+                            (6, "(135,246)", "(136,245)"),
+                            (6, "1,5,16,40,85", "1,5,16,41,85"),
+                            (6, "h^*(t)=1+t^2", "h^*(t)=1+2t^2")]:
             with self.subTest(page=i, term=old):
                 changed = pages.copy()
                 self.assertIn(old, changed[i])
@@ -357,10 +364,19 @@ class ChromaticExamples(RelatedPages):
             self.check_changed(page, token, replacement, field)
 
     def test_ascent_and_factorial_conventions(self):
-        path, triangle, llt, bond = self.pages
+        path, triangle, llt, bond, proof = self.pages
         for token in [r"(4-r)t", r"[4]_t!", r"(0,1,2,1)"]:
             with self.subTest(token=token), self.assertRaises(ValueError):
-                chromatic.extract(path, triangle.replace(token, ""), llt, bond)
+                chromatic.extract(path, triangle.replace(token, ""), llt, bond, proof)
+
+    def test_path_specialization(self):
+        for old, new in [(r"\frac32=3", r"\frac32=4"),
+                         (r"3\elementaryE_3", r"2\elementaryE_3"),
+                         (r"+\elementaryE_{21}", r"+2\elementaryE_{21}")]:
+            changed = self.pages[-1].replace(old, new)
+            self.assertNotEqual(changed, self.pages[-1])
+            with self.subTest(old=old), self.assertRaisesRegex(ValueError, "path expansion"):
+                chromatic.extract(*self.pages[:-1], changed)
 
 
 class BoundaryExamples(RelatedPages):
@@ -396,6 +412,8 @@ class ProofExamples(RelatedPages):
             (0, "3t-4", "3t-3", "balanced.*delta"),
             (1, r"\frac1{4900}", r"\frac1{4901}", "rook.*cov"),
             (2, "6t+6t^2", "6t+7t^2", "triangle.*coefficients"),
+            (5, "24q+12q^2", "24q+6q^2", "arrays.*marked"),
+            (4, "7t^2+2t^3", "8t^2+2t^3", "signed.*coefficients"),
             (3, r"-8\forgotten", r"+8\forgotten", "stars.*double"),
         ]:
             self.check_changed(page, token, replacement, field)
@@ -473,6 +491,8 @@ class NonsymmetricExamples(unittest.TestCase):
             (2, r"x_1^2x_2^2x_3+x_1^2x_2^3", r"x_1^2x_2^2x_3+x_1^3x_2^2"),
             (7, r"5+6\beta+2\beta^2", r"5+7\beta+2\beta^2"),
             (7, r"F_{\cap}&amp;=2+\beta", r"F_{\cap}&amp;=2+2\beta"),
+            (8, r"\key_{3412}", r"\key_{4312}"),
+            (8, "-1-1=-2", "-1+1=0"),
             (6, "3+4-2=5", "3+4-1=6"),
             (3, r"\sigma=(3,1,2)", r"\sigma=(2,1,3)"),
             (3, r"\slideF_{201}", r"\slideF_{210}"),

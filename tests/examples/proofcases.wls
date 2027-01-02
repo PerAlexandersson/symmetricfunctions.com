@@ -64,5 +64,16 @@ star[n_,power_] := Module[{poly,converted},
     Coefficient[converted,ForgottenSymbol[#]]& /@ IntegerPartitions[2 power]
 ];
 add["stars",{3,4},<|"single" -> star[3,1],"double" -> star[4,2]|>];
+(* Sum vertex signs over independent sets in the seven-vertex path. *)
+sets = GraphIndependetSets[PathGraph[Range[7]]];
+signed = Total[If[MemberQ[#,4],-1,1] t^Length[#]& /@ sets];
+add["signed",{7,4},<|"coefficients" -> CoefficientList[signed,t]|>];
+(* Enumerate all row supports of size at most two and count possible marks. *)
+rows = Select[Tuples[{0,1},3],Total[#] <= 2 &];
+arrays[n_] := Select[Tuples[rows,n], SameQ @@ Total[#]&];
+counts[a_] := CoefficientList[Total[t^Total[First[Transpose[#]]]& /@ a],t];
+marked = Total[Map[Function[a,Total[a[[All,1]]] t^Total[a[[All,1]]]],arrays[3]]];
+add["arrays",{3,2},<|"two" -> counts[arrays[2]], "three" -> counts[arrays[3]],
+  "marked" -> CoefficientList[marked,t]|>];
 If[Export["wolfram.json", <|"version" -> $Version, "cases" -> cases|>, "RawJSON"] === $Failed, Exit[1]];
 Exit[0];

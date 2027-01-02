@@ -111,7 +111,18 @@ def extras(html):
             "values": {"counts": [int(a), int(b), int(c or 1)]}}
 
 
-def extract(schubert, variations, assaf, keys, lascoux, permuted, proof, set_proof):
+def strips(html):
+    text = display(html, "keyStripsExample", "keyStripsDuality")
+    beta, monomial, first, second, result = match(
+        r"\[\\key_\{(\d+)\}\]\\,([^=]+)=(-?\d+)([+-]\d+)=(-?\d+)\.", text)
+    alpha, = terms(monomial, ["x_1", "x_2", "x_3", "x_4"])
+    if int(first) + int(second) != int(result):
+        raise ValueError("the two strip contributions do not sum to the coefficient")
+    return {"id": "strips", "input": [alpha, list(map(int, beta))],
+            "values": {"coefficient": int(result)}}
+
+
+def extract(schubert, variations, assaf, keys, lascoux, permuted, proof, set_proof, strip_proof):
     ordinary = display(schubert, "schubertCauchyFormula")
     quantum = display(variations, "schubertQuantumDoubleCauchyIdentity")
     for text, formula in [
@@ -133,7 +144,7 @@ def extract(schubert, variations, assaf, keys, lascoux, permuted, proof, set_pro
                 r"\(x_1\^2x_2\)=([^.]+)\.\\\]", display(lascoux, "lascoux12"))[0]
     return [
         cauchy(ordinary, False), cauchy(quantum, True), basements(permuted),
-        faces(proof), set_faces(set_proof), skyline(keys), extras(lascoux),
+        faces(proof), set_faces(set_proof), skyline(keys), extras(lascoux), strips(strip_proof),
         {"id": "lock", "input": [0, 2, 3], "values": {
             "terms": terms(expansion, ["x_1", "x_2", "x_3"]), "slide122": 0}},
         {"id": "key", "input": [1, 2], "values": {

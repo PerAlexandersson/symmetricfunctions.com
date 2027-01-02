@@ -45,7 +45,39 @@ strips = Table[
   {size,outer,Total[chargeSum /@ outer]}, {j,2}];
 rhs = Sum[(-1)^(j-1) q^strips[[j,1]] strips[[j,3]],{j,2}];
 If[Expand[rhs - chargeSum[lambda]] =!= 0, Exit[1]];
+swaps[id_, la_, mu_, nu_] := Module[{rows},
+  rows = First /@ SemiStandardYoungTableaux[{la,mu},nu];
+  <|"id" -> id, "input" -> {la,mu,nu},
+    "values" -> <|"tableaux" -> Sort[DeleteCases[rows,None,Infinity]]|>|>
+];
+(* Count stretched tableaux as paths through a sequence of interlacing shapes. *)
+stretched[k_] := First /@ SemiStandardYoungTableaux[
+  {ConstantArray[2k,3],{}},ConstantArray[k,6]];
+kostka = Prepend[Table[Length[stretched[k]],{k,1,4}],1];
+(* Check both descriptions of the two exceptional tableaux. *)
+mergeRows[a_,b_] := Sort[Join[a,b]];
+sums = MapThread[mergeRows, #] & /@ Tuples[stretched[1],2];
+exceptions = Complement[stretched[2],sums];
+noPair[t_] := !MemberQ[Transpose[t],Complement[Range[6],First[Transpose[t]]]];
+If[exceptions =!= Sort[Select[stretched[2],noPair]], Exit[1]];
+series = Sum[kostka[[k+1]] z^k,{k,0,4}];
+coeffs = CoefficientList[Normal[Series[(1-z)^5 series,{z,0,4}]],z];
+(* Separate the two rows for the proper divisors of four. *)
+residues[d_] := Module[{diagram, majors},
+  diagram = If[d == 4, {{4,4},{}}, {{2d,d},{d}}];
+  majors = Mod[SYTMajorIndex /@ StandardYoungTableaux[diagram],d];
+  Table[Count[majors,i], {i,0,d-1}]
+];
+cycles = Table[residues[d][[1+Mod[1,d]]], {d,Divisors[4]}];
 cases = {
+  <|"id" -> "sieving", "input" -> {{1,1},4},
+    "values" -> <|"cycles" -> cycles, "residues" -> residues[4]|>|>,
+  swaps["straightSwap",{2,2,1},{},{1,1,2,1}],
+  swaps["skewSwap",{3,3,2},{2},{2,3,1}],
+  swaps["sortedSwap",{3,3,2},{2},{3,2,1}],
+  <|"id" -> "hstar", "input" -> {{2,2,2},{1,1,1,1,1,1}},
+    "values" -> <|"counts" -> kostka, "h" -> coeffs,
+                  "ones" -> Sort[stretched[1]], "exceptions" -> exceptions|>|>,
   <|"id" -> "recurrence", "input" -> {lambda,7}, "values" -> <|
     "K" -> CoefficientList[rhs,q], "rows" -> (strips /. q -> 1)|>|>,
   <|"id" -> "promotion", "input" -> {shape,content,2},

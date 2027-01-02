@@ -74,7 +74,10 @@ check[Union[families[[1]],families[[2]]] === families[[4]]];
 weight[f_] := beta^(Length[Flatten[f]]-3) Times @@ (x /@ Flatten[f]);
 check[Expand[Total[weight /@ Last[families]] - LascouxPolynomial[alpha,x,beta]] === 0];
 counts = Table[Count[Length[Flatten[#]]& /@ family,3+j],{family,families},{j,0,2}];
+stripKeys = ToKeyBasis[x[2]^2 x[3]^3 x[4]^5, x, 4];
 cases = {
+  <|"id" -> "strips", "input" -> {{0,2,3,5},{3,4,1,2}}, "values" -> <|
+    "coefficient" -> Coefficient[stripKeys, KeySymbol[{3,4,1,2},x]]|>|>,
   <|"id" -> "setfaces", "input" -> alpha, "values" -> <|"rows" -> counts|>|>,
   <|"id" -> "extras", "input" -> {0,2,1}, "values" -> <|"counts" -> extras|>|>,
   <|"id" -> "faces", "input" -> {2,1,0}, "values" -> <|

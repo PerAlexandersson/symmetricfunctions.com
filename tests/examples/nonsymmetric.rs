@@ -1,10 +1,10 @@
 //! Check all six summands in rank three, in variables x1,x2,y1,y2,q1.
-use combinatoric_core::{all_permutations_one_indexed_iter, compose_permutations};
+use combinatoric_core::{all_permutations_one_indexed_iter, compose_permutations, WeakComposition};
 use serde_json::{json, Value};
 use sym_poly_core::{Ssaf, UnivariatePolynomial};
 use sym_poly_multipoly::{
     atom_polynomial, fundamental_slide_polynomial, key_polynomial, lascoux_polynomial_by_operators,
-    lock_polynomial, schubert_polynomial, MultiPoly,
+    lock_polynomial, schubert_polynomial, MultiPoly, MultiPolyFunction,
 };
 
 type Poly = MultiPoly<i64>;
@@ -194,6 +194,14 @@ fn skyline() -> Value {
         "terms":key, "slides":slides}})
 }
 
+fn strips() -> Value {
+    let alpha = [0, 2, 3, 5];
+    let beta = [3, 4, 1, 2];
+    let keys = MultiPolyFunction::<i64>::monomial(&alpha).to_key_basis();
+    let coefficient = keys.coefficient(&WeakComposition::from_slice(&beta));
+    json!({"id":"strips","input":[alpha,beta],"values":{"coefficient":coefficient}})
+}
+
 fn main() {
     let a = [0, 2, 3];
     let b = [1, 2];
@@ -223,7 +231,7 @@ fn main() {
     println!(
         "{}",
         json!([
-            cauchy(false), cauchy(true), basements(), faces(), set_valued_faces(), skyline(),
+            cauchy(false), cauchy(true), basements(), faces(), set_valued_faces(), skyline(), strips(),
             {"id":"extras","input":[0,2,1],"values":{"counts":counts}},
             {"id":"lock", "input":a, "values":{"terms":support(lock_polynomial(&a)),
                 "slide122":slide.coefficient(&[1,2,2])}},

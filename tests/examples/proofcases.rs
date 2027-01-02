@@ -128,11 +128,42 @@ fn star(n: usize, p: usize) -> Vec<i64> {
         .collect()
 }
 
+// Separate independent sets according to membership of the negative vertex.
+fn signed_path() -> Value {
+    let path = Graph::path(7);
+    let mut coefficients = path.delete_vertex(3).independence_polynomial();
+    let rest = path
+        .induced_subgraph(&[0, 1, 5, 6])
+        .independence_polynomial();
+    for (degree, count) in rest.into_iter().enumerate() {
+        coefficients[degree + 1] -= count;
+    }
+    json!({"id":"signed","input":[7,4],"values":{"coefficients":coefficients}})
+}
+
+fn arrays() -> Value {
+    use combinatoric_core::balanced_arrays::rank_two_balanced_array_polynomial;
+    let counts = |rows| {
+        rank_two_balanced_array_polynomial(rows, 3)
+            .unwrap()
+            .into_iter()
+            .map(|c| i64::try_from(c).unwrap())
+            .collect::<Vec<_>>()
+    };
+    let three = counts(3);
+    let marked: Vec<_> = three
+        .iter()
+        .enumerate()
+        .map(|(i, a)| i as i64 * a)
+        .collect();
+    json!({"id":"arrays","input":[3,2],"values":{"two":counts(2),"three":three,"marked":marked}})
+}
+
 fn main() {
     let graph = Graph::new(6, &[(0, 1), (1, 2), (2, 0), (0, 3), (1, 4), (2, 5)]);
     println!(
         "{}",
-        json!([balanced(),rook(),
+        json!([balanced(),rook(),signed_path(),arrays(),
             {"id":"triangle","input":[4],"values":{"coefficients":graph.matching_polynomial()}},
             {"id":"stars","input":[3,4],"values":{"single":star(3,1),"double":star(4,2)}}
         ])

@@ -41,7 +41,7 @@ def rook(source):
         "bases": int(bases), "counts": [[a, b], [c, d]], "cov": [1, int(den)]}}
 
 
-def extract(matroid, board, narayana, graph):
+def extract(matroid, board, narayana, graph, signed, arrays):
     text = Page(narayana, None).after("narayanaMatchingProof", "narayanaNearMaximum")
     require(text, r"\frac{P_n(t)}{t}", "atrianglewithaleafattachedtoeachvertex")
     row, = match(r"N_4\(t\)=([\dt^+]+)\\\)", text)
@@ -54,4 +54,15 @@ def extract(matroid, board, narayana, graph):
                    r"([+-]\d+)\\forgotten_\{\(4\)\}\.", text)
     stars = {"id": "stars", "input": [3, 4], "values": {
         "single": list(map(int, single)), "double": [*map(int, reversed(double)), 0, 0]}}
-    return [balanced(matroid), rook(board), triangle, stars]
+    text = Page(signed, None).after("signedSevenPath")
+    require(text, r"m=4", r"f(t)&=(1+3t+t^2)^2-t(1+2t)^2")
+    row, = match(r"&=([+\dt^]+)\.", text)
+    path = {"id": "signed", "input": [7, 4], "values": {"coefficients": polynomial(row)}}
+    text = Page(arrays, None).after("balancedArraysThree", "balancedArraysBoard")
+    require(text, "d=3", "r=2")
+    two, three = match(r"P_2\(q\)&=([\dq+^]+),\\\\P_3\(q\)&=([\dq+^]+)\.", text)
+    marked, = match(r"qP'_3\(q\)=([\dq+^]+)\.", text)
+    array = {"id": "arrays", "input": [3, 2], "values": {
+        "two": polynomial(two, "q"), "three": polynomial(three, "q"),
+        "marked": polynomial(marked, "q")}}
+    return [balanced(matroid), rook(board), triangle, stars, path, array]

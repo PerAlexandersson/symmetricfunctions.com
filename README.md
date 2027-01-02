@@ -98,8 +98,13 @@ on a three-by-three square, the two drivers check an orbit, the fixed-point
 counts and the Kostka–Foulkes polynomial for the sorted content.
 They also verify the horizontal strips, both signed contributions and
 the polynomial in the Bryan–Jing recurrence for $(4,3)$ and $(1^7)$.
-Use `--suite rows` for
-the recurrence in Research stories, the Stirling permutation table and the
+The same suite compares the three pairs of tableaux in the swap proof
+and the first five stretched Kostka counts for shape $(2,2,2)$ and
+content $(1^6)$, including the numerator $1+t^2$ and the two
+tableaux at stretch two whose patterns are not sums. For the standard tableaux
+of shape $(4,4)$ it checks major-index residues modulo four and the
+resulting orbit counts.
+Use `--suite rows` for the recurrence in Research stories, the Stirling permutation table and the
 linear Ehrhart coefficient of the comb at $n=20$. This suite also checks
 how the row of a two-step path changes when a weight depends on the
 starting column of a rise instead of its height. Use `--suite statistics`
@@ -116,11 +121,15 @@ For the key of index $(1,0,2)$ we check the two Kogan faces and their
 intersection, both skyline descriptions and the fundamental slide expansion.
 For the same two faces, we count set-valued tableaux by extra entries and
 compare the full weight sum with the Lascoux operator formula.
+We also compute the coefficient of the key of index $(3,4,1,2)$ in
+$x_2^2x_3^3x_4^5$ by converting the monomial to the key basis.
 For $(0,2,1)$ we count the Lascoux fillings by the number of extra entries.
 Use `--suite chromatic` to compare proper and unrestricted colorings of
 a path, the effect of relabeling, four Schur expansions of unicellular
 LLT polynomials and the normalized elementary coefficients of a triangle
-with a pendant edge. For the weighted-bond counterexample on a star
+with a pendant edge. The specialization at $q=1$ also checks the
+path example in the Stanley–Stembridge proof.
+For the weighted-bond counterexample on a star
 with 78 leaves, compare the Schur expansion in Rust with a two-variable
 specialization in Mathematica. Use `--suite boundaries` to check the domino LLT
 weights, Larson’s Whitney numbers, the one-box lower flag, the multiplicity
@@ -129,9 +138,10 @@ The same suite counts lattice points for the parking polytope with
 increments $(3,2,2)$ and checks the negative second magic coefficients
 in dimension 14 using Chan’s general formula and specialized quadratic.
 Use `--suite proofcases` for the two positroid examples, the triangle
-with three leaves and the forgotten coefficients of two stars. Both
-drivers check all minor conditions for balancedness. These finite checks
-leave the general proof claims separate.
+with three leaves, the signed path on seven vertices, the forgotten
+coefficients of two stars and the balanced arrays with three columns
+and row sums at most two. Both drivers check all minor conditions for
+balancedness. These checks cover the finite examples only.
 Omit `--suite` to check all examples.
 
 The optional `--cargo`, `--rustc` and `--kernel` arguments select executables.

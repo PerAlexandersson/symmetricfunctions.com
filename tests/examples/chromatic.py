@@ -12,7 +12,7 @@ def require(text, *tokens):
             raise ValueError(f"expected a single {token!r} in the coloring example")
 
 
-def path(article, elementary):
+def path(article, elementary, proof):
     x = article.after("chromaticPath011", "chromaticQuasisymmetricHistory")
     e = elementary.after("chromaticEPath011", "qtChromaticSymmetricFunction")
     require(x, r"(0,1,1)", r"1\to2\to3")
@@ -23,8 +23,20 @@ def path(article, elementary):
     e3, e21 = match(
         r"\(([^()]+)\)\\,\\elementaryE_3\(\\xvec\)\+([^\\]+)\\,\\elementaryE_\{21\}", e)
     values = {"m21": m21, "m111": m111, "s21": s21, "s111": s111, "e3": e3, "e21": e21}
-    return {"id": "path", "input": [0, 1, 1],
-            "values": {k: polynomial(v, "q") for k, v in values.items()}}
+    rows = {k: polynomial(v, "q") for k, v in values.items()}
+
+    # The orientation proof computes the same two coefficients at q=1.
+    text = proof.after("twoColorsPath")
+    require(text, r"1\to2\to3", r"b_{(3)}(D)=0", r"b_{(2,1)}(D)=1",
+            r"b_{(1,1,1)}(D)&=\frac{1}{w_{21}w_{32}w_{13}w_{31}}")
+    total, = match(r"2\\cdot2\\cdot\\frac12\\cdot\\frac32=(\d+)", text)
+    three, two_one = match(
+        r"\\chrom_G\(\\xvec\)=(\d+)\\elementaryE_3\(\\xvec\)"
+        r"\+(\d*)\\elementaryE_\{21\}\(\\xvec\)\.", text)
+    if int(total) != int(three) or (int(three), int(two_one or 1)) != (
+            sum(rows["e3"]), sum(rows["e21"])):
+        raise ValueError("the path expansion at q=1 disagrees with the orientation proof")
+    return {"id": "path", "input": [0, 1, 1], "values": rows}
 
 
 def triangle(elementary):
@@ -56,11 +68,11 @@ def triangle(elementary):
         "p31": polynomial(p31), "p4": polynomial(p4)}}
 
 
-def extract(chromatic, expansion, llt, bond):
+def extract(chromatic, expansion, llt, bond, proof):
     article = Page(chromatic)
     elementary = Page(expansion)
     all_colors = Page(llt)
-    cases = [path(article, elementary), triangle(elementary)]
+    cases = [path(article, elementary, Page(proof, None)), triangle(elementary)]
 
     fork = article.after("chromaticQuasisymmetricSymmetric")
     require(fork, r"2\gets1\to3")
