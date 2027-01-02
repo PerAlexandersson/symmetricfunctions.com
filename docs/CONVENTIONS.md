@@ -396,13 +396,18 @@ https://arxiv.symmetricfunctions.com/api/bibtex.json?doi=10.1002/jgt.22704
 
 ## Common tasks
 
-**Adding a new page**: Create `tex-source/newpage.tex` with `\metatitle` and
-`\metadescription`. Add a `\topiccard{newpage}{Title}{Description}` to
-`tex-source/index.tex`. Add or update the matching card source in
-`svg-tex/src/` and run `make svg`; the generated card SVG belongs in
+**Adding a new page**
+
+Create `tex-source/newpage.tex` with `\metatitle` and `\metadescription`.
+For a reference article, add a `\topiccard{newpage}{Title}{Description}`
+to `tex-source/index.tex`. Add or update the matching card source in
+`svg-tex/src/` and run `make svg`. The generated card SVG belongs in
 `assets/nav-images/`.
 
-**Listing a proof** on `tex-source/newProofs.tex` uses
+**Listing a proof**
+
+The homepage links to the New proofs collection.
+Put individual proof cards only in `tex-source/newProofs.tex`. Use
 `\topiccard[YYYY-MM-DD]{pageId}{Title}{Description}` in the relevant
 `topicgrid` environment. Give each subject a labelled `\subsection` and
 list its proofs newest first. Use the date the proof page first reached
