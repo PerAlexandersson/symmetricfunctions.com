@@ -124,7 +124,8 @@ Grouping the paths by $j_n$ gives the first recurrence above.
 
 \subsection[petriePrincipal]{Principal specialization}
 
-To specialize at $x_i=q^{i-1}$, write each geometric sum in the
+Let $n,s\geq1$ and $k\geq0$. For $s=1$ we use $E^{(0)}_k=G(1,k)$.
+To specialize at $x_i=q^{i-1}$, we write each geometric sum in the
 product for $E^{(s-1)}_k$ as $(1-(x_it)^s)/(1-x_it)$.
 Taking the coefficient of $t^k$ gives \cite[Cor.~4.1]{AhmiaMerca2020x}
 \[
@@ -136,23 +137,27 @@ Taking the coefficient of $t^k$ gives \cite[Cor.~4.1]{AhmiaMerca2020x}
 
 \subsection[petrieInSchur]{Schur expansion}
 
-The Petrie symmetric functions expand with coefficients in $\{-1,0,1\}$
-in the Schur basis:
+Let $H_k$ be the algebra homomorphism determined by
+$H_k[\completeH_j]=1$ for $1\leq j<k$ and $H_k[\completeH_j]=0$ for $j\geq k$.
+As usual, $\completeH_0=1$ and $\completeH_j=0$ for $j<0$.
+By the \hyperref[schurJacobiTrudi]{Jacobi--Trudi identity},
+$H_k[\schurS_\lambda]$ is the determinant of a Petrie matrix.
+Such a determinant belongs to $\{-1,0,1\}$ \cite{GordonWilkinson1974}.
+These determinants give the \hyperref[schurFunction]{Schur expansion}
+\cite[Prop.~2.7 and Cor.~2.9]{Grinberg2020x}
 \[
-G(k) = \sum_\lambda H_k[ \schurS_\lambda ] \schurS_\lambda(\xvec)
+ {G(k,m)=\sum_{\lambda\vdash m}H_k[\schurS_\lambda]\schurS_\lambda,}
+ \allowbreak{\qquad H_k[\schurS_\lambda]=\operatorname{Pet}_k(\lambda,\emptyset).}
 \]
-where $H_k$ is an algebra homomorphism defined via
-\[
-H_k[\completeH_j] \coloneqq
-\begin{cases}
-1, & \text{if } 0 \leq j \lt k, \\
-0, & \text{otherwise}.
-\end{cases}
-\]
-Note that the \hyperref[schurJacobiTrudi]{Jacobi--Trudi identity}
-for \hyperref[schurFunction]{Schur functions} implies that $H_k[\schurS_\lambda]$ is the determinant of
-a Petrie matrix, which always has value $\pm 1$ or $0$; see
-\cite{GordonWilkinson1974} for background.
+
+We can read off the coefficient from the diagram of $\lambda$
+\cite[arXiv v1, Thm.~1.3]{ChengChouEuFuYao2022x}.
+It vanishes if $\lambda_1\geq k$ or if the
+\hyperref[partitionQuotient]{$k$-core} of $\lambda$ has more than one part.
+Otherwise, remove \hyperref[borderStrip]{border strips} of size $k$
+in any order until only the core remains. Each strip occupying $r$ rows
+contributes a factor $(-1)^r$. The coefficient is the product of these
+factors, with value $1$ if we remove no strips.
 
 \begin{example*}[Schur expansion of $G(4,8)$]
 % Related Rust: sym-poly/sym/src/petrie.rs, petrie_symmetric_function.
@@ -163,30 +168,33 @@ The partitions of $8$ with largest part at most $3$ give
  \allowbreak{{}+\monomial_{22211}+\monomial_{221111}}
  \allowbreak{{}+\monomial_{2111111}+\monomial_{11111111}.}
 \]
-Changing to the Schur basis gives
+The border strips give \cite[arXiv v1, Example~1.4]{ChengChouEuFuYao2022x}
 \[
  {G(4,8)=\schurS_{332}+\schurS_{2222}-\schurS_{3221}}
  \allowbreak{{}+\schurS_{311111}-\schurS_{2111111}}
  \allowbreak{{}+\schurS_{11111111}.}
 \]
+For instance, we can reduce $(3,2,2,1)$ to $(3,1)$ and then to
+$\emptyset$. The two strips occupy three and two rows, respectively,
+so the coefficient of $\schurS_{3221}$ is $(-1)^3(-1)^2=-1$.
 \end{example*}
 
-
-An explicit formula for the coefficients in the Schur expansion is proved in
-\cite{Grinberg2020}.
-A more explicit formula using \hyperref[partitionQuotient]{$k$-cores} is
-proved in \cite{ChengChouEuFuYao2022x}.
-These formulas are used to prove the Liu--Polo conjecture
+\name{Darij Grinberg} gives another formula in terms of the conjugate
+partition \cite[Thm.~2.13]{Grinberg2020x}. Both formulas yield the
+expansions conjectured by Liu and Polo for $m=k$ and $m=2k-1$ with $k\geq2$
 \cite[Rem.~1.4.5]{LiuPolo2021}.
 
 \subsection[petrieNabla]{Nabla and Schur positivity}
 
-The Petrie symmetric functions have a clean sign rule under the
-\hyperref[nablaOperator]{$\nabla$ operator}.
-The following theorem was proved by \name{Menghao Qu}
-\cite{Qu2026xPetrieNabla}.
+\name{François Bergeron} conjectured that for $k,r\geq1$ and
+$n\geq0$ we can choose a sign that makes $\nabla^r G(k,n)$ Schur-positive
+\cite[Conj.~5.2]{Grinberg2020x}. Here $\nabla$ is the
+\hyperref[nablaOperator]{nabla operator}. The cases $n=0$ and $k=1$
+follow from $G(k,0)=1$ and $G(1,n)=0$ for $n>0$.
+\name{Menghao Qu} determined the sign in the remaining cases
+\cite[Thms.~1.1 and~1.2]{Qu2026xPetrieNabla}.
 
-\begin{theorem}[Qu]
+\begin{theorem}
 Let $k\geq 2$, $n\geq 1$, and $r\geq 1$.  Then
 \[
 \begin{cases}
@@ -196,10 +204,6 @@ Let $k\geq 2$, $n\geq 1$, and $r\geq 1$.  Then
 \]
 is \hyperref[schurPositiveDefinition]{Schur-positive}.
 \end{theorem}
-
-This resolves the sign-pattern problem for $\nabla^r G(k,n)$ posed by
-\name{François Bergeron} and recorded by \name{Darij Grinberg}
-\cite[Conj.~5.2]{Grinberg2020x}.
 
 \begin{example*}[Sign examples for $\nabla^r G(k,n)$]
 Since $G(2,n)=\elementaryE_n$, the case $k=2$ recovers the usual
@@ -217,45 +221,53 @@ $\nabla^r G(3,5)$ is Schur-positive.
 \end{example*}
 
 
-By the \hyperref[pieriPetrie]{Pieri rule below}, for every partition
-$\lambda$ we have
+\subsection[petrieMN]{Multiplication by a power sum}
+
+We call a Schur expansion \defin{signed multiplicity-free} if all its
+coefficients belong to $\{-1,0,1\}$. In February 2020,
+\name{Per Alexandersson} conjectured that $G(k,m)\powerSum_2$ has this
+property for every $k\geq1$ and $m\geq0$ \cite[Conj.~5.1]{Grinberg2020x}.
+Cheng, Chou, Eu, Fu and Yao proved the conjecture by characterizing
+what happens for every power sum
+\cite[arXiv v1, Thm.~1.5]{ChengChouEuFuYao2022x}.
+
+\begin{theorem}
+Let $k,n\geq1$ and $m\geq0$. The Schur expansion of
+$G(k,m)\powerSum_n$ has a coefficient of absolute value greater than $1$
+if and only if $k\geq3$, $k\mid n$ and $m\geq n$.
+\end{theorem}
+
+For $n=2$ no divisor of $n$ is large enough. For $n=3$ we can take $k=3$.
+
+\begin{example}
+\label{petriePowerSumExample}
+% Related Rust: sym-poly/sym/src/petrie.rs, petrie_symmetric_function.
+In Grinberg's example \cite[Sec.~5.4]{Grinberg2020x}, we have
 \[
- \schurS_\lambda G(k)=\sum_\mu\epsilon(\lambda,k,\mu)\schurS_\mu,
+ {G(3,4)=\schurS_{22}-\schurS_{1111},}
+ \allowbreak{\qquad [\schurS_{2221}]\,G(3,4)\powerSum_3=-2.}
 \]
-where $\epsilon(\lambda,k,\mu)\in\{-1,0,1\}$.
-
-\begin{problem}[D.~Grinberg (2020), Institute Mittag--Leffler]
-Classify all symmetric functions $F$ such that,
-for every partition $\lambda$, the product $\schurS_\lambda \cdot F$
-has coefficients in $\{-1,0,1\}$ when expanded in the Schur basis.
-\end{problem}
-
-
-\subsection[petrieMN]{Multiplication by $\powerSum_2$}
-
-A 2022 conjecture stated that, for positive $k$, the product
-$G(k,m)\powerSum_2$ is \defin{signed multiplicity-free} in the Schur basis.
-That is,
-\[
-G(k,m) \powerSum_2 = \sum_\mu u_\mu \schurS_\mu
-\]
-with $u_\mu \in \{-1,0,1\}$.
-This conjecture has now been proved in \cite[Thm.~1.5]{ChengChouEuFuYao2022x}.
-
+To see why the contributions add, apply the
+\hyperref[murnaghanNakayamaRule]{Murnaghan--Nakayama rule}.
+The strip $(2,2,2,1)/(2,2)$ has height $1$, so $\schurS_{22}$
+contributes $-1$. The strip $(2,2,2,1)/(1,1,1,1)$ has height $2$,
+so $-\schurS_{1111}$ also contributes $-1$.
+\end{example}
 
 \subsection[petrieHopf]{Coproduct}
 
-There is a \hyperref[hopfAlgebra]{coproduct formula} for the Petrie symmetric
-functions:
+In two disjoint alphabets, we can group the monomials of $G(k,m)$
+by their degree $j$ in the first alphabet. The exponent bound holds
+separately in each alphabet, giving the \hyperref[hopfAlgebra]{coproduct}
+\cite[Thm.~2.17]{Grinberg2020x}
 \[
-\Delta( G(k,m) ) = \sum_{j=0}^m  G(k,j) \otimes G(k,m-j).
+ \Delta(G(k,m))=\sum_{j=0}^m G(k,j)\otimes G(k,m-j).
 \]
-
 
 \subsection[pieriPetrie]{Pieri rule}
 
 For $k\geq1$ and $m\geq0$, the Petrie Pieri rule
-\cite[Cor.~2.18]{Grinberg2020x} gives
+\cite[Cor.~2.16]{Grinberg2020x} gives
 \[
  G(k,m) \schurS_\mu
  =
@@ -275,9 +287,20 @@ determinant belongs to $\{-1,0,1\}$.
 \name{Emma Yu Jin}, \name{Naihuan Jing} and \name{Ning Liu} proposed
 a ribbon interpretation for connected shapes. They withdrew their
 preprint after finding a gap in the proof \cite{JinJingLiu2024x}.
-The ribbon rule in \cite[Thm.~1.5]{WuEuKuShih2025x} also covers
+The ribbon rule in \cite[arXiv v2, Thm.~1.5]{WuEuKuShih2025x} also covers
 disconnected \hyperref[skewShapeDefinition]{skew shapes}. Compare the
 \hyperref[murnaghanNakayamaRule]{Murnaghan--Nakayama rule}.
+
+
+Since $G(k,m)$ is homogeneous of degree $m$, the same coefficient
+bound holds for the product $\schurS_\lambda G(k)$.
+This leads to the following question.
+
+\begin{problem}[D.~Grinberg (2020), Institute Mittag--Leffler]
+Classify all symmetric functions $F$ such that,
+for every partition $\lambda$, the product $\schurS_\lambda \cdot F$
+has coefficients in $\{-1,0,1\}$ when expanded in the Schur basis.
+\end{problem}
 
 
 \section[modularSchur]{Modular Schur functions}
@@ -321,7 +344,7 @@ Take $\lambda=(3,2,1)$ and $k=5$. Only the upper right entry changes.
 Since $G(5,5)=\completeH_5-\powerSum_5$, we obtain
 \[
 \begin{aligned}
- G(5,321)
+ G(5,\lambda)
  &=\det\begin{pmatrix}
  \completeH_3&\completeH_4&\completeH_5-\powerSum_5\\
  \completeH_1&\completeH_2&\completeH_3\\
@@ -338,7 +361,7 @@ monomial-positive.
 For a two-row example with both signs in the Schur expansion, we have
 \[
 \begin{aligned}
- G(4,44)
+ G(4,(4,4))
  &=G(4,4)^2-G(4,5)G(4,3)\\
  &=\schurS_{44}+\schurS_{332}-\schurS_{431}+\schurS_{611}\\
  &\quad+2\schurS_{2222}-\schurS_{3221}+\schurS_{4211}\\
