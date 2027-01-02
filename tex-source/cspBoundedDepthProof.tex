@@ -1,25 +1,27 @@
 \metatitle{Cyclic sieving for paths of bounded depth}
-\metadescription{An explicit cyclic action on paths of bounded depth and on two-row skew standard tableaux. It changes as few Dyck path successors as possible.}
+\metadescription{We construct a cyclic sieving action on paths of bounded depth and on two-row skew standard tableaux, minimizing changes to rotation on Dyck paths.}
 \metakeywords{cyclic sieving, Dyck path, non-crossing partition, major index, skew standard Young tableau, bounded depth}
 
 \section[cspBoundedDepthProof]{Cyclic sieving for paths of bounded depth}
 
 Rotation of \hyperref[nonCrossingPartitionCSP]{non-crossing partitions}
-gives an action on Dyck paths. How much of this action can we keep if
-we let the paths cross the diagonal?
-We \hyperref[boundedDepthAction]{erase paths beyond the depth bound}
-and fill gaps in the partly erased cycles with short Dyck cycles.
+gives a cyclic action on Dyck paths. We extend this construction to
+paths that can descend a prescribed distance below the diagonal.
+We \hyperref[boundedDepthAction]{rotate paths in a binary-word encoding}
+and use Dyck cycles to fill the places left by paths that exceed the
+depth bound.
 
 Write $0$ for a north step and $1$ for an east step. The
 \defin{depth}\label{cspPathDepth} of a word is the largest excess of
-ones over zeroes in a prefix, including the empty prefix. Let
-$\mathcal P_{n,s}$ be the paths from $(0,0)$ to $(n,n)$ of depth at most
-$s$. These paths stay weakly above $y=x-s$. The Dyck paths form
-$\mathcal D_n=\mathcal P_{n,0}$.
+ones over zeros in a prefix, including the empty prefix. For integers
+$n\geq1$ and $0\leq s\leq n$, let $\defin{\mathcal P_{n,s}}$ be the set
+of paths from $(0,0)$ to $(n,n)$ of depth at most $s$. These paths stay
+weakly above $y=x-s$. The Dyck paths form
+$\defin{\DP(n)}\coloneqq\mathcal P_{n,0}$.
 
-Let $\maj(w)$ be the sum of the positions $i$ such that $w_iw_{i+1}=10$,
-starting at $i=1$. By \cite[Thm.~7]{Krattenthaler1989}, in the form
-given in \cite[Prop.~3.2]{AlexanderssonLinussonPotkaUhlin2021},
+The \hyperref[descentsMajorIndex]{major index} $\maj(w)$ is the sum
+of the positions $i$ with $w_iw_{i+1}=10$, with positions starting at one. By \cite[Theorem~7]{Krattenthaler1989}, in the form
+given in \cite[Proposition~3.2]{AlexanderssonLinussonPotkaUhlin2021},
 \begin{align*}
   \defin{Y_{n,s}(q)}&\coloneqq\sum_{w\in\mathcal P_{n,s}}q^{\maj(w)}\\
   &=\qbinom{2n}{n}_q-q^{s+1}\qbinom{2n}{n-s-1}_q,
@@ -35,43 +37,46 @@ such that
   \left(\mathcal P_{n,s},\grpc_n,Y_{n,s}(q)\right)
 \]
 exhibits the \hyperref[cspDefinition]{cyclic sieving phenomenon}.
-Among all such actions, it changes as few Dyck path successors as possible.
+For each such action, count the Dyck paths whose image under its
+generator differs from their image under $\tau$, the rotation action
+on Dyck paths. The generator defined below minimizes this count.
 \end{theorem}
 
 This gives the explicit action asked for just after
-\cite[Prop.~3.2]{AlexanderssonLinussonPotkaUhlin2021}. The same action
+\cite[Proposition~3.2]{AlexanderssonLinussonPotkaUhlin2021}. The same action
 works for the \hyperref[boundedDepthTableaux]{major index on two-row skew tableaux}.
 
 
-\subsection[boundedDepthAction]{Rotation with a depth bound}
+\subsection[boundedDepthAction]{The cyclic action with a depth bound}
 
-Read from left to right and match each one to the nearest unused zero
-on its left, if there is one.
+We read from left to right and match each one to the nearest unused zero
+on its left, whenever one exists.
 On a Dyck path, number the ones from $1$ to $n$. The ones matched to
-the same run of zeroes form a block of a non-crossing partition.
-Conversely, insert $|B|$ zeroes immediately before the least member of
-each block $B$. Let $\tau$ add one modulo $n$ to all the labels and
-convert the partition back to a Dyck path.
+the same run of zeros form a block of a non-crossing partition.
+Conversely, we insert $\abs{B}$ zeros immediately before the least member
+of each block $B$. The permutation $\tau$ adds one modulo $n$ to all
+the labels and converts the partition back to a Dyck path.
 
-Write $W_j$ for the words of length $2n$ with $j$ ones, and let $R$
-rotate a word two places to the left. Call an orbit \defin{short}
-if it has fewer than $n$ elements. We use a single
+Write $\defin{W_j}$ for the set of words of length $2n$ with $j$ ones
+and let $\defin{R}$ rotate a word two places to the left. We call an
+orbit \defin{short} if it has fewer than $n$ elements. We use a single
 \hyperref[boundedDepthEncoding]{bijection}
 \[
-  F\colon\mathcal P_{n,n}\setminus\mathcal D_n\longrightarrow W_{n+1}
+  \defin{F}\colon\mathcal P_{n,n}\setminus\DP(n)\longrightarrow W_{n+1}
 \]
-for every bound $s$. Each $R$-orbit in $W_{n+1}$ has length $n$,
-since a repetition number would divide both $n$ and $n+1$.
+for every bound $s$. An $R$-orbit of length $d$ consists of words made
+of $n/d$ copies of the same word. In $W_{n+1}$ this repetition number
+divides both $n$ and $n+1$, so every orbit has length $n$.
 
-Start with $\tau$ on Dyck paths and $F^{-1}RF$ on the other paths.
-To obtain the generator $\sigma_s$ on $\mathcal P_{n,s}$, erase the
-paths of depth greater than $s$ from these cycles, leaving their places
-empty. Discard empty cycles. In each partially erased cycle the
-empty places occur consecutively. If there are $d$ such places,
-remove the \hyperref[boundedDepthCompletion]{specified Dyck $d$-cycle}
-from the list and put its members into the gap in $\tau$ order,
-starting with its lexicographically least word. Only the last of
-these Dyck paths changes its successor. Leave all other cycles intact.
+We start with $\tau$ on Dyck paths and $F^{-1}RF$ on the other paths.
+To obtain the generator $\defin{\sigma_s}$ on $\mathcal P_{n,s}$, we
+remove the paths of depth greater than $s$, leaving their places empty,
+and discard empty cycles. In each partially erased cycle the empty
+places are consecutive. If there are $d$ such places, we use the members
+of the \hyperref[boundedDepthCompletion]{assigned Dyck $d$-cycle} to fill
+them in $\tau$ order, starting at its lexicographically least word.
+This puts the last of the inserted Dyck paths before a path of positive
+depth. All other Dyck paths keep their successors.
 
 \begin{example}
 For $n=4$, rotate $y=\mathtt{00111011}$ two places at a time and apply
@@ -99,23 +104,26 @@ At $s=2$ we recover the original four-cycle and the Dyck two-cycle.
 For $n=1$ the action is trivial. Below we assume $n\geq 2$.
 
 
-\subsection[boundedDepthEncoding]{Encoding paths by moving the cut}
+\subsection[boundedDepthEncoding]{A bijection with words containing $n+1$ ones}
 
-The unmatched letters of a word $U$ read $1^a0^b$, where $a$ is
-the depth. To obtain $U^*$, replace them in their own positions by
+In the matching of a word $U$, every unmatched one precedes every
+unmatched zero. The unmatched subword is therefore $1^a0^b$, where $a$
+is the depth of $U$. To obtain $\defin{U^*}$, replace them in their own positions by
 $1^b0^a$. The matched pairs stay intact, since the words between
 unmatched letters match internally. Thus $*$ is an involution.
 
-Place a balanced word (equally many zeroes and ones) on a circle with
-numbered positions. A cut tells us where to start reading. To
-\defin{switch the cut} from before $U$ to before $V$, apply $*$ to
-the two parts separately, in place. The reading changes by
+Place a word with an equal number of zeros and ones on a circle with
+numbered positions. To change the reading from a cut before $U$ to a
+cut before $V$, we apply $*$ to the two parts separately, in place.
+The reading changes by
 \[
                   UV\longmapsto V^*U^*.
 \]
-This preserves depth. Indeed, if the two parts leave $1^a0^b$ and
-$1^c0^e$ unmatched, there are $\min(b,c)$ pairs across the join
-before the switch and $\min(c,b)$ afterwards. Both words are balanced.
+If the two parts leave $1^a0^b$ and $1^c0^e$ unmatched, then matching
+across the join uses $\min(b,c)$ pairs before and after the change.
+Each part retains its number of internally matched pairs. Both full
+words are balanced, so the number of unmatched ones, hence the depth,
+stays the same.
 
 A \defin{peak} is an occurrence of $01$. An ordinary peak lies within
 the reading, whereas a cyclic peak may also straddle the cut.
@@ -129,10 +137,10 @@ active. In round $j$, ignore all inactive positions.
 \begin{enumerate}
 \item If there is an ordinary peak, switch to just after the first one.
 \item Mark the two ends of each cyclic peak by $2j-1$ and $2j$,
-respectively. Keep all earlier marks. The record $H$ consists of
-the marks in the original $2n$ positions, with zeroes elsewhere.
+respectively. Keep all earlier marks. The record $\defin{H}$ consists of
+the marks in the original $2n$ positions, with zeros elsewhere.
 \item Switch to just after the distinguished peak defined below.
-If step one found no ordinary peak, simply move the cut past the
+If step one found no ordinary peak, move the cut past the
 sole cyclic peak without changing the letters.
 \item Deactivate all pairs marked this round. Stop if the least
 period of $H$ under $R$ is $n$. Otherwise repeat from the current cut.
@@ -140,9 +148,8 @@ period of $H$ under $R$ is $n$. Otherwise repeat from the current cut.
 
 To distinguish a peak, let $H_0$ be the lexicographically least
 rotation of $H$ by an even number of places. Write $H=R^iH_0$ with
-$i\geq 0$ as small as possible. Take the first mark $2j$ in $H_0$ and
-rotate it by $R^i$. This is the right endpoint of the distinguished
-peak. If the record has period $d$, the chosen cut thus rotates with
+$i\geq 0$ as small as possible. The first mark $2j$ in $H_0$, rotated by $R^i$, specifies the right
+endpoint of the peak used in step three. If the record has period $d$, the chosen cut thus rotates with
 it for $d$ readings starting at $H_0$.
 
 Finally match the active letters from the last cut and
@@ -198,7 +205,7 @@ the inserted pair. Thus reinserting one round at a time restores
 exactly the peaks marked in that round.
 
 Read the survivors from the final cut. They have two more ones than
-zeroes, so we undo the final change by turning the last unmatched one
+zeros, so we undo the final change by turning the last unmatched one
 back to zero. This gives a balanced word of
 positive depth. Now reinsert the pairs in reverse order of the rounds.
 The preceding record gives the incoming cut. The first marked peak
@@ -213,17 +220,17 @@ only a peak across the original cut could have changed.
 
 \subsection[boundedDepthGaps]{Gaps in the rotation cycles}
 
-Fix $r=s+1$. Call an orbit in $W_{n+1}$ \defin{cut by the bound}
-if some but not all of its inverse images under $F$ have depth at
-least $r$.
+Fix $r=s+1$. We count the partially erased cycles by considering the
+$R$-orbits in $W_{n+1}$ whose inverse images under $F$ include both
+paths of depth at least $r$ and paths of depth less than $r$.
 
 \begin{lemma}
-The orbits cut by the bound correspond bijectively to the $R$-orbits
+The partially erased cycles correspond bijectively to the $R$-orbits
 of length $d<n$ in $W_{n+r}$. For such an orbit the depths of the
 inverse images, up to cyclic shift, are
 \[
-  \underbrace{r,\ldots,r}_{d},\quad
-  \underbrace{r-1,\ldots,r-1}_{n-d}.
+  \underbrace{r,\dotsc,r}_{d},\quad
+  \underbrace{r-1,\dotsc,r-1}_{n-d}.
 \]
 In particular $n/d$ divides $r$.
 \end{lemma}
@@ -234,7 +241,7 @@ rotation, since the final record has full period. Let its depth be
 $D$. The original depth was $D$, except when the last round began
 with no ordinary peak, in which case it was $D+1$.
 
-Thus a cycle can break only at $D=r-1$. In the exceptional reading
+Thus a partially erased cycle has $D=r-1$. In the exceptional reading
 the last round starts with $1^r0^r$. Deleting the pair across the
 cut, changing the first remaining zero to one and restoring the pair
 gives $1^{r+1}0^{r-1}$ in these same positions.
@@ -261,15 +268,15 @@ $m=n/d$ divides both $n$ and $n+r$, so $r\geq m\geq 2$. In the least orientation
 of the record, fill their positions from the chosen cut with
 $1^{r+1}0^{r-1}$. Its only peak lies across the gap of the last
 removed distinguished pair, so reinserting the pairs recovers the
-same rounds. For the empty record this filling simply starts at
+same rounds. For the empty record this filling starts at
 position one. This recovers $y$ and proves the bijection.
 \end{proof}
 
-When $\gcd(n,s+1)=1$ no cycle breaks. In this case we can simply
-restrict the two original rotations to the allowed paths.
+When $\gcd(n,s+1)=1$, every cycle is either retained in full or
+discarded. We can therefore restrict the two rotations to the allowed paths.
 
 
-\subsection[boundedDepthCompletion]{Which Dyck cycle fills the gap?}
+\subsection[boundedDepthCompletion]{Assigning Dyck cycles to partially erased cycles}
 
 Use the preceding record in its least orientation and the same cut
 as in the lemma. This time fill the $2r$ active positions by
@@ -277,8 +284,8 @@ as in the lemma. This time fill the $2r$ active positions by
                          (1^{r/m}0^{r/m})^m,
              \qquad m=n/d.
 \]
-Call the resulting balanced word $z$. Cut $z$ at a minimum of the
-height (zeroes minus ones) to get a Dyck path. Let $\pi$ be its
+Call the resulting balanced word $\defin{z}$. Cut $z$ at a minimum of the
+height (zeros minus ones) to get a Dyck path. Let $\pi$ be its
 non-crossing partition. Use the $\tau$-orbit of
 \[
   \begin{cases}
@@ -321,10 +328,10 @@ $d$. Choosing a different minimum just cyclically permutes Dyck
 factors, hence rotates the partition. Conversely each block lies in
 $d$ consecutive vertices. Its first vertex follows the unique gap of
 more than $n-d$ edges between consecutive members of that block,
-counting a singleton gap as $n$. Inserting the run of zeroes there
+counting a singleton gap as $n$. Inserting the run of zeros there
 recovers the circular word. Hence the partition has period exactly
 $d$. A smaller period $e\mid d$ would split the circular word into
-identical pieces with $e$ ones and $e$ zeroes.
+identical pieces with $e$ ones and $e$ zeros.
 
 We still need to distinguish the two parities of the starting
 position, since $R$ moves by two letters. The distance to a minimum
@@ -342,7 +349,7 @@ record up to even rotation and the original gap.
 \end{proof}
 
 
-\subsection[boundedDepthFixedPoints]{Fixed points and optimality}
+\subsection[boundedDepthFixedPoints]{Fixed-point counts and the number of changed successors}
 
 \begin{proof}
 Every cycle of $\sigma_s$ is either an unchanged Dyck cycle or has
@@ -383,16 +390,17 @@ proper divisor $d$ of $n$,
 \[
   c_d(g)=c_d(\tau)-c_d(R|_{W_{n+r}}).
 \]
-Each Dyck cycle that fails to survive intact costs at least one changed
-successor. Our action changes exactly one per short orbit in $W_{n+r}$,
-attaining this lower bound.
+At least $c_d(R|_{W_{n+r}})$ of the Dyck $d$-cycles must have a
+changed successor, since an intact cycle contributes to $c_d(g)$.
+Our generator changes one Dyck path successor per short orbit in
+$W_{n+r}$, attaining this lower bound.
 \end{proof}
 
 
 \subsection[boundedDepthTableaux]{Two-row skew tableaux}
 
 In a \hyperref[prelimTableaux]{standard Young tableau} of shape
-$(n+s,n)/(s)$, record the row containing each of $1,\ldots,2n$,
+$(n+s,n)/(s)$, record the row containing each of $1,\dotsc,2n$,
 using $0$ for the top row and $1$ for the bottom row. The column
 condition says precisely that the bottom row never gets more than
 $s$ entries ahead of the top row. Thus we obtain $\mathcal P_{n,s}$,
@@ -404,7 +412,7 @@ $\grpc_n$ on $\SYT((n+s,n)/(s))$ exhibits cyclic sieving with polynomial
   \qbinom{2n}{n}_q-\qbinom{2n}{n-s-1}_q.
 \]
 This is the generating function for the tableau major index
-\cite[Props.~3.1 and 3.2]{AlexanderssonLinussonPotkaUhlin2021}.
+\cite[Propositions~3.1 and 3.2]{AlexanderssonLinussonPotkaUhlin2021}.
 The same $q$-Lucas calculation shows that omitting $q^{s+1}$ leaves
 every evaluation at an $n$th root of unity unchanged.
 

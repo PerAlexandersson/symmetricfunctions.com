@@ -1,42 +1,42 @@
-\metatitle{Cyclic sieving for stretched tableaux: a short proof}
-\metadescription{A short proof of cyclic sieving existence for stretched skew standard Young tableaux, using quotient diagrams and major-index residues.}
+\metatitle{Cyclic sieving for stretched tableaux}
+\metadescription{We prove cyclic sieving for stretched skew standard Young tableaux by counting major-index residues on quotient diagrams.}
 
 
-\section[cspStretchedSYTProof]{Cyclic sieving for stretched tableaux: a short proof}
+\section[cspStretchedSYTProof]{Cyclic sieving for stretched tableaux}
 
-We give a short proof of the existence theorem for
-\hyperref[cspStretchedSYT]{cyclic sieving on stretched standard Young tableaux}
-from \cite[Thm.~49]{AlexanderssonPfannererRubeyUhlin2020}.
-The proof identifies the required number of orbits of each size with a
-major-index residue count on an auxiliary skew diagram.
-The same argument works for
-\hyperref[cspStretchedProofRows]{skew shapes whose row lengths are divisible
-by the order of the cyclic group}.
-
-\begin{remark}
-We found this proof with the help of ChatGPT.
-\end{remark}
+Stretching a skew diagram horizontally by a factor of $n$ gives a
+set of \hyperref[cspStretchedSYT]{standard tableaux with a cyclic sieving action}.
+We give a proof of the existence theorem
+\cite[Theorem~49]{AlexanderssonPfannererRubeyUhlin2020} by counting
+major-index residues on skew diagrams obtained by grouping rows.
+The same argument applies when the skew diagram has
+\hyperref[cspStretchedProofRows]{all row lengths divisible by $n$}.
 
 For a \hyperref[skewShapeDefinition]{skew shape} $\alpha/\beta$, let
 \[
-  \defin{F_{\alpha/\beta}(q)}\coloneqq\sum_{T\in\SYT(\alpha/\beta)}q^{\maj(T)},
+  \defin{F_{\alpha/\beta}(q)}\coloneqq\sum_{T\in\SYT(\alpha/\beta)}q^{\maj(T)}.
 \]
-where $\maj$ is the \hyperref[descentsMajorIndex]{major index}.
+Here $\SYT(\alpha/\beta)$ is the set of
+\hyperref[standardYoungTableau]{standard Young tableaux} of shape
+$\alpha/\beta$. The \hyperref[descentsMajorIndex]{major index}
+$\maj(T)$ is the sum of the $i$ for which $i+1$ lies in a lower row
+than $i$.
 For a partition $\lambda$, write $n\lambda=(n\lambda_1,n\lambda_2,\dotsc)$.
 
-\begin{theorem}[\cite[Thm.~49]{AlexanderssonPfannererRubeyUhlin2020}]
+\begin{theorem}
 Let $\lambda/\mu$ be a skew shape and let $n\geq1$.
-There is an action of $C_n$ on $\SYT(n\lambda/n\mu)$ such that
+There is an action of $\grpc_n$ on $\SYT(n\lambda/n\mu)$ such that
 \[
-  \left(\SYT(n\lambda/n\mu),C_n,F_{n\lambda/n\mu}(q)\right)
+  \left(\SYT(n\lambda/n\mu),\grpc_n,F_{n\lambda/n\mu}(q)\right)
 \]
-exhibits the \hyperref[cyclicSieving]{cyclic sieving phenomenon}.
+exhibits the \hyperref[cspDefinition]{cyclic sieving phenomenon}.
 \end{theorem}
 
 
-\subsection[cspStretchedProofIdentities]{Symmetric-function identities}
+\subsection[cspStretchedProofIdentities]{Schur functions and root-of-unity evaluations}
 
-Let $\varphi_k$ be the ring homomorphism on symmetric functions defined by
+For $k\geq1$, let $\varphi_k$ be the ring homomorphism on symmetric
+functions over $\setQ$ defined on the power sums by
 \[
   \defin{\varphi_k(\powerSum_j)}\coloneqq
   \begin{cases}
@@ -51,9 +51,10 @@ adjoint to the homomorphism $\powerSum_j\mapsto\powerSum_{kj}$.
 The quotient factorization used below is a special case of the skew
 quotient formula in \cite[Thm.~3.1]{Albion2023}.
 
-We also use the root-of-unity evaluation of skew fake degrees,
-\cite[Prop.~11]{AlexanderssonPfannererRubeyUhlin2020}:
-if $\alpha/\beta$ has $L>0$ cells and $\omega_j$ is any primitive $j$th root of unity, then
+For a skew shape $\alpha/\beta$ with $L>0$ cells, let $\omega_j$ be a
+primitive $j$th root of unity with $j\mid L$. The root-of-unity
+evaluation of skew fake degrees
+\cite[Proposition~11]{AlexanderssonPfannererRubeyUhlin2020} gives
 \[
   F_{\alpha/\beta}(\omega_j)=\left\langle\schurS_{\alpha/\beta},\powerSum_j^{L/j}\right\rangle
   \qquad(j\mid L).
@@ -65,9 +66,10 @@ In particular, these evaluations depend only on the order of the root.
 
 \begin{proof}
 For the empty shape, the single empty tableau is fixed and its
-major-index polynomial is $1$. Write $m=|\lambda/\mu|>0$ and
-$\zeta_j=\exp(2\pi i/j)$.
-For $d\mid n$, put $k=n/d$, and let $\lambda^{(d)}/\mu^{(d)}$ be the
+major-index polynomial is $1$. For a nonempty shape put
+$\defin{m}\coloneqq\abs{\lambda/\mu}$ and
+$\defin{\zeta_j}\coloneqq\exp(2\pi i/j)$ for $j\geq1$.
+For $d\mid n$, put $k=n/d$ and let $\defin{\lambda^{(d)}/\mu^{(d)}}$ be the
 disconnected skew shape with one component for each $1\leq r\leq k$,
 \[
   d(\lambda_r,\lambda_{r+k},\dotsc)
@@ -77,7 +79,7 @@ disconnected skew shape with one component for each $1\leq r\leq k$,
 Place the nonempty components from northeast to southwest with no shared
 rows or columns. The residue classes partition the original rows, and
 each row length is multiplied by $d$, so
-$|\lambda^{(d)}/\mu^{(d)}|=md$. A standard tableau of this shape uses
+$\abs{\lambda^{(d)}/\mu^{(d)}}=md$. A standard tableau of this shape uses
 each label from $1$ to $md$ once across the whole diagram.
 
 Applying $\varphi_k$ to the
@@ -85,14 +87,17 @@ Applying $\varphi_k$ to the
 \[
   \schurS_{n\lambda/n\mu}=\det\bigl(\completeH_{n\lambda_i-n\mu_j-i+j}\bigr)
 \]
-leaves an entry only when $i\equiv j\pmod k$.
+annihilates the entries with $i\not\equiv j\pmod k$.
 Grouping rows and columns by the same permutation gives the
-Jacobi--Trudi matrices for the components of $\lambda^{(d)}/\mu^{(d)}$. Hence
+Jacobi--Trudi matrices for the components of $\lambda^{(d)}/\mu^{(d)}$.
+Within a residue class, writing $i=r+ka$ and $j=r+kb$ gives
+complete homogeneous index $d\lambda_i-d\mu_j-a+b$ after applying
+$\varphi_k$. The row and column permutations have equal signs, so
 \[
-  \varphi_k(\schurS_{n\lambda/n\mu})=\schurS_{\lambda^{(d)}/\mu^{(d)}},
+  \varphi_k(\schurS_{n\lambda/n\mu})=\schurS_{\lambda^{(d)}/\mu^{(d)}}.
 \]
-with positive sign, since the row and column permutations are identical.
-The two identities above now give, for $e=\gcd(d,a)$,
+For $0\leq a<d$ and $e=\gcd(d,a)$, the order of $\zeta_d^a$ is $d/e$.
+Using the root-of-unity evaluation and the adjoint of $\varphi_k$ gives
 \[
 \begin{aligned}
   F_{\lambda^{(d)}/\mu^{(d)}}(\zeta_d^a)
@@ -103,7 +108,7 @@ The two identities above now give, for $e=\gcd(d,a)$,
 \]
 Here $\gcd(d,0)=d$.
 
-Let \defin{$a_d$} count the tableaux in $\SYT(\lambda^{(d)}/\mu^{(d)})$
+Let $\defin{a_d}$ count the tableaux in $\SYT(\lambda^{(d)}/\mu^{(d)})$
 whose major index is congruent to $1$ modulo $d$.
 The root-of-unity filter gives
 \[
@@ -122,10 +127,10 @@ Möbius inversion gives
   F_{n\lambda/n\mu}(\zeta_n^e)=\sum_{d\mid e}d\,a_d
   \qquad(e\mid n).
 \]
-The case $e=n$ shows that
-$|\SYT(n\lambda/n\mu)|=\sum_{d\mid n}d\,a_d$.
-Choose a permutation $\rho$ of $\SYT(n\lambda/n\mu)$ with exactly $a_d$ cycles of
-length $d$, for each $d\mid n$. Its order divides $n$. The $r$th power
+At $e=n$, the sum $\sum_{d\mid n}d\,a_d$ is the total number of tableaux.
+Since each $a_d$ is a nonnegative integer, we may partition the tableaux
+into $a_d$ sets of size $d$ for each $d\mid n$. Take $\rho$ to be a
+cycle on each set. Its order divides $n$. The $r$th power
 fixes every tableau in a $d$-cycle exactly when $d\mid r$. The count is
 \begin{align*}
   \sum_{d\mid\gcd(n,r)}d\,a_d
@@ -136,21 +141,50 @@ which proves cyclic sieving.
 \end{proof}
 
 
-\subsection[cspStretchedProofRows]{Rows of divisible length}
+\begin{example}
+\label{cspStretchedProofFour}
+% Related Rust: sym-poly/core/src/tableau/skew.rs, standard_tableaux_iter and descent_set.
+Take $\lambda=(1,1)$, $\mu=\varnothing$ and $n=4$.
+We determine the orbit counts $a_1,a_2,a_4$ for the fourteen standard
+tableaux of shape $(4,4)$.
+
+For $d=1$ the auxiliary diagram consists of two boxes in different
+rows and columns. Both tableaux contribute, so $a_1=2$.
+For $d=2$ we have two disjoint rows of length two. Reading the labels
+in increasing order, record $A$ for the upper row and $B$ for the lower.
+Each occurrence of $AB$ gives a descent. Of the six words, only
+$ABBA$ and $BAAB$ have odd major index, namely $1$ and $3$.
+Thus $a_2=2$.
+
+For $d=4$ we use the original shape $(4,4)$. Counting by major index
+modulo four gives
+\[
+ \begin{aligned}
+ F_{(4,4)}(q)&\equiv 6+2q+4q^2+2q^3\\
+ &\hspace{2em}\pmod{q^4-1}.
+ \end{aligned}
+\]
+Thus $a_4=2$. We may take two fixed points, two transpositions and
+two $4$-cycles. Squaring the generator fixes $2+2\cdot2=6$ tableaux,
+in agreement with $F_{(4,4)}(-1)=6$.
+\end{example}
+
+\subsection[cspStretchedProofRows]{Skew shapes with row lengths divisible by $n$}
 
 The same argument proves the full statement of
-\cite[Thm.~49]{AlexanderssonPfannererRubeyUhlin2020}.
+\cite[Theorem~49]{AlexanderssonPfannererRubeyUhlin2020}.
 
 \begin{corollary}
-Let $\alpha/\beta$ be a skew shape such that every row has length divisible
-by $n$. There is an action of $C_n$ on $\SYT(\alpha/\beta)$ exhibiting
+Let $n\geq1$ and let $\alpha/\beta$ be a skew shape such that every row has
+length divisible by $n$. There is an action of $\grpc_n$ on $\SYT(\alpha/\beta)$ exhibiting
 cyclic sieving with polynomial $F_{\alpha/\beta}(q)$.
 \end{corollary}
 
 \begin{proof}
-The empty shape is immediate. Write $|\alpha/\beta|=nm>0$.
+For the empty shape, the single tableau is fixed. Otherwise write
+$\abs{\alpha/\beta}=nm>0$.
 For $k\mid n$, pad $\alpha,\beta$ to a common length $L$ and put
-$A_i=\alpha_i+L-i$ and $B_i=\beta_i+L-i$.
+$\defin{A_i}\coloneqq\alpha_i+L-i$ and $\defin{B_i}\coloneqq\beta_i+L-i$.
 The sequences are strictly decreasing and nonnegative, and
 $A_i\equiv B_i\pmod k$ at every index.
 Thus applying $\varphi_k$ to Jacobi--Trudi allows the same permutation of
@@ -159,10 +193,12 @@ rows and columns to group entries by residue modulo $k$.
 For $r\in\{0,\dotsc,k-1\}$, let $i_1<\dotsb<i_t$ be its common index set.
 For $1\leq s\leq t$, define
 \begin{align*}
-  u_s&=\frac{A_{i_s}-r}{k}-(t-s),\\
-  v_s&=\frac{B_{i_s}-r}{k}-(t-s).
+  \defin{u_s}&\coloneqq\frac{A_{i_s}-r}{k}-(t-s),\\
+  \defin{v_s}&\coloneqq\frac{B_{i_s}-r}{k}-(t-s).
 \end{align*}
-Then $u,v$ are partitions with nonnegative parts and $v\subseteq u$.
+Within a residue class, each of the two sequences of quotients
+decreases by at least one at every step. Subtracting $t-s$ yields
+partitions with nonnegative parts. We have $v\subseteq u$ since $B_i\leq A_i$.
 The corresponding block entry, for $1\leq s,b\leq t$, is
 \[
   \completeH_{(A_{i_s}-B_{i_b})/k}
@@ -170,10 +206,10 @@ The corresponding block entry, for $1\leq s,b\leq t$, is
 \]
 so its determinant is $\schurS_{u/v}$.
 Consequently, $\varphi_k(\schurS_{\alpha/\beta})$ is the \hyperref[schurFunction]{Schur function}
-of a disconnected skew diagram of size $|\alpha/\beta|/k$, with positive
-sign. Use this skew shape in place of $\lambda^{(n/k)}/\mu^{(n/k)}$ in the
-preceding proof; the
-root-of-unity filter and Möbius inversion apply unchanged.
+of a disconnected skew diagram of size $\abs{\alpha/\beta}/k$, with positive
+sign. Using this skew shape in place of $\lambda^{(n/k)}/\mu^{(n/k)}$
+in the preceding proof gives the orbit counts by the same root-of-unity
+filter and Möbius inversion.
 \end{proof}
 
 
@@ -204,7 +240,7 @@ For a straight shape, the major-index polynomial is
 \[
   F_{n\lambda}(q)
   =q^{n b(\lambda)}
-    \frac{[n|\lambda|]_q!}{\prod_{u\in n\lambda}[h(u)]_q},
+    \frac{[n\abs{\lambda}]_q!}{\prod_{u\in n\lambda}[h(u)]_q},
 \]
 where $b(\lambda)=\sum_i(i-1)\lambda_i$ and $h(u)$ is the
 \hyperref[hookLength]{hook length} of $u$.
@@ -213,6 +249,10 @@ $q$-hook formula used on the
 \hyperref[cspStretchedSYT]{tableaux cyclic sieving page} gives the same CSP.
 
 \begin{problem}
-Find a natural action of $C_n$ on $\SYT(n\lambda/n\mu)$ which realizes
+Find a natural action of $\grpc_n$ on $\SYT(n\lambda/n\mu)$ which realizes
 this cyclic sieving phenomenon for arbitrary skew shapes $\lambda/\mu$.
 \end{problem}
+
+\begin{remark}
+We found this proof with the help of ChatGPT.
+\end{remark}

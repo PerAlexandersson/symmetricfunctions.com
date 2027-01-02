@@ -1,46 +1,45 @@
 \metatitle{An oriented puzzle rule for Littlewood--Richardson coefficients}
-\metadescription{A four-label Littlewood-Richardson puzzle rule, a bijection with Knutson-Tao puzzles, and a proof that its inverse requires arbitrarily distant boundary information.}
+\metadescription{We give a four-label Littlewood--Richardson puzzle rule and prove a bijection with Knutson--Tao puzzles whose inverse has no fixed radius.}
 
 
 \section[lrChiralPuzzlesProof]{An oriented puzzle rule for Littlewood--Richardson coefficients}
 
-In this \hyperref[newProofs]{new proof} we give a four-label puzzle rule for
+We give a four-label puzzle rule for
 \hyperref[littlewoodRichardsonModels]{Littlewood--Richardson coefficients}
 and prove that it is bijective with
 \hyperref[lrTilingsPuzzles]{Knutson--Tao puzzles}.
-The map to Knutson--Tao puzzles replaces each triangle separately.
-Its inverse is determined row by row, but no fixed neighborhood determines
-the inverse for all boundary words. To see why, we construct two families with
-coefficient one. Their Knutson--Tao puzzles agree above the bottom row,
-but their four-label puzzles differ near the apex.
+We map each four-label triangle to a Knutson--Tao triangle using a
+table of pieces and recover the four-label puzzle one row at a time,
+starting at the bottom. Two families with coefficient one show that
+the inverse depends on arbitrarily distant labels. Their Knutson--Tao
+puzzles agree above the bottom row, and their four-label puzzles differ
+near the apex.
 
-The \hyperref[littlewoodRichardsonTilings]{survey of planar LR models}
-shows the two rules on the same six examples.
+The \hyperref[lrTilingsExample]{gallery of planar models} shows the six
+puzzles in each model for a single Littlewood--Richardson coefficient.
 
 
 \subsection[lrChiralDefinition]{The pieces and boundary conventions}
 
-Subdivide an equilateral triangle of side $n$ into unit triangles.
-We label each edge with one of
+We subdivide an equilateral triangle of side length $n$ into unit
+triangles and label each edge with one of
 $\mathtt{0},\mathtt{1},\mathtt{a},\mathtt{b}$, and use only
 $\mathtt{0},\mathtt{1}$ on the boundary.
 Let $L,R,H$ denote the directions parallel to the northwest, northeast
 and horizontal sides, respectively. We write a unit triangle as the triple
 of its labels in the order $(L,R,H)$, for both orientations.
 
-The allowed pieces are the upward and downward triangles in the last two
-columns of the table below. This defines the
-\defin{oriented four-label puzzle rule}\label{lrChiralFourLabelRule},
-also called chiral-4. The pieces have fixed orientations. Their rotations
-are allowed only when they are listed.
-There are nine upward and seven downward pieces.
+The \defin{oriented four-label puzzle rule}\label{lrChiralFourLabelRule}
+uses the nine upward and seven downward triangles in the last two columns
+of the table. Each triangle occupies the indicated orientation, and
+adjacent triangles must agree on their shared edge.
 
 In the first column, $\mathtt{x}$ is the internal edge obtained by
 splitting a Knutson--Tao rhombus into two triangles. The five triples in
 this column are precisely the Knutson--Tao triangle types in each
 orientation \cite{KnutsonTaoWoodward2004}.
-The table also defines a map $\varphi$ from each four-label triangle
-to the Knutson--Tao triangle in its row.
+The table also defines a map $\defin{\varphi}$ from each four-label
+triangle to the Knutson--Tao triangle in its row.
 
 \begin{tabular}{lll}
 \toprule
@@ -59,14 +58,15 @@ $\mathtt{x10}$ & $\mathtt{b10}$ & $\mathtt{b10}$ \\
 \end{figure}
 
 Read the northwest boundary $u$ from bottom to top, the northeast boundary
-$v$ from top to bottom, and the South boundary $w$ from left to right.
-For a binary word $u$ with $d$ ones, let $\lambda(u)$ be the partition whose
+$v$ from top to bottom, and the southern boundary $w$ from left to right.
+For a binary word $u$ of length $n$ with $d$ ones, let
+$\defin{\lambda(u)}$ be the partition whose
 $i$th part is the number of zeros to the right of the $i$th one, counting
 the ones from left to right. Thus $\lambda(u)$ fits in a
 $d\times(n-d)$ rectangle. For three words of equal length and content,
 write
 \[
- c_{u,v}^{w}\coloneqq c_{\lambda(u),\lambda(v)}^{\lambda(w)}.
+ \defin{c_{u,v}^{w}}\coloneqq c_{\lambda(u),\lambda(v)}^{\lambda(w)}.
 \]
 
 \begin{theorem}\label{lrChiralBijection}
@@ -74,7 +74,7 @@ For every three binary words $u,v,w$ of equal length and equal content,
 applying $\varphi$ to each triangle gives a bijection from the oriented
 four-label puzzles with boundary $(u,v,w)$ to the Knutson--Tao puzzles
 with the same boundary. In particular, the number of four-label puzzles
-is $c_{u,v}^{w}$ by the puzzle rule in \cite[Thm.~1]{KnutsonTaoWoodward2004}.
+is $c_{u,v}^{w}$ by the puzzle rule in \cite[Theorem~1]{KnutsonTaoWoodward2004}.
 \end{theorem}
 
 We first show that the images of adjacent triangles agree on their shared
@@ -89,7 +89,7 @@ each $\mathtt{b}$ has a $\mathtt{1}$ or $\mathtt{b}$ immediately to its left.
 \end{lemma}
 
 \begin{proof}
-There is no $\mathtt{b}$ on the South boundary. Any other horizontal
+The southern boundary is binary. Any horizontal
 $\mathtt{b}$ is the top edge of the downward triangle $\mathtt{abb}$.
 Its $R$-edge is $\mathtt{b}$, so the upward triangle immediately to
 its left must be $\mathtt{ab1}$.
@@ -118,15 +118,14 @@ $\mathtt{000}$ & $\mathtt{01b}$ & $\mathtt{0},\mathtt{1}$ \\
 The last pair cannot occur. Its upward triangle has horizontal label
 $\mathtt{b}$. The previous upward triangle has $R$-label $\mathtt{0}$,
 so its horizontal label is $\mathtt{0}$ or $\mathtt{a}$, contrary to
-the lemma. The lemma also proves preservation of the northwest boundary:
-the only possible change there would be
-$\mathtt{01b}\mapsto\mathtt{111}$, but this would put $\mathtt{b}$
-first in a horizontal row. The other boundary labels are preserved
-directly by the piece table.
+the lemma. At the northwest boundary the only possible change is
+$\mathtt{01b}\mapsto\mathtt{111}$. The lemma excludes it, since
+$\mathtt{b}$ would be first in a horizontal row. For the other two
+sides, the table preserves the binary labels on the corresponding edges.
 
 It remains to exclude the two disagreements with image labels
-$\mathtt{1},\mathtt{0}$. Assign integers to the Knutson--Tao labels
-according to direction:
+$\mathtt{1},\mathtt{0}$. We assign integer weights to the Knutson--Tao
+labels in each direction using the functions in the table.
 \[
 \begin{array}{c|rrr}
  &\mathtt{0}&\mathtt{1}&\mathtt{x}\\ \hline
@@ -143,15 +142,15 @@ Apply this identity to every image triangle, with sign $+1$ for upward
 triangles and $-1$ for downward triangles. Matching internal edges cancel.
 Each remaining disagreement contributes $-1$, while the boundary
 contributes the number of northwest ones minus the number of northeast
-ones. Writing $|u|_1$ for the number of ones in $u$, we obtain
+ones. Writing $\defin{\abs{u}_1}$ for the number of ones in $u$, we obtain
 \[
- \#\{\text{disagreements}\}=|u|_1-|v|_1=0.
+ \#\{\text{disagreements}\}=\abs{u}_1-\abs{v}_1=0.
 \]
-Thus $\varphi$ sends every four-label puzzle with an LR boundary to a
-Knutson--Tao puzzle with that boundary.
+Thus $\varphi$ sends each four-label puzzle with the boundary in the
+theorem to a Knutson--Tao puzzle with the same boundary.
 
 
-\subsection[lrChiralLift]{The unique lift of a Knutson--Tao puzzle}
+\subsection[lrChiralLift]{Reconstructing the four-label puzzle row by row}
 
 For a word in $\{\mathtt{0},\mathtt{1},\mathtt{x}\}$, an
 \defin{admissible decoration}\label{lrChiralAdmissibleDecoration} replaces
@@ -175,13 +174,12 @@ Its upper horizontal word is again an admissible decoration.
 \end{lemma}
 
 \begin{proof}
-Read a horizontal KT word and its decoration from left to right.
-We start in state $N$. The first $\mathtt{1}$ in a run takes us
-to $F$. From the second letter on, the state records whether the run
-is unchanged ($U$) or decorated with $\mathtt{b}$'s ($P$).
-Appending $\mathtt{0}$ or $\mathtt{x}$ returns to $N$.
-For a new $\mathtt{1}$, the allowed transitions, labelled by its
-decoration, are
+Read a horizontal Knutson--Tao word and its decoration from left to right.
+We use $N$ at the start and after each $\mathtt{0}$ or $\mathtt{x}$.
+The first $\mathtt{1}$ of a run takes us to $F$. From the second
+$\mathtt{1}$ onward, we use $U$ for an unchanged run and $P$ for a run
+decorated with $\mathtt{b}$'s. When we read a $\mathtt{1}$, the
+transition is labelled by the corresponding letter in the decoration.
 \[
  \begin{gathered}
  N\xrightarrow{\mathtt{1}}F,\\
@@ -190,13 +188,13 @@ decoration, are
  \end{gathered}
 \]
 
-Scan the triangle row as an upward triangle followed by a downward
-triangle, ending with one final upward triangle.
+Scan the triangle row in pairs consisting of an upward triangle and the
+downward triangle to its right. The final upward triangle is unpaired.
 Just before an upward triangle, record the Knutson--Tao $L$-label, the
 state of the decorated lower word, and the possible pairs consisting of
 the four-label $L$-label and the state of the upper word.
-The following table is an invariant. Each listed pair is realized by
-exactly one partial filling; no other partial filling occurs.
+The table lists the possible sets of such pairs at each step. Each pair
+in the applicable set corresponds to exactly one partial filling.
 
 \begin{tabular}{lll}
 \toprule
@@ -219,8 +217,9 @@ $\mathtt{1}$ & $P$ & $\{(\mathtt{0},U),(\mathtt{1},U)\}$ \\
 \bottomrule
 \end{tabular}
 
-The initial possibilities are the first and ninth rows, from the binary
-left boundary. There are nine matching Knutson--Tao up--down pairs:
+The initial possibilities are the first and ninth rows, according to
+the binary left boundary label. The nine Knutson--Tao pairs with matching
+labels on their shared $R$-edge are
 \[
 \begin{array}{ccc}
 (\mathtt{000},\mathtt{000})&
@@ -234,23 +233,31 @@ left boundary. There are nine matching Knutson--Tao up--down pairs:
 (\mathtt{x10},\mathtt{x10}).
 \end{array}
 \]
-Substitute their preimages from the piece table and match the common
-$R$-edge. For every compatible lower-word transition, the resulting
-possibilities give one row of the invariant table, with each pair still
-occurring once. The upper-word transition is always one of the allowed
-transitions above.
-For example, the pair $(\mathtt{0x1},\mathtt{0x1})$ in the first
-invariant state lifts to $(\mathtt{0a1},\mathtt{aa1})$, giving the
-second state. From the second state, the next unchanged $\mathtt{1}$
-forces $(\mathtt{ab1},\mathtt{abb})$, giving the third state.
+For each pair we choose preimages from the piece table, using the given
+lower horizontal label on the upward triangle and matching the shared
+$R$-edge. We read the new upper horizontal label on the downward triangle
+and its $L$-label for the next step. For each compatible lower-word
+transition, this check gives one set in the table, with each pair occurring
+once and every upper-word transition admissible.
+For example, $(\mathtt{0x1},\mathtt{0x1})$ in the first row of the table
+lifts to $(\mathtt{0a1},\mathtt{aa1})$, giving the second row. From that
+row, a second pair of this type with unchanged lower $\mathtt{1}$
+forces $(\mathtt{ab1},\mathtt{abb})$, giving the third row.
 
-At the final upward triangle, require that its right edge is the prescribed
-binary boundary label. Substitution of each allowed final triangle into
-the invariant table leaves exactly one completion. This proves existence,
-uniqueness and admissibility of the upper word.
+At the final upward triangle the $R$-label is binary. The type
+$\mathtt{000}$ has one completion since the table gives a unique
+four-label $L$-label for $\mathtt{0}$. For type $\mathtt{111}$, a lower
+$\mathtt{1}$ selects $\mathtt{111}$ and a lower $\mathtt{b}$ selects
+$\mathtt{01b}$. In the latter case the lower state permits a
+$\mathtt{b}$ transition only when the table supplies the required
+$L$-label $\mathtt{0}$. For $\mathtt{10x}$ and $\mathtt{x10}$, the
+table supplies the required $L$-label of their unique preimages
+$\mathtt{10a}$ and $\mathtt{b10}$. This gives exactly one completion
+with the prescribed right boundary. The upper word is admissible by the
+transition check for the paired triangles.
 \end{proof}
 
-Starting with the South boundary, apply the lemma successively to the rows.
+Starting with the southern boundary, we apply the lemma successively to the rows.
 This constructs a unique four-label lift of every Knutson--Tao puzzle.
 Together with the projection argument, it proves
 \hyperref[lrChiralBijection]{the bijection theorem}.
@@ -261,7 +268,7 @@ It retains multiplicities of partial fillings and includes all possible
 upper-word transitions.
 
 
-\subsection[lrChiralNonlocalInverse]{Why no fixed neighborhood determines the inverse}
+\subsection[lrChiralNonlocalInverse]{The inverse has no fixed radius}
 
 A radius-one neighborhood of an edge consists of all unit triangles
 touching either endpoint. At each subsequent step, add all triangles
@@ -281,10 +288,10 @@ size and the absolute coordinates of the edge.
 For $n\geq4$, consider the boundary triples
 \[
 \begin{aligned}
- A_n&=(\mathtt{0}^{n-2}\mathtt{11},\;
+ \defin{A_n}&\coloneqq(\mathtt{0}^{n-2}\mathtt{11},\;
        \mathtt{11}\mathtt{0}^{n-2},\;
        \mathtt{11}\mathtt{0}^{n-2}),\\
- B_n&=(\mathtt{1}\mathtt{0}^{n-3}\mathtt{11},\;
+ \defin{B_n}&\coloneqq(\mathtt{1}\mathtt{0}^{n-3}\mathtt{11},\;
        \mathtt{11}\mathtt{0}^{n-3}\mathtt{1},\;
        \mathtt{111}\mathtt{0}^{n-3}).
 \end{aligned}
@@ -296,9 +303,8 @@ $B_n$ contains three. Their coefficients are
  \qquad
  c_{(n-3),(n-3,n-3)}^{(n-3,n-3,n-3)}=1.
 \]
-The second equality follows from the
-\hyperref[schurPieriRule]{Pieri rule}: the added third row is a horizontal
-strip. Thus both boundaries have unique puzzles in each model.
+The second equality follows from the \hyperref[schurPieriRule]{Pieri rule}
+since the added third row is a horizontal strip. Thus both boundaries have unique puzzles in each model.
 
 Number the triangle rows by their number $r$ of upward triangles, starting
 with $r=1$ at the apex. Read a row as $r-1$ up--down pairs followed by
@@ -317,13 +323,14 @@ For $B_n$, every row above the bottom is identical, and the bottom row is
  (\mathtt{x10},\mathtt{x10})^{n-4}\,\mathtt{x10}.
 \]
 Here an exponent denotes repetition of the displayed pair.
-The shared edges match: the repeated mixed triangles match along
-$R=\mathtt{x}$ in the first formula and $R=\mathtt{1}$ in the second.
+The repeated mixed pairs have matching $R$-labels across the shared edge
+of each pair. The label is $\mathtt{x}$ in the first formula and
+$\mathtt{1}$ in the second.
 The upper horizontal word of the second formula is
 $\mathtt{11}\mathtt{0}^{n-3}$, as in $A_n$.
 The exterior labels are precisely the displayed boundaries.
 
-Let $h_r$ be the second horizontal label in the word of length $r$ in a
+Let $\defin{h_r}$ be the second horizontal label in the word of length $r$ in a
 four-label lift. In each row of the first displayed form, the first
 up--down pair lifts to $(\mathtt{0a1},\mathtt{aa1})$.
 The lower label determines the second pair of triangles as follows.
@@ -336,21 +343,21 @@ h_r&\text{up}&\text{down}&h_{r-1}\\ \hline
 \]
 The next upward triangle is $\mathtt{a00}$, and the remaining triangles
 are $\mathtt{000}$.
-Writing $\tau$ for the interchange of $\mathtt{1}$ and $\mathtt{b}$,
+Writing $\defin{\tau}$ for the interchange of $\mathtt{1}$ and $\mathtt{b}$,
 we obtain
 \[
  h_{r-1}=\tau(h_r).
 \]
 
-For $A_n$, the South boundary gives $h_n=\mathtt{1}$.
+For $A_n$, the southern boundary gives $h_n=\mathtt{1}$.
 For $B_n$, the bottom row lifts by keeping all its initial
 $\mathtt{111}$ triangles and replacing every $\mathtt{x10}$ by
 $\mathtt{b10}$. Hence $h_{n-1}=\mathtt{1}$ in this lift, whereas
 $h_{n-1}=\mathtt{b}$ in the lift of $A_n$.
-The recurrence gives opposite labels at every corresponding second
+The recurrence gives different labels at every corresponding second
 horizontal edge in the common rows.
-Both possibilities reach the apex: the row of length two is all
-$\mathtt{111}$ when $h_2=\mathtt{1}$, and is
+In the row of length two, all triangles are $\mathtt{111}$ when
+$h_2=\mathtt{1}$. The row is
 $\mathtt{111},\mathtt{011},\mathtt{01b}$ when $h_2=\mathtt{b}$.
 The top triangle is $\mathtt{111}$ in both cases.
 
@@ -358,10 +365,9 @@ Fix $R$ and examine the second horizontal edge in the word of length two.
 Take $n\geq\max(4,R+3)$.
 Its radius-$R$ neighborhood cannot reach the bottom row, so the two
 Knutson--Tao neighborhoods agree, with the same board size and absolute
-coordinates. The corresponding four-label edges have different labels.
-Since the puzzle sets for each boundary are singletons, every
-boundary-preserving bijection must use these fillings. This proves the
-claim.
+coordinates. Since each boundary has coefficient one, every boundary-preserving
+bijection must use the displayed four-label fillings. Their labels at the chosen
+edge differ, so a rule using that radius cannot implement both bijections.
 \end{proof}
 
 \begin{example}\label{lrChiralLocalityExample}
@@ -373,25 +379,25 @@ At $n=6$, the two boundary triples are
  \end{aligned}
 \]
 Each figure shows the Knutson--Tao puzzle and its four-label lift.
-The Knutson--Tao puzzles have identical triangles above their bottom rows;
-the four-label puzzles have opposite labels on the second horizontal edge
-in every common row of length at least two.
+The Knutson--Tao puzzles have identical triangles above their bottom rows.
+The four-label puzzles have different labels on the second horizontal
+edge in every common row of length at least two.
 \begin{figuregallery}[id=lrChiralLocalityGallery]
 \galleryitem{Boundary $A_6$}{\svgimg[width=1.0]{svg-images/lrChiralLocalityA.svg}{The unique Knutson-Tao puzzle and its four-label lift for boundary 000011, 110000, 110000.}}
 \galleryitem{Boundary $B_6$}{\svgimg[width=1.0]{svg-images/lrChiralLocalityB.svg}{The unique Knutson-Tao puzzle and its four-label lift for boundary 100011, 110001, 111000.}}
 \end{figuregallery}
 \end{example}
 
-\subsection[lrChiralWeights]{A horizontal-edge statistic}
+\subsection[lrChiralWeights]{Weighting horizontal edges labelled $\mathtt{b}$}
 
-Let $b_H(P)$ be the number of horizontal $\mathtt{b}$-edges in a
+Let $\defin{b_H(P)}$ be the number of horizontal $\mathtt{b}$-edges in a
 four-label puzzle $P$, counting each edge once, and define
 \[
- C_{u,v}^{w}(q)\coloneqq\sum_Pq^{b_H(P)},
+ \defin{C_{u,v}^{w}(q)}\coloneqq\sum_Pq^{b_H(P)},
 \]
 where the sum is over puzzles with boundary $(u,v,w)$.
-Then $C_{u,v}^{w}(1)=c_{u,v}^{w}$, but these polynomials do not respect
-interchange of the two inputs.
+By the bijection, $C_{u,v}^{w}(1)=c_{u,v}^{w}$. The following example
+shows how the weight depends on the order of the inputs.
 
 \begin{example}
 The construction of $A_n$ also applies at $n=3$. Its unique four-label
@@ -422,18 +428,17 @@ $r_u(q)r_v(q)/r_w(q)$, so it cannot make them equal.
 
 \subsection[lrChiralRelatedModels]{Related planar models}
 
-The four-label rule has sixteen directed triangles, compared with ten
-when the Knutson--Tao rhombi are split. It distinguishes the three lattice
-directions, while the Knutson--Tao pieces are closed under rotation.
-The bijection converts either puzzle to the other in time linear in the
-number of triangles: its inverse processes each row with the finite set
-of states in the row-lift lemma.
+The four-label rule uses sixteen triangles with fixed orientation and
+edge directions. Splitting the Knutson--Tao rhombi gives ten oriented
+triangles in a set closed under rotation. The bijection converts either
+puzzle to the other in time linear in the number of triangles, since the
+inverse checks a fixed number of states at each pair of triangles.
 
 Other \hyperref[littlewoodRichardsonTilings]{planar LR models} have
 explicit bijections with Knutson--Tao puzzles.
 \name{Ilse Fischer} and \name{Philippe Nadeau} use two families of paths
 to describe oriented fully packed loops of excess zero
-\cite[Thm.~5.7]{FischerNadeau2015}.
+\cite[Theorem~5.7]{FischerNadeau2015}.
 \name{Kevin Purbhoo}'s mosaics have a migration operation giving
 commutativity and associativity bijections \cite{Purbhoo2008}.
 

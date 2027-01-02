@@ -16,7 +16,7 @@ containing this example, we characterize which matroids are Rayleigh.
 
 Consider the \hyperref[rookMatroidDefinition]{rook matroid}
 $\mathcal R_{666633/222}$ of the board below. Every rook matroid is a
-positroid \cite[Thm.~3.26]{AlexanderssonJal2024x}. A basis $B$ consists of
+positroid \cite[Theorem~3.26]{AlexanderssonJal2024x}. A basis $B$ consists of
 the empty rows and occupied columns of a
 \hyperref[nonNestingRookPlacement]{non-nesting rook placement}.
 
@@ -25,19 +25,24 @@ the empty rows and occupied columns of a
 \end{figure}
 
 Let $i$ and $j$ be the indicators of $4\in B$ and $9\in B$, respectively.
-Put $Q=\{5,6,7,8\}$ and $S=\{1,2,3,10,11,12\}$.
+Put $\defin{Q}\coloneqq\{5,6,7,8\}$ and
+$\defin{S}\coloneqq\{1,2,3,10,11,12\}$.
 A six-element set $B$ is a basis if and only if
 \[
- |B\cap Q|+i\le 3,\qquad |B\cap S|+i\le 4.
+ \abs{B\cap Q}+i\le 3,\qquad \abs{B\cap S}+i\le 4.
 \]
-Indeed, rooks in columns $7,8$ must lie in rows $4,5,6$, and those in
-columns $10,11,12$ in rows $1,2,3,4$. Conversely, match the occupied columns from
-right to left with the nonempty rows from top to bottom. The two
-bounds suffice since column $9$ meets every row.
+Rooks in columns $7,8$ must lie in rows $4,5,6$, so the number of these
+occupied columns plus the number of empty rows among $4,5,6$ is at
+most three. Columns $10,11,12$ and rows $1,2,3,4$ give the second
+bound in the same way. Conversely, match the occupied columns in
+decreasing order with the nonempty rows in increasing order. The
+two bounds leave enough rows at both ends of this ordering, and
+column $9$ meets every row.
 
-Let $N_{ij}$ count the bases with indicators $i,j$. If $h=|B\cap Q|$,
-then $|B\cap S|=6-i-j-h$. The two basis bounds give
-$2-j\le h\le 3-i$, so
+Let $N_{ij}$ count the bases with indicators $i,j$. If
+$\defin{h}\coloneqq\abs{B\cap Q}$, then $\abs{B\cap S}=6-i-j-h$.
+The two basis bounds give $2-j\leq h\leq 3-i$. We choose $h$ elements
+of $Q$ and $6-i-j-h$ of $S$, so
 \begin{align*}
  N_{ij}&=\sum_{h=2-j}^{3-i}\binom4h\binom6{6-i-j-h},\\
  (N_{ij})_{i,j=0}^1&=\begin{pmatrix}170&240\\120&170\end{pmatrix}.
@@ -52,19 +57,24 @@ with marked elements $3,10$.
 
 \subsection[positroidRayleighComparison]{Rayleigh inequalities and stability}
 
-For distinct elements $p,r$, the
-\hyperref[basisGeneratingPolynomial]{basis-generating polynomial}
-$F(\mathbf x)=\sum_B\mathbf x^B$ has the form
+Let $M$ be a matroid with \hyperref[basisGeneratingPolynomial]{basis-generating
+polynomial} $F(\xvec)=\sum_{B\in\mathcal B(M)}\xvec^B$, where
+$\defin{\xvec^B}\coloneqq\prod_{e\in B}x_e$. For distinct elements $p,r$, group
+the bases according to whether they contain each of $p$ and $r$.
+This gives
 \[
  F=F_{00}+x_pF_{10}+x_rF_{01}+x_px_rF_{11},
 \]
-where the $F_{ij}$ are independent of $x_p,x_r$. The Rayleigh difference is
+where $F_{ij}$ sums the monomials with the two indicators $i,j$ and
+the factors of $x_p,x_r$ removed. The Rayleigh difference is
 \begin{align*}
- \Delta_{pr}F&=(\partial_pF)(\partial_rF)-F\partial_p\partial_rF\\
+ \defin{\Delta_{pr}F}&\coloneqq(\partial_pF)(\partial_rF)-F\partial_p\partial_rF\\
  &=F_{10}F_{01}-F_{00}F_{11}.
 \end{align*}
-For positive weights, $\Delta_{pr}F\ge0$ exactly when the two indicators
-have nonpositive covariance under $\Pr(B)=\mathbf x^B/F(\mathbf x)$.
+For positive weights, choose a basis with probability
+$\Pr(B)=\xvec^B/F(\xvec)$. The covariance of the indicators is
+$-x_px_r\Delta_{pr}F/F(\xvec)^2$, so it is nonpositive exactly when
+$\Delta_{pr}F\geq0$.
 
 A matroid is \hyperref[weakRayleighProperty]{Rayleigh} if $\Delta_{pr}F\ge0$
 for all pairs at all positive weights \cite{ChoeWagner2006}, and
@@ -73,9 +83,9 @@ real arguments. Since $F$ is \hyperref[multiAffinePolynomial]{multi-affine},
 the latter is equivalent to \hyperref[stablePolynomial]{real stability}
 \cite[Thm.~5.6]{Branden2007}.
 
-For $\mathcal R_{666633/222}$ we have $\Delta_{4,9}F(\mathbf1)=-100$.
-Thus this positroid is neither Rayleigh nor balanced. Balancedness
-requires nonpositive covariance at unit weights in every minor.
+For $\mathcal R_{666633/222}$ the four counts give
+$\Delta_{4,9}F(\onevec)=-100$. Since the inequality fails at unit weights,
+this positroid is neither Rayleigh nor \hyperref[balancedMatroid]{balanced}.
 See also \hyperref[balancedPositroidProof]{a balanced positroid that is not Rayleigh}.
 
 \begin{remark}
@@ -100,78 +110,94 @@ $F$ equal to $t$ and the last six equal to $1$, obtaining
  t^3(t^3+36t^2+225t+400).
 \]
 At $t=1$ we get $662$ bases. The cubic has discriminant $-602100$,
-so this matroid fails the strongly Rayleigh property.
+so the specialization has nonreal roots. Real stability is preserved
+by identifying variables and specializing variables to real constants,
+so the basis-generating polynomial fails the strongly Rayleigh property.
 Both basis polynomials are \hyperref[lorentzianPolynomial]{Lorentzian}
 \cite{BrandenHuh2020}.
 
 \subsection[positroidAdjacentIntervals]{Rayleigh inequalities for adjacent cyclic intervals}
 
 Let $I,J$ be disjoint nonempty \hyperref[cyclicIntervalDefinition]{cyclic intervals}
-of a positroid $M$ on $[n]$, with $J$ immediately following $I$. Put
+of a positroid $M$ on $[n]$, with $J$ immediately following $I$ in the cyclic
+order. For nonnegative integers $i,j$, define
 \[
- A_{ij}=\sum_{\substack{B\in\mathcal B(M)\\
-                |B\cap I|=i,\ |B\cap J|=j}}\mathbf x^B.
+ \defin{A_{ij}}\coloneqq\sum_{\substack{B\in\mathcal B(M)\\
+                \abs{B\cap I}=i,\ \abs{B\cap J}=j}}\xvec^B.
 \]
 
 \begin{theorem}
-For $i<k$ and $j<\ell$, the polynomial $A_{i\ell}A_{kj}-A_{ij}A_{k\ell}$
-has nonnegative coefficients. For $I=\{p\}$ and $J=\{r\}$ this polynomial
-is $x_px_r\Delta_{pr}F$.
+For $0\leq i<k$ and $0\leq j<\ell$, the polynomial
+$A_{i\ell}A_{kj}-A_{ij}A_{k\ell}$ has nonnegative coefficients.
+For singleton intervals $I=\{p\}$ and $J=\{r\}$ with $i=j=0$ and
+$k=\ell=1$, the polynomial is $x_px_r\Delta_{pr}F$.
 \end{theorem}
 
 \begin{proof}
 We exchange the counts on $J$ in a pair $(B,C)$ contributing to
 $A_{ij}A_{k\ell}$, preserving the counts on $I$ and the multiset union.
-Number the elements starting with $J$ and ending with $I$. At the cut after
-$t$ elements put $D(t)=|B\cap[t]|-|C\cap[t]|$. Then
+Number the elements starting with $J$ and ending with $I$. At the cut
+after $t$ elements put $\defin{D(t)}\coloneqq\abs{B\cap[t]}-\abs{C\cap[t]}$.
+Then
 \begin{align*}
  D(0)&=D(n)=0,\\
- D(|J|)&=j-\ell<0,\\
- D(n-|I|)&=k-i>0.
+ D(\abs{J})&=j-\ell<0,\\
+ D(n-\abs{I})&=k-i>0.
 \end{align*}
 
-For each cyclic interval $K=(u,v]$, let $m(K)=|B\cap K|+|C\cap K|$.
-Since $D(v)-D(u)=|B\cap K|-|C\cap K|$, the rank bounds for both bases
-amount to
+For each cyclic interval $K=(u,v]$, put
+$\defin{m(K)}\coloneqq\abs{B\cap K}+\abs{C\cap K}$.
+Then $D(v)-D(u)=\abs{B\cap K}-\abs{C\cap K}$, also when the interval
+wraps around, since $D(n)=D(0)$. The two intersection sizes are
+$(m(K)\pm(D(v)-D(u)))/2$. Bounding each by the rank of $K$ gives
 \[
- |D(v)-D(u)|\le 2\operatorname{rk}_M(K)-m(K).
+ \abs{D(v)-D(u)}\le 2\operatorname{rk}_M(K)-m(K).
 \]
-Make a graph on the cuts, identifying $0$ and $n$. Join $u,v$ whenever
+Make a graph on the cuts, identifying $0$ and $n$. Join $u,v$ if one
+of the cyclic intervals $K=(u,v]$ or $K=(v,u]$ satisfies
 \[
- |D(u)|+|D(v)|>2\operatorname{rk}_M(K)-m(K).
+ \abs{D(u)}+\abs{D(v)}>2\operatorname{rk}_M(K)-m(K).
 \]
-Along each edge the two values have the same strict sign. Hence the
-component of $|J|$ omits $n-|I|$.
+Along each edge $D(u),D(v)$ have the same strict sign. Otherwise
+$\abs{D(v)-D(u)}=\abs{D(u)}+\abs{D(v)}$ would violate the rank bound.
+Hence the connected component of $\abs{J}$ contains only cuts with
+negative values and omits the cut at $n-\abs{I}$.
 
-Negate $D$ on the component of $|J|$. For two cuts within the same
+Negate $D$ on the component of $\abs{J}$. For two cuts within the same
 component the absolute difference is unchanged. For cuts in different
 components, even the sum of their absolute values satisfies the rank
-bound. The new prefix counts
-$(m([t])\pm D(t))/2$ remain integral with unchanged endpoints. Each step
-is at most one by the singleton rank bound and at least zero by the bound
-on its complement. Thus we obtain two bases by the
+bound. The new prefix counts $(m([t])\pm D(t))/2$ remain integral because
+negation preserves parity. Both still start at zero and end at the rank
+of $M$. A step is at most one by the singleton rank bound and at least
+zero because the complementary interval has rank at most the rank of $M$.
+Thus each sequence is the sequence of prefix counts of a set of size
+$\operatorname{rk}(M)$. The interval bounds make both sets bases by the
 \hyperref[positroidPolytopes]{cyclic interval characterization}
 \cite{ArdilaRinconWilliams2014}.
 
-The new pair contributes to $A_{i\ell}A_{kj}$ with the same weight.
-Since the graph depends only on $m$ and $|D|$, repeating the operation
-recovers $(B,C)$.
+The sign change swaps the counts on $J$, and the unchanged cuts at the
+ends of $I$ preserve the counts on $I$. The new pair contributes to
+$A_{i\ell}A_{kj}$ with the same weight since $m$ on singletons is
+unchanged. The graph depends only on $m$ and the absolute values of $D$,
+so repeating the operation recovers $(B,C)$.
 \end{proof}
 
 \subsection[positroidRayleighFamily]{A two-parameter Rayleigh criterion}
 
-For $a,b\ge1$ put $k=a+b+1$. In the board
+Let $a,b$ be positive integers and put $\defin{k}\coloneqq a+b+1$. In the board
 \[
  (k^{b+1},(a+1)^a)/(a^b)
 \]
 mark the full row $p=b+1$ and the full column $r=k+a+1$.
 Let $Q$ consist of the bottom $a$ rows and leftmost $a$ columns,
 and $S$ of the top $b$ rows and rightmost $b$ columns.
-As in the \hyperref[positroidRayleighBoard]{first example}, the bases
-are the $k$-subsets $B$ satisfying
+As in the \hyperref[positroidRayleighBoard]{700-basis example}, the
+counts of occupied columns and empty rows on each side of the full
+column determine whether the ordered placement fits on the board.
+The bases are the $k$-subsets $B$ satisfying
 \begin{align*}
- |B\cap(Q\cup\{p\})|&\le a+1,\\
- |B\cap(S\cup\{p\})|&\le b+1.
+ \abs{B\cap(Q\cup\{p\})}&\le a+1,\\
+ \abs{B\cap(S\cup\{p\})}&\le b+1.
 \end{align*}
 
 \begin{theorem}
@@ -179,19 +205,24 @@ The rook matroid is Rayleigh if and only if
 \[
  \left(\frac a{a+1}\right)^2+\left(\frac b{b+1}\right)^2\le1.
 \]
-Every pair other than $\{p,r\}$ has a coefficientwise nonnegative
-Rayleigh difference.
+For every other pair, the Rayleigh difference has nonnegative coefficients.
 \end{theorem}
 
 \begin{proof}
-Write $E_i=e_i(\mathbf x_Q)$ and $G_j=e_j(\mathbf x_S)$ for the
-\hyperref[elementaryE]{elementary symmetric polynomials}. With $x=x_p$
-and $y=x_r$, grouping bases by the two intersection sizes gives
+Write $\defin{E_i}\coloneqq\elementaryE_i(\xvec_Q)$ and
+$\defin{G_j}\coloneqq\elementaryE_j(\xvec_S)$ for the
+\hyperref[elementaryE]{elementary symmetric polynomials} in the variables
+indexed by $Q$ and $S$, respectively. Set $\defin{x}\coloneqq x_p$ and
+$\defin{y}\coloneqq x_r$. The bounds on $B$ imply that $\abs{B\cap Q}$ is
+among $a-1,a,a+1$, and $\abs{B\cap S}$ among $b-1,b,b+1$.
+Grouping bases by these sizes gives
 \[
  F=\begin{pmatrix}E_{a-1}&E_a&E_{a+1}\end{pmatrix}
  H\begin{pmatrix}G_{b-1}\\G_b\\G_{b+1}\end{pmatrix},
 \]
-where
+where each entry of $H$ records the permitted choices from $\{p,r\}$
+for the corresponding intersection sizes. For instance, for sizes $a,b$
+we include exactly one of $p,r$, giving the middle entry $x+y$. The matrix is
 \[
  H=\begin{pmatrix}0&xy&y\\xy&x+y&1\\y&1&0\end{pmatrix}.
 \]
@@ -204,15 +235,17 @@ By the \hyperref[newtonInequalities]{Newton inequalities} in $2a$ and $2b$
 variables, the two ratios on the right are at most $(a/(a+1))^2$ and
 $(b/(b+1))^2$, respectively. Both attain equality at unit weights.
 
-The cyclic order is $p,Q,r,S$. Permuting labels within $Q$ or $S$
-preserves the bases. Thus the
-\hyperref[positroidAdjacentIntervals]{adjacent case} leaves only pairs
-$u\in Q$, $v\in S$ to check.
+The cyclic order is $p,Q,r,S$. Permuting labels within $Q$ or within $S$
+preserves the bases, so we can make any pair adjacent except the marked
+pair and pairs meeting both $Q$ and $S$. The
+\hyperref[positroidAdjacentIntervals]{adjacent interval theorem} proves
+coefficientwise nonnegativity for each pair that we can make adjacent.
 
-Let $E'_i=e_i(\mathbf x_{Q\setminus\{u\}})$, with $E'_i=0$ outside the
-degree range. Put
+For $u\in Q$ and $v\in S$, let
+$\defin{E'_i}\coloneqq\elementaryE_i(\xvec_{Q\setminus\{u\}})$, with
+$E'_i=0$ outside the degree range. Put
 \[
- L=\begin{pmatrix}E'_{a-1}&E'_a&E'_{a+1}\\
+ \defin{L}\coloneqq\begin{pmatrix}E'_{a-1}&E'_a&E'_{a+1}\\
                    E'_{a-2}&E'_{a-1}&E'_a\end{pmatrix}
 \]
 and define $R$ analogously for $S,v,b$. Since $E_i=E'_i+x_uE'_{i-1}$,
@@ -225,10 +258,12 @@ The two-by-two minors of $L$ and $R$ have nonnegative coefficients by
 the \hyperref[schurJacobiTrudi]{dual Jacobi--Trudi identity}. For $0\le i<j$,
 \begin{align*}
  &E'_iE'_{j-1}-E'_{i-1}E'_j\\
- &\qquad=s_{(2^i,1^{j-i-1})}(\mathbf x_{Q\setminus\{u\}}).
+ &\qquad=\schurS_{(2^i,1^{j-i-1})}(\xvec_{Q\setminus\{u\}}).
 \end{align*}
-Those of $H$ have nonpositive coefficients. The result follows by
-Cauchy--Binet.
+The two-by-two minors of $H$ have nonpositive coefficients, as we see by
+expanding their determinants. By Cauchy--Binet the determinant of
+$LHR^{\mathsf T}$ is a sum of products with one minor from each
+matrix. Each product has nonpositive coefficients.
 \end{proof}
 
 \begin{example}
@@ -252,25 +287,30 @@ removing $p$ from bases containing it gives all $2m$-sets meeting each
 of $Q,S$ in at most $m$ elements.
 The bases avoiding $p$ are precisely the $(2m+1)$-sets containing such a set.
 
-Which pair maximizes the odds ratio $F_{00}F_{11}/(F_{10}F_{01})$?
-The catalogue asks this for unit weights.
+The catalogue asks which pair maximizes the odds ratio
+$F_{00}F_{11}/(F_{10}F_{01})$ at unit weights. In this family the
+same pair maximizes the ratio over all positive weights.
 
 \begin{proposition}
-For $m\ge3$, the maximum odds ratio over all pairs and positive weights is
+For an integer $m\geq3$, the maximum odds ratio over all pairs and
+positive weights in this family is
 \[
- \frac{4m^2}{3m^2+2m+1}\longrightarrow\frac43.
+ \frac{4m^2}{3m^2+2m+1}.
 \]
-Only $\{p,r\}$ attains this maximum, and it does so at unit weights.
+The pair $\{p,r\}$ attains it at unit weights, and every other pair has
+a smaller ratio. The maximum tends to $4/3$ as $m$ tends to infinity.
 \end{proposition}
 
 \begin{proof}
-Every pair except $\{p,r\}$ has odds ratio at most one by the preceding
-theorem. For the marked pair put
+For every pair except $\{p,r\}$ the Rayleigh difference is nonnegative
+at positive weights by the preceding theorem, so the odds ratio is
+at most one. For the marked pair put
 \begin{align*}
  u_\pm&=E_{m\pm1}/E_m,& u&=\sqrt{u_-u_+},\\
  v_\pm&=G_{m\pm1}/G_m,& v&=\sqrt{v_-v_+}.
 \end{align*}
-Its odds ratio is
+Reading off the four coefficients of $1,x,y,xy$ from the matrix
+formula for $F$ gives the odds ratio
 \[
  1+\frac{u^2+v^2-1}{1+u_-v_++u_+v_-}.
 \]

@@ -1,29 +1,29 @@
-\metatitle{Gamma coefficients from Pascal's triangle}
-\metadescription{A path interpretation of the gamma coefficients of the k-Veronese binomial polynomial. At each step we carry at most one pair of weights.}
+\metatitle{Gamma coefficients of binomial Veronese sections}
+\metadescription{We count the gamma coefficients of a binomial Veronese section by paths that track reflected pairs of exponents.}
 
-\section[kVeroneseGammaProof]{Gamma coefficients from Pascal's triangle}
+\section[kVeroneseGammaProof]{Gamma coefficients of binomial Veronese sections}
 
-Take every $k$th entry in row $nk$ of Pascal's triangle, starting at the left edge.
-For $n\geq 0$ and $k\geq 1$, this gives the
-\hyperref[veroneseSectionsPF]{Veronese section}
+Let $n\geq 0$ and $k\geq 1$ be integers. In $(1+x)^{nk}$ we keep the
+terms whose exponents are multiples of $k$ and replace $x^k$ by $z$.
+This gives the \hyperref[veroneseSectionsPF]{Veronese section}
 \[
-  P_{n,k}(z) \coloneqq \sum_{m=0}^n \binom{nk}{mk}z^m.
+  \defin{P_{n,k}(z)}\coloneqq \sum_{m=0}^n \binom{nk}{mk}z^m.
 \]
 We count the gamma coefficients of $P_{n,k}$ by
-\hyperref[veronesePairPaths]{labeled paths}. This proves that $P_{n,k}$
+\hyperref[veronesePairPaths]{paths}. This proves that $P_{n,k}$
 is \hyperref[gammaPositivePolynomial]{gamma-positive}.
-We read binary words in blocks of $k$ letters, using $x$ to count the ones.
-Two weights $i$ and $i+k$ give $x^i(1+x^k)$. We can set aside the factor
-$1+x^k$ since it becomes $1+z$ when we take the section.
-The split below lets us carry a single weight or a pair of weights to
-the next block.
+Each multiplication by $(1+x)^k$ accounts for the next $k$ letters of
+a binary word, with $x$ counting ones. Terms of degrees $i$ and $i+k$
+combine as $x^i(1+x^k)$. We set aside the factor $1+x^k$, which becomes
+$1+z$ when we take the section. We then group the remaining terms
+in pairs about the centre of symmetry.
 
-\subsection[veronesePairStep]{One block}
+\subsection[veronesePairStep]{Pairing coefficients at distance $k$}
 
-Write $E_d=1+x^d$ for $0<d<k$ and $E_0=1$ for a single weight.
-For example, suppose $k=3$ and we carry the weights $0$ and $1$.
-The next block gives $(1+x)(1+x)^3$. We pair as many entries as possible
-three columns apart.
+For $0<d<k$, write $\defin{E_d}\coloneqq 1+x^d$ for exponents at
+distance $d$. Set $E_0=1$ for a single exponent. For example, take $k=3$
+and $d=1$. In $(1+x)(1+x)^3$ we pair one term of degree $0$ with one
+of degree $3$ and one term of degree $1$ with one of degree $4$.
 \[
   \begin{array}{c|ccccc}
     \text{Weight} & 0 & 1 & 2 & 3 & 4 \\ \hline
@@ -32,49 +32,49 @@ three columns apart.
     \text{Left over} & 0 & 3 & 6 & 3 & 0
   \end{array}
 \]
-Reading the last row from both ends towards the centre gives
+The paired terms contribute $(1+x^3)E_1$. The last row has three
+pairs of degrees $1$ and $3$, and six terms of degree $2$. Thus
 \[
   E_1(1+x)^3=(1+x^3)E_1+3xE_2+6x^2E_0.
 \]
-Thus we have one way to set aside a factor and keep the original pair,
-three ways to carry a pair at distance two, and six ways to carry a singleton.
-
-In general, let $R_i$ be the coefficient of $x^i$ in $E_d(1+x)^k$.
+In general, let $\defin{R_i}$ be the coefficient of $x^i$ in $E_d(1+x)^k$.
 Columns $0,\dotsc,d$ and $k,\dotsc,k+d$ are disjoint since $d<k$.
 For each $0\leq i\leq d$ we pair columns $i$ and $k+i$ as many times
 as possible. By symmetry the number of pairs is
 \[
-  B_i=\min(R_i,R_{k+i})=\min(R_i,R_{d-i}).
+  \defin{B_i}\coloneqq\min(R_i,R_{k+i})=\min(R_i,R_{d-i}).
 \]
-Writing $B(x)=\sum_{i=0}^d B_i x^i$, we obtain
+Writing $\defin{B(x)}\coloneqq\sum_{i=0}^d B_i x^i$, we define
+the remainder $\defin{T(x)}$ by
 \[
   E_d(1+x)^k=(1+x^k)B(x)+T(x).
 \]
 The coefficient lists of $B$ and $T$ are symmetric about $d/2$
 and $(k+d)/2$, respectively.
 
-Why are all remaining pairs closer than $k$?
 For $0\leq 2i\leq d$ we have $i\leq d-i\leq k-i$, so by symmetry
 and unimodality of Pascal's row,
 \[
   R_i=\binom{k}{i}\leq\binom{k}{d-i}\leq R_{d-i}.
 \]
-Thus $B_i=R_i$ and \emph{nothing remains in $T$ through column $d/2$}.
+Thus $B_i=R_i$ and $T$ has no terms of degree at most $d/2$.
 Every reflected pair in $T$ therefore starts at some $i>d/2$ and has
 distance $k+d-2i<k$. In $B$ the distance is at most $d$.
 
-\subsection[veronesePairPaths]{Counting paths}
+\subsection[veronesePairPaths]{Paths for the gamma coefficients}
 
-Start with $E_0=1$. At each step multiply by $(1+x)^k$ and split as above.
-In each of the two rows $B$ and $T$, read reflected columns together.
-Equal entries $c$ in reflected columns $i<j$ give $c$ distinct branches labelled
+Start with $E_0=1$. At each step we multiply the current $E_d$ by
+$(1+x)^k$ and use the decomposition above. In each of $B$ and $T$,
+we group exponents reflected about the centre of symmetry.
+Equal coefficients $c$ at reflected exponents $i<j$ give $c$ distinct branches labelled
 $x^i E_{j-i}$. A central entry $c$ in column $i$ gives $c$ branches labelled $x^i E_0$.
 On a branch from $B$ we also set aside a factor $1+x^k$.
 Thus each path contributes $x^a E_d(1+x^k)^b$, where $a$ is the sum of
 the chosen indices $i$ and $b$ counts the steps from $B$.
 
 \begin{theorem}
-Let $\gamma_j$ count the paths of $n$ steps ending with $d=0$ and $a=jk$. Then
+Let $n\geq 0$ and $k\geq 1$ be integers. Let $\defin{\gamma_j}$ count
+paths of $n$ steps ending with $d=0$ and $a=jk$. Then
 \[
   P_{n,k}(z)=\sum_{j=0}^{\lfloor n/2\rfloor}
     \gamma_j z^j(1+z)^{n-2j}.

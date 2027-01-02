@@ -3,43 +3,50 @@
 
 \section[cylindricMNProof]{The cylindric Murnaghan--Nakayama rule by exterior algebra}
 
+We give a proof of the
+\hyperref[cylindricMurnaghanNakayamaRule]{cylindric Murnaghan--Nakayama rule}
+of \name{Per Alexandersson} and \name{Ezgi Kantarcı Oğuz}
+\cite[Thm.~16]{AlexanderssonOguz2023x}.
+We encode the boundary by a word of zeros and ones. A part $k$ of the
+cycle type moves one zero back $k$ places. If $k$ is a multiple of the
+length of the word, all choices give the same boundary. This accounts
+for the width of a pure \hyperref[cylindricStackedRibbon]{stacked ribbon}.
+
+\name{Christian Korff} and \name{David Palazzo} use alternating tensors
+and cyclic shifts in their power-sum expansion of cylindric Schur functions
+\cite[Lemma~5.35 and Thm.~5.39]{KorffPalazzo2020}.
+We derive the action of a single power sum from the tableau
+definition by specializing the variables to roots of unity.
+
 \begin{remark}
 OpenAI Codex suggested much of the argument below and helped write it up.
 \end{remark}
 
-Why does a pure \hyperref[cylindricStackedRibbon]{stacked ribbon} carry a
-factor equal to the width of the cylinder? We encode the boundary by a word
-of zeros and ones. Each part $k$ of the cycle type moves one zero back $k$
-places. If the move takes the zero a whole number of times around the word,
-we get the same boundary whichever zero we choose.
-
-We give a proof of the
-\hyperref[cylindricMurnaghanNakayamaRule]{cylindric Murnaghan--Nakayama rule}
-of \name{Per Alexandersson} and \name{Ezgi Kantarcı Oğuz}
-\cite[Thm.~16]{AlexanderssonOguz2023x}, using the
-\hyperref[cylindricMurnaghanNakayama]{height convention on SymCat}.
-\name{Christian Korff} and \name{David Palazzo} use alternating tensors
-and cyclic shifts in their power-sum expansion of cylindric Schur functions
-\cite[Lemma~5.35 and Thm.~5.39]{KorffPalazzo2020}.
-Here we obtain the single move directly from the tableau definition
-by specializing the variables to roots of unity.
-
 Let $D$ be a \hyperref[cylindricSkewShape]{cylindric skew shape} with
-$d$ boxes, $\ell$ columns and $m$ rows per period. Put $N=\ell+m$.
-For $\nu\vdash d$, let $\chi_D(\nu)$ denote the coefficient of
-$\powerSum_\nu/z_\nu$ in the
-\hyperref[cylindricSchurFunction]{cylindric Schur function} $\schurCylindric_D$,
-where $z_\nu=\prod_{i\geq 1}i^{m_i}m_i!$ and $m_i$ counts the parts equal to $i$.
+$d$ boxes, $\ell$ columns and $m$ rows per period. Put $\defin{N}\coloneqq\ell+m$.
+We define the coefficients $\chi_D(\nu)$ by the
+\hyperref[powerSum]{power-sum expansion} of the
+\hyperref[cylindricSchurFunction]{cylindric Schur function}
+\[
+ \schurCylindric_D(\xvec)=\sum_{\nu\vdash d}
+ \chi_D(\nu)\frac{\powerSum_\nu(\xvec)}{z_\nu},
+\]
+where $z_\nu=\prod_{i\geq 1}i^{m_i}m_i!$ and $m_i$ counts the parts of $\nu$ equal to $i$.
 
 \begin{theorem}
 For $\nu=(\nu_1,\dotsc,\nu_s)\vdash d$ we have
 \[
   \chi_D(\nu)=\sum_{f\in\mathrm{RT}(D,\nu)}
-  \prod_{j=1}^s (-1)^{\mathrm{ht}(f_j)}\mathrm{wd}(f_j),
+  \prod_{j=1}^s (-1)^{\ht(f_j)}\mathrm{wd}(f_j),
 \]
 where the sum is over \hyperref[cylindricRibbonTableau]{cylindric ribbon tableaux}
 and $f_j$ is the stacked ribbon filled with $j$.
 \end{theorem}
+
+Recall the \hyperref[cylindricMurnaghanNakayama]{height and width conventions}.
+A non-loop ribbon has height one less than the number of rows it meets
+and width $1$. A loop has height $m$ and width $\ell$. Each additional
+loop increases the height by $m+1$ and leaves the width unchanged.
 
 
 \subsection[cylindricMNStrips]{Horizontal strips}
@@ -59,12 +66,12 @@ Take a complex vector space with basis $e_0,\dotsc,e_{N-1}$ and put
  e_{i+N}=(-1)^{\ell-1}e_i,\qquad T e_i=e_{i-1}.
 \]
 For a word $W$ with zeros in positions $i_1<\dotsb<i_\ell$, write
-$e_W=e_{i_1}\wedge\dotsb\wedge e_{i_\ell}$.
+$\defin{e_W}\coloneqq e_{i_1}\wedge\dotsb\wedge e_{i_\ell}$.
 We may use any $N$ consecutive indices to form this wedge.
 Moving the first factor to the end introduces the sign $(-1)^{\ell-1}$,
 which cancels the sign from increasing its index by $N$.
 
-The operator $H(u)=\bigwedge\nolimits^\ell(1+uT)$ acts by
+The operator $\defin{H(u)}\coloneqq\bigwedge\nolimits^\ell(1+uT)$ acts by
 \[
  H(u)e_W=\bigwedge_{j=1}^\ell(e_{i_j}+u e_{i_j-1}).
 \]
@@ -84,19 +91,19 @@ is the homogeneous part of degree $d$ of the coefficient of $e_O$ in
 \]
 
 
-\subsection[cylindricMNPowerSums]{One move for each power sum}
+\subsection[cylindricMNPowerSums]{Specialization at roots of unity}
 
 \begin{proof}
 For each part $k=\nu_j$ take a separate block of variables
 \[
- B_k(u_j)=(u_j,\zeta_k u_j,\dotsc,\zeta_k^{k-1}u_j),
+ \defin{B_k(u_j)}\coloneqq(u_j,\zeta_k u_j,\dotsc,\zeta_k^{k-1}u_j),
 \]
 where $\zeta_k$ is a primitive $k$th root of unity. We claim that
 $\chi_D(\nu)$ is the coefficient of $u_1^{\nu_1}\dotsm u_s^{\nu_s}$ in
 \[
  \schurCylindric_D\bigl(B_{\nu_1}(u_1),\dotsc,B_{\nu_s}(u_s)\bigr).
 \]
-Indeed, the \hyperref[powerSum]{power sum} $\powerSum_a$ on $B_k(u)$
+Indeed, the power sum $\powerSum_a$ on $B_k(u)$
 is zero unless $k\mid a$, in which case it is $ku^a$.
 To get degree $k$ in this block we must therefore assign it exactly
 one factor $\powerSum_k$. Only $\powerSum_\nu$ contributes. For each
@@ -122,7 +129,7 @@ since $T^N=(-1)^{\ell-1}$.
 Suppose first that $r>0$. The chosen zero must land on a one, since
 otherwise the wedge vanishes. The change in the cyclic word is
 \[
-  1\,w\,0 \longmapsto 0\,w\,1,\qquad |w|=r-1.
+  1\,w\,0 \longmapsto 0\,w\,1,\qquad \abs{w}=r-1.
 \]
 The two paths enclose an $r$-ribbon. Starting with one box, we attach
 the next box to the right for each zero of $w$ and above for each one.
@@ -181,3 +188,5 @@ Since $T^4=-1$, we have $T^5e_1=-e_0$, giving $\chi_D(5)=-1$.
 For $\nu=(4,1)$ we first apply $-T^4$ to either factor.
 Both choices leave the wedge unchanged, and the last move takes
 $e_1$ to $e_0$. Thus $\chi_D(4,1)=2$.
+The \hyperref[weightedMNCylinder]{weighted rule} explains the same
+factor of $2$ by the two possible starting boxes on the loop.

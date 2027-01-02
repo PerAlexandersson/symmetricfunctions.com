@@ -3,12 +3,12 @@
 
 \section[signedIndependenceProof]{Signed independence polynomials}
 
-Give each vertex $v$ of a graph $G$ a sign $\epsilon_v\in\{-1,1\}$.
-The weight of an independent set is the product of the signs of its
-vertices. The signed \hyperref[independencePolynomial]{independence polynomial} is
+Give each vertex $v$ of a finite graph $G$ a sign $\epsilon_v\in\{-1,1\}$.
+We weight each independent set by the product of its vertex signs.
+The signed \hyperref[independencePolynomial]{independence polynomial} is
 \[
- I_G(t;\epsilon)=\sum_{S\text{ independent}}
- t^{|S|}\prod_{v\in S}\epsilon_v.
+ \defin{I_G(t;\epsilon)}\coloneqq\sum_{S\text{ independent}}
+ t^{\abs{S}}\prod_{v\in S}\epsilon_v.
 \]
 For example, on a three-vertex path with signs $(+,-,+)$ the
 three singletons contribute $t-t+t=t$. The two endpoints give
@@ -26,76 +26,107 @@ integer polynomial with constant term one.
 \subsection[signedPathZeros]{Nonreal zeros from one negative vertex}
 
 \begin{proposition}
-For every positive even $m$, give the middle vertex of the path on
-$2m-1$ vertices a negative sign and all other vertices positive signs.
-Its independence polynomial has degree $m$, strictly positive
+Let $m$ be a positive even integer. Give the middle vertex of the path on
+$2m-1$ vertices sign $-1$ and every other vertex sign $1$.
+The signed independence polynomial has degree $m$, strictly positive
 coefficients and $m$ distinct nonreal zeros.
 \end{proposition}
 \begin{proof}
-Let $B_j$ be the matching polynomial of the path on $j$ vertices, so
-$B_0=B_1=1$ and $B_j=B_{j-1}+tB_{j-2}$ for $j\geq2$.
-Our signed path is the \hyperref[lineGraph]{line graph} of a path
-on $2m$ vertices whose only negative edge is the middle one.
-Separating the matchings according to whether they use this edge gives
+Let $B_j(t)$ be the \hyperref[matchingPolynomial]{matching polynomial}
+of the path on $j$ vertices, with $t$ marking the size of the matching.
+Splitting the matchings according to whether they cover the last vertex
+gives $B_j=B_{j-1}+tB_{j-2}$ for $j\geq2$, with $B_0=B_1=1$.
+The signed path is the \hyperref[lineGraph]{line graph} of a path on $2m$
+vertices whose only negative edge is the middle one. If we omit that
+edge, two paths on $m$ vertices remain. If we use it, it contributes
+$-t$, and we can use only the two paths on $m-1$ remaining vertices.
+Thus the signed independence polynomial is
 \[
- f(t)=B_m(t)^2-tB_{m-1}(t)^2.
+ \defin{f(t)}\coloneqq B_m(t)^2-tB_{m-1}(t)^2.
 \]
-For $t<0$ this is a sum of squares with positive multipliers. It is
-strictly positive because consecutive $B_j$ cannot vanish together:
-at a nonzero common root the recurrence would force $B_0=0$.
-To determine the signs of
-the coefficients, we use the identity
-$B_m^2-B_{m-1}B_{m+1}=(-t)^m$, which follows by induction. For even $m$ this gives
+For $t<0$, both squares have positive multipliers. They cannot vanish
+together, since a nonzero common root of consecutive $B_j$ would also be
+a root of $B_0=1$ by the recurrence.
+
+The recurrence also gives $B_m^2-B_{m-1}B_{m+1}=(-t)^m$ by induction,
+since the left-hand side is $-t$ times the same expression at $m-1$.
+Substituting $B_{m+1}=B_m+tB_{m-1}$ and using that $m$ is even gives
 \[
  f(t)=B_m(t)B_{m-1}(t)+t^m.
 \]
-The product has positive coefficients in degrees zero through $m-1$,
-so $f$ has no nonnegative zeros either.
+The maximum matching sizes in the two paths are $m/2$ and $m/2-1$.
+By taking subsets of maximum matchings, we obtain a positive coefficient
+in every degree from zero through $m-1$ in the product. Hence $f$ is
+monic of degree $m$, and $f(t)>0$ also for $t\geq0$.
 
-Finally, differentiating the first formula modulo two gives
-$f'=B_{m-1}^2$. A common zero of $f$ and $f'$ would be a common
-zero of $B_m$ and $B_{m-1}$, again impossible by the recurrence.
+Modulo two the derivative of a square vanishes, so the first expression
+for $f$ gives $f'=B_{m-1}^2$ over $\mathbb F_2$. A common root of $f$
+and $f'$ would be a common root of $B_m$ and $B_{m-1}$. These have
+constant term one, and their recurrence rules out a nonzero common root
+over any extension of $\mathbb F_2$.
 Since $f$ is monic, square-freeness modulo two implies
 square-freeness over the rationals.
 \end{proof}
 
-We can also obtain a palindromic,
-\hyperref[gammaPositivePolynomial]{gamma-positive} polynomial with
-only nonreal zeros. Attach a positive leaf edge to each vertex of
+\begin{example}
+\label{signedSevenPath}
+% Related Rust: combinatoric-core/src/graph/independence.rs, Graph::independence_polynomial.
+For $m=4$ the negative vertex is vertex $4$ of the path on $7$ vertices.
+Omitting it leaves two paths on three vertices. Including it excludes
+vertices $3$ and $5$, leaving two paths on two vertices. Thus
+\[
+ \begin{aligned}
+ f(t)&=(1+3t+t^2)^2-t(1+2t)^2\\
+     &=1+5t+7t^2+2t^3+t^4.
+ \end{aligned}
+\]
+The four odd vertices form the unique independent set of size four,
+and all four have positive sign.
+\end{example}
+
+Attach a new leaf by an edge of weight $1$ to each vertex of
 the path on $2m$ vertices and take the line graph again.
 For each matching of size $j$ in the original path, we can choose
 any subset of the $2m-2j$ available leaf edges. This gives
 \[
  (1+t)^{2m} f\left(\frac{t}{(1+t)^2}\right).
 \]
-This is positive for every real $t\neq-1$ and equals $1$ at $-1$.
+Each term $t^j(1+t)^{2m-2j}$ has a positive multiplier from $f$.
+The resulting polynomial is palindromic and
+\hyperref[gammaPositivePolynomial]{gamma-positive}. It is positive for
+every real $t\neq-1$ and equals $1$ at $-1$, where only the term $t^m$ remains.
 
 \subsection[signedLineGraphConstruction]{Realizing integer polynomials by signed line graphs}
 
 \begin{theorem}
 Every polynomial in $\setZ[t]$ with constant term one is the
-signed independence polynomial of a claw-free graph.
-We can take the line graph of a loopless multigraph.
+signed independence polynomial of the line graph of a loopless multigraph.
+In particular, it is the signed independence polynomial of a claw-free graph.
 \end{theorem}
 \begin{proof}
 Write $f(t)=1+\sum_{j=1}^d a_jt^j$. The empty graph gives $1$.
 For $d\geq1$ we first construct a graph with integer edge weights.
 We weight each matching by the product of its edge weights and
-write $\mu_G$ for the resulting
-\hyperref[matchingPolynomial]{matching polynomial}.
+write $\mu_G(t)$ for the resulting weighted matching polynomial of $G$.
 
 Start with a path $v_0,\dotsc,v_{d-1}$ whose edges have weight $-1$.
 Attach a leaf by an edge of weight $1$ at every vertex except the
 last. Call the resulting tree $T$. For $d\geq2$, the last path edge and the
 leaf edge at $v_{d-2}$ both lead to leaves and have opposite weights.
-Exchanging these edges pairs the matchings that use one of them with
-matchings of opposite weight. Repeating this cancellation leaves a
-single vertex, so $\mu_T(t)=1$.
+The two edges share an endpoint, and their other endpoints are leaves.
+They therefore exclude exactly the same other edges from a matching.
+Swapping them pairs
+matchings of equal size and opposite weight. Omitting both leaves the
+same construction on a shorter path, up to isolated vertices. Repeating
+until the path has one vertex gives $\mu_T(t)=1$.
 
-Now delete $v_i$ and put $Q_i=\mu_{T-v_i}$. The same cancellation
-applies to the part of the path beyond $v_i$. For $i>0$ the positive
-leaf edge at $v_{i-1}$ has lost its partner. Separating the matchings
-according to whether they use this leaf edge gives
+Put $\defin{Q_i(t)}\coloneqq\mu_{T-v_i}(t)$. The path to the right
+of $v_i$ contributes $1$ by the same cancellation. For $i>0$, omitting
+the positive leaf edge at $v_{i-1}$ leaves a shorter tree of the original
+form, which contributes $1$. Including the leaf edge contributes
+$tQ_{i-1}(t)$, since it removes $v_{i-1}$ from the shorter tree
+and gives the same surviving left-hand part as deleting $v_{i-1}$ from $T$.
+We obtain
 \[
  Q_0=1,\qquad Q_i=1+tQ_{i-1}.
 \]
@@ -111,9 +142,12 @@ The coefficient of $t^j$ is the telescoping sum
 $\sum_{i=j-1}^{d-1}(a_{i+1}-a_{i+2})=a_j$ for $1\leq j\leq d$.
 
 Delete the edges of weight zero and replace each remaining edge of
-weight $a$ by $|a|$ parallel copies with the sign of $a$.
+weight $a$ by $\abs{a}$ parallel copies with the sign of $a$.
 Take the line graph with one vertex per copy.
-Independent sets now correspond to matchings with the same signs.
+At most one copy can occur in a matching, and the sum of its possible
+signs is $a$. Thus the signed matching polynomial agrees with the
+weighted one. Independent sets of the line graph correspond to matchings,
+with the edge signs inherited by the corresponding vertices.
 Among any three edges meeting a given edge, two meet the same endpoint,
 so the line graph is claw-free.
 \end{proof}

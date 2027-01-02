@@ -3,19 +3,21 @@
 
 \section[balancedPositroidProof]{A balanced positroid that is not Rayleigh}
 
-Choose a basis of a \hyperref[matroidDefinition]{matroid} uniformly at random.
-The matroid is \defin{balanced}\label{balancedMatroid} if the indicators of
-any two distinct elements have nonpositive covariance, both in the matroid
-and in every \hyperref[matroidMinors]{minor} \cite{FederMihail1992}.
-Can we then give a basis $B$ probability proportional to
-$\prod_{i\in B}x_i$ for arbitrary positive $x_i$ and keep the same inequality?
+A \hyperref[matroidDefinition]{matroid} is
+\defin{balanced}\label{balancedMatroid} if, in every
+\hyperref[matroidMinors]{minor}, the membership indicators for distinct
+elements in a uniformly chosen basis have nonpositive covariance
+\cite{FederMihail1992}. The \hyperref[weakRayleighProperty]{Rayleigh property}
+requires this inequality in the original matroid when each basis $B$ has
+probability proportional to $\prod_{i\in B}x_i$, for every choice
+of positive weights $x_i$.
 
 \name{Youngbin Choe} and \name{David G. Wagner} gave an eight-element
-counterexample \cite[proof of Theorem~5.11]{ChoeWagner2006}.
-We give an example among \hyperref[positroidDefinition]{positroids}.
-Doubling three weights gives positive covariance for a particular pair,
-and an \hyperref[balancedPositroidCalculation]{exhaustive check of the
-minors} establishes balancedness at unit weights.
+balanced matroid that fails the Rayleigh inequality
+\cite[proof of Theorem~5.11]{ChoeWagner2006}.
+We give an example among \hyperref[positroidDefinition]{positroids} by
+\hyperref[balancedPositroidCalculation]{checking the unit-weight inequality
+in every minor} and exhibiting positive weights with positive covariance.
 For a positroid with positive correlation at unit weights, see the
 \hyperref[positroidRayleighBoard]{rook matroid with 700 bases}.
 
@@ -25,44 +27,51 @@ which is not \hyperref[weakRayleighProperty]{Rayleigh}.
 \end{proposition}
 
 \begin{proof}
-In cyclic order on $[12]$, put $L_0=R_0=\varnothing$ and
+Use the cyclic order $1,\dotsc,12$. Put $L_0=R_0=\varnothing$ and
 \[
 \begin{aligned}
  L_1&=\{2,3\}, & L_2&=\{2,\dotsc,6\},\\
  R_1&=\{10,11,12\}, & R_2&=\{8,\dotsc,12\}.
 \end{aligned}
 \]
-Take all five-element sets $B$ satisfying, for $0\leq i,j\leq 2$,
+We take all five-element subsets $B$ of $[12]$ satisfying, for $0\le i,j\le2$,
 \[
- |B\cap(L_i\cup\{1\}\cup R_j)|\leq i+j+1.
+ \abs{B\cap(L_i\cup\{1\}\cup R_j)}\leq i+j+1.
 \]
 
 To see that these are the bases of a matroid, take the direct sum of
 two loopless rank-two matroids on $L_2$ and $R_2$, with $L_1$ and $R_1$
 as their respective nonsingleton parallel classes.
-On the left, the nullity $|X|-r(X)$ of a set $X$ is
-$\max_i(|X\cap L_i|-i)$, and similarly on the right.
-Thus our inequalities allow total nullity at most $1-\mathbf 1_{1\in B}$
-on the two sides.
+For $X\subseteq L_2$, its nullity $\abs{X}-r(X)$ is
+$\max_i(\abs{X\cap L_i}-i)$. A nonempty subset of $L_1$ has rank one,
+and any set of size at least two that meets a singleton parallel class
+has rank two. The same formula holds on the right with $R_j$.
+Since the two maxima are independent, the nine inequalities bound the
+sum of these nullities by $1-\mathbf 1_{1\in B}$.
 
-Freely extend the sum by $7$. A four-set is now a basis if its elements
-on the two sides are independent, and a five-set spans if their total
-nullity is at most one. Freely coextend by $1$, that is, freely extend
-the \hyperref[matroidDual]{dual} and dualize again. The new bases are
-the old bases with $1$ adjoined and the old spanning five-sets.
-This gives precisely the two cases above.
+Freely extend the direct sum by $7$. A four-element set is a basis
+exactly when its elements in the direct sum are independent, whether or
+not the set contains $7$. A five-element set spans exactly when its
+elements in the direct sum have total nullity at most one. Now freely
+coextend by $1$, meaning that we freely extend the
+\hyperref[matroidDual]{dual} and then take the dual. By taking complements
+of the bases in the free extension, we get the old bases with $1$
+adjoined and the old spanning five-element sets. These are precisely the
+cases of nullity at most zero and at most one, respectively.
 
 All nine bounds are on \hyperref[cyclicIntervalDefinition]{cyclic intervals}.
-Thus a five-set is a basis exactly when it satisfies every cyclic
-interval rank bound. In each cyclic order the greedy basis attains
-the rank of every prefix. These bounds are therefore the
+The rank of each such interval is at most its stated bound, since the rank
+is the largest intersection size over all bases. Thus a five-element
+set is a basis exactly when it satisfies every cyclic interval rank bound.
+In each cyclic order the greedy basis attains the rank of every prefix,
+so these rank bounds are the
 \hyperref[positroidGrassmannNecklace]{cyclic Schubert conditions}
 that characterize positroids \cite{Oh2011}.
 
 For the pair $1,7$, give $10,11,12$ weight $t$ and every other element
 weight one. Let $F_{ij}$ be the total weight of the bases for which
 the indicators of $1,7$ are $i,j$, respectively.
-Grouping the $486$ bases by $|B\cap R_1|$ gives
+Grouping the $486$ bases by $\abs{B\cap R_1}$ gives
 \[
  \begin{aligned}
  F_{00}&=54t^2+87t+10,\\
@@ -80,19 +89,22 @@ A negative Rayleigh difference gives positive covariance, so the weights
 at $t=2$ rule out the Rayleigh property.
 
 To check balancedness, fix a pair and require, forbid or leave free each
-remaining element. Every minor retaining the pair occurs this way.
-Indeed, to contract a nonloop we retain bases that contain it. To delete
-a noncoloop we retain bases that omit it. For a loop or coloop we take
-the forced choice.
+remaining element. Every minor retaining the pair occurs this way. For
+contraction of a nonloop, retain the bases containing the element and
+remove it from them. For deletion of a noncoloop, retain the bases omitting
+it. A loop is always omitted and a coloop is always included.
+We can remove required elements after counting since the membership
+indicators of the fixed pair are unaffected.
 The following calculation checks $F_{10}F_{01}\geq F_{00}F_{11}$ at
 unit weights for all $\binom{12}{2}3^{10}$ choices.
 \end{proof}
 
 \subsection[balancedPositroidCalculation]{Checking balancedness in every minor}
 
-The Python code below uses one bit per basis and requires Python 3.10
-or later. The integer $M_e$ records the bases containing
-$e$, and $S$ records the bases still allowed by the choices made so far.
+In the calculation below, the bit of $M_e$ indexed by a basis records
+whether it contains $e$. The bits of $S$ record which bases satisfy the
+choices made so far. We compute the four counts for the fixed pair by
+intersecting these sets of bases. The code requires Python 3.10 or later.
 
 \begin{lstlisting}
 from itertools import combinations

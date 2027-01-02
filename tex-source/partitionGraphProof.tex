@@ -1,50 +1,64 @@
 \metatitle{Forgotten positivity of partition graphs}
-\metadescription{A cancellation among the possible centers of a star gives strict positivity in the forgotten basis for signed partition graphs.}
+\metadescription{We determine the sign of the forgotten coefficients of a symmetrized product associated with a disjoint union of stars.}
 
 \section[partitionGraphProof]{Forgotten positivity of partition graphs}
 
-Let $\lambda\vdash d$ have $r$ parts, all at least two.
+Let $\lambda\vdash d$ have $r$ parts, each at least two, and let $n\geq d+r$.
 Following \name{Per Alexandersson} and \name{Boris Shapiro}
-\cite[Sec.~2.1]{AlexanderssonShapiro2012}, we draw disjoint stars with
-$\lambda_1,\dotsc,\lambda_r$ leaves and direct every edge outwards.
-We add isolated vertices to reach $n\geq d+r$ vertices and set
+\cite[Section~2.1]{AlexanderssonShapiro2012}, we form a disjoint union of stars
+with $\lambda_1,\dotsc,\lambda_r$ leaves and orient each edge from the
+center to the leaf. We add isolated vertices so that the vertex set is
+$[n]$. The associated symmetric polynomial is
 \[
- b_\lambda^{(n)}=\sum_{\sigma\in\symS_n}
+ \defin{b_\lambda^{(n)}(\xvec)}\coloneqq\sum_{\sigma\in\symS_n}
  \prod_{u\to v}(x_{\sigma(u)}-x_{\sigma(v)}).
 \]
 
 \begin{theorem}
-Every coefficient of $(-1)^{d-r}b_\lambda^{(n)}$ in the
-\hyperref[forgotten]{forgotten basis} $\forgotten_\mu=\omega(\monomial_\mu)$,
-$\mu\vdash d$, is strictly positive.
+For $\lambda$ and $n$ as above, every coefficient of
+$(-1)^{d-r}b_\lambda^{(n)}(\xvec)$ in the
+\hyperref[forgotten]{forgotten basis} is strictly positive.
 \end{theorem}
 
 \begin{proof}
-Fix the set of labels on a star with $a$ leaves and sum over the possible
-centers. If a monomial involves $k$ distinct variables and one is
-repeated, its label must be the center. Each of the other $k-1$ labels
-is a leaf and contributes a minus sign, giving $(-1)^{k-1}$.
+Fix the set of labels on a star with $a$ leaves. For each choice of center,
+all $a!$ assignments of the remaining labels to the leaves give the same
+product, so we consider its sum over centers. The variable at the
+center is the only one that can occur with exponent greater than one.
+If a monomial involves $k$ distinct variables and one is repeated, that
+variable determines the center. The other $k-1$ variables are leaf
+variables, each chosen from a factor with a minus sign.
 
 Now fix a squarefree monomial. It uses $a$ of the $a+1$ labels.
-Each of the $a$ possible centers in its support gives sign $(-1)^{a-1}$.
-The omitted label as center gives the opposite sign, so these
-contributions sum to $(a-1)(-1)^{a-1}$.
+Each of the $a$ possible centers in its support gives coefficient
+$(-1)^{a-1}$. The omitted label as center gives coefficient $(-1)^a$.
+The sum is $(a-1)(-1)^{a-1}$, with the same sign $(-1)^{k-1}$
+as before since $k=a$ and $a\geq 2$.
 
-Since the stars are disjoint, the sign of each nonzero
-$\monomial_\nu$ coefficient is $(-1)^{\length(\nu)-r}$.
-After the overall sign change we thus have a nonnegative combination of
-$(-1)^{d-\length(\nu)}\monomial_\nu$.
-Each is forgotten-positive by applying $\omega$ to
-\hyperref[forgotten]{Stanley's monomial expansion} \cite[Ex.~7.9]{StanleyEC2}.
-Choosing a squarefree term on every star gives a positive multiple of
+The stars have disjoint label sets, so the support sizes add when we
+multiply their monomials. Each contribution to the coefficient of a
+monomial with exponent partition $\nu$ therefore has sign
+$(-1)^{\length(\nu)-r}$. After multiplication by $(-1)^{d-r}$, we obtain
+a nonnegative combination of signed monomial symmetric functions
+$(-1)^{d-\length(\nu)}\monomial_\nu$. In
+\hyperref[forgotten]{Stanley's expansion of the forgotten functions},
+$(-1)^{d-\length(\nu)}\forgotten_\nu$ has nonnegative monomial coefficients
+\cite[Exercise~7.9]{StanleyEC2}. The
+\hyperref[standardInvolution]{involution $\omega$} interchanges
+$\forgotten_\mu$ and $\monomial_\mu$, so each signed monomial symmetric
+function has nonnegative forgotten coefficients.
+
+Choosing a squarefree term on every star gives a positive coefficient of
 \[
- \monomial_{(1^d)}=\omega(\completeH_d)=\sum_{\mu\vdash d}\forgotten_\mu.
+ \monomial_{(1^d)}=\omega(\completeH_d)=\sum_{\mu\vdash d}\forgotten_\mu,
 \]
+which contributes to every coefficient in the forgotten basis.
 \end{proof}
 
 For example, $-b_{(2)}^{(3)}=4\forgotten_{(2)}+2\forgotten_{(1,1)}$.
-Doubling every edge can give mixed signs. For the same star with one
-isolated vertex, the sum over $\symS_4$ of the squares of the edge products is
+For the same star with one isolated vertex, doubling every edge squares
+the product before symmetrization. We obtain mixed signs in the
+forgotten basis,
 \[
  12\forgotten_{(2,2)}-8\forgotten_{(3,1)}-10\forgotten_{(4)}.
 \]

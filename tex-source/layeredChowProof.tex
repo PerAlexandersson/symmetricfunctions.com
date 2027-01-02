@@ -1,39 +1,42 @@
 \metatitle{Nonreal zeros for two-layer Chow polynomials}
-\metadescription{Two layers of size 1126 give nonreal zeros both for the characteristic Chow polynomial and for the difference of gamma-polynomials in Zhang's conjecture.}
+\metadescription{Two layers of size 1126 give nonreal zeros in the characteristic Chow polynomial and in a difference of gamma-polynomials in Zhang's conjecture.}
 
 \section[layeredChowProof]{Nonreal zeros for two-layer Chow polynomials}
 
-For $a,b\geq1$, consider the \hyperref[layeredPermutation]{layered permutation}
+For positive integers $a,b$, consider the
+\hyperref[layeredPermutation]{layered permutation}
 \[
  a,\dotsc,2,1,\ a+b,\dotsc,a+2,a+1.
 \]
-Let $H_{a,b}(t)$ be the characteristic \hyperref[chowPolynomialDefinition]{Chow polynomial}
+Let $\defin{H_{a,b}(t)}$ be the characteristic
+\hyperref[chowPolynomialDefinition]{Chow polynomial}
 of the interval from the empty permutation to this permutation in
 \hyperref[permutationPattern]{pattern containment order}.
-We show that $H_{1126,1126}(t)$ has a nonreal zero.
-An \hyperref[layeredChowCalculation]{exact Taylor coefficient calculation}
-shows that both its gamma polynomial and a difference of gamma
-polynomials violate the Laguerre inequality.
+We show that $H_{1126,1126}(t)$ has a nonreal zero by applying the
+Laguerre inequality to its gamma-polynomial. The same calculation gives
+a counterexample to a conjecture of \name{Jiahao Zhang}.
 
 We can identify the patterns in the interval with
 \hyperref[compositionDefinition]{compositions} obtained from $(a,b)$ by
 decreasing or deleting parts. To compute $H_{a,b}$, sum over all chains
 starting at the empty composition and ending anywhere in the interval.
-A chain contributes the product of $t+t^2+\dotsb+t^{d-1}$ over its jumps,
-where $d$ is the increase in size. A jump of size one has weight zero,
-and the chain with no jumps contributes one
+A chain contributes the product of $t+t^2+\dotsb+t^{d-1}$ over its
+successive pairs, with $d$ the difference in size for that pair.
+A difference of one gives a zero factor. The chain consisting of the
+empty composition contributes one
 \cite[Theorem~4.1]{FerroniMatherneVecchi2024x}.
 For example, $H_{2,2}(t)=1+5t+5t^2+t^3$.
 
-\name{Jiahao Zhang} studies the \hyperref[gammaPolynomial]{gamma-polynomials}
-$\Gamma_{a,b}$ defined by
+Write $\defin{\Gamma_{a,b}}$ for the
+\hyperref[gammaPolynomial]{gamma-polynomial} specified by
 \[
  H_{a,b}(t)=(1+t)^{a+b-1}\Gamma_{a,b}\left(\frac{t}{(1+t)^2}\right).
 \]
 Set $\Gamma_{0,b}=\Gamma_{a,0}=1$ and write
-$\Delta_{a,b}=\Gamma_{a,b}-\Gamma_{a,b-1}$.
-According to \cite[Conjecture~2.14]{Zhang2026LayeredChowx}, each nonzero
-$\Delta_{a,b}$ should be \hyperref[realRootedPolynomial]{real-rooted}.
+$\defin{\Delta_{a,b}}\coloneqq\Gamma_{a,b}-\Gamma_{a,b-1}$.
+Zhang conjectured that every nonzero $\Delta_{a,b}$ is
+\hyperref[realRootedPolynomial]{real-rooted}
+\cite[Conjecture~2.14]{Zhang2026LayeredChowx}.
 
 \begin{proposition}
 For $n=1126$, each of $\Delta_{n,n}$, $\Gamma_{n,n}$ and $H_{n,n}$
@@ -41,16 +44,19 @@ has a nonreal zero.
 \end{proposition}
 
 \begin{proof}
-A nonzero real-rooted polynomial $P$ satisfies the Laguerre inequality
-$(P')^2-PP''\geq 0$ on the real line. Indeed, away from the zeros,
-division by $P^2$ gives $\sum_r (s-r)^{-2}$, summed over the zeros
-with multiplicity.
+A nonzero real-rooted polynomial $P(s)$ satisfies the Laguerre inequality
+$(P')^2-PP''\geq 0$ on the real line. Away from the zeros, dividing by
+$P^2$ gives the negative derivative of $P'/P$, namely
+$\sum_r (s-r)^{-2}$ with $r$ running over the zeros with multiplicity.
+The inequality at the zeros follows by continuity.
 
-Write $P((z-1)/m)=h+jz+kz^2$ modulo $z^3$. Then
+For a positive integer $m$, write $P((z-1)/m)=h+jz+kz^2$ modulo $z^3$.
+The coefficients are $P(-1/m)$, $P'(-1/m)/m$ and $P''(-1/m)/(2m^2)$,
+respectively, so
 \[
  j^2-2hk=\frac{(P')^2-PP''}{m^2}\bigg|_{s=-1/m}.
 \]
-The following integer calculation gives
+The \hyperref[layeredChowCalculation]{integer calculation below} gives
 \[
 \begin{array}{c|r|r}
  P & m & \lfloor (j^2-2hk)/h^2\rfloor\\ \hline
@@ -64,7 +70,7 @@ $t=s(1+t)^2$. Such a $t$ is nonreal because $t/(1+t)^2$ is real for
 real $t\neq-1$, and $t=-1$ does not solve the equation.
 \end{proof}
 
-\subsection[layeredChowCalculation]{The exact Laguerre inequality calculation}
+\subsection[layeredChowCalculation]{Computing the first three Taylor coefficients}
 
 Set $f_{-1}=0$, $f_0=1$ and $f_j=f_{j-1}-sf_{j-2}$ for $j\geq1$.
 For $1\leq a\leq b$, \cite[Propositions~2.11--2.12]{Zhang2026LayeredChowx}
@@ -75,10 +81,14 @@ give
 \]
 On the diagonal we use $\Gamma_{b,b-1}=\Gamma_{b-1,b}$ by symmetry.
 
-In column $b$ we multiply all triples $(h,j,k)$ by $m^b$.
-This clears denominators and leaves the quotient in the table unchanged.
+For each fixed second index $b$, we keep the coefficient triples
+$(h,j,k)$ for $\Gamma_{a,b}$ with $0\leq a\leq b$.
+We multiply them by $m^b$ to clear denominators.
+The numerator and denominator of $(j^2-2hk)/h^2$ scale by the same factor.
 Multiplication by $z-1$ takes $(h,j,k)$ to $(-h,h-j,j-k)$.
-At the start of each iteration, $u$ and $v$ store the triples for
+This is the update for the factor $s=(z-1)/m$ after passing from
+scale $m^{b-1}$ to scale $m^b$. At the start of each iteration,
+$u$ and $v$ store the triples for
 $m^{b-2}f_{b-2}$ and $m^{b-1}f_{b-1}$, respectively.
 
 \begin{lstlisting}

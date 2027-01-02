@@ -3,23 +3,51 @@
 
 \section[balancedArraysProof]{Balanced binary arrays}
 
-Why should a bound on the row sums give real zeros when we count by
-column sum? In a binary array with all column sums equal to $k$, we can mark a one
-in the first column in exactly $k$ ways. Thus marking acts on the
-generating polynomial by $q\,d/dq$. Erasing the marked one leaves
-the first column one short. We shall keep track of these shortages.
+In a \hyperref[balancedMatroidArray]{balanced binary array}, all
+column sums are equal. We prove that a uniform bound on the row sums
+gives real-rooted generating polynomials that interleave as the number
+of rows increases. The proof allows unequal column sums. Removing a
+marked one decreases a single column sum, and summing over the possible
+marks differentiates the generating polynomial.
+
+For positive integers $n,d,r$ with $r\leq d$, write
+$\defin{P_n(q)}\coloneqq P_{U_{r,d},n}(q)$ for the
+\hyperref[matroidArraysUniform]{balanced array polynomial of the uniform matroid}.
+The coefficient of $q^k$ counts $n\times d$ binary arrays with
+every column sum equal to $k$ and every row sum at most $r$.
 
 \begin{theorem}
-Let $P_n(q)$ count $n\times d$ binary arrays by their common column sum,
-with every row sum at most $r$, where $1\leq r\leq d$.
-Then $P_n$ has $\lfloor nr/d\rfloor$ negative real zeros, counted with
-multiplicity, and $P_n\interl P_{n+1}$.
+The polynomial $P_n$ has $\lfloor nr/d\rfloor$ negative real zeros,
+counted with multiplicity. Moreover, $P_n\interl P_{n+1}$ in the
+\hyperref[interleavesPolynomial]{weak sense}.
 \end{theorem}
 
-This settles the \hyperref[conjBalancedArrays]{balanced arrays conjecture}
-for uniform matroids. We use \hyperref[interleavesPolynomial]{interleaving}
-in its weak sense. For a polynomial $f$ with positive leading
-coefficient and real nonpositive zeros, let $N_f(x)$ count its zeros
+\begin{example}
+\label{balancedArraysThree}
+% Related Rust: combinatoric-core/src/balanced_arrays.rs, rank_two_balanced_array_polynomial.
+Take $d=3$ and $r=2$. For common column sum one, we choose a row
+for the one in each column. Of the $n^3$ choices, we exclude the $n$
+that put all three ones in the same row. With three rows and common
+column sum two, the three zeros must occupy distinct rows. Thus
+\[
+ \begin{aligned}
+ P_2(q)&=1+6q,\\
+ P_3(q)&=1+24q+6q^2.
+ \end{aligned}
+\]
+If we mark a one in the first column, each array of column sum $k$
+occurs $k$ times. The marked arrays therefore contribute
+$qP'_3(q)=24q+12q^2$. We use this count in the
+\hyperref[balancedArraysMark]{induction on allowed cells}.
+\end{example}
+
+The theorem settles the \hyperref[conjBalancedArrays]{balanced arrays conjecture}
+for uniform matroids, since the independent sets of $U_{r,d}$ are the
+subsets of $[d]$ of size at most $r$.
+
+For a polynomial $f$
+with positive leading coefficient and real nonpositive zeros, let
+$\defin{N_f(x)}$ count its zeros
 in $(x,0]$, with multiplicity. For two such polynomials $f,g$,
 we write $f\interl g$ if
 \[
@@ -29,20 +57,21 @@ for $x<0$ off their zeros. By
 \hyperref[wagnerLemma]{Wagner's lemma}, positive sums preserve either
 side of this comparison when the other side is fixed.
 
-\subsection[balancedArraysBoard]{A board with shortages}
+\subsection[balancedArraysBoard]{Weighted arrays with prescribed column sums}
 
-Choose which cells may contain ones and give each of those cells a
-positive weight. Give each row a positive
+Fix a set of allowed cells and assign each a positive weight.
+In each row, assign a positive
 \hyperref[logConcavePolynomial]{log-concave} sequence of weights indexed
-by its sum. The weight of an array is the product of the weights at its
-ones and the weights for its row sums. For nonnegative integer shortages
-$a_i$, let the coefficient of $q^k$ in $F_a(q)$ be the total weight of
-arrays having column sum $k-a_i$ in each column $i$.
-Write $F_a[v]$ when one distinguished row has weights $v$.
+by the row sum. The weight of an array is the product of the weights
+of its ones and of its row sums. For a vector $a$ of nonnegative
+integers, let the coefficient of $q^k$ in $\defin{F_a(q)}$ be the total
+weight of arrays with column sum $k-a_i$ in column $i$. Write
+$\defin{F_a[v]}$ when a distinguished row has weights $v$.
 
-We prove three claims together by induction on the number of cells.
+We prove three claims together by induction on the number of allowed cells.
 Every nonzero $F_a$ is real-rooted. For nonzero endpoints we have
-$F_a\interl F_{a+e_i}$. We also have $F_a[v]\interl F_a[w]$ if
+$F_a\interl F_{a+e_i}$, where $e_i$ is the $i$th unit vector.
+We also have $F_a[v]\interl F_a[w]$ if
 $w(j)/v(j)$ is nondecreasing and both endpoints are nonzero.
 Interleaving passes to nonzero coefficientwise limits in bounded degree
 by continuity of roots, allowing roots to escape to infinity.
@@ -50,63 +79,77 @@ Thus, on smaller boards, we may fix a row sum $j$ using weights
 $\epsilon^{(s-j)^2}$ at size $s$ and letting $\epsilon$ decrease to zero.
 This also compares two fixed sizes in increasing order.
 
-With $m_i$ allowed cells in column $i$, the support is
-$[L,U]$ in integers, where $L=\max_i a_i$ and $U=\min_i(a_i+m_i)$.
-The empty board gives only monomials or zero. On smaller boards we
-may shift any set of columns at once. Indeed, if $L<U$, shift these
-columns first and then the others. All intermediate polynomials are
-nonzero, and the counts never decrease on the way from $F_a$ to $qF_a$,
-a total increase of one. If $L=U$, the shifted support lies in
-$\{L,L+1\}$, which gives the comparison directly.
+With $m_i$ allowed cells in column $i$, the possible exponents $k$
+satisfy $0\leq k-a_i\leq m_i$ for every $i$. As the row weights are
+positive, every such exponent occurs. Thus the support is the integer
+interval from $\defin{L}\coloneqq\max_i a_i$ to
+$\defin{U}\coloneqq\min_i(a_i+m_i)$. With no allowed cells,
+each nonzero polynomial is a monomial and the comparisons follow.
 
-\subsection[balancedArraysDelete]{Delete a row}
+On smaller boards we may increase $a_i$ by one in any subset of
+columns at once. If $L<U$, increase those coordinates first, then the
+others. The intermediate polynomials are nonzero. The root counts
+are nondecreasing from $F_a$ to $qF_a$, with a total increase of one.
+If $L=U$, each nonzero polynomial after such a change is $q^L$ times
+a polynomial of degree at most one with nonnegative coefficients,
+which gives the same comparison with $F_a$.
 
-Delete the distinguished row, with cells in columns $K$ of weights
-$c_i$, and call the remaining family $B$. Grouping by the row sum gives
+\subsection[balancedArraysDelete]{Induction on deleting a row}
+
+Suppose the distinguished row has allowed cells in columns $K$, with
+weights $c_i$. Delete this row and write $\defin{B_a}$ for the
+polynomial of the remaining array. Grouping by the deleted row sum gives
 \begin{align*}
  F_a[v]&=\sum_j v(j)H_j,\\
- H_j&=\sum_{\substack{T\subseteq K\\|T|=j}}
+ \defin{H_j}&\coloneqq\sum_{\substack{T\subseteq K\\\abs{T}=j}}
        \left(\prod_{i\in T}c_i\right) B_{a+\mathbf{1}_T}.
 \end{align*}
+Here $\mathbf{1}_T$ is the indicator vector of $T$.
 An empty row contributes a scalar, so we may choose a nonempty row.
-If $B_a=0$, restoring it raises the upper endpoint by at most one,
-so only $q^L$ can occur. Otherwise $B_a$ interleaves every nonzero
+If $B_a=0$, the upper endpoint on the smaller board is less than $L$.
+Restoring the row raises the upper endpoint by at most one, so only
+$q^L$ can occur. Otherwise $B_a$ interleaves every nonzero
 summand and hence every nonzero positive sum. This proves real-rootedness.
 
-Fix $x<0$ off all relevant zeros and put $b=N_{B_a}(x)$.
-Every such sum has count $b$ or $b+1$. Its sign at $x$ is $(-1)$ raised to that count.
-We claim that once $H_j$ has count $b+1$, so does $H_{j+1}$ if $j<|K|$.
+Fix $x<0$ away from the zeros and put $\defin{b}\coloneqq N_{B_a}(x)$.
+Every nonzero sum has either $b$ or $b+1$ zeros in $(x,0]$, so the sign
+at $x$ is $(-1)^b$ or $(-1)^{b+1}$, respectively. If $H_j$ has $b+1$
+zeros in $(x,0]$ and $j<\abs{K}$, we show that $H_{j+1}$ has the same count.
 
-Write $P_j^i$ for the part of $H_j$ omitting $i$ and $Q_j^i$ for the
+Write $\defin{P_j^i}$ for the part of $H_j$ omitting $i$ and $\defin{Q_j^i}$ for the
 part of $H_{j+1}$ using $i$. Since
 \[
- \sum_{i\in K}P_j^i=(|K|-j)H_j,
+ \sum_{i\in K}P_j^i=(\abs{K}-j)H_j,
 \]
-some $P_j^i$ has count $b+1$. Its degree is at least $b+1>L$,
-since $q^L$ divides $B_a$. At that degree we can move a one in column
-$i$ into the deleted row, so $Q_j^i\ne0$.
+some $P_j^i$ has count $b+1$. Since $q^L$ divides $B_a$, we have
+$b\geq L$ and this $P_j^i$ has degree at least $b+1>L$.
+An array at that degree has a one in column $i$, because its column
+sum is $k-a_i>0$. Moving one to the distinguished row gives an array
+counted by $Q_j^i$.
 On the board missing just this cell, the column shift at fixed size $j$
 gives $P_j^i\interl Q_j^i$. The row comparison gives
 $P_j^i\interl P_{j+1}^i$ if the latter is nonzero.
 Thus each nonzero contribution to $H_{j+1}=P_{j+1}^i+Q_j^i$
 has count $b+1$, as does their sum.
 
-Hence $(-1)^b H_j(x)$ changes sign at most once, from positive to
-negative, ignoring zeros. If the sum with weights $v$ is negative,
-multiplying its terms by the nondecreasing ratios $w(j)/v(j)$ keeps
-it negative. This proves the row comparison.
+Hence the negative terms of $(-1)^b H_j(x)$ have larger indices than
+the positive terms. If the weighted sum with $v$ is negative, multiplying
+each term by $w(j)/v(j)$ scales the negative terms by at least the factor
+of any positive term. The sum stays negative, which gives the row comparison.
 
-\subsection[balancedArraysMark]{Mark a one}
+\subsection[balancedArraysMark]{Interleaving when one column sum decreases}
 
-Put $f=F_a$ and $g=F_{a+e_i}$, both nonzero. Assume $L<U$.
+Put $\defin{f}\coloneqq F_a$ and $\defin{g}\coloneqq F_{a+e_i}$, both nonzero.
+Assume $L<U$.
 It suffices to show $N_f\leq N_g$, since we can then continue shifting
-to $qf$ as above. For a cell $e$ in column $i$, let $f_e$ count the
+to $qf$ as above by increasing the other coordinates. For an allowed
+cell $e$ in column $i$, let $\defin{f_e}$ count the
 arrays using it.
 
 We have $f_e\interl g$ whenever $f_e\ne0$. Indeed, delete $e$ and
 split $g$ according as $e$ was used or omitted. The used part is a
 column shift of $f_e$ on the smaller board. The omitted part has the
-same shortages as $f_e$ after deletion, with row weights $w(j)$
+same column sums as $f_e$ after deletion, with row weights $w(j)$
 in place of $w(j+1)$, up to a positive factor. Their ratio
 $w(j)/w(j+1)$ is nondecreasing by log-concavity.
 Thus $f_e$ interleaves each nonzero part and hence their sum.
@@ -114,19 +157,23 @@ Thus $f_e$ interleaves each nonzero part and hence their sum.
 Now write $f=q^{a_i}p$. Each array of exponent $k$ admits $k-a_i$ marks in column $i$.
 Rolle's theorem and the count of marks give
 \[
- f=q^{a_i}p\ \interl\ q^{a_i+1}p'
+ f\ \interl\ q^{a_i+1}p'
    =\sum_{e\text{ in column }i}f_e\ \interl\ g .
 \]
 Here $\deg p=U-a_i>0$. Reading just the lower count inequalities
 gives $N_f\leq N_g$ and completes the induction.
 
-Finally take the full board with $n+1$ rows, unit cell weights and
-zero shortages. Use $w(j)=\epsilon^{\max(0,j-r)}$ and compare
-$\epsilon^j w(j)$ with $w(j)$ in the last row. In the limit the last
-row is empty on the left and capped at $r$ on the right, giving
-$P_n\interl P_{n+1}$. The constant term is one. To attain the bound
-$dk\leq nr$ up to rounding, fill the rows with successive blocks of
-$r$ cyclic column labels and erase the surplus ones.
+Finally take all cells to be allowed in an array with $n+1$ rows,
+give each cell weight one and set $a=0$. Use $w(j)=\epsilon^{\max(0,j-r)}$
+in every row for $0<\epsilon<1$. The last-row weights
+$\epsilon^j w(j)$ and $w(j)$ have nondecreasing ratio
+$w(j)/(\epsilon^j w(j))=\epsilon^{-j}$. As $\epsilon$ tends to zero,
+the first choice fixes the last row sum at zero and the second caps
+it at $r$, giving $P_n\interl P_{n+1}$. The constant term is one.
+To attain the bound
+$dk\leq nr$ at $k=\lfloor nr/d\rfloor$, cycle through the columns
+$1,\dotsc,d$, assigning each row the next $r$ column labels.
+Each column receives at least $k$ ones, so we can erase the surplus.
 
 The \href{https://github.com/PerAlexandersson/RealRooted/blob/e8153a3f0708b8ca2b369ea99b3e7bc0a76bb4a4/RealRooted/Challenges/Combinatorial/BalancedArrays.lean}{RealRooted challenge}
 links to the

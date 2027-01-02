@@ -95,6 +95,22 @@ and link to the relevant definition.
   for the surjection polynomial $E$. Use `orderPolynomials` for the
   change of numerator when the series starts in degree one.
 
+### New proofs
+
+Open with the problem or result and link the terms to their catalogue
+definitions. Use the same notation as the linked article. For instance,
+use `\GT(\lambda,\sigma)` for the union of Kogan faces in both the
+key and Lascoux proofs. Introduce a new quantity at its first use, as in
+`$\defin{n}\coloneqq\abs{V(G)}$`. State the hypotheses before using
+the notation in a formula.
+
+Use a subject heading to identify the result and give the attribution
+and citation in the surrounding prose. Keep theorem and lemma headings
+plain. For longer arguments, explain the main step before the details.
+A worked instance of the step can often use the same example as the
+catalogue page. Preserve the status of any computational check or
+formalization and its assumptions when shortening an argument.
+
 ### Key macros
 
 | Macro | Purpose |

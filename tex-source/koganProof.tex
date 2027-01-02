@@ -3,10 +3,12 @@
 
 \section[koganProof]{A two-letter proof of the Kogan face formula}
 
-The pattern of a tableau can lie on two \hyperref[koganFace]{Kogan faces} while the tableau
-contributes just once to a key polynomial. How can we tell whether it
-contributes at all? We answer this question by reading the rows.
-Then we vary just two letters, $i$ and $i+1$, to prove the formula.
+The \hyperref[keyKogan]{Kogan face formula} expresses a
+\hyperref[keyPolynomial]{key polynomial} as a sum over the integer
+points in a union of faces of a \hyperref[gtpolytopes]{Gelfand--Tsetlin polytope}.
+We count a point only once, even if it belongs to several faces.
+We prove the formula by varying two consecutive letters in the
+corresponding tableaux.
 
 \begin{remark}
 OpenAI Codex suggested this argument and helped write it up.
@@ -18,7 +20,7 @@ Take $\lambda=(2,1,0)$. A \hyperref[gtpatternsAsSSYT]{Gelfand--Tsetlin pattern}
 with top row $\lambda$ has three free entries $a,b,c$, as in the
 diagrams below. Each entry lies between its two neighbors above it,
 so $2\ge a\ge 1$, $1\ge b\ge 0$ and $a\ge c\ge b$.
-To get a \defin{Kogan face}, we choose some entries and set each equal
+To obtain a \hyperref[koganFace]{Kogan face}, we choose some entries and set each equal
 to its upper left neighbor. Here we have three choices of equality,
 $a=2$, $b=1$ and $c=a$. Two of them carry the same label $s_2$.
 
@@ -26,7 +28,8 @@ $a=2$, $b=1$ and $c=a$. Two of them carry the same label $s_2$.
 \svgimg[width=0.94]{svg-images/koganBounds.svg}{Two triangular patterns with rows 2,1,0 then a,b then c. The first highlights the edge from 1 to b and the second the edge from a to c. Both edges carry the label s₂.}
 \end{figure}
 
-For $\sigma=312$ we need the faces of type $w_0\sigma=132=s_2$.
+For $\sigma=312$ and $w_0=321$, the formula uses the faces of
+type $w_0\sigma=132=s_2$.
 We may choose either highlighted edge. The equation $b=1$ cuts out
 a triangle, since $1\le c\le a\le 2$. The equation $c=a$ leaves
 $a$ and $b$ free to vary independently.
@@ -41,15 +44,22 @@ $c$ counts the ones. Thus $b=1$ means that the lower box contains $2$,
 while $c=a$ means that the top row contains no $2$.
 At $111$ and $212$ both conditions hold. We count each of these
 tableaux once, giving $3+4-2=5$ tableaux in the union.
+The weight of the tableau at $abc$ is
+$x_1^c x_2^{a+b-c}x_3^{3-a-b}$, since $a+b$ boxes contain a $1$ or a $2$.
+For instance, the two vertices on the common edge contribute
+$x_1x_2x_3$ and $x_1^2x_2$.
 Compare the \hyperref[keyKoganThree]{list of all eight patterns}
 and the \hyperref[keySkyline102]{five monomials of the key polynomial}.
 
 \subsection[koganFormula]{The face formula}
 
-Let $\lambda$ be a partition with at most $n$ parts and $\sigma\in\symS_n$.
-For a \hyperref[prelimTableaux]{semistandard tableau} $T$ of shape $\lambda$
-on $[n]$, let $g_{a,j}$ count the entries at most $a$ in row $j$,
-numbered from the top. These numbers form the pattern $G(T)$.
+Let $\lambda$ be a \hyperref[partitionDefinition]{partition} with at most
+$n$ parts, padded with zeros, and let $\sigma\in\symS_n$.
+Let $T$ be a \hyperref[prelimTableaux]{semistandard tableau} of shape
+$\lambda$ on $[n]$. In its pattern $G(T)=(g_{a,j})_{1\le j\le a\le n}$,
+the entry $\defin{g_{a,j}}$ counts the letters at most $a$ in row $j$
+of $T$, numbered from the top. Its weight is
+$\defin{\xvec^T}\coloneqq\prod_{b\in\lambda}x_{T(b)}$.
 
 For $j\lt a$, the equality $g_{a,j}=g_{a-1,j}$ says that row $j$
 contains no $a$. Give it the label $s_{n-a+j}$. Read the chosen labels
@@ -59,37 +69,44 @@ full word is $s_2s_1s_2$.
 
 We keep the choices that give a \hyperref[reducedWord]{reduced word}
 for $w_0\sigma$, where $w_0=n\dotsm21$. Each choice defines a
-\hyperref[reducedKoganFace]{reduced Kogan face}. Write $U_\sigma$
-for their union. The original formula assumes
-$\lambda_1>\dotsb>\lambda_n$. We also allow equal parts and keep the
-labels even when the shape forces an equality.
+\hyperref[reducedKoganFace]{reduced Kogan face}. As in the
+\hyperref[keyGelfandTsetlinFormula]{face formula}, we denote the union
+of these faces by $\GT(\lambda,\sigma)$.
 
-\begin{theorem}[Kiritchenko--Smirnov--Timorin {\cite[Thm.~5.1]{KiritchenkoSmirnovTimorin2010}}]
-The \hyperref[keyKogan]{Kogan face formula} for the
-\hyperref[keyPolynomial]{key polynomial} is
+\name{Valentina A. Kiritchenko}, \name{Evgeny Yu. Smirnov} and
+\name{Vladlen A. Timorin}
+\cite[Thm.~5.1]{KiritchenkoSmirnovTimorin2010} assume
+$\lambda_1>\dotsb>\lambda_n$. We allow equal parts and keep the labels
+even when the shape forces an equality.
+
+\begin{theorem}
+For $\lambda$ and $\sigma$ as above, we have
 \[
-  \sum_{T:\,G(T)\in U_\sigma} x^T
-   = \pi_\sigma x^\lambda = \key_{\sigma\lambda}(x).
+ \begin{aligned}
+ \key_{\lambda,\sigma}(\xvec)
+   &=\key_{\sigma\lambda}(\xvec)=\pi_\sigma \xvec^\lambda\\
+   &=\sum_{T:\,G(T)\in\GT(\lambda,\sigma)} \xvec^T.
+ \end{aligned}
 \]
-Here $x^T=\prod_{b\in\lambda}x_{T(b)}$,
-$(\sigma\lambda)_j=\lambda_{\sigma^{-1}(j)}$ and we use the
-\hyperref[keyDefinitionOperators]{isobaric divided differences}
+Here $(\sigma\lambda)_j=\lambda_{\sigma^{-1}(j)}$ and $\pi_\sigma$
+is the product of \hyperref[keyDefinitionOperators]{isobaric divided differences}
+along a reduced word for $\sigma$, with
 $\pi_i f=(x_i f-x_{i+1}s_i f)/(x_i-x_{i+1})$.
 \end{theorem}
 
-\subsection[koganRowTest]{Which tableaux occur?}
+\subsection[koganRowTest]{A criterion for membership in the union}
 
 Read the rows from top to bottom, each from right to left.
-Let $d(j,h)$ be the greatest length of a strictly increasing subsequence
+For $j,h\in[n]$, let $\defin{d(j,h)}$ be the greatest length of a strictly increasing subsequence
 of letters at least $h$ in the first $j$ rows.
 Within each row the reading word weakly decreases, so such a
 subsequence uses at most one letter from that row. Put
 \[
- R_\sigma(j,h)=\#\{k\le j:\sigma(k)\ge h\}.
+ \defin{R_\sigma(j,h)}\coloneqq\#\{k\in[j]:\sigma(k)\ge h\}.
 \]
 
 \begin{lemma}
-We have $G(T)\in U_\sigma$ if and only if
+We have $G(T)\in \GT(\lambda,\sigma)$ if and only if
 $d(j,h)\le R_\sigma(j,h)$ for all $j,h\in[n]$.
 \end{lemma}
 
@@ -129,11 +146,15 @@ On the right the $2$ in the top row and the $3$ in the second row block both
 choices for $s_2$. They give the increasing subsequence $2,3$ in the
 reading word $2,1,3$. Thus $d(2,2)=2$, while $R_{312}(2,2)=1$.
 
-\subsection[koganStrings]{What does a divided difference do?}
+\subsection[koganStrings]{Divided differences on two-letter strings}
 
 Suppose $i$ precedes $i+1$ in $\sigma$, and put $\tau=s_i\sigma$.
-Only the bound at $h=i+1$ can change. We show that $\pi_i$ fills
-out each \hyperref[crystalGraphs]{crystal string} admitted by $\tau$.
+Only the inequalities at $h=i+1$ can change. We prove the recursion
+\[
+ \pi_i\left(\sum_{T:\,G(T)\in\GT(\lambda,\sigma)}\xvec^T\right)
+   =\sum_{T:\,G(T)\in\GT(\lambda,\tau)}\xvec^T
+\]
+by grouping the tableaux into \hyperref[crystalGraphs]{crystal strings}.
 
 \begin{figure}
 \svgimg[width=0.82]{svg-images/keyString.svg}{A string of three tableaux of shape (2,1). The top row changes from 11 to 12 to 22 while the bottom entry stays 3. The lengths d(2,2) are 1, 2 and 2.}
@@ -146,14 +167,12 @@ The new bound is $2$ and we get all three. On their weights this is
   \pi_1(x_1^2x_3)=(x_1^2+x_1x_2+x_2^2)x_3.
 \]
 
-In general, the $\tau$-test admits whole strings. On each of them
-the $\sigma$-test admits either the first tableau alone or the entire
-string. In both cases $\pi_i$ gives the weight sum of the whole string.
-This proves the recursion we need.
+In general, the inequalities for $\tau$ select whole strings.
+On each such string the inequalities for $\sigma$ select either the
+first tableau alone or the entire string. In both cases $\pi_i$ gives
+the weight sum of the string.
 
 \begin{proof*}[Induction on permutation length]
-\emph{Which bound changes?}
-
 Fix $j$ and suppress it in the notation. Let $A$ and $B$ be the
 common bounds at $i$ and $i+2$, with $B=0$ if $i+2=n+1$.
 The first $j$ positions of $\sigma$ contain neither letter, just $i$,
@@ -167,7 +186,6 @@ or both. Checking these three cases gives
 The $\tau$-bound follows from its neighbors, since
 $d(i+1)\le d(i)$ and deleting $i+1$ costs at most one letter.
 
-\emph{How do we move along a string?}
 We use the usual type $A$ \hyperref[crystalOperators]{crystal operators}
 \cite[Secs.~2.4 and 3.1]{BumpSchilling2017}. In our reading order, match
 each $i+1$ with the nearest unused $i$ to its left.
@@ -182,29 +200,30 @@ the left all have $i+1$ below them. For the inverse move, an $i+1$
 to the left would be unmatched later, and an $i$ above would supply
 matches for the whole run of $i+1$'s extending to the right.
 
-\emph{Why does the $\tau$-test admit whole strings?}
+We show that $d(h)$ is constant along the string for $h\ne i+1$.
 For $h\le i$, a subsequence using the changed letter still works
 unless it uses both $i$ and $i+1$. In that case the other letter has
 a partner strictly between them. Use this partner in place of the
 changed letter. This works in both directions and in every row prefix.
-For $h\gt i+1$ nothing changes. Thus the $\tau$-test takes whole strings.
+For $h\gt i+1$ nothing changes. Since the bound at $i+1$
+for $\tau$ follows from the other bounds, the whole string satisfies
+the inequalities for $\tau$ as soon as one tableau does.
 
-\emph{Which tableaux pass the $\sigma$-test?}
-At the start of each such string every $i+1$ has an earlier $i$.
+At the start of such a string every $i+1$ has an earlier $i$.
 A subsequence starting at $i+1$ can therefore be extended on the left,
 so $d(i+1)\le\max\{d(i)-1,d(i+2)\}$. This gives the $\sigma$-bound.
 After the first move, the earliest $i+1$ stays put. In any row prefix,
 a subsequence starting with $i+1$ may use that earliest occurrence.
 The letters larger than $i+1$ also stay put, so $d(i+1)$ is constant
-from the second tableau onwards. Hence the $\sigma$-test admits
+from the second tableau onwards. Hence the inequalities for $\sigma$ select
 either the first tableau alone or the entire string.
 
-\emph{What happens to the weights?}
 The matched pairs contribute a symmetric factor in $x_i,x_{i+1}$.
 Since $\pi_i x_i^r=\sum_{p=0}^r x_i^{r-p}x_{i+1}^p$ and $\pi_i$ fixes
 this sum, we obtain the whole string in either case. For $\sigma=\id$
-the test bounds each row $j$ by $j$, forcing the unique tableau of
-weight $\lambda$. Induction on the length of $\sigma$ proves the formula.
+we have $R_{\id}(j,j+1)=0$ for $j<n$. Thus row $j$ has no entry
+larger than $j$. Strict increase down columns forces every entry
+in row $j$ to equal $j$, giving the monomial $\xvec^\lambda$. Induction on the length of $\sigma$ proves the formula.
 \end{proof*}
 
 \subsection[koganRightKey]{Reading the right key from the rows}
@@ -236,14 +255,14 @@ $\sigma(1),\dotsc,\sigma(j)$ in increasing order. Thus the
 \hyperref[koganRowTest]{row test} compares the two keys entrywise
 at every column height.
 
-Why do these heights suffice? If $d(j,h)$ increases at row $j$ and
+It suffices to check these heights. Indeed, if $d(j,h)$ increases at row $j$ and
 $\lambda_j=\lambda_{j+1}$, the box below the last chosen box extends
 the subsequence. On a block of equal parts the increments of $d$ are
 therefore zeros followed by ones. Since $R_\sigma$ increases by zero
 or one, $d-R_\sigma$ attains its maximum at an endpoint. At row zero
 both counts vanish, and at row $n$ the bound is automatic.
 
-\label{koganKeyCriterion}Thus $G(T)\in U_\sigma$ if and only if
+\label{koganKeyCriterion}Thus $G(T)\in \GT(\lambda,\sigma)$ if and only if
 \[
  K_+(T)\le\mathrm{key}(\sigma\lambda).
 \]

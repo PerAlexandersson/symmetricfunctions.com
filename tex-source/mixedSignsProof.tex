@@ -1,21 +1,7 @@
 \metatitle{Compatibility with mixed signs}
-\metadescription{A triangle in the complex plane proves the triple test for compatible polynomials. Counting roots to the right of a point gives a common interlacer.}
+\metadescription{We prove the triple test for compatibility using convex hulls and construct a common interlacer by counting roots.}
 
 \section[mixedSignsProof]{Compatibility with mixed signs}
-
-Consider the polynomials
-\[
- x(x-1),\qquad x,\qquad 1-x.
-\]
-Every nonnegative combination of two of them is
-\hyperref[realRootedPolynomial]{real-rooted}. With all three we can
-prescribe any nonreal zero $z$, since
-\[
- \begin{aligned}
- &x(x-1)+|z-1|^2x+|z|^2(1-x)\\
- &\qquad=(x-z)(x-\overline z).
- \end{aligned}
-\]
 
 A finite family of real polynomials is
 \hyperref[compatiblePolynomialSet]{compatible} if every nonnegative
@@ -26,7 +12,21 @@ subfamilies of size at most three \cite[Theorem~1.2]{LeakeRyder2024x}.
 As \name{Jonathan Leake} and \name{Nick Ryder} point out, the latter
 also follows from \cite[Lemma~4]{BialasGora2012}.
 
-\subsection[mixedSignsTriple]{One triple for every nonreal zero}
+The family
+\[
+ x(x-1),\qquad x,\qquad 1-x
+\]
+is pairwise compatible. The quadratic shares a root with each linear
+polynomial, and a combination of the two linear polynomials has degree
+at most one. For any nonreal $z$, the full family gives
+\[
+ \begin{aligned}
+ &x(x-1)+\abs{z-1}^2x+\abs{z}^2(1-x)\\
+ &\qquad=(x-z)(x-\overline z).
+ \end{aligned}
+\]
+
+\subsection[mixedSignsTriple]{Pairwise compatibility and triples}
 
 \begin{theorem}
 Suppose a family of real-rooted polynomials is pairwise compatible
@@ -38,9 +38,10 @@ combination of $f,g,h$ vanishes at $z$.
 \begin{proof}
 Take a nonnegative linear combination $P\ne0$ with a zero $z_0$ in the
 upper half-plane. Write $P$ as a positive combination of as few members
-as possible. These members are linearly independent. Otherwise we could
-subtract a multiple of a linear relation until a coefficient first
-vanishes.
+as possible. These members are linearly independent. Given a dependence,
+choose its sign so that at least one coefficient is positive. We can
+subtract a multiple of the dependence until the first coefficient
+reaches zero.
 
 Their values at $z_0$ have the origin in their convex hull. By the
 planar Carathéodory theorem, three values suffice. No segment between
@@ -48,16 +49,17 @@ two values contains the origin, since the corresponding polynomials
 are independent and compatible. Hence the origin lies strictly inside
 the triangle with vertices $f(z_0),g(z_0),h(z_0)$ for some $f,g,h$.
 
-Now move $z_0$ continuously to any $z$ in the upper half-plane while
-keeping the three polynomials fixed. The origin cannot leave the
-triangle of their values without meeting an edge, which the same
-argument excludes. Its barycentric coordinates give the desired
-positive coefficients. Conjugation gives the lower half-plane.
+Move $z_0$ continuously to any $z$ in the upper half-plane. If the
+origin left the triangle of values, it would meet a segment between
+two of the values, again contradicting pairwise compatibility.
+The barycentric coordinates of the origin give the positive
+coefficients. The real coefficients of $f,g,h$ give the same conclusion
+in the lower half-plane by conjugation.
 \end{proof}
 
 \subsection[mixedSignsInterlacer]{Constructing a common interlacer}
 
-We now construct the common interlacer in
+We construct the common interlacer in
 \cite[Theorem~1.2]{LeakeRyder2024x}.
 
 \begin{theorem}
@@ -74,44 +76,49 @@ At $z=i$ we may therefore choose their arguments in a common interval
 of length less than $\pi$. Continue these arguments using the branch
 $0<\arg(z-r)<\pi$ and write
 \[
- \theta_j(z)=c_j\pi+\sum_{f_j(r)=0}\arg(z-r),
+ \defin{\theta_j(z)}\coloneqq c_j\pi+\sum_{f_j(r)=0}\arg(z-r),
 \]
-counting multiplicities. The integer $c_j$ has the parity prescribed by
-the leading sign $(-1)^{c_j}$. The arguments stay less than $\pi$ apart,
+counting multiplicities. We choose the integer $c_j$ to match the
+argument at $i$, so $(-1)^{c_j}$ is the sign of the leading coefficient. The arguments stay less than $\pi$ apart,
 since equality would put the origin on a segment between two values.
 
-Let $N_j(t)$ count the roots of $f_j$ greater than $t$.
-Taking boundary values at real $t$ away from the roots shows that the
-integers $c_j+N_j(t)$ differ by at most one. Put $c=\max_j c_j$.
-Taking $t$ larger than every root gives $c_j\in\{c-1,c\}$. Define
+Let $\defin{N_{f_j}(t)}$ count the roots of $f_j$ greater than $t$,
+with multiplicity. For real $t$ away from the roots, the limit of
+$\arg(z-r)$ from the upper half-plane is $\pi$ for $r>t$ and zero
+for $r<t$. Hence the integers $c_j+N_{f_j}(t)$ differ by at most one.
+Put $\defin{c}\coloneqq\max_j c_j$. Taking $t$ larger than every root
+gives $c_j\in\{c-1,c\}$. Define
 \[
- M(t)=\max_j\{c_j+N_j(t)\}.
+ \defin{M(t)}\coloneqq\max_j\{c_j+N_{f_j}(t)\}.
 \]
 The function $M$ decreases in steps and ends at $c$.
 Take $h$ with leading coefficient $(-1)^c$ and with a root of
 multiplicity $d$ at each downward jump of size $d$. Thus $N_h=M-c$.
 
-For $c_j=c$ we have $0\leq N_h-N_j\leq1$.
-For $c_j=c-1$ we have $0\leq N_j-N_h\leq1$.
+For $c_j=c$ we have $0\leq N_h-N_{f_j}\leq1$.
+For $c_j=c-1$ we have $0\leq N_{f_j}-N_h\leq1$.
 These are exactly the two orders of \hyperref[interleavesPolynomial]{interleaving}
 giving $f_j\ll h$ for equal and opposite leading signs, respectively.
 
 Conversely, if $f_j\ll h$, the
 \hyperref[hermiteBiehlerStability]{Hermite--Biehler theorem} gives
 $\operatorname{Im}(f_j(z)/h(z))\leq0$ throughout the upper half-plane.
-By the open mapping theorem the inequality is strict unless the ratio
-is constant. Thus a nonnegative combination can vanish there only if
-it is identically zero.
+By the open mapping theorem a nonconstant ratio has strictly negative
+imaginary part. A nonnegative combination whose ratio with $h$ vanishes
+can therefore use only constant ratios. Their weighted sum is constant
+and vanishes identically.
 \end{proof}
 
 \subsection[mixedSignsPair]{The root-count test for opposite leading signs}
 
 Two real-rooted polynomials $f,g$ of opposite leading signs are compatible
 if and only if $N_f-N_g$ stays in $[0,2]$ or stays in $[-2,0]$.
-Indeed, $c_g-c_f$ must be $1$ or $-1$ by parity. Conversely, choose
-integers of the prescribed parities with difference $1$ or $-1$,
-respectively, and construct $h$ as above. Negative multiples satisfy
-the test as well.
+For a compatible pair whose convex hull excludes zero, $c_g-c_f$ is
+$1$ or $-1$ by parity, and $c_f+N_f$ and $c_g+N_g$ differ by at most
+one. Conversely, choose $c_g-c_f=1$ in the first case and $-1$ in the
+second. This gives the same bound on the adjusted root counts, so the
+construction above gives $f,g\ll h$. Negative multiples have identical
+root counts and satisfy the test as well.
 
 Common roots cancel in this difference. When the largest roots coincide,
 the test in \cite[Theorem~2.1(i)]{Liu2012CompatibleSequences} removes

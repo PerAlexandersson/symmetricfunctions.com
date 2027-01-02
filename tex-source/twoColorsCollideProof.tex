@@ -160,3 +160,30 @@ products $\elementaryE_\mu$ form the \hyperref[elementaryE]{elementary basis}
 over $\setZ$.
 Setting unused variables to zero and using uniqueness in $n$ variables
 gives the same coefficients in every alphabet.
+
+\begin{example}
+\label{twoColorsPath}
+% Related Rust: sym-poly/sym, q_chromatic_symmetric_function. See tests/examples/chromatic.rs.
+Let $G$ be the path with orientation $D$ given by $1\to2\to3$.
+We compute $b_\lambda(D)$ for the three partitions of $3$.
+No proper coloring uses a single color, so $b_{(3)}(D)=0$.
+For $\lambda=(2,1)$ the only proper coloring is $121$.
+The two edges cancel the two factors $w_{12}$ and $w_{21}$ in
+the denominator of $B_{(2,1)}(D)$, giving $b_{(2,1)}(D)=1$.
+
+For $\lambda=(1,1,1)$ we need both an edge from color $1$ to color $2$
+and one from color $2$ to color $3$, since $1/w_{12}$ and $1/w_{23}$
+vanish at the specialization. Only $123$ contributes, and we obtain
+\[
+ \begin{aligned}
+ b_{(1,1,1)}(D)&=\frac{1}{w_{21}w_{32}w_{13}w_{31}}\\
+ &=2\cdot2\cdot\frac12\cdot\frac32=3
+ \end{aligned}
+\]
+at $s=1$ and $t_i=i$. Since $(1,1,1)'=(3)$ and $(2,1)'=(2,1)$,
+\[
+ \chrom_G(\xvec)=3\elementaryE_3(\xvec)+\elementaryE_{21}(\xvec).
+\]
+This agrees with the \hyperref[chromaticEPath011]{expansion for the path}
+at $q=1$.
+\end{example}

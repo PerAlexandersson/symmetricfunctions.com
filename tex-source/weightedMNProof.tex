@@ -1,19 +1,17 @@
-\metatitle{One Murnaghan--Nakayama rule for weighted posets and cylindric shapes}
-\metadescription{A random choice of a starting vertex explains the quasisymmetric power sums. One cancellation gives both the root weight of a labeled border strip and the width of a cylindric ribbon.}
+\metatitle{A Murnaghan--Nakayama rule for weighted posets and cylindric shapes}
+\metadescription{Marking a vertex in each fiber gives the root weight of a labeled border strip and the width of a cylindric ribbon in two Murnaghan--Nakayama rules.}
 
-\section[weightedMNProof]{One Murnaghan--Nakayama rule for weighted posets and cylindric shapes}
+\section[weightedMNProof]{A Murnaghan--Nakayama rule for weighted posets and cylindric shapes}
 
-Why does a \hyperref[pPartitionMNrule]{labeled border strip} contribute
-the weight of its root, while a \hyperref[cylindricStackedRibbon]{pure
-stacked ribbon} contributes the width of the cylinder?
-
-In both cases we start at one vertex and try to reach all the others.
-The \hyperref[weightedMNReach]{quasisymmetric power-sum expansion}
-counts these starts with signs. After
-\hyperref[weightedMNReturn]{cancellation} the labeled strip has just one
-possible start.
-On a loop we can start once in each column. If the boxes have weights,
-we simply add the weights of these starting boxes.
+We give a common proof of the Murnaghan--Nakayama rules for
+\hyperref[pPartitionMNrule]{weighted labeled posets} and
+\hyperref[cylindricMurnaghanNakayamaRule]{cylindric skew shapes}.
+In the \hyperref[weightedMNReach]{quasisymmetric power-sum expansion},
+we mark one vertex in each fiber and ask which vertices we can reach
+from it. After \hyperref[weightedMNReturn]{cancellation}, only the root
+of a labeled border strip can be marked. On a loop we have one choice
+in each column. Summing the weights of these vertices gives the root
+weight in the first rule and, for unit weights, the width in the second.
 
 \begin{remark}
 OpenAI Codex suggested the proof below and helped write it up.
@@ -21,33 +19,40 @@ OpenAI Codex suggested the proof below and helped write it up.
 
 \subsection[weightedMNReach]{A power-sum expansion by marking vertices}
 
-Let $G$ be a finite directed graph with positive integer vertex weights.
-Mark some of its arrows as strict and denote their set by $E$. We consider
+Let $G$ be a finite directed graph with vertex weights
+$d\colon V(G)\to\setP$. Let $E$ be the set of arrows we mark as strict.
+We consider the generating function
 \[
-  K^d_{G,E}(\xvec)=\sum_g\prod_{v\in V(G)}x_{g(v)}^{d(v)},
+  \defin{\pPartition^d_{G,E}(\xvec)}\coloneqq\sum_g\prod_{v\in V(G)}x_{g(v)}^{d(v)},
 \]
-where $g:V(G)\to\setP$ increases weakly along every arrow and strictly
-along the arrows in $E$. Write $d(Q)=\sum_{v\in Q}d(v)$.
+where $g\colon V(G)\to\setP$ increases weakly along every arrow and strictly
+along the arrows in $E$. For $Q\subseteq V(G)$ put
+$\defin{d(Q)}\coloneqq\sum_{v\in Q}d(v)$.
 
 For a nonempty vertex set $Q$, keep the arrows inside $Q$. For each
 subset $S$ of the strict arrows inside $Q$, add the reverse of each
-arrow in $S$, keeping the original arrows. Write $v\leadsto_S Q$ if
+arrow in $S$, keeping the original arrows. Write $\defin{v\leadsto_S Q}$ if
 $v$ can reach every vertex of $Q$ by directed paths, allowing a path
 of length zero. Put
 \[
   \begin{aligned}
-    c_v(Q)&=\sum_{S:\,v\leadsto_S Q}(-1)^{|S|},\\
-    c(Q)&=\sum_{v\in Q}d(v)c_v(Q).
+    \defin{c_v(Q)}&\coloneqq\sum_{S:\,v\leadsto_S Q}(-1)^{\abs{S}},\\
+    \defin{c(Q)}&\coloneqq\sum_{v\in Q}d(v)c_v(Q).
   \end{aligned}
 \]
 
+For a \hyperref[compositionDefinition]{composition} $\alpha$ we use the
+\hyperref[quasisymmetricPowerSumPsi]{quasisymmetric power sum}
+$\qPsi_\alpha$ of the first kind, with $z_\alpha=\prod_{i\ge1}i^{m_i}m_i!$,
+where $m_i$ is the multiplicity of $i$ in $\alpha$.
+
 \begin{theorem}
-For $\alpha=(\alpha_1,\dotsc,\alpha_k)$ a composition of $d(V(G))$, the
-coefficient of $\qPsi_\alpha/z_\alpha$ in $K^d_{G,E}$ is
+Let $\alpha=(\alpha_1,\dotsc,\alpha_k)$ be a composition of $d(V(G))$.
+The coefficient of $\qPsi_\alpha/z_\alpha$ in $\pPartition^d_{G,E}$ is
 \[
   \sum_f \prod_{i=1}^k c(Q_i),\qquad Q_i=f^{-1}(i),
 \]
-where we sum over surjections $f:V(G)\to[k]$ with $d(Q_i)=\alpha_i$
+where we sum over surjections $f\colon V(G)\to[k]$ with $d(Q_i)=\alpha_i$
 that increase weakly along every arrow. We allow $f$ to be constant
 even on a strict arrow.
 \end{theorem}
@@ -77,7 +82,8 @@ and the colors in increasing order, gives a weakly increasing surjection $f$.
 Conversely, fix a weakly increasing surjection $f$ refining $g$,
 so that $g$ is obtained by merging consecutive blocks of $f$.
 Consider the blocks $Q_1,\dotsc,Q_r$ of one color, in order.
-When we are about to remove $Q_j$, the remaining vertices are $Q_1\cup\dotsb\cup Q_j$. No arrow goes from
+Just before we remove $Q_j$, the remaining vertices of this color
+form $Q_1\cup\dotsb\cup Q_j$. No arrow goes from
 $Q_j$ to an earlier block. Hence we remove exactly $Q_j$ if and only
 if we choose a vertex reaching all of $Q_j$ inside that block.
 The probability of the list is therefore
@@ -86,16 +92,16 @@ The probability of the list is therefore
   \frac{c(Q_j)}{d(Q_1)+\dotsb+d(Q_j)}.
 \]
 
-These denominators are exactly the partial sums in the
+For this color the denominator is precisely the product of partial
+sums $\pi(d(Q_1),\dotsc,d(Q_r))$ in the
 \hyperref[quasisymmetricPowerSumPsi]{definition of $\qPsi_\alpha/z_\alpha$}.
-Indeed, a term assigns weakly increasing colors to the blocks of $f$
-and starts a new product of partial sums at each change of color.
-The factor $\prod_i c(Q_i)$ supplies the numerators. Thus the terms
-giving our coloring $g$ have total weight $1$, the sum of the
-probabilities of all its splittings.
+There we assign weakly increasing colors to the blocks of $f$ and
+start a new product at each change of color. Multiplying by
+$\prod_i c(Q_i)$ supplies the numerators. The terms giving $g$
+therefore sum to $1$, since they account for all its splittings.
 
 Finally, use inclusion-exclusion on the strict arrows.
-To force equality on an arrow we simply add its reverse.
+To force equality on an arrow we add its reverse.
 Every such pair of opposite arrows lies in a single fiber of $f$.
 Thus the choices of reversed arrows and their signs separate over the
 fibers, giving precisely $c(Q_i)$ in each.
@@ -123,7 +129,7 @@ The probability of this splitting is
 \end{example}
 
 More generally, allow ties on arrows $e\in E$ and give each such
-tie a factor $t_e$. In the sum for $c_v(Q)$ replace $(-1)^{|S|}$
+tie a factor $t_e$. In the sum for $c_v(Q)$ replace $(-1)^{\abs{S}}$
 by $\prod_{e\in S}(t_e-1)$, since a tie then contributes $1+(t_e-1)=t_e$.
 
 \begin{example}[One arrow]
@@ -133,7 +139,7 @@ can start. Adding the reverse arrow lets us start at either vertex.
 This gives $2+(t-1)(2+1)=3t-1$. Thus the generating function is
 \[
   \begin{aligned}
-    K_t&=\qmonom_{(2,1)}+t\qmonom_{(3)}\\
+    \pPartition_t(\xvec)&=\qmonom_{(2,1)}+t\qmonom_{(3)}\\
        &=2\frac{\qPsi_{(2,1)}}{z_{(2,1)}}
          +(3t-1)\frac{\qPsi_{(3)}}{z_{(3)}}.
   \end{aligned}
@@ -177,7 +183,7 @@ Put a minus sign at the lower end of each strict cover
 and a plus sign at the upper end of each weak cover. Count repeated
 signs at a vertex only once. Following \name[R.I. Liu]{Ricky Ini Liu}
 and \name{Michael Weselcouch} \cite{LiuWeselcouch2020}, we call $Q$ a
-\defin{rooted border strip} if no vertex gets both signs and exactly
+\defin{rooted border strip}\label{weightedMNRootedBorderStrip} if no vertex gets both signs and exactly
 one vertex, the root $u$, gets neither.
 
 \subsection[weightedMNDeletion]{Deleting the largest label}
@@ -191,7 +197,7 @@ If $Q$ is a rooted border strip with $b$ minus signs, then
 $c(Q)=(-1)^b d(u)$. Otherwise $c(Q)=0$.
 \end{proposition}
 \begin{proof}
-Let $x$ have the largest label and suppose $|Q|\gt 1$.
+Let $x$ have the largest label and suppose $\abs{Q}\gt 1$.
 All covers below $x$ are weak, and all covers above $x$ are strict.
 
 If $x$ has an upper neighbor, apply the \hyperref[weightedMNReturn]{lemma}.
@@ -248,14 +254,14 @@ We can therefore step up along a selected vertical edge.
 Each fiber $Q$ is again a cylindric skew shape, the difference between
 two successive sublevel sets of $f$. Peel inner loops as in the
 \hyperref[cylindricStackedRibbon]{definition of a stacked ribbon},
-leaving the last piece $F$. For a stacked ribbon let $B(F)$ consist of
+leaving the last piece $F$. For a stacked ribbon let $\defin{B(F)}$ consist of
 the bottom box of the leftmost column if $F$ is an ordinary ribbon,
 and the bottom box of each column in one period if $F$ is a loop.
 
 \begin{proposition}
 For a stacked ribbon $Q$ we have
 \[
-  c(Q)=(-1)^{\mathrm{ht}(Q)}\sum_{v\in B(F)}d(v).
+  c(Q)=(-1)^{\ht(Q)}\sum_{v\in B(F)}d(v).
 \]
 For every other shape $c(Q)=0$.
 \end{proposition}
@@ -265,11 +271,11 @@ A mark $v$ with a box immediately below it contributes zero. Indeed,
 we may toggle the step back up to $v$. So we need only consider marks
 at column bottoms.
 
-We use a simple test valid in any poset. A mark reaches the whole
-poset if and only if every nonempty order ideal missing the mark
-has a selected arrow pointing out of it. Indeed, we must enter the
-ideal along such an arrow in reverse. Conversely, the vertices out of
-reach form an ideal with no way in.
+A mark reaches the whole poset if and only if every nonempty
+\hyperref[orderIdeal]{order ideal} missing the mark has a selected
+return arrow entering it. Indeed, a path into the ideal must first
+enter along such an arrow. Conversely, the vertices out of reach
+form an ideal with no selected return arrow entering it.
 
 Suppose the inner boundary contains a full loop $L$. In row $i$ it
 runs from the first column $a_i$ to $a_{i-1}$, the first column of

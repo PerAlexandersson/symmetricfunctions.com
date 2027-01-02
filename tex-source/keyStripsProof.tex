@@ -3,13 +3,18 @@
 
 \section[keyStripsProof]{A signed strip rule for monomials in the key basis}
 
-For \hyperref[weakCompositionDefinition]{weak compositions} of length $n$, write
+We expand a monomial in the basis of \hyperref[key]{key polynomials}.
+For a \hyperref[weakCompositionDefinition]{weak composition} $\alpha$
+of length $n$, put
+$\defin{\xvec^\alpha}\coloneqq x_1^{\alpha_1}\dotsm x_n^{\alpha_n}$.
+We define $d_{\alpha,\beta}$ by
 \[
- x^\alpha=\sum_\beta d_{\alpha,\beta}\,\key_\beta(x).
+ \xvec^\alpha=\sum_\beta d_{\alpha,\beta}\,\key_\beta(\xvec),
 \]
-We compute the coefficient of a \hyperref[key]{key polynomial} by
-\hyperref[keyStripRule]{removing strips} from a single diagram. Each row
-shortened above the bottom row contributes a minus sign.
+where $\beta$ runs over weak compositions of $\abs{\alpha}$ of length $n$.
+We compute $d_{\alpha,\beta}$ by \hyperref[keyStripRule]{removing strips}
+from the diagram of $w_0\beta$, the reversal of $\beta$.
+Each row shortened above the bottom row contributes a minus sign.
 Even when the bottom row is empty, the strip can meet rows above it.
 This is one difference from the
 \hyperref[atomInverse]{special snake rule for Demazure atoms}
@@ -20,7 +25,7 @@ matrix}.
 
 \subsection[keyStripRule]{Allowed strips and their signs}
 
-Let $w_0$ reverse the order of the parts. Start with the
+Start with the
 \hyperref[keyDiagram]{key diagram} $D(w_0\beta)$, so the row lengths
 from top to bottom are $\beta_1,\dotsc,\beta_n$.
 At each step number the current rows from the bottom up, with lengths
@@ -30,10 +35,10 @@ Remove the whole bottom row and a possibly empty suffix of each other row.
 Let $a=(0,a_2,\dotsc,a_m)$ be the lengths left behind.
 For the strip $S=D(b)\setminus D(a)$, let
 \[
- S_k=\{i:a_i<k\leq b_i\},\qquad k\geq1.
+ \defin{S_k}\coloneqq\{i\in[m]:a_i<k\leq b_i\},\qquad k\geq1.
 \]
 Thus $S_k$ lists the rows of the strip in column $k$.
-Set $S_0=\{1\}$, as if there were an extra cell just to the left of the
+Set $\defin{S_0}\coloneqq\{1\}$, as if there were an extra cell just to the left of the
 bottom row. This cell does not count towards the size of the strip.
 
 \begin{definition}
@@ -49,13 +54,13 @@ A removal is allowed if the following three conditions hold.
 \end{enumerate}
 The sign of the removal is $(-1)^{h(S)}$, where
 \[
- h(S)=\#\{i\geq2:a_i<b_i\}.
+ \defin{h(S)}\coloneqq\#\{2\le i\le m:a_i<b_i\}.
 \]
 Discard the bottom row even for a strip of size zero.
 Keep all the remaining rows, including empty ones.
 \end{definition}
 
-\begin{theorem}[Signed strip rule]
+\begin{theorem}
 \label{keyStripsTheorem}
 Starting with $D(w_0\beta)$, remove strips $S^{(1)},\dotsc,S^{(n)}$
 of sizes $\alpha_n,\dotsc,\alpha_1$ in this order. Then
@@ -71,6 +76,7 @@ bottom row, so removing it contributes $-1$.
 
 \begin{example}
 \label{keyStripsExample}
+% Related Rust: sym-poly/multipoly, MultiPolyFunction::to_key_basis.
 To find the coefficient of $\key_{3412}$ in $x_2^2x_3^3x_4^5$,
 remove strips of sizes $5,3,2,0$. We label each cell by its removal step.
 \begin{figure}
@@ -87,10 +93,13 @@ remove strips of sizes $5,3,2,0$. We label each cell by its removal step.
 *(#00b3ac40) 1 & *(#00b3ac40) 1
 \end{ytableau}
 \end{figure}
-After the first step, the only possible row lengths from bottom to top
-are $(0,2,3)$ on the left and $(1,2,2)$ on the right.
+On the left the first strip meets rows $1$ and $2$ in column one.
+Thus $S_1=\{1,2\}$, $S_2=\{1\}$ and $S_3=S_4=\{3\}$.
+Only rows $2$ and $3$ are shortened above the bottom row, so $h=2$.
+The two possible lists of row lengths after the first step are
+$(0,2,3)$ on the left and $(1,2,2)$ on the right, from bottom to top.
 The next step forces $(0,2)$ and $(1,1)$, respectively.
-For instance, on the left we remove three cells above an empty bottom
+On the left we remove three cells above an empty bottomFor instance, on the left we remove three cells above an empty bottom
 row, shortening both nonempty rows. This step has sign $+1$.
 In both fillings the four values of $h$ are $2,2,1,0$. Hence
 \[
@@ -110,27 +119,27 @@ Let $w$ be the shortest permutation taking a weakly decreasing $\lambda$
 to $b$. With the \hyperref[keyDefinitionOperators]{isobaric divided
 differences} $\pi_i$ and $\theta_i=\pi_i-1$, we have
 \[
- \key_b=\pi_w x^\lambda,\qquad \atom_b=\theta_w x^\lambda.
+ \key_b=\pi_w \xvec^\lambda,\qquad \atom_b=\theta_w \xvec^\lambda.
 \]
 Both definitions extend to integer vectors. Adding $p$ to all $m$ parts
 multiplies the polynomial by $(x_1\cdots x_m)^p$.
 Put
 \[
- \Delta_m(x)=\prod_{1\leq i<j\leq m}(1-x_i/x_j).
+ \defin{\Delta_m(\xvec)}\coloneqq\prod_{1\leq i<j\leq m}(1-x_i/x_j).
 \]
 The duality of \name{Amy Fu} and \name{Alain Lascoux}
 \cite[Thm.~15]{FuLascoux2009}, in the Laurent polynomial form of
 \cite[Thm.~5.3]{BlasiakMorsePun2020x}, gives
 \[
- d_{\alpha,\beta}=[x^{w_0\alpha}]\,\Delta_n(x)\atom_{w_0\beta}(x).
+ d_{\alpha,\beta}=[\xvec^{w_0\alpha}]\,\Delta_n(\xvec)\atom_{w_0\beta}(\xvec).
 \]
 Indeed, for $b=w_0\beta$ the constant term of
 \[
- \key_\gamma(x)\atom_b(x_n^{-1},\dotsc,x_1^{-1})\Delta_n(x)
+ \key_\gamma(\xvec)\atom_b(x_n^{-1},\dotsc,x_1^{-1})\Delta_n(\xvec)
 \]
 is $\delta_{\gamma,\beta}$. Multiply by $d_{\alpha,\gamma}$ and sum
-over $\gamma$. The key expansion of $x^\alpha$ gives the constant term
-with $x^\alpha$ in place of $\key_\gamma$. Now reverse and invert the
+over $\gamma$. The key expansion of $\xvec^\alpha$ gives the constant term
+with $\xvec^\alpha$ in place of $\key_\gamma$. Now reverse and invert the
 variables. This substitution preserves $\Delta_n$ and the constant term.
 
 In particular, if $b$ has a negative part, $\Delta_m\atom_b$ contains
@@ -140,11 +149,11 @@ expand in keys indexed by nonnegative vectors.
 
 \subsection[keyStripsBranching]{Two expansions of Demazure atoms}
 
-Write $x=(t,Y)$ with $Y=(x_2,\dotsc,x_m)$ and put
+Write $\xvec=(t,Y)$ with $Y=(x_2,\dotsc,x_m)$ and put
 $c'=(c_2,\dotsc,c_m)$. The branching rule of \name{Timothy Miller}
 with identity basement \cite[Def.~3.2 and Thm.~3.4]{Miller2025x} gives
 \[
- \atom_b(t,Y)=\sum_c t^{|b|-|c|}\atom_{c'}(Y).
+ \atom_b(t,Y)=\sum_c t^{\abs{b}-\abs{c}}\atom_{c'}(Y).
 \]
 Here $c_1=0$, $0\leq c_i\leq b_i$, and the cells
 $H=D(b)\setminus D(c)$ satisfy two conditions.
@@ -172,21 +181,21 @@ For a weak composition $u$ of length $r$, take the atoms in variables
 $y_1,\dotsc,y_r$. Then
 \[
  \atom_u\prod_{i=1}^r(1-t/y_i)
- =\sum_v(-t)^{|u|-|v|}\atom_v.
+ =\sum_v(-t)^{\abs{u}-\abs{v}}\atom_v.
 \]
 The sum is over $v$ with $u_i-v_i\in\{0,1\}$ such that
 $u_i<u_j$ implies $v_i<v_j$ for $i<j$.
-We allow parts equal to $-1$.
+In particular, $v$ may have parts equal to $-1$.
 \end{lemma}
 
-\begin{proof}
+\begin{proof*}
 Write $u=w\lambda$ as above. Multiplication by the symmetric product
 commutes with $\theta_w$, so we may first expand the product against
-$y^\lambda$. Each exponent $\nu=\lambda-\epsilon$ with
-$\epsilon\in\{0,1\}^r$ satisfies $\atom_\nu=y^\nu$.
+$\yvec^\lambda$. Each exponent $\nu=\lambda-\epsilon$ with
+$\epsilon\in\{0,1\}^r$ satisfies $\atom_\nu=\yvec^\nu$.
 Indeed, if $i<j$ and $\nu_i<\nu_j$, then $\nu_j-\nu_i=1$.
 Reversing a shortest sorting sequence therefore swaps only adjacent
-parts $p+1,p$. On such a monomial $\theta_i$ simply interchanges the
+parts $p+1,p$. On such a monomial $\theta_i$ interchanges the
 two exponents.
 
 Follow a \hyperref[reducedWord]{reduced word} taking $\lambda$ to $u$.
@@ -198,20 +207,23 @@ current index as $z\mu$ with $\mu$ weakly decreasing and $z$ shortest.
 Equal adjacent parts come from consecutive equal parts $\mu_j=\mu_{j+1}$.
 Thus $s_i z=z s_j$ has length $\ell(z)+1$, and
 \[
- \theta_i\theta_z y^\mu=\theta_z\theta_j y^\mu=0.
+ \theta_i\theta_z \yvec^\mu=\theta_z\theta_j \yvec^\mu=0.
 \]
 The crossed pairs finish exactly at the pairs $i<j$ with $u_i<u_j$.
 Hence the surviving indices $v=w\nu$ are precisely those in the lemma,
 each occurring once.
-\end{proof}
+\end{proof*}
 
 
 \subsection[keyStripsCancellation]{Cancellation in one strip}
 
-\begin{proof}[Signed strip rule]
-With $x=(t,Y)$, factor the product as
+We prove the \hyperref[keyStripsTheorem]{strip rule} by pairing
+the terms of opposite sign that give the same strip.
+
+\begin{proof}
+With $\xvec=(t,Y)$, factor the product as
 \[
- \Delta_m(x)=\Delta_{m-1}(Y)\prod_{j=2}^m(1-t/x_j).
+ \Delta_m(\xvec)=\Delta_{m-1}(Y)\prod_{j=2}^m(1-t/x_j).
 \]
 Apply the \hyperref[keyStripsBranching]{branching rule} and then the
 \hyperref[keyStripsVertical]{lemma} to $\atom_{c'}(Y)$.
@@ -219,12 +231,11 @@ By \hyperref[keyStripsDuality]{duality} we may discard terms with
 a negative remaining part. Fix the final lengths $a=(0,a_2,\dotsc,a_m)$
 and put $a'=(a_2,\dotsc,a_m)$. Each intermediate $c$ contributes
 \[
- (-1)^{|c|-|a|}t^{|b|-|a|}\Delta_{m-1}(Y)\atom_{a'}(Y).
+ (-1)^{\abs{c}-\abs{a}}t^{\abs{b}-\abs{a}}\Delta_{m-1}(Y)\atom_{a'}(Y).
 \]
 Only the sign depends on $c$.
 
-\textbf{The possible markings.}
-Mark the cells of $D(c)\setminus D(a)$ in $S$. The unmarked cells
+To recover $c$ from the strip $S$, mark the cells of $D(c)\setminus D(a)$ in $S$. The unmarked cells
 form $H$, and each mark contributes a minus sign.
 In a row above the bottom, only the leftmost removed cell can be marked.
 For each $k$, list all rows $i\geq2$ with $a_i=k-1$ from bottom to top.
@@ -241,10 +252,11 @@ an unchanged row of length $k-1$ below a cell to be marked in column $k$.
 But such a cell could neither be marked, by the initial segment condition,
 nor left unmarked, by branching.
 
-\textbf{When the full marking is admissible.}
+We claim that the full marking is admissible precisely when
+conditions 1 and 3 of the \hyperref[keyStripRule]{rule} hold.
 In column $k$ the unmarked cells of the full marking have row set
 \[
- P_k=S_{k-1}\cap S_k.
+ \defin{P_k}\coloneqq S_{k-1}\cap S_k.
 \]
 Our convention for $S_0$ includes the bottom cell of column one when present.
 Suppose the full marking is admissible. For $2\leq i<j$ with $b_i<b_j$,
@@ -253,7 +265,7 @@ Also $P_k$ has at most one element. If $j\in P_k$ and a lower $i$
 belonged to $S_{k-1}$, then $i\notin S_k$ and $b_i=k-1$, contradicting
 branching. Thus $j=\min S_{k-1}$.
 
-Conversely, assume conditions 1 and 3 of the \hyperref[keyStripRule]{rule}.
+Conversely, assume conditions 1 and 3.
 Condition 1 gives the initial segment condition, since a lower unchanged
 row of length $k-1$ cannot lie below a higher row shortened to $k-1$.
 Condition 3 gives at most one unmarked cell in each column.
@@ -261,7 +273,7 @@ For $j\in P_k$, any lower row of original length $k-1$ would either belong
 to $S_{k-1}$, contradicting condition 3, or be an unchanged row above
 the bottom, contradicting condition 1. This proves admissibility.
 
-\textbf{Pairing opposite signs.}
+It remains to determine which marks we may remove.
 If $P_k$ is nonempty, condition 2 holds in this column and no further
 cell can be unmarked. Now suppose $S_k$ is nonempty and $P_k$ is empty.
 Branching allows at most one cell to be unmarked, and the initial segment
@@ -282,7 +294,7 @@ independent. In the first column where a change is possible, toggle
 the mark on the highest cell. This pairs markings of opposite signs.
 The full marking survives alone exactly when all three conditions hold.
 It has $h(S)$ marks, so the step contributes $(-1)^{h(S)}$.
-Iterating and extracting the coefficient of $x^{w_0\alpha}$ proves the
+Iterating and extracting the coefficient of $\xvec^{w_0\alpha}$ proves the
 \hyperref[keyStripsTheorem]{theorem}.
 \end{proof}
 
@@ -295,16 +307,16 @@ Summing the strip rule over the distinct rearrangements of $\lambda$ gives
  (K^{-1})_{\lambda,\mu}
  =\sum_{\sort(\alpha)=\lambda}d_{\alpha,w_0\mu}.
 \]
-Indeed, the sum of the monomials $x^\alpha$ is the
+Indeed, the sum of the monomials $\xvec^\alpha$ is the
 \hyperref[monomial]{monomial symmetric polynomial} $\monomial_\lambda$,
 and $\key_{w_0\mu}$ is the \hyperref[schurS]{Schur polynomial} $\schurS_\mu$.
 Compare this with the \hyperref[kostkaInverseModel]{special rim hook rule}.
 
-In this case $\atom_\mu=x^\mu$, so the
+In this case $\atom_\mu=\xvec^\mu$, so the
 \hyperref[keyStripsDuality]{coefficient formula} gives an even shorter test
-for each summand. Put $\delta=(0,1,\dotsc,n-1)$. Since
+for each summand. Put $\defin{\delta}\coloneqq(0,1,\dotsc,n-1)$. Since
 \[
- x^\delta\Delta_n(x)=\det(x_i^{j-1})_{i,j=1}^n,
+ \xvec^\delta\Delta_n(\xvec)=\det(x_i^{j-1})_{i,j=1}^n,
 \]
 the coefficient $d_{\alpha,w_0\mu}$ vanishes unless $w_0\alpha-\mu+\delta$
 is a permutation of $\delta$. When it is, the coefficient is the sign

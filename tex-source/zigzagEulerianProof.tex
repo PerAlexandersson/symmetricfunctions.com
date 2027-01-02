@@ -1,20 +1,20 @@
 \metatitle{Interlacing zig-zag Eulerian polynomials}
-\metadescription{A proof by induction that consecutive zig-zag Eulerian polynomials strictly interlace. We count pairs of alternating words and use a partial fraction identity twice.}
+\metadescription{We prove strict interlacing of consecutive zig-zag Eulerian polynomials using weakly alternating words and a partial fraction identity.}
 \metakeywords{zig-zag Eulerian polynomials,alternating permutations,swaps,interlacing,real-rootedness}
 
 \section[zigzagEulerianProof]{Interlacing zig-zag Eulerian polynomials}
 
-In an \hyperref[namedPermutations]{up-down permutation}
-$\sigma_1<\sigma_2>\sigma_3<\dotsb$, we count a
+Let $\defin{\mathcal A_n}$ be the set of
+\hyperref[namedPermutations]{up-down permutations} of $[n]$.
+In such a permutation $\sigma_1<\sigma_2>\sigma_3<\dotsb$, we count a
 \hyperref[zigZagEulerianRealRooted]{swap} at $i$ if $i+1$ occurs to
 the right of $i$ with at least one entry in between. Interchanging
 these two values preserves all the inequalities.
 For instance, in $24153$ we count the pairs $(2,3)$ and $(4,5)$.
 Thus this permutation contributes $t^2$ to
 \[
- H_n(t)\coloneqq\sum_{\sigma}t^{\operatorname{swaps}(\sigma)},
+ \defin{H_n(t)}\coloneqq\sum_{\sigma\in\mathcal A_n}t^{\operatorname{swaps}(\sigma)}.
 \]
-where the sum is over the up-down permutations of $[n]$.
 
 \begin{theorem}
 We have $H_1=H_2=1$. For $n\geq 3$, the polynomial $H_n$ has degree
@@ -24,31 +24,31 @@ $H_n$ strictly \hyperref[interlacesPolynomial]{interlaces} $H_{n+1}$.
 
 \name{T. Kyle Petersen} and \name{Yan Zhuang} conjectured
 real-rootedness for $Z_n(t)=tH_n(t)$
-\cite[Conj.~6.1(a)]{PetersenZhuang2024x}.
+\cite[Conjecture~6.1(a)]{PetersenZhuang2024x}.
 For two proofs of real-rootedness see
-\cite[Thm.~7.1]{Alexandersson2026Eulerian} and
-\cite[Thm.~1.1]{Torres2026x}.
-We remove the common zero at the origin to state the strict inequalities.
+\cite[Theorem~7.1]{Alexandersson2026Eulerian} and
+\cite[Theorem~1.1]{Torres2026x}.
+The shift from $Z_n$ to $H_n$ removes the common zero at the origin.
 
-The usual induction for Eulerian polynomials evaluates a recurrence
-at each zero of the preceding polynomial. Here the recurrence involves
-all earlier polynomials of the appropriate parity. How large can their
-contribution be at one of these zeros? We bound a sum of squares over
-all the zeros at once.
+The recurrence for $H_n$ involves earlier polynomials of the appropriate
+parity as well as its immediate predecessor. We control these additional
+terms by bounding a sum of squares at the zeros of the preceding
+polynomial. This determines where the next polynomial changes sign.
 
 The \href{https://github.com/PerAlexandersson/RealRooted/blob/402afe9338ffe44a5d5fa08aa2d647e78262ec35/RealRooted/CombinatorialExamples/ZigzagEulerian/Interlacing.lean#L250-L263}{Lean formalization}
 includes the \href{https://github.com/PerAlexandersson/RealRooted/blob/402afe9338ffe44a5d5fa08aa2d647e78262ec35/RealRooted/CombinatorialExamples/ZigzagEulerian/TransitionBounds.lean#L242-L259}{coefficient bounds} used below.
 
-\subsection[zigzagRecurrence]{The recurrence}
+\subsection[zigzagRecurrence]{A recurrence after a fractional linear change of variable}
 
-The negative axis corresponds to $-1<z<1$ under $t=(z-1)/(z+1)$.
-To keep both endpoints finite, put
+The substitution $t=(z-1)/(z+1)$ takes $(-1,1)$ to the negative real
+axis. For $n\geq2$ we set
 \[
- F_n(z)\coloneqq(1+z)^{n-2}H_n(t)
+ \defin{F_n(z)}\coloneqq(1+z)^{n-2}H_n\left(\frac{z-1}{z+1}\right).
 \]
-for $n\geq2$. Write $h(z)=1-z^2$ and let
-$L=3z-h(z)\frac{d}{dz}$. We first give the induction, then derive the
-following recurrence by \hyperref[zigzagWords]{counting words}.
+Write $\defin{h(z)}\coloneqq 1-z^2$ and
+$\defin{L}\coloneqq 3z-h(z)\frac{d}{dz}$. We use the following
+recurrence in the induction and derive it by
+\hyperref[zigzagWords]{counting weakly alternating words}.
 
 \begin{lemma}
 For $n\geq 2$, $F_n$ is a polynomial of degree $n-2$ with positive
@@ -62,17 +62,17 @@ We have
 \]
 where $0<r_{n+1}\leq 8/5$ and
 \[
- \sum_{m=2}^{n-1}|a_{nm}|\leq\frac45.
+ \sum_{m=2}^{n-1}\abs{a_{nm}}\leq\frac45.
 \]
 \end{lemma}
 
-\subsection[zigzagInduction]{One zero in each gap}
+\subsection[zigzagInduction]{Induction on the zeros}
 
 Suppose that all zeros of $F_n$ are simple and lie in $(-1,1)$.
 For $2\leq m\leq n$,
 put
 \[
- A_{mn}\coloneqq\sum_{F_n(u)=0}
+ \defin{A_{mn}}\coloneqq\sum_{F_n(u)=0}
  \left(\frac{F_m(u)}{h(u)F_n'(u)}\right)^2.
 \]
 We prove the assertion about the zeros together with
@@ -81,18 +81,19 @@ We prove the assertion about the zeros together with
 \]
 For $n=2$ we have $F_2=1$ and the sum is empty.
 
-Write $P=F_n$ and $Q=F_{n+1}$. At a zero $u$ of $P$,
-each quotient in (2) has absolute value at most $1/\sqrt{3}$.
+Write $\defin{P}\coloneqq F_n$ and $\defin{Q}\coloneqq F_{n+1}$.
+By (2), every summand of $A_{mn}$ is at most $1/3$. Thus at a zero
+$u$ of $P$ we have $\abs{F_m(u)/(h(u)P'(u))}\leq1/\sqrt{3}$.
 Dividing (1) by $-h(u)P'(u)$ gives
 \[
  \begin{aligned}
- w_u&\coloneqq-\frac{Q(u)}{h(u)P'(u)}\\
+ \defin{w_u}&\coloneqq-\frac{Q(u)}{h(u)P'(u)}\\
  &\geq\frac58\left(1-\frac4{5\sqrt{3}}\right)>\frac13.
  \end{aligned}
 \]
-Thus $Q(u)$ has sign opposite to $P'(u)$. At the endpoints we have
-$Q(b)=2bP(b)$ for $b=\pm1$. It follows that the signs of $Q$
-alternate at the successive zeros of $hP$, including the two endpoints.
+Thus $Q(u)$ has sign opposite to $P'(u)$. At the endpoints, the values
+and parity in the lemma give $Q(b)=2bP(b)$ for $b=\pm1$. The signs
+of $Q$ therefore alternate at the successive zeros of $hP$.
 As $\deg Q=n-1$, there is exactly one zero in each gap, and it is simple.
 When $P=1$, the two endpoint signs suffice.
 
@@ -102,21 +103,23 @@ In the diagram the solid dots represent the zeros $u_i$ of $P$,
 and the open circles represent the zeros $s_i$ of $Q$.
 The signs below the line are those of $Q$.
 
-\subsection[zigzagPartialFractions]{Two uses of one partial fraction identity}
+\subsection[zigzagPartialFractions]{A partial fraction identity for the root sums}
 
 At each zero $s$ of $Q$, put
 \[
- M_s\coloneqq\frac{h(s)Q'(s)}{P(s)}.
+ \defin{M_s}\coloneqq\frac{h(s)Q'(s)}{P(s)}.
 \]
 For every polynomial $U$ of degree at most $\deg P$, consider
 \[
  \frac{U^2}{hPQ}.
 \]
-In its partial fraction expansion the numerators sum to zero.
-Indeed, on clearing denominators, the sum is proportional to the
-coefficient of $z^{\deg(hPQ)-1}$ in $U^2$, which vanishes.
-At each pole we divide $U^2$ by the derivative of $hPQ$.
-Grouping the terms at the new zeros, the old zeros and the endpoints gives
+The zeros of the denominator are simple, so the coefficient of
+$1/(z-a)$ at a zero $a$ of $hPQ$ is $U(a)^2/(hPQ)'(a)$.
+These coefficients sum to zero. After
+clearing denominators, their sum times the leading coefficient of $hPQ$
+is the coefficient of $z^{\deg(hPQ)-1}$ in $U^2$, which vanishes
+because $\deg U\leq\deg P$. Grouping the terms at the zeros of $Q$,
+the zeros of $P$ and the endpoints gives
 \[
  \begin{aligned}
  &\sum_s M_s\left(\frac{U(s)}{h(s)Q'(s)}\right)^2\\
@@ -127,7 +130,7 @@ Grouping the terms at the new zeros, the old zeros and the endpoints gives
 \]
 For the last two terms we used $h'(b)P(b)=-Q(b)$.
 
-\textbf{First use.} Fix one zero $s$ of $Q$ and take $U(z)=Q(z)/(z-s)$.
+To bound the coefficient $M_s$, fix one zero $s$ of $Q$ and take $U(z)=Q(z)/(z-s)$.
 Only the term at $s$ survives on the left, with $U(s)=Q'(s)$.
 Multiplying by $h(s)^2$ gives
 \[
@@ -144,7 +147,7 @@ If $n=3$, the only zero of $P$ is $0$. Thus
  M_s\geq 2(1+s^2)+\frac{(1-s^2)^2}{3s^2}\geq 3,
 \]
 since $7x^2-5x+1>0$ for $x=s^2$.
-For $n\geq 4$, the partial fraction numerators of $Q/(-hP)$
+For $n\geq 4$, the partial fraction coefficients of $Q/(-hP)$
 are $1$ at each endpoint and $w_u$ at each old zero. Their sum
 is the ratio of the leading coefficients of $Q$ and $P$.
 Comparing leading terms in (1) gives
@@ -158,9 +161,9 @@ By parity $M_s=M_{-s}$. Averaging (4) at $s$ and $-s$, we use
  &\qquad=\frac{s^2+u^2}{(s^2-u^2)^2}\geq 1,
  \end{aligned}
 \]
-since $(s^2-u^2)^2\leq |s^2-u^2|\leq s^2+u^2$. Hence $M_s\geq 2(1+s^2)+(1-s^2)^2\geq 3$.
+since $(s^2-u^2)^2\leq \abs{s^2-u^2}\leq s^2+u^2$. Hence $M_s\geq 2(1+s^2)+(1-s^2)^2\geq 3$.
 
-\textbf{Second use.} Take $U=F_m$ for $2\leq m\leq n$.
+To bound $A_{m,n+1}$, take $U=F_m$ for $2\leq m\leq n$.
 The two endpoint terms in (3) add up to $4^{m-n}/2$.
 As $1/w_u<3$, for $n\geq 3$ we obtain
 \[
@@ -174,13 +177,13 @@ In either case,
 This gives (2) at the next step, with $A_{n+1,n+1}=0$.
 
 Finally, $z\mapsto(z-1)/(z+1)$ is increasing on $(-1,1)$.
-Since $F_n(-1)\neq 0$, the inverse substitution gives
-$\deg H_n=n-2$. The unique permutations of sizes one and two have
-no swaps. This proves the theorem once we establish the lemma.
+The inverse substitution gives $\deg H_n=n-2$, since the leading
+coefficient of $H_n$ is $F_n(-1)/(-2)^{n-2}$. The unique up-down
+permutations of sizes one and two have no swaps.
 
-\subsection[zigzagWords]{From swaps to words}
+\subsection[zigzagWords]{Counting weakly alternating words by alphabet size}
 
-Let $\Omega_n(k)$ count the words of length $n$ on $[k]$ satisfying
+Let $\defin{\Omega_n(k)}$ count the words of length $n$ on $[k]$ satisfying
 $w_1\leq w_2\geq w_3\leq\dotsb$. We include the empty word.
 We first show that for $n\geq 1$,
 \[
@@ -192,26 +195,28 @@ Group the positions in pairs $(1,2),(3,4),\dotsc$, allowing a final
 singleton. Label the positions with $1,\dotsc,n$ so that labels increase
 within each pair, and all labels of an earlier pair are larger.
 Sort the positions by letter, breaking ties by increasing label.
-The ranks form an up-down permutation. We break ties from left to
-right within a pair and from right to left across a pair boundary.
+The ranks form an up-down permutation. The labels break ties from
+left to right within a pair and from right to left across a pair boundary.
 
 For example, label the positions of $\mathtt{12132}$ by $4,5,2,3,1$.
 Reading the positions in sorted order gives $3,1,5,2,4$, so the ranks
 in the original positions are $24153$. In sorted order the labels are
 $2,4,1,5,3$, with descents at the two swaps.
 
-Indeed a descent of the labels means that the next rank lies in a later
-pair. It cannot be just one position to the right, since the permutation
-descends across pair boundaries. Conversely, every swap goes to a later
-pair. Hence for a fixed permutation with $d$ swaps we need a weakly
-increasing sequence of letters with strict increases at those $d$
-places. There are $\binom{q+n-d}{n}$ choices on $[q+1]$.
+A descent in the sorted labels means that the next rank lies in a later
+pair. If it were just one position to the right, the adjacent positions
+would straddle a pair boundary, where the permutation descends. Conversely,
+a swap goes to a later pair because adjacent positions within a pair
+cannot contribute a swap. Hence for a fixed permutation with $d$
+swaps we need a weakly increasing sequence of letters with strict
+increases at those $d$ places. There are $\binom{q+n-d}{n}$ choices
+on $[q+1]$.
 Summing over $q=k-1\geq0$ and over permutations gives (5).
 
 \subsection[zigzagAlphabet]{Multiplication by the alphabet size}
 
 We now vary $k$ and use the ordinary generating function
-$W_k(y)=\sum_{m\geq0}\Omega_m(k)y^m$.
+$\defin{W_k(y)}\coloneqq\sum_{m\geq0}\Omega_m(k)y^m$.
 Complementing every second letter turns the inequalities into the
 condition that adjacent letters sum to at most $k+1$.
 
@@ -219,14 +224,17 @@ On $[k+2]$, cut at every occurrence of $\mathtt{1}$. The letter $k+2$ can have
 only $\mathtt{1}$ as a neighbor. Hence each piece, including the two
 ends, is either a word on the middle $k$ letters (possibly empty)
 or the singleton $k+2$. Subtracting one from each of the middle letters gives
-the problem on $[k]$. Thus
+the problem on $[k]$. Each piece has generating function $W_k(y)+y$,
+and successive pieces are separated by a letter of weight $y$. Summing
+over the number of separators gives
 \[
  W_{k+2}(y)=\frac{W_k(y)+y}{1-y(W_k(y)+y)}.
 \]
 
-Write $S=\sin$, $C=\cos$ and $E=(1+S)/C$ as formal power series.
-Put $v=\arcsin x$, so $S(v)=x$ and $C(v)^2=1-x^2$.
-Write $B_m(k)$ for the coefficient of $x^m$ in $W_k(2x)+x$.
+Write $S=\sin$, $C=\cos$ and $\defin{E}\coloneqq(1+S)/C$ as formal
+power series.
+Put $\defin{v}\coloneqq\arcsin x$, so $S(v)=x$ and $C(v)^2=1-x^2$.
+Write $\defin{B_m(k)}$ for the coefficient of $x^m$ in $W_k(2x)+x$.
 For $c=2k+1$ the recurrence gives
 \[
  W_k(2x)+x=C(v)E(cv). \tag{6}
@@ -241,15 +249,15 @@ with $a=cv$, $C(2v)=1-2x^2$ and $S(2v)=2xC(v)$.
 In particular, $B_m(k)=2^m\Omega_m(k)$
 except that $B_1(k)=2k+1$.
 
-Put $e_j=[u^j]E(u)$ for $j\geq0$. All the $e_j$ are positive since
-$E(0)=1$ and $2E'=1+E^2$. By (6), $B_m(k)$ has degree $m$ in $c$,
+Put $\defin{e_j}\coloneqq[u^j]E(u)$ for $j\geq0$. All the $e_j$ are
+positive since $E(0)=1$ and $2E'=1+E^2$. By (6), $B_m(k)$ has degree $m$ in $c$,
 with leading coefficient $e_m$. We can therefore expand $cB_n(k)$
 in the basis $B_0(k),\dotsc,B_{n+1}(k)$.
-For $j\geq1$, put $r_j=e_{j-1}/e_j$ and define
+For $j\geq1$, put $\defin{r_j}\coloneqq e_{j-1}/e_j$ and define
 \[
  \begin{aligned}
- \ell_{mj}&\coloneqq [u^j]\frac{S(u)^m}{C(u)},\\
- d_{jn}&\coloneqq [x^n]C(v)v^{j-1}.
+ \defin{\ell_{mj}}&\coloneqq [u^j]\frac{S(u)^m}{C(u)},\\
+ \defin{d_{jn}}&\coloneqq [x^n]C(v)v^{j-1}.
  \end{aligned}
 \]
 We have
@@ -264,7 +272,7 @@ setting $x=S(u)$ in (6). Thus, for $n\geq2$,
 \[
  \begin{aligned}
  cB_n(k)&=\sum_{m=2}^{n+1}a_{nm}B_m(k),\\
- a_{nm}&=\sum_{j=m}^{n+1}r_j\ell_{mj}d_{jn}.
+ \defin{a_{nm}}&\coloneqq\sum_{j=m}^{n+1}r_j\ell_{mj}d_{jn}.
  \end{aligned} \tag{7}
 \]
 Indeed only $m\equiv j\equiv n+1\pmod 2$ contributes. This leaves
@@ -272,7 +280,8 @@ at most one term with $m=0$ or $1$. Its coefficient vanishes on
 setting $k=0$, since $B_0(0)=B_1(0)=1$ and $B_m(0)=0$ for $m\geq2$.
 
 Now put $k=q+1$, multiply by $(1-t)^3t^q$ and sum over $q\geq0$.
-By (5) this sends $B_m$ to $4F_m$ for $m\geq2$.
+For $m\geq2$, equation (5) gives $2^m(1-t)^{2-m}H_m(t)=4F_m(z)$
+because $1+z=2/(1-t)$.
 In the variable $t$ we have
 \[
  L=3\frac{1+t}{1-t}+2t\frac{d}{dt}.
@@ -283,14 +292,14 @@ We have $a_{n,n+1}=r_{n+1}$. Starting from $F_2=1$, (1) now gives
 the degree, parity and positive leading coefficient by induction.
 The endpoint value follows from $H_n(0)=\Omega_n(1)=1$.
 
-\subsection[zigzagPairs]{Counting pairs of words}
+\subsection[zigzagPairs]{Bounds on coefficient ratios from pairs of words}
 
 To bound the sum in (7) we shall replace every $r_j$ by $r_{n+1}$
 and estimate the error. We first show that the intervals with endpoints
 $r_j,r_{j+1}$ are nested for $j\geq2$. This gives
 $3/2\leq r_j\leq 8/5$ for $j\geq3$. We then show that for $j\geq4$,
 \[
- |r_j-r_{j+1}|\leq\frac3{80}
+ \abs{r_j-r_{j+1}}\leq\frac3{80}
               \left(\frac38\right)^{j-4}. \tag{8}
 \]
 
@@ -304,15 +313,14 @@ By complementing alternate letters, we get
 This is a polynomial in $1/N$ with constant term $e_j$.
 For $j=1$ both sides equal one. For $j\geq2$, use (6) and the
 leading coefficient of $B_j$ in $c=2N+1$.
-Inequalities between such polynomials for every positive integer $N$
-hold for the constant terms. Indeed, if $f(x)=f(0)+xg(x)$, then
-$N|f(1/N)-f(0)|$ is bounded by the sum of the absolute coefficients
-of $g$.
+As $N$ tends to infinity, these normalized counts converge to $e_j$.
+Thus inequalities between polynomials in $1/N$ for every positive
+integer $N$ also hold for their constant terms.
 
-Let $J$ be the matrix of negatives of the two-by-two minors of $K$,
-indexed by increasing pairs. For $l\geq1$ let $v_l$ list the negatives
-of the two-by-two minors of the two-column matrix $[p,K^lp]$.
-These vectors are nonnegative, since $K^lp$ is weakly decreasing.
+Let $\defin{J}$ be the matrix of negatives of the two-by-two minors of $K$,
+indexed by increasing pairs. For $\ell\geq1$ let $\defin{v_\ell}$ list the
+negatives of the two-by-two minors of the two-column matrix $[p,K^\ell p]$.
+These vectors are nonnegative, since $K^\ell p$ is weakly decreasing.
 To read an entry of $J$, write $(a,b)$ for the row and $(c,d)$
 for the complemented column in increasing order. The entry is $1/N^2$
 precisely when
@@ -324,24 +332,24 @@ and zero otherwise.
 For $j\geq2$, the Cauchy--Binet formula gives
 \[
  \begin{aligned}
- &\det\big([p,Kp]^{\mathsf T}K^{j-2}[p,K^lp]\big)\\
- &\qquad=(-1)^j v_1^{\mathsf T}J^{j-2}v_l.
+ &\det\big([p,Kp]^{\mathsf T}K^{j-2}[p,K^\ell p]\big)\\
+ &\qquad=(-1)^j v_1^{\mathsf T}J^{j-2}v_\ell.
  \end{aligned}
 \]
 Each entry of the two-by-two matrix on the left is a normalized
 word count. Taking constant terms in its determinant gives
 \[
  \begin{aligned}
- \Delta_{j,l}&=e_{j-1}e_{j+l}-e_j e_{j+l-1}\\
-            &=e_j e_{j+l}(r_j-r_{j+l}).
+ \Delta_{j,\ell}&=e_{j-1}e_{j+\ell}-e_j e_{j+\ell-1}\\
+            &=e_j e_{j+\ell}(r_j-r_{j+\ell}).
  \end{aligned}
 \]
-Hence $(-1)^j(r_j-r_{j+l})\geq0$. The even-indexed ratios bound
+Hence $(-1)^j(r_j-r_{j+\ell})\geq0$. The even-indexed ratios bound
 all later ratios from above, the odd-indexed ones from below.
 This proves nesting and the claimed bounds on $r_j$, as $r_3=3/2$
 and $r_4=8/5$.
 
-\subsection[zigzagEightLetters]{Eight letters and four choices of order}
+\subsection[zigzagEightLetters]{A trace bound for the matrix of minors}
 
 In the expansion of $\operatorname{tr}(J^4)$, a nonzero term
 corresponds to a closed walk of length four on pairs, with weight $N^{-8}$.
@@ -372,21 +380,21 @@ Twice applying Cauchy--Schwarz gives
 since $J$ is symmetric. Applying the resulting bound
 $\|Jw\|\leq c_N\|w\|$ to $Jv_1$, we obtain for $j\geq4$
 \[
- |v_1^{\mathsf T}J^{j-2}v_1|
+ \abs{v_1^{\mathsf T}J^{j-2}v_1}
  \leq c_N^{j-4}\|Jv_1\|^2.
 \]
-For $j=4$ and $l=1$ the determinant is $\|Jv_1\|^2$.
+For $j=4$ and $\ell=1$ the determinant is $\|Jv_1\|^2$.
 Taking constant terms therefore gives
-$|\Delta_{j,1}|\leq7^{4-j}\Delta_{4,1}$.
+$\abs{\Delta_{j,1}}\leq7^{4-j}\Delta_{4,1}$.
 To divide by $e_j e_{j+1}$, use
 \[
  \frac{e_4e_5}{e_j e_{j+1}}\leq(8/5)^{2(j-4)}.
 \]
-Since $|r_4-r_5|=3/80$ and $(8/5)^2/7<3/8$, this proves (8).
+Since $\abs{r_4-r_5}=3/80$ and $(8/5)^2/7<3/8$, this proves (8).
 
 \subsection[zigzagCorrection]{The contribution of the earlier polynomials}
 
-It remains to show that the sum of $|a_{nm}|$ over $2\leq m<n$ is at
+It remains to show that the sum of $\abs{a_{nm}}$ over $2\leq m<n$ is at
 most $4/5$. For $n=2$ we have $F_2=1$ and the sum is empty. For $n=3$ we have just
 $a_{32}=-r_2/3+r_4/6=-2/5$.
 
@@ -398,19 +406,19 @@ $v$ for $u$ in $S(u)^m/C(u)$ and multiplying by $C(v)/v$ gives
  =[x^{n+1-m}]\frac{x}{v}.
 \]
 Define $f_i$ by $1-x/v=\sum_{i\geq1}f_ix^{2i}$.
-Let $T_j=\sum_{m=2}^j|\ell_{mj}|$ and put
-$\epsilon_j=|r_j-r_{n+1}|\,|d_{jn}|$. The term with $j=n+1$ has
+Let $T_j=\sum_{m=2}^j\abs{\ell_{mj}}$ and put
+$\epsilon_j=\abs{r_j-r_{n+1}}\,\abs{d_{jn}}$. The term with $j=n+1$ has
 zero error, and $d_{n,n}=0$ by parity. The triangle inequality gives
 \[
  \begin{aligned}
- \sum_{m=2}^{n-1}|a_{nm}|
- &\leq r_{n+1}\sum_{1\leq 2i<n}|f_i|\\
+ \sum_{m=2}^{n-1}\abs{a_{nm}}
+ &\leq r_{n+1}\sum_{1\leq 2i<n}\abs{f_i}\\
  &\quad+\sum_{j=2}^{n-1}\epsilon_j T_j.
  \end{aligned} \tag{9}
 \]
 We bound the two terms by $3/5$ and $1/5$, respectively.
 
-\subsection[zigzagLegalWords]{Factoring words}
+\subsection[zigzagLegalWords]{Coefficients of the reciprocal of the arcsine series}
 
 Put $B=8/5$. The coefficients
 \[
@@ -425,27 +433,28 @@ since $c_{i+1}/c_i=(2i+1)/(2i+2)$.
 The claim follows from
 $1+1/6+3/40+(8/7)c_3<B$.
 
-To see what the reciprocal series counts, call a word legal if its
-$i$th letter belongs to the initial fraction
+To interpret the reciprocal series, consider words whose $i$th letter
+belongs to the initial fraction
 \[
  \frac{b_i}{b_{i-1}}=\frac{(2i-1)^2}{2i(2i+1)}
 \]
-of its alphabet. For any fixed maximum length, take the alphabet size
-divisible by all the denominators that occur. The proportion of legal
-words of length $i$ is $b_i$. Every prefix of a legal word is legal.
-Moreover, the allowed fractions increase, so concatenating two legal
-words gives a legal word.
+of the alphabet. For any fixed maximum length, take the alphabet size
+divisible by all the denominators that occur. The proportion of words
+of length $i$ satisfying the bounds is $b_i$. Every prefix of such a
+word satisfies the corresponding bounds.
+The allowed fractions increase, so concatenation preserves the bounds.
 
-We can now factor a legal word uniquely into nonempty legal words
-that admit no further factorization. Cut before every proper nonempty
-legal suffix. The blocks are legal since each is a prefix of a legal
-suffix. A cut inside one of the blocks would give another legal
-suffix of the whole word, by concatenation. Conversely every cut
-in a factorization into legal words must precede a legal suffix.
+To factor such a word, cut before every proper nonempty suffix
+satisfying the same letter bounds. Each piece is a prefix of such a
+suffix, so it satisfies the bounds as well. A further cut inside any
+piece would give another suffix satisfying the bounds, by concatenation.
+Conversely, every cut in a factorization into pieces satisfying the
+bounds must precede such a suffix. This gives a unique factorization
+into indecomposable words.
 
 Proportions multiply under concatenation at prescribed lengths.
 Thus if $g_i$ is the proportion of all words of length $i$ that are
-indecomposable legal words, the first block gives
+indecomposable words satisfying the bounds, the first factor gives
 \[
  b_n=\sum_{i=1}^n g_i b_{n-i}\qquad(n\geq1).
 \]
@@ -456,8 +465,8 @@ In terms of generating functions,
 \]
 Thus $f_i=g_i\geq0$.
 
-Put $p=f_1+\dotsb+f_k$. Concatenating up to $q$ blocks of lengths
-at most $k$ gives
+Put $p=f_1+\dotsb+f_k$. Concatenating up to $q$ indecomposable words
+of lengths at most $k$ gives
 \[
  1+p+\dotsb+p^q\leq\sum_{i=0}^{kq}b_i<B.
 \]
@@ -467,14 +476,14 @@ the preceding sum $T$ by $1+pT-T\geq 1-(1-p)B>0$.
 This contradicts the uniform bound. Hence $p\leq 3/8$.
 Since $r_{n+1}\leq8/5$, the first term of (9) is at most $(8/5)(3/8)=3/5$.
 
-\subsection[zigzagColumns]{Two coefficient bounds}
+\subsection[zigzagColumns]{Bounds for the two coefficient arrays}
 
 For the second term we first show that
 \[
  \begin{aligned}
- |d_{2,n}|&\leq 2/15 &&(n\geq5),\\
- |d_{3,n}|&\leq 1,\\
- |d_{jn}|&\leq B^{j-4} &&(j\geq4).
+ \abs{d_{2,n}}&\leq 2/15 &&(n\geq5),\\
+ \abs{d_{3,n}}&\leq 1,\\
+ \abs{d_{jn}}&\leq B^{j-4} &&(j\geq4).
  \end{aligned} \tag{10}
 \]
 Write $v/C(v)=\sum_{i\geq0}p_ix^{2i+1}$.
@@ -493,17 +502,17 @@ degree. The coefficients of $v$ and $v^2$ are at most one, the
 latter by $(v^2)'=2v/C(v)$. Each further multiplication by $v$
 increases the bound by a factor of at most $B$. This proves (10).
 
-Next fix $l=2$ or $3$. We claim that
+Next fix $\ell=2$ or $3$. We claim that
 \[
- T_{l+2k}\leq (3/2)^k. \tag{11}
+ T_{\ell+2k}\leq (3/2)^k. \tag{11}
 \]
-By parity the first possible row is $m=l$. Its contribution is at
+By parity the first possible row is $m=\ell$. Its contribution is at
 most $2^{-k}$. For $k=0$ it is one. For $k\geq1$ use
 \[
  \frac{S^2}{C}=\frac1C-C,\quad
  \frac{S^3}{C}=\frac SC-SC.
 \]
-At degree $l+2k$ the first terms on the right give $e_{l+2k}$.
+At degree $\ell+2k$ the first terms on the right give $e_{\ell+2k}$.
 This is at most $2^{-k-1}$, since $e_2=1/2$, $e_3=1/3$
 and $e_{j+2}/e_j\leq4/9$ for $j\geq2$.
 The subtracted terms have absolute coefficients $1/(2k+2)!$
@@ -512,19 +521,19 @@ as is seen at $k=1$ and by taking successive ratios.
 
 To advance two rows we multiply by $S^2$. The double angle formula gives
 \[
- |[u^{2i+2}]S(u)^2|=\frac{2^{2i+1}}{(2i+2)!}\leq 2^{-i}.
+ \abs{[u^{2i+2}]S(u)^2}=\frac{2^{2i+1}}{(2i+2)!}\leq 2^{-i}.
 \]
 Summing the convolution over the remaining rows gives
 \[
- T_{l+2k}\leq 2^{-k}+\sum_{i=0}^{k-1}2^{-i}T_{l+2(k-1-i)}.
+ T_{\ell+2k}\leq 2^{-k}+\sum_{i=0}^{k-1}2^{-i}T_{\ell+2(k-1-i)}.
 \]
 Substituting $(3/2)^{k-1-i}$ for each earlier term makes the right
 side exactly $(3/2)^k$. This proves (11) by induction.
 
-\subsection[zigzagSum]{Summing over one parity}
+\subsection[zigzagSum]{Summing the coefficient bounds}
 
-In the second term of (9) we need only $j=l+2k$, where $l=2$ for
-odd $n$ and $l=3$ for even $n$. At $j=l$ only $m=l$ contributes.
+In the second term of (9) we need only $j=\ell+2k$, where $\ell=2$ for
+odd $n$ and $\ell=3$ for even $n$. At $j=\ell$ only $m=\ell$ contributes.
 For odd $n$ we have $n\geq5$ and $r_2=2$, so the contribution is
 at most $(2-3/2)(2/15)=1/15$. For even $n$ it is at most
 $8/5-3/2=1/10$.
@@ -533,7 +542,7 @@ For $k\geq1$ we have $j\geq4$. By nesting, (8) and (10),
 \[
  \begin{aligned}
  \epsilon_j
- &\leq |r_j-r_{j+1}|B^{j-4}\\
+ &\leq \abs{r_j-r_{j+1}}B^{j-4}\\
  &\leq\frac3{80}(3/5)^{j-4}.
  \end{aligned}
 \]
@@ -541,9 +550,9 @@ Multiplying by (11) gives a geometric bound with ratio
 $(3/2)(3/5)^2=27/50$. With $E_2=1/15$ and $E_3=1/10$,
 the second term of (9) is at most
 \[
- E_l+\frac3{80}\left(\frac35\right)^{l-2}
+ E_\ell+\frac3{80}\left(\frac35\right)^{\ell-2}
        \frac{3/2}{1-27/50}<\frac15
 \]
-for both choices of $l$. Together with the contribution from
+for both choices of $\ell$. Together with the contribution from
 the indecomposable words this gives $3/5+1/5=4/5$.
 This proves the lemma and completes the induction.
